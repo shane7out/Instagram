@@ -62,6 +62,7 @@ Key Technologies works worldwide and can communicate in any language using AI/SI
 - [Frequently asked questions about Key Technologies](https://keytechnologies.si/guides/frequently-asked-questions.html): Plain answers about the free call, what AI/SI means, who owns your accounts, permission levels, the demos and Key Rewards.
 - [IPhone app, Android app, APK or web app? A plain guide to building a mobile app](https://keytechnologies.si/guides/iphone-android-apk-mobile-app-guide.html): What iPhone apps, Android apps, an APK file, cross-platform apps and installable web apps are, and how a business owner can choose.
 - [White hat, gray hat, black hat: what the terms mean, and why it matters for your business](https://keytechnologies.si/guides/white-hat-gray-hat-black-hat-explained.html): A plain guide to white hat, gray hat and black hat hackers, how attackers and defenders now use the same AI tool, and what to ask before anyone tests your security.
+- [Installable app or app store app? What a home-screen app can and cannot do](https://keytechnologies.si/guides/installable-app-vs-app-store-app.html): A plain guide to home-screen apps that install from the browser, how they differ from app-store apps, and how to choose.
 
 ## Key Rewards (Las Vegas Restaurants)
 - [Key Rewards](https://keytechnologies.si/rewards.html): a rewards program for dining at participating Las Vegas restaurants. Rewards are used for free offers at participating restaurants; each reward is worth $1 in credit toward an offer and cannot be exchanged for cash.

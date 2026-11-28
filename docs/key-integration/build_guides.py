@@ -1055,6 +1055,69 @@ G15['body'] = f"""<article class="wrap guide">
 </article>"""
 GUIDES['G15'] = G15
 
+# ================= Guide 16: installable app vs app-store app =================
+G16 = dict(slug='installable-app-vs-app-store-app', date='2026-11-28',
+  title='Installable App vs App Store App | Key Technologies.si',
+  desc='What a home-screen app is, what it can and cannot do compared with an app-store app, and how a small business can choose between them.',
+  h1='Installable app or app store app? What a home-screen app can and cannot do',
+  short='A plain guide to home-screen apps that install from the browser, how they differ from app-store apps, and how to choose.')
+G16['faq'] = [
+ ('What is an installable app?', 'It is a website built to behave like an app. Someone opens it in their phone\'s browser, chooses Add to Home Screen, and it appears as an icon with your name and logo. It opens full screen, without the browser bars.'),
+ ('Do customers need an app store account?', 'No. There is no store download and no store review. That is the main reason many businesses start here.'),
+ ('How do updates reach people?', 'You update the tool in one place and everyone sees the change the next time they open it. There is no update for each person to install.'),
+ ('What can a home-screen app not do as well?', 'Some phone features, such as certain notifications and deeper access to the phone\'s hardware, work differently on iPhone and Android and can be more limited than in a store app. If your idea needs one of those, say so before the work starts.'),
+ ('When is an app-store app the better choice?', 'When people expect to find you in the store, or when the idea depends on features a home-screen app cannot reach on their phones.'),
+ ('Where should a business start?', 'Describe what the tool should do and who will use it, then build the smallest version worth using. Our free Opportunity Review is a good first step.')]
+G16['body'] = f"""<article class="wrap guide">
+{crumbs_html([('Home','../index.html'),('Guides','index.html'),('Installable app guide','')])}
+<h1>{esc(G16['h1'])}</h1>
+<p class="byline">Key Technologies &middot; Published November 28, 2026</p>
+<div class="tldr"><b>Short answer:</b> an <b>installable app</b> is a website that installs from the browser and lives on the home screen with your icon and name. It skips the app store, so it is the quickest way to put a tool in people&rsquo;s hands. A <b>store app</b> reaches more of the phone&rsquo;s features and lets people find you in the store.</div>
+
+<h2>What the person sees</h2>
+<ol>
+<li>They open your tool in their phone&rsquo;s browser.</li>
+<li>They choose Add to Home Screen. The steps look a little different on iPhone and Android.</li>
+<li>An icon with your name and logo appears with their other apps.</li>
+<li>They tap it, and it opens full screen, like an app.</li>
+</ol>
+
+<h2>Why a business might choose it</h2>
+<ul>
+<li><b>No store account and no waiting for a review.</b> You can put it in front of customers or your crew as soon as it is ready.</li>
+<li><b>One tool for every phone.</b> It is the same tool you already use, so a fix or a new screen reaches everyone at once.</li>
+<li><b>Good fit for everyday tools:</b> a rewards card, a booking or ordering screen, a dashboard, a crew checklist, a sign-in for a members area.</li>
+<li><b>Easy to start small.</b> Build the one screen people will use every day, then add more as it earns its place.</li>
+</ul>
+
+<h2>Where a store app is the better choice</h2>
+<ul>
+<li>People expect to find you by searching the app store.</li>
+<li>The idea needs a phone feature a home-screen app cannot reach on the phones your customers carry.</li>
+<li>You want the store&rsquo;s listing, ratings and install flow as part of how people trust you.</li>
+</ul>
+<p>Many businesses start with an installable app and add a store app later if they need one. Our <a href="iphone-android-apk-mobile-app-guide.html">iPhone, Android, APK or web app guide</a> goes through all the options.</p>
+
+<h2>What to ask any developer</h2>
+<ul>
+<li>What can this do on iPhone and on Android, and what can it not do yet?</li>
+<li>Who owns the code, the domain and the data, and where is that written down?</li>
+<li>How do updates reach people, and who maintains it?</li>
+<li>Can I see a working demo, not only slides?</li>
+</ul>
+
+<h2>Where Key Technologies fits</h2>
+<p>We build installable business apps: your dashboards, rewards and crew tools on your customers&rsquo; and team&rsquo;s home screens, with your icon and name. The work is done by Shane, who has more than 42 years of computer and software experience. You can try the <a href="../key-platform/demos/installable-apps.html">installable app demo</a>, which uses made-up data and installs nothing on your phone, or read about <a href="../mobile-apps.html">mobile app development</a>.</p>
+
+{faq_html(G16['faq'])}
+
+<div class="guide-cta"><h2>Thinking about a home-screen app?</h2>
+<p>Tell us what it should do and who will use it. The first call is free, and we will say honestly whether a home-screen app, a store app or a smaller first step fits.</p>
+<div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/demos/installable-apps.html">Try the demo</a></div></div>
+{more([('iPhone app, Android app, APK or web app? A plain guide','The ways to put an app on a phone and how to choose.','iphone-android-apk-mobile-app-guide.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+</article>"""
+GUIDES['G16'] = G16
+
 def build():
     os.makedirs(SITE + 'guides', exist_ok=True)
     for g in GUIDES.values():
