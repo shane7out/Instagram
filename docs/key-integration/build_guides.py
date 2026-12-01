@@ -16,7 +16,7 @@ tpl = open(TEMPLATE, encoding='utf-8').read()
 svgs = re.findall(r'<svg width="\d+" height="\d+" viewBox="0 4 116 50" aria-hidden="true">.*?</svg>', tpl, flags=re.S)
 LOGO_H, LOGO_F = svgs[0], svgs[1]
 
-def shell(title, desc, path, body, ld_graph, crumbs):
+def shell(title, desc, path, body, ld_graph, crumbs, css=''):
     url = BASE + path
     ld = json.dumps({"@context": "https://schema.org", "@graph": ld_graph}, ensure_ascii=False)
     return f'''<!doctype html>
@@ -53,6 +53,7 @@ def shell(title, desc, path, body, ld_graph, crumbs):
   .more a b{{display:block;font-size:17px;margin-bottom:3px;}} .more a span{{font-size:15px;color:var(--ink-dim);}}
   .more a:hover{{border-color:var(--key-light);}}
   .src li{{font-size:15px;word-break:break-word;}}
+{css}
 </style>
 </head>
 <body>
@@ -1145,6 +1146,32 @@ def _patch_g17(ldg):
             node['mentions'] = [{"@type": "Organization", "name": "Anthropic"}, {"@type": "Organization", "name": "Google Threat Intelligence Group"}, {"@type": "Organization", "name": "Microsoft"},
                                 {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url']}]
 
+G17['css'] = """
+  .cc{position:relative;border:1px solid #e0b24a;border-radius:20px;padding:22px 22px 20px;margin:8px 0 26px;background:linear-gradient(180deg,rgba(224,178,74,.12),rgba(224,178,74,.03)),var(--card);box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+  .cc .who{display:flex;gap:16px;align-items:center;margin:0 0 12px}
+  .cc img{border-radius:50%;display:block;border:2px solid #e0b24a;flex:none}
+  .cc .eyebrow{margin:0 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+  .cc .name{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,4.2vw,30px);line-height:1.25;font-weight:700;color:var(--ink)}
+  .cc .name a{color:inherit}
+  .cc p{margin:0 0 10px}
+  .cc .btn{text-decoration:none;color:#04121f;font-weight:700;display:inline-block}
+  .pull{margin:30px 0;padding:6px 0 6px 22px;border-left:3px solid #e0b24a;font-family:Georgia,'Times New Roman',serif;font-size:clamp(25px,4.6vw,34px);line-height:1.3;font-style:italic;color:var(--ink)}
+  .pull cite{display:block;margin-top:10px;font:600 15px/1.4 Lato,system-ui,sans-serif;font-style:normal;letter-spacing:.02em;color:var(--ink-dim)}
+  .guide ol.tl{list-style:none;margin:0 0 18px;padding:0;display:block}
+  .tl li{position:relative;padding:0 0 20px 84px;margin:0}
+  .tl li::before{content:'';position:absolute;left:61px;top:12px;bottom:-4px;width:2px;background:var(--line)}
+  .tl li:last-child::before{display:none}
+  .tl li::after{content:'';position:absolute;left:56px;top:9px;width:12px;height:12px;border-radius:50%;background:#e0b24a}
+  .tl .t{position:absolute;left:0;top:2px;width:50px;font:700 14px/1.6 Lato,system-ui,sans-serif;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+  .facts{display:grid;gap:14px;margin:12px 0 8px}
+  .fact{border:1px solid var(--line);border-radius:16px;padding:16px 18px 6px;background:var(--card)}
+  .fact h3{margin:0 0 6px;font-size:19px;line-height:1.3}
+  .pill{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:3px 11px;border-radius:999px;margin:0 0 8px}
+  .pill.ok{background:#c9f2dd;color:#0a3a28}.pill.ctx{background:#ffe7b3;color:#5a3b00}
+  .thanks{margin-top:26px;padding:16px 18px;border:1px dashed var(--line);border-radius:14px;font-size:15px;color:var(--ink-dim)}
+  .thanks p{font-size:15px;margin:0;color:var(--ink-dim)}
+"""
+
 G17['faq'] = [
  ('What does time to patch mean?', 'It is how long it takes your business to install a fix after the fix is released. It used to be a technical detail. When attackers can read a fix and build an attack from it quickly, it becomes a number a business owner should know.'),
  ('Does faster bug disclosure make me less safe?', 'In general, no. Faster disclosure gets fixes to people sooner. The catch is that a public fix also shows attackers where the hole was, so installing the fix quickly matters more than it used to.'),
@@ -1155,32 +1182,38 @@ G17['body'] = f"""<article class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','index.html'),('AI and patching','')])}
 <h1>{esc(G17['h1'])}</h1>
 <p class="byline">Key Technologies &middot; Published December 1, 2026 &middot; Based on a video by {_credit_html()}</p>
-<div class="tldr" style="border-color:#e0b24a"><div style="display:flex;gap:14px;align-items:center;margin:0 0 10px"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener" aria-label="Open {esc(VIDEO_CREDIT['handle'])} on Instagram"><img src="../img/creators/mattmurphyai.png" alt="Matt Murphy's Instagram profile picture" width="72" height="72" style="border-radius:50%;display:block"></a><div><p style="margin:0 0 4px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Credit where it is due</p>
-<p style="margin:0;font-size:21px;line-height:1.4"><b>This briefing exists because of {_credit_html()}.</b></p></div></div>
-<p style="margin:0 0 10px">He made the short video that explained all of this in two and a half minutes. We built this page around his idea, checked the facts, and added steps for small businesses. Go and follow him: his videos are worth your time.</p>
-<p style="margin:0"><a class="btn btn-primary" style="color:#04121f;text-decoration:none;font-weight:700;display:inline-block" href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener">Follow {esc(VIDEO_CREDIT['handle'])} on Instagram</a></p></div>
+<div class="cc"><div class="who"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener" aria-label="Open {esc(VIDEO_CREDIT['handle'])} on Instagram"><img src="../img/creators/mattmurphyai.png" alt="Matt Murphy's Instagram profile picture" width="76" height="76"></a><div><p class="eyebrow">Credit where it is due</p><p class="name">This briefing exists because of {_credit_html()}</p></div></div>
+<p>He made the short video that explained all of this in two and a half minutes. We built this page around his idea, checked the facts, and added steps for small businesses. Go and follow him: his videos are worth your time.</p>
+<p style="margin:0"><a class="btn btn-primary" href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener">Follow {esc(VIDEO_CREDIT['handle'])} on Instagram</a></p></div>
 <div class="tldr"><b>Short answer:</b> bug fixes are being published faster, and attackers are using AI to turn a published fix into an attack. That makes <b>how quickly you install updates</b> a business number, not just a technical one. This briefing started with a short video by {_credit_html()}. We watched the whole thing and checked each claim against the reports.</div>
+<blockquote class="pull">&ldquo;It&rsquo;s a map for hackers.&rdquo;<cite>On what a published security patch has become. Matt Murphy, in the video</cite></blockquote>
 
 <h2>What the video says</h2>
 <p>The video runs about two and a half minutes. In order, it covers:</p>
-<ol>
-<li><b>The announcement (start).</b> Anthropic is shortening the time between finding a serious bug in other people&rsquo;s software and telling the world, from 90 days to 30 days, for reports made on or after January 1, 2027.</li>
-<li><b>The other side of the coin (about 0:40).</b> Google&rsquo;s threat intelligence team reported that attackers are using an AI framework that reads a security patch, works out the hole it fixed, and writes and runs an exploit. The speaker&rsquo;s point: a patch is now a map for hackers.</li>
-<li><b>Speed (about 1:05).</b> Microsoft reported an AI attack framework going from first look to privileged access in minutes. The time between a fix going public and you installing it used to be measured in weeks. Now it is measured against a machine that never sleeps.</li>
-<li><b>The poisoned package (about 1:30).</b> A popular agent framework from one of the biggest software companies had two poisoned versions published to a public package registry, with a credential stealer inside. The newest version, which should be the fix, can also be the attack.</li>
-<li><b>Three questions (about 1:50).</b> What are we running? How old is it? Who is responsible for updating it? If you cannot answer those, you have a hope, not a patching process.</li>
-<li><b>For people who build with AI coding tools (about 2:10).</b> Your app pulls in hundreds of packages you never chose, and every one of them is on somebody else&rsquo;s patch clock. Time to patch is now a business KPI.</li>
+<ol class="tl">
+<li><span class="t">0:00</span><b>The announcement.</b> Anthropic is shortening the time between finding a serious bug in other people&rsquo;s software and telling the world, from 90 days to 30 days, for reports made on or after January 1, 2027.</li>
+<li><span class="t">0:40</span><b>The other side of the coin.</b> Google&rsquo;s threat intelligence team reported that attackers are using an AI framework that reads a security patch, works out the hole it fixed, and writes and runs an exploit. The speaker&rsquo;s point: a patch is now a map for hackers.</li>
+<li><span class="t">1:05</span><b>Speed.</b> Microsoft reported an AI attack framework going from first look to privileged access in minutes. The time between a fix going public and you installing it used to be measured in weeks. Now it is measured against a machine that never sleeps.</li>
+<li><span class="t">1:30</span><b>The poisoned package.</b> A popular agent framework from one of the biggest software companies had two poisoned versions published to a public package registry, with a credential stealer inside. The newest version, which should be the fix, can also be the attack.</li>
+<li><span class="t">1:50</span><b>Three questions.</b> What are we running? How old is it? Who is responsible for updating it? If you cannot answer those, you have a hope, not a patching process.</li>
+<li><span class="t">2:10</span><b>For people who build with AI coding tools.</b> Your app pulls in hundreds of packages you never chose, and every one of them is on somebody else&rsquo;s patch clock. Time to patch is now a business KPI.</li>
 </ol>
 
 <h2>Fact check</h2>
-<h3>1. Anthropic: 90 days down to 30 days. Confirmed.</h3>
-<p>Anthropic announced on November 16, 2026 that its coordinated disclosure window for high- and critical-severity bugs falls from 90 to 30 days, and from 90 to 45 days for everything else, for reports made on or after January 1, 2027. Reports already open keep their old deadlines. The windows cover bugs found by Claude models. A shorter seven-day window for bugs already being exploited does not change.</p>
-<h3>2. Google: an AI framework that turns patches into exploits. Confirmed, with limits.</h3>
-<p>Google&rsquo;s Threat Intelligence Group reported a framework called exploit_agent, found on an exposed staging server. As described, it compares popular web application code before and after patch announcements, looks for the flaw that was fixed, drafts an exploit and runs it. Reading a patch to find the hole is an old technique. What changed is that software agents now do much of the work. The same reports note the agents also invent technical details and targets, which sometimes derails the attack.</p>
-<h3>3. Microsoft: &ldquo;minutes.&rdquo; True for one case, needs context for another.</h3>
-<p>Microsoft reported an AI agent moving from scanning GitHub for leaked secrets to taking data from an Azure Key Vault in about five minutes. In a separate campaign using an open-source AI testing framework, Microsoft reported under three hours from first targeting to privileged access in several cases. So minutes is accurate for one case and hours for the other. Both cases leaned on stolen or leaked credentials.</p>
-<h3>4. The poisoned agent package. Confirmed, with one correction.</h3>
-<p>Two versions (1.26.1 and 1.26.2) of Microsoft&rsquo;s Python agent-framework package were published to the PyPI registry on November 17, 2026, about 33 minutes apart, and both contained a credential stealer. Reports say they were removed the same day. One correction to how it can sound: the poisoned versions were published by attackers who hijacked the release path, not by the company&rsquo;s own team. The practical advice in those reports is to pin to the last good version (1.26.0) and to rotate any secrets on a machine that installed either one.</p>
+<div class="facts">
+<div class="fact"><span class="pill ok">Confirmed</span>
+<h3>Anthropic: 90 days down to 30 days</h3>
+<p>Anthropic announced on November 16, 2026 that its coordinated disclosure window for high- and critical-severity bugs falls from 90 to 30 days, and from 90 to 45 days for everything else, for reports made on or after January 1, 2027. Reports already open keep their old deadlines. The windows cover bugs found by Claude models. A shorter seven-day window for bugs already being exploited does not change.</p></div>
+<div class="fact"><span class="pill ok">Confirmed, with limits</span>
+<h3>Google: an AI framework that turns patches into exploits</h3>
+<p>Google&rsquo;s Threat Intelligence Group reported a framework called exploit_agent, found on an exposed staging server. As described, it compares popular web application code before and after patch announcements, looks for the flaw that was fixed, drafts an exploit and runs it. Reading a patch to find the hole is an old technique. What changed is that software agents now do much of the work. The same reports note the agents also invent technical details and targets, which sometimes derails the attack.</p></div>
+<div class="fact"><span class="pill ctx">Needs context</span>
+<h3>Microsoft: &ldquo;minutes&rdquo;</h3>
+<p>Microsoft reported an AI agent moving from scanning GitHub for leaked secrets to taking data from an Azure Key Vault in about five minutes. In a separate campaign using an open-source AI testing framework, Microsoft reported under three hours from first targeting to privileged access in several cases. So minutes is accurate for one case and hours for the other. Both cases leaned on stolen or leaked credentials.</p></div>
+<div class="fact"><span class="pill ok">Confirmed, with one correction</span>
+<h3>The poisoned agent package</h3>
+<p>Two versions (1.26.1 and 1.26.2) of Microsoft&rsquo;s Python agent-framework package were published to the PyPI registry on November 17, 2026, about 33 minutes apart, and both contained a credential stealer. Reports say they were removed the same day. One correction to how it can sound: the poisoned versions were published by attackers who hijacked the release path, not by the company&rsquo;s own team. The practical advice in those reports is to pin to the last good version (1.26.0) and to rotate any secrets on a machine that installed either one.</p></div>
+</div>
 
 <h2>Why a patch is a map</h2>
 <p>When a fix is published, it shows exactly what changed. A careful attacker can compare the old and new code and learn where the hole was. That has always been possible. Software that does it automatically, around the clock, shrinks the gap between a fix going public and an attack using it. The gap that used to be weeks is the part you control by updating quickly.</p>
@@ -1222,7 +1255,7 @@ G17['body'] = f"""<article class="wrap guide">
 <li>Microsoft figures as reported by <a href="https://infosecurity-magazine.com/news/microsoft-ai-attack-time-minutes" rel="noopener">Infosecurity Magazine</a> and <a href="https://csoonline.com/article/4239028/china-linked-hackers-used-agentic-ai-in-attack-on-2250-microsoft-365-tenants.html" rel="noopener">CSO Online</a>.</li>
 <li>The poisoned package, as reported by <a href="https://aikido.dev/blog/two-malicious-agent-framework-releases-hit-pypi-in-33-minutes" rel="noopener">Aikido</a> and <a href="https://bleepingcomputer.com/news/security/microsofts-agent-framework-pypi-package-compromised-to-steal-credentials" rel="noopener">BleepingComputer</a>.</li>
 </ul>
-<p class="byline">Video credit: {_credit_html()}. This page is our own summary and fact check, and all credit for the idea goes to him. Follow him on Instagram to see more.</p>
+<div class="thanks"><p>Video credit: {_credit_html()}. This page is our own summary and fact check, and all credit for the idea goes to him. We do not copy or alter his video. {_credit_html()}, if you would like anything on this page changed or taken down, tell us and we will do it right away.</p></div>
 
 {faq_html(G17['faq'])}
 
@@ -1240,7 +1273,7 @@ def build():
         cn = [("Home", BASE), ("Guides", BASE + 'guides/'), (g['h1'].split(':')[0] if ':' in g['h1'] and len(g['h1']) > 60 else g['h1'], BASE + path)]
         ldg = graph(g['title'], g['desc'], path, g['h1'], g['faq'], cn, g.get('date'))
         if g.get('ld_patch'): g['ld_patch'](ldg)
-        open(SITE + path, 'w', encoding='utf-8').write(shell(g['title'], g['desc'], path, g['body'], ldg, cn))
+        open(SITE + path, 'w', encoding='utf-8').write(shell(g['title'], g['desc'], path, g['body'], ldg, cn, g.get('css', '')))
     # retired guides: quiet redirect to the guides hub, not indexed, no sitemap / llms.txt entry
     stub = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=index.html"><title>Key Technologies.si</title>'
