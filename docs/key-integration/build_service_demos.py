@@ -70,10 +70,23 @@ VIDEOS = {
  'cybersecurity': ('https://www.instagram.com/reel/Df40DmNSiZK/embed/', 'https://www.instagram.com/reel/Df40DmNSiZK/', 'Watch: AI agents and hackers', 'A short video about AI agents and hackers.'),
  'ai-agents': ('https://www.instagram.com/reel/Df40DmNSiZK/embed/', 'https://www.instagram.com/reel/Df40DmNSiZK/', 'Watch: AI agents and hackers', 'A short video about AI agents and hackers.'),
 }
+# Latest briefing card on the security services (the video briefing page, credit first). slug -> shown on that service page.
+BRIEFING_SLUGS = ('cybersecurity', 'security-technology')
+def briefing_block(slug):
+    if slug not in BRIEFING_SLUGS: return ''
+    return ('<div class="panel" style="margin-top:22px"><h3>Latest security briefing</h3>'
+            '<div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">'
+            '<a href="../../guides/ai-and-patching-why-fast-updates-matter.html" style="flex:none;display:block;line-height:0" aria-label="Open the briefing: patches are now a map for hackers">'
+            '<img src="../../video/ai-and-patching-matt-murphy-poster.jpg" alt="Matt Murphy in his video about security patches" width="140" height="249" loading="lazy" style="width:140px;height:249px;object-fit:cover;border-radius:14px;border:1px solid var(--key-blue,#00a8e1)"></a>'
+            '<div style="flex:1 1 240px;min-width:0"><p style="margin:0 0 6px"><b>Patches are now a map for hackers</b></p>'
+            '<p style="margin:0 0 10px">Four security headlines and what they mean for a small business: why installing updates quickly is now a number to watch. Short video, a listen-only option, a fact check and plain steps.</p>'
+            '<p style="margin:0 0 12px;font-size:14px">Based on a video by <a href="https://www.instagram.com/mattmurphyai/" target="_blank" rel="noopener">Matt Murphy (@mattmurphyai)</a>.</p>'
+            '<a class="btn btn-primary" href="../../guides/ai-and-patching-why-fast-updates-matter.html">Watch or listen</a></div></div></div>')
+
 def video_block(slug):
     v = VIDEOS.get(slug)
-    if not v: return ''
-    return ('<div class="panel" style="margin-top:22px"><h3>%s</h3><p>%s</p>'
+    if not v: return briefing_block(slug)
+    return briefing_block(slug) + ('<div class="panel" style="margin-top:22px"><h3>%s</h3><p>%s</p>'
             '<div style="max-width:400px;margin:14px auto 0;border-radius:16px;overflow:hidden;background:#000"><iframe src="%s" title="%s" loading="lazy" allowfullscreen scrolling="no" allow="encrypted-media; picture-in-picture; fullscreen" style="display:block;width:100%%;height:min(720px,150vw);border:0"></iframe></div>'
             '<p style="text-align:center;margin:12px 0 0"><a href="%s" target="_blank" rel="noopener">Watch it on Instagram</a></p></div>') % (esc(v[2]), esc(v[3]), v[0], esc(v[2]), v[1])
 
