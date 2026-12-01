@@ -11,4 +11,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Sign in the automation (own user; skipped when its secrets are not set)
+        env:
+          LVR_BOT_EMAIL: ${{ secrets.LVR_BOT_EMAIL }}
+          LVR_BOT_PASSWORD: ${{ secrets.LVR_BOT_PASSWORD }}
+        run: node .github/db-task/lib/bot-token.js
       - run: bash .github/db-task/task.sh

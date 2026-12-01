@@ -29,7 +29,7 @@ const a=JSON.parse(sub);
 const b=JSON.parse(fs.readFileSync("test-extra-rules.json","utf8"));
 const lraw=fs.readFileSync("dashboard-lock-rules.json","utf8");
 if(!lraw.includes("__OWNER_UID__")){console.error("placeholder missing in dashboard-lock-rules.json");process.exit(3);}
-Object.assign(b,JSON.parse(lraw.split("__OWNER_UID__").join("TESTOWNER")));
+Object.assign(b,JSON.parse(lraw.split("__OWNER_UID__").join("TESTOWNER").split("__BOT_UID__").join("TESTBOT")));
 const kraw=fs.readFileSync("key-rules-owner.json","utf8");
 if(!kraw.includes("__OWNER_UID__")){console.error("placeholder __OWNER_UID__ not found in key-rules-owner.json");process.exit(3);}
 const k=JSON.parse(kraw.split("__OWNER_UID__").join("TESTOWNER").split("__VIEWER_UID__").join("TESTVIEWER").split("__TREASURER_UID__").join("TESTTREASURER"));

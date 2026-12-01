@@ -6,7 +6,7 @@
 # so that ONLY you, signed in as owner, can read or change them. Everyone else, including anyone who finds the database address, is refused.
 # It REFUSES TO RUN (changes nothing) unless: (1) a database backup made in the last 8 days exists in ~/lvr-backups (step 2, backup-setup.sh),
 # (2) the live dashboard already has the sign-in bridge (step 1, deploy-dashboard-sdk-auth.sh), (3) your owner login works, and
-# (4) the live catch-all rule is exactly the one this was tested against. It saves your current rules first, reads the result back, and PUTS
+# (4) the live catch-all rule is exactly the one this was tested against, and (5) the automation login exists (bot-setup.sh; it is allowed through the lock too). It saves your current rules first, reads the result back, and PUTS
 # YOUR OLD RULES BACK AUTOMATICALLY if any check fails. To undo by hand later:  bash undo-dashboard-lock.sh
 # NOT covered on purpose (still open as before, decide later): the friend/helper variants (dashboard_friend, guest10_dm, coeditor_*, lvr_staff_apps, lvr_rewards_friend).
 set +e
@@ -45,6 +45,10 @@ const status = async (url, opts) => { try { return (await fetch(url, opts)).stat
   if (!fs.existsSync(uidFile)) { log('No owner id found. Run owner-setup.sh first - nothing changed.'); return report(); }
   const UID = fs.readFileSync(uidFile, 'utf8').trim();
   if (!/^[A-Za-z0-9]{20,40}$/.test(UID)) { log('The saved owner id looks wrong - nothing changed.'); return report(); }
+  const botFile = path.join(os.homedir(), '.lvr', 'bot-uid');
+  if (!fs.existsSync(botFile)) { log('No automation id found. Run bot-setup.sh first (it makes the login the screenshot automation needs) - nothing changed.'); return report(); }
+  const BOT = fs.readFileSync(botFile, 'utf8').trim();
+  if (!/^[A-Za-z0-9]{20,40}$/.test(BOT) || BOT === UID) { log('The saved automation id looks wrong - nothing changed.'); return report(); }
   const apiKey = await (await fetch(DB + '/ownerAuth/apiKey.json')).json();
   if (!apiKey) { log('The admin sign-in key is not stored yet. Run owner-setup.sh first - nothing changed.'); return report(); }
   // 3) prove the owner login works BEFORE anything is uploaded
@@ -67,7 +71,8 @@ const status = async (url, opts) => { try { return (await fetch(url, opts)).stat
   log('Saved a copy of your current rules on this Mac (~/lvr-rules-backups/LATEST-BEFORE-DASHLOCK.json).');
   let fragText = await (await fetch(FRAG)).text();
   if (fragText.indexOf('__OWNER_UID__') < 0) { log('The lock rules file has no owner placeholder - nothing changed.'); return report(); }
-  fragText = fragText.split('__OWNER_UID__').join(UID);
+  if (fragText.indexOf('__BOT_UID__') < 0) { log('The lock rules file has no automation placeholder - nothing changed.'); return report(); }
+  fragText = fragText.split('__OWNER_UID__').join(UID).split('__BOT_UID__').join(BOT);
   let frag; try { frag = JSON.parse(fragText); } catch (e) { log('Could not read the lock rules file - nothing changed.'); return report(); }
   if (!frag['$rest'] || !frag['$rest']['.read'] || !frag['$rest']['.write']) { log('Lock rules file is missing the catch-all - nothing changed.'); return report(); }
   const merged = JSON.parse(liveText); merged.rules['$rest'] = frag['$rest'];

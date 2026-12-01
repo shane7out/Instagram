@@ -12,9 +12,9 @@ const NS = 'demo-lvr-default-rtdb';
 const BASE = 'http://127.0.0.1:9000';
 const b64u = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 const jwt = uid => b64u({ alg: 'none', typ: 'JWT' }) + '.' + b64u({ uid: uid, user_id: uid, sub: uid, iat: Math.floor(Date.now() / 1000) }) + '.';
-const OWNER_JWT = jwt('TESTOWNER'), OTHER_JWT = jwt('SOMEONE-ELSE');
+const OWNER_JWT = jwt('TESTOWNER'), OTHER_JWT = jwt('SOMEONE-ELSE'), BOT_JWT = jwt('TESTBOT');
 async function call(who, method, p, body) {
-  const auth = who === 'owner' ? '&auth=' + OWNER_JWT : who === 'other' ? '&auth=' + OTHER_JWT : '';
+  const auth = who === 'owner' ? '&auth=' + OWNER_JWT : who === 'bot' ? '&auth=' + BOT_JWT : who === 'other' ? '&auth=' + OTHER_JWT : '';
   const r = await fetch(`${BASE}${p}.json?ns=${NS}${auth}`, {
     method, headers: Object.assign({ 'Content-Type': 'application/json' }, who === 'admin' ? { Authorization: 'Bearer owner' } : {}),
     body: body === undefined ? undefined : JSON.stringify(body) });
@@ -44,12 +44,16 @@ const t = async (name, who, method, p, body, allow) => check('[' + who + '] ' + 
     await t('write ' + n, 'owner', 'PUT', '/' + n + '/new1', { name: 'Real Cafe' }, true);
     await t('update ' + n, 'owner', 'PATCH', '/' + n + '/seed', { name: 'Seed Cafe 2' }, true);
     await t('delete row ' + n, 'owner', 'DELETE', '/' + n + '/new1', undefined, true);
+    // the screenshot automation signs in as its own user and may add and read rows (add-only use); it is not a stranger
+    await t('read ' + n, 'bot', 'GET', '/' + n, undefined, true);
+    await t('write ' + n, 'bot', 'PUT', '/' + n + '/bot1', { name: 'Bot Added Cafe' }, true);
   }
   // the old data-loss guards still apply to the owner
   await call('admin', 'PUT', '/dashboard', { customrecords: { a: 1 }, other: { b: 2 } });
   await t('owner cannot wipe a whole top-level node', 'owner', 'DELETE', '/dashboard', undefined, false);
   await t('owner cannot replace a node and drop customrecords', 'owner', 'PUT', '/dashboard', { other: { b: 3 } }, false);
   await t('owner can replace a node that keeps customrecords', 'owner', 'PUT', '/dashboard', { customrecords: { a: 2 }, other: { b: 3 } }, true);
+  await t('automation cannot wipe a whole top-level node either', 'bot', 'DELETE', '/dashboard', undefined, false);
 
   // NOT covered by the lock: behaves as before (open) - listed on purpose so a later change is a conscious one
   const OPEN = ['dashboard_cc', 'dashboard_friend', 'dashboard_advertisers_friend', 'dashboard_advertisers_friend_backup', 'guest10_dm', 'coeditor_dm', 'coeditor_infl_dm',
