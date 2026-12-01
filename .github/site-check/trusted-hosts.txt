@@ -15,7 +15,6 @@ www.google-analytics.com                   # Google Analytics (off)
 *.analytics.google.com                     # Google Analytics (off)
 formspree.io                               # form handler (not configured yet)
 formsubmit.co                              # lead alert copy by email
-api.allorigins.win                         # TRUST RISK: free public proxy used by the free website audit; replace with our own when a server exists
 ipwho.is                                   # visitor place lookup (visitor report)
 ipapi.co                                   # backup place lookup (visitor report)
 www.instagram.com                          # one embedded reel on two demo pages, chosen by Shane

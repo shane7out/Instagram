@@ -13,7 +13,7 @@ CSP = ("default-src 'self'; "
        "img-src 'self' data: blob: https:; "
        "media-src 'self' data: blob:; "
        "connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://ipapi.co https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com "
-       "https://api.allorigins.win https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; "
+       "https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; "
        "frame-src 'self' https://www.google.com; "
        "worker-src 'self' blob:; "
        "object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io")

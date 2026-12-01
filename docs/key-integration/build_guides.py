@@ -1121,6 +1121,60 @@ GUIDES['G16'] = G16
 
 # ================= Guide 17: security briefing from a video (patches as a map for hackers) =================
 # CREDIT: the person who made the source video. Fill this in with the creator's real name/handle and a link to their original post.
+TRANSCRIPT = [
+[
+"0:00",
+"Starting January 1st, 2027, the people […] find holes in software […] waiting 90 days to tell the world about it."
+],
+[
+"0:10",
+"Anthropic just made a major announcement. For high and critical bugs Claude AI finds in other people's software, the disclosure window drops from 90 days to 30 days for all reports made on or after January 1st, 2027."
+],
+[
+"0:26",
+"I'm not mad about […] not even a little bit. Faster disclosure is exactly how holes get fixed in the real […]. But it does change the math."
+],
+[
+"0:35",
+"[…] way you do patching, because […] the other side of the coin."
+],
+[
+"0:40",
+"Google's threat intelligence team just reported that attackers are using an AI framework […] reads the changes in a security patch, finds the hole that it just fixed, and writes […] exploit and runs it with no […] in the […]."
+],
+[
+"0:55",
+"So think about what a patch […] now. It's a map for hackers. The moment it's public, that machine can read it instantly."
+],
+[
+"1:04",
+"Just last week, Microsoft said one AI attack framework can go from first look to full privileged access in a matter of minutes. That's right, minutes."
+],
+[
+"1:15",
+"The time between a fix going public and you installing that patch […] used to be measured […] like, weeks. Nobody even noticed. Now it's measured in milliseconds against a machine that never sleeps."
+],
+[
+"1:30",
+"And here's what makes that hard. Earlier this […] a popular agent framework from one of the biggest software companies on Earth shipped two poisoned versions to the public package registry. Researchers found a credential stealer inside. They were both pulled the exact same day."
+],
+[
+"1:48",
+"So the newest version […] the fix, but it can also be the attack."
+],
+[
+"1:54",
+"Most businesses I talk to have a hard time answering these three questions to figure it out. What are we running? How old is […]? And who's responsible for updating that patch? If you cannot answer those, you do […] a patching process. You have a hope and a […]."
+],
+[
+"2:10",
+"Vibe coders, this is all you. Your app pulled in hundreds of packages you never […]. Every one of them is on somebody else's patch clock."
+],
+[
+"2:20",
+"So your TTP, time to patch, is a business KPI number now, and it never was before. So you need to know it before those machines do […] in your system."
+]
+]
 VIDEO_CREDIT = dict(name='Matt Murphy', handle='@mattmurphyai', url='https://www.instagram.com/mattmurphyai/')
 def _credit_html():
     c = VIDEO_CREDIT
@@ -1149,6 +1203,7 @@ def _patch_g17(ldg):
                 "description": "A two-and-a-half-minute video by Matt Murphy (@mattmurphyai) on Anthropic's shorter disclosure window, AI that turns security patches into exploits, a poisoned agent package, and why time to patch is now a business number. Shared with his permission.",
                 "thumbnailUrl": BASE + "video/ai-and-patching-matt-murphy-poster.jpg", "contentUrl": BASE + "video/ai-and-patching-matt-murphy.mp4",
                 "uploadDate": "2026-12-01", "duration": "PT2M32S", "inLanguage": "en", "isAccessibleForFree": True,
+                "transcript": " ".join(x for _, x in TRANSCRIPT).replace("[…]", "..."),
                 "creator": {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url'], "sameAs": [c['url']], "image": BASE + 'img/creators/mattmurphyai-photo.jpg'},
                 "author": {"@type": "Person", "name": c['name'], "url": c['url']}})
     ldg.append({"@type": "AudioObject", "name": "Patches are now a map for hackers (audio of the video by Matt Murphy)",
@@ -1189,6 +1244,11 @@ G17['css'] = """
   .listen button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 8px;border-radius:999px;border:1px solid #e0b24a;background:#0b1520;color:#fff;font:700 16px/1 inherit;cursor:pointer}
   .listen button .ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#e0b24a;color:#04121f;font-size:14px}
   .listen button:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+  .trans{margin:6px 0 26px;border:1px solid var(--line,#2a3b4d);border-radius:14px;padding:4px 16px;background:var(--card)}
+  .trans summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;color:var(--ink)}
+  .trans .trnote{font-size:14px;color:var(--ink-dim);margin:0 0 12px}
+  .trans p{margin:0 0 12px}
+  .trans .t{display:inline-block;min-width:44px;font-weight:700;color:#e0b24a;font-variant-numeric:tabular-nums}
   .listen .lt{font-size:14px;color:var(--ink-dim)}
   .vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#05080c;border:1px solid #e0b24a;border-radius:18px}
   .vid figcaption{margin-top:12px;font-size:15px;line-height:1.55;color:var(--ink-dim);text-align:center}
@@ -1233,6 +1293,10 @@ if(v)v.addEventListener("play",function(){{if(!a.paused)a.pause()}})}})();</scri
 <li><span class="t">1:50</span><b>Three questions.</b> What are we running? How old is it? Who is responsible for updating it? If you cannot answer those, you have a hope, not a patching process.</li>
 <li><span class="t">2:10</span><b>For people who build with AI coding tools.</b> Your app pulls in hundreds of packages you never chose, and every one of them is on somebody else&rsquo;s patch clock. Time to patch is now a business KPI.</li>
 </ol>
+<details class="trans"><summary>Read the transcript</summary>
+<p class="trnote">Made from the words on screen as Matt speaks. The captions skip a few words, so this is not word for word; gaps are marked [&hellip;]. The video above is the original.</p>
+{''.join('<p><span class="t">%s</span> %s</p>' % (t, esc(x).replace('[…]', '[&hellip;]')) for t, x in TRANSCRIPT)}
+</details>
 
 <h2>Fact check</h2>
 <div class="facts">
