@@ -1145,6 +1145,12 @@ def _patch_g17(ldg):
                                 "https://aikido.dev/blog/two-malicious-agent-framework-releases-hit-pypi-in-33-minutes"]
             node['mentions'] = [{"@type": "Organization", "name": "Anthropic"}, {"@type": "Organization", "name": "Google Threat Intelligence Group"}, {"@type": "Organization", "name": "Microsoft"},
                                 {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url']}]
+    ldg.append({"@type": "VideoObject", "name": "Patches are now a map for hackers (video by Matt Murphy)",
+                "description": "A two-and-a-half-minute video by Matt Murphy (@mattmurphyai) on Anthropic's shorter disclosure window, AI that turns security patches into exploits, a poisoned agent package, and why time to patch is now a business number. Shared with his permission.",
+                "thumbnailUrl": BASE + "video/ai-and-patching-matt-murphy-poster.jpg", "contentUrl": BASE + "video/ai-and-patching-matt-murphy.mp4",
+                "uploadDate": "2026-12-01", "duration": "PT2M32S", "inLanguage": "en", "isAccessibleForFree": True,
+                "creator": {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url'], "sameAs": [c['url']], "image": BASE + 'img/creators/mattmurphyai.png'},
+                "author": {"@type": "Person", "name": c['name'], "url": c['url']}})
 
 G17['css'] = """
   .cc{position:relative;border:1px solid #e0b24a;border-radius:20px;padding:22px 22px 20px;margin:8px 0 26px;background:linear-gradient(180deg,rgba(224,178,74,.12),rgba(224,178,74,.03)),var(--card);box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
@@ -1168,6 +1174,10 @@ G17['css'] = """
   .fact h3{margin:0 0 6px;font-size:19px;line-height:1.3}
   .pill{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:3px 11px;border-radius:999px;margin:0 0 8px}
   .pill.ok{background:#c9f2dd;color:#0a3a28}.pill.ctx{background:#ffe7b3;color:#5a3b00}
+  .vid{margin:8px auto 30px;max-width:400px}
+  .vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#05080c;border:1px solid #e0b24a;border-radius:18px}
+  .vid figcaption{margin-top:12px;font-size:15px;line-height:1.55;color:var(--ink-dim);text-align:center}
+  .vid figcaption a{color:var(--key-light)}
   .thanks{margin-top:26px;padding:16px 18px;border:1px dashed var(--line);border-radius:14px;font-size:15px;color:var(--ink-dim)}
   .thanks p{font-size:15px;margin:0;color:var(--ink-dim)}
 """
@@ -1186,6 +1196,10 @@ G17['body'] = f"""<article class="wrap guide">
 <p>He made the short video that explained all of this in two and a half minutes. We built this page around his idea, checked the facts, and added steps for small businesses. Go and follow him: his videos are worth your time.</p>
 <p style="margin:0"><a class="btn btn-primary" href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener">Follow {esc(VIDEO_CREDIT['handle'])} on Instagram</a></p></div>
 <div class="tldr"><b>Short answer:</b> bug fixes are being published faster, and attackers are using AI to turn a published fix into an attack. That makes <b>how quickly you install updates</b> a business number, not just a technical one. This briefing started with a short video by {_credit_html()}. We watched the whole thing and checked each claim against the reports.</div>
+<h2>Watch the video</h2>
+<figure class="vid"><video controls playsinline preload="none" poster="../video/ai-and-patching-matt-murphy-poster.jpg" aria-label="Video by Matt Murphy: patches are now a map for hackers">
+<source src="../video/ai-and-patching-matt-murphy.mp4" type="video/mp4">Your browser cannot play this video. You can watch it on <a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener">{esc(VIDEO_CREDIT['handle'])}'s Instagram</a>.</video>
+<figcaption>Video by {_credit_html()}, shared here with his permission. The words appear on screen as he speaks. About 2 minutes 32 seconds. <a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener">More from him on Instagram</a>.</figcaption></figure>
 <blockquote class="pull">&ldquo;It&rsquo;s a map for hackers.&rdquo;<cite>On what a published security patch has become. Matt Murphy, in the video</cite></blockquote>
 
 <h2>What the video says</h2>
