@@ -72,23 +72,23 @@ VIDEOS = {
 }
 # Latest briefing card on the security services (the video briefing page, credit first). slug -> shown on that service page.
 BRIEFING_SLUGS = ('cybersecurity', 'security-technology')
-def briefing_block(slug):
+def briefing_block(slug, margin='margin-top:22px'):
     if slug not in BRIEFING_SLUGS: return ''
-    return ('<div class="panel" style="margin-top:22px"><h3>Latest security briefing</h3>'
-            '<div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">'
-            '<a href="../../guides/ai-and-patching-why-fast-updates-matter.html" style="flex:none;display:block;line-height:0" aria-label="Open the briefing: patches are now a map for hackers">'
-            '<img src="../../video/ai-and-patching-matt-murphy-poster.jpg" alt="Matt Murphy in his video about security patches" width="140" height="249" loading="lazy" style="width:140px;height:249px;object-fit:cover;border-radius:14px;border:1px solid var(--key-blue,#00a8e1)"></a>'
-            '<div style="flex:1 1 240px;min-width:0"><p style="margin:0 0 6px"><b>Patches are now a map for hackers</b></p>'
-            '<p style="margin:0 0 10px">Four security headlines and what they mean for a small business: why installing updates quickly is now a number to watch. Short video, a listen-only option, a fact check and plain steps.</p>'
-            '<p style="margin:0 0 12px;font-size:14px">Based on a video by <a href="https://www.instagram.com/mattmurphyai/" target="_blank" rel="noopener">Matt Murphy (@mattmurphyai)</a>.</p>'
-            '<a class="btn btn-primary" href="../../guides/ai-and-patching-why-fast-updates-matter.html">Watch or listen</a></div></div></div>')
+    return ('<div class="panel" style="%s"><h3>Watch: Patches are now a map for hackers</h3>'
+            '<p>Four security headlines and what they mean for a small business. Based on a video by <a href="https://www.instagram.com/mattmurphyai/" target="_blank" rel="noopener">Matt Murphy (@mattmurphyai)</a>, shared with his permission.</p>'
+            '<div style="max-width:400px;margin:14px auto 0"><video controls playsinline preload="none" poster="../../video/ai-and-patching-matt-murphy-poster.jpg" aria-label="Video by Matt Murphy: patches are now a map for hackers" '
+            'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
+            '<source src="../../video/ai-and-patching-matt-murphy.mp4" type="video/mp4">Your browser cannot play this video.</video></div>'
+            '<p style="text-align:center;margin:12px 0 0"><a class="btn btn-primary" href="../../guides/ai-and-patching-why-fast-updates-matter.html">Read the full briefing, listen, or see the fact check</a></p></div>') % margin
 
 def video_block(slug):
     v = VIDEOS.get(slug)
     if not v: return briefing_block(slug)
-    return briefing_block(slug) + ('<div class="panel" style="margin-top:22px"><h3>%s</h3><p>%s</p>'
+    reel = ('<div class="panel" style="margin-top:0"><h3>%s</h3><p>%s</p>'
             '<div style="max-width:400px;margin:14px auto 0;border-radius:16px;overflow:hidden;background:#000"><iframe src="%s" title="%s" loading="lazy" allowfullscreen scrolling="no" allow="encrypted-media; picture-in-picture; fullscreen" style="display:block;width:100%%;height:min(720px,150vw);border:0"></iframe></div>'
             '<p style="text-align:center;margin:12px 0 0"><a href="%s" target="_blank" rel="noopener">Watch it on Instagram</a></p></div>') % (esc(v[2]), esc(v[3]), v[0], esc(v[2]), v[1])
+    if slug not in BRIEFING_SLUGS: return reel.replace('margin-top:0', 'margin-top:22px', 1)
+    return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%%,340px),1fr));gap:22px;margin-top:22px;align-items:start">%s%s</div>' % (reel, briefing_block(slug, 'margin-top:0'))
 
 def page(i, s):
     slug, num, title, tag, widget, head, how, bullets = s
