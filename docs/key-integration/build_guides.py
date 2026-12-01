@@ -1120,7 +1120,7 @@ GUIDES['G16'] = G16
 
 # ================= Guide 17: security briefing from a video (patches as a map for hackers) =================
 # CREDIT: the person who made the source video. Fill this in with the creator's real name/handle and a link to their original post.
-VIDEO_CREDIT = dict(name='CREDIT_PENDING', handle='', url='')
+VIDEO_CREDIT = dict(name='Matt Murphy', handle='@mattmurphyai', url='https://www.instagram.com/mattmurphyai/')
 def _credit_html():
     c = VIDEO_CREDIT
     if c['url']:
