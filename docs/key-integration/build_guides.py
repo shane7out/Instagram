@@ -1155,7 +1155,8 @@ def _patch_g17(ldg):
 G17['css'] = """
   .cc{position:relative;border:1px solid #e0b24a;border-radius:20px;padding:22px 22px 20px;margin:8px 0 26px;background:linear-gradient(180deg,rgba(224,178,74,.12),rgba(224,178,74,.03)),var(--card);box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
   .cc .who{display:flex;gap:16px;align-items:center;margin:0 0 12px}
-  .cc img{border-radius:50%;display:block;border:2px solid #e0b24a;flex:none}
+  .cc .who>a,.pcard .row>a{flex:none;display:block;line-height:0}
+  .cc img,.pcard img{border-radius:50%;display:block;border:2px solid #e0b24a;flex:none;max-width:none;object-fit:cover;aspect-ratio:1/1}
   .cc .eyebrow{margin:0 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
   .cc .name{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,4.2vw,30px);line-height:1.25;font-weight:700;color:var(--ink)}
   .cc .name a{color:inherit}
@@ -1254,7 +1255,7 @@ G17['body'] = f"""<article class="wrap guide">
 <p>We help businesses answer the three questions: take the inventory, check access and permissions, and set up a plain patching routine with a person approving changes. Our <a href="../key-platform/demos/cybersecurity.html">agentic security service</a> shows how that can work, and our guide to <a href="white-hat-gray-hat-black-hat-explained.html">white, gray and black hat hackers</a> explains who to trust with access. Everything is done with your permission, inside the access you grant, with your accounts in your name.</p>
 
 <h2>About the creator</h2>
-<div class="tldr" style="border-color:#e0b24a;margin-bottom:18px"><div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener" aria-label="Open {esc(VIDEO_CREDIT['handle'])} on Instagram"><img src="../img/creators/mattmurphyai.png" alt="Matt Murphy's Instagram profile picture" width="96" height="96" loading="lazy" style="border-radius:50%;display:block"></a>
+<div class="tldr pcard" style="border-color:#e0b24a;margin-bottom:18px"><div class="row" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener" aria-label="Open {esc(VIDEO_CREDIT['handle'])} on Instagram"><img src="../img/creators/mattmurphyai.png" alt="Matt Murphy's Instagram profile picture" width="96" height="96" loading="lazy" style="border-radius:50%;display:block"></a>
 <div style="flex:1 1 220px;min-width:0"><p style="margin:0;font-size:22px;line-height:1.3"><b>Matt Murphy</b></p>
 <p style="margin:0 0 8px"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener">{esc(VIDEO_CREDIT['handle'])}</a> on Instagram</p>
 <p style="margin:0 0 4px">Entrepreneur &middot; CEO of The Faction Group &middot; Author of &ldquo;Not Murphy&rsquo;s Law&rdquo;</p>
