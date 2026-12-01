@@ -1151,6 +1151,11 @@ def _patch_g17(ldg):
                 "uploadDate": "2026-12-01", "duration": "PT2M32S", "inLanguage": "en", "isAccessibleForFree": True,
                 "creator": {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url'], "sameAs": [c['url']], "image": BASE + 'img/creators/mattmurphyai-photo.jpg'},
                 "author": {"@type": "Person", "name": c['name'], "url": c['url']}})
+    ldg.append({"@type": "AudioObject", "name": "Patches are now a map for hackers (audio of the video by Matt Murphy)",
+                "description": "The audio track of the same two-and-a-half-minute video by Matt Murphy (@mattmurphyai), for listening without watching. Shared with his permission.",
+                "contentUrl": BASE + "video/ai-and-patching-matt-murphy-audio.m4a", "encodingFormat": "audio/mp4", "uploadDate": "2026-12-01", "duration": "PT2M32S",
+                "inLanguage": "en", "isAccessibleForFree": True,
+                "creator": {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url']}})
 
 G17['css'] = """
   .cc{position:relative;border:1px solid #e0b24a;border-radius:20px;padding:22px 22px 20px;margin:8px 0 26px;background:linear-gradient(180deg,rgba(224,178,74,.12),rgba(224,178,74,.03)),var(--card);box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
