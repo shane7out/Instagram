@@ -1124,7 +1124,7 @@ VIDEO_CREDIT = dict(name='Matt Murphy', handle='@mattmurphyai', url='https://www
 def _credit_html():
     c = VIDEO_CREDIT
     if c['url']:
-        return '<a href="%s" rel="noopener">%s</a>' % (esc(c['url']), esc(c['name'] + (' (' + c['handle'] + ')' if c['handle'] else '')))
+        return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(c['url']), esc(c['name'] + (' (' + c['handle'] + ')' if c['handle'] else '')))
     return esc(c['name'])
 G17 = dict(slug='ai-and-patching-why-fast-updates-matter', date='2026-12-01',
   title='AI and Patching: Why Fast Updates Matter Now | Key Technologies.si',
@@ -1137,7 +1137,7 @@ def _patch_g17(ldg):
     for node in ldg:
         if node.get('@type') == 'Article':
             node['isBasedOn'] = {"@type": "CreativeWork", "name": "Short video on faster vulnerability disclosure, AI-built exploits and poisoned packages",
-                                 "creator": {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url'], "sameAs": [c['url']]}, "url": c['url']}
+                                 "creator": {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url'], "sameAs": [c['url']], "image": BASE + 'img/creators/mattmurphyai.png', "jobTitle": "CEO, The Faction Group"}, "url": c['url']}
             node['citation'] = ["https://www.anthropic.com/news/coordinated-vulnerability-disclosure-timelines",
                                 "https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access",
                                 "https://infosecurity-magazine.com/news/microsoft-ai-attack-time-minutes",
@@ -1155,10 +1155,10 @@ G17['body'] = f"""<article class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','index.html'),('AI and patching','')])}
 <h1>{esc(G17['h1'])}</h1>
 <p class="byline">Key Technologies &middot; Published December 1, 2026 &middot; Based on a video by {_credit_html()}</p>
-<div class="tldr" style="border-color:#e0b24a"><p style="margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Credit where it is due</p>
-<p style="margin:0 0 8px;font-size:21px;line-height:1.4"><b>This briefing exists because of {_credit_html()}.</b></p>
+<div class="tldr" style="border-color:#e0b24a"><div style="display:flex;gap:14px;align-items:center;margin:0 0 10px"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener" aria-label="Open {esc(VIDEO_CREDIT['handle'])} on Instagram"><img src="../img/creators/mattmurphyai.png" alt="Matt Murphy's Instagram profile picture" width="72" height="72" style="border-radius:50%;display:block"></a><div><p style="margin:0 0 4px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Credit where it is due</p>
+<p style="margin:0;font-size:21px;line-height:1.4"><b>This briefing exists because of {_credit_html()}.</b></p></div></div>
 <p style="margin:0 0 10px">He made the short video that explained all of this in two and a half minutes. We built this page around his idea, checked the facts, and added steps for small businesses. Go and follow him: his videos are worth your time.</p>
-<p style="margin:0"><a class="btn btn-primary" style="color:#04121f;text-decoration:none;font-weight:700;display:inline-block" href="{esc(VIDEO_CREDIT['url'])}" rel="noopener">Follow {esc(VIDEO_CREDIT['handle'])} on Instagram</a></p></div>
+<p style="margin:0"><a class="btn btn-primary" style="color:#04121f;text-decoration:none;font-weight:700;display:inline-block" href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener">Follow {esc(VIDEO_CREDIT['handle'])} on Instagram</a></p></div>
 <div class="tldr"><b>Short answer:</b> bug fixes are being published faster, and attackers are using AI to turn a published fix into an attack. That makes <b>how quickly you install updates</b> a business number, not just a technical one. This briefing started with a short video by {_credit_html()}. We watched the whole thing and checked each claim against the reports.</div>
 
 <h2>What the video says</h2>
@@ -1207,7 +1207,13 @@ G17['body'] = f"""<article class="wrap guide">
 <p>We help businesses answer the three questions: take the inventory, check access and permissions, and set up a plain patching routine with a person approving changes. Our <a href="../key-platform/demos/cybersecurity.html">agentic security service</a> shows how that can work, and our guide to <a href="white-hat-gray-hat-black-hat-explained.html">white, gray and black hat hackers</a> explains who to trust with access. Everything is done with your permission, inside the access you grant, with your accounts in your name.</p>
 
 <h2>About the creator</h2>
-<p>{_credit_html()} is an entrepreneur, the CEO of The Faction Group, and the author of the book &ldquo;Not Murphy&rsquo;s Law,&rdquo; according to his public Instagram profile. He shares short videos about AI and business. The video behind this page is his idea and his work. We are not affiliated with him; we are fans of a clear explanation. Find him at <a href="{esc(VIDEO_CREDIT['url'])}" rel="noopener">{esc(VIDEO_CREDIT['handle'])} on Instagram</a>.</p>
+<div class="tldr" style="border-color:#e0b24a;margin-bottom:18px"><div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener" aria-label="Open {esc(VIDEO_CREDIT['handle'])} on Instagram"><img src="../img/creators/mattmurphyai.png" alt="Matt Murphy's Instagram profile picture" width="96" height="96" loading="lazy" style="border-radius:50%;display:block"></a>
+<div style="flex:1 1 220px;min-width:0"><p style="margin:0;font-size:22px;line-height:1.3"><b>Matt Murphy</b></p>
+<p style="margin:0 0 8px"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener">{esc(VIDEO_CREDIT['handle'])}</a> on Instagram</p>
+<p style="margin:0 0 4px">Entrepreneur &middot; CEO of The Faction Group &middot; Author of &ldquo;Not Murphy&rsquo;s Law&rdquo;</p>
+<p style="margin:0 0 10px;font-size:15px">As of December 1, 2026 his profile shows 425 posts, 48.9K followers and 111 following. His link in bio goes to <a href="https://the-faction.mn.co" target="_blank" rel="noopener">the-faction.mn.co</a>.</p>
+<p style="margin:0"><a class="btn btn-primary" style="color:#04121f;text-decoration:none;font-weight:700;display:inline-block" href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener">Open {esc(VIDEO_CREDIT['handle'])} on Instagram</a></p></div></div></div>
+<p>This is from his public Instagram profile. He shares short videos about AI and business, and the video behind this page is his idea and his work. We are not affiliated with him; we are fans of a clear explanation. The picture is his profile image, shown to point you to his account.</p>
 
 <h2>Sources</h2>
 <ul>
