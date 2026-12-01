@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://ipapi.co https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://api.allorigins.win https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1--><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI and Patching: Why Fast Updates Matter Now | Key Technologies.si</title><meta name="description" content="Faster bug disclosure, AI that turns patches into exploits, and a poisoned agent package: what happened, what is confirmed, and three questions every business should answer."><meta name="theme-color" content="#0f171e">
+<link rel="icon" href="../apple-touch-icon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/lato.css">
+<link rel="stylesheet" href="../key-platform/site-base.css">
+<link rel="canonical" href="https://keytechnologies.si/guides/ai-and-patching-why-fast-updates-matter.html">
+<meta property="og:type" content="article"><meta property="og:title" content="AI and Patching: Why Fast Updates Matter Now | Key Technologies.si"><meta property="og:description" content="Faster bug disclosure, AI that turns patches into exploits, and a poisoned agent package: what happened, what is confirmed, and three questions every business should answer."><meta property="og:url" content="https://keytechnologies.si/guides/ai-and-patching-why-fast-updates-matter.html"><meta property="og:image" content="https://keytechnologies.si/og-image-2.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Patches are now a map for hackers: what four security headlines mean for a small business", "description": "Faster bug disclosure, AI that turns patches into exploits, and a poisoned agent package: what happened, what is confirmed, and three questions every business should answer.", "mainEntityOfPage": "https://keytechnologies.si/guides/ai-and-patching-why-fast-updates-matter.html", "url": "https://keytechnologies.si/guides/ai-and-patching-why-fast-updates-matter.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "image": "https://keytechnologies.si/og-image-2.png", "author": {"@type": "Organization", "name": "Key Technologies", "url": "https://keytechnologies.si/"}, "publisher": {"@type": "Organization", "name": "Key Technologies", "url": "https://keytechnologies.si/", "logo": {"@type": "ImageObject", "url": "https://keytechnologies.si/icon-512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://keytechnologies.si/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://keytechnologies.si/guides/"}, {"@type": "ListItem", "position": 3, "name": "Patches are now a map for hackers", "item": "https://keytechnologies.si/guides/ai-and-patching-why-fast-updates-matter.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does time to patch mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is how long it takes your business to install a fix after the fix is released. It used to be a technical detail. When attackers can read a fix and build an attack from it quickly, it becomes a number a business owner should know."}}, {"@type": "Question", "name": "Does faster bug disclosure make me less safe?", "acceptedAnswer": {"@type": "Answer", "text": "In general, no. Faster disclosure gets fixes to people sooner. The catch is that a public fix also shows attackers where the hole was, so installing the fix quickly matters more than it used to."}}, {"@type": "Question", "name": "Should I stop updating packages and apps?", "acceptedAnswer": {"@type": "Answer", "text": "No. Security fixes still need to go in quickly. The lesson from the poisoned package is to know where your updates come from, pin the versions you use, and review a brand-new release before it reaches your live system."}}, {"@type": "Question", "name": "I built my app with an AI coding tool. Does this apply to me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. An app built that way usually pulls in many packages you never chose, and every one of them has its own update clock. It helps to keep a list of what your app depends on and to name who updates it."}}, {"@type": "Question", "name": "Is everything in the video accurate?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly. We checked each claim against the published reports. Three are confirmed, and one needs context: the Microsoft figure depends on which case you look at. The details are in the fact check below."}}]}]}</script>
+<style>
+  .guide{max-width:760px;margin:0 auto;padding-top:34px;padding-bottom:64px;}
+  .crumbs{font-size:14px;color:var(--ink-dim);margin-bottom:18px;}
+  .crumbs a{color:var(--key-light);text-decoration:underline;text-underline-offset:3px;}
+  .guide h1{font-size:clamp(30px,5vw,44px);line-height:1.12;font-weight:900;margin-bottom:12px;}
+  .byline{font-size:14px;color:var(--ink-dim);margin-bottom:24px;}
+  .tldr{background:var(--card);border:1px solid var(--key-blue);border-radius:14px;padding:18px 20px;margin:0 0 28px;font-size:17px;line-height:1.6;color:var(--ink);}
+  .tldr b{color:#fff;}
+  .glossary dt{margin-top:18px;font-size:18px;color:#fff;} .glossary dd{margin:4px 0 0;color:var(--ink-dim);line-height:1.6;}
+  .guide h2{font-size:clamp(23px,3.4vw,29px);margin:38px 0 10px;line-height:1.2;}
+  .guide h3{font-size:19px;margin:22px 0 6px;}
+  .guide p,.guide li{font-size:17px;line-height:1.7;color:var(--ink);}
+  .guide p{margin:0 0 14px;color:#dbe4ee;}
+  .guide ul,.guide ol{margin:0 0 16px;padding-left:22px;display:grid;gap:8px;}
+  .guide a{color:var(--key-light);text-decoration:underline;text-underline-offset:3px;}
+  .note{font-size:15px;color:var(--ink-dim);border-left:3px solid var(--line);padding-left:14px;margin:18px 0;}
+  .msg{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.6;color:#dbe4ee;margin:0 0 16px;}
+  .guide-cta{margin-top:40px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card);}
+  .guide-cta h2{margin:0 0 8px;font-size:24px;} .guide-cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+  .guide-cta a.btn{text-decoration:none;color:inherit;} .guide-cta a.btn-primary{color:#0f171e;}
+  .more{display:grid;gap:12px;margin-top:14px;}
+  .more a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);}
+  .more a b{display:block;font-size:17px;margin-bottom:3px;} .more a span{font-size:15px;color:var(--ink-dim);}
+  .more a:hover{border-color:var(--key-light);}
+  .src li{font-size:15px;word-break:break-word;}
+</style>
+<style id="nosway">html{overscroll-behavior-x:none}body{touch-action:pan-y pinch-zoom}</style></head>
+<body>
+<header>
+  <div class="wrap nav-row">
+    <a class="logo" href="../index.html" aria-label="Key Technologies.si — home">
+      <svg width="37" height="16" viewBox="0 4 116 50" aria-hidden="true"><defs><linearGradient id="kg1" x1="0" y1="5" x2="0" y2="53" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF3AE"/><stop offset=".22" stop-color="#F9D75C"/><stop offset=".48" stop-color="#E8B02C"/><stop offset=".56" stop-color="#BE8218"/><stop offset=".68" stop-color="#EFC443"/><stop offset=".88" stop-color="#FBE48A"/><stop offset="1" stop-color="#C99220"/></linearGradient></defs><g fill="none" stroke="url(#kg1)"><circle cx="24" cy="30" r="19" stroke-width="8"/><circle cx="24" cy="30" r="8.5" stroke-width="3"/></g><g fill="url(#kg1)"><rect x="42" y="26.5" width="72" height="7" rx="1"/><rect x="45" y="21" width="6" height="18" rx="2"/><rect x="55" y="23" width="5" height="14" rx="2"/><path d="M90,33H98V45H90ZM102,33H114V51H102Z"/></g><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M9,20A17,17 0 0 1 24,12" stroke-width="3" stroke-opacity=".9"/><path d="M46,28H112" stroke-width="1.6" stroke-opacity=".9"/><path d="M104,35V49" stroke-width="1.4" stroke-opacity=".8"/></g></svg>
+      <span class="logo-word">KEY TECHNOLOGIES<span class="logo-si">.SI</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="../index.html#audit">Free Website Audit</a></li>
+        <li><a href="../key-platform/index.html#library">Demos</a></li>
+        <li><a href="index.html">Guides</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../book.html">Book a Call</a>
+      <a class="home-btn" href="../index.html" aria-label="Home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Home</span></a>
+      <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mm-account" id="mmAccount" href="../rewards.html"><span>Log in</span><small>Key Rewards member</small></a>
+  <div class="mm-cta-row">
+    <a class="btn btn-primary" href="../book.html">Book a Call</a>
+    <a class="btn btn-ghost" href="../index.html#audit">Free Website Audit</a>
+  </div>
+  <p class="mm-group-label">Explore</p>
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../index.html#about">About Shane</a></li>
+    <li><a href="../key-platform/index.html#library">Demos</a></li>
+    <li><a href="index.html">Guides</a></li>
+    <li><a href="../languages.html">Languages</a></li>
+    <li><a href="../index.html#services">Services</a></li>
+    <li><a href="../index.html#industries">Industries</a></li>
+    <li><a href="../index.html#solutions">Solutions</a></li>
+    <li><a href="../index.html#method">How It Works</a></li>
+    <li><a href="../index.html#results">Results</a></li>
+  </ul>
+  <p class="mm-group-label">Company</p>
+  <ul>
+    <li><a href="../index.html#locations">Locations</a></li>
+    <li><a href="../index.html#faq">FAQ</a></li>
+    <li><a href="../rewards.html">Key Rewards</a></li>
+  </ul>
+  <a class="btn btn-primary" style="width:100%" href="../index.html#lead-short">Get My Free Review</a>
+</div>
+<main id="main">
+<article class="wrap guide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="index.html">Guides</a> &rsaquo; <span>AI and patching</span></nav>
+<h1>Patches are now a map for hackers: what four security headlines mean for a small business</h1>
+<p class="byline">Key Technologies &middot; Published December 1, 2026</p>
+<div class="tldr"><b>Short answer:</b> bug fixes are being published faster, and attackers are using AI to turn a published fix into an attack. That makes <b>how quickly you install updates</b> a business number, not just a technical one. This briefing started with a short video by CREDIT_PENDING. We watched the whole thing and checked each claim against the reports.</div>
+
+<h2>What the video says</h2>
+<p>The video runs about two and a half minutes. In order, it covers:</p>
+<ol>
+<li><b>The announcement (start).</b> Anthropic is shortening the time between finding a serious bug in other people&rsquo;s software and telling the world, from 90 days to 30 days, for reports made on or after January 1, 2027.</li>
+<li><b>The other side of the coin (about 0:40).</b> Google&rsquo;s threat intelligence team reported that attackers are using an AI framework that reads a security patch, works out the hole it fixed, and writes and runs an exploit. The speaker&rsquo;s point: a patch is now a map for hackers.</li>
+<li><b>Speed (about 1:05).</b> Microsoft reported an AI attack framework going from first look to privileged access in minutes. The time between a fix going public and you installing it used to be measured in weeks. Now it is measured against a machine that never sleeps.</li>
+<li><b>The poisoned package (about 1:30).</b> A popular agent framework from one of the biggest software companies had two poisoned versions published to a public package registry, with a credential stealer inside. The newest version, which should be the fix, can also be the attack.</li>
+<li><b>Three questions (about 1:50).</b> What are we running? How old is it? Who is responsible for updating it? If you cannot answer those, you have a hope, not a patching process.</li>
+<li><b>For people who build with AI coding tools (about 2:10).</b> Your app pulls in hundreds of packages you never chose, and every one of them is on somebody else&rsquo;s patch clock. Time to patch is now a business KPI.</li>
+</ol>
+
+<h2>Fact check</h2>
+<h3>1. Anthropic: 90 days down to 30 days. Confirmed.</h3>
+<p>Anthropic announced on November 16, 2026 that its coordinated disclosure window for high- and critical-severity bugs falls from 90 to 30 days, and from 90 to 45 days for everything else, for reports made on or after January 1, 2027. Reports already open keep their old deadlines. The windows cover bugs found by Claude models. A shorter seven-day window for bugs already being exploited does not change.</p>
+<h3>2. Google: an AI framework that turns patches into exploits. Confirmed, with limits.</h3>
+<p>Google&rsquo;s Threat Intelligence Group reported a framework called exploit_agent, found on an exposed staging server. As described, it compares popular web application code before and after patch announcements, looks for the flaw that was fixed, drafts an exploit and runs it. Reading a patch to find the hole is an old technique. What changed is that software agents now do much of the work. The same reports note the agents also invent technical details and targets, which sometimes derails the attack.</p>
+<h3>3. Microsoft: &ldquo;minutes.&rdquo; True for one case, needs context for another.</h3>
+<p>Microsoft reported an AI agent moving from scanning GitHub for leaked secrets to taking data from an Azure Key Vault in about five minutes. In a separate campaign using an open-source AI testing framework, Microsoft reported under three hours from first targeting to privileged access in several cases. So minutes is accurate for one case and hours for the other. Both cases leaned on stolen or leaked credentials.</p>
+<h3>4. The poisoned agent package. Confirmed, with one correction.</h3>
+<p>Two versions (1.26.1 and 1.26.2) of Microsoft&rsquo;s Python agent-framework package were published to the PyPI registry on November 17, 2026, about 33 minutes apart, and both contained a credential stealer. Reports say they were removed the same day. One correction to how it can sound: the poisoned versions were published by attackers who hijacked the release path, not by the company&rsquo;s own team. The practical advice in those reports is to pin to the last good version (1.26.0) and to rotate any secrets on a machine that installed either one.</p>
+
+<h2>Why a patch is a map</h2>
+<p>When a fix is published, it shows exactly what changed. A careful attacker can compare the old and new code and learn where the hole was. That has always been possible. Software that does it automatically, around the clock, shrinks the gap between a fix going public and an attack using it. The gap that used to be weeks is the part you control by updating quickly.</p>
+
+<h2>The three questions</h2>
+<ol>
+<li><b>What are we running?</b> The websites, apps, plugins, packages, servers and devices your business depends on, written down in one place.</li>
+<li><b>How old is it?</b> Which version each one is on, and whether it still gets security fixes.</li>
+<li><b>Who is responsible for updating it?</b> A named person or company for each item, and what &ldquo;done&rdquo; means.</li>
+</ol>
+<p>If any of these has no answer, that is the first thing to fix.</p>
+
+<h2>Practical steps</h2>
+<ul>
+<li><b>Make the list.</b> Start with what faces the internet: your website, booking and payment tools, and anything customers log in to.</li>
+<li><b>Set a target for urgent fixes.</b> Decide how quickly a serious security fix must be installed, and measure it. That is your time to patch.</li>
+<li><b>Pin versions and review new releases.</b> For packages your app depends on, use the exact versions you tested. Look at a brand-new release before it reaches your live system, unless it is an urgent security fix from a source you trust.</li>
+<li><b>Keep secrets out of code.</b> Leaked keys were the way in for both Microsoft cases above. Store them in a secrets manager, use two-step sign-in, and rotate a key if a bad package ever ran where it could read it.</li>
+<li><b>Know who to call.</b> Write down who handles updates and what to do first if something looks wrong.</li>
+</ul>
+<p>The aim is not to stop updating. It is to know where your updates come from and to install the important ones quickly.</p>
+
+<h2>Where Key Technologies fits</h2>
+<p>We help businesses answer the three questions: take the inventory, check access and permissions, and set up a plain patching routine with a person approving changes. Our <a href="../key-platform/demos/cybersecurity.html">agentic security service</a> shows how that can work, and our guide to <a href="white-hat-gray-hat-black-hat-explained.html">white, gray and black hat hackers</a> explains who to trust with access. Everything is done with your permission, inside the access you grant, with your accounts in your name.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Anthropic: <a href="https://www.anthropic.com/news/coordinated-vulnerability-disclosure-timelines" rel="noopener">Coordinated vulnerability disclosure timelines</a>.</li>
+<li>Google Threat Intelligence Group: <a href="https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access" rel="noopener">AI vulnerability exploitation and initial access</a>.</li>
+<li>Microsoft figures as reported by <a href="https://infosecurity-magazine.com/news/microsoft-ai-attack-time-minutes" rel="noopener">Infosecurity Magazine</a> and <a href="https://csoonline.com/article/4239028/china-linked-hackers-used-agentic-ai-in-attack-on-2250-microsoft-365-tenants.html" rel="noopener">CSO Online</a>.</li>
+<li>The poisoned package, as reported by <a href="https://aikido.dev/blog/two-malicious-agent-framework-releases-hit-pypi-in-33-minutes" rel="noopener">Aikido</a> and <a href="https://bleepingcomputer.com/news/security/microsofts-agent-framework-pypi-package-compromised-to-steal-credentials" rel="noopener">BleepingComputer</a>.</li>
+</ul>
+<p class="byline">Video credit: CREDIT_PENDING. This page is our own summary and fact check. It does not copy the video, and we link to the original so you can watch it.</p>
+
+<h2>Common questions</h2><h3>What does time to patch mean?</h3><p>It is how long it takes your business to install a fix after the fix is released. It used to be a technical detail. When attackers can read a fix and build an attack from it quickly, it becomes a number a business owner should know.</p><h3>Does faster bug disclosure make me less safe?</h3><p>In general, no. Faster disclosure gets fixes to people sooner. The catch is that a public fix also shows attackers where the hole was, so installing the fix quickly matters more than it used to.</p><h3>Should I stop updating packages and apps?</h3><p>No. Security fixes still need to go in quickly. The lesson from the poisoned package is to know where your updates come from, pin the versions you use, and review a brand-new release before it reaches your live system.</p><h3>I built my app with an AI coding tool. Does this apply to me?</h3><p>Yes. An app built that way usually pulls in many packages you never chose, and every one of them has its own update clock. It helps to keep a list of what your app depends on and to name who updates it.</p><h3>Is everything in the video accurate?</h3><p>Mostly. We checked each claim against the published reports. Three are confirmed, and one needs context: the Microsoft figure depends on which case you look at. The details are in the fact check below.</p>
+
+<div class="guide-cta"><h2>Not sure what you are running?</h2>
+<p>Book a free call and tell us what your business depends on. We will say honestly where to start. The first call is free, with no obligation.</p>
+<div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/demos/cybersecurity.html">Try the security demo</a></div></div>
+<h2>More guides</h2><div class="more"><a href="white-hat-gray-hat-black-hat-explained.html"><b>White hat, gray hat, black hat hackers explained</b><span>How attackers and defenders use the same AI tool, and what to ask before you let anyone test your security.</span></a><a href="what-is-ai-si.html"><b>What is AI? A plain-English guide</b><span>What AI and superintelligence mean and how to tell real help from hype.</span></a></div>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="Key Technologies.si — home">
+      <svg width="37" height="16" viewBox="0 4 116 50" aria-hidden="true"><defs><linearGradient id="kg4" x1="0" y1="5" x2="0" y2="53" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF3AE"/><stop offset=".22" stop-color="#F9D75C"/><stop offset=".48" stop-color="#E8B02C"/><stop offset=".56" stop-color="#BE8218"/><stop offset=".68" stop-color="#EFC443"/><stop offset=".88" stop-color="#FBE48A"/><stop offset="1" stop-color="#C99220"/></linearGradient></defs><g fill="none" stroke="url(#kg4)"><circle cx="24" cy="30" r="19" stroke-width="8"/><circle cx="24" cy="30" r="8.5" stroke-width="3"/></g><g fill="url(#kg4)"><rect x="42" y="26.5" width="72" height="7" rx="1"/><rect x="45" y="21" width="6" height="18" rx="2"/><rect x="55" y="23" width="5" height="14" rx="2"/><path d="M90,33H98V45H90ZM102,33H114V51H102Z"/></g><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M9,20A17,17 0 0 1 24,12" stroke-width="3" stroke-opacity=".9"/><path d="M46,28H112" stroke-width="1.6" stroke-opacity=".9"/><path d="M104,35V49" stroke-width="1.4" stroke-opacity=".8"/></g></svg>
+      <span class="logo-word">KEY TECHNOLOGIES<span class="logo-si">.SI</span></span>
+    </a>
+    <ul class="foot-links">
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../index.html#audit">Free Website Audit</a></li>
+      <li><a href="../key-platform/index.html#library">Demos</a></li>
+      <li><a href="index.html">Guides</a></li>
+    <li><a href="../languages.html">Languages</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#locations">Locations</a></li>
+      <li><a href="../index.html#faq">FAQ</a></li>
+      <li><a href="../rewards.html">Key Rewards</a></li>
+      <li><a href="../privacy.html">Privacy</a></li>
+      <li><a href="../terms.html">Terms</a></li>
+          <li><a href="../key-pageviews.html">Owner</a></li>
+    </ul>
+    <a class="foot-phone" href="../book.html">Book a Call</a>
+    <p class="foot-fine">Manhattan Beach, California &middot; Las Vegas, Nevada &middot; Remote worldwide</p>
+    <p class="foot-fine">&copy; <span id="kpYear"></span> Key Technologies. All rights reserved.</p>
+  </div>
+</footer>
+<script>(function(){var b=document.getElementById("burgerBtn"),m=document.getElementById("mobileMenu");if(!b||!m)return;
+function c(){m.classList.remove("open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Open menu")}
+function o(){m.classList.add("open");b.setAttribute("aria-expanded","true");b.setAttribute("aria-label","Close menu")}
+b.addEventListener("click",function(){m.classList.contains("open")?c():o()});
+m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",c)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")c()});
+var y=document.getElementById("kpYear");if(y)y.textContent=new Date().getFullYear();
+try{if(localStorage.getItem("lvr_wallet_token")){var a=document.getElementById("mmAccount");if(a){a.href=a.href.replace("rewards.html","my-account.html");a.querySelector("span").textContent="My Account";a.querySelector("small").textContent="Logged in"}}}catch(e){}
+})();</script>
+<script src="../key-platform/pv.js" defer></script>
+<!--KTCTA--><script src="/cta-bar.js" defer></script><!--/KTCTA-->
+</body></html>

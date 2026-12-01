@@ -1118,6 +1118,94 @@ G16['body'] = f"""<article class="wrap guide">
 </article>"""
 GUIDES['G16'] = G16
 
+# ================= Guide 17: security briefing from a video (patches as a map for hackers) =================
+# CREDIT: the person who made the source video. Fill this in with the creator's real name/handle and a link to their original post.
+VIDEO_CREDIT = dict(name='CREDIT_PENDING', handle='', url='')
+def _credit_html():
+    c = VIDEO_CREDIT
+    if c['url']:
+        return '<a href="%s" rel="noopener">%s</a>' % (esc(c['url']), esc(c['name'] + (' (' + c['handle'] + ')' if c['handle'] else '')))
+    return esc(c['name'])
+G17 = dict(slug='ai-and-patching-why-fast-updates-matter', date='2026-12-01',
+  title='AI and Patching: Why Fast Updates Matter Now | Key Technologies.si',
+  desc='Faster bug disclosure, AI that turns patches into exploits, and a poisoned agent package: what happened, what is confirmed, and three questions every business should answer.',
+  h1='Patches are now a map for hackers: what four security headlines mean for a small business',
+  short='A video about faster bug disclosure, AI-built exploits and poisoned packages, fact-checked against the reports, with three questions and practical steps.')
+G17['faq'] = [
+ ('What does time to patch mean?', 'It is how long it takes your business to install a fix after the fix is released. It used to be a technical detail. When attackers can read a fix and build an attack from it quickly, it becomes a number a business owner should know.'),
+ ('Does faster bug disclosure make me less safe?', 'In general, no. Faster disclosure gets fixes to people sooner. The catch is that a public fix also shows attackers where the hole was, so installing the fix quickly matters more than it used to.'),
+ ('Should I stop updating packages and apps?', 'No. Security fixes still need to go in quickly. The lesson from the poisoned package is to know where your updates come from, pin the versions you use, and review a brand-new release before it reaches your live system.'),
+ ('I built my app with an AI coding tool. Does this apply to me?', 'Yes. An app built that way usually pulls in many packages you never chose, and every one of them has its own update clock. It helps to keep a list of what your app depends on and to name who updates it.'),
+ ('Is everything in the video accurate?', 'Mostly. We checked each claim against the published reports. Three are confirmed, and one needs context: the Microsoft figure depends on which case you look at. The details are in the fact check below.')]
+G17['body'] = f"""<article class="wrap guide">
+{crumbs_html([('Home','../index.html'),('Guides','index.html'),('AI and patching','')])}
+<h1>{esc(G17['h1'])}</h1>
+<p class="byline">Key Technologies &middot; Published December 1, 2026</p>
+<div class="tldr"><b>Short answer:</b> bug fixes are being published faster, and attackers are using AI to turn a published fix into an attack. That makes <b>how quickly you install updates</b> a business number, not just a technical one. This briefing started with a short video by {_credit_html()}. We watched the whole thing and checked each claim against the reports.</div>
+
+<h2>What the video says</h2>
+<p>The video runs about two and a half minutes. In order, it covers:</p>
+<ol>
+<li><b>The announcement (start).</b> Anthropic is shortening the time between finding a serious bug in other people&rsquo;s software and telling the world, from 90 days to 30 days, for reports made on or after January 1, 2027.</li>
+<li><b>The other side of the coin (about 0:40).</b> Google&rsquo;s threat intelligence team reported that attackers are using an AI framework that reads a security patch, works out the hole it fixed, and writes and runs an exploit. The speaker&rsquo;s point: a patch is now a map for hackers.</li>
+<li><b>Speed (about 1:05).</b> Microsoft reported an AI attack framework going from first look to privileged access in minutes. The time between a fix going public and you installing it used to be measured in weeks. Now it is measured against a machine that never sleeps.</li>
+<li><b>The poisoned package (about 1:30).</b> A popular agent framework from one of the biggest software companies had two poisoned versions published to a public package registry, with a credential stealer inside. The newest version, which should be the fix, can also be the attack.</li>
+<li><b>Three questions (about 1:50).</b> What are we running? How old is it? Who is responsible for updating it? If you cannot answer those, you have a hope, not a patching process.</li>
+<li><b>For people who build with AI coding tools (about 2:10).</b> Your app pulls in hundreds of packages you never chose, and every one of them is on somebody else&rsquo;s patch clock. Time to patch is now a business KPI.</li>
+</ol>
+
+<h2>Fact check</h2>
+<h3>1. Anthropic: 90 days down to 30 days. Confirmed.</h3>
+<p>Anthropic announced on November 16, 2026 that its coordinated disclosure window for high- and critical-severity bugs falls from 90 to 30 days, and from 90 to 45 days for everything else, for reports made on or after January 1, 2027. Reports already open keep their old deadlines. The windows cover bugs found by Claude models. A shorter seven-day window for bugs already being exploited does not change.</p>
+<h3>2. Google: an AI framework that turns patches into exploits. Confirmed, with limits.</h3>
+<p>Google&rsquo;s Threat Intelligence Group reported a framework called exploit_agent, found on an exposed staging server. As described, it compares popular web application code before and after patch announcements, looks for the flaw that was fixed, drafts an exploit and runs it. Reading a patch to find the hole is an old technique. What changed is that software agents now do much of the work. The same reports note the agents also invent technical details and targets, which sometimes derails the attack.</p>
+<h3>3. Microsoft: &ldquo;minutes.&rdquo; True for one case, needs context for another.</h3>
+<p>Microsoft reported an AI agent moving from scanning GitHub for leaked secrets to taking data from an Azure Key Vault in about five minutes. In a separate campaign using an open-source AI testing framework, Microsoft reported under three hours from first targeting to privileged access in several cases. So minutes is accurate for one case and hours for the other. Both cases leaned on stolen or leaked credentials.</p>
+<h3>4. The poisoned agent package. Confirmed, with one correction.</h3>
+<p>Two versions (1.26.1 and 1.26.2) of Microsoft&rsquo;s Python agent-framework package were published to the PyPI registry on November 17, 2026, about 33 minutes apart, and both contained a credential stealer. Reports say they were removed the same day. One correction to how it can sound: the poisoned versions were published by attackers who hijacked the release path, not by the company&rsquo;s own team. The practical advice in those reports is to pin to the last good version (1.26.0) and to rotate any secrets on a machine that installed either one.</p>
+
+<h2>Why a patch is a map</h2>
+<p>When a fix is published, it shows exactly what changed. A careful attacker can compare the old and new code and learn where the hole was. That has always been possible. Software that does it automatically, around the clock, shrinks the gap between a fix going public and an attack using it. The gap that used to be weeks is the part you control by updating quickly.</p>
+
+<h2>The three questions</h2>
+<ol>
+<li><b>What are we running?</b> The websites, apps, plugins, packages, servers and devices your business depends on, written down in one place.</li>
+<li><b>How old is it?</b> Which version each one is on, and whether it still gets security fixes.</li>
+<li><b>Who is responsible for updating it?</b> A named person or company for each item, and what &ldquo;done&rdquo; means.</li>
+</ol>
+<p>If any of these has no answer, that is the first thing to fix.</p>
+
+<h2>Practical steps</h2>
+<ul>
+<li><b>Make the list.</b> Start with what faces the internet: your website, booking and payment tools, and anything customers log in to.</li>
+<li><b>Set a target for urgent fixes.</b> Decide how quickly a serious security fix must be installed, and measure it. That is your time to patch.</li>
+<li><b>Pin versions and review new releases.</b> For packages your app depends on, use the exact versions you tested. Look at a brand-new release before it reaches your live system, unless it is an urgent security fix from a source you trust.</li>
+<li><b>Keep secrets out of code.</b> Leaked keys were the way in for both Microsoft cases above. Store them in a secrets manager, use two-step sign-in, and rotate a key if a bad package ever ran where it could read it.</li>
+<li><b>Know who to call.</b> Write down who handles updates and what to do first if something looks wrong.</li>
+</ul>
+<p>The aim is not to stop updating. It is to know where your updates come from and to install the important ones quickly.</p>
+
+<h2>Where Key Technologies fits</h2>
+<p>We help businesses answer the three questions: take the inventory, check access and permissions, and set up a plain patching routine with a person approving changes. Our <a href="../key-platform/demos/cybersecurity.html">agentic security service</a> shows how that can work, and our guide to <a href="white-hat-gray-hat-black-hat-explained.html">white, gray and black hat hackers</a> explains who to trust with access. Everything is done with your permission, inside the access you grant, with your accounts in your name.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Anthropic: <a href="https://www.anthropic.com/news/coordinated-vulnerability-disclosure-timelines" rel="noopener">Coordinated vulnerability disclosure timelines</a>.</li>
+<li>Google Threat Intelligence Group: <a href="https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access" rel="noopener">AI vulnerability exploitation and initial access</a>.</li>
+<li>Microsoft figures as reported by <a href="https://infosecurity-magazine.com/news/microsoft-ai-attack-time-minutes" rel="noopener">Infosecurity Magazine</a> and <a href="https://csoonline.com/article/4239028/china-linked-hackers-used-agentic-ai-in-attack-on-2250-microsoft-365-tenants.html" rel="noopener">CSO Online</a>.</li>
+<li>The poisoned package, as reported by <a href="https://aikido.dev/blog/two-malicious-agent-framework-releases-hit-pypi-in-33-minutes" rel="noopener">Aikido</a> and <a href="https://bleepingcomputer.com/news/security/microsofts-agent-framework-pypi-package-compromised-to-steal-credentials" rel="noopener">BleepingComputer</a>.</li>
+</ul>
+<p class="byline">Video credit: {_credit_html()}. This page is our own summary and fact check. It does not copy the video, and we link to the original so you can watch it.</p>
+
+{faq_html(G17['faq'])}
+
+<div class="guide-cta"><h2>Not sure what you are running?</h2>
+<p>Book a free call and tell us what your business depends on. We will say honestly where to start. The first call is free, with no obligation.</p>
+<div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/demos/cybersecurity.html">Try the security demo</a></div></div>
+{more([('White hat, gray hat, black hat hackers explained','How attackers and defenders use the same AI tool, and what to ask before you let anyone test your security.','white-hat-gray-hat-black-hat-explained.html'),('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html')])}
+</article>"""
+GUIDES['G17'] = G17
+
 def build():
     os.makedirs(SITE + 'guides', exist_ok=True)
     for g in GUIDES.values():
