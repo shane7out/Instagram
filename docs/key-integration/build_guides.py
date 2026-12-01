@@ -1128,9 +1128,23 @@ def _credit_html():
     return esc(c['name'])
 G17 = dict(slug='ai-and-patching-why-fast-updates-matter', date='2026-12-01',
   title='AI and Patching: Why Fast Updates Matter Now | Key Technologies.si',
-  desc='Faster bug disclosure, AI that turns patches into exploits, and a poisoned agent package: what happened, what is confirmed, and three questions every business should answer.',
+  desc='Faster bug disclosure, AI-built exploits and a poisoned package, fact-checked. Based on a video by Matt Murphy (@mattmurphyai).',
   h1='Patches are now a map for hackers: what four security headlines mean for a small business',
-  short='A video about faster bug disclosure, AI-built exploits and poisoned packages, fact-checked against the reports, with three questions and practical steps.')
+  short='Based on a video by Matt Murphy (@mattmurphyai): faster bug disclosure, AI-built exploits and poisoned packages, fact-checked, with three questions and practical steps.',
+  ld_patch=lambda ldg: _patch_g17(ldg))
+def _patch_g17(ldg):
+    c = VIDEO_CREDIT
+    for node in ldg:
+        if node.get('@type') == 'Article':
+            node['isBasedOn'] = {"@type": "CreativeWork", "name": "Short video on faster vulnerability disclosure, AI-built exploits and poisoned packages",
+                                 "creator": {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url'], "sameAs": [c['url']]}, "url": c['url']}
+            node['citation'] = ["https://www.anthropic.com/news/coordinated-vulnerability-disclosure-timelines",
+                                "https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access",
+                                "https://infosecurity-magazine.com/news/microsoft-ai-attack-time-minutes",
+                                "https://aikido.dev/blog/two-malicious-agent-framework-releases-hit-pypi-in-33-minutes"]
+            node['mentions'] = [{"@type": "Organization", "name": "Anthropic"}, {"@type": "Organization", "name": "Google Threat Intelligence Group"}, {"@type": "Organization", "name": "Microsoft"},
+                                {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url']}]
+
 G17['faq'] = [
  ('What does time to patch mean?', 'It is how long it takes your business to install a fix after the fix is released. It used to be a technical detail. When attackers can read a fix and build an attack from it quickly, it becomes a number a business owner should know.'),
  ('Does faster bug disclosure make me less safe?', 'In general, no. Faster disclosure gets fixes to people sooner. The catch is that a public fix also shows attackers where the hole was, so installing the fix quickly matters more than it used to.'),
@@ -1140,7 +1154,11 @@ G17['faq'] = [
 G17['body'] = f"""<article class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','index.html'),('AI and patching','')])}
 <h1>{esc(G17['h1'])}</h1>
-<p class="byline">Key Technologies &middot; Published December 1, 2026</p>
+<p class="byline">Key Technologies &middot; Published December 1, 2026 &middot; Based on a video by {_credit_html()}</p>
+<div class="tldr" style="border-color:#e0b24a"><p style="margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Credit where it is due</p>
+<p style="margin:0 0 8px;font-size:21px;line-height:1.4"><b>This briefing exists because of {_credit_html()}.</b></p>
+<p style="margin:0 0 10px">He made the short video that explained all of this in two and a half minutes. We built this page around his idea, checked the facts, and added steps for small businesses. Go and follow him: his videos are worth your time.</p>
+<p style="margin:0"><a class="btn btn-primary" href="{esc(VIDEO_CREDIT['url'])}" rel="noopener">Follow {esc(VIDEO_CREDIT['handle'])} on Instagram</a></p></div>
 <div class="tldr"><b>Short answer:</b> bug fixes are being published faster, and attackers are using AI to turn a published fix into an attack. That makes <b>how quickly you install updates</b> a business number, not just a technical one. This briefing started with a short video by {_credit_html()}. We watched the whole thing and checked each claim against the reports.</div>
 
 <h2>What the video says</h2>
@@ -1188,6 +1206,9 @@ G17['body'] = f"""<article class="wrap guide">
 <h2>Where Key Technologies fits</h2>
 <p>We help businesses answer the three questions: take the inventory, check access and permissions, and set up a plain patching routine with a person approving changes. Our <a href="../key-platform/demos/cybersecurity.html">agentic security service</a> shows how that can work, and our guide to <a href="white-hat-gray-hat-black-hat-explained.html">white, gray and black hat hackers</a> explains who to trust with access. Everything is done with your permission, inside the access you grant, with your accounts in your name.</p>
 
+<h2>About the creator</h2>
+<p>{_credit_html()} is an entrepreneur, the CEO of The Faction Group, and the author of the book &ldquo;Not Murphy&rsquo;s Law,&rdquo; according to his public Instagram profile. He shares short videos about AI and business. The video behind this page is his idea and his work. We are not affiliated with him; we are fans of a clear explanation. Find him at <a href="{esc(VIDEO_CREDIT['url'])}" rel="noopener">{esc(VIDEO_CREDIT['handle'])} on Instagram</a>.</p>
+
 <h2>Sources</h2>
 <ul>
 <li>Anthropic: <a href="https://www.anthropic.com/news/coordinated-vulnerability-disclosure-timelines" rel="noopener">Coordinated vulnerability disclosure timelines</a>.</li>
@@ -1195,7 +1216,7 @@ G17['body'] = f"""<article class="wrap guide">
 <li>Microsoft figures as reported by <a href="https://infosecurity-magazine.com/news/microsoft-ai-attack-time-minutes" rel="noopener">Infosecurity Magazine</a> and <a href="https://csoonline.com/article/4239028/china-linked-hackers-used-agentic-ai-in-attack-on-2250-microsoft-365-tenants.html" rel="noopener">CSO Online</a>.</li>
 <li>The poisoned package, as reported by <a href="https://aikido.dev/blog/two-malicious-agent-framework-releases-hit-pypi-in-33-minutes" rel="noopener">Aikido</a> and <a href="https://bleepingcomputer.com/news/security/microsofts-agent-framework-pypi-package-compromised-to-steal-credentials" rel="noopener">BleepingComputer</a>.</li>
 </ul>
-<p class="byline">Video credit: {_credit_html()}. This page is our own summary and fact check. It does not copy the video, and we link to the original so you can watch it.</p>
+<p class="byline">Video credit: {_credit_html()}. This page is our own summary and fact check, and all credit for the idea goes to him. Follow him on Instagram to see more.</p>
 
 {faq_html(G17['faq'])}
 
@@ -1212,6 +1233,7 @@ def build():
         path = 'guides/%s.html' % g['slug']
         cn = [("Home", BASE), ("Guides", BASE + 'guides/'), (g['h1'].split(':')[0] if ':' in g['h1'] and len(g['h1']) > 60 else g['h1'], BASE + path)]
         ldg = graph(g['title'], g['desc'], path, g['h1'], g['faq'], cn, g.get('date'))
+        if g.get('ld_patch'): g['ld_patch'](ldg)
         open(SITE + path, 'w', encoding='utf-8').write(shell(g['title'], g['desc'], path, g['body'], ldg, cn))
     # retired guides: quiet redirect to the guides hub, not indexed, no sitemap / llms.txt entry
     stub = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
