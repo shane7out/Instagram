@@ -15,3 +15,16 @@
 ## Other standing rules
 See docs/key-integration/NEXT_STEPS.md (standing rules) and .github/db-task/LVR-PROJECT-STATUS.md. No email address on the site, no pricing,
 every coupon expires within 30 days, no PIN changes, and nothing live in the database until Shane runs the Mac command.
+
+## Standing rule: when Shane sends a video (decided 2026-12-01, "remember, you know what to do with it")
+- Do the whole job without asking: watch it fully (extract frames and the burned-in captions, no speech-to-text here), fact-check what can be checked, then put it where it belongs:
+  the matching service page or guide (security videos go on the security pages: cybersecurity.html and security-technology.html and a briefing guide), in the right category.
+  If we do not offer that as a service, propose it as a service (a demo like services 31 and 32). Shane may later take a service off; keep a backup folder instead of deleting.
+- EMBED THE VIDEO ITSELF, as done for the first briefing (guides/ai-and-patching-why-fast-updates-matter.html): ffmpeg re-encode to H.264/AAC 720x1280, CRF about 31, faststart, preload none, a poster image,
+  VideoObject schema, a listen-only audio button (m4a, AudioObject), a "Read the transcript" fold from the captions (gaps marked), quiet autoplay (data-autoplay + video-autoplay.js), the creator's photo (a frame from the video)
+  and logo, Instagram share cards, sitemap, llms.txt and the notes. Key Technologies blue, no gold. Shane decided to always embed; he handles any permission with the creator.
+- CREDIT FIRST. The creator's name, clickable handle and profile card lead the page. If the video and Shane's message do not show who made it, ask Shane ONCE for the handle (a profile screenshot is enough). Never guess it and
+  never identify anyone from their face. Do not publish a page without its creator credit. (The 2026-12-01 "free tools" video had no visible creator, so Shane had that page removed.)
+- Use "they/them" for a creator unless told otherwise. Honest wording: say what holds up and what needs care; no promises of results; no pricing; attorney-first for regulated topics.
+- Details of the process: docs/key-integration/SEO_PLAN.md ("Video briefing pipeline") and NEXT_STEPS.md items 458-479.
+

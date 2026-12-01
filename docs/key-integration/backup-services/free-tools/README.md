@@ -8,5 +8,6 @@ Files
 - demo_widget_T.freetools.js: the demo widget (put it before the "28 Text Message Marketing" block in sites/key-technologies/key-platform/demo-widgets.js).
 - thumb.jpg: the tile picture (key-platform/demos/thumbs/free-tools.jpg); make_demo_thumbs.js step: 'free-tools': click '#fcg'.
 - demo_page.html: the generated demo page as it was live.
-- briefing_page_preview_example_credit.html: the second video briefing (G18 in build_guides.py) rendered with a FAKE example creator, for layout only. It is still held: it needs the real creator (KT_G18_CREDIT).
 To restore: put the pieces back, run the generator chain in NEXT_STEPS (build_service_demos, sync_service_count, apply_demo_seo, ... add_light_look), fix the neighbor links (payment-recovery next, rewards prev), add the sitemap and llms.txt lines, regenerate the thumb.
+
+The second video briefing page that went with this service was REMOVED on 2026-12-01 (Shane: the creator was never identified; "we are just going to remove that page"). It is not backed up.
