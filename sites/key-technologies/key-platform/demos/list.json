@@ -270,15 +270,6 @@
   "href": "demos/payment-recovery.html"
  },
  {
-  "slug": "free-tools",
-  "num": "32",
-  "title": "Free Website Tools & Lead Generators",
-  "tag": "A small free tool on your own website, like a checker or a calculator, that helps visitors and brings in people who want more, with consent built in.",
-  "cat": "Marketing & Content",
-  "thumb": "demos/thumbs/free-tools.jpg",
-  "href": "demos/free-tools.html"
- },
- {
   "slug": "rewards",
   "num": "P",
   "title": "Key Rewards",

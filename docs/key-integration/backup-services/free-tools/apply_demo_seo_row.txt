@@ -1,0 +1,1 @@
+ 'free-tools': ('Free Website Tools and Lead Generators Demo', "Try a free checker on a sample site: a useful answer first, then an honest offer with permission built in. Sample screen, fictional data."),

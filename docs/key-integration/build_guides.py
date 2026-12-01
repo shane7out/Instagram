@@ -1388,7 +1388,7 @@ G18 = dict(slug='free-tools-on-your-website-lead-generation', date='2026-12-01',
        ('Does it really bring in customers?', 'It can, but nobody can promise it. It works when the tool solves a problem people actually have and when people can find your page. A tool nobody searches for or shares brings little.'),
        ('Can it be built in one day?', 'A very simple tool can be built fast with AI coding tools. A tool that collects people\'s information needs testing, security and clear privacy rules, so plan more time than the build itself.'),
        ('Is it safe to collect emails this way?', 'Yes, if you ask clearly, keep only what you need, store it safely and follow the email and text rules where you operate. Never collect more than the tool needs.'),
-       ('Can Key Technologies build one for my business?', 'Yes. We build free tools and lead generators for small businesses, with the consent and privacy steps built in. There is a working example in the demo library.')])
+       ('Can Key Technologies build one for my business?', 'Yes. We can build one for your business, with the consent and privacy steps built in. Book a free call and tell us what your customers ask most.')])
 G18['css'] = G17['css'] if 'css' in G17 else ''
 if VIDEO2_CREDIT:
     G18['ld_patch'] = lambda ldg: [n.update({'isBasedOn': {"@type": "CreativeWork", "name": "Short video on putting free tools on your own website", "creator": {"@type": "Person", "name": VIDEO2_CREDIT['name'], "alternateName": VIDEO2_CREDIT['handle'], "url": VIDEO2_CREDIT['url'], "sameAs": [VIDEO2_CREDIT['url']]}, "url": VIDEO2_CREDIT['url']},
@@ -1432,12 +1432,12 @@ if VIDEO2_CREDIT:
 <li><b>Make it yours.</b> Use your own wording and design. Do not copy another company&rsquo;s tool.</li>
 </ol>
 <h2>Where this fits in what we do</h2>
-<p>We build free tools and lead generators for small businesses, with the consent and privacy steps built in and a person watching the results. You can try a working example in the demo library: <a href="../key-platform/demos/free-tools.html">Free Website Tools &amp; Lead Generators</a>.</p>
+<p>We can build a free tool like this for a small business, with the consent and privacy steps built in and a person watching the results. Book a free call and tell us the question your customers ask most.</p>
 <div class="thanks"><p>Video credit: {_c2_html()}. This page is our own summary and fact check, and all credit for the idea goes to them. We do not copy or alter their video. If you would like anything changed or removed, tell us and we will do it.</p></div>
 {faq_html(G18['faq'])}
 <div class="guide-cta"><h2>Want a tool like this on your site?</h2>
 <p>Book a free call and tell us the question your customers ask most. We will tell you honestly whether a free tool is the right fit. The first call is free, with no obligation.</p>
-<div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/demos/free-tools.html">Try the demo</a></div></div>
+<div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../index.html#services">See our services</a></div></div>
 {more([('AI and patching: why fast updates matter','A short video briefing on faster bug disclosure, fact-checked, with three questions for your business.','ai-and-patching-why-fast-updates-matter.html'),('What is AI/SI?','Plain-English: what AI and super intelligence mean for a small business.','what-is-ai-si.html')])}
 </article>"""
     GUIDES['G18'] = G18
