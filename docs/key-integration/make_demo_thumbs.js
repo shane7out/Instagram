@@ -20,6 +20,7 @@ const STEPS={ // optional action so the picture shows the demo doing something
  'booking-scheduling':async p=>{await p.click('[data-t="0"]');await p.fill('#bn','Maria');await p.click('#bk')},
  'reviews-reputation':async p=>{await p.click('[data-d="1"]')},
  'payment-recovery':async p=>{await p.click('#rg')},
+ 'free-tools':async p=>{await p.click('#fcg')},
  'rewards':async p=>{await p.click('#pe3')},
  'voice':async p=>{await p.evaluate(()=>document.querySelector('.kp-tabs [data-page=live-demo]').click());await p.click('#runCall');await p.waitForTimeout(5200)},
  'email':async p=>{await p.evaluate(()=>document.querySelector('.kp-tabs [data-page=inbox]').click());await p.click('#generate');await p.waitForTimeout(600)},

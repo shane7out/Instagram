@@ -1366,6 +1366,84 @@ document.addEventListener("play",function(e){{if(e.target&&e.target.matches&&e.t
 </article>"""
 GUIDES['G17'] = G17
 
+# ---- G18: second video briefing (2026-12-01): free tools on your own website. HELD until Shane says who made the video:
+# set the environment variable KT_G18_CREDIT="Name|@handle|https://www.instagram.com/handle/" (or edit VIDEO2_CREDIT below). Without it the page is NOT built, listed or put in the sitemap.
+_c2 = os.environ.get('KT_G18_CREDIT', '').split('|')
+VIDEO2_CREDIT = dict(name=_c2[0], handle=_c2[1], url=_c2[2]) if len(_c2) == 3 and all(_c2) else None
+TRANSCRIPT2 = [("0:00", "I think every company now has a website. Website? Do you have website tools that actually solve somebody's problem?"),
+ ("0:07", "[…] there's no reason to […] It's been […]"),
+ ("0:10", "Claude Code, maybe an agency, could build an intake form that asks some questions, generates creative, or analyzes their current ad copy and fixes those […]"),
+ ("0:20", "[…] problems that other people might go to other places for."),
+ ("0:26", "Go to spintax, check spintax, write […] have any […] words in your copy."),
+ ("0:30", "No reason to ever give leads to anybody else again, because a free tool can be installed on your own site now […] send traffic […] and traffic […] own ecosystem.")]
+def _c2_html():
+    c = VIDEO2_CREDIT
+    return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(c['url']), esc(c['name'] + ' (' + c['handle'] + ')'))
+G18 = dict(slug='free-tools-on-your-website-lead-generation', date='2026-12-01',
+  title='Free Tools on Your Website: A Simple Way to Earn Leads | Key Technologies.si',
+  desc='Why a small free tool, like a checker or a calculator, can bring customers to your own website, and how to build one safely. Fact-checked, from a short video.',
+  h1='Put free tools on your website: why a small checker or calculator can bring you customers',
+  short='From a short video: a free tool on your own site can bring in people with a real problem. What holds up, what needs care, and how to start safely.',
+  faq=[('What is a free tool on a website?', 'A small tool anyone can use for nothing, such as a checker, a calculator, a quiz or a template. It solves one small problem, and the visitor may leave an email address to get the full result.'),
+       ('Does it really bring in customers?', 'It can, but nobody can promise it. It works when the tool solves a problem people actually have and when people can find your page. A tool nobody searches for or shares brings little.'),
+       ('Can it be built in one day?', 'A very simple tool can be built fast with AI coding tools. A tool that collects people\'s information needs testing, security and clear privacy rules, so plan more time than the build itself.'),
+       ('Is it safe to collect emails this way?', 'Yes, if you ask clearly, keep only what you need, store it safely and follow the email and text rules where you operate. Never collect more than the tool needs.'),
+       ('Can Key Technologies build one for my business?', 'Yes. We build free tools and lead generators for small businesses, with the consent and privacy steps built in. There is a working example in the demo library.')])
+G18['css'] = G17['css'] if 'css' in G17 else ''
+if VIDEO2_CREDIT:
+    G18['ld_patch'] = lambda ldg: [n.update({'isBasedOn': {"@type": "CreativeWork", "name": "Short video on putting free tools on your own website", "creator": {"@type": "Person", "name": VIDEO2_CREDIT['name'], "alternateName": VIDEO2_CREDIT['handle'], "url": VIDEO2_CREDIT['url'], "sameAs": [VIDEO2_CREDIT['url']]}, "url": VIDEO2_CREDIT['url']},
+        'mentions': [{"@type": "Person", "name": VIDEO2_CREDIT['name'], "alternateName": VIDEO2_CREDIT['handle'], "url": VIDEO2_CREDIT['url']}]}) for n in ldg if n.get('@type') == 'Article']
+    G18['desc'] = G18['desc'] + ' Based on a video by %s (%s).' % (VIDEO2_CREDIT['name'], VIDEO2_CREDIT['handle'])
+    G18['short'] = 'Based on a video by %s (%s): ' % (VIDEO2_CREDIT['name'], VIDEO2_CREDIT['handle']) + G18['short']
+    G18['body'] = f"""<article class="wrap guide">
+{crumbs_html([('Home','../index.html'),('Guides','index.html'),('Free tools on your website','')])}
+<h1>{esc(G18['h1'])}</h1>
+<p class="byline">Key Technologies &middot; Published December 1, 2026 &middot; Based on a video by {_c2_html()}</p>
+<div class="cc"><div class="who"><div><p class="eyebrow">Credit where it is due</p><p class="name">This briefing exists because of {_c2_html()}</p></div></div>
+<p>The idea in this page comes from a short video made by this creator. We watched all of it, wrote down what is said, checked what we could, and added steps for a small business. Go and follow them: their videos are worth your time.</p>
+<p style="margin:0"><a class="btn btn-primary" href="{esc(VIDEO2_CREDIT['url'])}" target="_blank" rel="noopener">Follow {esc(VIDEO2_CREDIT['handle'])} on Instagram</a></p></div>
+<div class="tldr"><b>Short answer:</b> a small <b>free tool</b> on your own website, like a checker or a calculator, can bring in people who have a real problem, and keep them in <b>your</b> place instead of someone else&rsquo;s. It is a good idea when the tool is useful, honest and built with care for people&rsquo;s information. It is not a trick, and no one can promise results.</div>
+<h2>What the video says</h2>
+<p>The video runs about 40 seconds. In order, it covers:</p>
+<ol class="tl">
+<li><span class="t">0:00</span><b>The question.</b> Every company has a website. Does yours have tools on it that actually solve somebody&rsquo;s problem?</li>
+<li><span class="t">0:10</span><b>An example.</b> Using an AI coding tool (Claude Code), an agency could build an intake form that asks a few questions and then writes ad ideas, or checks a customer&rsquo;s current ad copy and points out what to fix.</li>
+<li><span class="t">0:26</span><b>A second example.</b> A checker that looks at the words in your copy for risky or spammy words.</li>
+<li><span class="t">0:30</span><b>The point.</b> You no longer need to send your leads to other people&rsquo;s tools. A free tool can be installed on your own site, so the traffic and the leads stay in your own place.</li>
+</ol>
+<details class="trans"><summary>Read the transcript</summary>
+<p class="trnote">Made from the words on screen as the speaker talks. The captions skip some words, so this is not word for word; gaps are marked [&hellip;]. The video is the original.</p>
+{''.join('<p><span class="t">%s</span> %s</p>' % (t, esc(x).replace('[…]', '[&hellip;]')) for t, x in TRANSCRIPT2)}
+</details>
+<h2>What holds up, and what needs care</h2>
+<div class="facts">
+<div class="fact"><span class="pill ok">Holds up</span><h3>&ldquo;A free tool on your own site can bring in leads.&rdquo;</h3><p>This is a well-known way to get customers: give away something small and useful, and the people who use it may become customers. It works when the tool solves a real problem and people can find it. Nobody can promise how much it will bring in, and we do not.</p></div>
+<div class="fact"><span class="pill warn">Needs care</span><h3>&ldquo;Installed in a day.&rdquo;</h3><p>The picture in the video says a tool can be installed in a day. A very simple one can be built quickly with AI coding tools. A tool that collects names and emails also needs testing, safe storage and a clear privacy page. The building is the quick part.</p></div>
+<div class="fact"><span class="pill warn">Needs care</span><h3>The spam-word checker example.</h3><p>Tools like this come from the world of bulk email. If you send email or texts to customers, the law has rules: in the United States, the CAN-SPAM Act asks for honest sender and subject lines, a real postal address and a clear way to opt out, and text messages need the person&rsquo;s agreement. Check the rules where you work, and never send to people who did not ask.</p></div>
+</div>
+<h2>How a small business can do this safely</h2>
+<ol>
+<li><b>Pick one real problem.</b> What do customers keep asking you? A checklist, a quote estimate, a quiz or a checker can answer it.</li>
+<li><b>Keep it small.</b> One tool, one job, a result in under a minute.</li>
+<li><b>Give the answer first.</b> Show something useful before you ask for an email. Ask only for what you need.</li>
+<li><b>Ask clearly.</b> A plain box that says what they will get, and a tick box for permission to email or text them.</li>
+<li><b>Store it safely.</b> Keep the information in your own account, not in a random free service, and say how you use it on your privacy page.</li>
+<li><b>Test it, then watch it.</b> Try it on a phone, with a screen reader, and with silly input. Check the leads that come in.</li>
+<li><b>Make it yours.</b> Use your own wording and design. Do not copy another company&rsquo;s tool.</li>
+</ol>
+<h2>Where this fits in what we do</h2>
+<p>We build free tools and lead generators for small businesses, with the consent and privacy steps built in and a person watching the results. You can try a working example in the demo library: <a href="../key-platform/demos/free-tools.html">Free Website Tools &amp; Lead Generators</a>.</p>
+<div class="thanks"><p>Video credit: {_c2_html()}. This page is our own summary and fact check, and all credit for the idea goes to them. We do not copy or alter their video. If you would like anything changed or removed, tell us and we will do it.</p></div>
+{faq_html(G18['faq'])}
+<div class="guide-cta"><h2>Want a tool like this on your site?</h2>
+<p>Book a free call and tell us the question your customers ask most. We will tell you honestly whether a free tool is the right fit. The first call is free, with no obligation.</p>
+<div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/demos/free-tools.html">Try the demo</a></div></div>
+{more([('AI and patching: why fast updates matter','A short video briefing on faster bug disclosure, fact-checked, with three questions for your business.','ai-and-patching-why-fast-updates-matter.html'),('What is AI/SI?','Plain-English: what AI and super intelligence mean for a small business.','what-is-ai-si.html')])}
+</article>"""
+    GUIDES['G18'] = G18
+else:
+    print('G18 held: set KT_G18_CREDIT to publish it')
+
 def build():
     os.makedirs(SITE + 'guides', exist_ok=True)
     for g in GUIDES.values():
