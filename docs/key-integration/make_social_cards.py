@@ -8,9 +8,9 @@ import subprocess, tempfile, json
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'sites/key-technologies/img/social')
 SITE = 'keytechnologies.si'
-def b64(path): return 'data:image/png;base64,' + base64.b64encode(open(path, 'rb').read()).decode()
+def b64(path): return ('data:image/jpeg;base64,' if path.endswith('.jpg') else 'data:image/png;base64,') + base64.b64encode(open(path, 'rb').read()).decode()
 PIECES = [dict(
-  slug='ai-and-patching', creator='Matt Murphy', handle='@mattmurphyai', avatar=os.path.join(ROOT, 'sites/key-technologies/img/creators/mattmurphyai.png'),
+  slug='ai-and-patching', creator='Matt Murphy', handle='@mattmurphyai', avatar=os.path.join(ROOT, 'sites/key-technologies/img/creators/mattmurphyai-photo.jpg'),
   creator_line='Entrepreneur · CEO, The Faction Group · Author, “Not Murphy’s Law”',
   url=SITE + '/guides/ai-and-patching-why-fast-updates-matter.html',
   cards=[
@@ -39,7 +39,7 @@ h1,h2{font-family:Georgia,'Liberation Serif','Times New Roman',serif;font-weight
 h1{font-size:112px;letter-spacing:-.01em}h2{font-size:78px}
 .sub{font-size:40px;line-height:1.4;color:#c9d6e8;margin-top:36px;max-width:820px}
 .by{display:flex;align-items:center;gap:26px;margin-top:64px}
-.by img{width:118px;height:118px;border-radius:50%;border:3px solid #e0b24a;display:block}
+.by img{object-fit:cover;width:118px;height:118px;border-radius:50%;border:3px solid #e0b24a;display:block}
 .by .l1{font-size:25px;letter-spacing:.14em;text-transform:uppercase;color:#9fb2cc;font-weight:700}
 .by .l2{font-family:Georgia,'Liberation Serif',serif;font-size:50px;font-weight:700;margin-top:4px}
 .by .l3{font-size:30px;color:#c9d6e8;margin-top:4px}
@@ -55,7 +55,7 @@ h1{font-size:112px;letter-spacing:-.01em}h2{font-size:78px}
 .ft{font-size:36px;line-height:1.3;font-weight:700}
 .foot{position:absolute;left:96px;right:96px;bottom:76px;display:flex;justify-content:space-between;align-items:center;font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:#9fb2cc;font-weight:700}
 .foot b{color:#eef3fb}
-.big{width:260px;height:260px;border-radius:50%;border:4px solid #e0b24a;display:block;margin-bottom:40px}
+.big{object-fit:cover;width:260px;height:260px;border-radius:50%;border:4px solid #e0b24a;display:block;margin-bottom:40px}
 """
 def card_html(piece, c, i, n):
     e = html.escape

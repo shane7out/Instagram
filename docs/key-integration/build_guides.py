@@ -1138,7 +1138,7 @@ def _patch_g17(ldg):
     for node in ldg:
         if node.get('@type') == 'Article':
             node['isBasedOn'] = {"@type": "CreativeWork", "name": "Short video on faster vulnerability disclosure, AI-built exploits and poisoned packages",
-                                 "creator": {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url'], "sameAs": [c['url']], "image": BASE + 'img/creators/mattmurphyai.png', "jobTitle": "CEO, The Faction Group"}, "url": c['url']}
+                                 "creator": {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url'], "sameAs": [c['url']], "image": BASE + 'img/creators/mattmurphyai-photo.jpg', "jobTitle": "CEO, The Faction Group"}, "url": c['url']}
             node['citation'] = ["https://www.anthropic.com/news/coordinated-vulnerability-disclosure-timelines",
                                 "https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access",
                                 "https://infosecurity-magazine.com/news/microsoft-ai-attack-time-minutes",
@@ -1149,13 +1149,16 @@ def _patch_g17(ldg):
                 "description": "A two-and-a-half-minute video by Matt Murphy (@mattmurphyai) on Anthropic's shorter disclosure window, AI that turns security patches into exploits, a poisoned agent package, and why time to patch is now a business number. Shared with his permission.",
                 "thumbnailUrl": BASE + "video/ai-and-patching-matt-murphy-poster.jpg", "contentUrl": BASE + "video/ai-and-patching-matt-murphy.mp4",
                 "uploadDate": "2026-12-01", "duration": "PT2M32S", "inLanguage": "en", "isAccessibleForFree": True,
-                "creator": {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url'], "sameAs": [c['url']], "image": BASE + 'img/creators/mattmurphyai.png'},
+                "creator": {"@type": "Person", "name": c['name'], "alternateName": c['handle'], "url": c['url'], "sameAs": [c['url']], "image": BASE + 'img/creators/mattmurphyai-photo.jpg'},
                 "author": {"@type": "Person", "name": c['name'], "url": c['url']}})
 
 G17['css'] = """
   .cc{position:relative;border:1px solid #e0b24a;border-radius:20px;padding:22px 22px 20px;margin:8px 0 26px;background:linear-gradient(180deg,rgba(224,178,74,.12),rgba(224,178,74,.03)),var(--card);box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
   .cc .who{display:flex;gap:16px;align-items:center;margin:0 0 12px}
   .cc .who>a,.pcard .row>a{flex:none;display:block;line-height:0}
+  .pic{position:relative;display:block;flex:none}
+  .pic .ph{width:100%;height:100%}
+  .pic .lg{position:absolute;right:-6px;bottom:-6px;background:#fff}
   .cc img,.pcard img{border-radius:50%;display:block;border:2px solid #e0b24a;flex:none;max-width:none;object-fit:cover;aspect-ratio:1/1}
   .cc .eyebrow{margin:0 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
   .cc .name{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,4.2vw,30px);line-height:1.25;font-weight:700;color:var(--ink)}
@@ -1193,7 +1196,7 @@ G17['body'] = f"""<article class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','index.html'),('AI and patching','')])}
 <h1>{esc(G17['h1'])}</h1>
 <p class="byline">Key Technologies &middot; Published December 1, 2026 &middot; Based on a video by {_credit_html()}</p>
-<div class="cc"><div class="who"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener" aria-label="Open {esc(VIDEO_CREDIT['handle'])} on Instagram"><img src="../img/creators/mattmurphyai.png" alt="Matt Murphy's Instagram profile picture" width="76" height="76"></a><div><p class="eyebrow">Credit where it is due</p><p class="name">This briefing exists because of {_credit_html()}</p></div></div>
+<div class="cc"><div class="who"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener" aria-label="Open {esc(VIDEO_CREDIT['handle'])} on Instagram"><span class="pic" style="width:88px;height:88px"><img class="ph" src="../img/creators/mattmurphyai-photo.jpg" alt="Matt Murphy, a still from his video" width="88" height="88"><img class="lg" src="../img/creators/mattmurphyai.png" alt="Matt Murphy's Instagram profile picture" width="36" height="36"></span></a><div><p class="eyebrow">Credit where it is due</p><p class="name">This briefing exists because of {_credit_html()}</p></div></div>
 <p>He made the short video that explained all of this in two and a half minutes. We built this page around his idea, checked the facts, and added steps for small businesses. Go and follow him: his videos are worth your time.</p>
 <p style="margin:0"><a class="btn btn-primary" href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener">Follow {esc(VIDEO_CREDIT['handle'])} on Instagram</a></p></div>
 <div class="tldr"><b>Short answer:</b> bug fixes are being published faster, and attackers are using AI to turn a published fix into an attack. That makes <b>how quickly you install updates</b> a business number, not just a technical one. This briefing started with a short video by {_credit_html()}. We watched the whole thing and checked each claim against the reports.</div>
@@ -1255,7 +1258,7 @@ G17['body'] = f"""<article class="wrap guide">
 <p>We help businesses answer the three questions: take the inventory, check access and permissions, and set up a plain patching routine with a person approving changes. Our <a href="../key-platform/demos/cybersecurity.html">agentic security service</a> shows how that can work, and our guide to <a href="white-hat-gray-hat-black-hat-explained.html">white, gray and black hat hackers</a> explains who to trust with access. Everything is done with your permission, inside the access you grant, with your accounts in your name.</p>
 
 <h2>About the creator</h2>
-<div class="tldr pcard" style="border-color:#e0b24a;margin-bottom:18px"><div class="row" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener" aria-label="Open {esc(VIDEO_CREDIT['handle'])} on Instagram"><img src="../img/creators/mattmurphyai.png" alt="Matt Murphy's Instagram profile picture" width="96" height="96" loading="lazy" style="border-radius:50%;display:block"></a>
+<div class="tldr pcard" style="border-color:#e0b24a;margin-bottom:18px"><div class="row" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener" aria-label="Open {esc(VIDEO_CREDIT['handle'])} on Instagram"><span class="pic" style="width:108px;height:108px"><img class="ph" src="../img/creators/mattmurphyai-photo.jpg" alt="Matt Murphy, a still from his video" width="108" height="108" loading="lazy"><img class="lg" src="../img/creators/mattmurphyai.png" alt="Matt Murphy's Instagram profile picture" width="40" height="40" loading="lazy"></span></a>
 <div style="flex:1 1 220px;min-width:0"><p style="margin:0;font-size:22px;line-height:1.3"><b>Matt Murphy</b></p>
 <p style="margin:0 0 8px"><a href="{esc(VIDEO_CREDIT['url'])}" target="_blank" rel="noopener">{esc(VIDEO_CREDIT['handle'])}</a> on Instagram</p>
 <p style="margin:0 0 4px">Entrepreneur &middot; CEO of The Faction Group &middot; Author of &ldquo;Not Murphy&rsquo;s Law&rdquo;</p>
