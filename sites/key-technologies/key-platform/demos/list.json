@@ -261,6 +261,15 @@
   "href": "demos/sales-call-coach.html"
  },
  {
+  "slug": "payment-recovery",
+  "num": "31",
+  "title": "Payment Recovery & Collections",
+  "tag": "A team of agents follows up on overdue invoices by email, text and phone, offers payment plans, and hands anything sensitive to a person.",
+  "cat": "Customers & Communication",
+  "thumb": "demos/thumbs/payment-recovery.jpg",
+  "href": "demos/payment-recovery.html"
+ },
+ {
   "slug": "rewards",
   "num": "P",
   "title": "Key Rewards",

@@ -668,6 +668,62 @@ T.callcoach=function(root){
  q('#cct0',root).onclick=function(){pick(0)};q('#cct1',root).onclick=function(){pick(1)};q('#cct2',root).onclick=function(){pick(2)};
 };
 
+/* ---------- 31 Payment Recovery: a team of agents follows up on overdue invoices, with the rules built in ---------- */
+T.recovery=function(root){
+ /* Fictional business and customers. Nothing is sent, called or charged. Rules shown here are examples; the real rules depend on who is collecting, what is owed and where, and are set with your attorney. */
+ var BIZ='Sunrise HVAC';
+ var acct={
+  a:{n:'Maria Alvarez',inv:'1042',amt:240,days:9,note:'Pays late sometimes. Opted in to texts.',sms:true,flag:''},
+  b:{n:'Desert Property Group',inv:'1038',amt:1180,days:21,note:'Business customer. Email on file, no text consent.',sms:false,flag:''},
+  c:{n:'Tom Whitaker',inv:'1031',amt:560,days:34,note:'Says the repair was not finished. Disputed by phone.',sms:true,flag:'dispute'}};
+ var key='a',stopSms=false,stopAll=false,plan=false;
+ root.innerHTML='<p class="micro" style="margin:0 0 12px">Fictional business, customers and invoices. Nothing is sent or called. The amounts are made-up examples.</p>'+
+ '<div class="two-columns"><div class="panel"><div class="panel-heading"><h3>1. Pick an overdue account</h3>'+tag('Fictional','outline')+'</div>'+
+ '<label for="rc">Customer</label><select id="rc"><option value="a">Maria Alvarez, 9 days late</option><option value="b">Desert Property Group, 21 days late</option><option value="c">Tom Whitaker, 34 days late (disputed)</option></select>'+
+ '<div id="ri" class="micro" style="margin:8px 0 12px"></div>'+
+ '<h3 style="margin-top:6px">2. Your rules</h3>'+
+ '<label for="rm">Most contacts in one week: <b id="rmv">3</b></label><input id="rm" type="range" min="1" max="7" value="3">'+
+ '<label for="rp">Payment plan, longest allowed</label><select id="rp"><option value="3">3 monthly payments</option><option value="6" selected>6 monthly payments</option><option value="12">12 monthly payments</option></select>'+
+ '<label for="ra">Who approves a plan</label><select id="ra"><option value="person">A person on your team</option><option value="within">The agent, inside the limit above</option></select>'+
+ '<p class="micro">Calls and texts only between 8 AM and 9 PM in the customer\'s time zone. This is always on.</p>'+
+ '<div class="action-row"><button class="primary" id="rg" type="button">Build the follow-up plan (demo)</button></div></div>'+
+ '<div class="panel"><h3>The agent team</h3><div id="rt"></div></div></div>'+
+ '<div class="panel" style="margin-top:14px"><div class="panel-heading"><h3>The plan for this account</h3><span id="rs"></span></div><div id="rl" class="muted">Press the button to see the plan.</div>'+
+ '<div id="rb" hidden style="margin-top:12px"><p class="micro" style="margin:0 0 6px"><b>Try what the customer might say:</b></p><div class="action-row" style="flex-wrap:wrap"><button type="button" class="btn btn-ghost" data-r="cant">&ldquo;I can\'t pay it all right now&rdquo;</button><button type="button" class="btn btn-ghost" data-r="dispute">&ldquo;I dispute this charge&rdquo;</button><button type="button" class="btn btn-ghost" data-r="stop">&ldquo;Stop texting me&rdquo;</button><button type="button" class="btn btn-ghost" data-r="paid">&ldquo;I just paid&rdquo;</button></div></div></div>'+
+ '<div class="panel" style="margin-top:14px"><h3>What the rules guard before every message or call</h3><ul style="margin:8px 0 0;padding-left:18px"><li>The right person, with the business named up front</li><li>Allowed hours, and a cap on how often one person is contacted</li><li>Texts only with consent on file; STOP is honored at once, on every channel it covers</li><li>A dispute, a request to stop, a lawyer, a bankruptcy or a hardship note stops the agents and hands the account to a person</li><li>No threats, no pressure, nothing misleading, and nothing said to anyone but the customer</li><li>Every contact, reply and decision is written down</li></ul>'+
+ '<p class="micro" style="margin-top:10px">Collecting money is regulated, and the rules depend on who is collecting, what is owed and where. This demo is an example, not legal advice. We set the real rules with your attorney, and a collection agency or lawyer handles anything beyond friendly follow-up.</p></div>';
+ var team=[['Reminder agent','Sends a friendly email and, if the customer opted in, a text, with a pay link'],['Call agent','Places or schedules a call where the rules and consent allow, and a person takes any call that gets difficult'],['Plan agent','Offers a payment plan inside the limits you set, and writes it down'],['Rules guard','Checks hours, frequency, consent and opt-outs before anything goes out'],['Person on your team','Decides disputes, hardship, big accounts and anything unusual']];
+ q('#rt',root).innerHTML=team.map(function(t){return '<div class="rowstat"><span><b>'+esc(t[0])+'</b><br><span class="micro">'+esc(t[1])+'</span></span></div>'}).join('');
+ var rc=q('#rc',root),rm=q('#rm',root),rp=q('#rp',root),ra=q('#ra',root);
+ function money(n){return '$'+n.toLocaleString('en-US')}
+ function info(){var a=acct[key];q('#ri',root).innerHTML='Invoice '+a.inv+' for '+money(a.amt)+', '+a.days+' days past due. '+esc(a.note)}
+ function step(day,who,what,chk,hold){return '<div class="rowstat" style="align-items:flex-start"><span><b>'+esc(day)+' · '+esc(who)+'</b><br>'+what+(chk?'<br><span class="micro">Checked: '+esc(chk)+'</span>':'')+'</span><span>'+(hold?'Held for a person':'Ready')+'</span></div>'}
+ function build(){
+  var a=acct[key],cap=+rm.value,months=+rp.value,mo=Math.ceil(a.amt/months),h='',st='Follow-up plan ready';
+  q('#rmv',root).textContent=cap;
+  if(stopAll||a.flag==='dispute'){
+   h=step('Now','Rules guard','All automatic contact stops. '+(a.flag==='dispute'?'The customer says the work was not finished.':'The customer asked for contact to stop.'),'A dispute is never argued by an agent',false)+
+     step('Today','Person on your team','Reviews the job notes and the dispute, and decides: fix, credit or confirm the invoice. Only written, calm contact from here.','Nothing goes out until a person approves',true);
+   st='Stopped: a person decides';
+  }else{
+   h=step('Day 0','Reminder agent','Email: "Hi '+esc(a.n.split(' ')[0])+', invoice '+a.inv+' from '+BIZ+' for '+money(a.amt)+' is still open. You can pay or set up a plan here: [pay link]."','Business named, your hours, easy way to reply',false);
+   if(a.sms&&!stopSms&&cap>=2)h+=step('Day 3','Reminder agent','Text: "'+BIZ+': invoice '+a.inv+' is still open. Pay or set up a plan: [pay link]. Reply STOP to opt out."','Consent on file, opt-out line, allowed hours',false);
+   else h+=step('Day 3','Reminder agent',a.sms&&stopSms?'No text: the customer opted out of texts. A second email goes out instead.':(cap<2?'No text: your weekly cap is '+cap+'. A second email waits for the next week.':'No text: this customer has not agreed to texts. A second email goes out instead.'),'Texts only with consent',false);
+   h+=step('Day 7','Call agent','A call between 8 AM and 9 PM their time, only where the rules and the customer\'s consent allow an automated call; otherwise a person makes it. The caller says who it is and why it is calling, and a person takes over the moment it gets hard.','Consent, hours, frequency cap, no details left for anyone else',false);
+   h+=step('Day 10','Plan agent',plan?'Plan agreed: '+months+' payments of about '+money(mo)+'. Written down and confirmed by email.':'Offers a plan of up to '+months+' payments of about '+money(mo)+' each.'+(ra.value==='person'?' A person on your team approves it first.':' The agent can approve it inside your limit.'),ra.value==='person'&&!plan?'Approval needed':'Inside the limit you set',ra.value==='person'&&!plan);
+   h+=step('Day 21','Person on your team','Still unpaid: a person decides the next step, such as a call, a letter or handing it to a collection agency or attorney. The agents never threaten.','Nothing escalates on its own',true);
+  }
+  q('#rl',root).innerHTML=h;q('#rs',root).innerHTML=tag(st,st.indexOf('Stopped')===0?'danger':'ok');q('#rb',root).hidden=false;
+ }
+ rc.onchange=function(){key=rc.value;stopSms=false;stopAll=false;plan=false;info();q('#rl',root).innerHTML='Press the button to see the plan.';q('#rb',root).hidden=true;q('#rs',root).innerHTML=''};
+ rm.oninput=function(){q('#rmv',root).textContent=rm.value};
+ q('#rg',root).onclick=function(){plan=false;stopSms=false;stopAll=false;build();say('Plan built (demo, nothing sent)')};
+ qa('[data-r]',root).forEach(function(b){b.onclick=function(){var r=b.getAttribute('data-r');
+  if(r==='stop'){stopSms=true}else if(r==='dispute'){stopAll=true}else if(r==='cant'){plan=true}else if(r==='paid'){q('#rl',root).innerHTML=step('Now','Rules guard','All follow-up stops. A person confirms the payment landed before the account is closed.','No more messages once it is confirmed',true);q('#rs',root).innerHTML=tag('Paid: waiting for a person to confirm','ok');say('Stopped (demo)');return}
+  build();say(r==='stop'?'Texts turned off for this customer':r==='dispute'?'Stopped: a person decides':'Plan offered (demo)')}});
+ info();
+};
+
 /* ---------- 28 Text Message Marketing: campaign dashboard with the rules built in ---------- */
 T.sms=function(root){
  /* Fictional sample data. Texts go only to people who opted in. The system adds the business name and the opt-out line, keeps to allowed hours, limits how often one person is texted, and handles STOP and HELP. Nothing is sent. */
