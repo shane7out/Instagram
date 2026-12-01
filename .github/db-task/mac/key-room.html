@@ -267,7 +267,7 @@
 <!--OWNER-AUTH-END-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Key Tech Room — LVR</title>
+<title>Octopus — Key Technologies</title>
 <meta name="robots" content="noindex">
 <style>
   :root{
@@ -316,7 +316,7 @@
   .tool-desc{font-size:13px;color:var(--ink-dim);margin-top:3px;}
   .tool-note{font-size:11.5px;color:var(--ink-dim);opacity:.75;margin-top:4px;}
   .tool-arrow{font-size:20px;color:var(--key-light);flex-shrink:0;}
-  .badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;background:#f0c239;color:#2b2100;vertical-align:middle;}
+  .badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;background:#00a8e1;color:#04121f;vertical-align:middle;}
   .badge[hidden]{display:none;}
   .panel{max-width:604px;width:calc(100% - 36px);box-sizing:border-box;margin:18px auto 0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;}
   .panel-title{font-size:15px;font-weight:800;margin-bottom:4px;}
@@ -382,8 +382,8 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
 
 <div id="app">
   <header>
-    <h1>Key Tech Room</h1>
-    <p>Everything new, in one place.</p>
+    <h1>Octopus</h1>
+    <p>Key Technologies at the head, everything underneath, in one place.</p>
   </header>
   <div class="panel" id="statusPanel">
     <div class="panel-title">Right now</div>
@@ -402,7 +402,7 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
       <div class="tool-arrow">↗</div>
     </a>
     <a class="tool-card" href="https://lvr-data-a60c1.web.app/key-inbox.html">
-      <div><div class="tool-name">Inbox</div><div class="tool-desc">Every form message and sign-up in one slick inbox. Read, search, reply, mark status.</div></div>
+      <div><div class="tool-name">Inbox<span class="badge" id="bd-inbox" hidden></span></div><div class="tool-desc">Every form message and sign-up in one slick inbox. Read, search, reply, mark status.</div></div>
       <div class="tool-arrow">↗</div>
     </a>
     <a class="tool-card" href="https://lvr-data-a60c1.web.app/key-leads.html">
@@ -515,6 +515,7 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
     fetch(DB + '/key_leads/leads.json').then(function (r) { return r.json(); }).then(function (ld) {
       var n = Object.keys(ld || {}).filter(function (k) { return ld[k] && (!ld[k].status || ld[k].status === 'new'); }).length;
       setBadge('bd-leads', n, n === 1 ? 'new' : 'new');
+      setBadge('bd-inbox', n, n === 1 ? 'new message' : 'new messages');
     }).catch(function () {});
   }
 
