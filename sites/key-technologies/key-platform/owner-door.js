@@ -1,15 +1,21 @@
-/* Owner shortcut (Shane, 2026-11-26): tap or click the Key Technologies.si logo at the top left TWO times in a row, quickly (Shane changed it from five to two on 2026-12-01), and the blue PIN pad
-   opens (launcher.html: after the PIN you pick which of your sites or tools to open, the Key Rewards Treasury among them). It used to be five. Each tap has to come within
-   a second of the one before; a pause starts the count over. A single tap still just takes you to the top of the page. Nothing is shown or
-   opened without the PIN: this only saves typing the address. No tracking, no network calls. */
+/* Owner shortcuts (Shane, 2026-11-26, changed 2026-12-01: "remember, 2 and 5"). On the home page, tap or click the Key Technologies.si logo at the top left:
+     TWO quick taps  -> your Inbox (the email-style screen of form messages and sign-ups; it asks for the owner sign-in),
+     FIVE quick taps -> the owner stats (the visitor report).
+   Each tap has to come within a moment of the one before; a pause starts the count over. After two taps the page waits a moment in case a third tap is coming,
+   so five taps never open the Inbox by mistake. One tap still just takes you to the top of the page. Nothing opens without the owner sign-in on those pages:
+   this only saves typing the address. No tracking, no network calls. */
 (function () {
-  var count = 0, last = 0, GAP = 1000, NEED = 2, DOOR = '/launcher.html';
+  var count = 0, timer = null, WAIT = 650;
+  var INBOX = 'https://lvr-data-a60c1.web.app/key-inbox.html', STATS = '/key-pageviews.html';
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('header a.logo, a.logo');
     if (!a) return;
-    var now = Date.now();
-    count = (now - last < GAP) ? count + 1 : 1;
-    last = now;
-    if (count >= NEED) { count = 0; last = 0; e.preventDefault(); location.href = DOOR; }
+    count += 1;
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (count >= 5) { count = 0; e.preventDefault(); location.href = STATS; return; }
+    timer = setTimeout(function () {
+      var n = count; count = 0; timer = null;
+      if (n === 2) location.href = INBOX;
+    }, WAIT);
   }, true);
 })();
