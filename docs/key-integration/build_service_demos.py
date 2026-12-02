@@ -89,14 +89,67 @@ HOSTED_VIDEOS = {
                    'A short animated walk-through of one guest\'s visit, from the code on the table to the reminder texts.',
                    'This explainer was shared with us and its creator is not named in the file. If it is yours, tell us and we will add your credit or take it down.'),
 }
+# Transcript of the ON-SCREEN WORDS of each hosted video (no speech-to-text here; read frame by frame every 3 s; the seconds between lines are not listed). slug -> list of (time, text)
+HOSTED_TRANSCRIPTS = {
+ 'guest-journey': [
+  ('0:00', 'The problem. A restaurant. Then the customer disappears. No follow-up, ever: 0 messages sent.'),
+  ('0:09', 'Mary walks in. Scan to view the menu: a QR code on the table.'),
+  ('0:15', 'Before the menu appears (Bella Casa, a made-up restaurant), a welcome offer: "A gift before you order. Would you like a FREE APPETIZER on your next visit?" Yes, please! or Maybe later.'),
+  ('0:21', 'Four details captured: "Claim your reward." Name (Mary Johnson), phone, email, birthday.'),
+  ('0:24', 'Unique code, 14 days. "Your reward is ready. FREE APPETIZER for Mary, next visit." Code MJ-7K29, valid 14 days.'),
+  ('0:30', 'An AI chat menu: "Our Menu. Browse, or just ask me anything." Starters, mains, desserts and drinks with sample prices.'),
+  ('0:36', 'Instant answers. Guest: "Do you have any chicken dishes?" Bella AI: "Yes! We have 4 chicken dishes": Grilled Lemon Chicken $18, Chicken Parmigiana $20, Chicken Alfredo $19, Crispy Chicken Wings $12.'),
+  ('0:42', 'AI checks the menu. Guest: "Is the chicken gluten-free?" Steps shown: checking menu information, reading allergen details, matching your question.'),
+  ('0:45', 'A safe recommendation. "Some of it. Chicken Parmigiana and Alfredo contain gluten, but our Grilled Lemon Chicken is naturally gluten-free. I\'d go with this one: Grilled Lemon Chicken, $18."'),
+  ('0:48', 'Order placed. "Added to order," 1 item, $18.00, Place order.'),
+  ('0:51', 'The feedback moment. "Thanks for dining, Mary! How was your experience?" Five stars, then "Share it on Google: Leave a Google review."'),
+  ('0:54', 'She leaves. The system stays.'),
+  ('0:57', 'A week before her birthday: a countdown from 7 days to the birthday.'),
+  ('1:00', 'A text arrives: "Your birthday is coming up!"'),
+  ('1:03', 'Seven days later: Day 3.'),
+  ('1:06', 'Another reminder: "Your birthday is coming up! We have a special gift waiting for you."'),
+  ('1:09', 'Another reminder: "Mary, we still owe you that free app[etizer]!"'),
+  ('1:12', 'Reward still active: "Your reward is available for another seven days." FREE APPETIZER, code MJ-7K2Q, 7 days left.'),
+  ('1:15', 'She redeems her reward.'),
+  ('1:18', 'Loyalty points increase: 170 points, +50.'),
+  ('1:21', 'Special discount: "Bring a friend and enjoy a special discount together." Share with a friend.'),
+  ('1:24', 'Mary shares the offer with a friend.'),
+  ('1:27', 'The same steps for every new customer, in a circle: 1 Scan, 2 Offer, 3 AI menu, 4 Review, 5 Reminders, 6 Rewards, 7 Referral.'),
+  ('1:33', 'An ongoing relationship. The closing words: "One scan. A customer for life."'),
+ ],
+}
+# What needs care in a hosted video (honest wording): slug -> text shown under it
+HOSTED_CARE = {
+ 'guest-journey': 'What needs care: the people, restaurant, prices and codes in this video are made up. The gluten-free answer is an example only. A real menu helper answers only from the kitchen\'s own written list and says so when it does not know, and a guest with an allergy should always tell the server. Reminder and birthday texts go only to guests who agreed, with STOP honored. Nobody can promise how many guests come back, and we do not.',
+}
+HOSTED_META = {  # for the VideoObject markup
+ 'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT1M37S', date='2026-12-02', desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, reminder and birthday texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
+}
 def hosted_video_block(slug):
     v = HOSTED_VIDEOS.get(slug)
     if not v: return ''
-    return ('<div class="panel" style="margin-top:14px"><h3 style="margin:0 0 10px">%s</h3>'
-            '<div style="max-width:min(400px,calc((100vh - 140px) * 0.5625));min-width:220px;margin:0 auto"><video controls playsinline loop data-autoplay preload="none" poster="%s" aria-label="%s" '
-            'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
-            '<source src="%s" type="video/mp4">Your browser cannot play this video.</video></div><script src="../../video-autoplay.js" defer></script>'
-            '<p style="margin:12px 0 0">%s</p><p class="micro" style="margin:8px 0 0">%s</p></div>') % (esc(v[2]), v[1], esc(v[2]), v[0], esc(v[3]), esc(v[4]))
+    import json as _json
+    care = HOSTED_CARE.get(slug)
+    tr = HOSTED_TRANSCRIPTS.get(slug)
+    m = HOSTED_META.get(slug)
+    out = ('<div class="panel" style="margin-top:14px"><h3 style="margin:0 0 10px">%s</h3>'
+           '<div style="max-width:min(400px,calc((100vh - 140px) * 0.5625));min-width:220px;margin:0 auto"><video controls playsinline loop data-autoplay preload="none" poster="%s" aria-label="%s" '
+           'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
+           '<source src="%s" type="video/mp4">Your browser cannot play this video.</video></div><script src="../../video-autoplay.js" defer></script>'
+           '<p style="margin:12px 0 0">%s</p>') % (esc(v[2]), v[1], esc(v[2]), v[0], esc(v[3]))
+    if care: out += '<p style="margin:10px 0 0">%s</p>' % esc(care)
+    if tr:
+        out += ('<details style="margin:12px 0 0;border:1px solid var(--line,#2b3a48);border-radius:12px;padding:0 14px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">Read the transcript</summary>'
+                '<p class="micro" style="margin:0 0 8px">Written from the words shown on screen. Seconds between the lines are not listed.</p>'
+                '<ol style="list-style:none;margin:0 0 12px;padding:0">%s</ol></details>') % ''.join('<li style="margin:0 0 8px"><strong>%s</strong> %s</li>' % (t, esc(x)) for t, x in tr)
+    out += '<p class="micro" style="margin:8px 0 0">%s</p>' % esc(v[4])
+    if m:
+        ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": m['name'], "description": m['desc'],
+              "thumbnailUrl": "https://keytechnologies.si/" + v[1].replace('../../', ''), "uploadDate": m['date'], "duration": m['dur'],
+              "contentUrl": "https://keytechnologies.si/" + v[0].replace('../../', ''), "inLanguage": "en",
+              "publisher": {"@type": "Organization", "name": "Key Technologies.si", "url": "https://keytechnologies.si/"}}
+        out += '<script type="application/ld+json">%s</script>' % _json.dumps(ld)
+    return out + '</div>'
 
 def video_block(slug):
     if slug in HOSTED_VIDEOS: return ''  # hosted videos sit at the top of the page (right under the title)
