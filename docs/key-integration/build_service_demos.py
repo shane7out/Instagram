@@ -85,7 +85,7 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey-v2.mp4', '../../video/restaurant-guest-journey-poster-v2.jpg', 'Watch: one guest\'s visit, start to finish',
+ 'guest-journey': ('../../video/restaurant-guest-journey-v3.mp4', '../../video/restaurant-guest-journey-poster-v3.jpg', 'Watch: one guest\'s visit, start to finish',
                    'A short animated walk-through of one guest\'s visit, from the code on the table to the reminder texts.',
                    'This explainer was shared with us and its creator is not named in the file. If it is yours, tell us and we will add your credit or take it down.'),
 }
