@@ -293,7 +293,7 @@
    The email is Dynadot's webmail for now (later it can be our own screen). Nothing here stores a PIN or sends one anywhere except the same
    owner sign-in every other owner page uses. The redirect only happens after the PIN pad itself reports success (the pad closes and the sign-in changes). */
 (function () {
-  var MAIL = 'https://webmail.dynadot.com/', armed = false;
+  var MAIL = 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1', armed = false;
   var msg = document.getElementById('msg');
   function pad() { if (window.OWNER_AUTH) { armed = true; window.OWNER_AUTH.dialog(); } else msg.textContent = 'Owner sign-in is not available on this page.'; }
   document.getElementById('go').addEventListener('click', pad);
