@@ -236,19 +236,7 @@
         }, 400);
       });
     }
-    // ---- Sound button, top right (Shane, 2026-12-02: "as soon as they open it up it starts playing ... a little button in the top right corner to kill the sound"): icon only, always there.
-    // A speaker while the voice is audible (press = kill the sound); a crossed-out speaker while it is silent (press = sound on, from the start if still early). ----
-    if (cp && v.hasAttribute('data-autoplay')) {
-      var spk = document.createElement('button'); spk.type = 'button'; spk.setAttribute('data-nogesture', '');
-      spk.style.cssText = 'position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.55);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0';
-      var ICON_ON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-      var ICON_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 5 6M21 9l-5 6"/></svg>';
-      w.appendChild(spk);
-      var spkPaint = function () { var snd = !v.muted && !v.paused && !v.ended; spk.innerHTML = snd ? ICON_ON : ICON_OFF; spk.setAttribute('aria-label', snd ? 'Turn the sound off' : 'Turn the sound on'); };
-      ['volumechange', 'play', 'pause', 'playing', 'ended', 'loadedmetadata'].forEach(function (n) { v.addEventListener(n, spkPaint); });
-      spk.addEventListener('click', function (e) { e.stopPropagation(); if (v._ktToggleSound) v._ktToggleSound(); setTimeout(spkPaint, 60); });
-      spkPaint();
-    }
+    // (Shane, 2026-12-02: the round sound button in the top-right corner was removed, "only distracting". Click the picture to play, tap to pause, tap again to play; the bar and the page's Sound pill still switch the sound.)
     // ---- End card (Shane, 2026-12-02: "at the end of the video, like a commercial: if you would like this for your restaurant or business, contact us ... share in the bottom right corner"):
     // data-end-card='{"at":seconds,"title":"...","text":"...","label":"Contact us","href":"..."}' puts a card over the picture from `at` seconds on and keeps it after the end (no loop): a big Contact button and a Share button.
     var ec = null; try { ec = JSON.parse(v.getAttribute('data-end-card') || 'null'); } catch (e) {}
