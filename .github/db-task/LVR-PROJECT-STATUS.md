@@ -1638,3 +1638,6 @@ key-inbox.html (mac/): email-style screen (folders, search, unread dots, detail 
 2026-12-01 Inbox polish (key-inbox.html): date groups (Today/Yesterday/This week...), message shown as its own highlighted card, copy buttons for email and phone, loading skeleton, mark all read, j/k and / keys, unread count in the tab title, checks for new messages every minute. 37 browser checks pass (320/390/1280). Still form messages and sign-ups only; the real mailbox needs the provider name + Shane OK for new outside hosts.
 
 2026-12-01 (check-in 14:35 UTC): the Key Room hub (mac/key-room.html) is now branded "Octopus" (title, heading: Key Technologies at the head, everything underneath), its count badges are Key Technologies blue (were yellow), and the Inbox tile shows "N new messages" (new leads). Goes live with the next deploy-key-room.sh. NOTE: the Key Room still uses its older PIN/session screen, not the owner sign-in; worth moving to the owner sign-in like key-leads (apply-owner-gate.py) when Shane OKs.
+
+### 2026-12-02 - Pho Society added as num 60077 (standing rule 10a, Shane's Instagram screenshot; db-task run 46804029084, read-back verified)
+@phosociety.co, Vietnamese, 6111 S Buffalo Dr Ste 180, Las Vegas NV 89113, status pending, attempts set. Phone/email/owner left blank (the only contact in the posts is a hiring flyer for job applicants). Add-only.

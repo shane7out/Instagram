@@ -83,7 +83,23 @@ def briefing_block(slug, margin='margin-top:22px'):
             '<source src="../../video/ai-and-patching-matt-murphy.mp4" type="video/mp4">Your browser cannot play this video.</video></div><script src="../../video-autoplay.js" defer></script>'
             '<p style="text-align:center;margin:12px 0 0"><a class="btn btn-primary" href="../../guides/ai-and-patching-why-fast-updates-matter.html">Read the full briefing, listen, or see the fact check</a></p></div>') % margin
 
+# Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
+HOSTED_VIDEOS = {
+ 'guest-journey': ('../../video/restaurant-guest-journey.mp4', '../../video/restaurant-guest-journey-poster.jpg', 'Watch: how a guest journey works',
+                   'A short animated walk-through of one guest\'s visit, from the code on the table to the reminder texts. The demo above is our own working version.',
+                   'This explainer was shared with us and its creator is not named in the file. If it is yours, tell us and we will add your credit or take it down.'),
+}
+def hosted_video_block(slug):
+    v = HOSTED_VIDEOS.get(slug)
+    if not v: return ''
+    return ('<div class="panel" style="margin-top:22px"><h3>%s</h3><p>%s</p>'
+            '<div style="max-width:400px;margin:14px auto 0"><video controls playsinline data-autoplay preload="none" poster="%s" aria-label="%s" '
+            'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
+            '<source src="%s" type="video/mp4">Your browser cannot play this video.</video></div><script src="../../video-autoplay.js" defer></script>'
+            '<p class="micro" style="text-align:center;margin:12px 0 0">%s</p></div>') % (esc(v[2]), esc(v[3]), v[1], esc(v[2]), v[0], esc(v[4]))
+
 def video_block(slug):
+    if slug in HOSTED_VIDEOS: return hosted_video_block(slug)
     v = VIDEOS.get(slug)
     if not v: return briefing_block(slug)
     reel = ('<div class="panel" style="margin-top:0"><h3>%s</h3><p>%s</p>'
