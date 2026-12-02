@@ -1367,6 +1367,62 @@ document.addEventListener("play",function(e){{if(e.target&&e.target.matches&&e.t
 GUIDES['G17'] = G17
 
 
+# ================= Guide 18: AI and SI are the same thing (a name change) =================
+G18 = dict(slug='ai-and-si-same-thing-new-name', date='2026-12-02',
+  title='AI and SI: The Same Thing, Under a New Name | Key Technologies.si',
+  desc='Why Key Technologies says SI (Super Intelligence) for what most people call AI, what has not changed, and what to know when you read either name.',
+  h1='AI and SI are the same thing: it is a name change',
+  short='A short, plain explanation of why we say SI (Super Intelligence) for what most people call AI, and what that does and does not mean.')
+G18['faq'] = [
+ ('Is SI different from AI?', 'No. At Key Technologies they mean the same thing. SI stands for Super Intelligence, and it is our name for what most people call AI, or Artificial Intelligence.'),
+ ('Did someone officially rename AI?', 'No. SI is the name we have chosen to use. Many people still say AI, and they will for a long time. Both mean the same thing here.'),
+ ('Does the new name change what the tools can do?', 'No. A name does not change a tool. The same strengths and the same limits apply, and a person should still check anything important.'),
+ ('Does this mean you build superintelligent AI?', 'No. We use the most advanced AI available as a working tool for businesses. In the news, superintelligence sometimes means a possible future level of AI far beyond people. That is a different, much bigger idea.'),
+ ('Do I have to say SI?', 'No. Say AI, say SI, or say both. We understand either one.')]
+G18['body'] = f"""<article class="wrap guide">
+{crumbs_html([('Home','../index.html'),('Guides','index.html'),('AI and SI','')])}
+<h1>{esc(G18['h1'])}</h1>
+<p class="byline">Key Technologies &middot; Published December 2, 2026</p>
+<div class="tldr"><b>Short answer:</b> at Key Technologies, <b>AI and SI mean the same thing</b>. SI stands for <b>Super Intelligence</b>. It is our name for what most people call AI, or Artificial Intelligence. Same technology, new name. Most people will keep saying AI for a long time, and that is fine. Whenever you hear either one, it is the same thing.</div>
+
+<h2>What stays exactly the same</h2>
+<ul>
+<li>The tools: assistants that read, write, answer questions, sort information and take on busywork.</li>
+<li>What they do well, and where they still make mistakes.</li>
+<li>The need for a person to check anything that matters, such as money, health, legal and safety questions.</li>
+<li>Privacy and security: where your information goes still matters, whatever the technology is called.</li>
+</ul>
+<p>A new name does not make a tool smarter or safer. It only changes the word we use.</p>
+
+<h2>Why we say SI</h2>
+<p>We think the word <i>artificial</i> makes this technology sound like a poor imitation. These tools now write, read, plan and answer questions at a level that surprises most people. We think <b>Super Intelligence</b> fits better, so that is the name we use. It is our choice of name. It is not a rule that anyone has set for the whole industry.</p>
+
+<h2>Will everyone start saying SI?</h2>
+<p>Probably slowly. People have said AI for a long time, and they will keep saying it for years. In time, more people may say SI. Either way it is the same thing, so there is nothing to relearn. If you see AI or SI on our site, in a demo or in a conversation with us, it means the same tools.</p>
+
+<h2>One thing to know when you read the news</h2>
+<p>Outside our site, people sometimes use the word <i>superintelligence</i> for a possible future level of AI that goes far beyond people. That is a different and much bigger idea, and it is not what we sell. At Key Technologies, SI is simply our name for the AI tools that work today, used carefully, with a person checking the important parts.</p>
+
+<h2>What this means for you</h2>
+<ul>
+<li>You do not need new vocabulary to use any of this.</li>
+<li>Ask any provider what the tool does, what it cannot do, who checks the results, and where your information goes.</li>
+<li>Judge a tool by what it does for your business, not by what it is called.</li>
+</ul>
+
+<h2>Where Key Technologies fits</h2>
+<p>We set up and run these tools for small businesses: answering calls and messages, sorting email, booking, follow-up, content and more. You can <a href="../index.html#services">see every service and try a live demo of each</a>, with clearly labeled fictional data.</p>
+
+{faq_html(G18['faq'])}
+
+<div class="guide-cta"><h2>Questions about AI or SI for your business?</h2>
+<p>Tell us what you are trying to do. The first call is free, and we will say honestly what would help and what would not.</p>
+<div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../index.html#services">See the services</a></div></div>
+{more([('What is AI/SI? A plain-English guide for business owners','What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.','what-is-ai-si.html'),('AI terms in plain English: a glossary for business owners','Short, jargon-free definitions of the AI words business owners hear most.','ai-terms-plain-english.html')])}
+</article>"""
+GUIDES['G18'] = G18
+
+
 def build():
     os.makedirs(SITE + 'guides', exist_ok=True)
     for g in GUIDES.values():

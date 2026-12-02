@@ -340,6 +340,15 @@
   /* ---- trust strip ---- */
   .trust-band{padding-block:0 12px;border-top:none;}
   #services{padding-top:22px;}
+  .aisi{display:flex;align-items:stretch;gap:12px;margin-top:18px;max-width:430px;}
+  .aisi-n{flex:1;border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;background:var(--card);}
+  .aisi-n b{font-size:30px;font-weight:900;line-height:1.1;color:#fff;letter-spacing:.02em;}
+  .aisi-n span{font-size:13px;color:var(--ink-dim);line-height:1.3;}
+  .aisi-n.now{border-color:var(--key-blue);box-shadow:0 0 0 3px rgba(0,168,225,.18);}
+  .aisi-n.now b{color:var(--key-light);}
+  .aisi-a{display:flex;align-items:center;color:var(--key-light);flex:none;}
+  .aisi-line{margin:12px 0 0;font-size:1.05em;line-height:1.45;max-width:520px;}
+  .aisi-line strong{color:#fff;}
   .scroll-cue{text-align:center;margin:14px 0 0;}
   .scroll-cue a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;font-weight:800;font-size:17px;line-height:1.25;color:var(--key-light);text-decoration:none;}
   .scroll-cue a:hover span{text-decoration:underline;}
@@ -606,8 +615,12 @@
     <div class="hero-grid">
       <div>
         <h1>We help you make your business <span class="accent">more profitable.</span></h1>
-        <p class="eyebrow" style="display:block;margin-top:16px;font-size:1.25em;">AI is becoming <strong class="accent" style="font-size:1.12em">SI</strong></p>
-        <p class="hero-sub" style="margin-top:8px;font-size:1.05em;"><strong>Artificial Intelligence (AI) is growing into Super Intelligence (SI).</strong> It is the same technology, getting more capable, and we put the most advanced version to work for you. <a href="#faq" style="white-space:nowrap">What does that mean?</a></p>
+        <div class="aisi" role="group" aria-label="AI and SI are two names for the same thing">
+          <div class="aisi-n"><b>AI</b><span>Artificial Intelligence</span></div>
+          <div class="aisi-a" aria-hidden="true"><svg width="34" height="18" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h29M23 2l8 7-8 7"/></svg></div>
+          <div class="aisi-n now"><b>SI</b><span>Super Intelligence</span></div>
+        </div>
+        <p class="aisi-line"><strong>Same technology. New name.</strong> We call it SI. Whenever you hear AI or SI, it means the same thing.</p>
         <p class="hero-sub" style="margin-top:10px;">Your competitors are starting to use it. Key Technologies connects your business to it,
           puts it to work and shows you how to use it, so you grow while you streamline.</p>
         <p style="margin-top:22px;"><a class="btn btn-primary" href="#lead-short">Get My Free Review</a></p>
@@ -955,8 +968,9 @@
 
     <details open>
       <summary>What does AI/SI (Super Intelligence) mean?</summary>
-      <p style="font-size:1.2em;line-height:1.5;margin-bottom:12px"><strong>AI/SI stands for Artificial Intelligence / <span class="accent">Super Intelligence</span>.</strong> The SI is <strong class="accent">Super Intelligence</strong>: the direction the most advanced AI is heading, and the level of AI we put to work for you.</p>
-      <p>It's not a claim that Key Technologies builds superintelligent AI. It's that we use the most advanced AI available as a real working tool, the same way a contractor reaches for a power tool instead of a hand tool. The AI side is the strategy and automation we build for your business. The SI side is the tool itself: the frontier-level AI we put to work on your behalf, backed by real security and infrastructure fundamentals so the result actually holds up, not just a demo that looks good once.</p>
+      <p style="font-size:1.2em;line-height:1.5;margin-bottom:12px"><strong>AI and SI mean the same thing here.</strong> SI stands for <strong class="accent">Super Intelligence</strong>. It is our name for what most people call AI, or Artificial Intelligence. Same technology, new name.</p>
+      <p>We think &ldquo;artificial&rdquo; makes this technology sound like a poor imitation, and &ldquo;super&rdquo; fits better, so that is the name we use. It is our choice of name, not a rule for the whole industry. Many people will keep saying AI for a long time, and that is fine.</p>
+      <p>The name does not change what the tools can do. We use the most advanced AI available as a real working tool, the same way a contractor reaches for a power tool instead of a hand tool, backed by real security and infrastructure fundamentals so the result actually holds up, not just a demo that looks good once. It is not a claim that Key Technologies builds superintelligent AI. <a href="guides/ai-and-si-same-thing-new-name.html">Read the short explanation</a>.</p>
     </details>
     <details>
       <summary>What does Key Technologies do?</summary>
@@ -1917,7 +1931,7 @@
       "name": "What does AI/SI (Super Intelligence) mean?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "AI/SI stands for Artificial Intelligence / Super Intelligence. The SI is Super Intelligence: the direction the most advanced AI is heading, and the level of AI we put to work for you. It's not a claim that Key Technologies builds superintelligent AI. It's that we use the most advanced AI available as a real working tool, the same way a contractor reaches for a power tool instead of a hand tool. The AI side is the strategy and automation we build for your business. The SI side is the tool itself: the frontier-level AI we put to work on your behalf, backed by real security and infrastructure fundamentals so the result actually holds up, not just a demo that looks good once."
+        "text": "AI and SI mean the same thing here. SI stands for Super Intelligence. It is our name for what most people call AI, or Artificial Intelligence. Same technology, new name. We think artificial makes this technology sound like a poor imitation, and super fits better, so that is the name we use. It is our choice of name, not a rule for the whole industry. Many people will keep saying AI for a long time, and that is fine. The name does not change what the tools can do. We use the most advanced AI available as a real working tool, the same way a contractor reaches for a power tool instead of a hand tool, backed by real security and infrastructure fundamentals so the result actually holds up, not just a demo that looks good once. It is not a claim that Key Technologies builds superintelligent AI."
       }
     },
     {
