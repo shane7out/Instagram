@@ -85,7 +85,7 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey-v12.mp4', '../../video/restaurant-guest-journey-poster-v7.jpg', 'Watch: one guest\'s visit, start to finish',
+ 'guest-journey': ('../../video/restaurant-guest-journey-v13.mp4', '../../video/restaurant-guest-journey-poster-v7.jpg', 'Watch: one guest\'s visit, start to finish',
                    'A short animated walk-through of one guest\'s visit, from the code on the table to the birthday and anniversary greetings.',
                    'This animation was made by KeyTechnologies.si for this page.'),
 }
@@ -115,7 +115,7 @@ HOSTED_TRANSCRIPTS = {
 HOSTED_VOICE_IN_VIDEO = {'guest-journey'}
 # Shane, 2026-12-02: point restaurants from the QR walkthrough to Key Rewards (a separate tool; both can give free food; to be linked up later). Plain markup, no promises, no pricing.
 # End card over the last seconds of the click-to-play video (video-autoplay.js data-end-card): slug -> dict
-HOSTED_ENDCARD = {'guest-journey': {'at': 197.4, 'title': 'Want this for your restaurant or business?', 'text': 'Tell us a little about it. It takes about a minute, and the first conversation is free.', 'label': 'Contact us', 'href': '../../index.html?from=guest-video#lead-short'}}
+HOSTED_ENDCARD = {'guest-journey': {'at': 197.4, 'title': 'Your competitors are starting to use AI like this.', 'text': "Get involved. Any business, any restaurant, anywhere in the world: we'll design it just for you.", 'label': 'Get a custom quote', 'href': '../../index.html?from=guest-video#lead-short', 'logo': '../../brand/key-gold.svg', 'site': 'KeyTechnologies.si'}}
 HOSTED_NEXT = {'guest-journey': '<div class="next-level" style="margin:0 0 16px;padding:14px 16px;border:1px solid var(--line,#2b3a48);border-radius:14px;background:rgba(0,168,225,.06)"><span class="eyebrow">Next level</span><h2 style="font-size:1.2em;margin:6px 0 8px">Want to go further? Key Rewards is a good upgrade</h2><p style="margin:0 0 10px">The walkthrough above is your own QR program. It welcomes each guest, answers menu questions and keeps in touch under your restaurant\'s name.</p><p style="margin:0 0 10px"><strong>Key Rewards</strong> is a separate service we offer: one rewards balance that guests earn and use across participating restaurants. Both can give out free food, and we plan to have the two work side by side.</p><p style="margin:0 0 12px">Every restaurant is different, and each setup takes time and is unique to you, so we send you a custom quote after a short conversation.</p><div class="action-row"><a class="btn btn-primary" href="../../index.html#contact">Ask for a custom quote</a><a class="btn btn-ghost" href="rewards.html">See Key Rewards &rarr;</a></div></div>'}
 HOSTED_NARRATION = {
  'guest-journey': [
@@ -141,7 +141,7 @@ HOSTED_CARE = {
  'guest-journey': 'What needs care: the people, restaurant, prices and codes in this video are made up. The gluten-free answer is an example only. A real menu helper answers only from the kitchen\'s own written list and says so when it does not know, and a guest with an allergy should always tell the server. Birthdays and anniversaries are optional for the guest, and greetings and reminders go only to guests who agreed, with STOP honored. Nobody can promise how many guests come back, and we do not.',
 }
 HOSTED_META = {  # for the VideoObject markup
- 'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT3M26S', date='2026-12-02', share_text="Watch one restaurant guest's visit, from a QR code on the table to birthday and anniversary greetings.", desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, birthday and anniversary greetings, reminder texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
+ 'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT3M30S', date='2026-12-02', share_text="Watch one restaurant guest's visit, from a QR code on the table to birthday and anniversary greetings.", desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, birthday and anniversary greetings, reminder texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
 }
 def hosted_hero(slug, label, title, tag):
     """Hero for a service whose page IS a video: two columns on a computer (video left, words right), one column on a phone."""
@@ -163,7 +163,7 @@ def hosted_hero(slug, label, title, tag):
     if slug in HOSTED_VOICE_IN_VIDEO: voice_ui = '<p class="micro" style="margin:10px 0 0;text-align:center">Narrated by an AI-generated voice. Turn the sound up to hear it.</p>'
     share_btn = ('<button type="button" class="btn btn-primary" data-share-btn style="width:100%%;margin-top:12px;gap:10px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg>Share with a friend</button>') if share_attrs else ''
     endcard_attr = (" data-end-card='%s'" % _json.dumps(HOSTED_ENDCARD[slug], separators=(',', ':')).replace("'", '&#39;').replace('%', '%%')) if slug in HOSTED_ENDCARD else ''
-    video = ('<div class="vh-video"><video controls playsinline data-click-to-play' + endcard_attr + ' preload="none" poster="%s" aria-label="%s"' + share_attrs + nar_attr + ' '
+    video = ('<div class="vh-video"><video controls playsinline data-click-to-play data-autoplay' + endcard_attr + ' preload="none" poster="%s" aria-label="%s"' + share_attrs + nar_attr + ' '
              'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
              '<source src="%s" type="video/mp4">Your browser cannot play this video.</video><script src="../../video-autoplay.js" defer></script>' + share_btn + voice_ui + '</div>') % (v[1], esc(v[2]), v[0])
     side = '<div class="vh-side"><p class="lead" style="margin:0 0 12px">%s</p><p style="margin:0 0 12px">%s</p>' % (esc(tag), esc(v[3]))

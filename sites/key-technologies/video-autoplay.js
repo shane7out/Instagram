@@ -74,7 +74,7 @@
     function playWithSound() { v.muted = false; v.volume = 1; if (cp) { if (v.ended) { try { v.currentTime = 0; } catch (e) {} } } else if (!v.currentTime || v.currentTime < 25) { try { v.currentTime = 0; } catch (e) {} } userPaused = false; guardUntil = Date.now() + 600;
       var p = v.play(); if (p && p.then) p.then(function () { showOv(false); }, function () { showOv(true); }); else showOv(false); }
     ov.addEventListener('click', function (e) { e.stopPropagation(); playWithSound(); });
-    var userPaused = false, autoMuted = false, guardUntil = 0;
+    var userPaused = false, autoMuted = false, guardUntil = 0, cpAutoOn = cp && v.hasAttribute('data-autoplay');
     // Our own small control bar instead of the phone's: play/pause, a slider and sound. No full-screen and no pop-out window (Shane, 2026-12-02).
     // (iPhone Safari cannot hide its full-screen button by any setting, so the built-in bar is taken away and replaced.)
     v.removeAttribute('controls'); v.controls = false;
@@ -137,7 +137,7 @@
       if (v.paused && !userPaused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
     b.addEventListener('click', function () { userPaused = false; unmute(); });
     v.addEventListener('play', function () { b.hidden = !v.muted; showOv(false); });
-    if (cp) { v.addEventListener('pause', function () { showOv(true); }); v.addEventListener('ended', function () { showOv(true); }); }
+    if (cp) { v.addEventListener('pause', function () { if (!(cpAutoOn && pausedByScroll)) showOv(true); }); v.addEventListener('ended', function () { showOv(true); }); }
     v.addEventListener('pause', function () { b.hidden = true; });
     v.addEventListener('ended', function () { b.hidden = true; });
     v.addEventListener('volumechange', function () { if (!v.muted) b.hidden = true; });
@@ -234,6 +234,16 @@
         }, 400);
       });
     }
+    // ---- Sound-off icon (icon only, no words: Shane did not want "Tap for sound" text): shown while an autoplaying video is muted by the browser; any tap turns the sound on and starts it over ----
+    if (cp && v.hasAttribute('data-autoplay')) {
+      var spk = document.createElement('button'); spk.type = 'button'; spk.setAttribute('aria-label', 'Turn the sound on'); spk.hidden = false; spk.style.display = 'none';
+      spk.style.cssText = 'position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.55);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0';
+      spk.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 5 6M21 9l-5 6"/></svg>';
+      w.appendChild(spk);
+      var spkPaint = function () { spk.style.display = (v.muted && !v.ended && !v.paused) ? 'flex' : 'none'; };
+      ['volumechange', 'play', 'pause', 'playing', 'ended'].forEach(function (n) { v.addEventListener(n, spkPaint); });
+      spk.addEventListener('click', function (e) { e.stopPropagation(); });   // the page-wide tap handler turns the sound on (and restarts it if it is still early)
+    }
     // ---- End card (Shane, 2026-12-02: "at the end of the video, like a commercial: if you would like this for your restaurant or business, contact us ... share in the bottom right corner"):
     // data-end-card='{"at":seconds,"title":"...","text":"...","label":"Contact us","href":"..."}' puts a card over the picture from `at` seconds on and keeps it after the end (no loop): a big Contact button and a Share button.
     var ec = null; try { ec = JSON.parse(v.getAttribute('data-end-card') || 'null'); } catch (e) {}
@@ -248,7 +258,11 @@
       var ct = mk('a', 'flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#00a8e1;color:#04121f;font-family:inherit;font-weight:800;font-size:18px;line-height:1.1;text-decoration:none', ec.label || 'Contact us'); ct.href = ec.href;
       var sh = mk('button', 'min-height:52px;padding:0 18px;border-radius:14px;border:2px solid rgba(255,255,255,.55);background:rgba(15,23,30,.75);color:#fff;font-family:inherit;font-weight:800;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;gap:8px'); sh.type = 'button';
       sh.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg><span>Share</span>';
-      row.appendChild(ct); row.appendChild(sh); [again, h, tx, row].forEach(function (e) { card.appendChild(e); }); w.appendChild(card);
+      row.appendChild(ct); row.appendChild(sh);
+      var parts = [again, h, tx, row];
+      if (ec.logo) { var lg = mk('img', 'position:absolute;top:16px;left:16px;height:22px;width:auto;opacity:.95'); lg.src = ec.logo; lg.alt = ''; card.appendChild(lg); }   // a small gold key, not a big one
+      if (ec.site) { var st2 = mk('a', 'font-size:15px;font-weight:800;letter-spacing:.02em;color:#9fb4c4;text-decoration:none;margin-top:2px', ec.site); st2.href = ec.href; parts.push(st2); }
+      parts.forEach(function (e) { card.appendChild(e); }); w.appendChild(card);
       var cardOn = false;
       var cardShow = function () { if (cardOn) return; cardOn = true; v.setAttribute('data-ec-on', '1'); showOv(false); card.style.display = 'flex'; requestAnimationFrame(function () { requestAnimationFrame(function () { card.style.opacity = '1'; }); }); };
       var cardHide = function () { if (!cardOn) return; cardOn = false; v.removeAttribute('data-ec-on'); card.style.opacity = '0'; card.style.display = 'none'; };
@@ -281,16 +295,18 @@
         }, 160);
       });
     });
-    if (cp) { showOv(true); if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio < 0.1 && !v.paused) { pausedByScroll = true; v.pause(); } }); }, { threshold: [0, 0.1] }).observe(v); return; }
+    var cpAuto = cp && v.hasAttribute('data-autoplay') && !skip && 'IntersectionObserver' in window;   // Shane, 2026-12-02: "start playing as soon as it pulls up, like scrolling Instagram"
+    if (cp && !cpAuto) { showOv(true); if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio < 0.1 && !v.paused) { pausedByScroll = true; v.pause(); } }); }, { threshold: [0, 0.1] }).observe(v); return; }
     if (skip || !('IntersectionObserver' in window)) return;
+    var minR = cpAuto ? 0.5 : 0.15;   // the picture starts when about half of it is on screen
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         inView = e.isIntersecting;
-        if (e.isIntersecting && !started && e.intersectionRatio >= 0.15) { started = true; start(); }
-        else if (e.isIntersecting && e.intersectionRatio >= 0.15 && started && v.paused && !userPaused && !v.ended && pausedByScroll) { pausedByScroll = false; var rp = v.play(); if (rp && rp.catch) rp.catch(function () {}); }
+        if (e.isIntersecting && !started && e.intersectionRatio >= minR) { started = true; start(); }
+        else if (e.isIntersecting && e.intersectionRatio >= minR && started && v.paused && !userPaused && !v.ended && pausedByScroll) { pausedByScroll = false; var rp = v.play(); if (rp && rp.catch) rp.catch(function () {}); }
         else if ((!e.isIntersecting || e.intersectionRatio < 0.15) && started && !v.paused) { pausedByScroll = true; v.pause(); }
       });
-    }, { threshold: [0.15, 0.4] }).observe(v);
-    v.addEventListener('pause', function () { if (pausedByScroll) return; if (!document.hidden && v.dataset.sys !== '1' && w.getBoundingClientRect().bottom > 0 && w.getBoundingClientRect().top < innerHeight && !v.ended) userPaused = true; });
+    }, { threshold: [0.15, 0.4, 0.5] }).observe(v);
+    if (!cp) v.addEventListener('pause', function () { if (pausedByScroll) return; if (!document.hidden && v.dataset.sys !== '1' && w.getBoundingClientRect().bottom > 0 && w.getBoundingClientRect().top < innerHeight && !v.ended) userPaused = true; });
   });
 })();
