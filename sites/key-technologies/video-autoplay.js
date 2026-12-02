@@ -182,14 +182,19 @@
         if (/^en[-_]US/i.test(x.lang)) sc += 1; if (x.localService) sc += 0.5;
         if (sc > bs) { bs = sc; best = x; } });
       voice = best; return voice; }
-    function unlock() { if (unlocked || !narOn) return; unlocked = true; try { var u = new SpeechSynthesisUtterance(''); u.volume = 0; SS.speak(u); } catch (e) {} }   // iPhone wants the first speech to start from a tap
+    function unlock() { if (unlocked || !narOn) return; unlocked = true; try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; try { SS.resume(); } catch (e2) {} SS.speak(u); } catch (e) {} }   // iPhone wants the first speech to start from a tap
     function lineAt(t) { var k = -1; for (var i = 0; i < nar.length; i++) { if (nar[i][0] <= t) k = i; } return k; }
-    function stopTalking() { if (SS) { try { SS.cancel(); } catch (e) {} } }
+    var gen = 0;
+    function stopTalking() { gen++; if (SS) { try { SS.cancel(); } catch (e) {} } }
     function say(i) {
-      stopTalking(); var txt = nar[i][1], next = nar[i + 1] ? nar[i + 1][0] : (v.duration || nar[i][0] + 12), avail = Math.max(3, next - nar[i][0] - 0.6);
+      stopTalking(); var g = gen, txt = nar[i][1], next = nar[i + 1] ? nar[i + 1][0] : (v.duration || nar[i][0] + 12), avail = Math.max(3, next - nar[i][0] - 0.6);
       var words = txt.split(/\s+/).length, rate = Math.min(1.25, Math.max(0.95, words / (avail * 2.3)));
-      var vo = pickVoice();
-      (txt.match(/[^.!?]+[.!?]*/g) || [txt]).forEach(function (sent) { sent = sent.trim(); if (!sent) return; var u = new SpeechSynthesisUtterance(sent); u.lang = 'en-US'; if (vo) u.voice = vo; u.rate = rate; u.pitch = 1.04; SS.speak(u); }); }
+      // iPhone Safari silently drops speech that starts right after cancel(): wait a moment, then speak (and skip it if the viewer paused or jumped meanwhile)
+      setTimeout(function () {
+        if (g !== gen || v.paused) return;
+        var vo = pickVoice(); try { SS.resume(); } catch (e) {}
+        (txt.match(/[^.!?]+[.!?]*/g) || [txt]).forEach(function (sent) { sent = sent.trim(); if (!sent) return; var u = new SpeechSynthesisUtterance(sent); u.lang = 'en-US'; if (vo) u.voice = vo; u.rate = rate; u.pitch = 1.04; SS.speak(u); });
+      }, 140); }
     function narSync() { if (!narOn || v.paused) return; var i = lineAt(v.currentTime); if (i < 0 || i === narIdx) return; narIdx = i; say(i); }
     if (narOn) {
       try { SS.getVoices(); if (SS.addEventListener) SS.addEventListener('voiceschanged', function () { voice = null; }); } catch (e) {}
@@ -207,6 +212,29 @@
       function paintT() { var on = narOn; t.setAttribute('aria-pressed', on ? 'true' : 'false'); t.textContent = on ? 'Narration: on' : 'Narration: off'; }
       if (!nar.length || !SS) { t.style.display = 'none'; return; }
       paintT(); t.addEventListener('click', function () { narOn = !narOn; try { localStorage.setItem('kt-narration', narOn ? 'on' : 'off'); } catch (e) {} if (!narOn) { stopTalking(); } else { unlocked = false; unlock(); narIdx = -2; narSync(); } paintT(); }); });
+    // ---- Sound check (data-voice-test + data-voice-status): speaks one sentence when tapped and says what the phone did, so "no sound" can be told apart: no voice on this browser, phone on silent, or volume down ----
+    [].forEach.call(document.querySelectorAll('[data-voice-test]'), function (tb) {
+      var st = document.querySelector('[data-voice-status]');
+      function say2(t) { if (st) st.textContent = t; }
+      tb.addEventListener('click', function () {
+        var ua = navigator.userAgent || '', inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|TikTok|Snapchat/i.test(ua);
+        if (!SS || !window.SpeechSynthesisUtterance) { say2('This browser has no built-in voice' + (inApp ? ' (you are inside another app). Open this page in Safari or Chrome.' : '. Try Safari or Chrome.')); return; }
+        var n = 0; try { n = (SS.getVoices() || []).length; } catch (e) {}
+        var vo = null; try { vo = pickVoice(); } catch (e) {}
+        var started = false, done = false;
+        try { SS.cancel(); SS.resume(); } catch (e) {}
+        say2('Testing... voices on this phone: ' + n + (vo ? ', using ' + vo.name : '') + '.');
+        setTimeout(function () {
+          var u = new SpeechSynthesisUtterance('This is the Key Technologies narrator. If you can hear this, the sound is working.');
+          u.lang = 'en-US'; if (vo) u.voice = vo; u.volume = 1; u.rate = 1;
+          u.onstart = function () { started = true; say2('Speaking now. Can you hear it? If not: check the side switch (no orange showing) and the volume buttons.'); };
+          u.onend = function () { done = true; say2('Finished. If you heard the voice, narration will work on the video. If you heard nothing, the phone is muted (side switch / volume) or blocks speech here.' + (inApp ? ' You are inside another app: open this page in Safari.' : '')); };
+          u.onerror = function (ev) { say2('The phone refused to speak (' + ((ev && ev.error) || 'unknown') + '). ' + (inApp ? 'Open this page in Safari.' : 'Try Safari or Chrome.')); };
+          SS.speak(u);
+          setTimeout(function () { if (!started && !done) say2('Nothing started after 3 seconds. Voices found: ' + n + '. Check the side switch and volume, or open this page in Safari' + (inApp ? ' (you are inside another app).' : '.')); }, 3000);
+        }, 160);
+      });
+    });
     if (cp) { showOv(true); if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio < 0.1 && !v.paused) v.pause(); }); }, { threshold: [0, 0.1] }).observe(v); return; }
     if (skip || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) {
