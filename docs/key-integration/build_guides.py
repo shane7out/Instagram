@@ -1370,20 +1370,24 @@ GUIDES['G17'] = G17
 # ================= Guide 18: AI and SI are the same thing (a name change) =================
 G18 = dict(slug='ai-and-si-same-thing-new-name', date='2026-12-02',
   title='AI and SI: The Same Thing, Under a New Name | Key Technologies.si',
-  desc='Why Key Technologies says SI (Super Intelligence) for what most people call AI, what has not changed, and what to know when you read either name.',
+  desc='The U.S. government now says Super Intelligence (SI) instead of AI. What changed, what has not, and what to know when you read either name.',
   h1='AI and SI are the same thing: it is a name change',
-  short='A short, plain explanation of why we say SI (Super Intelligence) for what most people call AI, and what that does and does not mean.')
+  short='The U.S. government now says Super Intelligence (SI) instead of AI. A short, plain explanation of the name change and what it does and does not mean.')
 G18['faq'] = [
- ('Is SI different from AI?', 'No. At Key Technologies they mean the same thing. SI stands for Super Intelligence, and it is our name for what most people call AI, or Artificial Intelligence.'),
- ('Did someone officially rename AI?', 'No. SI is the name we have chosen to use. Many people still say AI, and they will for a long time. Both mean the same thing here.'),
+ ('Is SI different from AI?', 'No. SI stands for Super Intelligence, and it is the new name for what most people have called AI, or Artificial Intelligence. At Key Technologies the two mean the same thing.'),
+ ('Did someone officially rename AI?', 'In the U.S. government, yes. In late September 2026 an executive order told federal agencies to say Super Intelligence (SI) instead of AI in their official communications. It covers federal agencies. Businesses and the public are not required to change, and many people still say AI.'),
  ('Does the new name change what the tools can do?', 'No. A name does not change a tool. The same strengths and the same limits apply, and a person should still check anything important.'),
- ('Does this mean you build superintelligent AI?', 'No. We use the most advanced AI available as a working tool for businesses. In the news, superintelligence sometimes means a possible future level of AI far beyond people. That is a different, much bigger idea.'),
+ ('Does this mean you build superintelligent AI?', 'No. We use the most advanced AI available as a working tool for businesses. In the news, superintelligence is sometimes used for a possible future level of AI far beyond people. That is a different, much bigger idea.'),
  ('Do I have to say SI?', 'No. Say AI, say SI, or say both. We understand either one.')]
 G18['body'] = f"""<article class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','index.html'),('AI and SI','')])}
 <h1>{esc(G18['h1'])}</h1>
 <p class="byline">Key Technologies &middot; Published December 2, 2026</p>
-<div class="tldr"><b>Short answer:</b> at Key Technologies, <b>AI and SI mean the same thing</b>. SI stands for <b>Super Intelligence</b>. It is our name for what most people call AI, or Artificial Intelligence. Same technology, new name. Most people will keep saying AI for a long time, and that is fine. Whenever you hear either one, it is the same thing.</div>
+<div class="tldr"><b>Short answer:</b> <b>AI and SI mean the same thing</b>. SI stands for <b>Super Intelligence</b>. It is the new name for what most people have called AI, or Artificial Intelligence. In late September 2026 a U.S. executive order told federal agencies to say &ldquo;Super Intelligence&rdquo; instead of &ldquo;AI&rdquo;, and we use the new name too. Many people will keep saying AI for a long time, and that is fine. Whenever you hear either one, it is the same thing.</div>
+
+<h2>What happened</h2>
+<p>In late September 2026, a White House executive order directed federal agencies to use <b>Super Intelligence</b>, or <b>SI</b>, in place of &ldquo;AI&rdquo; in their official communications, reports and websites. Coverage reports that the stated reason is accuracy: the word <i>artificial</i> makes the technology sound fake, and these tools are far more capable than that word suggests. Some technology leaders have started using the new name too. Some companies have said they have no plans to change theirs.</p>
+<p>The order applies to federal agencies. It does not require businesses or the public to change what they say. Details, such as who has adopted the name and what the formal definition will be, are still being reported, so read the original order for its exact words.</p>
 
 <h2>What stays exactly the same</h2>
 <ul>
@@ -1394,14 +1398,14 @@ G18['body'] = f"""<article class="wrap guide">
 </ul>
 <p>A new name does not make a tool smarter or safer. It only changes the word we use.</p>
 
-<h2>Why we say SI</h2>
-<p>We think the word <i>artificial</i> makes this technology sound like a poor imitation. These tools now write, read, plan and answer questions at a level that surprises most people. We think <b>Super Intelligence</b> fits better, so that is the name we use. It is our choice of name. It is not a rule that anyone has set for the whole industry.</p>
+<h2>Why we use SI</h2>
+<p>We agree that <i>artificial</i> undersells how capable these tools have become. Super Intelligence fits better, and it is now the name the U.S. government uses for it, so it is the name we use. It is also the SI in our name.</p>
 
 <h2>Will everyone start saying SI?</h2>
-<p>Probably slowly. People have said AI for a long time, and they will keep saying it for years. In time, more people may say SI. Either way it is the same thing, so there is nothing to relearn. If you see AI or SI on our site, in a demo or in a conversation with us, it means the same tools.</p>
+<p>Probably slowly. People have said AI for a long time, and they will keep saying it for years. In time, more people will likely say SI. Either way it is the same thing, so there is nothing to relearn. If you see AI or SI on our site, in a demo or in a conversation with us, it means the same tools.</p>
 
 <h2>One thing to know when you read the news</h2>
-<p>Outside our site, people sometimes use the word <i>superintelligence</i> for a possible future level of AI that goes far beyond people. That is a different and much bigger idea, and it is not what we sell. At Key Technologies, SI is simply our name for the AI tools that work today, used carefully, with a person checking the important parts.</p>
+<p>You may also see <i>superintelligence</i> used for a possible future level of AI that goes far beyond people. Critics of the rename point out that the word already carries that bigger meaning in the tech world. That bigger idea is not what we sell. At Key Technologies, SI means the AI tools that work today, used carefully, with a person checking the important parts.</p>
 
 <h2>What this means for you</h2>
 <ul>
@@ -1414,6 +1418,15 @@ G18['body'] = f"""<article class="wrap guide">
 <p>We set up and run these tools for small businesses: answering calls and messages, sorting email, booking, follow-up, content and more. You can <a href="../index.html#services">see every service and try a live demo of each</a>, with clearly labeled fictional data.</p>
 
 {faq_html(G18['faq'])}
+
+<h2>News coverage we read</h2>
+<ul class="src">
+<li><a href="https://www.foxbusiness.com/politics/trump-signs-executive-order-rebranding-ai-super-intelligence-tech-titans-ink-separate-accord" rel="noopener" target="_blank">Fox Business: Trump signs executive order rebranding AI as &lsquo;Super Intelligence&rsquo;</a></li>
+<li><a href="https://www.techspot.com/news/114041-trump-unveils-voluntary-ai-safety-pact-backs-more.html" rel="noopener" target="_blank">TechSpot: Trump unveils voluntary AI safety pact and officially renames AI &ldquo;Super Intelligence&rdquo;</a></li>
+<li><a href="https://sfstandard.com/2026/10/01/trump-rebrand-ai-superintelligence/" rel="noopener" target="_blank">SF Standard: Trump rebrand of AI as superintelligence</a></li>
+<li><a href="https://www.fastcompany.com/91618420/elon-musk-spacexai-rebrand" rel="noopener" target="_blank">Fast Company: Elon Musk&rsquo;s SpaceXAI rebrand</a></li>
+</ul>
+<p class="micro">Links go to other websites. We list them so you can read the reporting yourself.</p>
 
 <div class="guide-cta"><h2>Questions about AI or SI for your business?</h2>
 <p>Tell us what you are trying to do. The first call is free, and we will say honestly what would help and what would not.</p>
