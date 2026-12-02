@@ -119,7 +119,11 @@ HUB = dict(
 def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
 # a page can have its own share card (the picture people see when the link is sent in a message)
-OG_FILES = {'key-platform/demos/guest-journey.html': 'og-guest-experience.png'}
+OG_FILES = {'key-platform/demos/guest-journey.html': 'og-guest-experience-v2.png'}
+# Shane, 2026-12-02: the link card people see when the page is sent must look inviting and survive Instagram's square crop (important content in the middle 630 px of the 1200x630 card).
+OG_TEXT = {'key-platform/demos/guest-journey.html': ('Watch: one scan at the table, start to finish',
+           "A 3-minute walkthrough of one restaurant guest's visit: a welcome offer, a menu that answers questions, birthday and anniversary greetings, and more. Sample data.",
+           'Restaurant Guest Experience: a play button over the title, with welcome offers, birthdays and anniversaries.')}
 
 def head_block(path, title, desc, extra_graph):
     url = BASE + path
@@ -130,7 +134,9 @@ def head_block(path, title, desc, extra_graph):
     if path != 'key-platform/': crumbs.append((title.split(' | ')[0], url))
     graph.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
-    return (H_START + '\n<link rel="canonical" href="%s">\n<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s%s"><meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">%s</script>\n' % (url, esc(title), esc(desc), url, BASE, OG_FILES.get(path, 'og-image-3.png'), ld) + H_END)
+    ogt, ogd, oga = OG_TEXT.get(path, (title, desc, None))
+    extra = ('<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%s"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s">' % (esc(oga), esc(ogt), esc(ogd))) if oga else ''
+    return (H_START + '\n<link rel="canonical" href="%s">\n<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s%s">%s<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">%s</script>\n' % (url, esc(ogt), esc(ogd), url, BASE, OG_FILES.get(path, 'og-image-3.png'), extra, ld) + H_END)
 
 def body_block(cfg):
     steps = ''.join('<li>%s</li>' % esc(x) for x in cfg['steps'])
