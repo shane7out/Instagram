@@ -1,6 +1,6 @@
 // Starts a video by itself, WITH SOUND where the browser allows it (Shane, 2026-12-02: "I want the sound to be automatically playing").
 // Browsers decide this, not the site: Safari on iPhone and most browsers refuse to start sound until the visitor has touched the page. So:
-//   1. when the video is mostly on screen, it tries to start with sound;
+//   1. when the video is well on screen (40% or more), it tries to start with sound;
 //   2. if the browser says no, it starts muted instead (the picture and on-screen words still tell the story) and shows a big "Tap for sound" button;
 //   3. the first tap, click or key press anywhere on the page turns the sound on by itself, no need to find the button.
 // It does NOT autoplay for people who asked their device to reduce motion, who turned on data saver, or who are on a very slow connection.
@@ -41,7 +41,7 @@
         if (e.isIntersecting && !started) { started = true; start(); }
         else if (!e.isIntersecting && started && !v.paused) v.pause();
       });
-    }, { threshold: 0.6 }).observe(v);
+    }, { threshold: 0.4 }).observe(v);
     v.addEventListener('pause', function () { if (!document.hidden && v.dataset.sys !== '1' && w.getBoundingClientRect().bottom > 0 && w.getBoundingClientRect().top < innerHeight && !v.ended) userPaused = true; });
   });
 })();

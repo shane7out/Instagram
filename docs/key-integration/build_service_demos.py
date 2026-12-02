@@ -86,20 +86,20 @@ def briefing_block(slug, margin='margin-top:22px'):
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
  'guest-journey': ('../../video/restaurant-guest-journey.mp4', '../../video/restaurant-guest-journey-poster.jpg', 'Watch: how a guest journey works',
-                   'A short animated walk-through of one guest\'s visit, from the code on the table to the reminder texts. The demo above is our own working version.',
+                   'A short animated walk-through of one guest\'s visit, from the code on the table to the reminder texts. The working demo right below it is our own version.',
                    'This explainer was shared with us and its creator is not named in the file. If it is yours, tell us and we will add your credit or take it down.'),
 }
 def hosted_video_block(slug):
     v = HOSTED_VIDEOS.get(slug)
     if not v: return ''
-    return ('<div class="panel" style="margin-top:22px"><h3>%s</h3><p>%s</p>'
-            '<div style="max-width:400px;margin:14px auto 0"><video controls playsinline data-autoplay preload="none" poster="%s" aria-label="%s" '
+    return ('<div class="panel" style="margin-top:14px"><h3 style="margin:0 0 10px">%s</h3>'
+            '<div style="max-width:min(400px,calc((100vh - 140px) * 0.5625));min-width:220px;margin:0 auto"><video controls playsinline data-autoplay preload="none" poster="%s" aria-label="%s" '
             'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
             '<source src="%s" type="video/mp4">Your browser cannot play this video.</video></div><script src="../../video-autoplay.js" defer></script>'
-            '<p class="micro" style="text-align:center;margin:12px 0 0">%s</p></div>') % (esc(v[2]), esc(v[3]), v[1], esc(v[2]), v[0], esc(v[4]))
+            '<p style="margin:12px 0 0">%s</p><p class="micro" style="margin:8px 0 0">%s</p></div>') % (esc(v[2]), v[1], esc(v[2]), v[0], esc(v[3]), esc(v[4]))
 
 def video_block(slug):
-    if slug in HOSTED_VIDEOS: return hosted_video_block(slug)
+    if slug in HOSTED_VIDEOS: return ''  # hosted videos sit at the top of the page (right under the title)
     v = VIDEOS.get(slug)
     if not v: return briefing_block(slug)
     reel = ('<div class="panel" style="margin-top:0"><h3>%s</h3><p>%s</p>'
@@ -121,7 +121,7 @@ def page(i, s):
     ghost = '<a class="btn btn-ghost" href="../../index.html#services">See all services</a>' if num != 'P' else '<a class="btn btn-ghost" href="../index.html#library">All demos</a>'
     body = '''<section class="page active" style="display:block;padding-top:6px">
 <a class="kp-back" href="../index.html#library">&larr; All demos</a>
-<div class="hero"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1><p>%s</p></div>
+<div class="hero"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1>%s<p>%s</p></div>
 <div class="sectionhead"><div><span class="eyebrow">Try it</span><h2>%s</h2></div></div>
 <p class="lead">%s</p>
 <div id="widget"></div>
@@ -129,7 +129,7 @@ def page(i, s):
 %s
 <div class="two-columns" style="margin-top:22px"><div class="panel"><h3>What you get</h3><ul style="margin:10px 0 0;padding-left:18px">%s</ul></div>
 <div class="panel"><h3>About this demo</h3><p>Everything here is fictional sample data that runs in your browser. Nothing is sent, posted, booked or charged, and nothing is connected to a real system. A real project starts with your own information and a review of what is safe to automate.</p><div class="action-row">%s%s</div></div></div>
-%s</section>''' % (label, esc(title), esc(tag), esc(head), esc(how), ('<div data-rr-where style="margin-top:26px"></div><script src="../rr-map.js"></script>' if num == 'P' else ''), video_block(slug), ''.join('<li>%s</li>' % esc(b) for b in bullets), cta, ghost, nav)
+%s</section>''' % (label, esc(title), hosted_video_block(slug), esc(tag), esc(head), esc(how), ('<div data-rr-where style="margin-top:26px"></div><script src="../rr-map.js"></script>' if num == 'P' else ''), video_block(slug), ''.join('<li>%s</li>' % esc(b) for b in bullets), cta, ghost, nav)
     root = '../../'
     return '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">

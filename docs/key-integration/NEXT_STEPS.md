@@ -904,3 +904,5 @@ NEXT: real offers (members post their own, stored in the database with owner mod
 
 486. GUEST JOURNEY VIDEO RECOLOURED PURPLE -> KEY BLUE (Shane, 2026-12-02: "change it from the purple to the blue"). ffmpeg hue=h=-60 on the whole video and the poster (white and black stay; the purple glow and outlines become sky blue). Done only as a colour change at Shane's request: NO Key Technologies logo or watermark was added to someone else's video, and the on-page note that the creator is not named stays. Source file is kept by Shane (the original upload).
 
+
+487. VIDEO FIRST ON THE GUEST JOURNEY PAGE (Shane, 2026-12-02: "make it a little bit higher up... when you click on demo, this should be the demo itself"). For services with a hosted video (HOSTED_VIDEOS in build_service_demos.py) the video panel now sits right under the page title, above the hero text and the interactive demo; its words and credit note are under the video. Autoplay now starts at 40% visible (was 60%) so the tall video starts on phones and desktops, and its width is capped to the screen height so it always fits. The blue (recoloured) video file is live.
