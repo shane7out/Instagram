@@ -85,7 +85,7 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey-v6.mp4', '../../video/restaurant-guest-journey-poster-v6.jpg', 'Watch: one guest\'s visit, start to finish',
+ 'guest-journey': ('../../video/restaurant-guest-journey-v7.mp4', '../../video/restaurant-guest-journey-poster-v7.jpg', 'Watch: one guest\'s visit, start to finish',
                    'A short animated walk-through of one guest\'s visit, from the code on the table to the birthday and anniversary greetings.',
                    'This animation was made by Key Technologies.si for this page.'),
 }
@@ -111,6 +111,8 @@ HOSTED_TRANSCRIPTS = {
 }
 # Narration for the click-to-play video (read aloud by the visitor's own device voice, step by step with the picture): slug -> [(seconds, text)]
 # Times are each scene's start plus 0.8 s (scenes run 20%% slower than the first cut). Keep claims honest: no promises of results.
+# Videos whose narration is recorded INTO the mp4 (AI-generated voice, see docs/key-integration/video-sources/narrate_video.py): the page then shows a short note instead of the phone-voice controls.
+HOSTED_VOICE_IN_VIDEO = {'guest-journey'}
 HOSTED_NARRATION = {
  'guest-journey': [
   (0.8, "Meet Restaurant Guest Experience. One scan at the table, and everything else follows."),
@@ -151,9 +153,10 @@ def hosted_hero(slug, label, title, tag):
            '.vhero .vh-head{grid-column:2;grid-row:1;align-self:end}.vhero .vh-side{grid-column:2;grid-row:2}}</style>')
     head = '<div class="vh-head"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1></div>' % (label, esc(title))
     share_attrs = (' data-share data-share-title="%s" data-share-text="%s"' % (esc(title), esc(m['share_text']))) if m and m.get('share_text') else ''
-    nar_list = HOSTED_NARRATION.get(slug)
+    nar_list = None if slug in HOSTED_VOICE_IN_VIDEO else HOSTED_NARRATION.get(slug)   # voice already inside the video file: no phone-voice narration
     nar_attr = (' data-narration="%s"' % esc(_json.dumps([[t, x] for t, x in nar_list]))) if nar_list else ''
     voice_ui = ('<button type="button" class="btn btn-ghost" data-voice-toggle style="width:100%%;margin-top:10px;min-height:44px">Narration: on</button><p class="micro" style="margin:8px 0 0;text-align:center">Narrated by your device\'s built-in voice, so it sounds a little different on each phone.</p><button type="button" class="btn btn-ghost" data-voice-test style="width:100%%;margin-top:10px;min-height:44px">Sound check: tap to hear the voice</button><p class="micro" data-voice-status role="status" aria-live="polite" style="margin:8px 0 0;text-align:center;min-height:1.4em"></p>') if nar_list else ''
+    if slug in HOSTED_VOICE_IN_VIDEO: voice_ui = '<p class="micro" style="margin:10px 0 0;text-align:center">Narrated by an AI-generated voice. Turn the sound up to hear it.</p>'
     share_btn = ('<button type="button" class="btn btn-primary" data-share-btn style="width:100%%;margin-top:12px;gap:10px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg>Share with a friend</button>') if share_attrs else ''
     video = ('<div class="vh-video"><video controls playsinline data-click-to-play preload="none" poster="%s" aria-label="%s"' + share_attrs + nar_attr + ' '
              'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'

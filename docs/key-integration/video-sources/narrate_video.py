@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Builds the narration track for the restaurant guest experience video and puts it into the video (Shane, 2026-12-02: "let's try with the free one first ... I can always upgrade the voice").
+Voice engine: Kokoro-82M (open source, Apache-2.0) through the PyPI package kokoro-onnx, run OFFLINE here; nothing in this script touches the website or an outside service.
+Setup (once, outside the repo): a venv with `pip install kokoro-onnx soundfile`, plus the model file model.onnx and the voice files from the HuggingFace repo onnx-community/Kokoro-82M-v1.0-ONNX
+(voices/<name>.bin) in a models/ folder; the voices are packed into models/voices.npz by this script.
+Usage:  python narrate_video.py <video_in.mp4> <video_out.mp4> [voice=af_heart] [workdir=.]
+Input: guest-experience-narration-lines.json = [[start_seconds, "text"], ...] on the video's own timeline.
+Each line is spoken at its start time; if it would run past the next line it is re-spoken faster (up to 1.25x) and any line that still does not fit is reported.
+To upgrade the voice later (paid service or a recording), replace the per-line WAV files in <workdir>/lines/ (same names) and run this script with --mix-only."""
+import sys, json, os, subprocess, numpy as np, soundfile as sf, pathlib
+args = [a for a in sys.argv[1:] if not a.startswith('--')]; MIXONLY = '--mix-only' in sys.argv
+vin, vout = args[0], args[1]; voice = args[2] if len(args) > 2 else 'af_heart'; work = pathlib.Path(args[3] if len(args) > 3 else '.')
+lines = json.load(open(pathlib.Path(__file__).with_name('guest-experience-narration-lines.json')))
+SR = 24000; (work / 'lines').mkdir(exist_ok=True)
+dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', vin]).decode().strip())
+if not MIXONLY:
+    from kokoro_onnx import Kokoro
+    npz = work / 'models' / 'voices.npz'
+    if not npz.exists():
+        np.savez(npz, **{p.stem: np.fromfile(p, dtype=np.float32).reshape(-1, 1, 256) for p in (work / 'models').glob('*.bin')})
+    k = Kokoro(str(work / 'models' / 'model.onnx'), str(npz))
+    for i, (t, txt) in enumerate(lines):
+        nxt = lines[i + 1][0] if i + 1 < len(lines) else dur
+        slot = max(2.5, nxt - t - 0.5)
+        sp = 1.0
+        for _ in range(3):
+            s, sr = k.create(txt, voice=voice, speed=sp, lang='en-us')
+            d = len(s) / sr
+            if d <= slot or sp >= 1.25: break
+            sp = min(1.25, sp * d / slot * 1.02)
+        sf.write(work / 'lines' / ('%02d.wav' % i), s, sr)
+        print('line %2d  start %6.1fs  speaks %5.1fs  slot %5.1fs  speed %.2f %s' % (i, t, d, slot, sp, '' if d <= slot else '  <-- TOO LONG, shorten the text'))
+mix = np.zeros(int(SR * dur), dtype=np.float32)
+for i, (t, txt) in enumerate(lines):
+    s, sr = sf.read(work / 'lines' / ('%02d.wav' % i), dtype='float32')
+    if s.ndim > 1: s = s.mean(axis=1)
+    if sr != SR: raise SystemExit('line %d is %d Hz, expected %d' % (i, sr, SR))
+    f = int(0.02 * SR); s = s.copy(); s[:f] *= np.linspace(0, 1, f); s[-f:] *= np.linspace(1, 0, f)
+    a = int(t * SR); b = min(len(mix), a + len(s)); mix[a:b] += s[:b - a]
+sf.write(work / 'narration_raw.wav', mix, SR)
+subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(work / 'narration_raw.wav'), '-af', 'highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=9', '-ar', '44100', str(work / 'narration.wav')])
+subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', vin, '-i', str(work / 'narration.wav'), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-ac', '1', '-shortest', '-movflags', '+faststart', vout])
+print('wrote', vout)
