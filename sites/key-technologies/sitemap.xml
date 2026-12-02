@@ -406,11 +406,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://keytechnologies.si/video/restaurant-guest-journey-poster.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://keytechnologies.si/video/restaurant-guest-journey-poster-v2.jpg</video:thumbnail_loc>
       <video:title>Restaurant guest experience: one guest's visit, start to finish</video:title>
       <video:description>An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, reminder and birthday texts, and a bring-a-friend offer. Made-up restaurant and guest.</video:description>
-      <video:content_loc>https://keytechnologies.si/video/restaurant-guest-journey.mp4</video:content_loc>
-      <video:duration>97</video:duration>
+      <video:content_loc>https://keytechnologies.si/video/restaurant-guest-journey-v2.mp4</video:content_loc>
+      <video:duration>109</video:duration>
     </video:video>
   </url>
 </urlset>

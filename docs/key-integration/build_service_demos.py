@@ -85,37 +85,40 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey.mp4', '../../video/restaurant-guest-journey-poster.jpg', 'Watch: one guest\'s visit, start to finish',
+ 'guest-journey': ('../../video/restaurant-guest-journey-v2.mp4', '../../video/restaurant-guest-journey-poster-v2.jpg', 'Watch: one guest\'s visit, start to finish',
                    'A short animated walk-through of one guest\'s visit, from the code on the table to the reminder texts.',
                    'This explainer was shared with us and its creator is not named in the file. If it is yours, tell us and we will add your credit or take it down.'),
 }
 # Transcript of the ON-SCREEN WORDS of each hosted video (no speech-to-text here; read frame by frame every 3 s; the seconds between lines are not listed). slug -> list of (time, text)
 HOSTED_TRANSCRIPTS = {
  'guest-journey': [
-  ('0:00', 'The problem. A restaurant. Then the customer disappears. No follow-up, ever: 0 messages sent.'),
-  ('0:09', 'Mary walks in. Scan to view the menu: a QR code on the table.'),
-  ('0:15', 'Before the menu appears (Bella Casa, a made-up restaurant), a welcome offer: "A gift before you order. Would you like a FREE APPETIZER on your next visit?" Yes, please! or Maybe later.'),
-  ('0:21', 'Four details captured: "Claim your reward." Name (Mary Johnson), phone, email, birthday.'),
-  ('0:24', 'Unique code, 14 days. "Your reward is ready. FREE APPETIZER for Mary, next visit." Code MJ-7K29, valid 14 days.'),
-  ('0:30', 'An AI chat menu: "Our Menu. Browse, or just ask me anything." Starters, mains, desserts and drinks with sample prices.'),
-  ('0:36', 'Instant answers. Guest: "Do you have any chicken dishes?" Bella AI: "Yes! We have 4 chicken dishes": Grilled Lemon Chicken $18, Chicken Parmigiana $20, Chicken Alfredo $19, Crispy Chicken Wings $12.'),
-  ('0:42', 'AI checks the menu. Guest: "Is the chicken gluten-free?" Steps shown: checking menu information, reading allergen details, matching your question.'),
-  ('0:45', 'A safe recommendation. "Some of it. Chicken Parmigiana and Alfredo contain gluten, but our Grilled Lemon Chicken is naturally gluten-free. I\'d go with this one: Grilled Lemon Chicken, $18."'),
-  ('0:48', 'Order placed. "Added to order," 1 item, $18.00, Place order.'),
-  ('0:51', 'The feedback moment. "Thanks for dining, Mary! How was your experience?" Five stars, then "Share it on Google: Leave a Google review."'),
-  ('0:54', 'She leaves. The system stays.'),
-  ('0:57', 'A week before her birthday: a countdown from 7 days to the birthday.'),
-  ('1:00', 'A text arrives: "Your birthday is coming up!"'),
-  ('1:03', 'Seven days later: Day 3.'),
-  ('1:06', 'Another reminder: "Your birthday is coming up! We have a special gift waiting for you."'),
-  ('1:09', 'Another reminder: "Mary, we still owe you that free app[etizer]!"'),
-  ('1:12', 'Reward still active: "Your reward is available for another seven days." FREE APPETIZER, code MJ-7K2Q, 7 days left.'),
-  ('1:15', 'She redeems her reward.'),
-  ('1:18', 'Loyalty points increase: 170 points, +50.'),
-  ('1:21', 'Special discount: "Bring a friend and enjoy a special discount together." Share with a friend.'),
-  ('1:24', 'Mary shares the offer with a friend.'),
-  ('1:27', 'The same steps for every new customer, in a circle: 1 Scan, 2 Offer, 3 AI menu, 4 Review, 5 Reminders, 6 Rewards, 7 Referral.'),
-  ('1:33', 'An ongoing relationship. The closing words: "One scan. A customer for life."'),
+  ('0:00', 'Introducing Restaurant Guest Experience: "One scan at the table starts a welcome offer, a menu that answers questions, and follow-up that runs on its own."'),
+  ('0:04', 'How it starts: a QR code on the table. "A guest scans the code on the table. No app to install."'),
+  ('0:07', 'What it does: 1. A welcome offer, with a plain permission box. 2. A menu that answers questions, from the kitchen\'s own list. 3. A review request for every guest. 4. Reminder and birthday texts, only to guests who said yes. 5. A bring-a-friend offer, to bring new guests in. Then: "Here\'s how it works."'),
+  ('0:12', 'The problem. A restaurant. Then the customer disappears. No follow-up, ever: 0 messages sent.'),
+  ('0:21', 'Mary walks in. Scan to view the menu: a QR code on the table.'),
+  ('0:27', 'Before the menu appears (Bella Casa, a made-up restaurant), a welcome offer: "A gift before you order. Would you like a FREE APPETIZER on your next visit?" Yes, please! or Maybe later.'),
+  ('0:33', 'Four details captured: "Claim your reward." Name (Mary Johnson), phone, email, birthday.'),
+  ('0:36', 'Unique code, 14 days. "Your reward is ready. FREE APPETIZER for Mary, next visit." Code MJ-7K29, valid 14 days.'),
+  ('0:42', 'An AI chat menu: "Our Menu. Browse, or just ask me anything." Starters, mains, desserts and drinks with sample prices.'),
+  ('0:48', 'Instant answers. Guest: "Do you have any chicken dishes?" Bella AI: "Yes! We have 4 chicken dishes": Grilled Lemon Chicken $18, Chicken Parmigiana $20, Chicken Alfredo $19, Crispy Chicken Wings $12.'),
+  ('0:54', 'AI checks the menu. Guest: "Is the chicken gluten-free?" Steps shown: checking menu information, reading allergen details, matching your question.'),
+  ('0:57', 'A safe recommendation. "Some of it. Chicken Parmigiana and Alfredo contain gluten, but our Grilled Lemon Chicken is naturally gluten-free. I\'d go with this one: Grilled Lemon Chicken, $18."'),
+  ('1:00', 'Order placed. "Added to order," 1 item, $18.00, Place order.'),
+  ('1:03', 'The feedback moment. "Thanks for dining, Mary! How was your experience?" Five stars, then "Share it on Google: Leave a Google review."'),
+  ('1:06', 'She leaves. The system stays.'),
+  ('1:09', 'A week before her birthday: a countdown from 7 days to the birthday.'),
+  ('1:12', 'A text arrives: "Your birthday is coming up!"'),
+  ('1:15', 'Seven days later: Day 3.'),
+  ('1:18', 'Another reminder: "Your birthday is coming up! We have a special gift waiting for you."'),
+  ('1:21', 'Another reminder: "Mary, we still owe you that free app[etizer]!"'),
+  ('1:24', 'Reward still active: "Your reward is available for another seven days." FREE APPETIZER, code MJ-7K2Q, 7 days left.'),
+  ('1:27', 'She redeems her reward.'),
+  ('1:30', 'Loyalty points increase: 170 points, +50.'),
+  ('1:33', 'Special discount: "Bring a friend and enjoy a special discount together." Share with a friend.'),
+  ('1:36', 'Mary shares the offer with a friend.'),
+  ('1:39', 'The same steps for every new customer, in a circle: 1 Scan, 2 Offer, 3 AI menu, 4 Review, 5 Reminders, 6 Rewards, 7 Referral.'),
+  ('1:45', 'An ongoing relationship. The closing words: "One scan. A customer for life."'),
  ],
 }
 # What needs care in a hosted video (honest wording): slug -> text shown under it
@@ -123,7 +126,7 @@ HOSTED_CARE = {
  'guest-journey': 'What needs care: the people, restaurant, prices and codes in this video are made up. The gluten-free answer is an example only. A real menu helper answers only from the kitchen\'s own written list and says so when it does not know, and a guest with an allergy should always tell the server. Reminder and birthday texts go only to guests who agreed, with STOP honored. Nobody can promise how many guests come back, and we do not.',
 }
 HOSTED_META = {  # for the VideoObject markup
- 'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT1M37S', date='2026-12-02', desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, reminder and birthday texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
+ 'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT1M49S', date='2026-12-02', desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, reminder and birthday texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
 }
 def hosted_hero(slug, label, title, tag):
     """Hero for a service whose page IS a video: two columns on a computer (video left, words right), one column on a phone."""
