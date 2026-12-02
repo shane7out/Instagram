@@ -8,7 +8,7 @@
 // It does NOT autoplay for people who asked their device to reduce motion, who turned on data saver, or who are on a very slow connection.
 // If the person pauses it, it stays paused. Videos opt in with the data-autoplay attribute.
 (function () {
-  var vs = document.querySelectorAll('video[data-autoplay]');
+  var vs = document.querySelectorAll('video[data-autoplay],video[data-click-to-play]');   // data-click-to-play: no autoplay, a big play button in the middle, pause + back/forward 30 s in the bar (Shane, 2026-12-02)
   if (!vs.length) return;
   var c = navigator.connection || {};
   var skip = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || c.saveData === true || /(^|-)2g$/.test(c.effectiveType || '');
@@ -54,6 +54,7 @@
   [].forEach.call(document.querySelectorAll('[data-share-btn]'), function (b) { b.setAttribute('data-nogesture', '1'); b.addEventListener('click', function () { doShare(b); }); });
   Array.prototype.forEach.call(vs, function (v) {
     v.setAttribute('playsinline', '');
+    var cp = v.hasAttribute('data-click-to-play'), STEP = cp ? 30 : 10;
     var w = document.createElement('div'); w.style.cssText = 'position:relative'; v.parentNode.insertBefore(w, v); w.appendChild(v);
     var b = document.createElement('button'); b.type = 'button'; b.textContent = '🔊 Tap for sound'; b.hidden = true;
     b.style.cssText = 'position:absolute;left:12px;bottom:58px;z-index:3;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid #00a8e1;background:rgba(15,23,30,.92);color:#fff;font:800 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 0 0 4px rgba(0,168,225,.25)';
@@ -61,10 +62,15 @@
     var ov = document.createElement('button'); ov.type = 'button'; ov.hidden = true; ov.setAttribute('aria-label', 'Play the video with sound');
     ov.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:56px;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:rgba(0,0,0,.28);color:#fff;cursor:pointer;font:800 17px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-radius:inherit';
     ov.innerHTML = '<span style="width:84px;height:84px;border-radius:50%;background:#00a8e1;color:#04121f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(0,168,225,.28)"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span style="background:rgba(15,23,30,.9);padding:10px 16px;border-radius:999px;border:1px solid #00a8e1">Tap to play with sound</span>';
+    if (cp) {
+      ov.setAttribute('aria-label', 'Play the video');
+      ov.innerHTML = '<span style="width:104px;height:104px;border-radius:50%;background:#00a8e1;color:#04121f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(0,168,225,.28),0 0 50px rgba(0,168,225,.6)"><svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span style="background:rgba(15,23,30,.9);padding:10px 18px;border-radius:999px;border:1px solid #00a8e1;font-size:18px">Play the walkthrough</span>';
+      ov.style.background = 'rgba(0,0,0,.22)';
+    }
     w.appendChild(ov);
     var needTap = false, inView = false;
     function showOv(on) { needTap = on; ov.hidden = !on; ov.style.display = on ? 'flex' : 'none'; }
-    function playWithSound() { v.muted = false; v.volume = 1; if (!v.currentTime || v.currentTime < 25) { try { v.currentTime = 0; } catch (e) {} } userPaused = false; guardUntil = Date.now() + 600;
+    function playWithSound() { v.muted = false; v.volume = 1; if (cp) { if (v.ended) { try { v.currentTime = 0; } catch (e) {} } } else if (!v.currentTime || v.currentTime < 25) { try { v.currentTime = 0; } catch (e) {} } userPaused = false; guardUntil = Date.now() + 600;
       var p = v.play(); if (p && p.then) p.then(function () { showOv(false); }, function () { showOv(true); }); else showOv(false); }
     ov.addEventListener('click', function (e) { e.stopPropagation(); playWithSound(); });
     var userPaused = false, autoMuted = false, guardUntil = 0;
@@ -78,21 +84,21 @@
     var rd = (window.getComputedStyle(v).borderBottomLeftRadius || '0px'); bar.style.borderRadius = '0 0 ' + rd + ' ' + rd; bar.style.overflow = 'hidden';
     if (!document.getElementById('vap-css')) { var st = document.createElement('style'); st.id = 'vap-css'; st.textContent = '.vap-b:focus-visible,.vap-r:focus-visible{outline:3px solid #7cc4ff;outline-offset:-3px}.vap-b:active{background:rgba(255,255,255,.16)!important}'; document.head.appendChild(st); }
     function mk(label) { var x = document.createElement('button'); x.type = 'button'; x.className = 'vap-b'; x.setAttribute('aria-label', label); x.style.cssText = 'flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center'; return x; }
-    var sh = mk('Share this video'), pp = mk('Play'), bk = mk('Back 10 seconds'), fw = mk('Forward 10 seconds'), mu = mk('Sound'), sk = document.createElement('input'), tm = document.createElement('span');
+    var sh = mk('Share this video'), pp = mk('Play'), bk = mk('Back ' + STEP + ' seconds'), fw = mk('Forward ' + STEP + ' seconds'), mu = mk('Sound'), sk = document.createElement('input'), tm = document.createElement('span');
     sk.className = 'vap-r'; sk.type = 'range'; sk.min = 0; sk.max = 1000; sk.value = 0; sk.setAttribute('aria-label', 'Position in the video'); sk.style.cssText = 'flex:1;min-width:0;height:44px;margin:0;accent-color:#00a8e1;cursor:pointer;background:transparent';
     tm.style.cssText = 'flex:none;min-width:34px;text-align:right;font-variant-numeric:tabular-nums;color:#dfe9f0'; tm.setAttribute('aria-hidden', 'true');
-    function sk10(fwd) { return '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true" focusable="false"><path d="' + (fwd ? 'M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6' : 'M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="16.6" font-size="8.2" font-weight="800" text-anchor="middle" fill="currentColor" font-family="-apple-system,Arial,sans-serif">10</text></svg>'; }
+    function sk10(fwd) { return '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true" focusable="false"><path d="' + (fwd ? 'M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6' : 'M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="16.6" font-size="8.2" font-weight="800" text-anchor="middle" fill="currentColor" font-family="-apple-system,Arial,sans-serif">' + STEP + '</text></svg>'; }
     bk.innerHTML = sk10(false); fw.innerHTML = sk10(true);
-    bar.appendChild(pp); bar.appendChild(sk);   // Shane, 2026-12-02: down at the bottom it is just the play button (and the slider and the share arrow)
+    bar.appendChild(pp); if (cp) { bar.appendChild(bk); bar.appendChild(fw); } bar.appendChild(sk);   // Shane, 2026-12-02: down at the bottom it is just the play button (and the slider and the share arrow)
     if (v.hasAttribute('data-share')) { sh.setAttribute('data-nogesture', '1'); sh.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg>'; sh.addEventListener('click', function () { doShare(sh); }); bar.appendChild(sh); }
     w.appendChild(bar);
     // Tap the picture: big back-10 / play-pause / forward-10 buttons appear in the middle for a moment (Shane, 2026-12-02)
     var ctl = document.createElement('div'); ctl.setAttribute('data-vbar', '1'); ctl.setAttribute('role', 'group'); ctl.setAttribute('aria-label', 'Video controls');
     ctl.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:56px;z-index:2;display:flex;align-items:center;justify-content:center;gap:30px;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .2s;border-radius:inherit';
     var pp2 = mk('Play');
-    [bk, fw, pp2].forEach(function (x) { x.style.cssText += ';border:2px solid #00a8e1;background:rgba(15,23,30,.82);box-shadow:0 0 24px rgba(0,168,225,.45)'; });
-    bk.style.width = bk.style.height = fw.style.width = fw.style.height = '70px'; pp2.style.width = pp2.style.height = '88px';
-    ctl.appendChild(bk); ctl.appendChild(pp2); ctl.appendChild(fw); w.appendChild(ctl);
+    if (!cp) { [bk, fw, pp2].forEach(function (x) { x.style.cssText += ';border:2px solid #00a8e1;background:rgba(15,23,30,.82);box-shadow:0 0 24px rgba(0,168,225,.45)'; });
+    bk.style.width = bk.style.height = fw.style.width = fw.style.height = '70px'; pp2.style.width = pp2.style.height = '88px'; }
+    if (!cp) { ctl.appendChild(bk); ctl.appendChild(pp2); ctl.appendChild(fw); w.appendChild(ctl); }
     var ctlT = 0;
     function hideCtl() { clearTimeout(ctlT); try { if (ctl.querySelector(':focus-visible')) return; } catch (e) {} ctl.style.opacity = '0'; ctl.style.pointerEvents = 'none'; }
     function showCtl() { ctl.style.opacity = '1'; ctl.style.pointerEvents = 'auto'; clearTimeout(ctlT); if (!v.paused) ctlT = setTimeout(hideCtl, 3000); }
@@ -111,15 +117,15 @@
     function skipBy(d) { if (Date.now() < guardUntil) return; var t = (v.currentTime || 0) + d; var end = v.duration || 0; if (t < 0) t = 0; if (end && t > end - 0.05) t = end - 0.05; try { v.currentTime = t; } catch (e) {} }
     var fl = document.createElement('div'); fl.setAttribute('aria-hidden', 'true'); fl.style.cssText = 'position:absolute;top:42%;z-index:3;padding:10px 16px;border-radius:999px;background:rgba(15,23,30,.88);border:1px solid #00a8e1;color:#fff;font:800 18px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;pointer-events:none;opacity:0;transition:opacity .25s'; w.appendChild(fl);
     var flT = 0; function flash(txt, left) { fl.textContent = txt; fl.style.left = left ? '10%' : ''; fl.style.right = left ? '' : '10%'; fl.style.opacity = '1'; clearTimeout(flT); flT = setTimeout(function () { fl.style.opacity = '0'; }, 550); }
-    bk.addEventListener('click', function () { skipBy(-10); flash('\u221210 s', true); showCtl(); }); fw.addEventListener('click', function () { skipBy(10); flash('+10 s', false); showCtl(); });
+    bk.addEventListener('click', function () { skipBy(-STEP); flash('\u2212' + STEP + ' s', true); if (!cp) showCtl(); }); fw.addEventListener('click', function () { skipBy(STEP); flash('+' + STEP + ' s', false); if (!cp) showCtl(); });
     pp.addEventListener('click', function () { toggle(); if (v.paused) showCtl(); }); pp2.addEventListener('click', function () { toggle(); showCtl(); });
     // tap the picture: show / hide the big controls; double-tap the left or right side: back or forward 10 seconds
     var lastTap = 0, tapTimer = 0;
     function pictureTap(e) { if (Date.now() < guardUntil) return;   // the very first tap only turns the sound on
       var r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, now = Date.now();
-      if (now - lastTap < 320 && (x < 0.38 || x > 0.62)) { clearTimeout(tapTimer); lastTap = 0; skipBy(x < 0.38 ? -10 : 10); flash(x < 0.38 ? '\u221210 s' : '+10 s', x < 0.38); return; }
+      if (now - lastTap < 320 && (x < 0.38 || x > 0.62)) { clearTimeout(tapTimer); lastTap = 0; skipBy(x < 0.38 ? -STEP : STEP); flash(x < 0.38 ? '\u2212' + STEP + ' s' : '+' + STEP + ' s', x < 0.38); return; }
       lastTap = now; clearTimeout(tapTimer);
-      tapTimer = setTimeout(function () { if (ctl.style.opacity === '1' && !v.paused) hideCtl(); else showCtl(); }, 300); }
+      tapTimer = setTimeout(function () { if (cp) toggle(); else if (ctl.style.opacity === '1' && !v.paused) hideCtl(); else showCtl(); }, 300); }
     v.addEventListener('click', pictureTap);
     ctl.addEventListener('click', function (e) { if (e.target === ctl) pictureTap(e); });
     mu.addEventListener('click', function () { if (Date.now() < guardUntil) return; autoMuted = false; v.muted = !v.muted; if (!v.muted) v.volume = 1; });
@@ -130,6 +136,7 @@
       if (v.paused && !userPaused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
     b.addEventListener('click', function () { userPaused = false; unmute(); });
     v.addEventListener('play', function () { b.hidden = !v.muted; showOv(false); });
+    if (cp) { v.addEventListener('pause', function () { showOv(true); }); v.addEventListener('ended', function () { showOv(true); }); }
     v.addEventListener('pause', function () { b.hidden = true; });
     v.addEventListener('ended', function () { b.hidden = true; });
     v.addEventListener('volumechange', function () { if (!v.muted) b.hidden = true; });
@@ -158,6 +165,7 @@
       });
     }
     var started = false, pausedByScroll = false;
+    if (cp) { showOv(true); if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio < 0.1 && !v.paused) v.pause(); }); }, { threshold: [0, 0.1] }).observe(v); return; }
     if (skip || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {

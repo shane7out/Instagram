@@ -85,7 +85,7 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey-v5.mp4', '../../video/restaurant-guest-journey-poster-v5.jpg', 'Watch: one guest\'s visit, start to finish',
+ 'guest-journey': ('../../video/restaurant-guest-journey-v6.mp4', '../../video/restaurant-guest-journey-poster-v6.jpg', 'Watch: one guest\'s visit, start to finish',
                    'A short animated walk-through of one guest\'s visit, from the code on the table to the birthday and anniversary greetings.',
                    'This animation was made by Key Technologies.si for this page.'),
 }
@@ -131,7 +131,7 @@ def hosted_hero(slug, label, title, tag):
     head = '<div class="vh-head"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1></div>' % (label, esc(title))
     share_attrs = (' data-share data-share-title="%s" data-share-text="%s"' % (esc(title), esc(m['share_text']))) if m and m.get('share_text') else ''
     share_btn = ('<button type="button" class="btn btn-primary" data-share-btn style="width:100%%;margin-top:12px;gap:10px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg>Share with a friend</button>') if share_attrs else ''
-    video = ('<div class="vh-video"><video controls playsinline loop data-autoplay preload="none" poster="%s" aria-label="%s"' + share_attrs + ' '
+    video = ('<div class="vh-video"><video controls playsinline data-click-to-play preload="none" poster="%s" aria-label="%s"' + share_attrs + ' '
              'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
              '<source src="%s" type="video/mp4">Your browser cannot play this video.</video><script src="../../video-autoplay.js" defer></script>' + share_btn + '</div>') % (v[1], esc(v[2]), v[0])
     side = '<div class="vh-side"><p class="lead" style="margin:0 0 12px">%s</p><p style="margin:0 0 12px">%s</p>' % (esc(tag), esc(v[3]))
