@@ -1448,10 +1448,12 @@ G19['faq'] = [
  ('Does Key Technologies control those websites or the video?', 'No. They belong to other people, and we do not control or fact-check everything they say. We link to them so you can read and watch for yourself.'),
  ('Does the video load anything from YouTube before I press play?', 'No. The video uses YouTube\'s privacy-friendly player, and nothing is requested from YouTube until you press play.')]
 G19['css'] = """
-  .yt{margin:16px 0 8px;max-width:760px;}
+  .yt{margin:14px 0 8px;max-width:760px;}
+  .yt .micro{font-size:14px;line-height:1.5;color:var(--ink-dim);margin:12px 4px 0;}
   .yt-box{position:relative;aspect-ratio:16/9;border:2px solid var(--key-blue,#00a8e1);border-radius:16px;overflow:hidden;background:radial-gradient(500px 260px at 50% 40%,rgba(0,168,225,.25),transparent 70%),#05080c;}
   .yt-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-  .yt-btn{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:transparent;color:#fff;font:800 18px/1.2 inherit;cursor:pointer;}
+  .yt-btn{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:transparent;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;cursor:pointer;}
+  .yt-btn .lbl{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 20px;}
   .yt-btn .pl{width:84px;height:84px;border-radius:50%;background:#00a8e1;color:#04121f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(0,168,225,.28);}
   .yt-btn:focus-visible{outline:3px solid #7cc4ff;outline-offset:-6px;}
   .news a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;text-decoration:none;color:var(--ink);}
@@ -1483,10 +1485,10 @@ G19['body'] = """<article class="wrap guide">
 </ul>
 
 <h2>Watch for yourself</h2>
-<p>This is a video on YouTube that Shane chose. It is not made by Key Technologies, and we do not control or fact-check everything said in it.</p>
+<p>One video from YouTube. Key Technologies did not make it and does not check everything said in it.</p>
 <div class="yt" data-embed="https://www.youtube-nocookie.com/embed/qdIaS7431Fg?autoplay=1&amp;rel=0">
-<div class="yt-box"><button type="button" class="yt-btn" aria-label="Play the video from YouTube"><span class="pl"><svg viewBox="0 0 24 24" width="42" height="42" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span>Play the video</span></button></div>
-<p class="micro">Plays in YouTube&rsquo;s privacy-friendly player. Nothing is requested from YouTube until you press play. <a href="https://youtu.be/qdIaS7431Fg" target="_blank" rel="noopener">Watch it on YouTube</a> instead.</p>
+<div class="yt-box"><button type="button" class="yt-btn" aria-label="Play the video from YouTube"><span class="pl"><svg viewBox="0 0 24 24" width="42" height="42" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span class="lbl">Play the video</span></button></div>
+<p class="micro">Nothing loads from YouTube until you press play. <a href="https://youtu.be/qdIaS7431Fg" target="_blank" rel="noopener">Open it on YouTube</a> instead.</p>
 </div>
 <script>(function(){var b=document.querySelector('.yt-btn'),w=document.querySelector('.yt');if(!b||!w)return;b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=w.getAttribute('data-embed');f.title='Video on YouTube';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';var box=w.querySelector('.yt-box');box.innerHTML='';box.appendChild(f);f.focus();});})();</script>
 
