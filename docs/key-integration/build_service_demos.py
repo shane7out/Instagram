@@ -85,7 +85,7 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey-v7.mp4', '../../video/restaurant-guest-journey-poster-v7.jpg', 'Watch: one guest\'s visit, start to finish',
+ 'guest-journey': ('../../video/restaurant-guest-journey-v8.mp4', '../../video/restaurant-guest-journey-poster-v7.jpg', 'Watch: one guest\'s visit, start to finish',
                    'A short animated walk-through of one guest\'s visit, from the code on the table to the birthday and anniversary greetings.',
                    'This animation was made by Key Technologies.si for this page.'),
 }
@@ -114,10 +114,10 @@ HOSTED_TRANSCRIPTS = {
 # Videos whose narration is recorded INTO the mp4 (AI-generated voice, see docs/key-integration/video-sources/narrate_video.py): the page then shows a short note instead of the phone-voice controls.
 HOSTED_VOICE_IN_VIDEO = {'guest-journey'}
 # Shane, 2026-12-02: point restaurants from the QR walkthrough to Key Rewards (a separate tool; both can give free food; to be linked up later). Plain markup, no promises, no pricing.
-HOSTED_NEXT = {'guest-journey': '<div class="next-level" style="margin:0 0 16px;padding:14px 16px;border:1px solid var(--line,#2b3a48);border-radius:14px;background:rgba(0,168,225,.06)"><span class="eyebrow">Next level</span><h2 style="font-size:1.2em;margin:6px 0 8px">Want to go further? Meet Key Rewards</h2><p style="margin:0 0 10px">The walkthrough above is your own QR program. It welcomes each guest, answers menu questions and keeps in touch under your restaurant\'s name.</p><p style="margin:0 0 10px"><strong>Key Rewards</strong> is a separate tool: one rewards balance that guests earn and use across participating restaurants. Both can give out free food, and we plan to have the two work side by side. Which one fits best depends on who you want to reach, what you want to give and how your guests will use it.</p><a class="btn btn-ghost" href="rewards.html">See Key Rewards &rarr;</a></div>'}
+HOSTED_NEXT = {'guest-journey': '<div class="next-level" style="margin:0 0 16px;padding:14px 16px;border:1px solid var(--line,#2b3a48);border-radius:14px;background:rgba(0,168,225,.06)"><span class="eyebrow">Next level</span><h2 style="font-size:1.2em;margin:6px 0 8px">Want to go further? Key Rewards is a good upgrade</h2><p style="margin:0 0 10px">The walkthrough above is your own QR program. It welcomes each guest, answers menu questions and keeps in touch under your restaurant\'s name.</p><p style="margin:0 0 10px"><strong>Key Rewards</strong> is a separate service we offer: one rewards balance that guests earn and use across participating restaurants. Both can give out free food, and we plan to have the two work side by side.</p><p style="margin:0 0 12px">Every restaurant is different, and each setup takes time and is unique to you, so we send you a custom quote after a short conversation.</p><div class="action-row"><a class="btn btn-primary" href="../../index.html#contact">Ask for a custom quote</a><a class="btn btn-ghost" href="rewards.html">See Key Rewards &rarr;</a></div></div>'}
 HOSTED_NARRATION = {
  'guest-journey': [
-  (0.8, "Meet Restaurant Guest Experience. One scan at the table, and everything else follows."),
+  (0.3, "Hi there, and welcome! Let me show you how one scan at the table starts a friendly connection with every guest."),
   (9.2, "Here's what it does. A welcome offer. A menu that answers questions. A review request for every guest. Birthday surprises. Anniversary greetings. And a bring-a-friend offer."),
   (22.4, "Most guests visit once, and then you never hear from them again. No follow-up, ever."),
   (33.2, "It starts with a QR code on the table. The guest scans it with their phone camera. No app to install."),
