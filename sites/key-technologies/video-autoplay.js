@@ -1,7 +1,8 @@
 // Starts a video by itself, WITH SOUND where the browser allows it (Shane, 2026-12-02: "I want the sound to be automatically playing").
 // Browsers decide this, not the site: Safari on iPhone and most browsers refuse to start sound until the visitor has touched the page. So:
 //   1. when the video is well on screen (40% or more), it tries to start with sound;
-//   2. if the browser says no, the video waits on its picture with one big "Tap to play with sound" button (Shane, 2026-12-02: one tap, sound from the very start, no second "tap for sound" step);
+//   2. if the browser says no (iPhone Safari always does), it plays anyway, muted (every phone allows that; the picture and the on-screen words tell the story) with a "Tap for sound" button,
+//      and the first tap anywhere starts it over WITH sound. A video can opt in to waiting on its picture with one big "Tap to play with sound" button instead: add data-wait-tap;
 //   3. the first tap, click or key press anywhere on the page turns the sound on by itself, no need to find the button, and restarts it (if it is
 //      still early) so the sound plays from the very beginning.
 // It does NOT autoplay for people who asked their device to reduce motion, who turned on data saver, or who are on a very slow connection.
@@ -76,7 +77,13 @@
     function start() {
       v.muted = false; v.volume = 1;
       var p = v.play();
-      if (p && p.catch) p.catch(function () { showOv(true); });   // the browser wants a tap first: show the one big button, sound from the start
+      if (p && p.catch) p.catch(function () {
+        if (v.hasAttribute('data-wait-tap')) { showOv(true); return; }   // opt-in: wait on the picture with one big button, sound from the start
+        // default (Shane, 2026-12-02: "play automatically on all phones"): the picture plays by itself, muted, because every phone allows that;
+        // the first tap anywhere (or the Tap for sound button) turns the sound on and starts it over from the beginning
+        v.muted = true; autoMuted = true;
+        var q2 = v.play(); if (q2 && q2.catch) q2.catch(function () { started = false; showOv(true); });
+      });
     }
     var started = false, pausedByScroll = false;
     if (skip || !('IntersectionObserver' in window)) return;

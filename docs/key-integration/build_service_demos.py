@@ -58,7 +58,7 @@ S = [
  ('private-llm', '22', 'Private LLM Setup', 'Your own private AI that knows your business and keeps it private.', 'privatellm', 'Ask the private assistant', 'Sign in as staff or as the owner and ask about a document.', ['Loaded with your own documents and records', 'Isolated, never used to train anyone else\'s model', 'Managed by us with login access, or handed to you']),
  ('cybersecurity', '23', 'Agentic Security & Network Hardening', 'AI works for the bad guys too. We put it to work for you: agents that watch for threats, with a person in charge.', 'hardening', 'Run an example security check', 'Run the check on a fictional office and read the fix plan. In a real setup, an AI agent watches for the same kinds of problems and a person approves any change.', ['AI/SI is a tool: good people use it to protect, bad people use it to attack. We use it to protect you',  'AI agents that watch for suspicious activity and flag it, inside limits you set', 'A person approves anything that changes your systems', 'Passwords, access, networks, backups and exposed systems', 'Findings explained in plain language', 'Backed by a decade of hands-on security experience']),
  ('payment-recovery', '31', 'Payment Recovery & Collections', 'A team of agents follows up on overdue invoices by email, text and phone, offers payment plans, and hands anything sensitive to a person.', 'recovery', 'Build a follow-up plan for an overdue account', 'Pick an overdue account, set your rules, and see what each agent would do and when. Then try what the customer might say. Nothing is sent or called.', ['A team of agents: reminders by email and text, calls where the rules and the customer\'s consent allow, and a plan agent that offers payment plans inside limits you set', 'Rules built in: allowed hours, contact limits, consent, opt-outs, and a full stop on any dispute or request to stop', 'A person decides disputes, hardship and anything unusual; the agents never threaten or pressure', 'Every contact, reply and decision written down, so you can see exactly what happened', 'Set up with your attorney: collecting money is regulated, and we say plainly what we will not automate']),
- ('guest-journey', '33', 'Restaurant Guest Journey', 'One QR scan starts a welcome offer, a menu that answers questions, a review request, reminders and a bring-a-friend offer, with permission built in.', 'guestjourney', 'Walk one guest through a visit', 'Step through a guest\'s visit, from the code on the table to the reminder texts. Claim the welcome offer, ask the menu helper a question and rate the visit. Nothing is sent or saved.', ['One QR code on the table starts the whole journey: no app to install', 'A welcome offer that ends in 14 days, with a plain permission box before any phone number is kept', 'A menu helper that answers from your own kitchen sheet and always says to tell the server about an allergy', 'A review request that goes to every guest, not only the happy ones, plus a private note to a person', 'Reminder, birthday and bring-a-friend texts with STOP, quiet hours and a cap on how often one guest is texted', 'We make no promise about how many guests come back']),
+ ('guest-journey', '33', 'Restaurant Guest Experience', 'One QR scan starts a welcome offer, a menu that answers questions, a review request, reminders and a bring-a-friend offer, with permission built in.', '', 'Walk one guest through a visit', 'Step through a guest\'s visit, from the code on the table to the reminder texts. Claim the welcome offer, ask the menu helper a question and rate the visit. Nothing is sent or saved.', ['One QR code on the table starts the whole journey: no app to install', 'A welcome offer that ends in 14 days, with a plain permission box before any phone number is kept', 'A menu helper that answers from your own kitchen sheet and always says to tell the server about an allergy', 'A review request that goes to every guest, not only the happy ones, plus a private note to a person', 'Reminder, birthday and bring-a-friend texts with STOP, quiet hours and a cap on how often one guest is texted', 'We make no promise about how many guests come back']),
  ('rewards', 'P', 'Key Rewards', 'One universal rewards balance. Earn at any participating restaurant and use it at any of them.', 'points', 'Try the rewards program', 'Earn from a receipt and use rewards for food.', ['Earn 1 reward per $1 on checked receipts', 'Rewards used only for food at participating restaurants']),
 ]
 EXISTING = {'13': ('Email Automation', '../email/index.html', 'Sorts the inbox and drafts replies that a person approves.'), '16': ('Phone & Text Answering', '../voice/index.html', 'An AI receptionist that answers calls and captures leads.')}  # '24' Sales Partner Network demo taken down at Shane's request (2026-11-05)
@@ -85,8 +85,8 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey.mp4', '../../video/restaurant-guest-journey-poster.jpg', 'Watch: how a guest journey works',
-                   'A short animated walk-through of one guest\'s visit, from the code on the table to the reminder texts. The working demo right below it is our own version.',
+ 'guest-journey': ('../../video/restaurant-guest-journey.mp4', '../../video/restaurant-guest-journey-poster.jpg', 'Watch: one guest\'s visit, start to finish',
+                   'A short animated walk-through of one guest\'s visit, from the code on the table to the reminder texts.',
                    'This explainer was shared with us and its creator is not named in the file. If it is yours, tell us and we will add your credit or take it down.'),
 }
 def hosted_video_block(slug):
@@ -119,17 +119,23 @@ def page(i, s):
     label = ('New' if num == '00' else 'Service %s' % num) if num != 'P' else 'Key Rewards'
     cta = '<a class="btn btn-primary" href="../../index.html#contact">Talk to us about this</a>' if num != 'P' else '<a class="btn btn-primary" href="../../rewards.html">Join Key Rewards</a>'
     ghost = '<a class="btn btn-ghost" href="../../index.html#services">See all services</a>' if num != 'P' else '<a class="btn btn-ghost" href="../index.html#library">All demos</a>'
+    if widget:
+        tryit = '<div class="sectionhead"><div><span class="eyebrow">Try it</span><h2>%s</h2></div></div>\n<p class="lead">%s</p>\n<div id="widget"></div>' % (esc(head), esc(how))
+        about = 'Everything here is fictional sample data that runs in your browser. Nothing is sent, posted, booked or charged, and nothing is connected to a real system.'
+        tail = '<script src="../demo-widgets.js"></script><script>KPD.mount(%r,document.getElementById("widget"));</script>' % widget
+    else:  # a video page: no interactive widget (Shane, 2026-12-02: the video is what people should see)
+        tryit = ''
+        about = 'Everything in this video is fictional sample data: a made-up restaurant and guest. Nothing is sent, posted, booked or charged, and nothing is connected to a real system.'
+        tail = ''
     body = '''<section class="page active" style="display:block;padding-top:6px">
 <a class="kp-back" href="../index.html#library">&larr; All demos</a>
 <div class="hero"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1>%s<p>%s</p></div>
-<div class="sectionhead"><div><span class="eyebrow">Try it</span><h2>%s</h2></div></div>
-<p class="lead">%s</p>
-<div id="widget"></div>
+%s
 %s
 %s
 <div class="two-columns" style="margin-top:22px"><div class="panel"><h3>What you get</h3><ul style="margin:10px 0 0;padding-left:18px">%s</ul></div>
-<div class="panel"><h3>About this demo</h3><p>Everything here is fictional sample data that runs in your browser. Nothing is sent, posted, booked or charged, and nothing is connected to a real system. A real project starts with your own information and a review of what is safe to automate.</p><div class="action-row">%s%s</div></div></div>
-%s</section>''' % (label, esc(title), hosted_video_block(slug), esc(tag), esc(head), esc(how), ('<div data-rr-where style="margin-top:26px"></div><script src="../rr-map.js"></script>' if num == 'P' else ''), video_block(slug), ''.join('<li>%s</li>' % esc(b) for b in bullets), cta, ghost, nav)
+<div class="panel"><h3>About this demo</h3><p>%s A real project starts with your own information and a review of what is safe to automate.</p><div class="action-row">%s%s</div></div></div>
+%s</section>''' % (label, esc(title), hosted_video_block(slug), esc(tag), tryit, ('<div data-rr-where style="margin-top:26px"></div><script src="../rr-map.js"></script>' if num == 'P' else ''), video_block(slug), ''.join('<li>%s</li>' % esc(b) for b in bullets), about, cta, ghost, nav)
     root = '../../'
     return '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
@@ -147,8 +153,8 @@ def page(i, s):
 %s
 <div id="toast" role="status" aria-live="polite"></div>
 %s
-<script src="../kp-sound.js" defer></script><script src="../kp-tour.js"></script><script src="../lead-send.js"></script><script src="../kp-followup.js"></script><script src="../demo-widgets.js"></script><script>KPD.mount(%r,document.getElementById("widget"));</script>
-</body></html>''' % (esc(title), esc(tag), '../../', '../../', fix(HEADER, root), fix(MENU, root), switch(), body, fix(FOOTER, root), BURGER, widget)
+<script src="../kp-sound.js" defer></script><script src="../kp-tour.js"></script><script src="../lead-send.js"></script><script src="../kp-followup.js"></script>%s
+</body></html>''' % (esc(title), esc(tag), '../../', '../../', fix(HEADER, root), fix(MENU, root), switch(), body, fix(FOOTER, root), BURGER, tail)
 
 def esc(t):
     return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
