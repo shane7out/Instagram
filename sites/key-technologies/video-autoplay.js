@@ -1,7 +1,7 @@
 // Starts a video by itself, WITH SOUND where the browser allows it (Shane, 2026-12-02: "I want the sound to be automatically playing").
 // Browsers decide this, not the site: Safari on iPhone and most browsers refuse to start sound until the visitor has touched the page. So:
 //   1. when the video is well on screen (40% or more), it tries to start with sound;
-//   2. if the browser says no (iPhone Safari always does), it plays anyway, muted (every phone allows that; the picture and the on-screen words tell the story) with a "Tap for sound" button,
+//   2. if the browser says no (iPhone Safari always does), it plays anyway, muted (every phone allows that; the picture and the on-screen words tell the story) (no on-screen "Tap for sound" button; the speaker icon in the bar is enough),
 //      and the first tap anywhere starts it over WITH sound. A video can opt in to waiting on its picture with one big "Tap to play with sound" button instead: add data-wait-tap;
 //   3. the first tap, click or key press anywhere on the page turns the sound on by itself, no need to find the button, and restarts it (if it is
 //      still early) so the sound plays from the very beginning.
@@ -17,7 +17,7 @@
     var w = document.createElement('div'); w.style.cssText = 'position:relative'; v.parentNode.insertBefore(w, v); w.appendChild(v);
     var b = document.createElement('button'); b.type = 'button'; b.textContent = '🔊 Tap for sound'; b.hidden = true;
     b.style.cssText = 'position:absolute;left:12px;bottom:58px;z-index:3;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid #00a8e1;background:rgba(15,23,30,.92);color:#fff;font:800 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 0 0 4px rgba(0,168,225,.25)';
-    w.appendChild(b);
+    // (Shane, 2026-12-02: "remove the button that says tap for sound") the button is no longer put on the page; the speaker icon in the bar and a tap anywhere still turn the sound on
     var ov = document.createElement('button'); ov.type = 'button'; ov.hidden = true; ov.setAttribute('aria-label', 'Play the video with sound');
     ov.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:56px;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:rgba(0,0,0,.28);color:#fff;cursor:pointer;font:800 17px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-radius:inherit';
     ov.innerHTML = '<span style="width:84px;height:84px;border-radius:50%;background:#00a8e1;color:#04121f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(0,168,225,.28)"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span style="background:rgba(15,23,30,.9);padding:10px 16px;border-radius:999px;border:1px solid #00a8e1">Tap to play with sound</span>';
