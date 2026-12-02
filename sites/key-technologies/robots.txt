@@ -22,6 +22,7 @@ User-agent: MistralAI-User
 Allow: /
 # Owner-only and account pages, not useful in search
 Disallow: /key-pageviews.html
+Disallow: /key-mail.html
 Disallow: /my-account.html
 
 Sitemap: https://keytechnologies.si/sitemap.xml
