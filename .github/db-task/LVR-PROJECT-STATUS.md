@@ -1644,3 +1644,6 @@ key-inbox.html (mac/): email-style screen (folders, search, unread dots, detail 
 
 ### 2026-12-02 - Paladino's Italian Eatery added as num 60078 (standing rule 10a, Shane's Instagram screenshot; db-task run 46807620455, read-back verified)
 @paladinositalian, Chicago Italian, 3,869 followers; no street address on the profile (blank, add when known; a 2nd location is mentioned); status pending, attempts set. Add-only.
+
+### 2026-12-02 - Bokki Chicken Las Vegas added as num 60079 (standing rule 10a, Shane's Instagram screenshot; db-task run 46974230271, read-back verified)
+@bokkichickenlv (profile name "BokkiChickenVegas"), Korean fried chicken and tteokbokki, 272 followers; website bkchicken.com; no street address, phone or email on the profile (left blank); the profile links Facebook pages "Connie Lim" and "Bokki Chicken" (owner not confirmed, so owner blank); status pending, attempts set; 2,194 live records scanned, no duplicate. Add-only.
