@@ -93,7 +93,7 @@ def hosted_video_block(slug):
     v = HOSTED_VIDEOS.get(slug)
     if not v: return ''
     return ('<div class="panel" style="margin-top:14px"><h3 style="margin:0 0 10px">%s</h3>'
-            '<div style="max-width:min(400px,calc((100vh - 140px) * 0.5625));min-width:220px;margin:0 auto"><video controls playsinline data-autoplay preload="none" poster="%s" aria-label="%s" '
+            '<div style="max-width:min(400px,calc((100vh - 140px) * 0.5625));min-width:220px;margin:0 auto"><video controls playsinline loop data-autoplay preload="none" poster="%s" aria-label="%s" '
             'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
             '<source src="%s" type="video/mp4">Your browser cannot play this video.</video></div><script src="../../video-autoplay.js" defer></script>'
             '<p style="margin:12px 0 0">%s</p><p class="micro" style="margin:8px 0 0">%s</p></div>') % (esc(v[2]), v[1], esc(v[2]), v[0], esc(v[3]), esc(v[4]))
