@@ -109,6 +109,27 @@ HOSTED_TRANSCRIPTS = {
   ('3:19', 'The close: "One scan. Many reasons to come back." Welcome offers, menu answers, reviews, birthdays, anniversaries, friends. "Texts only go to guests who said yes."'),
  ],
 }
+# Narration for the click-to-play video (read aloud by the visitor's own device voice, step by step with the picture): slug -> [(seconds, text)]
+# Times are each scene's start plus 0.8 s (scenes run 20%% slower than the first cut). Keep claims honest: no promises of results.
+HOSTED_NARRATION = {
+ 'guest-journey': [
+  (0.8, "Meet Restaurant Guest Experience. One scan at the table, and everything else follows."),
+  (9.2, "Here's what it does. A welcome offer. A menu that answers questions. A review request for every guest. Birthday surprises. Anniversary greetings. And a bring-a-friend offer."),
+  (22.4, "Most guests visit once, and then you never hear from them again. No follow-up, ever."),
+  (33.2, "It starts with a QR code on the table. The guest scans it with their phone camera. No app to install."),
+  (44.0, "Before they even order, they're offered a welcome gift, like a free appetizer. It's their choice to accept."),
+  (54.8, "Then they share a few details. A name is enough. Their birthday and anniversary are optional, and they tick a box to say yes to text messages."),
+  (70.4, "Their reward comes with a one-of-a-kind code, good for fourteen days."),
+  (78.8, "Next, a menu helper answers questions from the kitchen's own list. Ask about chicken, and it shows every chicken dish. Ask about gluten, and it answers honestly, and always reminds the guest to tell the server about any allergy."),
+  (105.2, "After the meal, every guest is asked how it went, with the same link to share a review, or a way to send a private note."),
+  (117.2, "Birthdays are special. A few days before, your guest gets a warm note and a birthday treat waiting at your restaurant. Only guests who said yes receive these. It's the kind of attention people remember."),
+  (141.2, "So are anniversaries. If a guest shared their date, they get a warm greeting and a reason to celebrate with you, like a dessert for two, or a quiet corner table."),
+  (162.8, "Reminders are gentle, never spammy. Stop works instantly, quiet hours are respected, and there's a limit on how often anyone is texted."),
+  (174.8, "Happy guests bring friends. One tap shares the offer, and the friend decides for themselves."),
+  (185.6, "And for you, a simple view of the week: every birthday and anniversary coming up, so no special day slips by. This is sample data."),
+  (200.0, "One scan. Many reasons to come back. Restaurant Guest Experience."),
+ ],
+}
 # What needs care in a hosted video (honest wording): slug -> text shown under it
 HOSTED_CARE = {
  'guest-journey': 'What needs care: the people, restaurant, prices and codes in this video are made up. The gluten-free answer is an example only. A real menu helper answers only from the kitchen\'s own written list and says so when it does not know, and a guest with an allergy should always tell the server. Birthdays and anniversaries are optional for the guest, and greetings and reminders go only to guests who agreed, with STOP honored. Nobody can promise how many guests come back, and we do not.',
@@ -130,10 +151,13 @@ def hosted_hero(slug, label, title, tag):
            '.vhero .vh-head{grid-column:2;grid-row:1;align-self:end}.vhero .vh-side{grid-column:2;grid-row:2}}</style>')
     head = '<div class="vh-head"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1></div>' % (label, esc(title))
     share_attrs = (' data-share data-share-title="%s" data-share-text="%s"' % (esc(title), esc(m['share_text']))) if m and m.get('share_text') else ''
+    nar_list = HOSTED_NARRATION.get(slug)
+    nar_attr = (' data-narration="%s"' % esc(_json.dumps([[t, x] for t, x in nar_list]))) if nar_list else ''
+    voice_ui = ('<button type="button" class="btn btn-ghost" data-voice-toggle style="width:100%%;margin-top:10px;min-height:44px">Narration: on</button><p class="micro" style="margin:8px 0 0;text-align:center">Narrated by your device\'s built-in voice, so it sounds a little different on each phone.</p>') if nar_list else ''
     share_btn = ('<button type="button" class="btn btn-primary" data-share-btn style="width:100%%;margin-top:12px;gap:10px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg>Share with a friend</button>') if share_attrs else ''
-    video = ('<div class="vh-video"><video controls playsinline data-click-to-play preload="none" poster="%s" aria-label="%s"' + share_attrs + ' '
+    video = ('<div class="vh-video"><video controls playsinline data-click-to-play preload="none" poster="%s" aria-label="%s"' + share_attrs + nar_attr + ' '
              'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
-             '<source src="%s" type="video/mp4">Your browser cannot play this video.</video><script src="../../video-autoplay.js" defer></script>' + share_btn + '</div>') % (v[1], esc(v[2]), v[0])
+             '<source src="%s" type="video/mp4">Your browser cannot play this video.</video><script src="../../video-autoplay.js" defer></script>' + share_btn + voice_ui + '</div>') % (v[1], esc(v[2]), v[0])
     side = '<div class="vh-side"><p class="lead" style="margin:0 0 12px">%s</p><p style="margin:0 0 12px">%s</p>' % (esc(tag), esc(v[3]))
     if care:
         k, _, rest = care.partition(': ')

@@ -165,6 +165,48 @@
       });
     }
     var started = false, pausedByScroll = false;
+    // ---- Narration (Shane, 2026-12-02: "a narrator, a lady's voice"): the phone's OWN built-in voice reads the walkthrough script in step with the picture.
+    // No outside service, no key. The voice is chosen by the device (a female English voice where one exists), so it sounds different on different phones. ----
+    var nar = []; try { nar = JSON.parse(v.getAttribute('data-narration') || '[]'); } catch (e) {}
+    var SS = window.speechSynthesis, narOn = false;
+    try { narOn = !!(nar.length && SS && window.SpeechSynthesisUtterance && localStorage.getItem('kt-narration') !== 'off'); } catch (e) { narOn = !!(nar.length && SS && window.SpeechSynthesisUtterance); }
+    var voice = null, narIdx = -2, unlocked = false;
+    function pickVoice() {
+      if (voice) return voice;
+      var list = (SS.getVoices() || []).filter(function (x) { return /^en[-_]/i.test(x.lang); }); if (!list.length) return null;
+      var best = null, bs = -1;
+      list.forEach(function (x) { var n = x.name || '', sc = 0;
+        if (/premium|enhanced|natural|neural/i.test(n)) sc += 3;
+        if (/samantha|ava\b|allison|susan|zoe|karen|moira|tessa|serena|kate|victoria|fiona|nicky|joana|aria|jenny|michelle|zira|google us english|female/i.test(n)) sc += 2;
+        if (/male\b/i.test(n) && !/female/i.test(n)) sc -= 3;
+        if (/^en[-_]US/i.test(x.lang)) sc += 1; if (x.localService) sc += 0.5;
+        if (sc > bs) { bs = sc; best = x; } });
+      voice = best; return voice; }
+    function unlock() { if (unlocked || !narOn) return; unlocked = true; try { var u = new SpeechSynthesisUtterance(''); u.volume = 0; SS.speak(u); } catch (e) {} }   // iPhone wants the first speech to start from a tap
+    function lineAt(t) { var k = -1; for (var i = 0; i < nar.length; i++) { if (nar[i][0] <= t) k = i; } return k; }
+    function stopTalking() { if (SS) { try { SS.cancel(); } catch (e) {} } }
+    function say(i) {
+      stopTalking(); var txt = nar[i][1], next = nar[i + 1] ? nar[i + 1][0] : (v.duration || nar[i][0] + 12), avail = Math.max(3, next - nar[i][0] - 0.6);
+      var words = txt.split(/\s+/).length, rate = Math.min(1.25, Math.max(0.95, words / (avail * 2.3)));
+      var vo = pickVoice();
+      (txt.match(/[^.!?]+[.!?]*/g) || [txt]).forEach(function (sent) { sent = sent.trim(); if (!sent) return; var u = new SpeechSynthesisUtterance(sent); u.lang = 'en-US'; if (vo) u.voice = vo; u.rate = rate; u.pitch = 1.04; SS.speak(u); }); }
+    function narSync() { if (!narOn || v.paused) return; var i = lineAt(v.currentTime); if (i < 0 || i === narIdx) return; narIdx = i; say(i); }
+    if (narOn) {
+      try { SS.getVoices(); if (SS.addEventListener) SS.addEventListener('voiceschanged', function () { voice = null; }); } catch (e) {}
+      ['pointerdown', 'touchend', 'click'].forEach(function (n) { w.addEventListener(n, unlock, true); });
+      v.addEventListener('play', function () { narIdx = -2; narSync(); });
+      v.addEventListener('timeupdate', narSync);
+      v.addEventListener('pause', function () { stopTalking(); narIdx = -2; });
+      v.addEventListener('seeking', function () { stopTalking(); narIdx = -2; });
+      v.addEventListener('seeked', function () { narIdx = -2; narSync(); });
+      v.addEventListener('ended', function () { stopTalking(); narIdx = -2; });
+      window.addEventListener('pagehide', stopTalking);
+    }
+    // a small switch under the video (data-voice-toggle) turns the narration off and on, and remembers the choice
+    [].forEach.call(document.querySelectorAll('[data-voice-toggle]'), function (t) {
+      function paintT() { var on = narOn; t.setAttribute('aria-pressed', on ? 'true' : 'false'); t.textContent = on ? 'Narration: on' : 'Narration: off'; }
+      if (!nar.length || !SS) { t.style.display = 'none'; return; }
+      paintT(); t.addEventListener('click', function () { narOn = !narOn; try { localStorage.setItem('kt-narration', narOn ? 'on' : 'off'); } catch (e) {} if (!narOn) { stopTalking(); } else { unlocked = false; unlock(); narIdx = -2; narSync(); } paintT(); }); });
     if (cp) { showOv(true); if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio < 0.1 && !v.paused) v.pause(); }); }, { threshold: [0, 0.1] }).observe(v); return; }
     if (skip || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) {
