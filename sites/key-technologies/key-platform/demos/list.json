@@ -270,6 +270,15 @@
   "href": "demos/payment-recovery.html"
  },
  {
+  "slug": "guest-journey",
+  "num": "33",
+  "title": "Restaurant Guest Journey",
+  "tag": "One QR scan starts a welcome offer, a menu that answers questions, a review request, reminders and a bring-a-friend offer, with permission built in.",
+  "cat": "Customers & Communication",
+  "thumb": "demos/thumbs/guest-journey.jpg",
+  "href": "demos/guest-journey.html"
+ },
+ {
   "slug": "rewards",
   "num": "P",
   "title": "Key Rewards",

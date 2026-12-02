@@ -724,6 +724,58 @@ T.recovery=function(root){
  info();
 };
 
+/* ---------- 33 Restaurant Guest Journey: one QR scan starts a welcome offer, a menu that answers questions, a review request, reminders and a bring-a-friend offer ---------- */
+T.guestjourney=function(root){
+ /* Fictional restaurant and guest. Nothing is sent, saved or posted. The allergen answers come from a made-up kitchen sheet; a real one comes only from the restaurant's own list. */
+ var BIZ='Casa Verde',st={step:0,name:'',phone:'',consent:false,claimed:false,code:'',stars:0,asked:{}};
+ var STEPS=['Scan','Welcome offer','Your code','Menu helper','Feedback','Reminders','Bring a friend'];
+ root.innerHTML='<p class="micro" style="margin:0 0 10px">Fictional restaurant and guest. Nothing is sent or saved. Step through one guest&rsquo;s visit.</p>'+
+ '<div id="gjs" role="tablist" aria-label="Steps of the guest journey" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"></div>'+
+ '<div class="two-columns"><div class="panel"><div class="panel-heading"><h3 id="gjh"></h3>'+tag('Fictional','outline')+'</div><div id="gjp" style="background:#0b1620;border:1px solid var(--line,#37475a);border-radius:20px;padding:16px;max-width:340px;margin:0 auto;min-height:300px"></div></div>'+
+ '<div class="panel"><h3>What happens behind the scenes</h3><div id="gjb"></div></div></div>'+
+ '<div class="action-row" style="margin-top:12px"><button type="button" class="btn btn-ghost" id="gjb0">&larr; Back</button><button type="button" class="btn btn-primary" id="gjn">Next &rarr;</button></div>'+
+ '<div class="panel" style="margin-top:14px"><h3>Rules built in, every time</h3><ul style="margin:8px 0 0;padding-left:18px"><li>Permission is asked with a plain box that is never pre-ticked, and the date and wording are kept on file</li><li>Texts follow STOP, allowed hours and a limit on how often one guest is texted</li><li>Every offer ends within 14 days, so nothing sits open</li><li>Menu answers come only from your own kitchen sheet, and always say to tell the server about an allergy</li><li>Everyone is asked for a review, not only happy guests, and any private note goes to a person</li></ul>'+
+ '<p class="micro" style="margin-top:10px">We make no promise about how many guests come back. The sample screens show how the journey works, not results.</p></div>';
+ var bar=q('#gjs',root),ph=q('#gjp',root),bh=q('#gjb',root),hh=q('#gjh',root);
+ function row(a,b){return '<div class="rowstat"><span>'+a+'</span><span>'+b+'</span></div>'}
+ function bubble(t,me){return '<div style="margin:8px 0;display:flex;justify-content:'+(me?'flex-end':'flex-start')+'"><div style="max-width:88%;padding:9px 12px;border-radius:14px;background:'+(me?'#0f67c2':'#1d2c3a')+';color:#fff;font-size:14px;line-height:1.4">'+t+'</div></div>'}
+ function code(){if(!st.code)st.code='CV-'+Math.random().toString(36).slice(2,6).toUpperCase();return st.code}
+ function draw(){
+  bar.innerHTML=STEPS.map(function(n,i){return '<button type="button" role="tab" aria-selected="'+(i===st.step)+'" class="btn '+(i===st.step?'btn-primary':'btn-ghost')+'" data-i="'+i+'" style="padding:6px 12px;font-size:13px">'+(i+1)+'. '+esc(n)+'</button>'}).join('');
+  qa('[data-i]',bar).forEach(function(b){b.onclick=function(){st.step=+b.getAttribute('data-i');draw()}});
+  hh.textContent=(st.step+1)+'. '+STEPS[st.step];q('#gjb0',root).disabled=st.step===0;q('#gjn',root).disabled=st.step===STEPS.length-1;
+  var P='',B='';
+  if(st.step===0){P='<p class="micro" style="text-align:center;margin:0 0 8px">On the table</p><div style="width:110px;height:110px;margin:10px auto;background:repeating-conic-gradient(#fff 0 25%,#0b1620 0 50%) 0 0/22px 22px;border:6px solid #fff;border-radius:6px"></div><p style="text-align:center;margin:6px 0"><b>Scan for a welcome gift</b></p><p class="micro" style="text-align:center">A guest points the phone camera at the code. No app to install.</p>';
+   B=row('The code opens a page just for this table or this restaurant','Ready')+row('It works on any phone camera','No app')+'<p class="micro" style="margin-top:8px">You print the code once. You see how many guests scan, by day.</p>'}
+  if(st.step===1){P=st.claimed?'<p style="text-align:center;margin:30px 0"><b>Reward claimed</b></p><p class="micro" style="text-align:center">Tap Next to see the code.</p>':
+    '<p class="micro" style="margin:0 0 4px">A gift before you order</p><p style="margin:0 0 10px;font-size:17px"><b>Would you like a free appetizer?</b></p><label for="gn">First name</label><input id="gn" type="text" autocomplete="off" value="'+esc(st.name)+'"><label for="gp">Mobile number</label><input id="gp" type="tel" autocomplete="off" value="'+esc(st.phone)+'">'+
+    '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input id="gc" type="checkbox" style="margin-top:4px"'+(st.consent?' checked':'')+'><span class="micro" style="margin:0">Yes, text me my reward and a few reminders from '+BIZ+'. Msg frequency varies. Reply STOP to opt out.</span></label><div class="action-row"><button type="button" class="primary" id="gcl">Get my reward (demo)</button></div><p class="micro" id="gm" role="status"></p>';
+   B=row('Name and number captured, only with the permission box ticked','Consent on file')+row('The offer ends in 14 days','Set automatically')+row('Birthday and email are optional, never required','Optional')+'<p class="micro" style="margin-top:8px">The permission date and wording are saved with the guest.</p>'}
+  if(st.step===2){P='<p class="micro" style="margin:0 0 6px">Your reward is ready</p><div style="border:1px solid #4a6a88;border-radius:14px;padding:14px;text-align:center"><p style="margin:0 0 6px"><b>FREE APPETIZER</b></p><p class="micro" style="margin:0 0 8px">for '+esc(st.name||'Dana')+', next visit</p><div style="border-top:1px dashed #4a6a88;padding-top:8px"><p class="micro" style="margin:0">Your unique code</p><p style="font-size:24px;margin:4px 0;letter-spacing:.12em"><b>'+code()+'</b></p></div><p class="micro" style="margin:6px 0 0">Valid 14 days</p></div>';
+   B=row('A one-of-a-kind code, used once','Unique')+row('Ends in 14 days, then it is gone','Expires')+row('Staff check the code at the register','Easy to redeem')+'<p class="micro" style="margin-top:8px">Unused codes are not extended without your say-so.</p>'}
+  if(st.step===3){var Q=[['Do you have any chicken dishes?','Yes, 4 chicken dishes: Grilled Lemon Chicken, Chicken Parmigiana, Chicken Alfredo and Crispy Chicken Wings.'],['Is the chicken gluten-free?','On our kitchen sheet, the Grilled Lemon Chicken is listed gluten-free. Chicken Parmigiana and Chicken Alfredo contain gluten. Please tell your server about any allergy, because kitchens can cross-contact.']];
+   P='<p class="micro" style="margin:0 0 6px">Ask '+BIZ+' about the menu</p>'+Q.map(function(x,i){return st.asked[i]?bubble(esc(x[0]),true)+bubble(esc(x[1]),false):''}).join('')+'<div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">'+Q.map(function(x,i){return st.asked[i]?'':'<button type="button" class="btn btn-ghost" data-q="'+i+'" style="text-align:left;font-size:13px">'+esc(x[0])+'</button>'}).join('')+'</div>';
+   B=row('Answers come only from your own kitchen sheet','Your data')+row('If it is not on the sheet, it says so and points to a person','No guessing')+row('Every allergy answer says to tell the server','Safety first')+'<p class="micro" style="margin-top:8px">The guest can add a dish to the order from the answer.</p>'}
+  if(st.step===4){var stars='';for(var i=1;i<=5;i++)stars+='<button type="button" data-s="'+i+'" aria-label="'+i+' stars" style="background:none;border:0;font-size:30px;cursor:pointer;color:'+(i<=st.stars?'#f5c542':'#4a5d73')+'">&#9733;</button>';
+   P='<p style="text-align:center;margin:4px 0">Thanks for dining, '+esc(st.name||'Dana')+'!</p><p style="text-align:center;margin:0 0 6px"><b>How was your visit?</b></p><div style="text-align:center">'+stars+'</div>'+(st.stars?'<p class="micro" style="text-align:center;margin:10px 0 0">Thank you. Would you like to share it on Google? <b>Everyone</b> gets the same link.</p><div class="action-row" style="justify-content:center"><button type="button" class="btn btn-primary" disabled>Share on Google (demo)</button></div><p class="micro" style="text-align:center">Or send a private note to the manager.</p>':'');
+   B=row('A star question goes out after the meal','Timed')+row('Every guest gets the same Google link, whatever the stars','No filtering')+row('A private note to the manager is offered to anyone','A person reads it')+'<p class="micro" style="margin-top:8px">We never ask only the happy guests, because that breaks the review sites\' rules.</p>'}
+  if(st.step===5){P=bubble('Dana, your birthday is coming up! We have a special gift waiting for you. Reply STOP to opt out.',false)+bubble('Dana, we still owe you that free appetizer. Your reward is good for 7 more days. Reply STOP to opt out.',false)+'<p class="micro" style="text-align:center">'+BIZ+' · texts only 8 AM to 9 PM</p>';
+   B=row('A reminder one week before the offer ends, only if it is unused','Day 7')+row('A birthday text one week before, only if the guest gave a birthday','Optional')+row('Quiet hours, a cap on texts, and STOP honored at once','Built in')+row('A guest who opts out gets no more texts and stays opted out','Permanent')}
+  if(st.step===6){P='<p class="micro" style="margin:0 0 6px">Bring a friend</p><div style="border:1px solid #4a6a88;border-radius:14px;padding:14px;text-align:center"><p style="margin:0 0 6px"><b>A special discount for you both</b></p><p class="micro" style="margin:0 0 10px">Valid 14 days</p><button type="button" class="btn btn-primary" id="gsh">Share with a friend (demo)</button></div><p class="micro" id="gsm" role="status" style="text-align:center;margin-top:10px"></p>';
+   B=row('The friend scans the same code and starts their own journey','New guest')+row('Both offers end in 14 days','Expires')+row('Your owner screen shows scans, claims, redemptions and reviews','Numbers you can see')+'<p class="micro" style="margin-top:8px">The numbers in a real setup are yours. We show no invented results here.</p>'}
+  ph.innerHTML=P;bh.innerHTML=B;
+  var cl=q('#gcl',root);if(cl)cl.onclick=function(){var n=q('#gn',root).value.trim(),t=q('#gp',root).value,c=q('#gc',root).checked,m=q('#gm',root);st.name=n;st.phone=t;st.consent=c;
+   if(!n){m.textContent='Please enter your first name.';return}if(t.replace(/\D/g,'').length<10){m.textContent='Please enter a 10 digit mobile number.';return}if(!c){m.textContent='Please tick the box so we have your permission to text you.';return}
+   st.claimed=true;st.step=2;draw();say('Reward claimed (demo)')};
+  qa('[data-q]',ph).forEach(function(b){b.onclick=function(){st.asked[+b.getAttribute('data-q')]=1;draw()}});
+  qa('[data-s]',ph).forEach(function(b){b.onclick=function(){st.stars=+b.getAttribute('data-s');draw()}});
+  var sh=q('#gsh',root);if(sh)sh.onclick=function(){q('#gsm',root).textContent='Link ready to send. (Demo: nothing was sent.)'};
+ }
+ q('#gjn',root).onclick=function(){if(st.step===1&&!st.claimed){var m=q('#gm',root);if(m)m.textContent='Fill in the form and tap the button to claim the reward first.';return}if(st.step<STEPS.length-1){st.step++;draw()}};
+ q('#gjb0',root).onclick=function(){if(st.step>0){st.step--;draw()}};
+ draw();
+};
+
 /* ---------- 28 Text Message Marketing: campaign dashboard with the rules built in ---------- */
 T.sms=function(root){
  /* Fictional sample data. Texts go only to people who opted in. The system adds the business name and the opt-out line, keeps to allowed hours, limits how often one person is texted, and handles STOP and HELP. Nothing is sent. */
