@@ -125,31 +125,40 @@ HOSTED_CARE = {
 HOSTED_META = {  # for the VideoObject markup
  'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT1M37S', date='2026-12-02', desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, reminder and birthday texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
 }
-def hosted_video_block(slug):
+def hosted_hero(slug, label, title, tag):
+    """Hero for a service whose page IS a video: two columns on a computer (video left, words right), one column on a phone."""
     v = HOSTED_VIDEOS.get(slug)
-    if not v: return ''
+    if not v: return None
     import json as _json
-    care = HOSTED_CARE.get(slug)
-    tr = HOSTED_TRANSCRIPTS.get(slug)
-    m = HOSTED_META.get(slug)
-    out = ('<div class="panel" style="margin-top:14px"><h3 style="margin:0 0 10px">%s</h3>'
-           '<div style="max-width:min(400px,calc((100vh - 140px) * 0.5625));min-width:220px;margin:0 auto"><video controls playsinline loop data-autoplay preload="none" poster="%s" aria-label="%s" '
-           'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
-           '<source src="%s" type="video/mp4">Your browser cannot play this video.</video></div><script src="../../video-autoplay.js" defer></script>'
-           '<p style="margin:12px 0 0">%s</p>') % (esc(v[2]), v[1], esc(v[2]), v[0], esc(v[3]))
-    if care: out += '<p style="margin:10px 0 0">%s</p>' % esc(care)
+    care = HOSTED_CARE.get(slug); tr = HOSTED_TRANSCRIPTS.get(slug); m = HOSTED_META.get(slug)
+    css = ('<style>.vhero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 40px;align-items:start}'
+           '.vhero .vh-video{max-width:min(400px,calc((100vh - 130px) * 0.5625));min-width:240px;margin:0 auto;width:100%}'
+           '.vhero .vh-side>*:first-child{margin-top:0}'
+           '@media(min-width:900px){.vhero{grid-template-columns:minmax(260px,400px) minmax(0,1fr)}'
+           '.vhero .vh-video{grid-column:1;grid-row:1 / span 2;margin:0;position:sticky;top:16px;max-width:min(400px,max(260px,calc((100vh - 290px) * 0.5625)))}'
+           '.vhero .vh-head{grid-column:2;grid-row:1;align-self:end}.vhero .vh-side{grid-column:2;grid-row:2}}</style>')
+    head = '<div class="vh-head"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1></div>' % (label, esc(title))
+    video = ('<div class="vh-video"><video controls playsinline loop data-autoplay preload="none" poster="%s" aria-label="%s" '
+             'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
+             '<source src="%s" type="video/mp4">Your browser cannot play this video.</video><script src="../../video-autoplay.js" defer></script></div>') % (v[1], esc(v[2]), v[0])
+    side = '<div class="vh-side"><p class="lead" style="margin:0 0 12px">%s</p><p style="margin:0 0 12px">%s</p>' % (esc(tag), esc(v[3]))
+    if care:
+        k, _, rest = care.partition(': ')
+        side += '<p style="margin:0 0 16px;padding:12px 14px;border-left:3px solid var(--key-blue,#00a8e1);background:rgba(0,168,225,.08);border-radius:0 10px 10px 0;font-size:.95em"><strong>%s:</strong> %s</p>' % (esc(k), esc(rest))
+    side += '<div class="action-row" style="margin:0 0 16px"><a class="btn btn-primary" href="../../index.html#contact">Talk to us about this</a><a class="btn btn-ghost" href="../index.html#library">See all demos</a></div>'
     if tr:
-        out += ('<details style="margin:12px 0 0;border:1px solid var(--line,#2b3a48);border-radius:12px;padding:0 14px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">Read the transcript</summary>'
-                '<p class="micro" style="margin:0 0 8px">Written from the words shown on screen. Seconds between the lines are not listed.</p>'
-                '<ol style="list-style:none;margin:0 0 12px;padding:0">%s</ol></details>') % ''.join('<li style="margin:0 0 8px"><strong>%s</strong> %s</li>' % (t, esc(x)) for t, x in tr)
-    out += '<p class="micro" style="margin:8px 0 0">%s</p>' % esc(v[4])
+        side += ('<details style="margin:0 0 12px;border:1px solid var(--line,#2b3a48);border-radius:12px;padding:0 14px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">Read the transcript</summary>'
+                 '<p class="micro" style="margin:0 0 8px">Written from the words shown on screen. Seconds between the lines are not listed.</p>'
+                 '<ol style="list-style:none;margin:0 0 12px;padding:0">%s</ol></details>') % ''.join('<li style="margin:0 0 8px"><strong>%s</strong> %s</li>' % (t, esc(x)) for t, x in tr)
+    side += '<p class="micro" style="margin:0">%s</p>' % esc(v[4])
     if m:
         ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": m['name'], "description": m['desc'],
               "thumbnailUrl": "https://keytechnologies.si/" + v[1].replace('../../', ''), "uploadDate": m['date'], "duration": m['dur'],
               "contentUrl": "https://keytechnologies.si/" + v[0].replace('../../', ''), "inLanguage": "en",
               "publisher": {"@type": "Organization", "name": "Key Technologies.si", "url": "https://keytechnologies.si/"}}
-        out += '<script type="application/ld+json">%s</script>' % _json.dumps(ld)
-    return out + '</div>'
+        side += '<script type="application/ld+json">%s</script>' % _json.dumps(ld)
+    side += '</div>'
+    return '<div class="hero vhero">%s%s%s%s</div>' % (css, head, video, side)
 
 def video_block(slug):
     if slug in HOSTED_VIDEOS: return ''  # hosted videos sit at the top of the page (right under the title)
@@ -182,13 +191,13 @@ def page(i, s):
         tail = ''
     body = '''<section class="page active" style="display:block;padding-top:6px">
 <a class="kp-back" href="../index.html#library">&larr; All demos</a>
-<div class="hero"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1>%s<p>%s</p></div>
+%s
 %s
 %s
 %s
 <div class="two-columns" style="margin-top:22px"><div class="panel"><h3>What you get</h3><ul style="margin:10px 0 0;padding-left:18px">%s</ul></div>
 <div class="panel"><h3>About this demo</h3><p>%s A real project starts with your own information and a review of what is safe to automate.</p><div class="action-row">%s%s</div></div></div>
-%s</section>''' % (label, esc(title), hosted_video_block(slug), esc(tag), tryit, ('<div data-rr-where style="margin-top:26px"></div><script src="../rr-map.js"></script>' if num == 'P' else ''), video_block(slug), ''.join('<li>%s</li>' % esc(b) for b in bullets), about, cta, ghost, nav)
+%s</section>''' % (hosted_hero(slug, label, title, tag) or ('<div class="hero"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1><p>%s</p></div>' % (label, esc(title), esc(tag))), tryit, ('<div data-rr-where style="margin-top:26px"></div><script src="../rr-map.js"></script>' if num == 'P' else ''), video_block(slug), ''.join('<li>%s</li>' % esc(b) for b in bullets), about, cta, ghost, nav)
     root = '../../'
     return '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
