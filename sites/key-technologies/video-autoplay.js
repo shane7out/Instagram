@@ -154,6 +154,8 @@
       if (!autoMuted && !needTap && started) ['touchend', 'click', 'keydown'].forEach(function (n) { document.removeEventListener(n, gesture, true); });   // only once the sound is really on
     }
     ['touchend', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, gesture, true); });
+    // the page's own "Sound: on/off" button (kp-sound.js) calls this: start it with sound if it is not playing, turn the sound on (from the start if still early), or mute it
+    v._ktToggleSound = function () { if (v.paused || v.ended) { userPaused = false; playWithSound(); } else if (v.muted) { unmute(false); } else { autoMuted = false; v.muted = true; } };
     function start() {
       v.muted = false; v.volume = 1;
       var p = v.play();

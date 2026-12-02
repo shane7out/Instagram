@@ -29,6 +29,15 @@ document.addEventListener('click',function(e){
 function addToggle(){
  var row=document.querySelector('.kp-switch');if(!row||document.getElementById('kpSound'))return;
  var b=document.createElement('button');b.type='button';b.id='kpSound';b.className='kp-soundbtn';
+ // Shane, 2026-12-02: on a page with a video, this button is the VIDEO's sound switch (it used to only control a tiny tap click, so pressing it looked like nothing happened)
+ var vid=document.querySelector('video[data-click-to-play]');
+ if(vid){
+  b.setAttribute('data-nogesture','');
+  var paintV=function(){var snd=!vid.paused&&!vid.muted&&!vid.ended;b.textContent=snd?'Sound: on':'Sound: off';b.setAttribute('aria-label',snd?'Video sound is on. Press to turn it off':'Video sound is off. Press to turn it on')};
+  ['volumechange','play','pause','playing','ended','loadedmetadata'].forEach(function(n){vid.addEventListener(n,paintV)});
+  b.addEventListener('click',function(e){e.stopPropagation();if(vid._ktToggleSound)vid._ktToggleSound();setTimeout(paintV,60)});
+  paintV();row.appendChild(b);return;
+ }
  function paint(){b.textContent=on?'Sound: on':'Sound: off';b.setAttribute('aria-label',on?'Sound: on. Press to turn the tap sound off':'Sound: off. Press to turn the tap sound on')}
  b.addEventListener('click',function(e){e.stopPropagation();on=!on;try{localStorage.setItem('kpSound',on?'on':'off')}catch(x){}paint();if(on)tick()});
  paint();row.appendChild(b);
