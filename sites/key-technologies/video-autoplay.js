@@ -83,13 +83,26 @@
     tm.style.cssText = 'flex:none;min-width:34px;text-align:right;font-variant-numeric:tabular-nums;color:#dfe9f0'; tm.setAttribute('aria-hidden', 'true');
     function sk10(fwd) { return '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true" focusable="false"><path d="' + (fwd ? 'M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6' : 'M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="16.6" font-size="8.2" font-weight="800" text-anchor="middle" fill="currentColor" font-family="-apple-system,Arial,sans-serif">10</text></svg>'; }
     bk.innerHTML = sk10(false); fw.innerHTML = sk10(true);
-    bar.appendChild(bk); bar.appendChild(pp); bar.appendChild(fw); bar.appendChild(sk); bar.appendChild(tm); bar.appendChild(mu);
+    bar.appendChild(pp); bar.appendChild(sk);   // Shane, 2026-12-02: down at the bottom it is just the play button (and the slider and the share arrow)
     if (v.hasAttribute('data-share')) { sh.setAttribute('data-nogesture', '1'); sh.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg>'; sh.addEventListener('click', function () { doShare(sh); }); bar.appendChild(sh); }
     w.appendChild(bar);
+    // Tap the picture: big back-10 / play-pause / forward-10 buttons appear in the middle for a moment (Shane, 2026-12-02)
+    var ctl = document.createElement('div'); ctl.setAttribute('data-vbar', '1'); ctl.setAttribute('role', 'group'); ctl.setAttribute('aria-label', 'Video controls');
+    ctl.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:56px;z-index:2;display:flex;align-items:center;justify-content:center;gap:30px;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .2s;border-radius:inherit';
+    var pp2 = mk('Play');
+    [bk, fw, pp2].forEach(function (x) { x.style.cssText += ';border:2px solid #00a8e1;background:rgba(15,23,30,.82);box-shadow:0 0 24px rgba(0,168,225,.45)'; });
+    bk.style.width = bk.style.height = fw.style.width = fw.style.height = '70px'; pp2.style.width = pp2.style.height = '88px';
+    ctl.appendChild(bk); ctl.appendChild(pp2); ctl.appendChild(fw); w.appendChild(ctl);
+    var ctlT = 0;
+    function hideCtl() { clearTimeout(ctlT); try { if (ctl.querySelector(':focus-visible')) return; } catch (e) {} ctl.style.opacity = '0'; ctl.style.pointerEvents = 'none'; }
+    function showCtl() { ctl.style.opacity = '1'; ctl.style.pointerEvents = 'auto'; clearTimeout(ctlT); if (!v.paused) ctlT = setTimeout(hideCtl, 3000); }
+    ctl.addEventListener('focusin', function () { ctl.style.opacity = '1'; ctl.style.pointerEvents = 'auto'; });
+    ctl.addEventListener('focusout', function () { if (!v.paused) ctlT = setTimeout(hideCtl, 3000); });
     function fmt(t) { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
     function ico(d, x) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="' + d + '"/>' + (x || '') + '</svg>'; }
     var SP = 'M3 9v6h4l5 4V5L7 9H3z', ST = ' stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"';
     function paint() { pp.innerHTML = v.paused ? ico('M8 5v14l11-7z') : ico('M6 5h4v14H6zM14 5h4v14h-4z'); pp.setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
+      pp2.innerHTML = (v.paused ? ico('M8 5v14l11-7z') : ico('M6 5h4v14H6zM14 5h4v14h-4z')).replace(/width="22" height="22"/, 'width="44" height="44"'); pp2.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); if (!v.paused && ctl.style.opacity === '1') { clearTimeout(ctlT); ctlT = setTimeout(hideCtl, 3000); }
       mu.innerHTML = v.muted ? ico(SP, '<path d="M16 9l5 6M21 9l-5 6"' + ST + '/>') : ico(SP, '<path d="M16 8.5a5 5 0 010 7"' + ST + '/>'); mu.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
       mu.style.display = (autoMuted && v.muted) ? 'none' : 'flex';   // Shane, 2026-12-02: no crossed-out speaker while the browser is holding the sound back; it appears once the sound is on (so it can be turned off)
       if (!sk._drag) { sk.value = v.duration ? Math.round(1000 * v.currentTime / v.duration) : 0; } tm.textContent = fmt(v.currentTime); tm.style.display = bar.clientWidth && bar.clientWidth < 430 ? 'none' : ''; sh.style.display = bar.clientWidth && bar.clientWidth < 330 ? 'none' : 'flex'; sk.setAttribute('aria-valuetext', fmt(v.currentTime) + ' of ' + fmt(v.duration)); }
@@ -98,13 +111,17 @@
     function skipBy(d) { if (Date.now() < guardUntil) return; var t = (v.currentTime || 0) + d; var end = v.duration || 0; if (t < 0) t = 0; if (end && t > end - 0.05) t = end - 0.05; try { v.currentTime = t; } catch (e) {} }
     var fl = document.createElement('div'); fl.setAttribute('aria-hidden', 'true'); fl.style.cssText = 'position:absolute;top:42%;z-index:3;padding:10px 16px;border-radius:999px;background:rgba(15,23,30,.88);border:1px solid #00a8e1;color:#fff;font:800 18px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;pointer-events:none;opacity:0;transition:opacity .25s'; w.appendChild(fl);
     var flT = 0; function flash(txt, left) { fl.textContent = txt; fl.style.left = left ? '10%' : ''; fl.style.right = left ? '' : '10%'; fl.style.opacity = '1'; clearTimeout(flT); flT = setTimeout(function () { fl.style.opacity = '0'; }, 550); }
-    bk.addEventListener('click', function () { skipBy(-10); flash('\u221210 s', true); }); fw.addEventListener('click', function () { skipBy(10); flash('+10 s', false); });
-    pp.addEventListener('click', toggle);
-    // tap the picture: play/pause; double-tap the left or right side: back or forward 10 seconds
+    bk.addEventListener('click', function () { skipBy(-10); flash('\u221210 s', true); showCtl(); }); fw.addEventListener('click', function () { skipBy(10); flash('+10 s', false); showCtl(); });
+    pp.addEventListener('click', function () { toggle(); if (v.paused) showCtl(); }); pp2.addEventListener('click', function () { toggle(); showCtl(); });
+    // tap the picture: show / hide the big controls; double-tap the left or right side: back or forward 10 seconds
     var lastTap = 0, tapTimer = 0;
-    v.addEventListener('click', function (e) { var r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, now = Date.now();
+    function pictureTap(e) { if (Date.now() < guardUntil) return;   // the very first tap only turns the sound on
+      var r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, now = Date.now();
       if (now - lastTap < 320 && (x < 0.38 || x > 0.62)) { clearTimeout(tapTimer); lastTap = 0; skipBy(x < 0.38 ? -10 : 10); flash(x < 0.38 ? '\u221210 s' : '+10 s', x < 0.38); return; }
-      lastTap = now; clearTimeout(tapTimer); tapTimer = setTimeout(toggle, 320); });
+      lastTap = now; clearTimeout(tapTimer);
+      tapTimer = setTimeout(function () { if (ctl.style.opacity === '1' && !v.paused) hideCtl(); else showCtl(); }, 300); }
+    v.addEventListener('click', pictureTap);
+    ctl.addEventListener('click', function (e) { if (e.target === ctl) pictureTap(e); });
     mu.addEventListener('click', function () { if (Date.now() < guardUntil) return; autoMuted = false; v.muted = !v.muted; if (!v.muted) v.volume = 1; });
     sk.addEventListener('input', function () { sk._drag = true; if (v.duration) { try { v.currentTime = v.duration * sk.value / 1000; } catch (e) {} } });
     sk.addEventListener('change', function () { sk._drag = false; });
@@ -145,11 +162,11 @@
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         inView = e.isIntersecting;
-        if (e.isIntersecting && !started) { started = true; start(); }
-        else if (e.isIntersecting && started && v.paused && !userPaused && !v.ended && pausedByScroll) { pausedByScroll = false; var rp = v.play(); if (rp && rp.catch) rp.catch(function () {}); }
-        else if (!e.isIntersecting && started && !v.paused) { pausedByScroll = true; v.pause(); }
+        if (e.isIntersecting && !started && e.intersectionRatio >= 0.15) { started = true; start(); }
+        else if (e.isIntersecting && e.intersectionRatio >= 0.15 && started && v.paused && !userPaused && !v.ended && pausedByScroll) { pausedByScroll = false; var rp = v.play(); if (rp && rp.catch) rp.catch(function () {}); }
+        else if ((!e.isIntersecting || e.intersectionRatio < 0.15) && started && !v.paused) { pausedByScroll = true; v.pause(); }
       });
-    }, { threshold: 0.4 }).observe(v);
+    }, { threshold: [0.15, 0.4] }).observe(v);
     v.addEventListener('pause', function () { if (pausedByScroll) return; if (!document.hidden && v.dataset.sys !== '1' && w.getBoundingClientRect().bottom > 0 && w.getBoundingClientRect().top < innerHeight && !v.ended) userPaused = true; });
   });
 })();
