@@ -95,15 +95,15 @@
       if (!sk._drag) { sk.value = v.duration ? Math.round(1000 * v.currentTime / v.duration) : 0; } tm.textContent = fmt(v.currentTime); tm.style.display = bar.clientWidth && bar.clientWidth < 430 ? 'none' : ''; sh.style.display = bar.clientWidth && bar.clientWidth < 330 ? 'none' : 'flex'; sk.setAttribute('aria-valuetext', fmt(v.currentTime) + ' of ' + fmt(v.duration)); }
     ['play', 'pause', 'timeupdate', 'volumechange', 'loadedmetadata', 'ended', 'seeked'].forEach(function (n) { v.addEventListener(n, paint); }); paint();
     function toggle() { if (Date.now() < guardUntil) return; if (v.paused) { userPaused = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { userPaused = true; pausedByScroll = false; v.pause(); } }
-    function skip(d) { if (Date.now() < guardUntil) return; var t = (v.currentTime || 0) + d; var end = v.duration || 0; if (t < 0) t = 0; if (end && t > end - 0.05) t = end - 0.05; try { v.currentTime = t; } catch (e) {} }
+    function skipBy(d) { if (Date.now() < guardUntil) return; var t = (v.currentTime || 0) + d; var end = v.duration || 0; if (t < 0) t = 0; if (end && t > end - 0.05) t = end - 0.05; try { v.currentTime = t; } catch (e) {} }
     var fl = document.createElement('div'); fl.setAttribute('aria-hidden', 'true'); fl.style.cssText = 'position:absolute;top:42%;z-index:3;padding:10px 16px;border-radius:999px;background:rgba(15,23,30,.88);border:1px solid #00a8e1;color:#fff;font:800 18px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;pointer-events:none;opacity:0;transition:opacity .25s'; w.appendChild(fl);
     var flT = 0; function flash(txt, left) { fl.textContent = txt; fl.style.left = left ? '10%' : ''; fl.style.right = left ? '' : '10%'; fl.style.opacity = '1'; clearTimeout(flT); flT = setTimeout(function () { fl.style.opacity = '0'; }, 550); }
-    bk.addEventListener('click', function () { skip(-10); flash('\u221210 s', true); }); fw.addEventListener('click', function () { skip(10); flash('+10 s', false); });
+    bk.addEventListener('click', function () { skipBy(-10); flash('\u221210 s', true); }); fw.addEventListener('click', function () { skipBy(10); flash('+10 s', false); });
     pp.addEventListener('click', toggle);
     // tap the picture: play/pause; double-tap the left or right side: back or forward 10 seconds
     var lastTap = 0, tapTimer = 0;
     v.addEventListener('click', function (e) { var r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, now = Date.now();
-      if (now - lastTap < 320 && (x < 0.38 || x > 0.62)) { clearTimeout(tapTimer); lastTap = 0; skip(x < 0.38 ? -10 : 10); flash(x < 0.38 ? '\u221210 s' : '+10 s', x < 0.38); return; }
+      if (now - lastTap < 320 && (x < 0.38 || x > 0.62)) { clearTimeout(tapTimer); lastTap = 0; skipBy(x < 0.38 ? -10 : 10); flash(x < 0.38 ? '\u221210 s' : '+10 s', x < 0.38); return; }
       lastTap = now; clearTimeout(tapTimer); tapTimer = setTimeout(toggle, 320); });
     mu.addEventListener('click', function () { if (Date.now() < guardUntil) return; autoMuted = false; v.muted = !v.muted; if (!v.muted) v.volume = 1; });
     sk.addEventListener('input', function () { sk._drag = true; if (v.duration) { try { v.currentTime = v.duration * sk.value / 1000; } catch (e) {} } });
