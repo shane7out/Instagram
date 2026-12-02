@@ -213,6 +213,27 @@
       function paintT() { var on = narOn; t.setAttribute('aria-pressed', on ? 'true' : 'false'); t.textContent = on ? 'Narration: on' : 'Narration: off'; }
       if (!nar.length || !SS) { t.style.display = 'none'; return; }
       paintT(); t.addEventListener('click', function () { narOn = !narOn; try { localStorage.setItem('kt-narration', narOn ? 'on' : 'off'); } catch (e) {} if (!narOn) { stopTalking(); } else { unlocked = false; unlock(); narIdx = -2; narSync(); } paintT(); }); });
+    // ---- Safety net (Shane, 2026-12-02: "the whole screen pauses, then I have to hit play", at the same spot twice on his iPhone, never in desktop tests): if a click-to-play video pauses on its own
+    // (not the viewer, not scrolling away, not the end) it is restarted (at most 3 times in 30 s) and the facts are shown under the video so the cause can be found. ----
+    if (cp) {
+      var evs = [], resumes = [], noteEl = null;
+      var evlog = function (n) { evs.push(n + '@' + (v.currentTime || 0).toFixed(1)); if (evs.length > 10) evs.shift(); };
+      ['waiting', 'stalled', 'emptied', 'abort', 'error', 'suspend'].forEach(function (n) { v.addEventListener(n, function () { evlog(n); }); });
+      var mmss = function (t) { t = Math.round(t || 0); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); };
+      v.addEventListener('play', function () { pausedByScroll = false; });
+      v.addEventListener('pause', function () {
+        evlog('pause');
+        setTimeout(function () {
+          if (!v.paused || v.ended || userPaused || pausedByScroll || document.hidden) return;
+          var now = Date.now(); resumes = resumes.filter(function (x) { return now - x < 30000; }); if (resumes.length >= 3) return;
+          resumes.push(now);
+          var buf = 'none'; try { if (v.buffered.length) buf = mmss(v.buffered.end(v.buffered.length - 1)); } catch (e) {}
+          if (!noteEl) { noteEl = document.createElement('p'); noteEl.className = 'micro'; noteEl.setAttribute('role', 'status'); noteEl.style.cssText = 'margin:8px 0 0;text-align:center'; (w.parentNode || w).appendChild(noteEl); }
+          noteEl.textContent = 'The video stopped by itself at ' + mmss(v.currentTime) + ' and was restarted. (Details: ready ' + v.readyState + ', network ' + v.networkState + ', loaded to ' + buf + ', events ' + evs.slice(-6).join(' ') + ')';
+          var rp = v.play(); if (rp && rp.catch) rp.catch(function () { showOv(true); });
+        }, 400);
+      });
+    }
     // ---- Sound check (data-voice-test + data-voice-status): speaks one sentence when tapped and says what the phone did, so "no sound" can be told apart: no voice on this browser, phone on silent, or volume down ----
     [].forEach.call(document.querySelectorAll('[data-voice-test]'), function (tb) {
       var st = document.querySelector('[data-voice-status]');
@@ -236,7 +257,7 @@
         }, 160);
       });
     });
-    if (cp) { showOv(true); if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio < 0.1 && !v.paused) v.pause(); }); }, { threshold: [0, 0.1] }).observe(v); return; }
+    if (cp) { showOv(true); if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio < 0.1 && !v.paused) { pausedByScroll = true; v.pause(); } }); }, { threshold: [0, 0.1] }).observe(v); return; }
     if (skip || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {

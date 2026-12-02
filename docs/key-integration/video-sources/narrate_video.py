@@ -39,5 +39,8 @@ for i, (t, txt) in enumerate(lines):
     a = int(t * SR); b = min(len(mix), a + len(s)); mix[a:b] += s[:b - a]
 sf.write(work / 'narration_raw.wav', mix, SR)
 subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(work / 'narration_raw.wav'), '-af', 'highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=9', '-ar', '44100', str(work / 'narration.wav')])
-subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', vin, '-i', str(work / 'narration.wav'), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-ac', '1', '-shortest', '-movflags', '+faststart', vout])
+# room tone: a very faint pink-noise bed (about -60 dBFS, inaudible on a phone) so the track is never digital silence; some phones treat long total silence in a video's audio oddly
+subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(work / 'narration.wav'), '-f', 'lavfi', '-i', 'anoisesrc=color=pink:amplitude=0.001:sample_rate=44100:duration=%f' % dur,
+                       '-filter_complex', '[0:a][1:a]amix=inputs=2:duration=first:normalize=0[a]', '-map', '[a]', str(work / 'narration_tone.wav')])
+subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', vin, '-i', str(work / 'narration_tone.wav'), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '96k', '-ac', '1', '-shortest', '-movflags', '+faststart', vout])
 print('wrote', vout)
