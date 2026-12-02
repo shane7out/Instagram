@@ -3,12 +3,16 @@
 Voice engine: Kokoro-82M (open source, Apache-2.0) through the PyPI package kokoro-onnx, run OFFLINE here; nothing in this script touches the website or an outside service.
 Setup (once, outside the repo): a venv with `pip install kokoro-onnx soundfile`, plus the model file model.onnx and the voice files from the HuggingFace repo onnx-community/Kokoro-82M-v1.0-ONNX
 (voices/<name>.bin) in a models/ folder; the voices are packed into models/voices.npz by this script.
-Usage:  python narrate_video.py <video_in.mp4> <video_out.mp4> [voice=af_heart] [workdir=.]
+Usage:  python narrate_video.py <video_in.mp4> <video_out.mp4> [voice=af_heart] [workdir=.] [--pitch=1.05] [--speedup=1.06] [--mix-only]
+  voice may be a blend, e.g. "af_heart:0.6+af_bella:0.4" (brighter, more upbeat); --pitch lifts the voice by that factor without changing its speed (ffmpeg rubberband);
+  --speedup plays the WHOLE video (picture and sound together) that much faster: picture retimed losslessly with -itsscale (no re-encode), sound with atempo.
 Input: guest-experience-narration-lines.json = [[start_seconds, "text"], ...] on the video's own timeline.
 Each line is spoken at its start time; if it would run past the next line it is re-spoken faster (up to 1.25x) and any line that still does not fit is reported.
 To upgrade the voice later (paid service or a recording), replace the per-line WAV files in <workdir>/lines/ (same names) and run this script with --mix-only."""
 import sys, json, os, subprocess, numpy as np, soundfile as sf, pathlib
 args = [a for a in sys.argv[1:] if not a.startswith('--')]; MIXONLY = '--mix-only' in sys.argv
+opt = {x.split('=')[0]: x.split('=')[1] for x in sys.argv[1:] if x.startswith('--') and '=' in x}
+PITCH = float(opt.get('--pitch', 1.0)); SPEEDUP = float(opt.get('--speedup', 1.0))
 vin, vout = args[0], args[1]; voice = args[2] if len(args) > 2 else 'af_heart'; work = pathlib.Path(args[3] if len(args) > 3 else '.')
 lines = json.load(open(pathlib.Path(__file__).with_name('guest-experience-narration-lines.json')))
 SR = 24000; (work / 'lines').mkdir(exist_ok=True)
@@ -19,16 +23,24 @@ if not MIXONLY:
     if not npz.exists():
         np.savez(npz, **{p.stem: np.fromfile(p, dtype=np.float32).reshape(-1, 1, 256) for p in (work / 'models').glob('*.bin')})
     k = Kokoro(str(work / 'models' / 'model.onnx'), str(npz))
+    def style_of(spec):
+        parts = [p.split(':') for p in spec.split('+')]
+        return sum(float(p[1] if len(p) > 1 else 1) * np.load(npz)[p[0]] for p in parts) / sum(float(p[1] if len(p) > 1 else 1) for p in parts)
+    vstyle = style_of(voice).astype(np.float32)
     for i, (t, txt) in enumerate(lines):
         nxt = lines[i + 1][0] if i + 1 < len(lines) else dur
         slot = max(2.5, nxt - t - 0.5)
         sp = 1.0
         for _ in range(3):
-            s, sr = k.create(txt, voice=voice, speed=sp, lang='en-us')
+            s, sr = k.create(txt, voice=vstyle, speed=sp, lang='en-us')
             d = len(s) / sr
             if d <= slot or sp >= 1.25: break
             sp = min(1.25, sp * d / slot * 1.02)
         sf.write(work / 'lines' / ('%02d.wav' % i), s, sr)
+        if PITCH != 1.0:   # lift the pitch (a brighter, more upbeat voice) without changing the speaking speed
+            subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(work / 'lines' / ('%02d.wav' % i)), '-af', 'rubberband=pitch=%f' % PITCH, '-ar', str(SR), str(work / 'lines' / 'tmp.wav')])
+            os.replace(work / 'lines' / 'tmp.wav', work / 'lines' / ('%02d.wav' % i))
+            s, sr = sf.read(work / 'lines' / ('%02d.wav' % i)); d = len(s) / sr
         print('line %2d  start %6.1fs  speaks %5.1fs  slot %5.1fs  speed %.2f %s' % (i, t, d, slot, sp, '' if d <= slot else '  <-- TOO LONG, shorten the text'))
 mix = np.zeros(int(SR * dur), dtype=np.float32)
 for i, (t, txt) in enumerate(lines):
@@ -42,5 +54,5 @@ subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(work / 'narratio
 # room tone: a very faint pink-noise bed (about -60 dBFS, inaudible on a phone) so the track is never digital silence; some phones treat long total silence in a video's audio oddly
 subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(work / 'narration.wav'), '-f', 'lavfi', '-i', 'anoisesrc=color=pink:amplitude=0.001:sample_rate=44100:duration=%f' % dur,
                        '-filter_complex', '[0:a][1:a]amix=inputs=2:duration=first:normalize=0[a]', '-map', '[a]', str(work / 'narration_tone.wav')])
-subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', vin, '-i', str(work / 'narration_tone.wav'), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '96k', '-ac', '1', '-shortest', '-movflags', '+faststart', vout])
+subprocess.check_call(['ffmpeg', '-v', 'error', '-y'] + (['-itsscale', '%.10f' % (1 / SPEEDUP)] if SPEEDUP != 1.0 else []) + ['-i', vin, '-i', str(work / 'narration_tone.wav'), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy'] + (['-af', 'atempo=%f' % SPEEDUP] if SPEEDUP != 1.0 else []) + ['-c:a', 'aac', '-b:a', '96k', '-ac', '1', '-shortest', '-movflags', '+faststart', vout])
 print('wrote', vout)
