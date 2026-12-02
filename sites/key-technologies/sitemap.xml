@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://keytechnologies.si/</loc>
     <lastmod>2026-11-03</lastmod>
@@ -387,6 +387,13 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://keytechnologies.si/video/ai-and-patching-matt-murphy-poster.jpg</video:thumbnail_loc>
+      <video:title>Patches are now a map for hackers (video by Matt Murphy, @mattmurphyai)</video:title>
+      <video:description>Four security headlines and what they mean for a small business, from a short video by Matt Murphy, shared with permission.</video:description>
+      <video:content_loc>https://keytechnologies.si/video/ai-and-patching-matt-murphy.mp4</video:content_loc>
+      <video:duration>152</video:duration>
+    </video:video>
   </url>
   <url>
     <loc>https://keytechnologies.si/key-platform/demos/payment-recovery.html</loc>
@@ -395,7 +402,15 @@
   </url>
   <url>
     <loc>https://keytechnologies.si/key-platform/demos/guest-journey.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://keytechnologies.si/video/restaurant-guest-journey-poster.jpg</video:thumbnail_loc>
+      <video:title>Restaurant guest experience: one guest's visit, start to finish</video:title>
+      <video:description>An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, reminder and birthday texts, and a bring-a-friend offer. Made-up restaurant and guest.</video:description>
+      <video:content_loc>https://keytechnologies.si/video/restaurant-guest-journey.mp4</video:content_loc>
+      <video:duration>97</video:duration>
+    </video:video>
   </url>
 </urlset>
