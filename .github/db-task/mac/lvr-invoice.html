@@ -79,6 +79,13 @@ html,body{background:radial-gradient(ellipse 90% 70% at 50% 30%,rgba(14,72,168,.
 .pin-key{width:78px!important;height:78px!important;border-radius:50%!important;background:rgba(255,255,255,.175)!important;backdrop-filter:blur(20px) saturate(180%)!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;border:none!important;box-shadow:none!important;color:#ffffff!important;font-size:34px!important;font-weight:300!important;line-height:1!important;padding:0!important;}
 .pin-key:active{background:rgba(255,255,255,.58)!important;color:#000!important;}
 .pin-key.empty{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+/*PINLETTERS1*/
+.pin-key{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;}
+.pin-key[data-k]::after{display:block;font-size:10px;font-weight:600;letter-spacing:2.5px;color:rgba(255,255,255,.9);margin-top:3px;line-height:1;min-height:10px;font-family:Arial,Helvetica,sans-serif;content:"\00a0";}
+.pin-key:active::after{color:#000;}
+.pin-key[data-k="2"]::after{content:"ABC"}.pin-key[data-k="3"]::after{content:"DEF"}.pin-key[data-k="4"]::after{content:"GHI"}.pin-key[data-k="5"]::after{content:"JKL"}.pin-key[data-k="6"]::after{content:"MNO"}.pin-key[data-k="7"]::after{content:"PQRS"}.pin-key[data-k="8"]::after{content:"TUV"}.pin-key[data-k="9"]::after{content:"WXYZ"}.pin-key[data-k="0"]::after{content:"+"}
+.pin-key[data-k]{font-size:32px!important;}
+.pin-key[data-k="del"]{font-size:28px!important;font-weight:400!important;}.pin-key[data-k="del"]::after{display:none!important;}
 .pin-msg{color:#FF453A!important;}
 #hnav{background:rgba(5,11,22,.85)!important;border-bottom:1px solid rgba(255,255,255,.14)!important;}
 #hnav .hn-btn{border-color:rgba(255,255,255,.25)!important;background:rgba(255,255,255,.08)!important;color:#ffffff!important;}
@@ -112,7 +119,7 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
     <button class="pin-key" data-k="1">1</button><button class="pin-key" data-k="2">2</button><button class="pin-key" data-k="3">3</button>
     <button class="pin-key" data-k="4">4</button><button class="pin-key" data-k="5">5</button><button class="pin-key" data-k="6">6</button>
     <button class="pin-key" data-k="7">7</button><button class="pin-key" data-k="8">8</button><button class="pin-key" data-k="9">9</button>
-    <button class="pin-key empty"></button><button class="pin-key" data-k="0">0</button><button class="pin-key" data-k="del">&larr;</button>
+    <button class="pin-key empty"></button><button class="pin-key" data-k="0">0</button><button class="pin-key" data-k="del">&#9003;</button>
   </div>
   <div class="pin-msg" id="pin-msg"></div>
 </div>
