@@ -114,7 +114,7 @@ HOSTED_CARE = {
  'guest-journey': 'What needs care: the people, restaurant, prices and codes in this video are made up. The gluten-free answer is an example only. A real menu helper answers only from the kitchen\'s own written list and says so when it does not know, and a guest with an allergy should always tell the server. Birthdays and anniversaries are optional for the guest, and greetings and reminders go only to guests who agreed, with STOP honored. Nobody can promise how many guests come back, and we do not.',
 }
 HOSTED_META = {  # for the VideoObject markup
- 'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT2M54S', date='2026-12-02', desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, birthday and anniversary greetings, reminder texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
+ 'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT2M54S', date='2026-12-02', share_text="Watch one restaurant guest's visit, from a QR code on the table to birthday and anniversary greetings.", desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, birthday and anniversary greetings, reminder texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
 }
 def hosted_hero(slug, label, title, tag):
     """Hero for a service whose page IS a video: two columns on a computer (video left, words right), one column on a phone."""
@@ -129,9 +129,11 @@ def hosted_hero(slug, label, title, tag):
            '.vhero .vh-video{grid-column:1;grid-row:1 / span 2;margin:0;position:sticky;top:16px;max-width:min(400px,max(260px,calc((100vh - 290px) * 0.5625)))}'
            '.vhero .vh-head{grid-column:2;grid-row:1;align-self:end}.vhero .vh-side{grid-column:2;grid-row:2}}</style>')
     head = '<div class="vh-head"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1></div>' % (label, esc(title))
-    video = ('<div class="vh-video"><video controls playsinline loop data-autoplay preload="none" poster="%s" aria-label="%s" '
+    share_attrs = (' data-share data-share-title="%s" data-share-text="%s"' % (esc(title), esc(m['share_text']))) if m and m.get('share_text') else ''
+    share_btn = ('<button type="button" class="btn btn-primary" data-share-btn style="width:100%%;margin-top:12px;gap:10px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg>Share with a friend</button>') if share_attrs else ''
+    video = ('<div class="vh-video"><video controls playsinline loop data-autoplay preload="none" poster="%s" aria-label="%s"' + share_attrs + ' '
              'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
-             '<source src="%s" type="video/mp4">Your browser cannot play this video.</video><script src="../../video-autoplay.js" defer></script></div>') % (v[1], esc(v[2]), v[0])
+             '<source src="%s" type="video/mp4">Your browser cannot play this video.</video><script src="../../video-autoplay.js" defer></script>' + share_btn + '</div>') % (v[1], esc(v[2]), v[0])
     side = '<div class="vh-side"><p class="lead" style="margin:0 0 12px">%s</p><p style="margin:0 0 12px">%s</p>' % (esc(tag), esc(v[3]))
     if care:
         k, _, rest = care.partition(': ')

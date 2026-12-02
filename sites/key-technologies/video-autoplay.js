@@ -12,6 +12,46 @@
   if (!vs.length) return;
   var c = navigator.connection || {};
   var skip = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || c.saveData === true || /(^|-)2g$/.test(c.effectiveType || '');
+  // ---- Share (Shane, 2026-12-02): a forward-arrow button opens the phone's own share sheet (Messages, Mail, WhatsApp, AirDrop...). Where a browser has none, a small popup offers copy, email and text. ----
+  var shareSrc = document.querySelector('video[data-share]');
+  function shareData() {
+    var c = document.querySelector('link[rel="canonical"]');
+    var el = shareSrc;
+    return { title: (el && el.getAttribute('data-share-title')) || document.title, text: (el && el.getAttribute('data-share-text')) || '', url: (c && c.href) || (location.origin + location.pathname) };
+  }
+  function toast(msg) {
+    var t = document.createElement('div'); t.setAttribute('role', 'status'); t.setAttribute('data-nogesture', '1'); t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483000;background:#0f171e;color:#fff;border:2px solid #00a8e1;border-radius:999px;padding:14px 22px;font:800 17px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5)';
+    document.body.appendChild(t); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2600);
+  }
+  function sharePopup(d, opener) {
+    var old = document.getElementById('vap-share'); if (old) old.parentNode.removeChild(old);
+    var o = document.createElement('div'); o.id = 'vap-share'; o.setAttribute('data-nogesture', '1');
+    o.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif';
+    var b = document.createElement('div'); b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-label', 'Share this video');
+    b.style.cssText = 'width:100%;max-width:440px;background:#0f171e;color:#fff;border:2px solid #00a8e1;border-radius:24px 24px 0 0;padding:20px 20px 26px;box-shadow:0 -10px 40px rgba(0,0,0,.6)';
+    var enc = encodeURIComponent, body = (d.text ? d.text + '\n\n' : '') + d.url;
+    function btn(label, fn, href) { var x = document.createElement(href ? 'a' : 'button'); if (href) { x.href = href; } else { x.type = 'button'; } x.textContent = label;
+      x.style.cssText = 'display:flex;align-items:center;justify-content:center;min-height:52px;margin:10px 0 0;border-radius:14px;border:2px solid #00a8e1;background:transparent;color:#fff;font:800 18px/1 inherit;text-decoration:none;cursor:pointer;width:100%';
+      if (fn) x.addEventListener('click', fn); return x; }
+    var h = document.createElement('div'); h.textContent = 'Share this video'; h.style.cssText = 'font-weight:900;font-size:22px;margin:0 0 4px'; b.appendChild(h);
+    var u = document.createElement('div'); u.textContent = d.url.replace(/^https?:\/\//, ''); u.style.cssText = 'color:#9bb4c4;font-size:15px;word-break:break-all'; b.appendChild(u);
+    b.appendChild(btn('Copy link', function () { var done = function () { close(); toast('Link copied'); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(d.url).then(done, function () { window.prompt('Copy this link', d.url); close(); }); else { window.prompt('Copy this link', d.url); close(); } }));
+    b.appendChild(btn('Send by email', null, 'mailto:?subject=' + enc(d.title) + '&body=' + enc(body)));
+    b.appendChild(btn('Send as a text message', null, 'sms:?&body=' + enc(body)));
+    b.appendChild(btn('Close', function () { close(); }));
+    function close() { document.removeEventListener('keydown', onKey, true); if (o.parentNode) o.parentNode.removeChild(o); if (opener && opener.focus) opener.focus(); }
+    function onKey(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }
+    o.addEventListener('click', function (e) { if (e.target === o) close(); });
+    document.addEventListener('keydown', onKey, true);
+    o.appendChild(b); document.body.appendChild(o); var f = b.querySelector('button,a'); if (f) f.focus();
+  }
+  function doShare(opener) {
+    var d = shareData();
+    if (navigator.share) { navigator.share({ title: d.title, text: d.text, url: d.url }).catch(function () {}); return; }
+    sharePopup(d, opener);
+  }
+  [].forEach.call(document.querySelectorAll('[data-share-btn]'), function (b) { b.setAttribute('data-nogesture', '1'); b.addEventListener('click', function () { doShare(b); }); });
   Array.prototype.forEach.call(vs, function (v) {
     v.setAttribute('playsinline', '');
     var w = document.createElement('div'); w.style.cssText = 'position:relative'; v.parentNode.insertBefore(w, v); w.appendChild(v);
@@ -38,19 +78,21 @@
     var rd = (window.getComputedStyle(v).borderBottomLeftRadius || '0px'); bar.style.borderRadius = '0 0 ' + rd + ' ' + rd; bar.style.overflow = 'hidden';
     if (!document.getElementById('vap-css')) { var st = document.createElement('style'); st.id = 'vap-css'; st.textContent = '.vap-b:focus-visible,.vap-r:focus-visible{outline:3px solid #7cc4ff;outline-offset:-3px}.vap-b:active{background:rgba(255,255,255,.16)!important}'; document.head.appendChild(st); }
     function mk(label) { var x = document.createElement('button'); x.type = 'button'; x.className = 'vap-b'; x.setAttribute('aria-label', label); x.style.cssText = 'flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center'; return x; }
-    var pp = mk('Play'), bk = mk('Back 10 seconds'), fw = mk('Forward 10 seconds'), mu = mk('Sound'), sk = document.createElement('input'), tm = document.createElement('span');
+    var sh = mk('Share this video'), pp = mk('Play'), bk = mk('Back 10 seconds'), fw = mk('Forward 10 seconds'), mu = mk('Sound'), sk = document.createElement('input'), tm = document.createElement('span');
     sk.className = 'vap-r'; sk.type = 'range'; sk.min = 0; sk.max = 1000; sk.value = 0; sk.setAttribute('aria-label', 'Position in the video'); sk.style.cssText = 'flex:1;min-width:0;height:44px;margin:0;accent-color:#00a8e1;cursor:pointer;background:transparent';
     tm.style.cssText = 'flex:none;min-width:34px;text-align:right;font-variant-numeric:tabular-nums;color:#dfe9f0'; tm.setAttribute('aria-hidden', 'true');
     function sk10(fwd) { return '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true" focusable="false"><path d="' + (fwd ? 'M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6' : 'M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="16.6" font-size="8.2" font-weight="800" text-anchor="middle" fill="currentColor" font-family="-apple-system,Arial,sans-serif">10</text></svg>'; }
     bk.innerHTML = sk10(false); fw.innerHTML = sk10(true);
-    bar.appendChild(bk); bar.appendChild(pp); bar.appendChild(fw); bar.appendChild(sk); bar.appendChild(tm); bar.appendChild(mu); w.appendChild(bar);
+    bar.appendChild(bk); bar.appendChild(pp); bar.appendChild(fw); bar.appendChild(sk); bar.appendChild(tm); bar.appendChild(mu);
+    if (v.hasAttribute('data-share')) { sh.setAttribute('data-nogesture', '1'); sh.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg>'; sh.addEventListener('click', function () { doShare(sh); }); bar.appendChild(sh); }
+    w.appendChild(bar);
     function fmt(t) { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
     function ico(d, x) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="' + d + '"/>' + (x || '') + '</svg>'; }
     var SP = 'M3 9v6h4l5 4V5L7 9H3z', ST = ' stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"';
     function paint() { pp.innerHTML = v.paused ? ico('M8 5v14l11-7z') : ico('M6 5h4v14H6zM14 5h4v14h-4z'); pp.setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
       mu.innerHTML = v.muted ? ico(SP, '<path d="M16 9l5 6M21 9l-5 6"' + ST + '/>') : ico(SP, '<path d="M16 8.5a5 5 0 010 7"' + ST + '/>'); mu.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
       mu.style.display = (autoMuted && v.muted) ? 'none' : 'flex';   // Shane, 2026-12-02: no crossed-out speaker while the browser is holding the sound back; it appears once the sound is on (so it can be turned off)
-      if (!sk._drag) { sk.value = v.duration ? Math.round(1000 * v.currentTime / v.duration) : 0; } tm.textContent = fmt(v.currentTime); tm.style.display = bar.clientWidth && bar.clientWidth < 330 ? 'none' : ''; sk.setAttribute('aria-valuetext', fmt(v.currentTime) + ' of ' + fmt(v.duration)); }
+      if (!sk._drag) { sk.value = v.duration ? Math.round(1000 * v.currentTime / v.duration) : 0; } tm.textContent = fmt(v.currentTime); tm.style.display = bar.clientWidth && bar.clientWidth < 430 ? 'none' : ''; sh.style.display = bar.clientWidth && bar.clientWidth < 330 ? 'none' : 'flex'; sk.setAttribute('aria-valuetext', fmt(v.currentTime) + ' of ' + fmt(v.duration)); }
     ['play', 'pause', 'timeupdate', 'volumechange', 'loadedmetadata', 'ended', 'seeked'].forEach(function (n) { v.addEventListener(n, paint); }); paint();
     function toggle() { if (Date.now() < guardUntil) return; if (v.paused) { userPaused = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { userPaused = true; pausedByScroll = false; v.pause(); } }
     function skip(d) { if (Date.now() < guardUntil) return; var t = (v.currentTime || 0) + d; var end = v.duration || 0; if (t < 0) t = 0; if (end && t > end - 0.05) t = end - 0.05; try { v.currentTime = t; } catch (e) {} }
@@ -79,6 +121,7 @@
     document.addEventListener('touchstart', function (e) { var t = e.touches && e.touches[0]; if (t) { tx = t.clientX; ty = t.clientY; moved = false; } }, { capture: true, passive: true });
     document.addEventListener('touchmove', function (e) { var t = e.touches && e.touches[0]; if (t && (Math.abs(t.clientX - tx) > 10 || Math.abs(t.clientY - ty) > 10)) moved = true; }, { capture: true, passive: true });
     function gesture(e) {
+      if (e.target && e.target.closest && e.target.closest('[data-nogesture]')) return;   // share controls never restart the video
       if (e.type === 'touchend' && moved) return;                                  // a scroll swipe is not a tap
       if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;     // Tab or arrow keys are not a tap
       if (needTap && inView) playWithSound();
