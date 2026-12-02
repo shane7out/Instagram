@@ -1,7 +1,7 @@
 // Starts a video by itself, WITH SOUND where the browser allows it (Shane, 2026-12-02: "I want the sound to be automatically playing").
 // Browsers decide this, not the site: Safari on iPhone and most browsers refuse to start sound until the visitor has touched the page. So:
 //   1. when the video is well on screen (40% or more), it tries to start with sound;
-//   2. if the browser says no, it starts muted instead (the picture and on-screen words still tell the story) and shows a big "Tap for sound" button;
+//   2. if the browser says no, the video waits on its picture with one big "Tap to play with sound" button (Shane, 2026-12-02: one tap, sound from the very start, no second "tap for sound" step);
 //   3. the first tap, click or key press anywhere on the page turns the sound on by itself, no need to find the button, and restarts it (if it is
 //      still early) so the sound plays from the very beginning.
 // It does NOT autoplay for people who asked their device to reduce motion, who turned on data saver, or who are on a very slow connection.
@@ -17,6 +17,15 @@
     var b = document.createElement('button'); b.type = 'button'; b.textContent = '🔊 Tap for sound'; b.hidden = true;
     b.style.cssText = 'position:absolute;left:12px;bottom:58px;z-index:3;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid #00a8e1;background:rgba(15,23,30,.92);color:#fff;font:800 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 0 0 4px rgba(0,168,225,.25)';
     w.appendChild(b);
+    var ov = document.createElement('button'); ov.type = 'button'; ov.hidden = true; ov.setAttribute('aria-label', 'Play the video with sound');
+    ov.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:56px;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:rgba(0,0,0,.28);color:#fff;cursor:pointer;font:800 17px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-radius:inherit';
+    ov.innerHTML = '<span style="width:84px;height:84px;border-radius:50%;background:#00a8e1;color:#04121f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(0,168,225,.28)"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span style="background:rgba(15,23,30,.9);padding:10px 16px;border-radius:999px;border:1px solid #00a8e1">Tap to play with sound</span>';
+    w.appendChild(ov);
+    var needTap = false, inView = false;
+    function showOv(on) { needTap = on; ov.hidden = !on; ov.style.display = on ? 'flex' : 'none'; }
+    function playWithSound() { v.muted = false; v.volume = 1; if (!v.currentTime || v.currentTime < 25) { try { v.currentTime = 0; } catch (e) {} } userPaused = false; guardUntil = Date.now() + 600;
+      var p = v.play(); if (p && p.then) p.then(function () { showOv(false); }, function () { showOv(true); }); else showOv(false); }
+    ov.addEventListener('click', function (e) { e.stopPropagation(); playWithSound(); });
     var userPaused = false, autoMuted = false, guardUntil = 0;
     // Our own small control bar instead of the phone's: play/pause, a slider and sound. No full-screen and no pop-out window (Shane, 2026-12-02).
     // (iPhone Safari cannot hide its full-screen button by any setting, so the built-in bar is taken away and replaced.)
@@ -48,7 +57,7 @@
     function unmute() { guardUntil = Date.now() + 600; var early = autoMuted && v.currentTime > 0 && v.currentTime < 25; v.muted = false; v.volume = 1; if (!v.muted) { b.hidden = true; autoMuted = false; } if (early && !v.muted) { try { v.currentTime = 0; } catch (e) {} }  // the first tap starts it over, so the sound is there from the beginning
       if (v.paused && !userPaused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
     b.addEventListener('click', function () { userPaused = false; unmute(); });
-    v.addEventListener('play', function () { b.hidden = !v.muted; });
+    v.addEventListener('play', function () { b.hidden = !v.muted; showOv(false); });
     v.addEventListener('pause', function () { b.hidden = true; });
     v.addEventListener('ended', function () { b.hidden = true; });
     v.addEventListener('volumechange', function () { if (!v.muted) b.hidden = true; });
@@ -59,22 +68,21 @@
     function gesture(e) {
       if (e.type === 'touchend' && moved) return;                                  // a scroll swipe is not a tap
       if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;     // Tab or arrow keys are not a tap
+      if (needTap && inView) playWithSound();
       if (autoMuted && v.muted) unmute();
-      if (!autoMuted) ['touchend', 'click', 'keydown'].forEach(function (n) { document.removeEventListener(n, gesture, true); });   // only once the sound is really on
+      if (!autoMuted && !needTap && started) ['touchend', 'click', 'keydown'].forEach(function (n) { document.removeEventListener(n, gesture, true); });   // only once the sound is really on
     }
     ['touchend', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, gesture, true); });
     function start() {
       v.muted = false; v.volume = 1;
       var p = v.play();
-      if (p && p.catch) p.catch(function () {            // the browser refused sound: start muted instead
-        v.muted = true; autoMuted = true;
-        var q2 = v.play(); if (q2 && q2.catch) q2.catch(function () { started = false; });
-      });
+      if (p && p.catch) p.catch(function () { showOv(true); });   // the browser wants a tap first: show the one big button, sound from the start
     }
     var started = false, pausedByScroll = false;
     if (skip || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
+        inView = e.isIntersecting;
         if (e.isIntersecting && !started) { started = true; start(); }
         else if (e.isIntersecting && started && v.paused && !userPaused && !v.ended && pausedByScroll) { pausedByScroll = false; var rp = v.play(); if (rp && rp.catch) rp.catch(function () {}); }
         else if (!e.isIntersecting && started && !v.paused) { pausedByScroll = true; v.pause(); }
