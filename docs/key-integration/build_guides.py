@@ -1370,12 +1370,12 @@ GUIDES['G17'] = G17
 # ================= Guide 18: AI and SI are the same thing (a name change) =================
 G18 = dict(slug='ai-and-si-same-thing-new-name', date='2026-12-02',
   title='AI and SI: The Same Thing, Under a New Name | Key Technologies.si',
-  desc='The U.S. government now says Super Intelligence (SI) instead of AI. What changed, what has not, and what to know when you read either name.',
+  desc='The U.S. federal government has officially adopted Super Intelligence (SI) as its name for AI. Same thing, new name, like Twitter and X. What changed and what has not.',
   h1='AI and SI are the same thing: it is a name change',
-  short='The U.S. government now says Super Intelligence (SI) instead of AI. A short, plain explanation of the name change and what it does and does not mean.')
+  short='The U.S. federal government has officially adopted Super Intelligence (SI) as its name for AI. A short, plain explanation: same thing, new name, like Twitter and X.')
 G18['faq'] = [
  ('Is SI different from AI?', 'No. SI stands for Super Intelligence, and it is the new name for what most people have called AI, or Artificial Intelligence. At Key Technologies the two mean the same thing.'),
- ('Did someone officially rename AI?', 'In the U.S. government, yes. In late September 2026 an executive order told federal agencies to say Super Intelligence (SI) instead of AI in their official communications. It covers federal agencies. Businesses and the public are not required to change, and many people still say AI.'),
+ ('Did someone officially rename AI?', 'In the U.S. federal government, yes. An executive order signed in late September 2026 told federal agencies to say Super Intelligence (SI) instead of AI in their official communications, and the order is posted on whitehouse.gov. It covers federal agencies. Businesses and the public are not required to change, and many people still say AI.'),
  ('Does the new name change what the tools can do?', 'No. A name does not change a tool. The same strengths and the same limits apply, and a person should still check anything important.'),
  ('Does this mean you build superintelligent AI?', 'No. We use the most advanced AI available as a working tool for businesses. In the news, superintelligence is sometimes used for a possible future level of AI far beyond people. That is a different, much bigger idea.'),
  ('Do I have to say SI?', 'No. Say AI, say SI, or say both. We understand either one.')]
@@ -1383,11 +1383,12 @@ G18['body'] = f"""<article class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','index.html'),('AI and SI','')])}
 <h1>{esc(G18['h1'])}</h1>
 <p class="byline">Key Technologies &middot; Published December 2, 2026</p>
-<div class="tldr"><b>Short answer:</b> <b>AI and SI mean the same thing</b>. SI stands for <b>Super Intelligence</b>. It is the new name for what most people have called AI, or Artificial Intelligence. In late September 2026 a U.S. executive order told federal agencies to say &ldquo;Super Intelligence&rdquo; instead of &ldquo;AI&rdquo;, and we use the new name too. Many people will keep saying AI for a long time, and that is fine. Whenever you hear either one, it is the same thing.</div>
+<div class="tldr"><b>Short answer:</b> <b>AI and SI mean the same thing</b>, a bit like Twitter and X. SI stands for <b>Super Intelligence</b>. The U.S. federal government has officially adopted it as its name for what most people call AI, or Artificial Intelligence: an executive order was signed in late September 2026, and you can read it on the White House website. Call it AI, call it SI, whichever is convenient. It is the same thing.</div>
 
 <h2>What happened</h2>
-<p>In late September 2026, a White House executive order directed federal agencies to use <b>Super Intelligence</b>, or <b>SI</b>, in place of &ldquo;AI&rdquo; in their official communications, reports and websites. Coverage reports that the stated reason is accuracy: the word <i>artificial</i> makes the technology sound fake, and these tools are far more capable than that word suggests. Some technology leaders have started using the new name too. Some companies have said they have no plans to change theirs.</p>
-<p>The order applies to federal agencies. It does not require businesses or the public to change what they say. Details, such as who has adopted the name and what the formal definition will be, are still being reported, so read the original order for its exact words.</p>
+<p>The U.S. federal government made the name change official. An executive order, titled &ldquo;Inaugurating the Era of Super Intelligence&rdquo; and signed in late September 2026, directs federal agencies to use <b>Super Intelligence</b>, or <b>SI</b>, in place of &ldquo;AI&rdquo; in their official communications, reports and websites. <a href="https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/" target="_blank" rel="noopener">Read the order on whitehouse.gov</a>. Press coverage reports that the stated reason is accuracy: the word <i>artificial</i> makes the technology sound fake, and these tools are far more capable than that word suggests.</p>
+<p>The order applies to federal agencies. It does not require businesses or the public to change what they say, and many people still say AI. Some details, such as how the formal definition will be written into law, are still being worked out, so read the original order for its exact words.</p>
+<p>This page is about a name, not about politics or any person. We are not taking a side.</p>
 
 <h2>What stays exactly the same</h2>
 <ul>
@@ -1398,8 +1399,8 @@ G18['body'] = f"""<article class="wrap guide">
 </ul>
 <p>A new name does not make a tool smarter or safer. It only changes the word we use.</p>
 
-<h2>Why we use SI</h2>
-<p>We agree that <i>artificial</i> undersells how capable these tools have become. Super Intelligence fits better, and it is now the name the U.S. government uses for it, so it is the name we use. It is also the SI in our name.</p>
+<h2>Which name do we use?</h2>
+<p>Either. Some people still say Twitter and some say X, and everyone knows it is the same site. It works the same way here: the U.S. government now officially says SI, many people still say AI, and we understand both. SI is also the SI in our name.</p>
 
 <h2>Will everyone start saying SI?</h2>
 <p>Probably slowly. People have said AI for a long time, and they will keep saying it for years. In time, more people will likely say SI. Either way it is the same thing, so there is nothing to relearn. If you see AI or SI on our site, in a demo or in a conversation with us, it means the same tools.</p>
@@ -1421,10 +1422,9 @@ G18['body'] = f"""<article class="wrap guide">
 
 <h2>News coverage we read</h2>
 <ul class="src">
-<li><a href="https://www.foxbusiness.com/politics/trump-signs-executive-order-rebranding-ai-super-intelligence-tech-titans-ink-separate-accord" rel="noopener" target="_blank">Fox Business: Trump signs executive order rebranding AI as &lsquo;Super Intelligence&rsquo;</a></li>
-<li><a href="https://www.techspot.com/news/114041-trump-unveils-voluntary-ai-safety-pact-backs-more.html" rel="noopener" target="_blank">TechSpot: Trump unveils voluntary AI safety pact and officially renames AI &ldquo;Super Intelligence&rdquo;</a></li>
-<li><a href="https://sfstandard.com/2026/10/01/trump-rebrand-ai-superintelligence/" rel="noopener" target="_blank">SF Standard: Trump rebrand of AI as superintelligence</a></li>
-<li><a href="https://www.fastcompany.com/91618420/elon-musk-spacexai-rebrand" rel="noopener" target="_blank">Fast Company: Elon Musk&rsquo;s SpaceXAI rebrand</a></li>
+<li><a href="https://www.foxbusiness.com/politics/trump-signs-executive-order-rebranding-ai-super-intelligence-tech-titans-ink-separate-accord" rel="noopener" target="_blank">Fox Business: report on the executive order and the separate industry accord</a></li>
+<li><a href="https://www.techspot.com/news/114041-trump-unveils-voluntary-ai-safety-pact-backs-more.html" rel="noopener" target="_blank">TechSpot: report on the order and the voluntary safety pact</a></li>
+<li><a href="https://sfstandard.com/2026/10/01/trump-rebrand-ai-superintelligence/" rel="noopener" target="_blank">SF Standard: report on the rename</a></li>
 </ul>
 <p class="micro">Links go to other websites. We list them so you can read the reporting yourself.</p>
 <p>More reporting, the official sources and a video are on our <a href="ai-is-now-si-see-it-yourself.html">see it for yourself</a> page.</p>
@@ -1440,9 +1440,9 @@ GUIDES['G18'] = G18
 # ================= Guide 19: see it for yourself (news links + one embedded video that loads only after a click) =================
 G19 = dict(slug='ai-is-now-si-see-it-yourself', date='2026-12-02',
   title='AI Is Now SI: See It for Yourself | Key Technologies.si',
-  desc='News coverage of the U.S. government\'s move from AI to Super Intelligence (SI), links to the official sources, and a video you can watch yourself.',
+  desc='The official sources for the U.S. government\'s move from AI to Super Intelligence (SI), news coverage from several outlets, and a video you can watch yourself.',
   h1='See it for yourself: AI is now SI',
-  short='News coverage of the U.S. government\'s switch from AI to Super Intelligence (SI), official sources, and a video, so you can check it yourself.')
+  short='The official sources for the U.S. government\'s switch from AI to Super Intelligence (SI), news coverage and a video, so you can check it yourself.')
 G19['faq'] = [
  ('Why does Key Technologies link to other people\'s reporting?', 'So you do not have to take our word for it. Read the coverage, look at the official sources and watch the video, then decide for yourself.'),
  ('Does Key Technologies control those websites or the video?', 'No. They belong to other people, and we do not control or fact-check everything they say. We link to them so you can read and watch for yourself.'),
@@ -1460,6 +1460,7 @@ G19['css'] = """
   .news a b{display:block;font-size:17px;margin-bottom:3px;} .news a span{font-size:15px;color:var(--ink-dim);}
   .news a:hover{border-color:var(--key-light);}
 """
+_news_blurb = {'Fox Business':'Report on the executive order and the separate industry accord','TechSpot':'Report on the order, the voluntary safety pact and the rename','The Hill':'Report on the rename and the reaction to it','Military Times (Nov. 18, 2026)':'What the change means for the Pentagon','Cybernews':'Report on a technology company following the new name'}
 _news = [
  ('Fox Business', 'Trump signs executive order rebranding AI as ‘Super Intelligence’ as tech titans ink separate SI accord', 'https://www.foxbusiness.com/politics/trump-signs-executive-order-rebranding-ai-super-intelligence-tech-titans-ink-separate-accord'),
  ('TechSpot', 'Trump unveils voluntary AI safety pact, backs more data centers, and officially renames AI “Super Intelligence”', 'https://www.techspot.com/news/114041-trump-unveils-voluntary-ai-safety-pact-backs-more.html'),
@@ -1467,22 +1468,24 @@ _news = [
  ('Military Times (Nov. 18, 2026)', 'What AI’s rebrand to ‘super intelligence’ means for the Pentagon', 'https://www.militarytimes.com/news/pentagon-congress/2026/11/18/what-ais-rebrand-to-super-intelligence-means-for-the-pentagon/'),
  ('Cybernews', '“Super intelligence” fan Elon Musk promises to rename SpaceXAI', 'https://cybernews.com/news/musk-spacexai-rename-spacexsi/'),
 ]
-_news_html = ''.join('<a href="%s" target="_blank" rel="noopener"><b>%s</b><span>%s &middot; opens the original article in a new tab</span></a>' % (u, esc(t), esc(o)) for o, t, u in _news)
+_news_html = ''.join('<a href="%s" target="_blank" rel="noopener"><b>%s</b><span>%s &middot; opens the original article in a new tab</span></a>' % (u, esc(o), esc(_news_blurb[o])) for o, t, u in _news)
 G19['body'] = """<article class="wrap guide">
 """ + crumbs_html([('Home','../index.html'),('Guides','index.html'),('See it for yourself','')]) + """
 <h1>""" + esc(G19['h1']) + """</h1>
 <p class="byline">Key Technologies &middot; Published December 2, 2026</p>
-<div class="tldr"><b>The short version:</b> in late September 2026 a U.S. executive order told federal agencies to say <b>Super Intelligence (SI)</b> instead of <b>AI</b> in their official communications. You do not have to take our word for it. Below are news reports, the official sources and a video, so you can check it yourself. Our <a href="ai-and-si-same-thing-new-name.html">short explanation of the name change</a> says what it does and does not mean.</div>
+<div class="tldr"><b>The short version:</b> the U.S. federal government has officially adopted <b>Super Intelligence (SI)</b> as its name for <b>AI</b>. An executive order signed in late September 2026 tells federal agencies to use it in their official communications. You do not have to take our word for it. Here is the official record first, then news coverage and a video. This is about a name, not about politics or any person. Our <a href="ai-and-si-same-thing-new-name.html">short explanation of the name change</a> says what it does and does not mean.</div>
+
+<h2>The official record</h2>
+<p>This is where the government posted the change. Read it in its own words.</p>
+<ul>
+<li><a href="https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/" target="_blank" rel="noopener">The executive order: &ldquo;Inaugurating the Era of Super Intelligence&rdquo;</a> on whitehouse.gov.</li>
+<li><a href="https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-inaugurates-the-era-of-super-intelligence/" target="_blank" rel="noopener">The White House fact sheet</a> that came with it.</li>
+<li><a href="https://www.federalregister.gov/" target="_blank" rel="noopener">The Federal Register</a>, the government&rsquo;s daily record of executive orders and rules, where orders are published.</li>
+</ul>
 
 <h2>Read the reporting</h2>
-<p>These are news reports we found about the executive order and the reaction to it. We link to them so you can read the originals. The reports do not all agree on every detail, so read more than one.</p>
+<p>These are news reports from several outlets about the order and the reaction to it. We link to them so you can read the originals. The reports do not all agree on every detail, so read more than one.</p>
 <div class="news">""" + _news_html + """</div>
-
-<h2>Check the official sources</h2>
-<ul>
-<li><a href="https://www.whitehouse.gov/presidential-actions/" target="_blank" rel="noopener">White House: presidential actions</a>, where executive orders are posted.</li>
-<li><a href="https://www.federalregister.gov/" target="_blank" rel="noopener">The Federal Register</a>, the government&rsquo;s daily record of executive orders and rules.</li>
-</ul>
 
 <h2>Watch for yourself</h2>
 <p>One video from YouTube. Key Technologies did not make it and does not check everything said in it.</p>
@@ -1493,7 +1496,7 @@ G19['body'] = """<article class="wrap guide">
 <script>(function(){var b=document.querySelector('.yt-btn'),w=document.querySelector('.yt');if(!b||!w)return;b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=w.getAttribute('data-embed');f.title='Video on YouTube';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';var box=w.querySelector('.yt-box');box.innerHTML='';box.appendChild(f);f.focus();});})();</script>
 
 <h2>What this means for you</h2>
-<p>Nothing about your business has to change. SI is the new name for the same AI tools, and either word means the same thing. What matters is what a tool does for you, who checks its work and where your information goes. If you want to see what that looks like, <a href="../index.html#services">try a live demo of any service</a>, with clearly labeled fictional data.</p>
+<p>Nothing about your business has to change. SI is the new name for the same AI tools, a bit like Twitter and X: call it AI, call it SI, it is the same thing. What matters is what a tool does for you, who checks its work and where your information goes. If you want to see what that looks like, <a href="../index.html#services">try a live demo of any service</a>, with clearly labeled fictional data.</p>
 
 """ + faq_html(G19['faq']) + """
 
