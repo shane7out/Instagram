@@ -47,6 +47,7 @@
     var SP = 'M3 9v6h4l5 4V5L7 9H3z', ST = ' stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"';
     function paint() { pp.innerHTML = v.paused ? ico('M8 5v14l11-7z') : ico('M6 5h4v14H6zM14 5h4v14h-4z'); pp.setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
       mu.innerHTML = v.muted ? ico(SP, '<path d="M16 9l5 6M21 9l-5 6"' + ST + '/>') : ico(SP, '<path d="M16 8.5a5 5 0 010 7"' + ST + '/>'); mu.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+      mu.style.display = (autoMuted && v.muted) ? 'none' : 'flex';   // Shane, 2026-12-02: no crossed-out speaker while the browser is holding the sound back; it appears once the sound is on (so it can be turned off)
       if (!sk._drag) { sk.value = v.duration ? Math.round(1000 * v.currentTime / v.duration) : 0; } tm.textContent = fmt(v.currentTime); sk.setAttribute('aria-valuetext', fmt(v.currentTime) + ' of ' + fmt(v.duration)); }
     ['play', 'pause', 'timeupdate', 'volumechange', 'loadedmetadata', 'ended', 'seeked'].forEach(function (n) { v.addEventListener(n, paint); }); paint();
     function toggle() { if (Date.now() < guardUntil) return; if (v.paused) { userPaused = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { userPaused = true; pausedByScroll = false; v.pause(); } }
