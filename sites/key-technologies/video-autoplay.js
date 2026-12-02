@@ -24,23 +24,28 @@
     v.setAttribute('disablepictureinpicture', ''); v.disablePictureInPicture = true;
     v.setAttribute('disableremoteplayback', ''); v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback');
     v.style.cursor = 'pointer';
-    var bar = document.createElement('div'); bar.style.cssText = 'position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 10px;background:linear-gradient(transparent,rgba(0,0,0,.78));border-radius:0 0 inherit inherit;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff';
-    function mk(label) { var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', label); x.style.cssText = 'flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center'; return x; }
+    var bar = document.createElement('div'); bar.style.cssText = 'position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 10px;background:linear-gradient(transparent,rgba(0,0,0,.78));font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff';
+    var rd = (window.getComputedStyle(v).borderBottomLeftRadius || '0px'); bar.style.borderRadius = '0 0 ' + rd + ' ' + rd; bar.style.overflow = 'hidden';
+    if (!document.getElementById('vap-css')) { var st = document.createElement('style'); st.id = 'vap-css'; st.textContent = '.vap-b:focus-visible,.vap-r:focus-visible{outline:3px solid #7cc4ff;outline-offset:-3px}.vap-b:active{background:rgba(255,255,255,.16)!important}'; document.head.appendChild(st); }
+    function mk(label) { var x = document.createElement('button'); x.type = 'button'; x.className = 'vap-b'; x.setAttribute('aria-label', label); x.style.cssText = 'flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center'; return x; }
     var pp = mk('Play'), mu = mk('Sound'), sk = document.createElement('input'), tm = document.createElement('span');
-    sk.type = 'range'; sk.min = 0; sk.max = 1000; sk.value = 0; sk.setAttribute('aria-label', 'Position in the video'); sk.style.cssText = 'flex:1;min-width:0;height:44px;margin:0;accent-color:#00a8e1;cursor:pointer;background:transparent';
+    sk.className = 'vap-r'; sk.type = 'range'; sk.min = 0; sk.max = 1000; sk.value = 0; sk.setAttribute('aria-label', 'Position in the video'); sk.style.cssText = 'flex:1;min-width:0;height:44px;margin:0;accent-color:#00a8e1;cursor:pointer;background:transparent';
     tm.style.cssText = 'flex:none;min-width:34px;text-align:right;font-variant-numeric:tabular-nums;color:#dfe9f0'; tm.setAttribute('aria-hidden', 'true');
     bar.appendChild(pp); bar.appendChild(sk); bar.appendChild(tm); bar.appendChild(mu); w.appendChild(bar);
     function fmt(t) { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
-    function paint() { pp.textContent = v.paused ? '▶' : '❚❚'; pp.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); mu.textContent = v.muted ? '🔇' : '🔊'; mu.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
-      if (!sk._drag) { sk.value = v.duration ? Math.round(1000 * v.currentTime / v.duration) : 0; } tm.textContent = fmt(v.currentTime); }
+    function ico(d, x) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="' + d + '"/>' + (x || '') + '</svg>'; }
+    var SP = 'M3 9v6h4l5 4V5L7 9H3z', ST = ' stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"';
+    function paint() { pp.innerHTML = v.paused ? ico('M8 5v14l11-7z') : ico('M6 5h4v14H6zM14 5h4v14h-4z'); pp.setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
+      mu.innerHTML = v.muted ? ico(SP, '<path d="M16 9l5 6M21 9l-5 6"' + ST + '/>') : ico(SP, '<path d="M16 8.5a5 5 0 010 7"' + ST + '/>'); mu.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+      if (!sk._drag) { sk.value = v.duration ? Math.round(1000 * v.currentTime / v.duration) : 0; } tm.textContent = fmt(v.currentTime); sk.setAttribute('aria-valuetext', fmt(v.currentTime) + ' of ' + fmt(v.duration)); }
     ['play', 'pause', 'timeupdate', 'volumechange', 'loadedmetadata', 'ended', 'seeked'].forEach(function (n) { v.addEventListener(n, paint); }); paint();
-    function toggle() { if (Date.now() < guardUntil) return; if (v.paused) { userPaused = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
+    function toggle() { if (Date.now() < guardUntil) return; if (v.paused) { userPaused = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { userPaused = true; pausedByScroll = false; v.pause(); } }
     pp.addEventListener('click', toggle); v.addEventListener('click', toggle);
     mu.addEventListener('click', function () { if (Date.now() < guardUntil) return; autoMuted = false; v.muted = !v.muted; if (!v.muted) v.volume = 1; });
     sk.addEventListener('input', function () { sk._drag = true; if (v.duration) { try { v.currentTime = v.duration * sk.value / 1000; } catch (e) {} } });
     sk.addEventListener('change', function () { sk._drag = false; });
     sk.addEventListener('pointerup', function () { sk._drag = false; });
-    function unmute() { guardUntil = Date.now() + 600; var early = autoMuted && v.currentTime > 0 && v.currentTime < 25; v.muted = false; v.volume = 1; b.hidden = true; autoMuted = false; if (early) { try { v.currentTime = 0; } catch (e) {} }  // the first tap starts it over, so the sound is there from the beginning
+    function unmute() { guardUntil = Date.now() + 600; var early = autoMuted && v.currentTime > 0 && v.currentTime < 25; v.muted = false; v.volume = 1; if (!v.muted) { b.hidden = true; autoMuted = false; } if (early && !v.muted) { try { v.currentTime = 0; } catch (e) {} }  // the first tap starts it over, so the sound is there from the beginning
       if (v.paused && !userPaused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
     b.addEventListener('click', function () { userPaused = false; unmute(); });
     v.addEventListener('play', function () { b.hidden = !v.muted; });
@@ -48,8 +53,16 @@
     v.addEventListener('ended', function () { b.hidden = true; });
     v.addEventListener('volumechange', function () { if (!v.muted) b.hidden = true; });
     // first touch, click or key anywhere: sound on (only for a video the page started muted on its own)
-    function gesture() { if (autoMuted && v.muted) unmute(); document.removeEventListener('pointerdown', gesture, true); document.removeEventListener('keydown', gesture, true); document.removeEventListener('touchend', gesture, true); }
-    document.addEventListener('pointerdown', gesture, true); document.addEventListener('keydown', gesture, true); document.addEventListener('touchend', gesture, true);
+    var tx = 0, ty = 0, moved = false;
+    document.addEventListener('touchstart', function (e) { var t = e.touches && e.touches[0]; if (t) { tx = t.clientX; ty = t.clientY; moved = false; } }, { capture: true, passive: true });
+    document.addEventListener('touchmove', function (e) { var t = e.touches && e.touches[0]; if (t && (Math.abs(t.clientX - tx) > 10 || Math.abs(t.clientY - ty) > 10)) moved = true; }, { capture: true, passive: true });
+    function gesture(e) {
+      if (e.type === 'touchend' && moved) return;                                  // a scroll swipe is not a tap
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;     // Tab or arrow keys are not a tap
+      if (autoMuted && v.muted) unmute();
+      if (!autoMuted) ['touchend', 'click', 'keydown'].forEach(function (n) { document.removeEventListener(n, gesture, true); });   // only once the sound is really on
+    }
+    ['touchend', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, gesture, true); });
     function start() {
       v.muted = false; v.volume = 1;
       var p = v.play();
@@ -58,14 +71,15 @@
         var q2 = v.play(); if (q2 && q2.catch) q2.catch(function () { started = false; });
       });
     }
-    var started = false;
+    var started = false, pausedByScroll = false;
     if (skip || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting && !started) { started = true; start(); }
-        else if (!e.isIntersecting && started && !v.paused) v.pause();
+        else if (e.isIntersecting && started && v.paused && !userPaused && !v.ended && pausedByScroll) { pausedByScroll = false; var rp = v.play(); if (rp && rp.catch) rp.catch(function () {}); }
+        else if (!e.isIntersecting && started && !v.paused) { pausedByScroll = true; v.pause(); }
       });
     }, { threshold: 0.4 }).observe(v);
-    v.addEventListener('pause', function () { if (!document.hidden && v.dataset.sys !== '1' && w.getBoundingClientRect().bottom > 0 && w.getBoundingClientRect().top < innerHeight && !v.ended) userPaused = true; });
+    v.addEventListener('pause', function () { if (pausedByScroll) return; if (!document.hidden && v.dataset.sys !== '1' && w.getBoundingClientRect().bottom > 0 && w.getBoundingClientRect().top < innerHeight && !v.ended) userPaused = true; });
   });
 })();
