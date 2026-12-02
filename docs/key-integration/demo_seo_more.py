@@ -267,10 +267,10 @@ MORE = {
        ('Does the demo install anything on my phone?', 'No. The phone in the demo is a picture, and everything on this page is made-up sample data.')]),
  'guest-journey': dict(
   file='key-platform/demos/guest-journey.html', path='key-platform/demos/guest-journey.html',
-  title='Restaurant Rewards: QR Welcome Offer, Menu Helper and Reminders | Key Technologies.si',
+  title='Restaurant Guest Journey: QR Welcome Offer, Menu Helper and Reminders | Key Technologies.si',
   desc='Step through one guest\'s visit: scan a table code, claim a welcome offer, ask a menu helper, leave feedback and get reminder texts, with permission built in. Fictional data.',
-  name='Restaurant rewards automation',
-  h2='How restaurant rewards work',
+  name='Restaurant guest journey automation',
+  h2='How the restaurant guest journey works',
   steps=['A QR code on the table opens a welcome page. The guest does not install anything.',
          'The guest can claim a welcome offer, such as a free appetizer, by giving a first name and a mobile number and ticking a plain permission box. The offer ends in 14 days.',
          'A menu helper answers questions from your own kitchen sheet, like which dishes have chicken, and always tells the guest to mention any allergy to the server.',

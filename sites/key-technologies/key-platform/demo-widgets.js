@@ -724,13 +724,13 @@ T.recovery=function(root){
  info();
 };
 
-/* ---------- 33 Restaurant Rewards: one QR scan starts a welcome offer, a menu that answers questions, a review request, reminders and a bring-a-friend offer ---------- */
+/* ---------- 33 Restaurant Guest Journey: one QR scan starts a welcome offer, a menu that answers questions, a review request, reminders and a bring-a-friend offer ---------- */
 T.guestjourney=function(root){
  /* Fictional restaurant and guest. Nothing is sent, saved or posted. The allergen answers come from a made-up kitchen sheet; a real one comes only from the restaurant's own list. */
  var BIZ='Casa Verde',st={step:0,name:'',phone:'',consent:false,claimed:false,code:'',stars:0,asked:{}};
  var STEPS=['Scan','Welcome offer','Your code','Menu helper','Feedback','Reminders','Bring a friend'];
  root.innerHTML='<p class="micro" style="margin:0 0 10px">Fictional restaurant and guest. Nothing is sent or saved. Step through one guest&rsquo;s visit.</p>'+
- '<div id="gjs" role="tablist" aria-label="Steps of a rewards visit" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"></div>'+
+ '<div id="gjs" role="tablist" aria-label="Steps of the guest journey" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"></div>'+
  '<div class="two-columns"><div class="panel"><div class="panel-heading"><h3 id="gjh"></h3>'+tag('Fictional','outline')+'</div><div id="gjp" style="background:#0b1620;border:1px solid var(--line,#37475a);border-radius:20px;padding:16px;max-width:340px;margin:0 auto;min-height:300px"></div></div>'+
  '<div class="panel"><h3>What happens behind the scenes</h3><div id="gjb"></div></div></div>'+
  '<div class="action-row" style="margin-top:12px"><button type="button" class="btn btn-ghost" id="gjb0">&larr; Back</button><button type="button" class="btn btn-primary" id="gjn">Next &rarr;</button></div>'+
