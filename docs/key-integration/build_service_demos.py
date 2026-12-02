@@ -113,6 +113,8 @@ HOSTED_TRANSCRIPTS = {
 # Times are each scene's start plus 0.8 s (scenes run 20%% slower than the first cut). Keep claims honest: no promises of results.
 # Videos whose narration is recorded INTO the mp4 (AI-generated voice, see docs/key-integration/video-sources/narrate_video.py): the page then shows a short note instead of the phone-voice controls.
 HOSTED_VOICE_IN_VIDEO = {'guest-journey'}
+# Shane, 2026-12-02: point restaurants from the QR walkthrough to Key Rewards (a separate tool; both can give free food; to be linked up later). Plain markup, no promises, no pricing.
+HOSTED_NEXT = {'guest-journey': '<div class="next-level" style="margin:0 0 16px;padding:14px 16px;border:1px solid var(--line,#2b3a48);border-radius:14px;background:rgba(0,168,225,.06)"><span class="eyebrow">Next level</span><h2 style="font-size:1.2em;margin:6px 0 8px">Want to go further? Meet Key Rewards</h2><p style="margin:0 0 10px">The walkthrough above is your own QR program. It welcomes each guest, answers menu questions and keeps in touch under your restaurant\'s name.</p><p style="margin:0 0 10px"><strong>Key Rewards</strong> is a separate tool: one rewards balance that guests earn and use across participating restaurants. Both can give out free food, and we plan to have the two work side by side. Which one fits best depends on who you want to reach, what you want to give and how your guests will use it.</p><a class="btn btn-ghost" href="rewards.html">See Key Rewards &rarr;</a></div>'}
 HOSTED_NARRATION = {
  'guest-journey': [
   (0.8, "Meet Restaurant Guest Experience. One scan at the table, and everything else follows."),
@@ -166,6 +168,7 @@ def hosted_hero(slug, label, title, tag):
         k, _, rest = care.partition(': ')
         side += '<p style="margin:0 0 16px;padding:12px 14px;border-left:3px solid var(--key-blue,#00a8e1);background:rgba(0,168,225,.08);border-radius:0 10px 10px 0;font-size:.95em"><strong>%s:</strong> %s</p>' % (esc(k), esc(rest))
     side += '<div class="action-row" style="margin:0 0 16px"><a class="btn btn-primary" href="../../index.html#contact">Talk to us about this</a><a class="btn btn-ghost" href="../index.html#library">See all demos</a></div>'
+    if HOSTED_NEXT.get(slug): side += HOSTED_NEXT[slug]
     if tr:
         side += ('<details style="margin:0 0 12px;border:1px solid var(--line,#2b3a48);border-radius:12px;padding:0 14px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700">Read the transcript</summary>'
                  '<p class="micro" style="margin:0 0 8px">Written from the words shown on screen. Seconds between the lines are not listed.</p>'

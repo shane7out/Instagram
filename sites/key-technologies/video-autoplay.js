@@ -64,8 +64,9 @@
     ov.innerHTML = '<span style="width:84px;height:84px;border-radius:50%;background:#00a8e1;color:#04121f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(0,168,225,.28)"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span style="background:rgba(15,23,30,.9);padding:10px 16px;border-radius:999px;border:1px solid #00a8e1">Tap to play with sound</span>';
     if (cp) {
       ov.setAttribute('aria-label', 'Play the video');
-      ov.innerHTML = '<span style="width:104px;height:104px;border-radius:50%;background:#00a8e1;color:#04121f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(0,168,225,.28),0 0 50px rgba(0,168,225,.6)"><svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span style="background:rgba(15,23,30,.9);padding:10px 18px;border-radius:999px;border:1px solid #00a8e1;font-size:18px">Play the walkthrough</span>';
-      ov.style.background = 'rgba(0,0,0,.22)';
+      // Shane, 2026-12-02: "half the size, translucent, like a faint play; people know to click on it". The whole picture is the button (big tap area); the circle itself is small and see-through.
+      ov.innerHTML = '<span style="width:52px;height:52px;border-radius:50%;background:rgba(0,168,225,.5);color:rgba(255,255,255,.95);border:1.5px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(0,168,225,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false" style="margin-left:2px"><path d="M8 5v14l11-7z"/></svg></span>';
+      ov.style.background = 'rgba(0,0,0,.06)';
     }
     w.appendChild(ov);
     var needTap = false, inView = false;
