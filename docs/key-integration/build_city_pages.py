@@ -33,7 +33,7 @@ GUIDE_CARDS = [
 CITIES = {
  'las-vegas': dict(
   name='Las Vegas', state='Nevada', st='NV', file='las-vegas.html',
-  title='AI Consulting in Las Vegas, NV | Key Technologies.si',
+  title='AI Consulting in Las Vegas, NV | KeyTechnologies.si',
   desc='Key Technologies helps Las Vegas businesses use AI practically: phone and email assistants, booking, reviews, custom software and security. Free review.',
   h1='AI and business technology for Las Vegas businesses',
   lead='Key Technologies helps Las Vegas businesses put AI to work in ways that save time and win customers: answering the phone, handling bookings and reviews, and building custom systems around how your business actually runs. In person around Las Vegas, or online.',
@@ -68,7 +68,7 @@ def ca_city(name, file, lead, area_phrase):
     """California cities: only facts already on the site (Manhattan Beach, the South Bay, Los Angeles and Southern California are served; in person around home markets, online anywhere)."""
     return dict(
       name=name, state='California', st='CA', file=file,
-      title='AI Consulting in %s, CA | Key Technologies.si' % name,
+      title='AI Consulting in %s, CA | KeyTechnologies.si' % name,
       desc='Key Technologies helps %s businesses use AI practically: phone and email assistants, booking, reviews, custom software and security. Free review.' % name,
       lead=lead,
       why_h='Why %s businesses call us' % name,
@@ -109,7 +109,7 @@ def shell(c, body, ld_graph):
 <link rel="stylesheet" href="/fonts/lato.css">
 <link rel="stylesheet" href="key-platform/site-base.css"><link rel="stylesheet" href="key-platform/site-extra.css">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:title" content="{esc(c['title'])}"><meta property="og:description" content="{esc(c['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}og-image-3.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="{esc(c['title'])}"><meta property="og:description" content="{esc(c['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}og-image-4.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 <script>document.documentElement.classList.add("js");</script>
 <style>
@@ -159,9 +159,9 @@ def shell(c, body, ld_graph):
 <body>
 <header>
   <div class="wrap nav-row">
-    <a class="logo" href="index.html" aria-label="Key Technologies.si — home">
+    <a class="logo" href="index.html" aria-label="KeyTechnologies.si — home">
       {LOGO_H}
-      <span class="logo-word">KEY TECHNOLOGIES<span class="logo-si">.SI</span></span>
+      <span class="logo-word">KEYTECHNOLOGIES<span class="logo-si">.SI</span></span>
     </a>
     <nav aria-label="Primary">
       <ul class="nav-links">
@@ -216,9 +216,9 @@ def shell(c, body, ld_graph):
 </main>
 <footer>
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Key Technologies.si — home">
+    <a class="logo" href="index.html" aria-label="KeyTechnologies.si — home">
       {LOGO_F}
-      <span class="logo-word">KEY TECHNOLOGIES<span class="logo-si">.SI</span></span>
+      <span class="logo-word">KEYTECHNOLOGIES<span class="logo-si">.SI</span></span>
     </a>
     <ul class="foot-links">
       <li><a href="index.html#services">Services</a></li>
@@ -356,7 +356,7 @@ def graph(c):
     url = BASE + c['file']
     cn = c['name']
     return [
-     {"@type": "WebPage", "name": c['title'].split(' | ')[0], "description": c['desc'], "url": url, "isPartOf": {"@type": "WebSite", "name": "Key Technologies.si", "url": BASE}},
+     {"@type": "WebPage", "name": c['title'].split(' | ')[0], "description": c['desc'], "url": url, "isPartOf": {"@type": "WebSite", "name": "KeyTechnologies.si", "url": BASE}},
      {"@type": "ProfessionalService", "name": "Key Technologies", "url": BASE, "description": c['desc'],
       "areaServed": {"@type": "City", "name": cn, "containedInPlace": {"@type": "State", "name": c['state']}},
       "founder": {"@type": "Person", "name": "Shane Christensen", "image": BASE + "images/shane-christensen.jpg"},
@@ -369,9 +369,9 @@ RETIRED = ['manhattan-beach.html', 'los-angeles.html']
 def retire():
     """Old city pages: quiet redirect to the homepage (not indexed), and no sitemap / llms.txt entries."""
     stub = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=index.html#locations"><title>Key Technologies.si</title>'
+            '<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=index.html#locations"><title>KeyTechnologies.si</title>'
             '<link rel="canonical" href="' + BASE + '"></head><body style="background:#0f171e;color:#eef4fb;font-family:system-ui,sans-serif;padding:24px">'
-            '<p>Taking you to the <a style="color:#00a8e1" href="index.html#locations">Key Technologies.si homepage</a>.</p></body></html>')
+            '<p>Taking you to the <a style="color:#00a8e1" href="index.html#locations">KeyTechnologies.si homepage</a>.</p></body></html>')
     sm = open(SITE + 'sitemap.xml', encoding='utf-8').read()
     t = open(SITE + 'llms.txt', encoding='utf-8').read()
     for f in RETIRED:

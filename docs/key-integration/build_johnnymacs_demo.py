@@ -17,7 +17,7 @@ def sub(a, b, count=1):
 
 sub('<title>', '<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/fonts/lato.css"><title>')
 sub('<title>Johnny Mac\'s Sports Bar &amp; Grill | Henderson, NV | NY Pizza &amp; Buffalo Wings Since 1983</title>',
-    '<title>Johnny Mac\'s Website and Rewards Demo | Key Technologies.si</title>')
+    '<title>Johnny Mac\'s Website and Rewards Demo | KeyTechnologies.si</title>')
 sub('<nav><a href="#specials">Specials</a>', '<nav><a href="#rewards" class="keep">Rewards</a><a href="#specials">Specials</a>')
 
 CSS = r'''

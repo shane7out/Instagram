@@ -4,7 +4,7 @@ be in the AI, but every once in a while I splash it in the SI, of course, with t
 This REPLACES the 2026-11-21 version ("AI/SI everywhere"). The file keeps its name because add_light_look.py runs it last on every rebuild.
 It turns AI/SI into plain AI in the visible text, titles, descriptions, alt text and JSON-LD of every page, in llms.txt, list.json and the demo widgets.
 Where AI/SI STAYS (the occasional splash, on purpose):
-  * the domain and brand (Key Technologies.si is not touched),
+  * the domain and brand (KeyTechnologies.si is not touched),
   * the three service names that carry it: "AI/SI Strategy", "AI/SI Agents", "Custom AI/SI Systems",
   * any text that explains the words (it mentions Artificial Intelligence or Superintelligence), e.g. the home page eyebrow,
   * the two explainer guides guides/what-is-ai-si.html and guides/ai-terms-plain-english.html,

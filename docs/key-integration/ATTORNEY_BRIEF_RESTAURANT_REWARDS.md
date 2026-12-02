@@ -1,6 +1,6 @@
 # Restaurant Rewards: brief for the attorney
 
-Prepared for Shane Christensen (Key Technologies.si, Las Vegas, NV). This is a plain-language summary of what has been built and what we need a lawyer to decide BEFORE any real customer holds a balance or any restaurant pays for credit. It is not legal advice and makes no legal conclusions. Please advise on Nevada and federal law as applicable.
+Prepared for Shane Christensen (KeyTechnologies.si, Las Vegas, NV). This is a plain-language summary of what has been built and what we need a lawyer to decide BEFORE any real customer holds a balance or any restaurant pays for credit. It is not legal advice and makes no legal conclusions. Please advise on Nevada and federal law as applicable.
 
 ## 1. What exists today
 

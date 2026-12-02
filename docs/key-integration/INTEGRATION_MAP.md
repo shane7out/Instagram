@@ -1,4 +1,4 @@
-# KEY Technologies.si: integration map for the Voice / Email / Sales modules
+# KeyTechnologies.si: integration map for the Voice / Email / Sales modules
 
 Status: **inventory and plan only (2026-11-02). Nothing imported, nothing deployed.** Written against the real repository
 (`shane7out/Instagram`, branch `claude/master-file-e6ofy0`), not against assumptions.

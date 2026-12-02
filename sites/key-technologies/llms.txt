@@ -1,4 +1,4 @@
-# Key Technologies.si
+# KeyTechnologies.si
 
 > Key Technologies is an AI Solutions company (AI/SI) run by Shane Christensen, who has more than 42 years of hands-on experience with computers and software, with a background in security, networking and databases. It helps small and mid-sized businesses use AI in practical, safe ways: strategy, automation, AI agents, phone and email assistants, custom software, security and training. Serving Manhattan Beach and Los Angeles, CA and Las Vegas, NV, and working remotely.
 

@@ -5,7 +5,7 @@
 <script>document.documentElement.setAttribute("data-theme","dark");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
-<title>Key Rewards App | Key Technologies.si</title>
+<title>Key Rewards App | KeyTechnologies.si</title>
 <meta name="description" content="Key Rewards app preview for members. Earn and use Key Rewards at participating businesses.">
 <meta name="theme-color" content="#0f171e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -394,7 +394,7 @@ function notify(title,body){try{if(window.Notification&&Notification.permission=
 function loadInbox(){return kr.threads().then(function(t){
   S.threads=t;var u=t.reduce(function(a,x){return a+x.unread},0),b=$('#chatBdg');b.hidden=!u;b.textContent=u>9?'9+':u;
   if(S.lastUnread>=0&&u>S.lastUnread){var n=t.filter(function(x){return x.unread})[0];if(n&&!(S.tab==='thread'&&S.thread===n.mkey)){toast(n.name,n.last.text,n.mkey);notify('New message from '+n.name,n.last.text)}}
-  S.lastUnread=u;document.title=(u?'('+u+') ':'')+'Key Rewards App | Key Technologies.si';
+  S.lastUnread=u;document.title=(u?'('+u+') ':'')+'Key Rewards App | KeyTechnologies.si';
   if(S.tab==='chat')drawChat();if(S.tab==='thread')drawThread();
 })}
 function drawChat(){
@@ -412,7 +412,7 @@ function drawThread(focus){
   var k=S.thread;if(!k)return;$('#tName').textContent=nameOf(k);$('#tRew').hidden=!S.ledger.some(function(x){return x.mkey===k});
   kr.listThread(k).then(function(ms){
     $('#tMsgs').innerHTML=ms.length?ms.slice(-14).map(function(m){return '<div class="bub '+(m.from==='owner'?'me':'them')+'">'+esc(m.text)+'<small>'+tfmt(m.t)+'</small></div>'}).join(''):'<div class="empty" style="text-align:center">No messages yet. Say hello.</div>';
-    if(S.tab==='thread'&&ms.some(function(m){return m.from==='member'}))return kr.markSeen(k,'owner').then(function(){return kr.threads()}).then(function(t){S.threads=t;var u=t.reduce(function(a,x){return a+x.unread},0),b=$('#chatBdg');b.hidden=!u;b.textContent=u>9?'9+':u;S.lastUnread=u;document.title=(u?'('+u+') ':'')+'Key Rewards App | Key Technologies.si'});
+    if(S.tab==='thread'&&ms.some(function(m){return m.from==='member'}))return kr.markSeen(k,'owner').then(function(){return kr.threads()}).then(function(t){S.threads=t;var u=t.reduce(function(a,x){return a+x.unread},0),b=$('#chatBdg');b.hidden=!u;b.textContent=u>9?'9+':u;S.lastUnread=u;document.title=(u?'('+u+') ':'')+'Key Rewards App | KeyTechnologies.si'});
   });
   if(focus)setTimeout(function(){$('#tText').focus()},50);
 }

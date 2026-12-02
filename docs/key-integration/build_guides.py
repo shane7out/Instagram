@@ -26,7 +26,7 @@ def shell(title, desc, path, body, ld_graph, crumbs, css=''):
 <link rel="stylesheet" href="/fonts/lato.css">
 <link rel="stylesheet" href="../key-platform/site-base.css">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}og-image-3.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}og-image-4.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 <style>
   .guide{{max-width:760px;margin:0 auto;padding-top:34px;padding-bottom:64px;}}
@@ -59,9 +59,9 @@ def shell(title, desc, path, body, ld_graph, crumbs, css=''):
 <body>
 <header>
   <div class="wrap nav-row">
-    <a class="logo" href="../index.html" aria-label="Key Technologies.si — home">
+    <a class="logo" href="../index.html" aria-label="KeyTechnologies.si — home">
       {LOGO_H}
-      <span class="logo-word">KEY TECHNOLOGIES<span class="logo-si">.SI</span></span>
+      <span class="logo-word">KEYTECHNOLOGIES<span class="logo-si">.SI</span></span>
     </a>
     <nav aria-label="Primary">
       <ul class="nav-links">
@@ -113,9 +113,9 @@ def shell(title, desc, path, body, ld_graph, crumbs, css=''):
 </main>
 <footer>
   <div class="wrap">
-    <a class="logo" href="../index.html" aria-label="Key Technologies.si — home">
+    <a class="logo" href="../index.html" aria-label="KeyTechnologies.si — home">
       {LOGO_F}
-      <span class="logo-word">KEY TECHNOLOGIES<span class="logo-si">.SI</span></span>
+      <span class="logo-word">KEYTECHNOLOGIES<span class="logo-si">.SI</span></span>
     </a>
     <ul class="foot-links">
       <li><a href="../index.html#services">Services</a></li>
@@ -153,7 +153,7 @@ def graph(title, desc, path, headline, faq, crumb_names, date=None):
     date = date or DATE
     url = BASE + path
     g = [{"@type": "Article", "headline": headline, "description": desc, "mainEntityOfPage": url, "url": url,
-          "datePublished": date, "dateModified": date, "image": BASE + "og-image-3.png",
+          "datePublished": date, "dateModified": date, "image": BASE + "og-image-4.png",
           "author": {"@type": "Organization", "name": "Key Technologies", "url": BASE},
           "publisher": {"@type": "Organization", "name": "Key Technologies", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "icon-512.png"}}},
          {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumb_names)]}]
@@ -176,7 +176,7 @@ GUIDES = {}
 
 # ================= Guide 1: PHP2Shell =================
 G1 = dict(slug='php2shell-small-business-websites',
-  title='PHP2Shell: What Website Owners Do Now | Key Technologies.si',
+  title='PHP2Shell: What Website Owners Do Now | KeyTechnologies.si',
   desc='Two critical PHP flaws were patched on October 21, 2026. How to check your PHP version, what to ask your host and what to do next.',
   h1='PHP2Shell: what small-business website owners should do now',
   short='What the October 2026 PHP security flaws mean for a WordPress or PHP website, and a 10-minute checklist.')
@@ -251,7 +251,7 @@ GUIDES['G1'] = G1
 
 # ================= Guide 2: AI receptionist cost =================
 G2 = dict(slug='ai-receptionist-cost',
-  title='AI Receptionist Cost: What Sets the Price | Key Technologies.si',
+  title='AI Receptionist Cost: What Sets the Price | KeyTechnologies.si',
   desc='No single price exists for an AI receptionist. See what drives the cost, how vendors charge, hidden costs and the questions to ask.',
   h1='How much does an AI receptionist cost? What actually sets the price',
   short='What drives the price of an AI phone receptionist, how vendors charge, and the questions to ask before you buy.')
@@ -327,7 +327,7 @@ RETIRED_GUIDES = ['ai-receptionist-cost']  # taken down at Shane's request (2026
 
 # ================= Guide 3: AI for restaurants =================
 G3 = dict(slug='ai-for-restaurants',
-  title='AI for Restaurants: 6 Practical Uses | Key Technologies.si',
+  title='AI for Restaurants: 6 Practical Uses | KeyTechnologies.si',
   desc='Six practical uses of AI for a restaurant: phones, reminders, review replies, catering email, social posts and a menu assistant. A demo of each.',
   h1='AI for restaurants: 6 practical ways to save time',
   short='Six practical uses of AI in a restaurant, what it should and should not do, and a demo of each.')
@@ -401,7 +401,7 @@ GUIDES['G3'] = G3
 
 # ================= Guide 4: What is AI/SI? =================
 G4 = dict(slug='what-is-ai-si', date='2026-11-05',
-  title='What Is AI/SI? Plain-English Guide | Key Technologies.si',
+  title='What Is AI/SI? Plain-English Guide | KeyTechnologies.si',
   desc='AI/SI explained without hype: what AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real from hype.',
   h1='What is AI/SI? A plain-English guide for business owners',
   short='What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.')
@@ -467,7 +467,7 @@ GUIDES['G4'] = G4
 
 # ================= Guide 5: choosing an AI consultant =================
 G5 = dict(slug='choose-an-ai-consultant', date='2026-11-05',
-  title='Choose an AI Consultant: 10 Questions | Key Technologies.si',
+  title='Choose an AI Consultant: 10 Questions | KeyTechnologies.si',
   desc='Ten plain questions to ask before hiring an AI consultant or agency, what a good answer sounds like, and the warning signs to watch for.',
   h1='How to choose an AI consultant: 10 questions to ask',
   short='A plain checklist for small-business owners: ten questions to ask, what good answers sound like, and the warning signs.')
@@ -524,7 +524,7 @@ GUIDES['G5'] = G5
 
 # ================= Guide 6: AI glossary =================
 G6 = dict(slug='ai-terms-plain-english', date='2026-11-06',
-  title='AI Terms in Plain English: A Glossary | Key Technologies.si',
+  title='AI Terms in Plain English: A Glossary | KeyTechnologies.si',
   desc='A plain-English glossary of AI terms for business owners: AI, AI/SI, LLM, AI agent, automation, CRM, hallucination, prompt and more.',
   h1='AI terms in plain English: a glossary for business owners',
   short='Short, jargon-free definitions of the AI words business owners hear most, with a note on what each means for you.')
@@ -568,7 +568,7 @@ GUIDES['G6'] = G6
 
 # ================= Guide 7: AI for law firms =================
 G7 = dict(slug='ai-for-law-firms', date='2026-11-06',
-  title='AI for Law Firms: Where It Helps | Key Technologies.si',
+  title='AI for Law Firms: Where It Helps | KeyTechnologies.si',
   desc='Where AI helps a law office (intake, scheduling, routine drafts), what a lawyer must still approve, and the confidentiality questions to ask.',
   h1='AI for law firms: where it helps and what a person must still approve',
   short='Where AI helps a law office, what a lawyer must still approve, and the confidentiality questions to ask before using it.')
@@ -629,7 +629,7 @@ GUIDES['G7'] = G7
 
 # ================= Guide 8: AI for medical and dental offices =================
 G8 = dict(slug='ai-for-medical-dental-offices', date='2026-11-06',
-  title='AI for Medical and Dental Offices | Key Technologies.si',
+  title='AI for Medical and Dental Offices | KeyTechnologies.si',
   desc='Where AI helps a medical or dental office (calls, booking, reminders), what staff must still handle, and privacy questions to ask first.',
   h1='AI for medical and dental offices: where it helps and the privacy questions to ask first',
   short='Where AI helps a medical or dental office, what staff and clinicians must still handle, and the privacy questions to ask first.')
@@ -690,7 +690,7 @@ GUIDES['G8'] = G8
 
 # ================= Guide 9: business dashboards =================
 G9 = dict(slug='business-dashboard-what-to-track', date='2026-11-06',
-  title='What a Business Dashboard Should Show | Key Technologies.si',
+  title='What a Business Dashboard Should Show | KeyTechnologies.si',
   desc='What a small-business dashboard should show for a restaurant, a practice or a firm, how to tell a useful one from a pretty one, and how to start.',
   h1='What a business dashboard should show (and what to leave off)',
   short='A plain guide to what belongs on a small-business dashboard, with examples for restaurants, practices and firms, and how to start.')
@@ -750,7 +750,7 @@ GUIDES['G9'] = G9
 
 # ================= Guide 10: how we work =================
 G10 = dict(slug='how-we-work', date='2026-11-06',
-  title='How Key Technologies Works With a Business | Key Technologies.si',
+  title='How Key Technologies Works With a Business | KeyTechnologies.si',
   desc='What happens from the first free call to a working system: how Key Technologies starts small, sets permission levels, and keeps you in control.',
   h1='How Key Technologies works with a business, step by step',
   short='What happens from the first free call to a working system, and how you stay in control at every step.')
@@ -801,7 +801,7 @@ GUIDES['G10'] = G10
 
 # ================= Guide 11: AI phone answering for dental and law offices =================
 G11 = dict(slug='ai-phone-answering-dental-law', date='2026-11-06',
-  title='AI Phone Answering for Dental and Law Offices | Key Technologies.si',
+  title='AI Phone Answering for Dental and Law Offices | KeyTechnologies.si',
   desc='How AI phone answering works for a dental or law office, what it should and should not do, and what to check before you turn it on.',
   h1='AI phone answering for dental and law offices: what it should and should not do',
   short='How AI phone answering works for a dental or law office, what it should hand to a person, and what to check before turning it on.')
@@ -865,7 +865,7 @@ GUIDES['G11'] = G11
 
 # ================= Guide 12: key rewards programs =================
 G12 = dict(slug='restaurant-rewards-program', date='2026-11-07',
-  title='How a Key Rewards Program Works | Key Technologies.si',
+  title='How a Key Rewards Program Works | KeyTechnologies.si',
   desc='A plain guide to key rewards programs: how points or rewards work, what expiry dates mean, who covers the cost, and what to check before you start.',
   h1='How a key rewards program works, and what to check before you start',
   short='A plain guide to key rewards: how they work, who pays, what expiry dates mean, and the questions to settle first.')
@@ -917,7 +917,7 @@ GUIDES['G12'] = G12
 
 # ================= Guide 13: frequently asked questions =================
 G13 = dict(slug='frequently-asked-questions', date='2026-11-07',
-  title='Frequently Asked Questions | Key Technologies.si',
+  title='Frequently Asked Questions | KeyTechnologies.si',
   desc='Plain answers to common questions about Key Technologies: the free call, what AI/SI means, who owns your accounts, permission levels, demos and Key Rewards.',
   h1='Frequently asked questions about Key Technologies',
   short='Plain answers about the free call, what AI/SI means, who owns your accounts, permission levels, the demos and Key Rewards.')
@@ -947,7 +947,7 @@ GUIDES['G13'] = G13
 
 # ================= Guide 14: iPhone, Android, APK or web app =================
 G14 = dict(slug='iphone-android-apk-mobile-app-guide', date='2026-11-17',
-  title='iPhone App, Android App, APK or Web App? | Key Technologies.si',
+  title='iPhone App, Android App, APK or Web App? | KeyTechnologies.si',
   desc='A plain guide to building a mobile app: iPhone and Android apps, your own Android APK file, cross-platform apps and installable web apps, and how to choose.',
   h1='iPhone app, Android app, APK or web app? A plain guide to building a mobile app',
   short='What iPhone apps, Android apps, an APK file, cross-platform apps and installable web apps are, and how a business owner can choose.')
@@ -1007,7 +1007,7 @@ GUIDES['G14'] = G14
 
 # ================= Guide 15: white hat, gray hat, black hat =================
 G15 = dict(slug='white-hat-gray-hat-black-hat-explained', date='2026-11-18',
-  title='White Hat, Gray Hat, Black Hat Hackers Explained | Key Technologies.si',
+  title='White Hat, Gray Hat, Black Hat Hackers Explained | KeyTechnologies.si',
   desc='What white hat, gray hat and black hat mean, how attackers and defenders use the same AI tool, and what to ask before you let anyone test your business security.',
   h1='White hat, gray hat, black hat: what the terms mean, and why it matters for your business',
   short='A plain guide to white hat, gray hat and black hat hackers, how attackers and defenders now use the same AI tool, and what to ask before anyone tests your security.')
@@ -1058,7 +1058,7 @@ GUIDES['G15'] = G15
 
 # ================= Guide 16: installable app vs app-store app =================
 G16 = dict(slug='installable-app-vs-app-store-app', date='2026-11-28',
-  title='Installable App vs App Store App | Key Technologies.si',
+  title='Installable App vs App Store App | KeyTechnologies.si',
   desc='What a home-screen app is, what it can and cannot do compared with an app-store app, and how a small business can choose between them.',
   h1='Installable app or app store app? What a home-screen app can and cannot do',
   short='A plain guide to home-screen apps that install from the browser, how they differ from app-store apps, and how to choose.')
@@ -1182,7 +1182,7 @@ def _credit_html():
         return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(c['url']), esc(c['name'] + (' (' + c['handle'] + ')' if c['handle'] else '')))
     return esc(c['name'])
 G17 = dict(slug='ai-and-patching-why-fast-updates-matter', date='2026-12-01',
-  title='AI and Patching: Why Fast Updates Matter Now | Key Technologies.si',
+  title='AI and Patching: Why Fast Updates Matter Now | KeyTechnologies.si',
   desc='Faster bug disclosure, AI-built exploits and a poisoned package, fact-checked. Based on a video by Matt Murphy (@mattmurphyai).',
   h1='Patches are now a map for hackers: what four security headlines mean for a small business',
   short='Based on a video by Matt Murphy (@mattmurphyai): faster bug disclosure, AI-built exploits and poisoned packages, fact-checked, with three questions and practical steps.',
@@ -1369,7 +1369,7 @@ GUIDES['G17'] = G17
 
 # ================= Guide 18: AI and SI are the same thing (a name change) =================
 G18 = dict(slug='ai-and-si-same-thing-new-name', date='2026-12-02',
-  title='AI and SI: The Same Thing, Under a New Name | Key Technologies.si',
+  title='AI and SI: The Same Thing, Under a New Name | KeyTechnologies.si',
   desc='The U.S. federal government has officially adopted Super Intelligence (SI) as its name for AI. Same thing, new name, like Twitter and X. What changed and what has not.',
   h1='AI and SI are the same thing: it is a name change',
   short='The U.S. federal government has officially adopted Super Intelligence (SI) as its name for AI. A short, plain explanation: same thing, new name, like Twitter and X.')
@@ -1439,7 +1439,7 @@ GUIDES['G18'] = G18
 
 # ================= Guide 19: see it for yourself (news links + one embedded video that loads only after a click) =================
 G19 = dict(slug='ai-is-now-si-see-it-yourself', date='2026-12-02',
-  title='AI Is Now SI: See It for Yourself | Key Technologies.si',
+  title='AI Is Now SI: See It for Yourself | KeyTechnologies.si',
   desc='The official sources for the U.S. government\'s move from AI to Super Intelligence (SI), news coverage from several outlets, and a video you can watch yourself.',
   h1='See it for yourself: AI is now SI',
   short='The official sources for the U.S. government\'s switch from AI to Super Intelligence (SI), news coverage and a video, so you can check it yourself.')
@@ -1518,14 +1518,14 @@ def build():
         open(SITE + path, 'w', encoding='utf-8').write(shell(g['title'], g['desc'], path, g['body'], ldg, cn, g.get('css', '')))
     # retired guides: quiet redirect to the guides hub, not indexed, no sitemap / llms.txt entry
     stub = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=index.html"><title>Key Technologies.si</title>'
+            '<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url=index.html"><title>KeyTechnologies.si</title>'
             '<link rel="canonical" href="' + BASE + 'guides/"></head><body style="background:#0f171e;color:#eef4fb;font-family:system-ui,sans-serif;padding:24px">'
             '<p>Taking you to the <a style="color:#00a8e1" href="index.html">guides</a>.</p></body></html>')
     for slug in RETIRED_GUIDES:
         open(SITE + 'guides/%s.html' % slug, 'w', encoding='utf-8').write(stub)
     # hub
     cards = ''.join(f'<a href="{g["slug"]}.html"><b>{esc(g["h1"][0].upper() + g["h1"][1:])}</b><span>{esc(g["short"])}</span></a>' for g in GUIDES.values())
-    hub_title = 'Guides on AI and Website Security | Key Technologies.si'
+    hub_title = 'Guides on AI and Website Security | KeyTechnologies.si'
     hub_desc = 'Short, practical guides: what AI/SI means, choosing an AI consultant, iPhone and Android apps, AI for law, medical offices and restaurants, and PHP2Shell.'
     body = f'''<section class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','')])}
@@ -1536,7 +1536,7 @@ def build():
 <div class="guide-cta"><h2>Have a question that is not here?</h2><p>Book a free call and ask. We will tell you honestly what we know.</p><div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/index.html#library">See the demos</a></div></div>
 </section>'''
     items = [{"@type": "ListItem", "position": i + 1, "name": g['h1'], "url": BASE + 'guides/' + g['slug'] + '.html'} for i, g in enumerate(GUIDES.values())]
-    ldg = [{"@type": "CollectionPage", "name": "Guides", "description": hub_desc, "url": BASE + 'guides/', "isPartOf": {"@type": "WebSite", "name": "Key Technologies.si", "url": BASE}},
+    ldg = [{"@type": "CollectionPage", "name": "Guides", "description": hub_desc, "url": BASE + 'guides/', "isPartOf": {"@type": "WebSite", "name": "KeyTechnologies.si", "url": BASE}},
            {"@type": "ItemList", "name": "Key Technologies guides", "itemListElement": items},
            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + 'guides/'}]}]
     open(SITE + 'guides/index.html', 'w', encoding='utf-8').write(shell(hub_title, hub_desc, 'guides/', body, ldg, []).replace('<meta property="og:type" content="article">', '<meta property="og:type" content="website">'))

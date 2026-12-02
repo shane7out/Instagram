@@ -13,7 +13,7 @@ B_START, B_END = '<!--demo-seo-body-->', '<!--/demo-seo-body-->'
 SEO = {
  'voice': dict(
   file='key-platform/voice/index.html', path='key-platform/voice/',
-  title='AI Receptionist Demo: How AI Phone Answering Works | Key Technologies.si',
+  title='AI Receptionist Demo: How AI Phone Answering Works | KeyTechnologies.si',
   desc='Try an interactive demo of an AI phone receptionist: it answers common questions, captures leads, sends urgent calls to a person and proposes appointments. Made-up business, nothing connected.',
   name='Phone receptionist',
   h2='How an AI receptionist works',
@@ -27,7 +27,7 @@ SEO = {
        ('Is this a real phone line?','No. This is a scripted demo with a made-up business. You can play a sample call or type your own question.')]),
  'email': dict(
   file='key-platform/email/index.html', path='key-platform/email/',
-  title='Email Assistant Demo: Sorted Inbox and Draft Replies | Key Technologies.si',
+  title='Email Assistant Demo: Sorted Inbox and Draft Replies | KeyTechnologies.si',
   desc='Try an interactive demo of an AI email assistant that sorts a business inbox and drafts replies from approved information, with a person approving before anything is sent. Fictional emails only.',
   name='Email assistant',
   h2='How an AI email assistant works',
@@ -41,7 +41,7 @@ SEO = {
        ('Is this connected to a real inbox?','No. The demo uses made-up emails in your browser and sends nothing.')]),
  'reviews-reputation': dict(
   file='key-platform/demos/reviews-reputation.html', path='key-platform/demos/reviews-reputation.html',
-  title='Online Review Management Demo: Reply to Google and Yelp Reviews | Key Technologies.si',
+  title='Online Review Management Demo: Reply to Google and Yelp Reviews | KeyTechnologies.si',
   desc='Try a demo of review and reputation management: new reviews in one place, drafted replies in your voice, and negative reviews flagged for the owner first. Sample data only.',
   name='Review and reputation management',
   h2='How review management works',
@@ -55,7 +55,7 @@ SEO = {
        ('Is this connected to Google or Yelp?','No. The demo uses made-up reviews and posts nothing.')]),
  'booking-scheduling': dict(
   file='key-platform/demos/booking-scheduling.html', path='key-platform/demos/booking-scheduling.html',
-  title='Online Booking and Appointment Reminder Demo | Key Technologies.si',
+  title='Online Booking and Appointment Reminder Demo | KeyTechnologies.si',
   desc='Try a demo of online booking and scheduling automation: pick a day and time, get a confirmation, and see the reminders that go out. Sample business, nothing booked.',
   name='Booking and scheduling automation',
   h2='How booking automation works',
@@ -69,7 +69,7 @@ SEO = {
        ('Did this demo book anything?','No. Nothing here is booked, sent or saved anywhere.')]),
  'custom-crm': dict(
   file='key-platform/demos/custom-crm.html', path='key-platform/demos/custom-crm.html',
-  title='Custom CRM and Lead Management Demo for Small Business | Key Technologies.si',
+  title='Custom CRM and Lead Management Demo for Small Business | KeyTechnologies.si',
   desc='Try a small-business CRM demo: leads move through your stages, follow-ups are tracked and sources are recorded. Built around how your business actually sells. Sample data only.',
   name='Custom CRM and lead management',
   h2='How a custom CRM works',
@@ -83,7 +83,7 @@ SEO = {
        ('Is the data in this demo real?','No. It is made up and stays in your browser.')]),
  'content-creators': dict(
   file='key-platform/demos/content-creators.html', path='key-platform/demos/content-creators.html',
-  title='AI Social Media Content Creator Demo for Small Business | Key Technologies.si',
+  title='AI Social Media Content Creator Demo for Small Business | KeyTechnologies.si',
   desc='Try a demo of an AI content creator built around one brand: pick a voice and a topic, get a draft post and image idea, and choose whether it waits for your approval. Fictional bakery.',
   name='Digital content creators',
   h2='How a digital content creator works',
@@ -100,7 +100,7 @@ SEO = {
 from demo_seo_more import MORE
 SEO.update(MORE)
 
-# Shorter titles and descriptions so search results do not truncate them (title main part + " | Key Technologies.si" <= ~70 chars; description <= ~155)
+# Shorter titles and descriptions so search results do not truncate them (title main part + " | KeyTechnologies.si" <= ~70 chars; description <= ~155)
 SEO_OVERRIDES = {'voice': ('Phone Receptionist Demo', 'Try a demo AI phone receptionist: it answers common questions, captures leads and sends urgent calls to a person. Made-up business, nothing connected.'), 'email': ('Email Assistant Demo', 'Try a demo AI email assistant that sorts a business inbox and drafts replies a person approves. Fictional emails only, nothing is sent.'), 'reviews-reputation': ('Review Management Demo', 'Try review management: reviews in one place, drafted replies in your voice, and bad reviews flagged for the owner first. Sample data only.'), 'booking-scheduling': ('Online Booking and Reminders Demo', 'Try online booking and reminders: pick a day and time, get a confirmation and see the reminders. Sample business, nothing is booked.'), 'custom-crm': ('Custom CRM and Lead Tracking Demo', 'Try a small-business CRM: leads move through your stages, follow-ups are tracked and sources recorded. Sample data only.'), 'content-creators': ('AI Content Creator Demo', 'Try an AI content creator built around one brand: choose a voice and topic, get a draft post, and decide if it waits for approval. Fictional bakery.'), 'ai-strategy': ('AI Strategy for Small Business', 'Sort sample business tasks into good fits for AI, tasks to pilot first and work to keep with a person. Sample data, honest about the limits of AI.'), 'business-automation': ('Business Process Automation Demo', 'Build and run a sample workflow: a trigger starts a chain of steps, and failed steps are retried, then handed to a person. Made-up data.'), 'ai-agents': ('AI Agents for Business Demo', 'Watch a sample AI agent do one defined job, see its limits, and approve or reject its work. A person stays in control. Fictional data.'), 'customer-experience': ('Customer Service Automation Demo', 'Compare a generic automated reply with a personal one drafted from customer details, and see angry messages go to a person. Sample messages.'), 'operations': ('Business Operations Review Demo', 'Enter the steps of a work process and see where the time goes and what automating could give back. The estimates are yours to adjust.'), 'data-knowledge': ('AI Knowledge Search Demo', 'Ask a question and get an answer from sample business documents, with the source shown. If it is not in the documents, it says so.'), 'marketing': ('AI Marketing for Small Business', 'Sort a sample customer list into segments like lapsed or loyal and get a campaign idea for each. A person approves every message. Fictional customers.'), 'security-technology': ('AI and Business Security Review', 'Review who can reach which business systems, flag weak spots like shared passwords, and see which are ready for an AI tool. Sample data.'), 'custom-ai-systems': ('Custom AI Systems Demo', 'Describe your business and see an example AI system proposed in phases, including what we would not automate. Example plan only.'), 'website-development': ('AI-Assisted Website Development', 'See a sample website with a built-in assistant that answers questions, greets returning visitors and captures leads. Your site stays yours.'), 'social-media': ('Content Approval Services Demo', "Try a sample content approval dashboard: upload a video, see it checked against brand rules, and get a green check. Fictional data, nothing is published."),
  'guest-journey': ('Restaurant Guest Experience Demo', "Watch one guest's visit: scan a table code, claim a welcome offer, ask a menu helper, leave feedback and get reminder texts. Sample screen, fictional data."),
  'payment-recovery': ('Payment Recovery & Collections Demo', "Try a team of agents following up on an overdue invoice by email, text and phone, with payment plans and the rules built in. Sample screen, fictional data."),
@@ -109,11 +109,11 @@ SEO_OVERRIDES = {'voice': ('Phone Receptionist Demo', 'Try a demo AI phone recep
  'text-marketing': ('Text Message Marketing Demo', "Try a sample text campaign: write a text and watch the opt-in, STOP, quiet-hours and frequency rules check it first. Fictional data, nothing is sent."), 'ai-training': ('AI Training for Your Team', 'Take a short sample course on using AI safely at work, with lessons and check questions. Training built around how your business works.'), 'custom-programming': ('Custom Web Application Development', "See a custom quote tool that follows a business's own pricing rules, which a template cannot do. Custom websites and web apps, built and maintained."), 'accessibility-ada': ('ADA Website Accessibility Demo', 'Fix a sample web page one problem at a time and watch the accessibility score change: image descriptions, contrast, labels. Not legal advice.'), 'php-wordpress-migration': ('WordPress and PHP Migration Demo', 'Describe your current site and see an example migration plan: phases, a rough timeline and a redirect map that protects search rankings.'), 'private-llm': ('Private AI Assistant (Private LLM)', 'See a private AI assistant that answers only from your documents and shows each person only what they may see. Your data stays isolated.'), 'cybersecurity': ('Small Business Cybersecurity Demo', 'Run a sample security check on a fictional office and read the plain-language fix plan: passwords, backups, updates and exposed systems.'), 'rewards': ('Key Rewards Demo', 'Try Key Rewards: earn 1 reward per $1 on checked receipts, take the free spin when it is on, and use rewards for food. Sample data only.')}
 for _k, (_t, _d) in SEO_OVERRIDES.items():
     if _k in SEO:
-        SEO[_k]["title"] = _t + " | Key Technologies.si"; SEO[_k]["desc"] = _d
+        SEO[_k]["title"] = _t + " | KeyTechnologies.si"; SEO[_k]["desc"] = _d
 
 HUB = dict(
  file='key-platform/index.html', path='key-platform/',
- title='Interactive Demos for Every Service | Key Technologies.si',
+ title='Interactive Demos for Every Service | KeyTechnologies.si',
  desc='Try interactive demos of AI business tools: phone answering, email, reviews, booking, CRM and more. Each uses made-up data, so nothing is connected.')
 
 def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
@@ -128,7 +128,7 @@ OG_TEXT = {'key-platform/demos/guest-journey.html': ('Watch: one scan at the tab
 def head_block(path, title, desc, extra_graph):
     url = BASE + path
     graph = [{"@type": "WebPage", "name": title.split(' | ')[0], "description": desc, "url": url,
-              "isPartOf": {"@type": "WebSite", "name": "Key Technologies.si", "url": BASE}}]
+              "isPartOf": {"@type": "WebSite", "name": "KeyTechnologies.si", "url": BASE}}]
     graph += extra_graph
     crumbs = [("Home", BASE), ("Demos", BASE + 'key-platform/')]
     if path != 'key-platform/': crumbs.append((title.split(' | ')[0], url))
@@ -136,7 +136,7 @@ def head_block(path, title, desc, extra_graph):
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     ogt, ogd, oga = OG_TEXT.get(path, (title, desc, None))
     extra = ('<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%s"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s">' % (esc(oga), esc(ogt), esc(ogd))) if oga else ''
-    return (H_START + '\n<link rel="canonical" href="%s">\n<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s%s">%s<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">%s</script>\n' % (url, esc(ogt), esc(ogd), url, BASE, OG_FILES.get(path, 'og-image-3.png'), extra, ld) + H_END)
+    return (H_START + '\n<link rel="canonical" href="%s">\n<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s%s">%s<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">%s</script>\n' % (url, esc(ogt), esc(ogd), url, BASE, OG_FILES.get(path, 'og-image-4.png'), extra, ld) + H_END)
 
 def body_block(cfg):
     steps = ''.join('<li>%s</li>' % esc(x) for x in cfg['steps'])

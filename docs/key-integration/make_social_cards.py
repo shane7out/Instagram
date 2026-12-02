@@ -80,7 +80,7 @@ def card_html(piece, c, i, n):
                  '<p class="sub" style="margin-top:34px;color:#eef3fb"><b>%s</b><br><span style="font-size:32px;color:#c9d6e8">%s</span></p>'
                  '<p class="sub" style="margin-top:30px;font-size:32px;color:#e0b24a"><b>Full article and sources: %s</b></p>'
                  % (e(c['eyebrow']), b64(piece['avatar']), e(c['title']), e(c['sub']), e(piece['creator'] + '  ' + piece['handle']), e(piece['creator_line']), e(piece['url'].split('/guides')[0] + '/guides')))
-    foot = '<div class="foot"><span><b>Key Technologies.si</b></span><span>%d / %d</span></div>' % (i, n)
+    foot = '<div class="foot"><span><b>KeyTechnologies.si</b></span><span>%d / %d</span></div>' % (i, n)
     return '<!doctype html><html><head><meta charset="utf-8"><style>%s</style></head><body><div class="frame"></div><div class="wrap">%s</div>%s</body></html>' % (CSS, inner, foot)
 NODE = """
 const {chromium}=require('playwright');const fs=require('fs');const jobs=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));

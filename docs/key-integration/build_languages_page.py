@@ -11,7 +11,7 @@ SITE, BASE, DATE = city.SITE, city.BASE, city.DATE
 CHIPS = '<div class="lang-chips" aria-label="A few of the languages we can work in"><span class="lang-chip reveal" lang="en">Hello<small>English</small></span><span class="lang-chip reveal" lang="es">Hola<small>Español</small></span><span class="lang-chip reveal" lang="fr">Bonjour<small>Français</small></span><span class="lang-chip reveal" lang="zh">你好<small>中文</small></span><span class="lang-chip reveal" lang="ja">こんにちは<small>日本語</small></span><span class="lang-chip reveal" lang="ko">안녕하세요<small>한국어</small></span><span class="lang-chip reveal" lang="ru">Привет<small>Русский</small></span><span class="lang-chip reveal" lang="ar">مرحبا<small>العربية</small></span><span class="lang-chip reveal" lang="hi">नमस्ते<small>हिन्दी</small></span><span class="lang-chip reveal" lang="pt">Olá<small>Português</small></span><span class="lang-chip reveal" lang="it">Ciao<small>Italiano</small></span><span class="lang-chip reveal" lang="vi">Xin chào<small>Tiếng Việt</small></span><span class="lang-chip reveal" lang="tl">Kamusta<small>Filipino</small></span><span class="lang-chip reveal" lang="tr">Merhaba<small>Türkçe</small></span><span class="lang-chip reveal" lang="de">Guten Tag<small>Deutsch</small></span><span class="lang-chip reveal" lang="el">Γειά σου<small>Ελληνικά</small></span><span class="lang-chip reveal" style="justify-content:center">+ many more<small>just ask</small></span></div>'
 
 def build():
-    c = dict(name='', file='languages.html', title='Work With Us in Your Language | Key Technologies.si',
+    c = dict(name='', file='languages.html', title='Work With Us in Your Language | KeyTechnologies.si',
              desc='Key Technologies can communicate with you in virtually any language, in writing and by voice, using AI/SI. Tell us your language when you book.')
     body = ('<section class="wrap city-hero">\n  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Languages</span></nav>\n'
             '  <h1>Work with us in <span class="accent">your language</span></h1>\n'
@@ -28,7 +28,7 @@ def build():
             '<section class="city-cta" id="cityCta"><div class="wrap"><h2>Tell us your language when you book</h2>'
             '<p>The booking form has a language box. Pick yours and we will take it from there. The first call is free, with no obligation.</p>'
             '<div class="row"><a class="btn btn-primary" href="book.html">Book a free call</a><a class="btn btn-ghost" href="index.html">Back to the homepage</a></div></div></section>')
-    ld = [{"@type": "WebPage", "name": "Work With Us in Your Language", "description": c['desc'], "url": BASE + 'languages.html', "isPartOf": {"@type": "WebSite", "name": "Key Technologies.si", "url": BASE}},
+    ld = [{"@type": "WebPage", "name": "Work With Us in Your Language", "description": c['desc'], "url": BASE + 'languages.html', "isPartOf": {"@type": "WebSite", "name": "KeyTechnologies.si", "url": BASE}},
           {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "Languages", "item": BASE + 'languages.html'}]}]
     open(SITE + 'languages.html', 'w', encoding='utf-8').write(city.shell(c, body, ld))
     loc = BASE + 'languages.html'

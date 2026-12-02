@@ -1,4 +1,4 @@
-/* Owner shortcuts (Shane, 2026-11-26, changed 2026-12-01: "remember, 2 and 5"). On the home page, tap or click the Key Technologies.si logo at the top left:
+/* Owner shortcuts (Shane, 2026-11-26, changed 2026-12-01: "remember, 2 and 5"). On the home page, tap or click the KeyTechnologies.si logo at the top left:
      TWO quick taps   -> your Inbox (the email-style screen of form messages and sign-ups; it asks for the owner sign-in),
      THREE quick taps -> your email: the PIN pad first (key-mail.html), then Dynadot's webmail (Shane, 2026-12-02: "3 taps, then the PIN, then my inbox"),
      FIVE quick taps  -> the owner stats (the visitor report).

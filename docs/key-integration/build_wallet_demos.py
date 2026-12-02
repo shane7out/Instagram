@@ -74,7 +74,7 @@ def page(c):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>%(title)s | Key Technologies.si</title>
+<title>%(title)s | KeyTechnologies.si</title>
 <meta name="description" content="A simple four-step demo of how Key Rewards move through a restaurant account. Sample numbers only.">
 <meta name="theme-color" content="#0f171e">
 <link rel="stylesheet" href="/fonts/lato.css">

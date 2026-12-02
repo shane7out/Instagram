@@ -119,6 +119,7 @@ SWAPS = [
  ('keytechnologies\\.si', 'keytechnologies\\.(?:si|ai)'),
  ('<span class="logo-si">.SI</span>', '<span class="logo-si">.AI</span>'),
  ('KEY TECHNOLOGIES.SI', 'KEY TECHNOLOGIES.AI'),
+ ('KEYTECHNOLOGIES.SI', 'KEYTECHNOLOGIES.AI'),
  ('Key Technologies.SI', 'Key Technologies.ai'),
  ('Key Technologies.si', 'Key Technologies.ai'),
  ('keytechnologies.si', 'keytechnologies.ai'), ('KeyTechnologies.si', 'KeyTechnologies.ai'), ('Keytechnologies.si', 'Keytechnologies.ai'),

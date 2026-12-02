@@ -84,7 +84,7 @@ def build():
     idx = replace_block(idx, 'testimonials-home', home)
     idx = replace_block(idx, 'testimonials-foot', '<li><a href="testimonials.html">Testimonials</a></li>')
     open(SITE + 'index.html', 'w', encoding='utf-8').write(idx)
-    c = dict(name='', file='testimonials.html', title='Client Testimonials: What Key Technologies Clients Say | Key Technologies.si',
+    c = dict(name='', file='testimonials.html', title='Client Testimonials: What Key Technologies Clients Say | KeyTechnologies.si',
              desc='Read what real clients say about working with Key Technologies: AI phone and email assistants, booking, reviews, custom software and security. Shared with their permission.')
     body = ('<section class="wrap city-hero">\n  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Testimonials</span></nav>\n'
             '  <h1>What clients <span class="accent">say</span></h1>\n'
@@ -93,7 +93,7 @@ def build():
             '<section class="city-cta" id="cityCta"><div class="wrap"><h2>Want results like these?</h2>'
             '<p>Start with a free conversation about how your business runs. No obligation.</p>'
             '<div class="row"><a class="btn btn-primary" href="book.html">Book a free call</a><a class="btn btn-ghost" href="index.html#audit">Run the Free Website Audit</a></div></div></section>') % ''.join(card(e, True) for e in items)
-    ld = [{"@type": "CollectionPage", "name": "Client Testimonials", "description": c['desc'], "url": BASE + 'testimonials.html', "isPartOf": {"@type": "WebSite", "name": "Key Technologies.si", "url": BASE}},
+    ld = [{"@type": "CollectionPage", "name": "Client Testimonials", "description": c['desc'], "url": BASE + 'testimonials.html', "isPartOf": {"@type": "WebSite", "name": "KeyTechnologies.si", "url": BASE}},
           {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "Testimonials", "item": BASE + 'testimonials.html'}]}]
     open(page, 'w', encoding='utf-8').write(city.shell(c, body, ld))
     update_sitemap_llms(True, len(items))

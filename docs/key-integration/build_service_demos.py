@@ -87,7 +87,7 @@ def briefing_block(slug, margin='margin-top:22px'):
 HOSTED_VIDEOS = {
  'guest-journey': ('../../video/restaurant-guest-journey-v11.mp4', '../../video/restaurant-guest-journey-poster-v7.jpg', 'Watch: one guest\'s visit, start to finish',
                    'A short animated walk-through of one guest\'s visit, from the code on the table to the birthday and anniversary greetings.',
-                   'This animation was made by Key Technologies.si for this page.'),
+                   'This animation was made by KeyTechnologies.si for this page.'),
 }
 # Transcript of the ON-SCREEN WORDS of each hosted video (no speech-to-text here; read frame by frame every 3 s; the seconds between lines are not listed). slug -> list of (time, text)
 HOSTED_TRANSCRIPTS = {
@@ -178,7 +178,7 @@ def hosted_hero(slug, label, title, tag):
         ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": m['name'], "description": m['desc'],
               "thumbnailUrl": "https://keytechnologies.si/" + v[1].replace('../../', ''), "uploadDate": m['date'], "duration": m['dur'],
               "contentUrl": "https://keytechnologies.si/" + v[0].replace('../../', ''), "inLanguage": "en",
-              "publisher": {"@type": "Organization", "name": "Key Technologies.si", "url": "https://keytechnologies.si/"}}
+              "publisher": {"@type": "Organization", "name": "KeyTechnologies.si", "url": "https://keytechnologies.si/"}}
         side += '<script type="application/ld+json">%s</script>' % _json.dumps(ld)
     side += '</div>'
     return '<div class="hero vhero">%s%s%s%s</div>' % (css, head, video, side)
@@ -226,7 +226,7 @@ def page(i, s):
     root = '../../'
     return '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>%s demo | Key Technologies.si</title><meta name="description" content="%s"><meta name="theme-color" content="#0f171e">
+<title>%s demo | KeyTechnologies.si</title><meta name="description" content="%s"><meta name="theme-color" content="#0f171e">
 <link rel="icon" href="%sapple-touch-icon.png"><link rel="apple-touch-icon" href="%sapple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/lato.css">
 <link rel="stylesheet" href="../site-base.css"><link rel="stylesheet" href="../kp.css"></head><body>

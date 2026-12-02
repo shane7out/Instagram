@@ -1,6 +1,6 @@
  'free-tools': dict(
   file='key-platform/demos/free-tools.html', path='key-platform/demos/free-tools.html',
-  title='Free Website Tools and Lead Generators for Small Business | Key Technologies.si',
+  title='Free Website Tools and Lead Generators for Small Business | KeyTechnologies.si',
   desc='Try a free checker on a sample site: a useful answer first, then an honest offer with permission built in. Free tools can bring customers to your own website. Fictional data.',
   name='Free website tools and lead generators',
   h2='How a free tool on your website works',

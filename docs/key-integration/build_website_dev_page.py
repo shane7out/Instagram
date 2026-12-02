@@ -12,11 +12,11 @@ def sub(a, b):
     assert a in s, a[:70]
     s = s.replace(a, b, 1)
 
-T = 'Custom Website Development | Key Technologies.si'
+T = 'Custom Website Development | KeyTechnologies.si'
 D = 'Custom websites built around your business: fast, secure, easy to find, with chat and lead capture built in. Las Vegas, Manhattan Beach, worldwide.'
-sub('<title>AI and Intake CRM for Law Firms | Key Technologies.si</title>', '<title>%s</title>' % T.replace('&', '&amp;'))
+sub('<title>AI and Intake CRM for Law Firms | KeyTechnologies.si</title>', '<title>%s</title>' % T.replace('&', '&amp;'))
 sub('content="Custom intake CRM, document automation and phone and text answering for law firms in Manhattan Beach, the South Bay and Las Vegas."', 'content="%s"' % D)
-sub('<meta property="og:title" content="AI and Intake CRM for Law Firms | Key Technologies.si">', '<meta property="og:title" content="%s">' % T.replace('&', '&amp;'))
+sub('<meta property="og:title" content="AI and Intake CRM for Law Firms | KeyTechnologies.si">', '<meta property="og:title" content="%s">' % T.replace('&', '&amp;'))
 sub('content="Stop losing retainers to a slow intake process. Custom intake CRM and automation built around how your firm actually works."',
     'content="Custom websites built by a developer with 42+ years of computer and software experience: fast, secure, easy to find, with lead capture built in."')
 s = s.replace('https://keytechnologies.si/law.html', 'https://keytechnologies.si/website-development.html')
