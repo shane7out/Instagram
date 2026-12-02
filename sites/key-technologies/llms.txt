@@ -67,6 +67,7 @@ Key Technologies works worldwide and can communicate in any language using AI/SI
 - [Installable app or app store app? What a home-screen app can and cannot do](https://keytechnologies.si/guides/installable-app-vs-app-store-app.html): A plain guide to home-screen apps that install from the browser, how they differ from app-store apps, and how to choose.
 - [Patches are now a map for hackers: what four security headlines mean for a small business](https://keytechnologies.si/guides/ai-and-patching-why-fast-updates-matter.html): A video about faster bug disclosure, AI-built exploits and poisoned packages, fact-checked against the reports, with three questions and practical steps.
 - [AI and SI are the same thing: it is a name change](https://keytechnologies.si/guides/ai-and-si-same-thing-new-name.html): A short, plain explanation of why we say SI (Super Intelligence) for what most people call AI, and what that does and does not mean.
+- [See it for yourself: AI is now SI](https://keytechnologies.si/guides/ai-is-now-si-see-it-yourself.html): News coverage of the U.S. government's switch from AI to Super Intelligence (SI), official sources, and a video, so you can check it yourself.
 
 ## Key Rewards (Las Vegas Restaurants)
 - [Key Rewards](https://keytechnologies.si/rewards.html): a rewards program for dining at participating Las Vegas restaurants. Rewards are used for free offers at participating restaurants; each reward is worth $1 in credit toward an offer and cannot be exchanged for cash.

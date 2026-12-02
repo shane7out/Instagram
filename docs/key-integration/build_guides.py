@@ -1427,6 +1427,7 @@ G18['body'] = f"""<article class="wrap guide">
 <li><a href="https://www.fastcompany.com/91618420/elon-musk-spacexai-rebrand" rel="noopener" target="_blank">Fast Company: Elon Musk&rsquo;s SpaceXAI rebrand</a></li>
 </ul>
 <p class="micro">Links go to other websites. We list them so you can read the reporting yourself.</p>
+<p>More reporting, the official sources and a video are on our <a href="ai-is-now-si-see-it-yourself.html">see it for yourself</a> page.</p>
 
 <div class="guide-cta"><h2>Questions about AI or SI for your business?</h2>
 <p>Tell us what you are trying to do. The first call is free, and we will say honestly what would help and what would not.</p>
@@ -1434,6 +1435,72 @@ G18['body'] = f"""<article class="wrap guide">
 {more([('What is AI/SI? A plain-English guide for business owners','What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.','what-is-ai-si.html'),('AI terms in plain English: a glossary for business owners','Short, jargon-free definitions of the AI words business owners hear most.','ai-terms-plain-english.html')])}
 </article>"""
 GUIDES['G18'] = G18
+
+
+# ================= Guide 19: see it for yourself (news links + one embedded video that loads only after a click) =================
+G19 = dict(slug='ai-is-now-si-see-it-yourself', date='2026-12-02',
+  title='AI Is Now SI: See It for Yourself | Key Technologies.si',
+  desc='News coverage of the U.S. government\'s move from AI to Super Intelligence (SI), links to the official sources, and a video you can watch yourself.',
+  h1='See it for yourself: AI is now SI',
+  short='News coverage of the U.S. government\'s switch from AI to Super Intelligence (SI), official sources, and a video, so you can check it yourself.')
+G19['faq'] = [
+ ('Why does Key Technologies link to other people\'s reporting?', 'So you do not have to take our word for it. Read the coverage, look at the official sources and watch the video, then decide for yourself.'),
+ ('Does Key Technologies control those websites or the video?', 'No. They belong to other people, and we do not control or fact-check everything they say. We link to them so you can read and watch for yourself.'),
+ ('Does the video load anything from YouTube before I press play?', 'No. The video uses YouTube\'s privacy-friendly player, and nothing is requested from YouTube until you press play.')]
+G19['css'] = """
+  .yt{margin:16px 0 8px;max-width:760px;}
+  .yt-box{position:relative;aspect-ratio:16/9;border:2px solid var(--key-blue,#00a8e1);border-radius:16px;overflow:hidden;background:radial-gradient(500px 260px at 50% 40%,rgba(0,168,225,.25),transparent 70%),#05080c;}
+  .yt-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .yt-btn{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:transparent;color:#fff;font:800 18px/1.2 inherit;cursor:pointer;}
+  .yt-btn .pl{width:84px;height:84px;border-radius:50%;background:#00a8e1;color:#04121f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(0,168,225,.28);}
+  .yt-btn:focus-visible{outline:3px solid #7cc4ff;outline-offset:-6px;}
+  .news a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;text-decoration:none;color:var(--ink);}
+  .news a b{display:block;font-size:17px;margin-bottom:3px;} .news a span{font-size:15px;color:var(--ink-dim);}
+  .news a:hover{border-color:var(--key-light);}
+"""
+_news = [
+ ('Fox Business', 'Trump signs executive order rebranding AI as ‘Super Intelligence’ as tech titans ink separate SI accord', 'https://www.foxbusiness.com/politics/trump-signs-executive-order-rebranding-ai-super-intelligence-tech-titans-ink-separate-accord'),
+ ('TechSpot', 'Trump unveils voluntary AI safety pact, backs more data centers, and officially renames AI “Super Intelligence”', 'https://www.techspot.com/news/114041-trump-unveils-voluntary-ai-safety-pact-backs-more.html'),
+ ('The Hill', 'Trump seeks to rename artificial intelligence as ‘super intelligence’ in UN speech', 'https://thehill.com/homenews/administration/6104142-trump-renames-ai-super-intelligence/'),
+ ('Military Times (Nov. 18, 2026)', 'What AI’s rebrand to ‘super intelligence’ means for the Pentagon', 'https://www.militarytimes.com/news/pentagon-congress/2026/11/18/what-ais-rebrand-to-super-intelligence-means-for-the-pentagon/'),
+ ('Cybernews', '“Super intelligence” fan Elon Musk promises to rename SpaceXAI', 'https://cybernews.com/news/musk-spacexai-rename-spacexsi/'),
+]
+_news_html = ''.join('<a href="%s" target="_blank" rel="noopener"><b>%s</b><span>%s &middot; opens the original article in a new tab</span></a>' % (u, esc(t), esc(o)) for o, t, u in _news)
+G19['body'] = """<article class="wrap guide">
+""" + crumbs_html([('Home','../index.html'),('Guides','index.html'),('See it for yourself','')]) + """
+<h1>""" + esc(G19['h1']) + """</h1>
+<p class="byline">Key Technologies &middot; Published December 2, 2026</p>
+<div class="tldr"><b>The short version:</b> in late September 2026 a U.S. executive order told federal agencies to say <b>Super Intelligence (SI)</b> instead of <b>AI</b> in their official communications. You do not have to take our word for it. Below are news reports, the official sources and a video, so you can check it yourself. Our <a href="ai-and-si-same-thing-new-name.html">short explanation of the name change</a> says what it does and does not mean.</div>
+
+<h2>Read the reporting</h2>
+<p>These are news reports we found about the executive order and the reaction to it. We link to them so you can read the originals. The reports do not all agree on every detail, so read more than one.</p>
+<div class="news">""" + _news_html + """</div>
+
+<h2>Check the official sources</h2>
+<ul>
+<li><a href="https://www.whitehouse.gov/presidential-actions/" target="_blank" rel="noopener">White House: presidential actions</a>, where executive orders are posted.</li>
+<li><a href="https://www.federalregister.gov/" target="_blank" rel="noopener">The Federal Register</a>, the government&rsquo;s daily record of executive orders and rules.</li>
+</ul>
+
+<h2>Watch for yourself</h2>
+<p>This is a video on YouTube that Shane chose. It is not made by Key Technologies, and we do not control or fact-check everything said in it.</p>
+<div class="yt" data-embed="https://www.youtube-nocookie.com/embed/qdIaS7431Fg?autoplay=1&amp;rel=0">
+<div class="yt-box"><button type="button" class="yt-btn" aria-label="Play the video from YouTube"><span class="pl"><svg viewBox="0 0 24 24" width="42" height="42" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span>Play the video</span></button></div>
+<p class="micro">Plays in YouTube&rsquo;s privacy-friendly player. Nothing is requested from YouTube until you press play. <a href="https://youtu.be/qdIaS7431Fg" target="_blank" rel="noopener">Watch it on YouTube</a> instead.</p>
+</div>
+<script>(function(){var b=document.querySelector('.yt-btn'),w=document.querySelector('.yt');if(!b||!w)return;b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=w.getAttribute('data-embed');f.title='Video on YouTube';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';var box=w.querySelector('.yt-box');box.innerHTML='';box.appendChild(f);f.focus();});})();</script>
+
+<h2>What this means for you</h2>
+<p>Nothing about your business has to change. SI is the new name for the same AI tools, and either word means the same thing. What matters is what a tool does for you, who checks its work and where your information goes. If you want to see what that looks like, <a href="../index.html#services">try a live demo of any service</a>, with clearly labeled fictional data.</p>
+
+""" + faq_html(G19['faq']) + """
+
+<div class="guide-cta"><h2>Questions about AI or SI for your business?</h2>
+<p>Tell us what you are trying to do. The first call is free, and we will say honestly what would help and what would not.</p>
+<div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="ai-and-si-same-thing-new-name.html">The short explanation</a></div></div>
+""" + more([('AI and SI are the same thing: it is a name change','What changed, what has not, and what to know when you read either name.','ai-and-si-same-thing-new-name.html'),('What is AI/SI? A plain-English guide for business owners','What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.','what-is-ai-si.html')]) + """
+</article>"""
+GUIDES['G19'] = G19
 
 
 def build():

@@ -20,6 +20,9 @@ CSP = ("default-src 'self'; "
 def tag_for(page_text):
     # only pages that really embed an Instagram video may frame Instagram; every other page keeps the tight rule
     csp = CSP.replace("frame-src 'self' https://www.google.com;", "frame-src 'self' https://www.google.com https://www.instagram.com;") if 'src="https://www.instagram.com/' in page_text else CSP
+    # only the page that really embeds the chosen YouTube video (privacy-friendly player, loaded after a click) may frame it
+    if 'youtube-nocookie.com/embed/' in page_text:
+        csp = csp.replace("frame-src 'self' https://www.google.com", "frame-src 'self' https://www.google.com https://www.youtube-nocookie.com", 1)
     return ('<!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="%s"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->' % csp)
 n = 0
 for d, _, fs in os.walk(ROOT):
