@@ -201,6 +201,8 @@ def page(i, s):
 <div class="two-columns" style="margin-top:22px"><div class="panel"><h3>What you get</h3><ul style="margin:10px 0 0;padding-left:18px">%s</ul></div>
 <div class="panel"><h3>About this demo</h3><p>%s A real project starts with your own information and a review of what is safe to automate.</p><div class="action-row">%s%s</div></div></div>
 %s</section>''' % (hosted_hero(slug, label, title, tag) or ('<div class="hero"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1><p>%s</p></div>' % (label, esc(title), esc(tag))), tryit, ('<div data-rr-where style="margin-top:26px"></div><script src="../rr-map.js"></script>' if num == 'P' else ''), video_block(slug), ''.join('<li>%s</li>' % esc(b) for b in bullets), about, cta, ghost, nav)
+    # a video-only page carries its own plain disclosure (the "What needs care" box and the About panel), so no separate banner there (Shane, 2026-12-02)
+    notice = '' if slug in HOSTED_VIDEOS else '''<div class="launch-banner" role="region" aria-label="Demo notice"><p><span class="launch-tag">Demo</span>Every business, person, message and number here is fictional. Nothing is sent, booked, charged or paid.</p></div>'''
     root = '../../'
     return '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
@@ -210,7 +212,7 @@ def page(i, s):
 <link rel="stylesheet" href="../site-base.css"><link rel="stylesheet" href="../kp.css"></head><body>
 %s
 %s
-<div class="launch-banner" role="region" aria-label="Demo notice"><p><span class="launch-tag">Demo</span>Every business, person, message and number here is fictional. Nothing is sent, booked, charged or paid.</p></div>
+%s
 <main id="main" class="wrap kp-main">
 %s
 %s
@@ -219,7 +221,7 @@ def page(i, s):
 <div id="toast" role="status" aria-live="polite"></div>
 %s
 <script src="../kp-sound.js" defer></script><script src="../kp-tour.js"></script><script src="../lead-send.js"></script><script src="../kp-followup.js"></script>%s
-</body></html>''' % (esc(title), esc(tag), '../../', '../../', fix(HEADER, root), fix(MENU, root), switch(), body, fix(FOOTER, root), BURGER, tail)
+</body></html>''' % (esc(title), esc(tag), '../../', '../../', fix(HEADER, root), fix(MENU, root), notice, switch(), body, fix(FOOTER, root), BURGER, tail)
 
 def esc(t):
     return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
