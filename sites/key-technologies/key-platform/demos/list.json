@@ -29,7 +29,7 @@
  {
   "slug": "ai-strategy",
   "num": "02",
-  "title": "AI/SI Strategy",
+  "title": "AI Strategy",
   "tag": "Find where AI pays off, and where it can not yet.",
   "cat": "AI Systems & Strategy",
   "thumb": "demos/thumbs/ai-strategy.jpg",
@@ -47,7 +47,7 @@
  {
   "slug": "ai-agents",
   "num": "04",
-  "title": "AI/SI Agents",
+  "title": "AI Agents",
   "tag": "Assistants that do defined tasks, with limits you set.",
   "cat": "AI Systems & Strategy",
   "thumb": "demos/thumbs/ai-agents.jpg",
@@ -110,7 +110,7 @@
  {
   "slug": "custom-ai-systems",
   "num": "11",
-  "title": "Custom AI/SI Systems",
+  "title": "Custom AI Systems",
   "tag": "Systems built around how your business operates.",
   "cat": "AI Systems & Strategy",
   "thumb": "demos/thumbs/custom-ai-systems.jpg",

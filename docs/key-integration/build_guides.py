@@ -26,7 +26,7 @@ def shell(title, desc, path, body, ld_graph, crumbs, css=''):
 <link rel="stylesheet" href="/fonts/lato.css">
 <link rel="stylesheet" href="../key-platform/site-base.css">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}og-image-4.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}og-image-5.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 <style>
   .guide{{max-width:760px;margin:0 auto;padding-top:34px;padding-bottom:64px;}}
@@ -153,7 +153,7 @@ def graph(title, desc, path, headline, faq, crumb_names, date=None):
     date = date or DATE
     url = BASE + path
     g = [{"@type": "Article", "headline": headline, "description": desc, "mainEntityOfPage": url, "url": url,
-          "datePublished": date, "dateModified": date, "image": BASE + "og-image-4.png",
+          "datePublished": date, "dateModified": date, "image": BASE + "og-image-5.png",
           "author": {"@type": "Organization", "name": "Key Technologies", "url": BASE},
           "publisher": {"@type": "Organization", "name": "Key Technologies", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "icon-512.png"}}},
          {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumb_names)]}]
@@ -245,7 +245,7 @@ G1['body'] = f'''<article class="wrap guide">
 <p class="note">Facts above were checked against the PHP project&rsquo;s release notes on November 3, 2026. Hosting status and recommendations change quickly, so confirm with your host.</p>
 
 {cta()}
-{more([('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+{more([('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
 </article>'''
 GUIDES['G1'] = G1
 
@@ -321,7 +321,7 @@ G2['body'] = f'''<article class="wrap guide">
 <div class="guide-cta"><h2>Want a real quote for your business?</h2>
 <p>Try the demo first, then book a free call. We will ask about your calls and tell you honestly if an AI receptionist is worth it for you.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/voice/">Try the receptionist demo</a></div></div>
-{more([('PHP2Shell: what small-business website owners should do now','Two critical PHP flaws were patched on October 21, 2026. A 10-minute checklist.','php2shell-small-business-websites.html'),('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+{more([('PHP2Shell: what small-business website owners should do now','Two critical PHP flaws were patched on October 21, 2026. A 10-minute checklist.','php2shell-small-business-websites.html'),('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
 </article>'''
 RETIRED_GUIDES = ['ai-receptionist-cost']  # taken down at Shane's request (2026-11-05): anything to do with pricing
 
@@ -395,28 +395,28 @@ G3['body'] = f'''<article class="wrap guide">
 <div class="guide-cta"><h2>Want to talk about your restaurant?</h2>
 <p>Tell us where your time goes and we will say honestly whether AI can help and where to start. The first call is free.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/index.html#library">See all the demos</a></div></div>
-{more([('PHP2Shell: what small-business website owners should do now','Two critical PHP flaws were patched on October 21, 2026. A 10-minute checklist.','php2shell-small-business-websites.html'),('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+{more([('PHP2Shell: what small-business website owners should do now','Two critical PHP flaws were patched on October 21, 2026. A 10-minute checklist.','php2shell-small-business-websites.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
 </article>'''
 GUIDES['G3'] = G3
 
-# ================= Guide 4: What is AI/SI? =================
+# ================= Guide 4: What is AI? =================
 G4 = dict(slug='what-is-ai-si', date='2026-11-05',
-  title='What Is AI/SI? Plain-English Guide | KeyTechnologies.si',
-  desc='AI/SI explained without hype: what AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real from hype.',
-  h1='What is AI/SI? A plain-English guide for business owners',
+  title='What Is AI? Plain-English Guide | KeyTechnologies.si',
+  desc='AI explained without hype: what AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real from hype.',
+  h1='What is AI? A plain-English guide for business owners',
   short='What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.')
 G4['faq'] = [
- ('What does AI/SI stand for?', 'AI/SI stands for Artificial Intelligence / Super Intelligence. Key Technologies uses it as its name for putting the most advanced AI available to work as a practical business tool. It is not a claim that anyone has built superintelligence.'),
- ('Is AI/SI the same as AGI?', 'No. AGI usually means an AI as capable as a person across most tasks. Superintelligence means beyond the best humans. Neither is a product you can buy today, and Key Technologies does not claim to sell either one.'),
- ('Is Key Technologies building superintelligent AI?', 'No. We build practical systems for businesses (phone answering, content, CRM, automation) using the strongest AI/SI tool available, with a person approving anything important.'),
+ ('What does AI stand for?', 'AI stands for Artificial Intelligence. Key Technologies puts the most advanced AI available to work as a practical business tool. It is not a claim that anyone has built superintelligence.'),
+ ('Is AI the same as AGI?', 'No. AGI usually means an AI as capable as a person across most tasks. Superintelligence means beyond the best humans. Neither is a product you can buy today, and Key Technologies does not claim to sell either one.'),
+ ('Is Key Technologies building superintelligent AI?', 'No. We build practical systems for businesses (phone answering, content, CRM, automation) using the strongest AI tool available, with a person approving anything important.'),
  ('Can AI make mistakes?', 'Yes. AI can write a confident answer that is wrong, so anything that goes to a customer, touches money, or involves legal or medical matters should be checked by a person. Good systems are built with that in mind.'),
  ('Do I need to know how to use AI?', 'No. Start from the problem (missed calls, slow follow-up, repetitive work), not the tool. A free conversation is enough to find out whether AI helps and where.'),
  ('Where should a small business start?', 'Pick one repetitive job that costs you time or customers, try a small version, and measure the result before doing more. Our free Website Audit and a free call are two easy first steps.')]
 G4['body'] = f"""<article class="wrap guide">
-{crumbs_html([('Home','../index.html'),('Guides','index.html'),('What is AI/SI?','')])}
+{crumbs_html([('Home','../index.html'),('Guides','index.html'),('What is AI?','')])}
 <h1>{esc(G4['h1'])}</h1>
 <p class="byline">Key Technologies &middot; Published November 5, 2026</p>
-<div class="tldr"><b>Short answer:</b> <b>AI/SI</b> stands for <b>Artificial Intelligence / Super Intelligence</b>. It is how Key Technologies describes putting the most advanced AI available to work as a <b>practical business tool</b>. It is <b>not</b> a claim that superintelligent AI exists today. This guide explains the terms in plain language, what AI can and cannot do for a small business right now, and how to tell real help from hype.</div>
+<div class="tldr"><b>Short answer:</b> <b>AI</b> stands for <b>Artificial Intelligence</b>. It is how Key Technologies describes putting the most advanced AI available to work as a <b>practical business tool</b>. It is <b>not</b> a claim that superintelligent AI exists today. This guide explains the terms in plain language, what AI can and cannot do for a small business right now, and how to tell real help from hype.</div>
 
 <h2>What &ldquo;AI&rdquo; means</h2>
 <p>Artificial intelligence, or AI, is software that can do tasks that normally need human judgment: writing and summarizing text, answering questions, sorting messages, spotting patterns, understanding speech. The tools in the news today, such as chatbots and voice assistants, are AI.</p>
@@ -424,8 +424,8 @@ G4['body'] = f"""<article class="wrap guide">
 <h2>What &ldquo;superintelligence&rdquo; means</h2>
 <p>In research, <b>superintelligence</b> is a hypothetical AI that is better than the best humans at almost every thinking task. It is a topic of serious debate, and it does <b>not</b> exist today. Related words you may see: <b>AGI</b> (artificial general intelligence), usually meaning an AI as capable as a person across most tasks. Be wary of anyone who says they are selling either one.</p>
 
-<h2>Why we write &ldquo;AI/SI&rdquo;</h2>
-<p>At Key Technologies the two letters work as a pair. The <b>AI</b> side is the strategy and automation we build around how your business actually works. The <b>SI</b> side is the tool itself: the most advanced, frontier-level AI we put to work for you, backed by real security and infrastructure basics so the result holds up and is not just a demo that looks good once. It is also built into our own address, keytechnologies.si.</p>
+<h2>Why we write &ldquo;AI&rdquo;</h2>
+<p>At Key Technologies we put the most advanced AI available to work for you as a practical business tool, backed by real security and infrastructure basics so the result holds up and is not just a demo that looks good once.</p>
 
 <h2>What it looks like in a small business</h2>
 <ul>
@@ -461,7 +461,7 @@ G4['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Curious what AI could do for your business?</h2>
 <p>Book a free call and we will talk it through, or run the Free Website Audit to see where your site stands.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../index.html#audit">Run the Free Website Audit</a></div></div>
-{more([('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html'),('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+{more([('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html'),('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
 </article>"""
 GUIDES['G4'] = G4
 
@@ -518,19 +518,19 @@ G5['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Want to talk it through?</h2>
 <p>Book a free call and bring your questions, including these ten.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/">Try the demos</a></div></div>
-{more([('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html')])}
+{more([('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html')])}
 </article>"""
 GUIDES['G5'] = G5
 
 # ================= Guide 6: AI glossary =================
 G6 = dict(slug='ai-terms-plain-english', date='2026-11-06',
   title='AI Terms in Plain English: A Glossary | KeyTechnologies.si',
-  desc='A plain-English glossary of AI terms for business owners: AI, AI/SI, LLM, AI agent, automation, CRM, hallucination, prompt and more.',
+  desc='A plain-English glossary of AI terms for business owners: AI, AI, LLM, AI agent, automation, CRM, hallucination, prompt and more.',
   h1='AI terms in plain English: a glossary for business owners',
   short='Short, jargon-free definitions of the AI words business owners hear most, with a note on what each means for you.')
 TERMS = [
  ('AI (artificial intelligence)', 'Software that can do tasks that normally need human judgment, such as writing, summarizing, answering questions, sorting messages or understanding speech.'),
- ('AI/SI', 'Artificial Intelligence / Super Intelligence. Key Technologies uses it as its name for putting the most advanced AI available to work as a practical business tool. It is not a claim that superintelligence exists. See <a href="what-is-ai-si.html">What is AI/SI?</a>'),
+ ('AI', 'Artificial Intelligence. Key Technologies puts the most advanced AI available to work as a practical business tool. It is not a claim that superintelligence exists. See <a href="what-is-ai-si.html">What is AI?</a>'),
  ('Superintelligence', 'A hypothetical AI that is better than the best humans at almost every thinking task. It does not exist today.'),
  ('AGI (artificial general intelligence)', 'A hypothetical AI as capable as a person across most tasks. It is a research goal, not a product you can buy today.'),
  ('LLM (large language model)', 'The kind of AI behind many chatbots. It is trained on large amounts of text and predicts useful words, which is why it can write, summarize and answer questions. It can also be wrong.'),
@@ -562,7 +562,7 @@ G6['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Have a question about an AI term or tool?</h2>
 <p>Book a free call and ask. We will tell you honestly what we know.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../index.html#audit">Run the Free Website Audit</a></div></div>
-{more([('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+{more([('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
 </article>"""
 GUIDES['G6'] = G6
 
@@ -744,7 +744,7 @@ G9['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Want to talk it through?</h2>
 <p>Book a free call. Tell us the three questions you ask most about your business and we will tell you honestly what a dashboard for it could look like.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/demos/business-dashboards.html">Try the dashboard demo</a></div></div>
-{more([('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html')])}
+{more([('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html')])}
 </article>"""
 GUIDES['G9'] = G9
 
@@ -755,7 +755,7 @@ G10 = dict(slug='how-we-work', date='2026-11-06',
   h1='How Key Technologies works with a business, step by step',
   short='What happens from the first free call to a working system, and how you stay in control at every step.')
 G10['faq'] = [
- ('Is the first call really free?', 'Yes. The first call is a free, no-obligation conversation about your business and where AI/SI could help. If it is not a fit, we will say so.'),
+ ('Is the first call really free?', 'Yes. The first call is a free, no-obligation conversation about your business and where AI could help. If it is not a fit, we will say so.'),
  ('Do I have to change the software I already use?', 'Not necessarily. We look at what you already use first. Some tools can be connected, some are better left alone, and occasionally replacing one is the better fit. That is worked out with you, not assumed.'),
  ('Who owns my accounts and customer information?', 'You do. Your accounts, customer lists and systems stay in your name. Key Technologies does not host or own them. Doing the work does mean trusting us with real access, the same as hiring any contractor, so we limit access to what a job needs.'),
  ('Will AI act on its own without my approval?', 'Only as much as you allow. Each assistant runs inside permission levels you set: read-only, approval required, or fully on its own. Anything sensitive can wait for a person.'),
@@ -769,7 +769,7 @@ G10['body'] = f"""<article class="wrap guide">
 <h2>The steps</h2>
 <ol>
 <li><b>A free call.</b> Thirty minutes about your business: what takes time, where customers or leads slip through, and what you already use. No obligation.</li>
-<li><b>A plain-language look at where AI/SI helps and where it does not.</b> Some jobs are a good fit, some should start as a small trial, and some should stay with a person. You get an honest answer, including &ldquo;not yet.&rdquo;</li>
+<li><b>A plain-language look at where AI helps and where it does not.</b> Some jobs are a good fit, some should start as a small trial, and some should stay with a person. You get an honest answer, including &ldquo;not yet.&rdquo;</li>
 <li><b>One small piece first.</b> Common starting points are answering missed calls and texts, following up with new inquiries, replies to reviews, or a dashboard for the numbers you check every day.</li>
 <li><b>Built around your business.</b> We work from how you actually operate, using the systems you already have where that makes sense, instead of fitting you to a generic template.</li>
 <li><b>Permission levels you set.</b> Each assistant is read-only, needs your approval, or runs on its own. You decide how much freedom it gets, and anything sensitive can wait for a person.</li>
@@ -788,12 +788,12 @@ G10['body'] = f"""<article class="wrap guide">
 </ul>
 
 <h2>See it first</h2>
-<p>Every service has a live demo with made-up data, so you can see how it behaves before you talk to anyone. Start with the <a href="../key-platform/index.html">demo library</a>, or read our plain-English guides on <a href="what-is-ai-si.html">what AI/SI is</a> and <a href="choose-an-ai-consultant.html">how to choose an AI consultant</a>.</p>
+<p>Every service has a live demo with made-up data, so you can see how it behaves before you talk to anyone. Start with the <a href="../key-platform/index.html">demo library</a>, or read our plain-English guides on <a href="what-is-ai-si.html">what AI is</a> and <a href="choose-an-ai-consultant.html">how to choose an AI consultant</a>.</p>
 
 {faq_html(G10['faq'])}
 
 <div class="guide-cta"><h2>Want to talk it through?</h2>
-<p>Book a free call. Tell us what takes the most time in your week and we will tell you honestly where AI/SI helps.</p>
+<p>Book a free call. Tell us what takes the most time in your week and we will tell you honestly where AI helps.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/index.html">Try the demos</a></div></div>
 {more([('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html'),('What a business dashboard should show (and what to leave off)','A plain guide to what belongs on a small-business dashboard, with examples.','business-dashboard-what-to-track.html')])}
 </article>"""
@@ -918,20 +918,20 @@ GUIDES['G12'] = G12
 # ================= Guide 13: frequently asked questions =================
 G13 = dict(slug='frequently-asked-questions', date='2026-11-07',
   title='Frequently Asked Questions | KeyTechnologies.si',
-  desc='Plain answers to common questions about Key Technologies: the free call, what AI/SI means, who owns your accounts, permission levels, demos and Key Rewards.',
+  desc='Plain answers to common questions about Key Technologies: the free call, what AI means, who owns your accounts, permission levels, demos and Key Rewards.',
   h1='Frequently asked questions about Key Technologies',
-  short='Plain answers about the free call, what AI/SI means, who owns your accounts, permission levels, the demos and Key Rewards.')
+  short='Plain answers about the free call, what AI means, who owns your accounts, permission levels, the demos and Key Rewards.')
 G13['faq'] = [
- ('What does AI/SI (Super Intelligence) mean?', '<strong>AI/SI stands for Artificial Intelligence / Super Intelligence.</strong> AI is artificial intelligence, software that can read, write, summarize and answer. <strong>SI is Super Intelligence</strong>, a word for AI that would be far more capable than any person, and the direction the most advanced AI is heading. Today, nearly all useful business tools are AI, and we put the most advanced AI available to work for you. Our plain-English guide, What is AI/SI, goes into more detail.'),
- ('What does Key Technologies do?', 'We help small businesses use AI/SI for the work that takes time: answering missed calls and texts, following up with new inquiries, replying to reviews, dashboards for the numbers you check every day, and guest rewards systems for restaurants. We start with one small, useful piece and add more once it works.'),
- ('Is the first call really free?', 'Yes. The first call is a free, 30-minute, no-obligation conversation about your business and where AI/SI could help. If it is not a fit, we will say so.'),
+ ('What does AI mean?', '<strong>AI stands for Artificial Intelligence.</strong> AI is artificial intelligence, software that can read, write, summarize and answer. Today, nearly all useful business tools are AI, and we put the most advanced AI available to work for you. Our plain-English guide, What is AI, goes into more detail.'),
+ ('What does Key Technologies do?', 'We help small businesses use AI for the work that takes time: answering missed calls and texts, following up with new inquiries, replying to reviews, dashboards for the numbers you check every day, and guest rewards systems for restaurants. We start with one small, useful piece and add more once it works.'),
+ ('Is the first call really free?', 'Yes. The first call is a free, 30-minute, no-obligation conversation about your business and where AI could help. If it is not a fit, we will say so.'),
  ('Do I have to replace the software I already use?', 'Not necessarily. We look at what you already use first. Some tools can be connected, some are better left alone, and occasionally replacing one is the better fit. That is worked out with you, not assumed.'),
  ('Who owns my accounts and customer information?', 'You do. Your accounts, customer lists and systems stay in your name, and Key Technologies does not host or own them. Doing the work does mean trusting us with real access, the same as hiring any contractor, so access is limited to what each job needs.'),
  ('Will AI act on its own without my approval?', 'Only as much as you allow. Each assistant runs inside permission levels you set: read-only, approval required, or fully on its own. Anything sensitive can wait for a person.'),
  ('Are the demos real?', 'The demos are working examples with made-up data, so you can see how each service behaves before you talk to anyone. They never use real customer information. You can find them in the demo library.'),
  ('Do you work with restaurants, law offices and medical offices?', 'Yes. We have pages and guides for restaurants, law firms, medical and dental offices and specialists. General information on those pages is not legal or medical advice, and rules differ by place, so check with your own attorney or compliance advisor.'),
  ('What is Key Rewards?', 'Key Rewards is a rewards system we are building: guests check in at an event or restaurant night, staff approve who was really there, and a pool of rewards is shared equally. Rewards have no cash value, cannot be sold or exchanged for cash, and do not expire. The version on this site is a demo with made-up data, and the terms are reviewed by an attorney before anything goes live.'),
- ('How do I get started?', 'Book the free call and tell us what takes the most time in your week. We will tell you honestly where AI/SI helps and where it does not.')]
+ ('How do I get started?', 'Book the free call and tell us what takes the most time in your week. We will tell you honestly where AI helps and where it does not.')]
 G13['body'] = f"""<article class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','index.html'),('Frequently asked questions','')])}
 <h1>{esc(G13['h1'])}</h1>
@@ -941,7 +941,7 @@ G13['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Have a question that is not here?</h2>
 <p>Book a free call and ask. We will tell you honestly what we know.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/index.html">Try the demos</a></div></div>
-{more([('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How Key Technologies works with a business, step by step','From the free call to a working system, and how you stay in control.','how-we-work.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+{more([('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How Key Technologies works with a business, step by step','From the free call to a working system, and how you stay in control.','how-we-work.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
 </article>"""
 GUIDES['G13'] = G13
 
@@ -1001,7 +1001,7 @@ G14['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Thinking about an app?</h2>
 <p>Tell us what it should do and who will use it. The first call is free, and we will say honestly whether an app, a website or a smaller first step fits.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../mobile-apps.html">Mobile app development</a></div></div>
-{more([('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+{more([('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
 </article>"""
 GUIDES['G14'] = G14
 
@@ -1052,7 +1052,7 @@ G15['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Want a straight look at where you stand?</h2>
 <p>Book a free call and tell us what you use today. The first call is free, with no obligation.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/demos/cybersecurity.html">Try the security demo</a></div></div>
-{more([('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+{more([('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
 </article>"""
 GUIDES['G15'] = G15
 
@@ -1362,7 +1362,7 @@ document.addEventListener("play",function(e){{if(e.target&&e.target.matches&&e.t
 <div class="guide-cta"><h2>Not sure what you are running?</h2>
 <p>Book a free call and tell us what your business depends on. We will say honestly where to start. The first call is free, with no obligation.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/demos/cybersecurity.html">Try the security demo</a></div></div>
-{more([('White hat, gray hat, black hat hackers explained','How attackers and defenders use the same AI tool, and what to ask before you let anyone test your security.','white-hat-gray-hat-black-hat-explained.html'),('What is AI/SI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html')])}
+{more([('White hat, gray hat, black hat hackers explained','How attackers and defenders use the same AI tool, and what to ask before you let anyone test your security.','white-hat-gray-hat-black-hat-explained.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html')])}
 </article>"""
 GUIDES['G17'] = G17
 
@@ -1432,11 +1432,8 @@ G18['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Questions about AI or SI for your business?</h2>
 <p>Tell us what you are trying to do. The first call is free, and we will say honestly what would help and what would not.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../index.html#services">See the services</a></div></div>
-{more([('What is AI/SI? A plain-English guide for business owners','What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.','what-is-ai-si.html'),('AI terms in plain English: a glossary for business owners','Short, jargon-free definitions of the AI words business owners hear most.','ai-terms-plain-english.html')])}
+{more([('What is AI? A plain-English guide for business owners','What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.','what-is-ai-si.html'),('AI terms in plain English: a glossary for business owners','Short, jargon-free definitions of the AI words business owners hear most.','ai-terms-plain-english.html')])}
 </article>"""
-GUIDES['G18'] = G18
-
-
 # ================= Guide 19: see it for yourself (news links + one embedded video that loads only after a click) =================
 G19 = dict(slug='ai-is-now-si-see-it-yourself', date='2026-12-02',
   title='AI Is Now SI: See It for Yourself | KeyTechnologies.si',
@@ -1503,11 +1500,8 @@ G19['body'] = """<article class="wrap guide">
 <div class="guide-cta"><h2>Questions about AI or SI for your business?</h2>
 <p>Tell us what you are trying to do. The first call is free, and we will say honestly what would help and what would not.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="ai-and-si-same-thing-new-name.html">The short explanation</a></div></div>
-""" + more([('AI and SI are the same thing: it is a name change','What changed, what has not, and what to know when you read either name.','ai-and-si-same-thing-new-name.html'),('What is AI/SI? A plain-English guide for business owners','What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.','what-is-ai-si.html')]) + """
+""" + more([('AI and SI are the same thing: it is a name change','What changed, what has not, and what to know when you read either name.','ai-and-si-same-thing-new-name.html'),('What is AI? A plain-English guide for business owners','What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.','what-is-ai-si.html')]) + """
 </article>"""
-GUIDES['G19'] = G19
-
-
 def build():
     os.makedirs(SITE + 'guides', exist_ok=True)
     for g in GUIDES.values():
@@ -1526,7 +1520,7 @@ def build():
     # hub
     cards = ''.join(f'<a href="{g["slug"]}.html"><b>{esc(g["h1"][0].upper() + g["h1"][1:])}</b><span>{esc(g["short"])}</span></a>' for g in GUIDES.values())
     hub_title = 'Guides on AI and Website Security | KeyTechnologies.si'
-    hub_desc = 'Short, practical guides: what AI/SI means, choosing an AI consultant, iPhone and Android apps, AI for law, medical offices and restaurants, and PHP2Shell.'
+    hub_desc = 'Short, practical guides: what AI means, choosing an AI consultant, iPhone and Android apps, AI for law, medical offices and restaurants, and PHP2Shell.'
     body = f'''<section class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','')])}
 <h1>Guides</h1>

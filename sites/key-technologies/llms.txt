@@ -1,8 +1,8 @@
 # KeyTechnologies.si
 
-> Key Technologies is an AI Solutions company (AI/SI) run by Shane Christensen, who has more than 42 years of hands-on experience with computers and software, with a background in security, networking and databases. It helps small and mid-sized businesses use AI in practical, safe ways: strategy, automation, AI agents, phone and email assistants, custom software, security and training. Serving Manhattan Beach and Los Angeles, CA and Las Vegas, NV, and working remotely.
+> Key Technologies is an AI Solutions company (AI) run by Shane Christensen, who has more than 42 years of hands-on experience with computers and software, with a background in security, networking and databases. It helps small and mid-sized businesses use AI in practical, safe ways: strategy, automation, AI agents, phone and email assistants, custom software, security and training. Serving Manhattan Beach and Los Angeles, CA and Las Vegas, NV, and working remotely.
 
-Key Technologies works worldwide and can communicate in any language using AI/SI, in writing and by voice. Key Technologies does not guarantee results. Interactive demos on this site use made-up data, are not connected to any real system and do not send, book or charge anything.
+Key Technologies works worldwide and can communicate in any language using AI, in writing and by voice. Key Technologies does not guarantee results. Interactive demos on this site use made-up data, are not connected to any real system and do not send, book or charge anything.
 
 ## Start here
 - [Home: services and free website audit](https://keytechnologies.si/): all 32 services, FAQ and contact
@@ -52,7 +52,7 @@ Key Technologies works worldwide and can communicate in any language using AI/SI
 ## Guides
 - [PHP2Shell: what small-business website owners should do now](https://keytechnologies.si/guides/php2shell-small-business-websites.html): What the October 2026 PHP security flaws mean for a WordPress or PHP website, and a 10-minute checklist.
 - [AI for restaurants: 6 practical ways to save time](https://keytechnologies.si/guides/ai-for-restaurants.html): Six practical uses of AI in a restaurant, what it should and should not do, and a demo of each.
-- [What is AI/SI? A plain-English guide for business owners](https://keytechnologies.si/guides/what-is-ai-si.html): What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.
+- [What is AI? A plain-English guide for business owners](https://keytechnologies.si/guides/what-is-ai-si.html): What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.
 - [How to choose an AI consultant: 10 questions to ask](https://keytechnologies.si/guides/choose-an-ai-consultant.html): A plain checklist for small-business owners: ten questions to ask, what good answers sound like, and the warning signs.
 - [AI terms in plain English: a glossary for business owners](https://keytechnologies.si/guides/ai-terms-plain-english.html): Short, jargon-free definitions of the AI words business owners hear most, with a note on what each means for you.
 - [AI for law firms: where it helps and what a person must still approve](https://keytechnologies.si/guides/ai-for-law-firms.html): Where AI helps a law office, what a lawyer must still approve, and the confidentiality questions to ask before using it.
@@ -61,13 +61,11 @@ Key Technologies works worldwide and can communicate in any language using AI/SI
 - [How Key Technologies works with a business, step by step](https://keytechnologies.si/guides/how-we-work.html): What happens from the first free call to a working system, and how you stay in control at every step.
 - [AI phone answering for dental and law offices: what it should and should not do](https://keytechnologies.si/guides/ai-phone-answering-dental-law.html): How AI phone answering works for a dental or law office, what it should hand to a person, and what to check before turning it on.
 - [How a key rewards program works, and what to check before you start](https://keytechnologies.si/guides/restaurant-rewards-program.html): A plain guide to key rewards: how they work, who pays, what expiry dates mean, and the questions to settle first.
-- [Frequently asked questions about Key Technologies](https://keytechnologies.si/guides/frequently-asked-questions.html): Plain answers about the free call, what AI/SI means, who owns your accounts, permission levels, the demos and Key Rewards.
+- [Frequently asked questions about Key Technologies](https://keytechnologies.si/guides/frequently-asked-questions.html): Plain answers about the free call, what AI means, who owns your accounts, permission levels, the demos and Key Rewards.
 - [IPhone app, Android app, APK or web app? A plain guide to building a mobile app](https://keytechnologies.si/guides/iphone-android-apk-mobile-app-guide.html): What iPhone apps, Android apps, an APK file, cross-platform apps and installable web apps are, and how a business owner can choose.
 - [White hat, gray hat, black hat: what the terms mean, and why it matters for your business](https://keytechnologies.si/guides/white-hat-gray-hat-black-hat-explained.html): A plain guide to white hat, gray hat and black hat hackers, how attackers and defenders now use the same AI tool, and what to ask before anyone tests your security.
 - [Installable app or app store app? What a home-screen app can and cannot do](https://keytechnologies.si/guides/installable-app-vs-app-store-app.html): A plain guide to home-screen apps that install from the browser, how they differ from app-store apps, and how to choose.
 - [Patches are now a map for hackers: what four security headlines mean for a small business](https://keytechnologies.si/guides/ai-and-patching-why-fast-updates-matter.html): A video about faster bug disclosure, AI-built exploits and poisoned packages, fact-checked against the reports, with three questions and practical steps.
-- [AI and SI are the same thing: it is a name change](https://keytechnologies.si/guides/ai-and-si-same-thing-new-name.html): A short, plain explanation: the U.S. federal government has officially adopted SI (Super Intelligence) as its name for AI. Same thing, new name, like Twitter and X.
-- [See it for yourself: AI is now SI](https://keytechnologies.si/guides/ai-is-now-si-see-it-yourself.html): The official sources for the U.S. government's switch from AI to Super Intelligence (SI), news coverage and a video, so you can check it yourself.
 
 ## Key Rewards (Las Vegas Restaurants)
 - [Key Rewards](https://keytechnologies.si/rewards.html): a rewards program for dining at participating Las Vegas restaurants. Rewards are used for free offers at participating restaurants; each reward is worth $1 in credit toward an offer and cannot be exchanged for cash.

@@ -20,7 +20,7 @@ sub('<meta property="og:title" content="AI and Intake CRM for Law Firms | KeyTec
 sub('content="Stop losing retainers to a slow intake process. Custom intake CRM and automation built around how your firm actually works."',
     'content="Custom websites built by a developer with 42+ years of computer and software experience: fast, secure, easy to find, with lead capture built in."')
 s = s.replace('https://keytechnologies.si/law.html', 'https://keytechnologies.si/website-development.html')
-sub('</svg>AI/SI for Law Firms</p>', '</svg>Website Development</p>')
+sub('</svg>AI for Law Firms</p>', '</svg>Website Development</p>')
 sub('</svg>The Firm Problem</span>', '</svg>Why It Matters</span>')
 sub('Stop losing retainers to <span class="accent">slow intake.</span>', 'Websites built <span class="accent">around your business.</span>')
 sub('''Key Technologies builds custom intake CRM, document automation and phone/text answering

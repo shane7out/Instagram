@@ -21,7 +21,7 @@ sub('<meta property="og:title" content="AI and Intake CRM for Law Firms | KeyTec
 sub('content="Stop losing retainers to a slow intake process. Custom intake CRM and automation built around how your firm actually works."',
     'content="Custom apps for iPhone and Android, with an Android APK file you own, built by a team with 42+ years of computer and software experience."')
 s = s.replace('https://keytechnologies.si/law.html', 'https://keytechnologies.si/mobile-apps.html')
-sub('</svg>AI/SI for Law Firms</p>', '</svg>Mobile App Development</p>')
+sub('</svg>AI for Law Firms</p>', '</svg>Mobile App Development</p>')
 sub('</svg>The Firm Problem</span>', '</svg>Why an App</span>')
 sub('Stop losing retainers to <span class="accent">slow intake.</span>', 'Custom mobile apps for <span class="accent">iPhone and Android.</span>')
 sub('''Key Technologies builds custom intake CRM, document automation and phone/text answering

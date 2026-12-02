@@ -126,6 +126,10 @@ SWAPS = [
  ('Artificial Intelligence / Super Intelligence', 'Artificial Intelligence'),
  ('AI / SI', 'AI'), ('AI/SI', 'AI'),
 ]
+# --content-only (Shane, 2026-12-02: "remove everything about AI versus SI", staying on keytechnologies.si): only the SI wording is removed, the domain and the KeyTechnologies.si name are NOT touched.
+if '--content-only' in sys.argv:
+    SWAPS = [x for x in SWAPS if x[0] in ('Artificial Intelligence / Super Intelligence', 'AI / SI', 'AI/SI')]
+
 def swap(t):
     for a, b in SWAPS: t = t.replace(a, b)
     return t

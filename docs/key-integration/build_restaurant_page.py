@@ -29,7 +29,7 @@ sub('content="Stop losing retainers to a slow intake process. Custom intake CRM 
 s = s.replace('https://keytechnologies.si/law.html', 'https://keytechnologies.si/restaurants.html')
 
 # eyebrow labels
-sub('</svg>AI/SI for Law Firms</p>','</svg>AI/SI for Restaurants</p>')
+sub('</svg>AI for Law Firms</p>','</svg>AI for Restaurants</p>')
 sub('</svg>The Firm Problem</span>','</svg>The Missed-Call Problem</span>')
 
 # hero
@@ -41,8 +41,8 @@ sub('''Key Technologies builds custom intake CRM, document automation and phone/
     '''Key Technologies builds custom guest CRM, phone and text answering, review replies and social
           content for restaurants in Las Vegas and Southern California — so a call, a direct message or a review
           never sits unanswered while the dining room is full.''')
-sub('<span class="eyebrow">Free AI/SI Opportunity Review</span>\n        <h2>See what this looks like for your firm</h2>',
-    '<span class="eyebrow">Free AI/SI Opportunity Review</span>\n        <h2>See what this looks like for your restaurant</h2>')
+sub('<span class="eyebrow">Free AI Opportunity Review</span>\n        <h2>See what this looks like for your firm</h2>',
+    '<span class="eyebrow">Free AI Opportunity Review</span>\n        <h2>See what this looks like for your restaurant</h2>')
 
 # problem
 sub('<h2>The firm that calls back first usually signs the client.</h2>',
@@ -108,7 +108,7 @@ sub('<a class="btn btn-primary" href="#lead-short">Get My Free Opportunity Revie
 
 # JSON-LD
 i = s.index('<script type="application/ld+json">'); j = s.index('<script>\n(function(){')
-svc = {"@context":"https://schema.org","@type":"Service","name":"AI/SI Automation & Guest CRM for Restaurants",
+svc = {"@context":"https://schema.org","@type":"Service","name":"AI Automation & Guest CRM for Restaurants",
  "serviceType":"Restaurant CRM, phone and text answering, review and content automation",
  "provider":{"@type":"Organization","name":"Key Technologies","url":"https://keytechnologies.si/"},
  "areaServed":["Las Vegas, NV","Orange County, CA","Southern California","Worldwide"],

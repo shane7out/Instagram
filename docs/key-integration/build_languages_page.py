@@ -12,10 +12,10 @@ CHIPS = '<div class="lang-chips" aria-label="A few of the languages we can work 
 
 def build():
     c = dict(name='', file='languages.html', title='Work With Us in Your Language | KeyTechnologies.si',
-             desc='Key Technologies can communicate with you in virtually any language, in writing and by voice, using AI/SI. Tell us your language when you book.')
+             desc='Key Technologies can communicate with you in virtually any language, in writing and by voice, using AI. Tell us your language when you book.')
     body = ('<section class="wrap city-hero">\n  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Languages</span></nav>\n'
             '  <h1>Work with us in <span class="accent">your language</span></h1>\n'
-            '  <p class="lead">Using AI/SI, Key Technologies can communicate with you in virtually any language, in writing and by voice. '
+            '  <p class="lead">Using AI, Key Technologies can communicate with you in virtually any language, in writing and by voice. '
             'Your language is never a reason you can&rsquo;t get the help your business needs.</p>\n</section>\n'
             '<section class="wrap" id="languages">\n  ' + CHIPS + '\n'
             '  <div class="lang-points">\n'
@@ -23,7 +23,7 @@ def build():
             '    <div class="reveal"><b>By voice</b><span>Calls and meetings, and AI phone and text assistants that can answer your customers in theirs.</span></div>\n'
             '    <div class="reveal"><b>All the way through</b><span>From the first free call to ongoing support, you can work with us in the language you are most comfortable in.</span></div>\n'
             '  </div>\n'
-            '  <p class="lang-note">AI/SI translation is fast and strong for everyday business. For legal, medical or other documents where every word matters, we recommend also using a certified human translator.</p>\n'
+            '  <p class="lang-note">AI translation is fast and strong for everyday business. For legal, medical or other documents where every word matters, we recommend also using a certified human translator.</p>\n'
             '</section>\n'
             '<section class="city-cta" id="cityCta"><div class="wrap"><h2>Tell us your language when you book</h2>'
             '<p>The booking form has a language box. Pick yours and we will take it from there. The first call is free, with no obligation.</p>'

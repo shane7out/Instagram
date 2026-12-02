@@ -19,7 +19,7 @@ sub('<meta property="og:title" content="AI and Intake CRM for Law Firms | KeyTec
 sub('content="Stop losing retainers to a slow intake process. Custom intake CRM and automation built around how your firm actually works."',
     'content="Stop losing patients to missed calls and empty appointment slots. Custom systems and a practice dashboard built around how your clinic actually works."')
 s = s.replace('https://keytechnologies.si/law.html', 'https://keytechnologies.si/chiropractors-specialists.html')
-sub('</svg>AI/SI for Law Firms</p>', '</svg>AI/SI for Chiropractors &amp; Specialists</p>')
+sub('</svg>AI for Law Firms</p>', '</svg>AI for Chiropractors &amp; Specialists</p>')
 sub('</svg>The Firm Problem</span>', '</svg>The Empty-Slot Problem</span>')
 sub('Stop losing retainers to <span class="accent">slow intake.</span>',
     'Stop losing patients to <span class="accent">missed calls</span> and empty slots.')
@@ -46,7 +46,7 @@ cards = [
  ('Phone &amp; Text Answering', 'Never miss a call or text, including after hours. Hours, location and new-patient questions get answered right away; anything clinical or urgent is routed to a person.'),
  ('Appointment Reminders &amp; Rebooking', 'Confirmations, reminders and "time for your next visit" messages that go out on their own to patients who asked to hear from you, so fewer slots sit empty.'),
  ('Review &amp; Reputation Management', 'Monitor and answer Google reviews quickly, in your own voice, and flag anything negative before it sits unanswered.'),
- ('AI/SI Agents', 'An assistant that handles repetitive front-desk tasks, such as common questions and scheduling requests, inside permission levels you set, so you decide how much runs on its own.'),
+ ('AI Agents', 'An assistant that handles repetitive front-desk tasks, such as common questions and scheduling requests, inside permission levels you set, so you decide how much runs on its own.'),
 ]
 html = ''.join('      <article class="service-card">\n        <h3>%s</h3>\n        <p>%s</p>\n      </article>\n' % c for c in cards)
 i = s.index('<div class="service-grid">', s.index('<!-- ============ SERVICES'))
@@ -80,7 +80,7 @@ s = s[:i] + '\n' + fh + '  ' + s[j:]
 sub('<h2>See what this looks like for your firm</h2>\n      <p>Free, no obligation', '<h2>See what this looks like for your practice</h2>\n      <p>Free, no obligation')
 
 i = s.index('<script type="application/ld+json">'); j = s.index('<script>\n(function(){')
-svc = {"@context":"https://schema.org","@type":"Service","name":"AI/SI Automation, Patient CRM & Practice Dashboard for Chiropractors and Specialists",
+svc = {"@context":"https://schema.org","@type":"Service","name":"AI Automation, Patient CRM & Practice Dashboard for Chiropractors and Specialists",
  "serviceType":"Patient CRM, appointment reminders, phone and text answering and practice dashboards",
  "provider":{"@type":"Organization","name":"Key Technologies","url":"https://keytechnologies.si/"},
  "areaServed":["Manhattan Beach, CA","Las Vegas, NV","Worldwide"],

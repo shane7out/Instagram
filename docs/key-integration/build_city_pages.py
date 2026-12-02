@@ -26,7 +26,7 @@ SERVICE_CARDS = [  # (href, thumb, title, text)
 
 GUIDE_CARDS = [
  ('guides/ai-for-restaurants.html', 'AI for restaurants: 6 practical ways to save time', 'Phones, bookings, reviews, email and social posts, with a demo of each.'),
- ('guides/what-is-ai-si.html', 'What is AI/SI? A plain-English guide', 'What AI and superintelligence mean, and how to tell real help from hype.'),
+ ('guides/what-is-ai-si.html', 'What is AI? A plain-English guide', 'What AI and superintelligence mean, and how to tell real help from hype.'),
  ('guides/php2shell-small-business-websites.html', 'PHP2Shell: what small-business website owners should do now', 'Two critical PHP flaws were patched on October 21, 2026. A 10-minute checklist.'),
 ]
 
@@ -56,7 +56,7 @@ CITIES = {
        ('Do I need to be technical?', 'No. We explain everything in plain language, and a person on your team stays in charge of anything customer-facing.'),
        ('Which kinds of businesses do you work with in Las Vegas?', 'Restaurants and hospitality, medical and dental practices, law firms, real estate, e-commerce and other small and mid-sized businesses.'),
        ('What does it cost?', 'It depends on the work, so we do not publish a price list. The first call is free, and we give you a clear quote once we understand your business.'),
-       ('Can you work with me in my language?', 'Yes. Using AI/SI, Key Technologies can communicate in virtually any language, in writing and by voice, so you can work with us in the language you are most comfortable in. For legal or medical documents, we also recommend a certified human translator.'),
+       ('Can you work with me in my language?', 'Yes. Using AI, Key Technologies can communicate in virtually any language, in writing and by voice, so you can work with us in the language you are most comfortable in. For legal or medical documents, we also recommend a certified human translator.'),
        ('Can I try it before I talk to anyone?', 'Yes. Every service has a free demo with made-up data, so you can see how it behaves before you decide anything.')],
   cta_h='Ready to see where AI fits in your Las Vegas business?',
  ),
@@ -91,7 +91,7 @@ def ca_city(name, file, lead, area_phrase):
            ('Do I need to be technical?', 'No. We explain everything in plain language, and a person on your team stays in charge of anything customer-facing.'),
            ('Which kinds of businesses do you work with?', 'Restaurants and hospitality, medical and dental practices, law firms, real estate, e-commerce and other small and mid-sized businesses.'),
            ('What does it cost?', 'It depends on the work, so we do not publish a price list. The first call is free, and we give you a clear quote once we understand your business.'),
-           ('Can you work with me in my language?', 'Yes. Using AI/SI, Key Technologies can communicate in virtually any language, in writing and by voice, so you can work with us in the language you are most comfortable in. For legal or medical documents, we also recommend a certified human translator.'),
+           ('Can you work with me in my language?', 'Yes. Using AI, Key Technologies can communicate in virtually any language, in writing and by voice, so you can work with us in the language you are most comfortable in. For legal or medical documents, we also recommend a certified human translator.'),
        ('Can I try it before I talk to anyone?', 'Yes. Every service has a free demo with made-up data, so you can see how it behaves before you decide anything.')],
       cta_h='Ready to see where AI fits in your %s business?' % name)
 
@@ -109,7 +109,7 @@ def shell(c, body, ld_graph):
 <link rel="stylesheet" href="/fonts/lato.css">
 <link rel="stylesheet" href="key-platform/site-base.css"><link rel="stylesheet" href="key-platform/site-extra.css">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:title" content="{esc(c['title'])}"><meta property="og:description" content="{esc(c['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}og-image-4.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="{esc(c['title'])}"><meta property="og:description" content="{esc(c['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}og-image-5.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 <script>document.documentElement.classList.add("js");</script>
 <style>

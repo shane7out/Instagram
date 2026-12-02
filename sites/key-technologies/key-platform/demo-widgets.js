@@ -50,7 +50,7 @@ T.content=function(root){
  draw();
 };
 
-/* ---------- 02 AI/SI Strategy ---------- */
+/* ---------- 02 AI Strategy ---------- */
 T.fit=function(root){
  var tasks=[['Answering the same customer questions',6,'high','low'],['Writing quotes from a price list',5,'high','med'],['Scheduling and reminders',4,'high','low'],['Entering invoices by hand',4,'high','med'],['Weekly sales report',2,'high','low'],['Deciding which customers to extend credit',2,'low','high'],['Handling an upset customer in person',3,'low','high'],['Choosing next year\'s menu or product mix',2,'low','high']];
  var rows=tasks.map(function(t,i){return '<tr><td><label class="checkline" style="margin:0!important"><input type="checkbox" data-i="'+i+'" '+(i<5?'checked':'')+'><span>'+esc(t[0])+'</span></label></td><td><input type="number" min="0" max="40" value="'+t[1]+'" data-h="'+i+'" style="width:84px" aria-label="Hours per week for '+esc(t[0])+'"></td><td>'+esc(t[2])+'</td><td>'+esc(t[3])+'</td><td id="v'+i+'"></td></tr>'}).join('');
@@ -73,7 +73,7 @@ T.workflow=function(root){
   timer=setInterval(function(){if(i>=lines.length){clearInterval(timer);st.textContent=fail>=0?'Needs a person':'Finished';return}var d=document.createElement('div');d.className='rowstat';d.innerHTML='<span>'+esc(lines[i])+'</span>';box.appendChild(d);i++},420)}
 };
 
-/* ---------- 04 AI/SI Agents ---------- */
+/* ---------- 04 AI Agents ---------- */
 T.agent=function(root){
  var agents={quote:{name:'Quote preparer',can:['Read the price list','Draft a quote from a request','Fill the CRM with the draft'],cannot:['Send a quote without approval','Change prices','Offer discounts'],steps:['Read the request: "Need 3 offices cleaned weekly."','Looked up the price list and service area','Drafted a quote: $420 per month (example)'],gate:'Send this quote to the customer?'},
   confirm:{name:'Appointment confirmer',can:['Read tomorrow\'s calendar','Draft reminder texts','Log replies'],cannot:['Cancel appointments','Change times alone','Send anything unreviewed'],steps:['Found 6 appointments for tomorrow','Drafted 6 reminder messages','2 customers asked to reschedule - flagged for a person'],gate:'Send the 4 simple reminders?'},
@@ -153,7 +153,7 @@ T.permissions=function(root){
  on(root,'select','change',calc);on(root,'input','change',calc);calc();
 };
 
-/* ---------- 11 Custom AI/SI Systems ---------- */
+/* ---------- 11 Custom AI Systems ---------- */
 T.brief=function(root){
  var probs=[['calls','We miss calls after hours','Voice answering with lead capture'],['quotes','Quotes take too long','Quote drafting tied to your price list'],['scatter','Information is scattered','Searchable knowledge system'],['reports','Reports are built by hand','Automatic weekly report'],['follow','Follow-ups slip through','Reminders and follow-up workflows']];
  var srcs=['Spreadsheets','Email','A CRM','Our website','Paper files'];
