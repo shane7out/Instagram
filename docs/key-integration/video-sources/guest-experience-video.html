@@ -1,0 +1,224 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/fonts/lato.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:720px;height:1280px;background:#000;overflow:hidden;font-family:Lato,Arial,sans-serif;color:#fff}
+#bg{position:absolute;inset:0}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.a{opacity:0}
+.top{position:absolute;left:0;right:0;top:64px;text-align:center}
+.pill{display:inline-block;background:#fff;color:#16222d;border-radius:999px;padding:10px 26px;font-weight:900;font-size:21px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 34px rgba(255,255,255,.35)}
+.h{margin:24px 0 0;padding:0 40px;font-size:68px;line-height:1.04;font-weight:900;letter-spacing:-.01em}
+.b{color:#4cc3f1}.g{color:#f9d75c}
+.cap{position:absolute;left:46px;right:46px;bottom:56px;text-align:center;font-size:33px;line-height:1.26;color:#60788a;font-weight:700}.cap .w{display:inline}
+.vis{position:absolute;left:0;right:0;top:304px;height:796px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}.vis.one{top:232px;height:868px}
+.full{position:absolute;left:0;right:0;top:56px;bottom:56px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.rel{position:relative}
+/* phone */
+.phone{position:relative;flex:none;width:430px;height:100%;border:4px solid #fff;border-radius:58px;background:#05090e;box-shadow:0 0 70px rgba(0,168,225,.38),inset 0 0 40px rgba(0,168,225,.10);overflow:hidden}
+.phone:before{content:"";position:absolute;left:50%;top:14px;width:120px;height:26px;margin-left:-60px;border-radius:14px;border:3px solid #fff;background:#000;z-index:5}
+.pin{position:absolute;left:0;right:0;top:64px;bottom:0;padding:0 26px;display:flex;flex-direction:column}.pin.mid{justify-content:center}
+.bz{font-weight:900;font-size:28px;margin:0 0 14px;color:#cfe3f0}
+/* generic */
+.card{border:3px solid #00a8e1;border-radius:28px;background:linear-gradient(#0b1a26,#071019);box-shadow:0 0 36px rgba(0,168,225,.35)}
+.row{display:flex;align-items:center;gap:24px}
+.ico{flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;border:3px solid #00a8e1;color:#4cc3f1;box-shadow:0 0 24px rgba(0,168,225,.45)}
+.bub{max-width:82%;padding:16px 20px;border-radius:26px;font-size:27px;line-height:1.28;font-weight:600;margin:0 0 14px}
+.bub.me{background:#00a8e1;color:#04121f;margin-left:auto;border-bottom-right-radius:8px}
+.bub.ai{background:#16222d;color:#fff;border:1px solid #2a3d4d;border-bottom-left-radius:8px}
+.chip{display:inline-block;border:2px solid #00a8e1;color:#cfe9f7;border-radius:999px;padding:10px 20px;font-size:24px;font-weight:800;margin:6px}
+.fld{border:3px solid #2a3d4d;border-radius:18px;padding:12px 18px;margin:0 0 14px;background:#0a141d}
+.fld small{display:block;font-size:17px;letter-spacing:.16em;color:#7d97a9;font-weight:900;text-transform:uppercase}
+.fld span{display:block;font-size:28px;font-weight:800;height:36px;line-height:36px;white-space:nowrap}
+.fld.hot{border-color:#00a8e1;box-shadow:0 0 28px rgba(0,168,225,.55)}
+</style>
+<div id="bg"></div>
+<div id="stage"></div>
+<script>
+const W=720,H=1280;
+const ICON={
+ gift:'<path d="M5 12h14v9H5zM3 8h18v4H3zM12 8v13M12 8C9 8 7 6 8.5 4.5S12 5 12 8zM12 8c3 0 5-2 3.5-3.5S12 5 12 8z"/>',
+ chat:'<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ cake:'<path d="M4 20h16M5 20v-6h14v6M5 14c2 0 2-2 3.5-2S10 14 12 14s2-2 3.5-2S17 14 19 14M12 12V8M12 8c-1.2-1.2-1-2.6 0-4 1 1.4 1.2 2.8 0 4z"/>',
+ rings:'<circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="14" r="5.5"/><path d="M7 5l2 2 2-2-2-2zM14 4l1.5 1.5L17 4l-1.5-1.5z"/>',
+ people:'<circle cx="8" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 20c0-4 2.5-6 5.5-6s5.5 2 5.5 6M14.5 15c.9-.5 1.7-.7 2.5-.7 2.6 0 4.5 1.7 4.5 5.7"/>',
+ check:'<path d="M5 13l4.5 4.5L19 7"/>',
+ heart:'<path d="M12 20S4 14.5 4 9a4 4 0 017-2.6A4 4 0 0120 9c0 5.5-8 11-8 11z"/>',
+ bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>'
+};
+function ic(n,sz,sw){return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="'+(sw||1.8)+'" stroke-linecap="round" stroke-linejoin="round">'+ICON[n]+'</svg>'}
+const STORE='<svg viewBox="0 0 520 330" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g style="filter:drop-shadow(0 0 14px rgba(120,210,255,.75))"><path d="M30 300H490"/><rect x="110" y="120" width="300" height="180"/><path d="M90 120L110 50H410L430 120Z" fill="#06121b"/><path d="M110 50V120M170 50V120M230 50V120M290 50V120M350 50V120M410 50V120" stroke-width="4"/><rect x="150" y="190" width="70" height="110"/><circle cx="205" cy="248" r="4" fill="#fff"/><rect x="260" y="170" width="120" height="90" rx="6"/><path d="M320 170V260M260 215H380" stroke-width="3"/><rect x="215" y="8" width="90" height="34" rx="8" stroke="#00a8e1"/><path d="M237 25H283" stroke="#00a8e1" stroke-width="4"/></g></svg>';
+function qrSvg(){var seed=7,r=function(){seed=(seed*16807)%2147483647;return seed/2147483647},o='',N=25;
+ function fin(x,y){o+='<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#10202c"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#10202c"/>'}
+ for(var y=0;y<N;y++)for(var x=0;x<N;x++){var inF=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!inF&&r()>.52)o+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#10202c"/>'}
+ fin(0,0);fin(18,0);fin(0,18);return '<svg viewBox="0 0 25 25" shape-rendering="crispEdges" style="width:100%;height:100%">'+o+'</svg>'}
+function person(c){return '<svg viewBox="0 0 60 110" width="60" height="110"><circle cx="30" cy="22" r="16" fill="'+(c||'#fff')+'"/><path d="M8 108c0-30 10-50 22-50s22 20 22 50z" fill="'+(c||'#fff')+'"/></svg>'}
+
+const S=[]; let T0=0;
+function scene(id,dur,html,fx){const el=document.createElement('div');el.className='scene';el.id=id;el.innerHTML=html;document.getElementById('stage').appendChild(el);S.push({id:id,el:el,s:T0,d:dur,fx:fx||null});T0+=dur}
+function topbar(pill,h){return '<div class="top"><div class="pill a" data-a="0.2,0.5,fade">'+pill+'</div><div class="h a" data-a="0.45,0.7,up">'+h+'</div></div>'}
+function cap(t,at){at=at||1.2;var w=t.split(' ').map(function(x){return '<span class="w">'+x+'</span>'}).join(' ');return '<div class="cap a" data-a="'+at+',0.6,fade" data-read="'+at+',0.3">'+w+'</div>'}
+
+/* S1 title */
+scene('s1',7,
+ '<div class="full">'+
+ '<div class="a" data-a="0.1,0.9,pop" style="width:640px;height:406px">'+STORE+'</div>'+
+ '<div class="pill a" data-a="0.8,0.5,fade">Introducing</div>'+
+ '<div id="ttl" style="text-align:center;font-weight:900;white-space:nowrap;font-size:54px"><span class="a" data-a="1.2,0.6,up" style="display:inline-block">Restaurant</span> <span class="a" data-a="1.5,0.6,up" style="display:inline-block">Guest</span> <span class="a b" data-a="1.8,0.6,up" style="display:inline-block">Experience</span></div>'+
+ '<div class="a" data-a="2.6,0.9,fade" style="width:600px;text-align:center;font-size:38px;line-height:1.3;color:#b4c8d6;font-weight:600">One scan at the table starts a welcome offer, a menu that answers questions, and follow-up that runs on its own.</div>'+
+ '<div style="text-align:center"><span class="chip a" data-a="3.8,0.5,up">A QR code on the table</span><span class="chip a" data-a="4.2,0.5,up">No app to install</span><span class="chip a" data-a="4.6,0.5,up">Permission first</span></div>'+
+ '<div class="a b" data-a="5.4,0.8,fade" style="font-size:46px;font-weight:900">Here&rsquo;s how it works.</div></div>');
+
+/* S2 what it does */
+(function(){var rows=[['gift','Welcome offer','with a plain permission box'],['chat','A menu that answers','from the kitchen&rsquo;s own list'],['star','Review request','for every guest'],['cake','Birthday surprises','a note and a treat, when they say yes'],['rings','Anniversary greetings','a reason to celebrate with you'],['people','Bring-a-friend offer','new guests, same simple steps']];
+ var h='<div class="top"><div class="pill a" data-a="0.2,0.5,fade">What it does</div></div><div style="position:absolute;left:44px;right:44px;top:140px;bottom:150px;display:flex;flex-direction:column;justify-content:space-between">';
+ rows.forEach(function(r,i){var hot=i==3||i==4;h+='<div class="row a" data-a="'+(0.7+i*0.9)+',0.6,left" style="height:150px;'+(hot?'border:3px solid #f9d75c;border-radius:28px;padding:0 18px;background:rgba(249,215,92,.07);box-shadow:0 0 34px rgba(249,215,92,.35)':'padding:0 18px')+'"><div class="ico" style="width:100px;height:100px;'+(hot?'border-color:#f9d75c;color:#f9d75c;box-shadow:0 0 24px rgba(249,215,92,.5)':'')+'">'+ic(r[0],58)+'</div><div><div style="font-size:44px;font-weight:900;line-height:1.1">'+r[1]+'</div><div style="font-size:29px;color:#a9c0d0;font-weight:600;margin-top:6px">'+r[2]+'</div></div></div>'});
+ h+='</div>'+cap('Texts only go to guests who said yes.',7);
+ scene('s2',11,h)})();
+
+/* S3 problem */
+(function(){var h=topbar('The problem','Most guests visit once.');
+ h+='<div class="vis">';
+ h+='<div class="a" data-a="0.6,0.8,pop" style="text-align:center"><div style="font-size:310px;line-height:.92;font-weight:900;color:#fff;text-shadow:0 0 60px rgba(0,168,225,.65)">0</div><div style="font-size:36px;font-weight:800;letter-spacing:.08em;color:#7fd3f4;text-transform:uppercase;margin-top:6px">follow-up messages sent</div></div>';
+ h+='<div class="rel" style="width:660px;height:370px"><div class="a" data-a="1.2,.9,pop" style="position:absolute;right:0;top:0;width:560px;height:356px">'+STORE+'</div>';
+ for(var i=0;i<5;i++)h+='<div class="a gst" data-a="'+(1.6+i*.4)+',.5,fade" style="position:absolute;left:'+(0+i*66)+'px;top:210px">'+person('#fff')+'</div>';
+ h+='<div class="a" data-a="1.2,.8,fade" style="position:absolute;left:0;right:0;top:352px;height:4px;background:#fff;border-radius:2px;box-shadow:0 0 18px #7fd3f4"></div></div>';
+ h+='</div>'+cap('They eat, they leave, and nobody ever follows up.',3);
+ scene('s3',9,h,function(l,el){var g=el.querySelectorAll('.gst');g.forEach(function(n,i){var st=3.2+i*.5;var p=Math.min(1,Math.max(0,(l-st)/2.6));n.style.transform='translateX('+(p*340)+'px)';n.style.opacity=(l<1.6+i*.4)?0:(p>.85?(1-p)*6:1)})})})();
+
+/* S4 scan */
+scene('s4',9,topbar('How it starts','One scan at the table.')+
+ '<div class="vis"><div class="rel a" data-a="0.7,0.9,pop" style="width:500px;height:610px">'+
+  /* table tent card with a normal-sized QR */
+  '<div style="position:absolute;left:0;top:0;width:500px;height:520px;border-radius:40px;background:linear-gradient(#f7fbff,#dcecf7);box-shadow:0 0 90px rgba(0,168,225,.5);padding:36px 40px;text-align:center;color:#10202c">'+
+   '<div style="font-size:19px;letter-spacing:.24em;font-weight:900;color:#4a6a80">BELLA CASA</div>'+
+   '<div style="position:relative;width:330px;height:330px;margin:20px auto 0;background:#fff;border-radius:24px;padding:22px;box-shadow:inset 0 0 0 3px #e3eef6">'+qrSvg()+
+    '<div id="scan" class="a" style="position:absolute;left:-14px;width:358px;height:7px;border-radius:4px;background:#00a8e1;box-shadow:0 0 28px 7px rgba(0,168,225,.85)"></div>'+
+    '<div id="vf" style="position:absolute;left:-18px;top:-18px;right:-18px;bottom:-18px;opacity:0"><i style="position:absolute;left:0;top:0;width:46px;height:46px;border-left:7px solid #00a8e1;border-top:7px solid #00a8e1;border-radius:16px 0 0 0"></i><i style="position:absolute;right:0;top:0;width:46px;height:46px;border-right:7px solid #00a8e1;border-top:7px solid #00a8e1;border-radius:0 16px 0 0"></i><i style="position:absolute;left:0;bottom:0;width:46px;height:46px;border-left:7px solid #00a8e1;border-bottom:7px solid #00a8e1;border-radius:0 0 0 16px"></i><i style="position:absolute;right:0;bottom:0;width:46px;height:46px;border-right:7px solid #00a8e1;border-bottom:7px solid #00a8e1;border-radius:0 0 16px 0"></i></div>'+
+   '</div>'+
+   '<div style="font-size:31px;font-weight:900;margin-top:22px;line-height:1.15">Scan for the menu<br><span style="color:#0a86b5">and a welcome gift</span></div>'+
+  '</div>'+
+  '<div style="position:absolute;left:30px;right:30px;top:536px;height:74px;border-radius:0 0 30px 30px;background:linear-gradient(#0f2a3a,#06121b);border:3px solid #2a4a60;border-top:0;box-shadow:0 0 30px rgba(0,168,225,.25)"></div>'+
+ '</div>'+
+ '<div style="text-align:center"><span class="chip a" data-a="3.2,.5,up">No app to install</span><span class="chip a" data-a="3.7,.5,up">Works with the phone camera</span></div></div>'+cap('A QR code on every table. The guest points their phone at it.',4.4),
+ function(l,el){var s=el.querySelector('#scan'),vf=el.querySelector('#vf');var p=((l-1.8)/2.4);
+  vf.style.opacity=Math.max(0,Math.min(1,(l-1.4)*2));vf.style.transform='scale('+(1.18-0.18*Math.min(1,Math.max(0,(l-1.4)/0.7)))+')';
+  if(p<0||p>1.2){s.style.opacity=0;return}var q=p>1?1:p;s.style.opacity=Math.min(1,q*6,(1.2-p)*6);s.style.top=(q*330)+'px'});
+
+/* S5 welcome offer */
+scene('s5',9,topbar('Step 1','A welcome offer, before they order.')+
+ '<div class="vis"><div class="phone a" data-a="0.6,0.8,up"><div class="pin mid"><div class="bz">Bella Casa</div>'+
+ '<div class="card a" data-a="1.4,0.8,pop" style="padding:34px 24px;text-align:center"><div style="color:#4cc3f1;margin-bottom:12px">'+ic('gift',104,1.5)+'</div><div style="font-size:19px;letter-spacing:.2em;color:#9bb4c4;font-weight:800">A GIFT BEFORE YOU ORDER</div><div style="font-size:32px;margin-top:16px;font-weight:700">Would you like a</div><div style="font-size:50px;font-weight:900;line-height:1.1;margin:8px 0">FREE APPETIZER</div><div style="font-size:30px;color:#cfe3f0;font-weight:600">on your next visit?</div>'+
+ '<div id="yes" style="margin-top:30px;background:#fff;color:#10202c;border-radius:999px;padding:18px;font-size:32px;font-weight:900">Yes, please!</div><div style="margin-top:16px;border:3px solid #6d8799;color:#9bb4c4;border-radius:999px;padding:14px;font-size:28px;font-weight:800">Maybe later</div></div></div></div></div>'+cap('A thank-you for coming in. The guest chooses whether to accept.',3.2),
+ function(l,el){var y=el.querySelector('#yes');var p=Math.max(0,Math.min(1,(l-5.6)/.5));y.style.background=p>0?'#00a8e1':'#fff';y.style.transform='scale('+(1+0.06*Math.sin(p*Math.PI))+')';y.style.boxShadow=p>0?'0 0 30px rgba(0,168,225,.8)':'none'});
+
+/* S6 details + consent */
+scene('s6',13,topbar('Step 2','Capture the dates that matter.')+
+ '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin mid" style="justify-content:space-evenly"><div class="bz" style="font-size:32px;margin:0">Claim your reward</div>'+
+ '<div class="fld" style="margin:0"><small>Name</small><span data-type="Mary Johnson" data-a="1.2,1.4,type"></span></div>'+
+ '<div class="fld" style="margin:0"><small>Phone</small><span data-type="(702) 555-0123" data-a="2.8,1.4,type"></span></div>'+
+ '<div class="fld" style="margin:0"><small>Email</small><span data-type="mary@example.com" data-a="4.4,1.5,type"></span></div>'+
+ '<div class="fld hot" style="margin:0"><small>Birthday <b style="color:#f9d75c">&middot; optional</b></small><span data-type="May 14" data-a="6.2,1,type"></span></div>'+
+ '<div class="fld hot" style="margin:0"><small>Anniversary <b style="color:#f9d75c">&middot; optional</b></small><span data-type="September 8" data-a="7.6,1.2,type"></span></div>'+
+ '<div class="row" style="gap:14px;align-items:flex-start"><div id="box" style="flex:none;width:42px;height:42px;border:3px solid #7fd3f4;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#04121f"></div><div style="font-size:22px;line-height:1.25;color:#b4c8d6;font-weight:600">Yes, text me offers and greetings from Bella Casa. Reply STOP any time.</div></div>'+
+ '</div></div></div>'+cap('Everything beyond a name is the guest&rsquo;s choice. Texts need a yes first.',2),
+ function(l,el){var b=el.querySelector('#box');var on=l>10.2;b.style.background=on?'#00a8e1':'transparent';b.innerHTML=on?ic('check',30,3):''});
+
+/* S7 code */
+scene('s7',7,topbar('Step 3','Their reward is ready.')+
+ '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin mid"><div class="bz">Bella Casa</div>'+
+ '<div class="card a" data-a="1.2,.8,pop" style="padding:30px 22px;text-align:center"><div style="font-size:32px;font-weight:800;color:#cfe3f0">Your reward is ready</div><div style="color:#4cc3f1;margin:14px 0 6px">'+ic('gift',96,1.5)+'</div><div style="font-size:50px;font-weight:900;line-height:1.1">FREE APPETIZER</div><div style="font-size:28px;color:#9bb4c4;font-weight:600;margin-top:8px">for Mary, next visit</div>'+
+ '<div style="border-top:3px dashed #3a5568;margin:24px 0 16px"></div><div style="font-size:18px;letter-spacing:.2em;color:#7d97a9;font-weight:900">YOUR UNIQUE CODE</div><div class="a" data-a="2.6,.7,pop" style="font-size:66px;font-weight:900;letter-spacing:.06em;color:#4cc3f1;margin-top:8px;text-shadow:0 0 26px rgba(0,168,225,.7)">MJ-7K29</div></div>'+
+ '<div id="dots" style="text-align:center;margin-top:30px"></div><div style="text-align:center;font-size:38px;font-weight:900;margin-top:12px"><span style="color:#4cc3f1">14</span> days to use it</div></div></div></div>'+cap('A one-of-a-kind code. It ends in 14 days.',3.2),
+ function(l,el){var d=el.querySelector('#dots');var n=Math.round(Math.min(1,Math.max(0,(l-3.4)/2.2))*14);var s='';for(var i=0;i<14;i++)s+='<span style="display:inline-block;width:19px;height:19px;border-radius:50%;margin:0 4px;background:'+(i<n?'#00a8e1':'#1b2c3a')+'"></span>';d.innerHTML=s});
+
+/* S8 menu helper */
+scene('s8',22,topbar('Step 4','A menu that answers.')+
+ '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin" style="padding-top:6px;overflow:hidden"><div class="bz" style="position:relative;z-index:3;background:#05090e;padding:2px 0 10px;margin:0">Bella Casa <span style="color:#4cc3f1;font-size:22px">&nbsp;AI menu</span></div>'+
+ '<div style="position:relative;flex:1;overflow:hidden"><div id="chat" style="position:relative">'+
+ '<div class="bub me a" data-a="1.3,.5,up">Do you have any chicken dishes?</div>'+
+ '<div class="bub ai a" data-a="3,.6,up">Yes! We have 4 chicken dishes:<div style="margin-top:10px;font-size:24px;line-height:1.5;font-weight:700">Grilled Lemon Chicken <b class="b">$18</b><br>Chicken Parmigiana <b class="b">$20</b><br>Chicken Alfredo <b class="b">$19</b><br>Crispy Chicken Wings <b class="b">$12</b></div></div>'+
+ '<div class="bub me a" data-a="8.2,.5,up">Is the chicken gluten-free?</div>'+
+ '<div class="bub ai a" data-a="10.4,.6,up" style="font-size:25px">Some of it. Chicken Parmigiana and Alfredo contain gluten, but our Grilled Lemon Chicken is naturally gluten-free.<div style="margin-top:8px;color:#f9d75c;font-weight:800">Please tell your server about any allergy.</div></div>'+
+ '</div></div></div></div></div>'+cap('Answers come from the kitchen&rsquo;s own list. Allergies: always tell the server.',2),
+ function(l,el){var c=el.querySelector('#chat');var p=Math.min(1,Math.max(0,(l-8.0)/1.0));var q=Math.min(1,Math.max(0,(l-10.2)/1.4));c.style.transform='translateY('+(-(p*80+q*130))+'px)'});
+
+/* S9 review */
+scene('s9',10,topbar('Step 5','Every guest is asked.')+
+ '<div class="vis one"><div class="phone a" data-a="0.5,0.8,up"><div class="pin mid" style="text-align:center"><div style="font-size:32px;color:#cfe3f0;font-weight:700">Thanks for dining,</div><div style="font-size:60px;font-weight:900;margin-top:4px">Mary!</div><div style="font-size:32px;font-weight:800;margin:28px 0 20px">How was your experience?</div><div id="stars" style="display:flex;justify-content:center;gap:10px"></div>'+
+ '<div class="card a" data-a="4.6,.8,up" style="margin-top:44px;padding:26px"><div style="font-size:31px;font-weight:900">Share it on Google</div><div style="font-size:24px;color:#9bb4c4;margin:6px 0 18px">Help others find us</div><div style="background:#00a8e1;color:#04121f;border-radius:999px;padding:16px;font-size:29px;font-weight:900">Leave a Google review</div></div>'+
+ '<div class="a" data-a="6,.7,fade" style="margin-top:28px;font-size:26px;color:#9bb4c4;font-weight:700">Or send a private note to the manager</div></div></div></div>'+cap('Everyone gets the same link. Anyone can send a private note.',2.6),
+ function(l,el){var s=el.querySelector('#stars');var h='';for(var i=0;i<5;i++){var on=l>1.8+i*.5;h+='<span style="color:'+(on?'#f9d75c':'#2a3d4d')+';filter:'+(on?'drop-shadow(0 0 12px rgba(249,215,92,.8))':'none')+'">'+ic('star',70,1.4).replace('fill="none"','fill="'+(on?'currentColor':'none')+'"')+'</span>'}s.innerHTML=h});
+
+/* S10 birthday */
+scene('s10',20,topbar('Step 6','Birthdays are <span class="g">special.</span>')+
+ '<div class="vis"><div class="rel a" data-a="0.8,1,pop" style="width:420px;height:364px">'+'<svg viewBox="0 0 300 260" width="420" height="364" fill="none" stroke="#f9d75c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g style="filter:drop-shadow(0 0 16px rgba(249,215,92,.75))"><ellipse cx="150" cy="238" rx="128" ry="14"/><rect x="40" y="170" width="220" height="62" rx="10" fill="#1a1405"/><path d="M40 190c14 0 14 14 28 14s14-14 28 14 14-14 28-14 14 14 28 14 14-14 28-14 14 14 28 14 14-14 28-14" stroke-width="4"/><rect x="72" y="112" width="156" height="58" rx="10" fill="#1a1405"/><path d="M72 130c13 0 13 12 26 12s13-12 26-12 13 12 26 12 13-12 26-12 13 12 26 12 13-12 26-12" stroke-width="4"/><rect x="104" y="64" width="92" height="48" rx="10" fill="#1a1405"/><path d="M122 64V42M150 64V36M178 64V42" stroke="#fff"/></g><circle cx="76" cy="212" r="3" fill="#fff" stroke="none"/><circle cx="120" cy="214" r="3" fill="#4cc3f1" stroke="none"/><circle cx="180" cy="212" r="3" fill="#fff" stroke="none"/><circle cx="224" cy="214" r="3" fill="#4cc3f1" stroke="none"/></svg>'+'<div class="fl" style="position:absolute;left:163px;top:30px;width:16px;height:28px"></div><div class="fl" style="position:absolute;left:202px;top:21px;width:16px;height:28px"></div><div class="fl" style="position:absolute;left:241px;top:30px;width:16px;height:28px"></div></div>'+
+ '<div id="cd" style="text-align:center"></div>'+
+ '<div class="rel" style="width:648px">'+
+ '<div class="bub ai a" data-a="6.2,.6,up" style="max-width:100%;font-size:28px;margin-bottom:12px">Happy birthday week, Mary! Your birthday dessert is waiting at Bella Casa.</div>'+
+ '<div class="bub ai a" data-a="9.2,.6,up" style="max-width:100%;font-size:28px;margin-bottom:12px">Just show this text when you come in. We&rsquo;d love to celebrate with you.</div>'+
+ '<div class="bub me a" data-a="12.4,.5,up" style="font-size:28px;margin-bottom:0">We&rsquo;ll be there Saturday!</div></div></div>'+cap('A note and a treat in birthday week, only for guests who said yes.',14),
+ function(l,el){var f=el.querySelectorAll('.fl');f.forEach(function(n,i){n.style.borderRadius='50% 50% 50% 50%/60% 60% 40% 40%';n.style.background='#fff3ae';n.style.boxShadow='0 0 26px 8px rgba(255,200,80,.85)';n.style.transform='scale('+(0.9+0.2*Math.sin(l*14+i*2))+','+(0.92+0.24*Math.sin(l*11+i))+')'});
+  var c=el.querySelector('#cd');var day=Math.min(7,Math.max(0,Math.floor((l-2.2)/0.6)));var h='';for(var i=7;i>=1;i--){var on=(7-i)<=day&&l>2.2;h+='<span style="display:inline-block;width:62px;height:62px;line-height:56px;border-radius:50%;border:3px solid '+(on?'#f9d75c':'#2a3d4d')+';color:'+(on?'#f9d75c':'#5b7386')+';font-size:28px;font-weight:900;margin:0 6px;box-shadow:'+(on?'0 0 20px rgba(249,215,92,.55)':'none')+'">'+i+'</span>'}c.innerHTML=h+'<div style="font-size:23px;letter-spacing:.16em;color:#9bb4c4;font-weight:800;margin-top:10px">DAYS UNTIL HER BIRTHDAY</div>';
+  var cf=el.querySelectorAll('.cf');cf.forEach(function(n,i){var cyc=5.2;var q=((l-2.6-(i%20)*.22)%cyc+cyc)%cyc;if(l<2.6||l>18.4){n.style.opacity=0;return}var x0=(i*83)%680+20;n.style.opacity=Math.min(1,q*3,(cyc-q)*2);n.style.transform='translate('+(x0+Math.sin(q*3+i)*26)+'px,'+(300+q*70)+'px) rotate('+(q*260+i*40)+'deg)'})});
+
+/* S11 anniversary */
+scene('s11',18,topbar('Step 7','So are <span class="g">anniversaries.</span>')+
+ '<div class="vis one"><div class="rel a" data-a="0.8,1,pop" style="width:460px;height:338px">'+'<svg viewBox="0 0 300 220" width="460" height="338" fill="none" stroke="#f9d75c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><g style="filter:drop-shadow(0 0 16px rgba(249,215,92,.75))"><circle cx="112" cy="130" r="70"/><circle cx="188" cy="130" r="70"/><path d="M112 60c14 14 14 14 0 0z" /><path d="M108 36l16-20 16 20-16 20z" fill="#1a1405"/><path d="M118 36h12M124 16v40" stroke="#fff" stroke-width="3"/></g><path d="M236 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff" stroke="none"/><path d="M52 60l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#4cc3f1" stroke="none"/></svg>'+'<div id="hearts" style="position:absolute;left:-120px;top:0;width:700px;height:338px"></div></div>'+
+ '<div class="a" data-a="2,.6,fade" style="text-align:center;font-size:26px;letter-spacing:.16em;color:#9bb4c4;font-weight:800">SEPTEMBER 8 &middot; 5 YEARS TOGETHER</div>'+
+ '<div class="rel" style="width:648px">'+
+ '<div class="bub ai a" data-a="3,.6,up" style="max-width:100%;font-size:29px;margin-bottom:12px">Happy anniversary, Mary and Tom! Celebrate with us this week: a dessert for two is on the house.</div>'+
+ '<div class="bub ai a" data-a="6.4,.6,up" style="max-width:100%;font-size:29px;margin-bottom:12px">Want a quiet corner table? Just reply and we&rsquo;ll save one.</div>'+
+ '<div class="bub me a" data-a="10,.5,up" style="font-size:29px;margin-bottom:0">Yes please! Thank you.</div></div></div>'+cap('A greeting and a reason to celebrate with you, if the guest shared the date.',12),
+ function(l,el){var hh=el.querySelector('#hearts');var h='';for(var i=0;i<9;i++){var q=l-1.4-i*.45;if(q<0)continue;var y=300-q*70;if(y<-40)continue;h+='<span style="position:absolute;left:'+(70+i*68)+'px;top:'+(y+20)+'px;color:#f9d75c;opacity:'+Math.min(1,q*2,(y+40)/200)+';transform:scale('+(0.7+0.5*((i*37)%10)/10)+')">'+ic('heart',44,2)+'</span>'}hh.innerHTML=h});
+
+/* S12 reminders + redeem */
+scene('s12',10,topbar('Step 8','Reminders, never spam.')+
+ '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin" style="padding-top:8px;justify-content:space-between"><div><div class="bz">Bella Casa <span style="color:#7d97a9;font-size:20px">&nbsp;Text message</span></div>'+
+ '<div class="bub ai a" data-a="1.4,.5,up">Mary, we still owe you that free appetizer!</div>'+
+ '<div class="card a" data-a="3.2,.7,up" style="padding:18px;margin-top:6px"><div class="row" style="gap:16px"><div class="ico" style="width:72px;height:72px">'+ic('gift',42)+'</div><div><div style="font-size:28px;font-weight:900">FREE APPETIZER</div><div style="font-size:22px;color:#9bb4c4">MJ-7K29</div></div><div style="margin-left:auto;text-align:right;font-weight:900;font-size:48px;color:#4cc3f1;line-height:1">7<div style="font-size:16px;letter-spacing:.1em;color:#9bb4c4">DAYS LEFT</div></div></div></div>'+
+ '<div class="bub me a" data-a="5.2,.5,up" style="margin-top:16px">Redeemed Saturday! Thank you.</div></div>'+
+ '<div class="card a" data-a="6.6,.7,up" style="padding:16px 20px;border-color:#2a4a60;margin-bottom:18px"><div style="font-size:18px;letter-spacing:.2em;color:#9bb4c4;font-weight:900;margin-bottom:8px">ALWAYS ON</div><div style="font-size:25px;font-weight:800;line-height:1.6"><span class="b">'+ic('check',24,3)+'</span> STOP honored at once<br><span class="b">'+ic('check',24,3)+'</span> Quiet hours<br><span class="b">'+ic('check',24,3)+'</span> A limit on texts per guest</div></div>'+
+ '</div></div></div>'+cap('Gentle, timed reminders. Never more than the guest agreed to.',2.6),null);
+
+/* S13 friends */
+scene('s13',9,topbar('Step 9','Guests bring friends.')+
+ '<div class="vis one"><div class="a" data-a="0.8,.8,pop" style="width:600px"><div class="row" style="justify-content:center;gap:56px;height:370px;align-items:flex-end"><div style="transform:scale(3);transform-origin:bottom;margin-bottom:10px">'+person('#fff')+'</div><div style="width:110px;height:6px;background:#00a8e1;border-radius:3px;box-shadow:0 0 22px #00a8e1;margin-bottom:150px"></div><div style="transform:scale(3);transform-origin:bottom;margin-bottom:10px">'+person('#9ad9f5')+'</div></div></div>'+
+ '<div class="card a" data-a="2.4,.8,up" style="width:620px;padding:30px;text-align:center"><div style="font-size:21px;letter-spacing:.22em;color:#9bb4c4;font-weight:900">BRING A FRIEND</div><div style="font-size:50px;font-weight:900;margin:12px 0">A treat for you both</div><div style="font-size:29px;color:#cfe3f0;font-weight:600;margin-bottom:24px">Share the offer. Your friend scans the same code.</div><div style="background:#fff;color:#10202c;border-radius:999px;padding:18px;font-size:32px;font-weight:900">Share with a friend</div></div>'+
+ '<div style="text-align:center"><span class="chip a" data-a="4.4,.5,up">Same simple steps</span><span class="chip a" data-a="4.9,.5,up">Same permission rules</span></div></div>'+cap('A friend starts their own visit with their own yes or no.',5.6),null);
+
+/* S14 owner view */
+(function(){var rows=[['Mary J.','cake','Birthday','Thu'],['Dan &amp; Priya','rings','Anniversary','Sat'],['Alex T.','cake','Birthday','Sun'],['Sam &amp; Lee','rings','Anniversary','Tue']];
+ var h=topbar('For the owner','Remember every special day.')+'<div class="vis">'+
+ '<div class="a" data-a="0.8,.7,fade" style="width:648px;display:flex;gap:18px"><div class="card" style="flex:1;padding:20px;text-align:center"><div style="font-size:92px;font-weight:900;line-height:1" class="g">3</div><div style="font-size:25px;color:#9bb4c4;font-weight:800;letter-spacing:.1em">BIRTHDAYS</div></div><div class="card" style="flex:1;padding:20px;text-align:center"><div style="font-size:92px;font-weight:900;line-height:1" class="g">2</div><div style="font-size:25px;color:#9bb4c4;font-weight:800;letter-spacing:.1em">ANNIVERSARIES</div></div></div>'+
+ '<div style="width:648px">';
+ rows.forEach(function(r,i){h+='<div class="card row a" data-a="'+(2+i*.8)+',.6,left" style="height:112px;padding:0 20px;margin-bottom:'+(i<3?12:0)+'px;gap:18px;border-color:#2a4a60"><div class="ico" style="width:72px;height:72px;border-color:#f9d75c;color:#f9d75c">'+ic(r[1],42)+'</div><div style="flex:1"><div style="font-size:34px;font-weight:900">'+r[0]+'</div><div style="font-size:23px;color:#9bb4c4;font-weight:700">'+r[2]+' &middot; '+r[3]+'</div></div><div style="font-size:21px;font-weight:800;color:#7fd3f4;border:2px solid #00a8e1;border-radius:999px;padding:8px 14px;display:flex;gap:8px;align-items:center">'+ic('check',22,3)+'Greeting ready</div></div>'});
+ h+='</div><div class="a" data-a="5.6,.6,fade" style="text-align:center"><span class="chip">Only guests who said yes</span><span class="chip">Sample data</span></div></div>'+cap('Your week at a glance, so no birthday or anniversary slips by.',6.4);
+ scene('s14',12,h)})();
+
+/* S15 close */
+scene('s15',8,
+ '<div class="full"><div class="a" data-a="0.2,.9,pop" style="width:620px;height:394px">'+STORE+'</div>'+
+ '<div class="pill a" data-a="1,.5,fade">Restaurant Guest Experience</div>'+
+ '<div class="a" data-a="1.6,.8,up" style="width:660px;text-align:center;font-size:84px;line-height:1.04;font-weight:900">One scan.<br><span class="b">Many reasons to come back.</span></div>'+
+ '<div style="text-align:center;width:680px"><span class="chip a" data-a="3,.5,up">Welcome offers</span><span class="chip a" data-a="3.4,.5,up">Menu answers</span><span class="chip a" data-a="3.8,.5,up">Reviews</span><br><span class="chip a g" data-a="4.2,.5,up" style="border-color:#f9d75c;color:#f9d75c">Birthdays</span><span class="chip a g" data-a="4.6,.5,up" style="border-color:#f9d75c;color:#f9d75c">Anniversaries</span><span class="chip a" data-a="5,.5,up">Friends</span></div>'+
+ '<div class="a" data-a="5.6,.8,fade" style="font-size:30px;color:#b4c8d6;font-weight:700">Texts only go to guests who said yes.</div></div>');
+
+/* confetti pieces for the birthday scene */
+(function(){var el=document.getElementById('s10');var cols=['#f9d75c','#fff','#4cc3f1','#ffe9a3'];for(var i=0;i<60;i++){var d=document.createElement('div');d.className='cf';d.style.cssText='position:absolute;left:0;top:0;width:'+(10+(i%3)*4)+'px;height:'+(18+(i%4)*4)+'px;background:'+cols[i%4]+';border-radius:2px;opacity:0;z-index:4';el.appendChild(d)}})();
+
+/* ---- engine ---- */
+(function(){var h=document.getElementById('ttl');h.style.fontSize='54px';var tw=0;[].forEach.call(h.children,function(c){tw+=c.getBoundingClientRect().width});tw+=2*54*0.28;if(tw>640)h.style.fontSize=Math.floor(54*640/tw)+'px'})();
+S.forEach(function(sc){sc.reads=[];[].forEach.call(sc.el.querySelectorAll('[data-read]'),function(n){var p=n.getAttribute('data-read').split(',');sc.reads.push({n:n,s:parseFloat(p[0]),per:parseFloat(p[1]),w:[].slice.call(n.querySelectorAll('.w'))})});sc.items=[];[].forEach.call(sc.el.querySelectorAll('[data-a]'),function(n){var p=n.getAttribute('data-a').split(',');sc.items.push({n:n,s:parseFloat(p[0]),d:parseFloat(p[1]),k:p[2],txt:n.getAttribute('data-type')})})});
+const ease=function(x){return 1-Math.pow(1-x,3)};
+window.TOTAL=T0;
+window.setT=function(t){
+ var bg=document.getElementById('bg');var px=(t*6)%34;bg.style.background='radial-gradient(560px 560px at '+(50+8*Math.sin(t*.3))+'% '+(34+6*Math.cos(t*.25))+'%,rgba(0,168,225,.20),transparent 70%),radial-gradient(circle,rgba(255,255,255,.10) 1.6px,transparent 2px) '+px+'px '+px+'px/34px 34px,#000';
+ S.forEach(function(sc){var l=t-sc.s;var vis=l>=-0.001&&l<sc.d;sc.el.style.visibility=vis?'visible':'hidden';if(!vis)return;
+  var o=Math.min(1,l/0.35,(sc.d-l)/0.35);sc.el.style.opacity=Math.max(0,o);
+  sc.items.forEach(function(it){var p=Math.min(1,Math.max(0,(l-it.s)/it.d)),e=ease(p),n=it.n;
+   if(it.k==='type'){n.textContent=it.txt.slice(0,Math.round(it.txt.length*p));return}
+   n.style.opacity=e;var tr='';if(it.k==='up')tr='translateY('+((1-e)*30)+'px)';else if(it.k==='left')tr='translateX('+((1-e)*-60)+'px)';else if(it.k==='pop')tr='scale('+(0.82+0.18*e)+')';n.style.transform=tr});
+  sc.reads.forEach(function(r){r.w.forEach(function(w,i){var on=(l-r.s)>=i*r.per;w.style.color=on?'#eaf4fa':'#60788a'})});
+  if(sc.fx)sc.fx(l,sc.el)})};
+setT(0);
+</script>
