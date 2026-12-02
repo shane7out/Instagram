@@ -471,9 +471,18 @@
   function get(path) { return fetch(DB + path + '.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
   function load() {
     if (!items.length) { var sk = []; for (var q = 0; q < 6; q++) { var r0 = el('div', 'skel'); r0.appendChild(el('i')); var c0 = el('div'); c0.appendChild(el('b')); c0.appendChild(el('b')); r0.appendChild(c0); sk.push(r0); } $('list').replaceChildren.apply($('list'), sk); }
-    return Promise.all([get('/key_leads/leads').catch(function () { return null; }), get('/key_waitlist').catch(function () { return null; })]).then(function (res) {
+    var errs = [];
+    function soft(p) { return get(p).catch(function (e) { errs.push(String((e && e.message) || e)); return undefined; }); }
+    return Promise.all([soft('/key_leads/leads'), soft('/key_waitlist')]).then(function (res) {
       var leads = res[0] || {}, wl = res[1] || {}, out = [];
-      if (res[0] === null && res[1] === null) { $('list').replaceChildren(el('div', 'empty', 'Could not load. Check your connection and that you are signed in, then press refresh.')); return; }
+      /* undefined = the request failed; null = it worked and the list is simply empty */
+      if (res[0] === undefined && res[1] === undefined) {
+        var denied = errs.some(function (m) { return /HTTP 40[13]/.test(m); });
+        $('list').replaceChildren(el('div', 'empty', denied
+          ? 'The database did not allow this sign-in to read the messages (' + errs[0] + '). Sign out, sign in again as the owner, then press refresh. If it still says this, tell Claude this exact line.'
+          : 'Could not load (' + (errs[0] || 'no answer') + '). Check your connection, then press refresh.'));
+        return;
+      }
       Object.keys(leads).forEach(function (id) { var l = leads[id]; if (!l || typeof l !== 'object') return; l._id = id; l._kind = 'form'; l._t = Number(l.createdAt) || 0; out.push(l); });
       Object.keys(wl).forEach(function (id) { var w = wl[id]; if (!w || typeof w !== 'object') return; w._id = id; w._kind = 'signup'; w._t = Number(w.at) || 0; out.push(w); });
       out.sort(function (a, b) { return b._t - a._t; }); items = out; renderAll();
