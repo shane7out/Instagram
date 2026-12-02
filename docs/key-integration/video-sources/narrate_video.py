@@ -3,8 +3,9 @@
 Voice engine: Kokoro-82M (open source, Apache-2.0) through the PyPI package kokoro-onnx, run OFFLINE here; nothing in this script touches the website or an outside service.
 Setup (once, outside the repo): a venv with `pip install kokoro-onnx soundfile`, plus the model file model.onnx and the voice files from the HuggingFace repo onnx-community/Kokoro-82M-v1.0-ONNX
 (voices/<name>.bin) in a models/ folder; the voices are packed into models/voices.npz by this script.
-Usage:  python narrate_video.py <video_in.mp4> <video_out.mp4> [voice=af_heart] [workdir=.] [--pitch=1.05] [--speedup=1.06] [--mix-only]
+Usage:  python narrate_video.py <video_in.mp4> <video_out.mp4> [voice=af_heart] [workdir=.] [--pitch=1.05] [--speedup=1.06] [--fill=0.7] [--mix-only]
   voice may be a blend, e.g. "af_heart:0.6+af_bella:0.4" (brighter, more upbeat); --pitch lifts the voice by that factor without changing its speed (ffmpeg rubberband);
+  --fill=0.7 makes each line last until 0.7 s before the next line starts (continuous talking, no long silences): the speaking speed of each line is adjusted by up to about 10% to land there; a line that cannot reach it is reported so its text can be edited.
   --speedup plays the WHOLE video (picture and sound together) that much faster: picture retimed losslessly with -itsscale (no re-encode), sound with atempo.
 Input: guest-experience-narration-lines.json = [[start_seconds, "text"], ...] on the video's own timeline.
 Each line is spoken at its start time; if it would run past the next line it is re-spoken faster (up to 1.25x) and any line that still does not fit is reported.
@@ -12,7 +13,7 @@ To upgrade the voice later (paid service or a recording), replace the per-line W
 import sys, json, os, subprocess, numpy as np, soundfile as sf, pathlib
 args = [a for a in sys.argv[1:] if not a.startswith('--')]; MIXONLY = '--mix-only' in sys.argv
 opt = {x.split('=')[0]: x.split('=')[1] for x in sys.argv[1:] if x.startswith('--') and '=' in x}
-PITCH = float(opt.get('--pitch', 1.0)); SPEEDUP = float(opt.get('--speedup', 1.0))
+PITCH = float(opt.get('--pitch', 1.0)); SPEEDUP = float(opt.get('--speedup', 1.0)); FILL = float(opt.get('--fill', 0))
 vin, vout = args[0], args[1]; voice = args[2] if len(args) > 2 else 'af_heart'; work = pathlib.Path(args[3] if len(args) > 3 else '.')
 lines = json.load(open(pathlib.Path(__file__).with_name('guest-experience-narration-lines.json')))
 SR = 24000; (work / 'lines').mkdir(exist_ok=True)
@@ -31,17 +32,25 @@ if not MIXONLY:
         nxt = lines[i + 1][0] if i + 1 < len(lines) else dur
         slot = max(2.5, nxt - t - 0.5)
         sp = 1.0
-        for _ in range(3):
-            s, sr = k.create(txt, voice=vstyle, speed=sp, lang='en-us')
-            d = len(s) / sr
-            if d <= slot or sp >= 1.25: break
-            sp = min(1.25, sp * d / slot * 1.02)
+        if FILL:   # continuous talking: aim for slot-(gap) seconds, speed adjusted within a natural range
+            target = nxt - t - FILL
+            for _ in range(4):
+                s, sr = k.create(txt, voice=vstyle, speed=sp, lang='en-us'); d = len(s) / sr
+                if abs(d - target) < 0.15: break
+                sp = min(1.12, max(0.92, sp * d / target))
+        else:
+            for _ in range(3):
+                s, sr = k.create(txt, voice=vstyle, speed=sp, lang='en-us')
+                d = len(s) / sr
+                if d <= slot or sp >= 1.25: break
+                sp = min(1.25, sp * d / slot * 1.02)
         sf.write(work / 'lines' / ('%02d.wav' % i), s, sr)
         if PITCH != 1.0:   # lift the pitch (a brighter, more upbeat voice) without changing the speaking speed
             subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(work / 'lines' / ('%02d.wav' % i)), '-af', 'rubberband=pitch=%f' % PITCH, '-ar', str(SR), str(work / 'lines' / 'tmp.wav')])
             os.replace(work / 'lines' / 'tmp.wav', work / 'lines' / ('%02d.wav' % i))
             s, sr = sf.read(work / 'lines' / ('%02d.wav' % i)); d = len(s) / sr
-        print('line %2d  start %6.1fs  speaks %5.1fs  slot %5.1fs  speed %.2f %s' % (i, t, d, slot, sp, '' if d <= slot else '  <-- TOO LONG, shorten the text'))
+        gapafter = (nxt - t) - d
+        print('line %2d  start %6.1fs  speaks %5.1fs  silence after %4.1fs  speed %.2f %s' % (i, t, d, gapafter, sp, '  <-- TOO LONG, shorten the text' if gapafter < 0.2 else ('  <-- gap over 1 s, add words' if gapafter > 1.0 else '')))
 mix = np.zeros(int(SR * dur), dtype=np.float32)
 for i, (t, txt) in enumerate(lines):
     s, sr = sf.read(work / 'lines' / ('%02d.wav' % i), dtype='float32')
