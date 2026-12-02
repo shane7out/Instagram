@@ -23,10 +23,8 @@ for f in sorted(SITE.rglob('*.html')):
     if 'key-platform/pv.js' not in s:
         flag = '<script>window.KT_NOT_FOUND=true;</script>\n' if rel == '404.html' else ''
         s = s.replace('</body>', flag + tag + '\n</body>', 1)
-    link = '<li><a href="%skey-pageviews.html">Owner</a></li>' % up
-    if 'key-pageviews.html">Owner' not in s:
-        m = re.search(r'(<ul class="foot-links">.*?)(</ul>)', s, re.S)
-        if m: s = s[:m.end(1)] + '      ' + link + '\n    ' + s[m.start(2):]
+    # Shane 2026-12-02: no public "Owner" link in the footer any more (the owner uses the logo taps: 2 Inbox, 3 email, 5 visitor report).
+    s = re.sub(r'[ \t]*<li><a href="(?:\.\./)*key-pageviews\.html">Owner</a></li>[ \t]*\n?', '', s)
     if s != o:
         f.write_text(s, encoding='utf-8'); done += 1
 print('analytics added/updated on', done, 'page(s)')
