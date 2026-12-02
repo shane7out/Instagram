@@ -150,7 +150,7 @@ def hosted_hero(slug, label, title, tag):
     import json as _json
     care = HOSTED_CARE.get(slug); tr = HOSTED_TRANSCRIPTS.get(slug); m = HOSTED_META.get(slug)
     css = ('<style>.vhero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 40px;align-items:start}'
-           '.vhero .vh-video{max-width:min(400px,calc((100vh - 130px) * 0.5625));min-width:240px;margin:0 auto;width:100%}'
+           '.vhero .vh-video{max-width:400px;min-width:240px;margin:0;width:100%}'
            '.vhero .vh-side>*:first-child{margin-top:0}'
            '@media(min-width:900px){.vhero{grid-template-columns:minmax(260px,400px) minmax(0,1fr)}'
            '.vhero .vh-video{grid-column:1;grid-row:1 / span 2;margin:0;position:sticky;top:16px;max-width:min(400px,max(260px,calc((100vh - 290px) * 0.5625)))}'
