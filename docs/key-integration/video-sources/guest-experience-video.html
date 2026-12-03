@@ -242,17 +242,10 @@ scene('s11',18,topbar('Step 11','So are <span class="g">anniversaries.</span>')+
  '<div class="bub me a" data-a="10,.5,up" style="font-size:29px;margin-bottom:0">Yes please! Thank you.</div></div></div>'+cap('A greeting and a reason to celebrate with you, if the guest shared the date.',12),
  function(l,el){var hh=el.querySelector('#hearts');var h='';for(var i=0;i<9;i++){var q=l-1.4-i*.45;if(q<0)continue;var y=300-q*70;if(y<-40)continue;h+='<span style="position:absolute;left:'+(70+i*68)+'px;top:'+(y+20)+'px;color:#f9d75c;opacity:'+Math.min(1,q*2,(y+40)/200)+';transform:scale('+(0.7+0.5*((i*37)%10)/10)+')">'+ic('heart',44,2)+'</span>'}hh.innerHTML=h});
 
-/* S12 reminders + redeem */
-scene('s12',10,topbar('Step 12','Reminders, never spam.')+
- '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin" style="padding-top:8px;justify-content:space-between"><div><div class="bz">Bella Casa <span style="color:#7d97a9;font-size:20px">&nbsp;Text message</span></div>'+
- '<div class="bub ai a" data-a="1.4,.5,up">Mary, we still owe you that free appetizer!</div>'+
- '<div class="card a" data-a="3.2,.7,up" style="padding:18px;margin-top:6px"><div class="row" style="gap:16px"><div class="ico" style="width:72px;height:72px">'+ic('gift',42)+'</div><div><div style="font-size:28px;font-weight:900">FREE APPETIZER</div><div style="font-size:22px;color:#9bb4c4">MJ-7K29</div></div><div style="margin-left:auto;text-align:right;font-weight:900;font-size:48px;color:#4cc3f1;line-height:1">7<div style="font-size:16px;letter-spacing:.1em;color:#9bb4c4">DAYS LEFT</div></div></div></div>'+
- '<div class="bub me a" data-a="5.2,.5,up" style="margin-top:16px">Redeemed Saturday! Thank you.</div></div>'+
- '<div class="card a" data-a="6.6,.7,up" style="padding:16px 20px;border-color:#2a4a60;margin-bottom:18px"><div style="font-size:18px;letter-spacing:.2em;color:#9bb4c4;font-weight:900;margin-bottom:8px">ALWAYS ON</div><div style="font-size:25px;font-weight:800;line-height:1.6"><span class="b">'+ic('check',24,3)+'</span> STOP honored at once<br><span class="b">'+ic('check',24,3)+'</span> Quiet hours<br><span class="b">'+ic('check',24,3)+'</span> A limit on texts per guest</div></div>'+
- '</div></div></div>'+cap('Gentle, timed reminders. Never more than the guest agreed to.',2.6),null);
+/* S12 reminders: REMOVED 2026-12-03 to bring the video to exactly 5:00 (the STOP / quiet-hours scene right after it still covers the always-on rules) */
 
 /* NEW B: guest control, STOP */
-scene('sB',8,topbar('Step 13','The guest stays in control.')+
+scene('sB',8,topbar('Step 12','The guest stays in control.')+
  '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin" style="padding-top:8px;justify-content:space-between"><div><div class="bz">Bella Casa <span style="color:#7d97a9;font-size:20px">&nbsp;Text message</span></div>'+
  '<div class="bub ai a" data-a="1.2,.5,up">Happy birthday week, Mary! A dessert is waiting for you.</div>'+
  '<div class="bub me a" data-a="2.6,.5,up" style="font-weight:900;letter-spacing:.06em">STOP</div>'+
@@ -261,7 +254,7 @@ scene('sB',8,topbar('Step 13','The guest stays in control.')+
  '</div></div></div>'+cap('STOP works at any time, and it is honored right away.',2.4),null);
 
 /* S13 friends */
-scene('s13',9,topbar('Step 14','Guests bring friends.')+
+scene('s13',9,topbar('Step 13','Guests bring friends.')+
  '<div class="vis one"><div class="a" data-a="0.8,.8,pop" style="width:600px"><div class="row" style="justify-content:center;gap:56px;height:370px;align-items:flex-end"><div style="transform:scale(3);transform-origin:bottom;margin-bottom:10px">'+person('#fff')+'</div><div style="width:110px;height:6px;background:#00a8e1;border-radius:3px;box-shadow:0 0 22px #00a8e1;margin-bottom:150px"></div><div style="transform:scale(3);transform-origin:bottom;margin-bottom:10px">'+person('#9ad9f5')+'</div></div></div>'+
  '<div class="card a" data-a="2.4,.8,up" style="width:620px;padding:30px;text-align:center"><div style="font-size:21px;letter-spacing:.22em;color:#9bb4c4;font-weight:900">BRING A FRIEND</div><div style="font-size:50px;font-weight:900;margin:12px 0">A treat for you both</div><div style="font-size:29px;color:#cfe3f0;font-weight:600;margin-bottom:24px">Share the offer. Your friend scans the same code.</div><div style="background:#fff;color:#10202c;border-radius:999px;padding:18px;font-size:32px;font-weight:900">Share with a friend</div></div>'+
  '<div style="text-align:center"><span class="chip a" data-a="4.4,.5,up">Same simple steps</span><span class="chip a" data-a="4.9,.5,up">Same permission rules</span></div></div>'+cap('A friend starts their own visit with their own yes or no.',5.6),null);
