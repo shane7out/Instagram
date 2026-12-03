@@ -392,6 +392,20 @@
   .kpi .n{font-size:21px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .kpi .l{font-size:10.5px;color:var(--ink-dim);margin-top:3px;line-height:1.2;}
   .kpi.live .n{color:var(--good);}
+  button.kpi{font:inherit;color:inherit;cursor:pointer;width:100%;}
+  button.kpi.live:active{transform:scale(.98);}
+  .lp{position:fixed;inset:0;z-index:9000;background:rgba(5,10,15,.82);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:14px 10px 40px;}
+  .lp.on{display:flex;}
+  .lp-box{position:relative;width:100%;max-width:560px;background:var(--bg-2,#121a22);border:1px solid var(--line);border-radius:16px;padding:16px 14px 18px;}
+  .lp-box h2{margin:0 36px 4px 0;font-size:20px;}
+  .lp-x{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;}
+  .lp-note{margin:0 0 10px;font-size:12.5px;color:var(--ink-dim);}
+  .lp-map{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0c141c;margin-bottom:10px;}
+  .lp-map svg{display:block;width:100%;height:auto;}
+  .lp-p{border-top:1px solid var(--line);padding:10px 0;}
+  .lp-p b{display:block;font-size:15.5px;}
+  .lp-p span{display:block;font-size:13px;color:var(--ink-dim);margin-top:2px;}
+  .lp-p .nm{color:var(--good);}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:0 0 10px;min-width:0;}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
@@ -910,6 +924,31 @@ function vrows(list, withTime) {
   }).join("");
 }
 
+// ---------- who is on the site now (tap the green "On now" box) ----------
+// No IP address, city or map spot is recorded for new visits (Shane removed the lookups on 2026-12-03). The popup shows what IS recorded:
+// the page, how they arrived, device, language and the region from the time zone their device is set to (dots on the map are placed by that time zone,
+// so they are rough). A name appears only when that person sent one of our forms.
+var TZXY = {"America/Los_Angeles":[34.05,-118.24],"America/Vancouver":[49.28,-123.12],"America/Phoenix":[33.45,-112.07],"America/Denver":[39.74,-104.99],"America/Chicago":[41.88,-87.63],"America/New_York":[40.71,-74.0],"America/Detroit":[42.33,-83.05],"America/Anchorage":[61.22,-149.9],"Pacific/Honolulu":[21.31,-157.86],"America/Toronto":[43.65,-79.38],"America/Mexico_City":[19.43,-99.13],"America/Bogota":[4.71,-74.07],"America/Lima":[-12.05,-77.04],"America/Santiago":[-33.45,-70.67],"America/Sao_Paulo":[-23.55,-46.63],"America/Argentina/Buenos_Aires":[-34.6,-58.38],"America/Caracas":[10.48,-66.9],"America/Havana":[23.11,-82.37],"Europe/London":[51.51,-0.13],"Europe/Dublin":[53.35,-6.26],"Europe/Lisbon":[38.72,-9.14],"Europe/Madrid":[40.42,-3.7],"Europe/Paris":[48.86,2.35],"Europe/Berlin":[52.52,13.4],"Europe/Amsterdam":[52.37,4.9],"Europe/Brussels":[50.85,4.35],"Europe/Zurich":[47.38,8.54],"Europe/Rome":[41.9,12.5],"Europe/Vienna":[48.21,16.37],"Europe/Warsaw":[52.23,21.01],"Europe/Prague":[50.08,14.44],"Europe/Stockholm":[59.33,18.07],"Europe/Athens":[37.98,23.73],"Europe/Istanbul":[41.01,28.98],"Europe/Kiev":[50.45,30.52],"Europe/Kyiv":[50.45,30.52],"Europe/Moscow":[55.76,37.62],"Africa/Cairo":[30.04,31.24],"Africa/Lagos":[6.52,3.38],"Africa/Nairobi":[-1.29,36.82],"Africa/Johannesburg":[-26.2,28.05],"Africa/Casablanca":[33.57,-7.59],"Asia/Jerusalem":[31.77,35.22],"Asia/Dubai":[25.2,55.27],"Asia/Riyadh":[24.71,46.68],"Asia/Tehran":[35.69,51.39],"Asia/Karachi":[24.86,67.01],"Asia/Kolkata":[22.57,88.36],"Asia/Calcutta":[22.57,88.36],"Asia/Dhaka":[23.81,90.41],"Asia/Bangkok":[13.76,100.5],"Asia/Ho_Chi_Minh":[10.82,106.63],"Asia/Jakarta":[-6.21,106.85],"Asia/Singapore":[1.35,103.82],"Asia/Kuala_Lumpur":[3.14,101.69],"Asia/Manila":[14.6,120.98],"Asia/Hong_Kong":[22.32,114.17],"Asia/Shanghai":[31.23,121.47],"Asia/Taipei":[25.03,121.57],"Asia/Seoul":[37.57,126.98],"Asia/Tokyo":[35.68,139.69],"Australia/Perth":[-31.95,115.86],"Australia/Sydney":[-33.87,151.21],"Australia/Melbourne":[-37.81,144.96],"Australia/Brisbane":[-27.47,153.03],"Pacific/Auckland":[-36.85,174.76]};
+function openLive() {
+  var now = Date.now(), live = RAW.views.filter(function (v) { return v.t >= now - 300000; }).sort(function (a, b) { return b.t - a.t; }), by = {}, order = [];
+  live.forEach(function (v) { var k = v.pid || v.s || v.v || v.id; if (!by[k]) { by[k] = { v: v, n: 0 }; order.push(k); } by[k].n++; });
+  var dots = "", list = "";
+  order.forEach(function (k) {
+    var o = by[k], v = o.v, kn = v.pid && KNOWN[v.pid], xy = (typeof v.lat === "number" && typeof v.lon === "number") ? [v.lat, v.lon] : TZXY[v.tz];
+    if (xy) { var cx = mapX(xy[1]), cy = mapY(xy[0]); dots += "<circle cx='" + cx.toFixed(0) + "' cy='" + cy.toFixed(0) + "' r='34' fill='#3ddc97' opacity='.22'/><circle cx='" + cx.toFixed(0) + "' cy='" + cy.toFixed(0) + "' r='15' fill='#3ddc97'/>"; }
+    var arrive = srcName(v), bits = [country(v.tz) + (v.tz && TZXY[v.tz] ? "" : ""), v.dev || "", v.lang ? "language " + v.lang : "", v.app ? "opened in the " + v.app + " app" : ""].filter(Boolean);
+    list += "<div class='lp-p'><b>" + (kn ? "<span class='nm' style='display:inline'>" + esc(kn.name || "Someone") + (kn.business ? " · " + esc(kn.business) : "") + "</span> · " : "") + esc(pageName(v.page)) + "</b><span>" + esc(ago(v.t)) + (o.n > 1 ? " · " + o.n + " pages in the last 5 minutes" : "") + "</span><span>Came from: " + esc(arrive || "direct") + "</span><span>" + esc(bits.join(" · ")) + (v.tz ? " · time zone " + esc(v.tz) : "") + "</span></div>";
+  });
+  var pop = $("livePop");
+  if (!pop) { pop = document.createElement("div"); pop.id = "livePop"; pop.className = "lp"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "On the site now"); document.body.appendChild(pop);
+    pop.addEventListener("click", function (e) { if (e.target === pop || e.target.closest(".lp-x")) pop.classList.remove("on"); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") pop.classList.remove("on"); }); }
+  pop.innerHTML = "<div class='lp-box'><button type='button' class='lp-x' aria-label='Close'>&times;</button><h2>On the site now</h2><p class='lp-note'>The last 5 minutes. No IP address or city is recorded any more (you removed it on 2026-12-03). The map dots are placed by each device&rsquo;s time zone, so they are rough. A name shows only when that person sent a form.</p>" +
+    (order.length ? "<div class='lp-map'><svg viewBox='0 0 2000 1000' role='img' aria-label='Rough map of visitors on the site now'><rect width='2000' height='1000' fill='#0c141c'/><path d='" + LAND + "' fill='#1d2a37' stroke='#2c3b4b' stroke-width='1'/>" + dots + "</svg></div>" + list : "<div class='empty'>Nobody on the site right now.</div>") + "</div>";
+  pop.classList.add("on");
+}
+document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#kpiLive")) openLive(); });
+
 // ---------- tabs (phone): each tab is one screen; on a computer everything shows at once ----------
 var TABS = ["overview", "map", "pages", "sources", "where", "actions", "recent"];
 function setTab(id, quiet) {
@@ -1032,7 +1071,7 @@ function render() {
   var leads = events.filter(function (e) { return e.k === "l"; }).length, clicks = events.filter(function (e) { return e.k === "c"; }).length;
   var live = RAW.views.filter(function (v) { return v.t >= Date.now() - 300000; }).sort(function (a, b) { return b.t - a.t; }), liveS = {}, li = 0;
   live.forEach(function (v) { liveS[v.s || v.v || ("x" + (li++))] = 1; });
-  function k(n, l, cls) { return "<div class='kpi" + (cls ? " " + cls : "") + "'><div class='n'>" + n + "</div><div class='l'>" + l + "</div></div>"; }
+  function k(n, l, cls) { var tag = cls === "live" ? "button type='button' id='kpiLive' aria-label='Show who is on the site now'" : "div", end = cls === "live" ? "button" : "div"; return "<" + tag + " class='kpi" + (cls ? " " + cls : "") + "'><div class='n'>" + n + "</div><div class='l'>" + l + "</div></" + end + ">"; }
   $("kpisA").innerHTML = k(Object.keys(liveS).length, "On now", "live") + k(views.length, "Views") + k(Object.keys(sessions).length, "Visits") + k(withDur.length ? durShort(avgDur) : "—", "Avg time");
   var people = {}; views.forEach(function (v) { people[v.pid || v.s || v.v || v.id] = 1; });
   var cityCount = {}; views.forEach(function (v) { if (v.city) cityCount[v.city + "|" + (v.cc || "")] = 1; });
