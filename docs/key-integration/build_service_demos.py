@@ -85,7 +85,7 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey-v17.mp4', '../../video/restaurant-guest-journey-poster-v7.jpg', 'Watch: one guest\'s visit, start to finish',
+ 'guest-journey': ('../../video/restaurant-guest-journey-v18.mp4', '../../video/restaurant-guest-journey-poster-v7.jpg', 'Watch: one guest\'s visit, start to finish',
                    'A short animated walk-through of one guest\'s visit, from the code on the table to the birthday and anniversary greetings, the counter, the owner\'s settings and the languages it can speak.',
                    'This animation was made by KeyTechnologies.si for this page.'),
 }
@@ -147,7 +147,7 @@ HOSTED_CARE = {
  'guest-journey': 'What needs care: the people, restaurant, prices and codes in this video are made up. The gluten-free answer is an example only. A real menu helper answers only from the kitchen\'s own written list and says so when it does not know, and a guest with an allergy should always tell the server. Birthdays and anniversaries are optional for the guest, and greetings and reminders go only to guests who agreed, with STOP honored. The translations in the language scene are samples; AI translation is strong for everyday wording, and anything important should be checked by a person who speaks the language. Nobody can promise how many guests come back, and we do not.',
 }
 HOSTED_META = {  # for the VideoObject markup
- 'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT4M15S', date='2026-12-02', share_text="Watch one restaurant guest's visit, from a QR code on the table to birthday and anniversary greetings.", desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, birthday and anniversary greetings, reminder texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
+ 'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT4M14S', date='2026-12-02', share_text="Watch one restaurant guest's visit, from a QR code on the table to birthday and anniversary greetings.", desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, birthday and anniversary greetings, reminder texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
 }
 def hosted_hero(slug, label, title, tag):
     """Hero for a service whose page IS a video: two columns on a computer (video left, words right), one column on a phone."""

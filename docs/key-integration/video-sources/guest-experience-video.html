@@ -249,13 +249,15 @@ scene('s13',9,topbar('Step 11','Guests bring friends.')+
  h+='</div><div class="a" data-a="5.6,.6,fade" style="text-align:center;margin-top:26px"><span class="chip">Examples only</span><span class="chip">Same permission rules</span></div></div>'+cap('Ask us how it would fit your business.',6.6);
  scene('sD',10,h)})();
 
-/* S15 close */
+/* S15 close (2026-12-03: the headline sits in the top 58% so the contact card at the end never covers it; chips + line below, under the card) */
 scene('s15',8,
- '<div class="full"><div class="a" data-a="0.2,.9,pop" style="width:620px;height:394px">'+STORE+'</div>'+
+ '<div style="position:absolute;left:0;right:0;top:64px;height:676px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly">'+
+ '<div class="a" data-a="0.2,.9,pop" style="width:430px;height:273px">'+STORE+'</div>'+
  '<div class="pill a" data-a="1,.5,fade">Restaurant Guest Experience</div>'+
- '<div class="a" data-a="1.6,.8,up" style="width:660px;text-align:center;font-size:84px;line-height:1.04;font-weight:900">One scan.<br><span class="b">Many reasons to come back.</span></div>'+
- '<div style="text-align:center;width:680px"><span class="chip a" data-a="3,.5,up">Welcome offers</span><span class="chip a" data-a="3.4,.5,up">Menu answers</span><span class="chip a" data-a="3.8,.5,up">Reviews</span><br><span class="chip a g" data-a="4.2,.5,up" style="border-color:#f9d75c;color:#f9d75c">Birthdays</span><span class="chip a g" data-a="4.6,.5,up" style="border-color:#f9d75c;color:#f9d75c">Anniversaries</span><span class="chip a" data-a="5,.5,up">Friends</span></div>'+
- '<div class="a" data-a="5.6,.8,fade" style="font-size:30px;color:#b4c8d6;font-weight:700">Texts only go to guests who said yes.</div></div>');
+ '<div class="a" data-a="1.6,.8,up" style="width:660px;text-align:center;font-size:76px;line-height:1.04;font-weight:900">One scan.<br><span class="b">Many reasons to come back.</span></div></div>'+
+ '<div style="position:absolute;left:0;right:0;top:790px;bottom:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px">'+
+ '<div style="text-align:center;width:680px"><span class="chip a" data-a="2.2,.5,up" style="font-size:28px">Welcome offers</span><span class="chip a" data-a="2.5,.5,up" style="font-size:28px">Menu answers</span><span class="chip a" data-a="2.8,.5,up" style="font-size:28px">Reviews</span><br><span class="chip a g" data-a="3.1,.5,up" style="border-color:#f9d75c;color:#f9d75c;font-size:28px">Birthdays</span><span class="chip a g" data-a="3.4,.5,up" style="border-color:#f9d75c;color:#f9d75c;font-size:28px">Anniversaries</span><span class="chip a" data-a="3.7,.5,up" style="font-size:28px">Friends</span></div>'+
+ '<div class="a" data-a="4.2,.8,fade" style="font-size:30px;color:#b4c8d6;font-weight:700">Texts only go to guests who said yes.</div></div>');
 
 /* confetti pieces for the birthday scene */
 (function(){var el=document.getElementById('s10');var cols=['#f9d75c','#fff','#4cc3f1','#ffe9a3'];for(var i=0;i<60;i++){var d=document.createElement('div');d.className='cf';d.style.cssText='position:absolute;left:0;top:0;width:'+(10+(i%3)*4)+'px;height:'+(18+(i%4)*4)+'px;background:'+cols[i%4]+';border-radius:2px;opacity:0;z-index:4';el.appendChild(d)}})();

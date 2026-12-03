@@ -251,27 +251,28 @@
     var ec = null; try { ec = JSON.parse(v.getAttribute('data-end-card') || 'null'); } catch (e) {}
     if (cp && ec && ec.href) {
       var card = document.createElement('div'); card.setAttribute('role', 'region'); card.setAttribute('aria-label', ec.title || 'Contact us');
-      card.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:56px;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:0 16px 16px;text-align:center;color:#fff;border-radius:inherit;opacity:0;transition:opacity .6s;background:linear-gradient(to top,rgba(3,7,12,.98) 0%,rgba(3,7,12,.95) 62%,rgba(3,7,12,.8) 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif';
+      card.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:56px;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0;text-align:center;color:#fff;border-radius:inherit;opacity:0;transition:opacity .6s;pointer-events:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif';
       var mk = function (tag, css, txt) { var e = document.createElement(tag); if (css) e.style.cssText = css; if (txt != null) e.textContent = txt; return e; };
-      var again = mk('button', 'position:absolute;top:12px;right:12px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(15,23,30,.7);color:#fff;font-family:inherit;font-weight:700;font-size:14px;line-height:1;cursor:pointer', '↻ Watch again'); again.type = 'button';
-      var h = mk('p', 'margin:0;font-size:24px;line-height:1.2;font-weight:900;color:#fff', ec.title || 'Want this for your restaurant or business?');
-      var tx = mk('p', 'margin:0 0 6px;font-size:16px;line-height:1.4;color:#c9d8e4', ec.text || '');
+      var again = mk('button', 'position:absolute;top:12px;right:12px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(15,23,30,.7);color:#fff;font-family:inherit;font-weight:700;font-size:14px;line-height:1;cursor:pointer;pointer-events:auto', '↻ Watch again'); again.type = 'button';
+      var h = mk('p', 'margin:0;font-size:21px;line-height:1.2;font-weight:900;color:#fff', ec.title || 'Want this for your restaurant or business?');
+      var tx = mk('p', 'margin:0 0 2px;font-size:14px;line-height:1.35;color:#c9d8e4', ec.text || '');
       var row = mk('div', 'display:flex;gap:10px;width:100%;align-items:stretch');
       var ct = mk('a', 'flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#00a8e1;color:#04121f;font-family:inherit;font-weight:800;font-size:18px;line-height:1.1;text-decoration:none', ec.label || 'Contact us'); ct.href = ec.href;
-      var sh = mk('button', 'min-height:52px;padding:0 18px;border-radius:14px;border:2px solid rgba(255,255,255,.55);background:rgba(15,23,30,.75);color:#fff;font-family:inherit;font-weight:800;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;gap:8px'); sh.type = 'button';
-      sh.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg><span>Share</span>';
-      row.appendChild(ct); row.appendChild(sh);
-      var parts = [again, h, tx, row];
+      var shc = mk('button', 'min-height:52px;padding:0 18px;border-radius:14px;border:2px solid rgba(255,255,255,.55);background:rgba(15,23,30,.75);color:#fff;font-family:inherit;font-weight:800;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;gap:8px'); shc.type = 'button';
+      shc.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg><span>Share</span>';
+      row.appendChild(ct); row.appendChild(shc);
+      var panel = mk('div', 'pointer-events:auto;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 14px 12px;background:linear-gradient(to top,rgba(3,7,12,.97) 0,rgba(3,7,12,.95) calc(100% - 28px),rgba(3,7,12,0) 100%)');   // Shane, 2026-12-03: never a big black area; the closing picture stays visible above a panel that is only as tall as its words
+      var parts = [again, panel], inner = [h, tx, row];
       if (ec.logo) { var lg = mk('img', 'position:absolute;top:16px;left:16px;height:22px;width:auto;opacity:.95'); lg.src = ec.logo; lg.alt = ''; card.appendChild(lg); }   // a small gold key, not a big one
-      if (ec.site) { var st2 = mk('a', 'font-size:15px;font-weight:800;letter-spacing:.02em;color:#9fb4c4;text-decoration:none;margin-top:2px', ec.site); st2.href = ec.href; parts.push(st2); }
-      parts.forEach(function (e) { card.appendChild(e); }); w.appendChild(card);
+      if (ec.site) { var st2 = mk('a', 'font-size:15px;font-weight:800;letter-spacing:.02em;color:#9fb4c4;text-decoration:none;margin-top:2px', ec.site); st2.href = ec.href; inner.push(st2); }
+      inner.forEach(function (e) { panel.appendChild(e); }); parts.forEach(function (e) { card.appendChild(e); }); w.appendChild(card);
       var cardOn = false;
       var cardShow = function () { if (cardOn) return; cardOn = true; v.setAttribute('data-ec-on', '1'); showOv(false); card.style.display = 'flex'; requestAnimationFrame(function () { requestAnimationFrame(function () { card.style.opacity = '1'; }); }); };
       var cardHide = function () { if (!cardOn) return; cardOn = false; v.removeAttribute('data-ec-on'); card.style.opacity = '0'; card.style.display = 'none'; };
       v.addEventListener('timeupdate', function () { if (v.currentTime >= (ec.at || 1e9)) cardShow(); else cardHide(); });
       v.addEventListener('ended', cardShow);
       again.addEventListener('click', function (e) { e.stopPropagation(); cardHide(); try { v.currentTime = 0; } catch (x) {} v.muted = false; v.volume = 1; var p0 = v.play(); if (p0 && p0.catch) p0.catch(function () {}); });
-      sh.addEventListener('click', function (e) { e.stopPropagation(); var sb = document.querySelector('[data-share-btn]'); if (sb) sb.click(); else if (navigator.share) { navigator.share({ title: document.title, url: location.href.split('#')[0] }).catch(function () {}); } });
+      shc.addEventListener('click', function (e) { e.stopPropagation(); var sb = document.querySelector('[data-share-btn]'); if (sb) sb.click(); else if (navigator.share) { navigator.share({ title: document.title, url: location.href.split('#')[0] }).catch(function () {}); } });
       card.addEventListener('click', function (e) { e.stopPropagation(); });
     }
     // ---- Sound check (data-voice-test + data-voice-status): speaks one sentence when tapped and says what the phone did, so "no sound" can be told apart: no voice on this browser, phone on silent, or volume down ----
