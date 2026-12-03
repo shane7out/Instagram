@@ -13,8 +13,8 @@ def sub(a, b):
 
 T = 'Patient CRM & AI for Chiropractors | KeyTechnologies.si'
 sub('<title>AI and Intake CRM for Law Firms | KeyTechnologies.si</title>', '<title>%s</title>' % T)
-sub('content="Custom intake CRM, document automation and phone and text answering for law firms in Manhattan Beach, the South Bay and Las Vegas."',
-    'content="Patient CRM, appointment reminders, phone and text answering and a practice dashboard for chiropractors and specialists in Manhattan Beach, the South Bay and Las Vegas."')
+sub('content="Custom intake CRM, document automation and phone and text answering for law firms in Las Vegas."',
+    'content="Patient CRM, appointment reminders, phone and text answering and a practice dashboard for chiropractors and specialists in Las Vegas."')
 sub('<meta property="og:title" content="AI and Intake CRM for Law Firms | KeyTechnologies.si">', '<meta property="og:title" content="%s">' % T)
 sub('content="Stop losing retainers to a slow intake process. Custom intake CRM and automation built around how your firm actually works."',
     'content="Stop losing patients to missed calls and empty appointment slots. Custom systems and a practice dashboard built around how your clinic actually works."')
@@ -24,11 +24,10 @@ sub('</svg>The Firm Problem</span>', '</svg>The Empty-Slot Problem</span>')
 sub('Stop losing retainers to <span class="accent">slow intake.</span>',
     'Stop losing patients to <span class="accent">missed calls</span> and empty slots.')
 sub('''Key Technologies builds custom intake CRM, document automation and phone/text answering
-          for law firms in Manhattan Beach, the South Bay, and Las Vegas — so no lead sits untouched between the
+          for law firms in Las Vegas — so no lead sits untouched between the
           first call and the retainer.''',
     '''Key Technologies builds custom patient CRM, appointment reminders, phone and text answering and a
-          practice dashboard for chiropractors and specialist clinics in Manhattan Beach, the South Bay, and
-          Las Vegas, so a new patient never goes unanswered and you can see the whole practice on one screen.''')
+          practice dashboard for chiropractors and specialist clinics in Las Vegas, so a new patient never goes unanswered and you can see the whole practice on one screen.''')
 sub('<h2>See what this looks like for your firm</h2>\n        <form', '<h2>See what this looks like for your practice</h2>\n        <form')
 sub('<h2>The firm that calls back first usually signs the client.</h2>', '<h2>The practice that answers first usually books the new patient.</h2>')
 sub('''A potential client who doesn't hear back within the day typically
@@ -83,7 +82,7 @@ i = s.index('<script type="application/ld+json">'); j = s.index('<script>\n(func
 svc = {"@context":"https://schema.org","@type":"Service","name":"AI Automation, Patient CRM & Practice Dashboard for Chiropractors and Specialists",
  "serviceType":"Patient CRM, appointment reminders, phone and text answering and practice dashboards",
  "provider":{"@type":"Organization","name":"Key Technologies","url":"https://keytechnologies.si/"},
- "areaServed":["Manhattan Beach, CA","Las Vegas, NV","Worldwide"],
+ "areaServed": ["Las Vegas, NV"],
  "description":"Custom patient CRM, appointment reminders, phone and text answering and a practice dashboard for chiropractors and specialist clinics.",
  "url":"https://keytechnologies.si/chiropractors-specialists.html"}
 fq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.replace('&amp;','&')}} for q,a in faq]}

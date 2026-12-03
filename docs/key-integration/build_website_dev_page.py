@@ -13,9 +13,9 @@ def sub(a, b):
     s = s.replace(a, b, 1)
 
 T = 'Custom Website Development | KeyTechnologies.si'
-D = 'Custom websites built around your business: fast, secure, easy to find, with chat and lead capture built in. Las Vegas, Manhattan Beach, worldwide.'
+D = 'Custom websites built around your business: fast, secure, easy to find, with chat and lead capture built in. Las Vegas.'
 sub('<title>AI and Intake CRM for Law Firms | KeyTechnologies.si</title>', '<title>%s</title>' % T.replace('&', '&amp;'))
-sub('content="Custom intake CRM, document automation and phone and text answering for law firms in Manhattan Beach, the South Bay and Las Vegas."', 'content="%s"' % D)
+sub('content="Custom intake CRM, document automation and phone and text answering for law firms in Las Vegas."', 'content="%s"' % D)
 sub('<meta property="og:title" content="AI and Intake CRM for Law Firms | KeyTechnologies.si">', '<meta property="og:title" content="%s">' % T.replace('&', '&amp;'))
 sub('content="Stop losing retainers to a slow intake process. Custom intake CRM and automation built around how your firm actually works."',
     'content="Custom websites built by a developer with 42+ years of computer and software experience: fast, secure, easy to find, with lead capture built in."')
@@ -24,10 +24,10 @@ sub('</svg>AI for Law Firms</p>', '</svg>Website Development</p>')
 sub('</svg>The Firm Problem</span>', '</svg>Why It Matters</span>')
 sub('Stop losing retainers to <span class="accent">slow intake.</span>', 'Websites built <span class="accent">around your business.</span>')
 sub('''Key Technologies builds custom intake CRM, document automation and phone/text answering
-          for law firms in Manhattan Beach, the South Bay, and Las Vegas — so no lead sits untouched between the
+          for law firms in Las Vegas — so no lead sits untouched between the
           first call and the retainer.''',
     '''Key Technologies designs and builds fast, secure websites with chat, personalization and lead
-          capture built in, for businesses in Las Vegas, Manhattan Beach and worldwide. Built by a developer with 42+ years
+          capture built in, for businesses in Las Vegas. Built by a developer with 42+ years
           of computer and software experience.''')
 sub('<h2>See what this looks like for your firm</h2>\n        <form', '<h2>Tell us about the website you want</h2>\n        <form')
 sub('<a class="btn btn-ghost" href="index.html#services">See All Services</a>', '<a class="btn btn-ghost" href="key-platform/demos/website-development.html">Try the website demo</a>')
@@ -102,7 +102,7 @@ i = s.index('<script type="application/ld+json">'); j = s.index('<script>\n(func
 svc = {"@context":"https://schema.org","@type":"Service","name":"Custom Website Development",
  "serviceType":"Custom website development, web applications, WordPress and PHP migration, accessibility and security, search and AI visibility",
  "provider":{"@type":"Organization","name":"Key Technologies","url":"https://keytechnologies.si/"},
- "areaServed":["Las Vegas, NV","Manhattan Beach, CA","Worldwide"],
+ "areaServed": ["Las Vegas, NV"],
  "description":"Custom websites built around the business, with chat and lead capture, built and secured by one developer with 42+ years of experience.",
  "url":"https://keytechnologies.si/website-development.html"}
 fq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.replace('&amp;','&')}} for q,a in faq]}

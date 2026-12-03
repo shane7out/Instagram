@@ -14,9 +14,9 @@ def sub(a, b):
     s = s.replace(a, b, 1)
 
 T = 'Custom Mobile Apps for iPhone & Android | KeyTechnologies.si'
-D = 'We build custom mobile apps for iPhone and Android, including an Android APK you own, plus the websites behind them. Las Vegas, Manhattan Beach, worldwide.'
+D = 'We build custom mobile apps for iPhone and Android, including an Android APK you own, plus the websites behind them. Las Vegas.'
 sub('<title>AI and Intake CRM for Law Firms | KeyTechnologies.si</title>', '<title>%s</title>' % T.replace('&', '&amp;'))
-sub('content="Custom intake CRM, document automation and phone and text answering for law firms in Manhattan Beach, the South Bay and Las Vegas."', 'content="%s"' % D)
+sub('content="Custom intake CRM, document automation and phone and text answering for law firms in Las Vegas."', 'content="%s"' % D)
 sub('<meta property="og:title" content="AI and Intake CRM for Law Firms | KeyTechnologies.si">', '<meta property="og:title" content="%s">' % T.replace('&', '&amp;'))
 sub('content="Stop losing retainers to a slow intake process. Custom intake CRM and automation built around how your firm actually works."',
     'content="Custom apps for iPhone and Android, with an Android APK file you own, built by a team with 42+ years of computer and software experience."')
@@ -25,11 +25,11 @@ sub('</svg>AI for Law Firms</p>', '</svg>Mobile App Development</p>')
 sub('</svg>The Firm Problem</span>', '</svg>Why an App</span>')
 sub('Stop losing retainers to <span class="accent">slow intake.</span>', 'Custom mobile apps for <span class="accent">iPhone and Android.</span>')
 sub('''Key Technologies builds custom intake CRM, document automation and phone/text answering
-          for law firms in Manhattan Beach, the South Bay, and Las Vegas — so no lead sits untouched between the
+          for law firms in Las Vegas — so no lead sits untouched between the
           first call and the retainer.''',
     '''Key Technologies designs and builds mobile apps for iPhone and Android, including a standalone Android
           APK file you own, with the website and systems behind them. Built by a developer with 42+ years of computer and
-          software experience, for businesses in Las Vegas, Manhattan Beach and worldwide.''')
+          software experience, for businesses in Las Vegas.''')
 sub('<h2>See what this looks like for your firm</h2>\n        <form', '<h2>Tell us about the app you want</h2>\n        <form')
 sub('<a class="btn btn-ghost" href="index.html#services">See All Services</a>', '<a class="btn btn-ghost" href="key-platform/demos/mobile-apps.html">Try the app demo</a>')
 
@@ -105,7 +105,7 @@ i = s.index('<script type="application/ld+json">'); j = s.index('<script>\n(func
 svc = {"@context":"https://schema.org","@type":"Service","name":"Custom Mobile App Development for iPhone and Android",
  "serviceType":"Mobile app development, Android APK delivery, iPhone apps, cross-platform apps, installable web apps, websites and back ends",
  "provider":{"@type":"Organization","name":"Key Technologies","url":"https://keytechnologies.si/"},
- "areaServed":["Las Vegas, NV","Manhattan Beach, CA","Worldwide"],
+ "areaServed": ["Las Vegas, NV"],
  "description":"Custom mobile apps for iPhone and Android, including a standalone Android APK file the client owns, plus the websites and systems behind them.",
  "url":"https://keytechnologies.si/mobile-apps.html"}
 fq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.replace('&amp;','&')}} for q,a in faq]}

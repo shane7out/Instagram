@@ -203,8 +203,6 @@ def shell(c, body, ld_graph):
   <ul>
     <li><a href="index.html#about">About Shane</a></li>
     <li><a href="las-vegas.html">Las Vegas</a></li>
-    <li><a href="manhattan-beach.html">Manhattan Beach</a></li>
-    <li><a href="los-angeles.html">Los Angeles</a></li>
     <li><a href="index.html#locations">Locations</a></li>
     <li><a href="index.html#faq">FAQ</a></li>
     <li><a href="keys/">Key</a></li>
@@ -226,8 +224,6 @@ def shell(c, body, ld_graph):
       <li><a href="key-platform/index.html#library">Demos</a></li>
       <li><a href="guides/index.html">Guides</a></li>
       <li><a href="las-vegas.html">Las Vegas</a></li>
-      <li><a href="manhattan-beach.html">Manhattan Beach</a></li>
-      <li><a href="los-angeles.html">Los Angeles</a></li>
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#locations">Locations</a></li>
       <li><a href="index.html#faq">FAQ</a></li>
@@ -236,7 +232,7 @@ def shell(c, body, ld_graph):
       <li><a href="terms.html">Terms</a></li>
     </ul>
     <a class="foot-phone" href="book.html">Book a Call</a>
-    <p class="foot-fine">Manhattan Beach, California &middot; Las Vegas, Nevada &middot; Remote worldwide &middot; Any language</p>
+    <p class="foot-fine">Las Vegas, Nevada &middot; Any language</p>
     <p class="foot-fine">&copy; <span id="kpYear"></span> Key Technologies. All rights reserved.</p>
   </div>
 </footer>

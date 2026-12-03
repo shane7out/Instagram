@@ -20,8 +20,8 @@ def section(start_marker, end_marker, new):
 # head
 sub('<title>AI and Intake CRM for Law Firms | KeyTechnologies.si</title>',
     '<title>AI and Guest CRM for Restaurants | KeyTechnologies.si</title>')
-sub('content="Custom intake CRM, document automation and phone and text answering for law firms in Manhattan Beach, the South Bay and Las Vegas."',
-    'content="Custom guest CRM, phone and text answering, review replies and social content for restaurants in Las Vegas and Southern California."')
+sub('content="Custom intake CRM, document automation and phone and text answering for law firms in Las Vegas."',
+    'content="Custom guest CRM, phone and text answering, review replies and social content for restaurants in Las Vegas."')
 sub('<meta property="og:title" content="AI and Intake CRM for Law Firms | KeyTechnologies.si">',
     '<meta property="og:title" content="AI and Guest CRM for Restaurants | KeyTechnologies.si">')
 sub('content="Stop losing retainers to a slow intake process. Custom intake CRM and automation built around how your firm actually works."',
@@ -36,10 +36,10 @@ sub('</svg>The Firm Problem</span>','</svg>The Missed-Call Problem</span>')
 sub('Stop losing retainers to <span class="accent">slow intake.</span>',
     'Stop losing tables to <span class="accent">unanswered</span> calls, messages and reviews.')
 sub('''Key Technologies builds custom intake CRM, document automation and phone/text answering
-          for law firms in Manhattan Beach, the South Bay, and Las Vegas — so no lead sits untouched between the
+          for law firms in Las Vegas — so no lead sits untouched between the
           first call and the retainer.''',
     '''Key Technologies builds custom guest CRM, phone and text answering, review replies and social
-          content for restaurants in Las Vegas and Southern California — so a call, a direct message or a review
+          content for restaurants in Las Vegas — so a call, a direct message or a review
           never sits unanswered while the dining room is full.''')
 sub('<span class="eyebrow">Free AI Opportunity Review</span>\n        <h2>See what this looks like for your firm</h2>',
     '<span class="eyebrow">Free AI Opportunity Review</span>\n        <h2>See what this looks like for your restaurant</h2>')
@@ -111,7 +111,7 @@ i = s.index('<script type="application/ld+json">'); j = s.index('<script>\n(func
 svc = {"@context":"https://schema.org","@type":"Service","name":"AI Automation & Guest CRM for Restaurants",
  "serviceType":"Restaurant CRM, phone and text answering, review and content automation",
  "provider":{"@type":"Organization","name":"Key Technologies","url":"https://keytechnologies.si/"},
- "areaServed":["Las Vegas, NV","Orange County, CA","Southern California","Worldwide"],
+ "areaServed": ["Las Vegas, NV"],
  "description":"Custom guest CRM, phone and text answering, review replies and social content built specifically for restaurants, so a call, message or review never sits unanswered.",
  "url":"https://keytechnologies.si/restaurants.html"}
 fq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.replace('&amp;','&')}} for q,a in faq]}
