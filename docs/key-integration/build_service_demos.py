@@ -85,7 +85,7 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey-v22.mp4', '../../video/restaurant-guest-journey-poster-v8.jpg', 'Watch: one guest\'s visit, start to finish',
+ 'guest-journey': ('../../video/restaurant-guest-journey-v23.mp4', '../../video/restaurant-guest-journey-poster-v8.jpg', 'Watch: one guest\'s visit, start to finish',
                    'A five-minute animated walk-through of one guest\'s visit, from the code on the table to rewards, events and giveaways, birthday and anniversary greetings, the counter, the owner\'s settings, many languages, and what it looks like for any business. No username or password to remember, just the QR code.',
                    'This animation was made by KeyTechnologies.si for this page.'),
 }
@@ -100,7 +100,7 @@ HOSTED_TRANSCRIPTS = {
   ('0:50', 'Step 1, a welcome offer before they order: "A gift before you order. Would you like a FREE APPETIZER on your next visit?" Yes, please! or Maybe later. "A thank-you for coming in. The guest chooses whether to accept."'),
   ('1:00', 'Step 2, capture the dates that matter: "Claim your reward." Name (Mary Johnson), phone, email, birthday (optional) and anniversary (optional). A box is ticked: "Yes, text me offers and greetings from Bella Casa. Reply STOP any time." "Everything beyond a name is the guest\'s choice. Texts need a yes first."'),
   ('1:15', 'Step 3, their reward is ready: FREE APPETIZER for Mary, next visit. Unique code MJ-7K29. 14 days to use it.'),
-  ('1:23', 'Step 4, redeemed with one tap: Mary\'s wallet shows her reward, FREE APPETIZER, code MJ-7K29, 11 days left, and a Redeem now button. She taps it, the reward bursts into fireworks, and a REDEEMED card shows the date (Dec 3, 2026), the time to the millisecond (7:42:18.307 PM) and a code for the restaurant (RX-4821). "One tap. Used instantly, stamped, with a code for the restaurant." The cashier just watches. Sample screen.'),
+  ('1:23', 'Step 4, redeemed with one tap: Mary\'s wallet shows her reward, FREE APPETIZER, code MJ-7K29, 11 days left, and a Redeem now button. She taps it, the reward bursts into fireworks, and a REDEEMED card shows the date (Dec 3, 2026), the time to the millisecond (7:42:18.307 PM), and a QR code and number (RX-4821) for the restaurant\'s own system. "One tap. Used instantly, stamped, with a code or QR for your system." The cashier just watches. "Set up to fit your system." Sample screen.'),
   ('1:32', 'Step 5, every visit earns rewards: Mary\'s wallet at Bella Casa. Visits 1 to 4 each add 10 rewards and the balance grows to 40. "No cash value." "Every scan adds rewards to the guest\'s balance."'),
   ('1:41', 'Step 6, spend them your way (examples): free drink, 15 rewards; free dessert, 25; giveaway entry, 30; special event invitation, 60. "The more they visit, the more they unlock": 3 visits, a free drink; 5 visits, dessert on us; 10 visits, a special event. "You choose what rewards are worth. Examples shown."'),
   ('1:52', 'Step 7, events and giveaways, too (sample numbers): a Saturday party with 200 guests there and a pool of 2,000 rewards shared equally, 10 rewards each; a Friday drawing for dinner for four, every visit earning an entry. "No cash value." "Rewards can power parties, events and giveaways."'),
