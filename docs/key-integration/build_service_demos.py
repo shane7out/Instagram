@@ -85,7 +85,7 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey-v20.mp4', '../../video/restaurant-guest-journey-poster-v8.jpg', 'Watch: one guest\'s visit, start to finish',
+ 'guest-journey': ('../../video/restaurant-guest-journey-v21.mp4', '../../video/restaurant-guest-journey-poster-v8.jpg', 'Watch: one guest\'s visit, start to finish',
                    'A five-minute animated walk-through of one guest\'s visit, from the code on the table to rewards, events and giveaways, birthday and anniversary greetings, the counter, the owner\'s settings, many languages, and what it looks like for any business. No username or password to remember, just the QR code.',
                    'This animation was made by KeyTechnologies.si for this page.'),
 }
@@ -115,8 +115,8 @@ HOSTED_TRANSCRIPTS = {
   ('4:00', 'For the owner, remember every special day (sample data): 3 birthdays and 2 anniversaries this week. Mary J., birthday, Thursday. Dan and Priya, anniversary, Saturday. Alex T., birthday, Sunday. Sam and Lee, anniversary, Tuesday. Each marked "Greeting ready." Only guests who said yes. "Your week at a glance, so no birthday or anniversary slips by."'),
   ('4:14', 'For the owner, you choose the offers (sample settings for Bella Casa): welcome offer, free appetizer; birthday treat, dessert on the house; anniversary treat, dessert for two; reward good for 14 days. "You decide what to offer. Every reward has an end date."'),
   ('4:23', 'Every language: "In your guests\' language." The welcome offer (a free appetizer on the next visit) shown in Spanish, Chinese, Korean, Vietnamese, Filipino and Arabic, with chips for Spanish, Chinese, Japanese, Korean, Vietnamese, Filipino, Russian, Arabic, Hindi, Portuguese, French, Italian, German, Turkish, Greek and "many more". Sample translations. "Virtually any language, in writing and by voice. A person should check the important wording."'),
-  ('4:35', 'Any size: from one barber shop (a few hundred guests), to a company with many locations (hundreds of thousands), to millions of guests, "the same simple scan." Built on a strong cloud database: secure by design, each business sees only its own guests, no passwords for guests to lose. "Built on a cloud platform designed for millions of guests."'),
-  ('4:45', 'Any business, not just restaurants (examples only): a barber shop, a coffee shop, a salon, a gym, a small company and a big company. Same permission rules. "Ask us how it would fit your business."'),
+  ('4:35', 'Any size: from one small business (a few hundred guests), to a company with many locations (hundreds of thousands), to millions of guests, "the same simple scan." Built on a strong cloud database: secure by design, each business sees only its own guests, no passwords for guests to lose. "Built on a cloud platform designed for millions of guests."'),
+  ('4:45', 'Any business, not just restaurants: restaurants, any other business that could need it, and small to big, "we handle it all." Same permission rules, set up for you. "Ask us how it would fit your business."'),
   ('4:57', 'The close: "One scan. Many reasons to come back." Welcome offers, menu answers, reviews, rewards, birthdays, anniversaries, friends, any business. "Texts only go to guests who said yes."'),
   ('5:06', 'The voice: "If you would like to have this for your business, fill out the form, and we\'ll get right back to you." A contact card follows with a Fill out the form button.'),
  ],

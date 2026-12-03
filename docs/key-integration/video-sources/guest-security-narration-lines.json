@@ -21,7 +21,7 @@
 ],
 [
 56.0,
-"Each business sees only its own guests. These rules are enforced by the database itself, not just hidden on a screen. So a barber shop never sees a restaurant's guest list, and the reverse."
+"Each business sees only its own guests. These rules are enforced by the database itself, not just hidden on a screen. So one business never sees another's guest list, and nobody can browse across them."
 ],
 [
 69.2,
@@ -33,7 +33,7 @@
 ],
 [
 90.8,
-"It's built to grow. From one barber shop to millions of guests, it runs on a strong cloud database, on a platform designed for exactly that kind of scale."
+"It's built to grow. From one small business to millions of guests, it runs on a strong cloud database, on a platform designed for exactly that kind of scale."
 ],
 [
 101.6,
