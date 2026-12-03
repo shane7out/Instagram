@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://ipapi.co https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1--><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Page | KeyTechnologies.si</title><meta name="description" content="Internal testing page: watch live changes being made."><meta name="theme-color" content="#0f171e">
+<link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/lato.css">
+<link rel="stylesheet" href="key-platform/site-base.css"><link rel="stylesheet" href="key-platform/site-extra.css">
+<link rel="canonical" href="https://keytechnologies.si/demo.html">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+  .city-hero{padding-block:56px 36px;border-top:none;}
+  .crumbs{font-size:14px;color:var(--ink-dim);margin-bottom:18px;}
+  .crumbs a{color:var(--key-light);text-decoration:underline;text-underline-offset:3px;}
+  .city-hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;}
+  @media (max-width:900px){.city-hero-grid{grid-template-columns:1fr;gap:26px;}}
+  .city-hero h1{font-size:clamp(34px,5.4vw,54px);line-height:1.08;font-weight:900;}
+  .free-card{background:var(--card);border:1px solid var(--key-blue);border-radius:18px;padding:24px;box-shadow:0 14px 40px rgba(0,0,0,.4);}
+  .free-card .eyebrow{display:block;margin-bottom:6px;}
+  .free-card h2{font-size:24px;margin-bottom:14px;line-height:1.2;}
+  .free-card ul{list-style:none;display:grid;gap:11px;margin:0 0 18px;padding:0;}
+  .free-card li{display:flex;gap:10px;font-size:16px;line-height:1.5;color:#dbe4ee;}
+  .free-card li::before{content:"✓";color:var(--key-light);font-weight:900;flex:none;}
+  .free-card .btn{display:block;text-align:center;text-decoration:none;}
+  .free-card .fine{font-size:13px;color:var(--ink-dim);text-align:center;margin-top:10px;}
+  .city-hero h1 .accent{color:var(--key-light);}
+  .city-hero .lead{font-size:clamp(17px,2.2vw,20px);line-height:1.6;color:#dbe4ee;max-width:62ch;margin:16px 0 24px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;}
+  .hero-ctas .btn{text-decoration:none;flex:0 0 auto;}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  @media (max-width:700px){.why-grid{grid-template-columns:1fr;}}
+  .why-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;}
+  .why-card h3{font-size:19px;margin-bottom:6px;} .why-card p{font-size:15.5px;color:var(--ink-dim);}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s;}
+  @media (max-width:900px){.steps{grid-template-columns:1fr 1fr;}} @media (max-width:520px){.steps{grid-template-columns:1fr;}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;counter-increment:s;}
+  .step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid var(--key-blue);color:var(--key-light);font-weight:900;margin-bottom:10px;}
+  .step h3{font-size:18px;margin-bottom:4px;} .step p{font-size:15px;color:var(--ink-dim);}
+  .roots{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;}
+  @media (max-width:860px){.roots{grid-template-columns:1fr;}}
+  .roots p{font-size:17px;line-height:1.7;color:#dbe4ee;margin-bottom:14px;} .roots p a:not(.btn){color:var(--key-light);text-decoration:underline;text-underline-offset:3px;}
+  .roots .about-photo{margin:0 auto 0 0;}
+  .faq-list details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;}
+  .faq-list summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:14px;}
+  .faq-list summary::-webkit-details-marker{display:none} .faq-list summary::after{content:"+";color:var(--key-light);font-weight:900;}
+  .faq-list details[open] summary::after{content:"–";}
+  .faq-list details p{padding:0 18px 16px;font-size:16px;line-height:1.65;color:#dbe4ee;}
+  .city-cta{text-align:center;background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:52px;}
+  .city-cta h2{margin-bottom:10px;} .city-cta p{max-width:54ch;margin:0 auto 22px;font-size:16.5px;color:var(--ink-dim);}
+  .city-cta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;} .city-cta .btn{text-decoration:none;}
+  .sw-card .go,.g-card .go{display:inline-block;}
+  .g-card .go{margin-top:10px;}
+</style>
+<style id="nosway">html{overscroll-behavior-x:none}body{touch-action:pan-y pinch-zoom}</style></head>
+<body>
+<header>
+  <div class="wrap nav-row">
+    <a class="logo" href="index.html" aria-label="KeyTechnologies.si — home">
+      <svg width="37" height="16" viewBox="0 4 116 50" aria-hidden="true"><defs><linearGradient id="kg1" x1="0" y1="5" x2="0" y2="53" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF3AE"/><stop offset=".22" stop-color="#F9D75C"/><stop offset=".48" stop-color="#E8B02C"/><stop offset=".56" stop-color="#BE8218"/><stop offset=".68" stop-color="#EFC443"/><stop offset=".88" stop-color="#FBE48A"/><stop offset="1" stop-color="#C99220"/></linearGradient></defs><g fill="none" stroke="url(#kg1)"><circle cx="24" cy="30" r="19" stroke-width="8"/><circle cx="24" cy="30" r="8.5" stroke-width="3"/></g><g fill="url(#kg1)"><rect x="42" y="26.5" width="72" height="7" rx="1"/><rect x="45" y="21" width="6" height="18" rx="2"/><rect x="55" y="23" width="5" height="14" rx="2"/><path d="M90,33H98V45H90ZM102,33H114V51H102Z"/></g><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M9,20A17,17 0 0 1 24,12" stroke-width="3" stroke-opacity=".9"/><path d="M46,28H112" stroke-width="1.6" stroke-opacity=".9"/><path d="M104,35V49" stroke-width="1.4" stroke-opacity=".8"/></g></svg>
+      <span class="logo-word">KEYTECHNOLOGIES<span class="logo-si">.SI</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#audit">Free Website Audit</a></li>
+        <li><a href="key-platform/index.html#library">Demos</a></li>
+        <li><a href="guides/index.html">Guides</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="book.html">Book a Call</a>
+      <a class="home-btn" href="index.html" aria-label="Home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Home</span></a>
+      <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mm-account" id="mmAccount" href="rewards.html"><span>Log in</span><small>Key Rewards member</small></a>
+  <div class="mm-cta-row">
+    <a class="btn btn-primary" href="book.html">Book a Call</a>
+    <a class="btn btn-ghost" href="index.html#audit">Free Website Audit</a>
+  </div>
+  <p class="mm-group-label">Explore</p>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#about">About Shane</a></li>
+    <li><a href="key-platform/index.html#library">Demos</a></li>
+    <li><a href="guides/index.html">Guides</a></li>
+    <li><a href="demo.html">Languages</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#industries">Industries</a></li>
+    <li><a href="index.html#solutions">Solutions</a></li>
+    <li><a href="index.html#method">How It Works</a></li>
+    <li><a href="index.html#results">Results</a></li>
+  </ul>
+  <p class="mm-group-label">Company</p>
+  <ul>
+    <li><a href="las-vegas.html">Las Vegas</a></li>
+    <li><a href="index.html#locations">Locations</a></li>
+    <li><a href="index.html#faq">FAQ</a></li>
+    <li><a href="keys/">Key</a></li>
+  </ul>
+  <a class="btn btn-primary" style="width:100%" href="index.html#lead-short">Get My Free Review</a>
+</div>
+<main id="main">
+<section class="wrap city-hero" data-version="v1">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Demo page</span></nav>
+  <p class="eyebrow">For internal testing</p>
+  <h1 id="dm-h">Demo page: <span class="accent">watch live changes</span> being made here</h1>
+  <p class="lead" id="dm-lead">This page is for testing. Changes made here show up after the page refreshes.</p>
+  <div id="dm-bar" style="display:none;margin:18px 0;padding:14px 16px;border:2px solid var(--key-blue,#00a8e1);border-radius:14px;background:rgba(0,168,225,.12);font-weight:800">
+    <span id="dm-bar-t">A new version is ready.</span> <button type="button" id="dm-reload" class="btn btn-primary" style="margin-left:10px;min-height:44px">Show me the change</button>
+  </div>
+  <div class="panel" style="margin:18px 0;padding:18px 20px">
+    <h2 style="margin:0 0 10px;font-size:1.2em">The page you are looking at</h2>
+    <p style="margin:0 0 6px"><strong>Version:</strong> <span id="dm-v">v1</span></p>
+    <p style="margin:0 0 6px"><strong>Changed:</strong> <span id="dm-stamp">2026-12-03 18:47:37 UTC</span></p>
+    <p style="margin:0 0 6px"><strong>You opened it at:</strong> <span id="dm-open"></span></p>
+    <p style="margin:0"><strong>Right now:</strong> <span id="dm-clock"></span></p>
+  </div>
+  <div class="panel" id="dm-live" style="margin:18px 0;padding:18px 20px">
+    <h2 style="margin:0 0 10px;font-size:1.2em">Live area</h2>
+    <p style="margin:0" id="dm-live-p">Nothing has been changed yet. When a change is made, this area updates.</p>
+  </div>
+  <p class="micro" style="color:var(--muted,#9bb4c4)">This page checks for a new version every few seconds and tells you when one is ready. A change made here goes live in about four minutes, then shows up on the next check.</p>
+</section>
+<script>
+(function(){
+  var cur=document.querySelector('[data-version]').getAttribute('data-version');
+  var $=function(i){return document.getElementById(i)};
+  function pad(n){return (n<10?'0':'')+n}
+  function now(){var d=new Date();return d.toLocaleTimeString()}
+  $('dm-open').textContent=now();
+  setInterval(function(){$('dm-clock').textContent=now()},1000);$('dm-clock').textContent=now();
+  $('dm-reload').addEventListener('click',function(){location.reload()});
+  function check(){
+    if(document.visibilityState==='hidden')return;
+    fetch('demo.html?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+      var m=/data-version="([^"]+)"/.exec(t);
+      if(m&&m[1]!==cur){$('dm-bar').style.display='block';$('dm-bar-t').textContent='A new version is ready ('+m[1]+').'}
+    }).catch(function(){});
+  }
+  setInterval(check,8000);
+})();
+</script>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="KeyTechnologies.si — home">
+      <svg width="37" height="16" viewBox="0 4 116 50" aria-hidden="true"><defs><linearGradient id="kg4" x1="0" y1="5" x2="0" y2="53" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF3AE"/><stop offset=".22" stop-color="#F9D75C"/><stop offset=".48" stop-color="#E8B02C"/><stop offset=".56" stop-color="#BE8218"/><stop offset=".68" stop-color="#EFC443"/><stop offset=".88" stop-color="#FBE48A"/><stop offset="1" stop-color="#C99220"/></linearGradient></defs><g fill="none" stroke="url(#kg4)"><circle cx="24" cy="30" r="19" stroke-width="8"/><circle cx="24" cy="30" r="8.5" stroke-width="3"/></g><g fill="url(#kg4)"><rect x="42" y="26.5" width="72" height="7" rx="1"/><rect x="45" y="21" width="6" height="18" rx="2"/><rect x="55" y="23" width="5" height="14" rx="2"/><path d="M90,33H98V45H90ZM102,33H114V51H102Z"/></g><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M9,20A17,17 0 0 1 24,12" stroke-width="3" stroke-opacity=".9"/><path d="M46,28H112" stroke-width="1.6" stroke-opacity=".9"/><path d="M104,35V49" stroke-width="1.4" stroke-opacity=".8"/></g></svg>
+      <span class="logo-word">KEYTECHNOLOGIES<span class="logo-si">.SI</span></span>
+    </a>
+    <ul class="foot-links">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#audit">Free Website Audit</a></li>
+      <li><a href="key-platform/index.html#library">Demos</a></li>
+      <li><a href="guides/index.html">Guides</a></li>
+    <li><a href="demo.html">Languages</a></li>
+      <li><a href="las-vegas.html">Las Vegas</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#locations">Locations</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="keys/">Key</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+    </ul>
+    <a class="foot-phone" href="book.html">Book a Call</a>
+    <p class="foot-fine">Manhattan Beach, California &middot; Las Vegas, Nevada &middot; Remote worldwide</p>
+    <p class="foot-fine">&copy; <span id="kpYear"></span> Key Technologies. All rights reserved.</p>
+  </div>
+</footer>
+<script>(function(){var b=document.getElementById("burgerBtn"),m=document.getElementById("mobileMenu");if(!b||!m)return;
+function c(){m.classList.remove("open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Open menu")}
+function o(){m.classList.add("open");b.setAttribute("aria-expanded","true");b.setAttribute("aria-label","Close menu")}
+b.addEventListener("click",function(){m.classList.contains("open")?c():o()});
+m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",c)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")c()});
+var y=document.getElementById("kpYear");if(y)y.textContent=new Date().getFullYear();
+try{if(localStorage.getItem("lvr_wallet_token")){var a=document.getElementById("mmAccount");if(a){a.href=a.href.replace("rewards.html","my-account.html");a.querySelector("span").textContent="My Account";a.querySelector("small").textContent="Logged in"}}}catch(e){}
+})();
+(function(){var els=document.querySelectorAll(".reveal");
+if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{rootMargin:"0px 0px -8% 0px",threshold:0.05});
+els.forEach(function(e){io.observe(e)});})();
+</script>
+<script src="key-platform/kp-sound.js" defer></script>
+<!--KTCTA--><script src="/cta-bar.js" defer></script><!--/KTCTA-->
+<script src="key-platform/pv.js" defer></script>
+</body></html>

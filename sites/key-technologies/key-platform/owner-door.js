@@ -7,7 +7,7 @@
    this only saves typing the address. No tracking, no network calls. */
 (function () {
   var count = 0, timer = null, WAIT = 650;
-  var INBOX = 'https://lvr-data-a60c1.web.app/key-inbox.html', STATS = '/key-pageviews.html', MAIL = 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1';
+  var INBOX = 'https://lvr-data-a60c1.web.app/key-inbox.html', STATS = '/key-pageviews.html', MAIL = 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1', DEMO = '/demo.html';
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('header a.logo, a.logo');
     if (!a) return;
@@ -18,6 +18,7 @@
       var n = count; count = 0; timer = null;
       if (n === 2) location.href = INBOX;
       else if (n === 3) location.href = MAIL;
+      else if (n === 4) location.href = DEMO;   // Shane, 2026-12-03: four quick taps open the Demo page (watch live changes). Two taps is still the Inbox.
     }, WAIT);
   }, true);
 })();
