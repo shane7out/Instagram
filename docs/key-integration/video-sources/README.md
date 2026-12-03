@@ -17,3 +17,5 @@ Second video, same engine, look and voice: guest-security-video.html (13 scenes,
 Built in pieces (scene files concatenated with the engine from guest-security-video.html); a child element must never set `visibility:visible` (it would show through a hidden scene): use opacity only.
 Render: frames 0..12186 (the last 0.4 s of the animation is a fade to black, so the video stops at frame 12185 and a 7.1 s still of that frame follows), same encode as above, narrate_video.py with --fill=0.7 --pitch=1.05, no --speedup. Final 413.3 s, -16.4 LUFS.
 Served at sites/key-technologies/video/rewards-software-tour-v1.mp4 (+ poster-v1.jpg, audio.m4a); embedded in rewards-software.html (#tour) with the end card at 408 s.
+
+2026-12-03 (later, v2, 7:08): added scenes r13a "A CRM we built" and r13b "Duplicates merged" after the monthly report, removed the FAQ scene r23: 27 scenes, 351 s of animation = 12636 frames; the video stops at frame 12617 (the last 18 frames fade out) and a 7.1 s still of it follows; 427.7 s. Lines file has 27 entries; per-line WAVs from the first version were renamed to the new numbers and only the two new lines were spoken.
