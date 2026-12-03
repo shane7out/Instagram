@@ -28,3 +28,7 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - Use "they/them" for a creator unless told otherwise. Honest wording: say what holds up and what needs care; no promises of results; no pricing; attorney-first for regulated topics.
 - Details of the process: docs/key-integration/SEO_PLAN.md ("Video briefing pipeline") and NEXT_STEPS.md items 458-479.
 
+
+## Standing rule: "Key Technologies" never splits across two lines (decided 2026-12-03)
+- In visible page text the words "Key Technologies" are joined with a non-breaking space (&nbsp;). After ANY generator or page edit, run `python3 docs/key-integration/keep_key_technologies_together.py` as one of the last steps (it is idempotent and only touches body text). New text you write by hand should use `Key&nbsp;Technologies`.
+- The bio on the home page says Shane is genuinely excited about this technology, in his own words (2026-12-03). Keep it.
