@@ -4,9 +4,8 @@
        browser language, time zone, device type (phone/tablet/desktop), the in-app browser if there is one (Instagram,
        Facebook, TikTok), a campaign tag if the link had one (utm_*), a random tab id that is forgotten when the tab
        closes, and a random visitor id kept on this device so a returning visitor is recognised;
-     - the rough place and network (2026-11-27, Shane's decision): the visitor's IP address, city, region, country, a
-       map spot (rounded to about a mile) and the internet provider, from one lookup to ipwho.is (or ipapi.co if that
-       fails). That lookup is the only outside service the counter uses, and the result is kept on the device for 12 hours;
+     - NO place lookup any more (2026-12-03, Shane's decision): no IP address, city, map spot or internet provider is sent to an
+       outside service or recorded. The counter uses no outside service at all;
      - how long the page was actually in view and how far down it was scrolled;
      - which main buttons and links were pressed (name only), which form was sent (the form's name only, never
        what was typed), and which addresses led to the "page not found" page;
@@ -91,41 +90,9 @@
     } catch (e) {}
   })();
 
-  // ---------- the rough place (one outside lookup, kept on the device for 12 hours) ----------
-  function lookup(cb) {
-    var G = null; try { G = JSON.parse(localStorage.getItem('kt_geo') || 'null'); } catch (e) {}
-    if (G && G.ip && Date.now() - (G.t || 0) < 12 * 3600 * 1000) return cb(G);
-    var done = false;
-    function fin(g) { if (done) return; done = true; if (g) { g.t = Date.now(); try { localStorage.setItem('kt_geo', JSON.stringify(g)); } catch (e) {} } cb(g || null); }
-    function num(x) { x = Number(x); return isFinite(x) ? Math.round(x * 100) / 100 : null; }
-    function second() {
-      fetch('https://ipapi.co/json/').then(function (r) { return r.json(); }).then(function (j) {
-        fin(j && j.ip ? { ip: j.ip, city: j.city, reg: j.region, cc: j.country_code, lat: num(j.latitude), lon: num(j.longitude), isp: j.org } : null);
-      }).catch(function () { fin(null); });
-    }
-    try {
-      fetch('https://ipwho.is/?fields=success,ip,city,region,country_code,latitude,longitude,connection').then(function (r) { return r.json(); }).then(function (j) {
-        if (j && j.success !== false && j.ip) fin({ ip: j.ip, city: j.city, reg: j.region, cc: j.country_code, lat: num(j.latitude), lon: num(j.longitude), isp: j.connection && j.connection.isp });
-        else second();
-      }).catch(second);
-    } catch (e) { second(); }
-    setTimeout(function () { fin(null); }, 6000);
-  }
-  lookup(function (g) {
-    if (!g) return;
-    var e = { t: Date.now(), k: 'g', p: page, v: vid };
-    if (sid) e.s = sid;
-    if (pid) e.pid = pid;
-    if (inapp) e.app = inapp;
-    if (g.ip) e.ip = clean(g.ip, 45);
-    if (g.city) e.city = clean(g.city, 80);
-    if (g.reg) e.reg = clean(g.reg, 80);
-    if (/^[A-Za-z]{2}$/.test(g.cc || '')) e.cc = String(g.cc).toUpperCase();
-    if (typeof g.lat === 'number' && g.lat >= -90 && g.lat <= 90) e.lat = g.lat;
-    if (typeof g.lon === 'number' && g.lon >= -180 && g.lon <= 180) e.lon = g.lon;
-    if (g.isp) e.isp = clean(g.isp, 100);
-    setTimeout(function () { if (newRules) post('/events', e, true); }, 1500);
-  });
+  // ---------- no place lookup (Shane, 2026-12-03: "never use my IP") ----------
+  // This counter no longer sends anyone's IP address to an outside service and records no IP, city, map spot or internet provider.
+  // Older records made before this date may still hold them; the owner report only shows what exists.
 
   // ---------- events (names only) ----------
   var sent = 0;

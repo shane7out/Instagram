@@ -15,8 +15,6 @@ www.google-analytics.com                   # Google Analytics (off)
 *.analytics.google.com                     # Google Analytics (off)
 formspree.io                               # form handler (not configured yet)
 formsubmit.co                              # lead alert copy by email
-ipwho.is                                   # visitor place lookup (visitor report)
-ipapi.co                                   # backup place lookup (visitor report)
 www.instagram.com                          # one embedded reel on two demo pages, chosen by Shane
 instagram.com                              # plain links
 www.youtube-nocookie.com                  # ONE embedded video on guides/ai-is-now-si-see-it-yourself.html, chosen by Shane (OK 2026-12-02); privacy-friendly player, loads only after a click
