@@ -2,7 +2,7 @@
    States: draft | prototype | approved | available | retired.
    Only approved or available offerings may be quoted or billed as live products.
    Everything below is draft or prototype today. Prices are illustrative, not an offer. */
-window.KEY_STATES={draft:'Idea or plan only',prototype:'Demo exists, not for sale',approved:'Owner-approved, not yet launched',available:'Live and sellable',retired:'No longer offered'};
+window.KEY_STATES={draft:'Idea or plan only',prototype:'Demo exists, not offered yet',approved:'Owner-approved, not yet launched',available:'Live and ready to offer',retired:'No longer offered'};
 window.KEY_SELLABLE=function(s){return s==='approved'||s==='available'};
 window.KEY_CATALOG=[
 {id:'voice',name:'24/7 AI Voice Receptionist',category:'Customer communications',state:'prototype',legacy:'prototype',price:199,description:'Professional always-on inbound call answering, lead capture, and future scheduling integrations.',features:['Custom AI greeting','Business FAQ responses','Callback requests','Call reporting'],icon:'☎'},

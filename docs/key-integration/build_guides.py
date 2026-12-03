@@ -407,7 +407,7 @@ G4 = dict(slug='what-is-ai-si', date='2026-11-05',
   short='What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.')
 G4['faq'] = [
  ('What does AI stand for?', 'AI stands for Artificial Intelligence. Key Technologies puts the most advanced AI available to work as a practical business tool. It is not a claim that anyone has built superintelligence.'),
- ('Is AI the same as AGI?', 'No. AGI usually means an AI as capable as a person across most tasks. Superintelligence means beyond the best humans. Neither is a product you can buy today, and Key Technologies does not claim to sell either one.'),
+ ('Is AI the same as AGI?', 'No. AGI usually means an AI as capable as a person across most tasks. Superintelligence means beyond the best humans. Neither is a product you can buy today.'),
  ('Is Key Technologies building superintelligent AI?', 'No. We build practical systems for businesses (phone answering, content, CRM, automation) using the strongest AI tool available, with a person approving anything important.'),
  ('Can AI make mistakes?', 'Yes. AI can write a confident answer that is wrong, so anything that goes to a customer, touches money, or involves legal or medical matters should be checked by a person. Good systems are built with that in mind.'),
  ('Do I need to know how to use AI?', 'No. Start from the problem (missed calls, slow follow-up, repetitive work), not the tool. A free conversation is enough to find out whether AI helps and where.'),
@@ -422,7 +422,7 @@ G4['body'] = f"""<article class="wrap guide">
 <p>Artificial intelligence, or AI, is software that can do tasks that normally need human judgment: writing and summarizing text, answering questions, sorting messages, spotting patterns, understanding speech. The tools in the news today, such as chatbots and voice assistants, are AI.</p>
 
 <h2>What &ldquo;superintelligence&rdquo; means</h2>
-<p>In research, <b>superintelligence</b> is a hypothetical AI that is better than the best humans at almost every thinking task. It is a topic of serious debate, and it does <b>not</b> exist today. Related words you may see: <b>AGI</b> (artificial general intelligence), usually meaning an AI as capable as a person across most tasks. Be wary of anyone who says they are selling either one.</p>
+<p>In research, <b>superintelligence</b> is a hypothetical AI that is better than the best humans at almost every thinking task. It is a topic of serious debate, and it does <b>not</b> exist today. Related words you may see: <b>AGI</b> (artificial general intelligence), usually meaning an AI as capable as a person across most tasks. Be wary of anyone who claims to offer either one today.</p>
 
 <h2>Why we write &ldquo;AI&rdquo;</h2>
 <p>At Key Technologies we put the most advanced AI available to work for you as a practical business tool, backed by real security and infrastructure basics so the result holds up and is not just a demo that looks good once.</p>
@@ -930,7 +930,7 @@ G13['faq'] = [
  ('Will AI act on its own without my approval?', 'Only as much as you allow. Each assistant runs inside permission levels you set: read-only, approval required, or fully on its own. Anything sensitive can wait for a person.'),
  ('Are the demos real?', 'The demos are working examples with made-up data, so you can see how each service behaves before you talk to anyone. They never use real customer information. You can find them in the demo library.'),
  ('Do you work with restaurants, law offices and medical offices?', 'Yes. We have pages and guides for restaurants, law firms, medical and dental offices and specialists. General information on those pages is not legal or medical advice, and rules differ by place, so check with your own attorney or compliance advisor.'),
- ('What is Key Rewards?', 'Key Rewards is a rewards system we are building: guests check in at an event or restaurant night, staff approve who was really there, and a pool of rewards is shared equally. Rewards have no cash value, cannot be sold or exchanged for cash, and do not expire. The version on this site is a demo with made-up data, and the terms are reviewed by an attorney before anything goes live.'),
+ ('What is Key Rewards?', 'Key Rewards is a rewards system we are building: guests check in at an event or restaurant night, staff approve who was really there, and a pool of rewards is shared equally. Rewards have no cash value, cannot be bought or exchanged for cash, and do not expire. The version on this site is a demo with made-up data, and the terms are reviewed by an attorney before anything goes live.'),
  ('How do I get started?', 'Book the free call and tell us what takes the most time in your week. We will tell you honestly where AI helps and where it does not.')]
 G13['body'] = f"""<article class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','index.html'),('Frequently asked questions','')])}
@@ -1406,7 +1406,7 @@ G18['body'] = f"""<article class="wrap guide">
 <p>Probably slowly. People have said AI for a long time, and they will keep saying it for years. In time, more people will likely say SI. Either way it is the same thing, so there is nothing to relearn. If you see AI or SI on our site, in a demo or in a conversation with us, it means the same tools.</p>
 
 <h2>One thing to know when you read the news</h2>
-<p>You may also see <i>superintelligence</i> used for a possible future level of AI that goes far beyond people. Critics of the rename point out that the word already carries that bigger meaning in the tech world. That bigger idea is not what we sell. At Key Technologies, SI means the AI tools that work today, used carefully, with a person checking the important parts.</p>
+<p>You may also see <i>superintelligence</i> used for a possible future level of AI that goes far beyond people. Critics of the rename point out that the word already carries that bigger meaning in the tech world. That bigger idea is not what we do. At Key Technologies, SI means the AI tools that work today, used carefully, with a person checking the important parts.</p>
 
 <h2>What this means for you</h2>
 <ul>

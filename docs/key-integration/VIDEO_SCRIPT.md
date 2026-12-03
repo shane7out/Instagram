@@ -26,7 +26,7 @@ Pace: about 130 words a minute. If a scene runs long, cut the last sentence, not
 | 1:25 | 16-of-20-send-keys | Send keys | You can also send keys to a friend. |
 | 1:30 | 17-of-20-meet-and-earn | Meet and earn | Meeting up is optional. Connecting online counts too. |
 | 1:36 | 18-of-20-share-ideas | Share your ideas | Got an idea? Share it. We read every one. |
-| 1:41 | 19-of-20-privacy | Privacy | We never sell your data. |
+| 1:41 | 19-of-20-privacy | Privacy | We never trade your data. |
 | 1:46 | 20-of-20-ready-join | Ready? | Ready? Tap Join, and take a look at everything. |
 | 1:52 | 21-outro-link | keytechnologies.si/keys | Tap the link and join the first group in Las Vegas. K-E-Y technologies dot S-I, slash keys. |
 

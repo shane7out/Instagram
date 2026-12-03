@@ -70,11 +70,11 @@ SEO = {
  'custom-crm': dict(
   file='key-platform/demos/custom-crm.html', path='key-platform/demos/custom-crm.html',
   title='Custom CRM and Lead Management Demo for Small Business | KeyTechnologies.si',
-  desc='Try a small-business CRM demo: leads move through your stages, follow-ups are tracked and sources are recorded. Built around how your business actually sells. Sample data only.',
+  desc='Try a small-business CRM demo: leads move through your stages, follow-ups are tracked and sources are recorded. Built around how your business actually works. Sample data only.',
   name='Custom CRM and lead management',
   h2='How a custom CRM works',
   steps=['Leads from your website forms, calls and referrals land in one place with their source.',
-         'Each lead moves through stages that match how you actually sell, with a follow-up date so nothing slips.',
+         'Each lead moves through stages that match how your business actually works, with a follow-up date so nothing slips.',
          'You see what is new, what is waiting on you and what has gone quiet.',
          'Simple reports show where leads come from and how many become customers.'],
   before='A CRM is only useful if people use it, so we start from your real process, keep the fields few, and connect it to the places leads already arrive. Your data stays yours and can be exported.',

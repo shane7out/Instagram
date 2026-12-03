@@ -8,7 +8,7 @@ SITE = 'sites/key-technologies/'
 lst = json.load(open(SITE + 'key-platform/demos/list.json', encoding='utf-8'))
 ORDER = ['Customers & Communication', 'Operations & Sales', 'Marketing & Content', 'AI Systems & Strategy', 'Websites & Security', 'Dashboards & Rewards', 'Training & Rewards']
 # wording that must stay visible next to a service (rewards rules); keyed by slug
-MUST_SAY = {'key-rewards-events': ' Rewards never expire, have no cash value and cannot be sold or exchanged for cash.'}
+MUST_SAY = {'key-rewards-events': ' Rewards never expire, have no cash value and cannot be bought or exchanged for cash.'}
 cats = ORDER + sorted({e['cat'] for e in lst} - set(ORDER))
 esc = lambda t: html.escape(t, quote=False)
 out = ['<!--SERVICES-GRID-START-->', '    <ol class="svc-list">']

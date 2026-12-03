@@ -573,7 +573,7 @@ function nav(){
 function modeUI(){
  var k=$('mkt'),l=$('mlv');if(!k)return;
  k.setAttribute('aria-pressed',MODE==='kt'?'true':'false');l.setAttribute('aria-pressed',MODE==='lvr'?'true':'false');
- $('modenote').textContent=MODE==='kt'?'Selling Key Technologies. Messages go out from the Las Vegas Restaurants Instagram. This list is kept separate.':'Promoting Las Vegas Restaurants. This list is kept separate from the Key Technologies one.';
+ $('modenote').textContent=MODE==='kt'?'Introducing Key Technologies. Messages go out from the Las Vegas Restaurants Instagram. This list is kept separate.':'Promoting Las Vegas Restaurants. This list is kept separate from the Key Technologies one.';
  $('brandt').textContent=MODE==='kt'?'Key Technologies':'Las Vegas Restaurants';
  if(!k.dataset.on){k.dataset.on='1';
   [['mkt','kt'],['mlv','lvr']].forEach(function(x){$(x[0]).addEventListener('click',function(){if(MODE===x[1])return;try{localStorage.setItem('outreachMode',x[1])}catch(e){}location.reload()})})}
