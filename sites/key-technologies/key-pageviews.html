@@ -563,6 +563,7 @@
         </section>
 
         <section class="panel" id="p-actions" role="tabpanel" aria-labelledby="t-actions">
+          <div class="card"><h2>Videos watched</h2><div id="videos"></div><p class="note">Plays, how long people stayed, and whether they reached the end. Counted per video page. Time is measured while the video is playing.</p></div>
           <div class="card"><h2>Buttons and links pressed</h2><div id="clicks"></div></div>
           <div class="card"><h2>Forms sent</h2><div id="leads"></div><p class="note">Counts only. Open Leads to see who sent what.</p></div>
           <div class="card"><h2>Broken links <span class="pill">page not found</span></h2><div id="broken"></div></div>
@@ -983,6 +984,27 @@ function renderAudit(all) {
 // include many test visits). They are kept, not deleted: pick "Older records" to see them. Every other range starts here.
 var LAUNCH = Date.UTC(2026, 10, 5, 21, 9, 0);
 var CUR = { views: [], events: [], d: {} };
+// video watching (2026-12-03): events named video:<page>:play, :watched-<N>s, :ended, :form-click, :left (dur = seconds watched)
+function renderVideos(ve) {
+  var by = {};
+  ve.forEach(function (e) {
+    var m = /^video:(.+?):(play|ended|form-click|left|watched-(\d+)s)$/.exec(e.n || ""); if (!m) return;
+    var r = by[m[1]] || (by[m[1]] = { plays: 0, ended: 0, form: 0, lefts: 0, secs: 0, over: {} });
+    if (m[2] === "play") r.plays++;
+    else if (m[2] === "ended") r.ended++;
+    else if (m[2] === "form-click") r.form++;
+    else if (m[2] === "left") { r.lefts++; r.secs += Math.max(0, Number(e.dur) || 0); }
+    else { var n = Number(m[3]); r.over[n] = (r.over[n] || 0) + 1; }
+  });
+  var names = Object.keys(by).sort(function (a, b) { return by[b].plays - by[a].plays; });
+  if (!names.length) { $("videos").innerHTML = "<div class='empty'>No video plays in this range yet.</div>"; return; }
+  var fmt = function (t) { t = Math.round(t); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); };
+  $("videos").innerHTML = "<table><thead><tr><th>Video page</th><th class='n'>Plays</th><th class='n'>Avg watched</th><th class='n'>1 min+</th><th class='n'>Finished</th><th class='n'>Contact</th></tr></thead><tbody>" +
+    names.map(function (k) {
+      var r = by[k], avg = r.lefts ? fmt(r.secs / r.lefts) : "-", pct = function (n) { return r.plays ? " (" + Math.round(Math.min(n, r.plays) / r.plays * 100) + "%)" : ""; };
+      return "<tr><td>" + esc(k.replace(/-/g, " ")) + "</td><td class='n'>" + r.plays + "</td><td class='n'>" + avg + "</td><td class='n'>" + (r.over[60] || 0) + pct(r.over[60] || 0) + "</td><td class='n'>" + r.ended + pct(r.ended) + "</td><td class='n'>" + r.form + "</td></tr>";
+    }).join("") + "</tbody></table>";
+}
 function render() {
   var days = Number($("range").value), cutoff = Math.max(days > 0 ? Date.now() - days * 86400000 : 0, LAUNCH);
   var keep = function (r) { return days === -1 ? r.t < LAUNCH : r.t >= cutoff; };
@@ -1039,7 +1061,8 @@ function render() {
   $("langs").innerHTML = listTable(count(views.filter(function (v) { return v.lang; }), function (v) { return v.lang; }), views.length, "No languages recorded yet.");
   $("tzs").innerHTML = listTable(count(views.filter(function (v) { return v.tz; }), function (v) { return v.tz; }), views.length, "No time zones recorded yet.", null, 25);
 
-  var ce = events.filter(function (e) { return e.k === "c"; });
+  var ce = events.filter(function (e) { return e.k === "c" && !/^video:/.test(e.n || ""); });
+  renderVideos(events.filter(function (e) { return e.k === "c" && /^video:/.test(e.n || ""); }));
   $("clicks").innerHTML = listTable(count(ce, function (e) { return String(e.n || "").replace(/^click:/, ""); }), ce.length, "No buttons pressed in this range yet.", null, 25);
   var le = events.filter(function (e) { return e.k === "l"; });
   $("leads").innerHTML = listTable(count(le, function (e) { return String(e.n || "").replace(/^lead:/, ""); }), le.length, "No forms sent in this range yet.");
