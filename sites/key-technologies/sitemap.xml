@@ -287,6 +287,13 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://keytechnologies.si/guides/post-quantum-security-plain-english.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://keytechnologies.si/guides/choose-an-ai-consultant.html</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
