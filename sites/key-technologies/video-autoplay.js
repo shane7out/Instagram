@@ -65,12 +65,13 @@
     if (cp) {
       ov.setAttribute('aria-label', 'Play the video');
       // Shane, 2026-12-02: bring back the big button with its label, "just a little more translucent" (the first half-size try was not wanted). The whole picture is the tap target.
-      ov.innerHTML = '<span style="width:104px;height:104px;border-radius:50%;background:rgba(0,168,225,.62);color:#04121f;border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(0,168,225,.14),0 0 40px rgba(0,168,225,.35)"><svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor" aria-hidden="true" focusable="false" style="margin-left:3px"><path d="M8 5v14l11-7z"/></svg></span><span style="background:rgba(15,23,30,.55);padding:10px 18px;border-radius:999px;border:1px solid rgba(0,168,225,.8);font-size:18px">Play the walkthrough</span>';
-      ov.style.background = 'rgba(0,0,0,.10)';
+      ov.innerHTML = '<span style="width:104px;height:104px;border-radius:50%;background:rgba(0,168,225,.62);color:#04121f;border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(0,168,225,.14),0 0 40px rgba(0,168,225,.35)"><svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor" aria-hidden="true" focusable="false" style="margin-left:3px"><path d="M8 5v14l11-7z"/></svg></span>';   // Shane, 2026-12-03: no "Play the walkthrough" label; only the button over the first picture
+      ov.style.background = 'rgba(0,0,0,.10)'; ov.style.backgroundRepeat = 'no-repeat'; ov.style.backgroundSize = '100% auto'; ov.style.backgroundPosition = 'top center';
     }
     w.appendChild(ov);
     var needTap = false, inView = false;
-    function showOv(on) { if (on && v.getAttribute('data-ec-on') === '1') on = false; needTap = on; ov.hidden = !on; ov.style.display = on ? 'flex' : 'none'; }   // no big play button behind the end card
+    function showOv(on) { if (on && v.getAttribute('data-ec-on') === '1') on = false; needTap = on; ov.hidden = !on; ov.style.display = on ? 'flex' : 'none';
+      if (cp) ov.style.backgroundImage = (on && v.poster && (v.currentTime || 0) < 0.3 && !v.ended) ? 'url("' + v.poster + '")' : 'none'; }   // before the first play the poster (the first picture) is drawn by the page itself, so every browser shows it   // no big play button behind the end card
     function playWithSound() { v.muted = false; v.volume = 1; if (cp) { if (v.ended) { try { v.currentTime = 0; } catch (e) {} } } else if (!v.currentTime || v.currentTime < 25) { try { v.currentTime = 0; } catch (e) {} } userPaused = false; guardUntil = Date.now() + 600;
       var p = v.play(); if (p && p.then) p.then(function () { showOv(false); }, function () { showOv(true); }); else showOv(false); }
     ov.addEventListener('click', function (e) { e.stopPropagation(); playWithSound(); });
