@@ -833,7 +833,7 @@ T.migration=function(root){
  on(root,'input','input',calc);on(root,'input','change',calc);calc();
 };
 
-/* ---------- 22 Key Private AI ---------- */
+/* ---------- 22 Your Own AI ---------- */
 T.privatellm=function(root){
  /* Fictional sample data. Part 1 suggests a kind of setup from four answers (it is a conversation starter, not a quote or a recommendation for a real project). Part 2 is a private assistant that answers only from the documents a person may see. */
  var Q=[['What will it read?',['Everyday business documents','Sensitive records (customers, health, legal, financial)','Mostly public information']],

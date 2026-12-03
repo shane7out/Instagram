@@ -53,7 +53,7 @@ Every service card on the homepage has a demo link. Pages live in `/key-platform
 | 19 Custom Website Programming | custom-programming |
 | 20 ADA & Accessibility Compliance | accessibility-ada |
 | 21 PHP & WordPress Migration | php-wordpress-migration |
-| 22 Key Private AI | private-llm |
+| 22 Your Own AI | private-llm |
 | 23 Cybersecurity & Network Hardening | cybersecurity |
 | 24 Sales Partner Network | sales/ |
 | LVR Points | points |
