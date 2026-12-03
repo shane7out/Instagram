@@ -53,11 +53,11 @@
  ],
  [
   204.35,
-  "Behind any rewards program is a list of people, which is what a CRM is for. Here's a sample of the one we built and run ourselves. It tracks about ten thousand businesses. Search, filter by status, and see who replied and when to follow up. These names are made up."
+  "Here's the real screen from the CRM we built and run ourselves, which tracks about ten thousand businesses. You can see how many are new, contacted, responded, or booked, then filter and search. These are sample records, and names, phones and emails are blurred."
  ],
  [
   222.35,
-  "It also keeps the list clean. If the same business shows up twice, it finds the duplicates and merges them, keeping the furthest status and any do-not-contact flag. Imports show a preview first, and can be undone."
+  "It has clean-up tools too. Find duplicates, and every group is merged into its most complete record, keeping the furthest status and any do-not-contact flag. Nothing changes until you confirm, and an import can be undone."
  ],
  [
   237.95,
