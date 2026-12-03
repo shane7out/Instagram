@@ -175,29 +175,30 @@ scene('sR1',8,topbar('Step 5','Every visit earns rewards.')+
  '<div style="text-align:center"><span class="chip a" data-a="6.6,.5,up" style="font-size:21px;margin:0">No cash value</span></div></div></div></div>'+cap('Every scan adds rewards to the guest&rsquo;s balance.',3.0),
  function(l,el){var n=Math.max(0,Math.min(4,Math.floor((l-1.9)/1.2)+1));if(l<1.9)n=0;el.querySelector('#bal').textContent=String(n*10)});
 
-/* NEW RP: or snap the receipt (Shane, 2026-12-03: "very important", 3 to 4 seconds of clip time). Duration 130/36 so the shift is exactly 130 frames. */
+/* NEW RP: or snap the receipt (Shane, 2026-12-03: "very important", 3 to 4 seconds; receipt must be perfectly straight; the total is read from the photo automatically). Duration 130/36 so the shift is exactly 130 frames. */
 (function(){
  var lines=[['Pasta','18.00'],['Garden salad','9.50'],['Drinks','11.00'],['Dessert','4.30']];
- var rec='<div style="position:absolute;left:50%;top:50%;width:330px;margin:-185px 0 0 -165px;background:#f7f4ec;color:#1b2a36;border-radius:6px;padding:20px 20px 24px;transform:rotate(-3deg);box-shadow:0 10px 40px rgba(0,0,0,.6);font-family:Lato,Arial,sans-serif">'+
-  '<div style="text-align:center;font-weight:900;font-size:25px;letter-spacing:.08em">BELLA CASA</div><div style="text-align:center;font-size:15px;color:#6b7b88;margin:2px 0 12px">Table 12 &middot; Sample receipt</div>'+
-  lines.map(function(r){return '<div style="display:flex;justify-content:space-between;font-size:19px;font-weight:700;margin:6px 0"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('')+
-  '<div style="border-top:2px dashed #9aa7b1;margin:12px 0 8px"></div><div style="display:flex;justify-content:space-between;font-size:24px;font-weight:900"><span>TOTAL</span><span>42.80</span></div></div>';
+ function receipt(w,fs){return '<div style="width:'+w+'px;background:#f7f4ec;color:#1b2a36;border-radius:6px;padding:'+Math.round(fs*0.9)+'px '+Math.round(fs*1.0)+'px '+Math.round(fs*1.1)+'px;box-shadow:0 10px 40px rgba(0,0,0,.6);font-family:Lato,Arial,sans-serif">'+
+  '<div style="text-align:center;font-weight:900;font-size:'+Math.round(fs*1.3)+'px;letter-spacing:.08em">BELLA CASA</div><div style="text-align:center;font-size:'+Math.round(fs*0.78)+'px;color:#6b7b88;margin:2px 0 '+Math.round(fs*.6)+'px">Table 12 &middot; Sample receipt</div>'+
+  lines.map(function(r){return '<div style="display:flex;justify-content:space-between;font-size:'+fs+'px;font-weight:700;margin:'+Math.round(fs*.3)+'px 0"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('')+
+  '<div style="border-top:2px dashed #9aa7b1;margin:'+Math.round(fs*.6)+'px 0 '+Math.round(fs*.4)+'px"></div><div id="rtot" style="display:flex;justify-content:space-between;font-size:'+Math.round(fs*1.25)+'px;font-weight:900;border-radius:6px;padding:2px 6px;margin:0 -6px"><span>TOTAL</span><span>42.80</span></div></div>'}
  function br(pos){return '<div style="position:absolute;width:54px;height:54px;border:0 solid #4cc3f1;'+pos+'"></div>'}
  var corners=['left:26px;top:30px;border-left-width:6px;border-top-width:6px;border-radius:14px 0 0 0','right:26px;top:30px;border-right-width:6px;border-top-width:6px;border-radius:0 14px 0 0','left:26px;bottom:30px;border-left-width:6px;border-bottom-width:6px;border-radius:0 0 0 14px','right:26px;bottom:30px;border-right-width:6px;border-bottom-width:6px;border-radius:0 0 14px 0'].map(br).join('');
  var h=topbar('New','Or snap the receipt.')+'<div class="vis"><div class="phone a" data-a="0.15,0.5,up"><div class="pin mid" style="padding:0 20px">'+
-  '<div id="rvf" style="position:relative;height:700px;border-radius:30px;background:#0a141d;overflow:hidden">'+rec+corners+'<div style="position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:22px;letter-spacing:.18em;color:#7fd3f4;font-weight:900">HOLD STEADY</div></div>'+
-  '<div id="rck" style="display:none;height:700px;text-align:center"><div style="padding-top:200px"><div id="rtx" style="font-size:36px;font-weight:900;color:#cfe3f0">Checking the receipt&hellip;</div>'+
-  '<div style="width:300px;height:10px;margin:28px auto 0;background:#16222d;border-radius:6px;overflow:hidden"><div id="rbar" style="height:100%;width:0;background:#4cc3f1;border-radius:6px"></div></div>'+
-  '<div id="rok" style="display:none;margin-top:34px"><div class="ico" style="width:120px;height:120px;margin:0 auto">'+ic('check',72,3)+'</div></div>'+
-  '<div id="rwd" style="display:none;margin-top:26px"><div style="font-size:20px;letter-spacing:.2em;color:#7d97a9;font-weight:900">REWARDS ADDED</div><div id="rnum" style="font-size:112px;font-weight:900;line-height:1.05;color:#4cc3f1;text-shadow:0 0 30px rgba(0,168,225,.6)">+0</div></div></div></div>'+
-  '</div></div></div><div id="rfl" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div>'+cap('Take a photo. The rewards arrive once it is checked.',1.3);
+  '<div id="rvf" style="position:relative;height:700px;border-radius:30px;background:#0a141d;overflow:hidden"><div style="position:absolute;left:0;right:0;top:50%;margin-top:-190px;display:flex;justify-content:center">'+receipt(330,19)+'</div>'+corners+'<div style="position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:22px;letter-spacing:.18em;color:#7fd3f4;font-weight:900">HOLD STEADY</div></div>'+
+  '<div id="rck" style="display:none;height:700px;text-align:center"><div style="padding-top:56px;display:flex;flex-direction:column;align-items:center">'+
+  '<div id="rmini" style="display:flex;justify-content:center">'+receipt(230,13)+'</div>'+
+  '<div id="rfound" style="margin-top:26px;opacity:0"><div style="font-size:20px;letter-spacing:.2em;color:#7d97a9;font-weight:900">TOTAL FOUND</div><div style="font-size:84px;font-weight:900;line-height:1.05;color:#fff">42.80</div></div>'+
+  '<div id="rok" style="margin-top:6px;opacity:0;display:flex;align-items:center;gap:12px;justify-content:center"><div class="ico" style="width:54px;height:54px">'+ic('check',32,3)+'</div><div style="font-size:30px;font-weight:900;color:#cfe3f0">Receipt checked</div></div>'+
+  '<div id="rwd" style="margin-top:6px;opacity:0"><div id="rnum" style="font-size:96px;font-weight:900;line-height:1.05;color:#4cc3f1;text-shadow:0 0 30px rgba(0,168,225,.6)">+0</div><div style="font-size:20px;letter-spacing:.2em;color:#7d97a9;font-weight:900">REWARDS ADDED</div></div>'+
+  '</div></div></div></div></div><div id="rfl" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div>'+cap('Take a photo. The total is read for you, and the rewards follow.',1.3);
  scene('sP',130/36,h,function(l,el){
   var shot=l<1.5;el.querySelector('#rvf').style.display=shot?'block':'none';el.querySelector('#rck').style.display=shot?'none':'block';
   var f=l<1.22?0:(l<1.32?(l-1.22)/0.10:Math.max(0,1-(l-1.32)/0.28));el.querySelector('#rfl').style.opacity=String(Math.max(0,Math.min(1,f))*0.9);
-  var bar=Math.max(0,Math.min(1,(l-1.5)/0.9));el.querySelector('#rbar').style.width=(bar*300)+'px';
-  var ok=l>=2.45;el.querySelector('#rok').style.display=ok?'block':'none';el.querySelector('#rtx').textContent=ok?'Receipt checked':'Checking the receipt…';
-  var show=l>=2.55;el.querySelector('#rwd').style.display=show?'block':'none';var p=Math.max(0,Math.min(1,(l-2.55)/0.6));el.querySelector('#rnum').textContent='+'+Math.round(43*p);
-  if(ok){el.querySelector('#rok').style.display=l<2.55?'block':'none'}
+  function fade(id,t0){var p=Math.max(0,Math.min(1,(l-t0)/0.25));el.querySelector(id).style.opacity=String(p)}
+  fade('#rfound',1.75);fade('#rok',2.3);fade('#rwd',2.6);
+  var hi=l>=1.75&&l<2.3;el.querySelector('#rtot').style.background=hi?'#bfe6f7':'transparent';
+  var p2=Math.max(0,Math.min(1,(l-2.65)/0.6));el.querySelector('#rnum').textContent='+'+Math.round(43*p2);
  })})();
 
 /* NEW R2: spend them your way, more visits unlock more */
