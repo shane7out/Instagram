@@ -308,6 +308,9 @@
   /* ---- services ---- */
   /* services: everything visible at once, grouped (build_services_grid.py) */
   .svc-list.svc-collapsed li:nth-child(n+9){display:none;}
+  .ig-hello{display:inline-block;margin:0 0 12px;padding:8px 14px;border:1px solid var(--key-blue);border-radius:999px;font-size:14px;color:var(--ink);background:rgba(0,168,225,.10);}
+  .ig-hello[hidden]{display:none;}
+  .ig-hello a{color:var(--key-light);font-weight:700;}
   .svc-more{text-align:center;margin-top:18px;}
   .opt{font-weight:400;color:var(--ink-dim);font-size:.85em;}
   .ktd{display:inline-flex;align-items:center;gap:6px;padding:2px;vertical-align:middle;}.ktd i{display:block;width:8px;height:8px;border-radius:50%;background:#00a8e1;animation:ktdb 1.2s ease-in-out infinite;}.ktd i:nth-child(2){animation-delay:.18s;}.ktd i:nth-child(3){animation-delay:.36s;}@keyframes ktdb{0%,70%,100%{transform:translateY(0);opacity:.45;}35%{transform:translateY(-6px);opacity:1;}}@media (prefers-reduced-motion:reduce){.ktd i{animation:none;opacity:.8;}}
@@ -600,7 +603,7 @@
     <li><a href="las-vegas.html">Las Vegas</a></li>
     <li><a href="#locations">Locations</a></li>
     <li><a href="#faq">FAQ</a></li>
-    <li><a href="keys/">Key</a></li>
+    <li><a href="keys/">Key Rewards</a></li>
   </ul>
 
   <a class="btn btn-primary" style="width:100%" href="#lead-short">Get My Free Review</a>
@@ -619,6 +622,7 @@
   <section class="hero wrap">
     <div class="hero-grid">
       <div>
+        <p id="igHello" class="ig-hello" hidden>Welcome from Instagram. Run a restaurant? <a href="#restaurants-start">Start with the restaurant demos</a>.</p>
         <h1>We use AI/SI to <span class="accent">help your business grow,</span> with services for sales, customers, operations and more.</h1>
                 <p class="hero-sub" style="margin-top:10px;">We put the strongest AI available to work for you, with a person checking what matters. We do not sell &ldquo;Super Intelligence.&rdquo; Key&nbsp;Technologies connects your business to it, puts it to work and shows you how to use it, so you grow while you streamline.</p>
         <p class="hero-sub" style="margin-top:10px;">Most at home with <a href="restaurants.html">restaurants and hospitality</a>, where Shane has worked for ten years. Glad to help any business.</p>
@@ -635,7 +639,7 @@
     <ul class="trust-grid">
       <li class="reveal"><a class="trust-link" href="#about"><b>42+ years</b><span>working with computers and software</span></a></li>
       <li class="reveal"><a class="trust-link" href="#services"><b>33 services</b><span>each with a live demo you can try</span></a></li>
-      <li class="reveal"><a class="trust-link" href="#lead-short"><b>Free review</b><span>no obligation, an honest look at what would actually help</span></a></li>
+      <li class="reveal"><a class="trust-link" href="#results"><b>200,000+</b><span>Instagram followers across the local brands Shane has built</span></a></li>
       <li class="reveal"><a class="trust-link" href="#locations"><b>Worldwide</b><span>In person around our home markets, online anywhere</span></a></li>
     </ul>
     <p class="scroll-cue"><a href="#services"><span>Keep scrolling: every service has a live demo you can try</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a></p>
@@ -942,16 +946,16 @@
       the same way every Key&nbsp;Technologies engagement is, around how the work actually happens. That same
       approach is available as its own service: a CRM built custom for your business, not a generic
       template.</p>
-    <p style="margin-top:14px;max-width:640px;">On security, the approach is practical: your accounts stay in your name, the work stays inside the access you grant, and Key&nbsp;Technologies does everything reasonable to keep things safe.</p>
+    <p style="margin-top:14px;max-width:640px;">On security, the approach is practical: your accounts stay in your name, the work stays inside the access you grant, and Key&nbsp;Technologies does everything reasonable to keep things safe. <a href="trust.html">Read how we handle your data and access.</a></p>
 
     <div class="proof">
       <span class="eyebrow">See it working</span>
       <h3>We built a rewards program for Las Vegas restaurants — here it is</h3>
-      <p>Key Rewards is a rewards program built from scratch by Key&nbsp;Technologies for the
+      <p>Key&nbsp;Technologies is the company that builds; Key Rewards is one of the things it built. Key Rewards is a rewards program built from scratch for the
         LasVegas_Restaurants community, now rolling out with participating restaurants. Members sign up
         with no password, send in receipts, earn rewards once each receipt is verified, and redeem them
         for free food. Behind it is a restaurant dashboard, receipt checking and monthly reporting.
-        Open it, tap around, and imagine the same thing built for your business.</p>
+        Open it, tap around, and imagine the same thing built for your business. <a href="case-study-key-rewards.html">Read the case study</a>.</p>
       <div class="proof-actions">
         <a class="btn btn-primary" href="rewards.html">Get your free Key Rewards</a>
         <a class="btn btn-ghost" href="marketplace-demo.html">Try the marketplace demo</a>
@@ -1201,7 +1205,7 @@
       <li><a href="las-vegas.html">Las Vegas</a></li>
     <li><a href="#locations">Locations</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="keys/">Key</a></li>
+      <li><a href="keys/">Key Rewards</a></li>
       <li><a href="privacy.html">Privacy</a></li>
       <li><a href="trust.html">Data &amp; access</a></li>
       <li><a href="terms.html">Terms</a></li>
@@ -1297,6 +1301,14 @@
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // visitors who arrive from the Instagram app or an Instagram link get a one-line welcome that points at the restaurant demos
+  (function(){
+    var el = document.getElementById("igHello");
+    if(!el) return;
+    var q = (location.search || "").toLowerCase(), ua = (navigator.userAgent || "");
+    if(/utm_source=(instagram|ig)\b/.test(q) || /Instagram/i.test(ua)) el.hidden = false;
+  })();
 
   // services: show the first eight, the rest one tap away (all of them stay in the page for search engines and screen readers)
   (function(){
