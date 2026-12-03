@@ -7,15 +7,18 @@
    this only saves typing the address. No tracking, no network calls. */
 (function () {
   var count = 0, timer = null, WAIT = 650;
+  // Shane, 2026-12-03: the owner's own browser is never counted; every real owner tap-sequence (2 to 5 taps) renews the "do not count me" flag
+  function mark() { try { localStorage.setItem('kt_owner', '1'); } catch (x) {} }
   var INBOX = 'https://lvr-data-a60c1.web.app/key-inbox.html', STATS = '/key-pageviews.html', MAIL = 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1', DEMO = '/demo.html';
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('header a.logo, a.logo');
     if (!a) return;
     count += 1;
     if (timer) { clearTimeout(timer); timer = null; }
-    if (count >= 5) { count = 0; e.preventDefault(); location.href = STATS; return; }
+    if (count >= 5) { count = 0; e.preventDefault(); mark(); location.href = STATS; return; }
     timer = setTimeout(function () {
       var n = count; count = 0; timer = null;
+      if (n >= 2 && n <= 4) mark();
       if (n === 2) location.href = INBOX;
       else if (n === 3) location.href = MAIL;
       else if (n === 4) location.href = DEMO;   // Shane, 2026-12-03: four quick taps open the Demo page (watch live changes). Two taps is still the Inbox.

@@ -1219,7 +1219,7 @@ $("csvEvents").addEventListener("click", function () {
 
 // first thing: show the report and load it; stop counting this browser (your own visits) the first time it is opened
 showApp();
-try { if (localStorage.getItem("kt_owner") === null && !sessionStorage.getItem("kt_owner_asked")) { localStorage.setItem("kt_owner", "1"); } } catch (e) {}
+try { if (!sessionStorage.getItem("kt_owner_asked")) { localStorage.setItem("kt_owner", "1"); } } catch (e) {}   // 2026-12-03 (Shane: never count my own visits): renewed on EVERY open, not only the first
 syncSkip(); loadData();
 try { if (localStorage.getItem("kt_alerts") === "1") setAlerts(true, false); } catch (e) {}
 setTimeout(ownerState, 0);
