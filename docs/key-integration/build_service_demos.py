@@ -237,7 +237,7 @@ def page(i, s):
 <div class="panel"><h3>About this demo</h3><p>%s A real project starts with your own information and a review of what is safe to automate.</p><div class="action-row">%s%s</div></div></div>
 %s</section>''' % (hosted_hero(slug, label, title, tag) or ('<div class="hero"><span class="eyebrow">%s &middot; Demo</span><h1 style="margin-top:10px">%s</h1><p>%s</p></div>' % (label, esc(title), esc(tag))), tryit, ('<div data-rr-where style="margin-top:26px"></div><script src="../rr-map.js"></script>' if num == 'P' else ''), video_block(slug), ''.join('<li>%s</li>' % esc(b) for b in bullets), about, cta, ghost, nav)
     # a video-only page carries its own plain disclosure (the "What needs care" box and the About panel), so no separate banner there (Shane, 2026-12-02)
-    notice = '' if slug in HOSTED_VIDEOS else '''<div class="launch-banner" role="region" aria-label="Demo notice"><p><span class="launch-tag">Demo</span>Every business, person, message and number here is fictional. Nothing is sent, booked, charged or paid.</p></div>'''
+    notice = ''   # 2026-12-03 (Shane): the DEMO banner is removed from every page; the About panel still says the data is made up
     root = '../../'
     return '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
