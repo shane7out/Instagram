@@ -86,7 +86,7 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey-v23.mp4', '../../video/restaurant-guest-journey-poster-v8.jpg', 'Watch: one guest\'s visit, start to finish',
+ 'guest-journey': ('../../video/restaurant-guest-journey-v23.mp4', '../../video/restaurant-guest-journey-poster-v9.jpg', 'Watch: one guest\'s visit, start to finish',
                    'A five-minute animated walk-through of one guest\'s visit, from the code on the table to rewards, events and giveaways, birthday and anniversary greetings, the counter, the owner\'s settings, many languages, and what it looks like for any business. No username or password to remember, just the QR code.',
                    'This animation was made by KeyTechnologies.si for this page.'),
 }
