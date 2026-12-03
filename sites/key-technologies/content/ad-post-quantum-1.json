@@ -1,0 +1,27 @@
+{
+ "id": "ad-post-quantum-1",
+ "type": "ad",
+ "title": "Data stolen today can be unlocked later",
+ "summary": "A short ad about post-quantum security, with a link to the plain-English guide.",
+ "image": "/content/img/comment-ad-post-quantum.png",
+ "link": "https://keytechnologies.si/guides/post-quantum-security-plain-english.html?utm_source=instagram&utm_medium=comment",
+ "blocks": [
+  {
+   "p": "Computers powerful enough to break today's common encryption do not exist yet, and nobody knows exactly when they will. But information copied today can be kept and unlocked later."
+  },
+  {
+   "p": "If you keep sensitive records for ten years or more, a simple plan now is worth it."
+  },
+  {
+   "li": [
+    "10 years or more: start planning now",
+    "4 to 9 years: plan it this year",
+    "Under 4 years: keep an eye on it"
+   ]
+  },
+  {
+   "note": "A plain-English overview, not a security audit and not a guarantee. No system is perfectly secure."
+  }
+ ],
+ "sources": "NIST Post-Quantum Cryptography project | https://csrc.nist.gov/projects/post-quantum-cryptography"
+}

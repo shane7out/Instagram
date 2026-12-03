@@ -15,7 +15,7 @@ const { execSync } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
 const FRAG = 'https://raw.githubusercontent.com/shane7out/Instagram/claude/master-file-e6ofy0/.github/db-task/rules/key-rules-owner.json?cb=' + Date.now();
-const SECTIONS = ['ownerAuth', 'key_leads', 'key_pageviews', 'kt_crm', 'rr_ledger', 'key_giveaways', 'key_dine', 'key_visits', 'key_waitlist', 'key_ideas', 'key_settings', 'key_quest'];
+const SECTIONS = ['ownerAuth', 'key_leads', 'key_pageviews', 'kt_crm', 'rr_ledger', 'key_giveaways', 'key_dine', 'key_visits', 'key_waitlist', 'key_ideas', 'key_settings', 'key_quest', 'key_content'];
 const mask = s => String(s).replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[EMAIL]').replace(/AIza[0-9A-Za-z_-]{20,}/g, '[KEY]').replace(/ya29\.[0-9A-Za-z._-]+/g, '[TOKEN]');
 const out = [], log = s => { const m = mask(s); out.push(m); console.log(m); };
 function ask(q, hidden) {
@@ -118,6 +118,13 @@ const status = async (url, opts) => { try { return (await fetch(url, opts)).stat
   const pr2 = await fetch(`${DB}/key_pageviews/hits/zz_probe.json`, { method: 'POST', headers: J, body: JSON.stringify({ t: Date.now() }) });
   probes.push(['the page counter still works', pr2.status, 200]);
   await status(`${DB}/key_pageviews/hits/zz_probe.json?auth=${A}`, { method: 'DELETE' });
+  // approved ads and articles (key_content): anyone may read the approved list, only you may approve, and your approve works
+  probes.push(['a visitor can read the approved news list', await status(`${DB}/key_content/approved.json?shallow=true`), 200]);
+  probes.push(['a stranger cannot read the review notes', await status(`${DB}/key_content/notes.json?shallow=true`), 401]);
+  const NEWS = JSON.stringify({ type: 'ad', title: 'Probe item', body: '[]', at: { '.sv': 'timestamp' } });
+  probes.push(['a stranger cannot approve a news item', await status(`${DB}/key_content/approved/zz-probe.json`, { method: 'PUT', headers: J, body: NEWS }), 401]);
+  probes.push(['YOU can approve a news item', await status(`${DB}/key_content/approved/zz-probe.json?auth=${A}`, { method: 'PUT', headers: J, body: NEWS }), 200]);
+  await status(`${DB}/key_content/approved/zz-probe.json?auth=${A}`, { method: 'DELETE' });
   let ok = true;
   for (const [name, got, want] of probes) { const good = got === want || (want === 401 && got === 403); if (!good) ok = false; log((good ? 'OK   ' : 'FAIL ') + name + ' (HTTP ' + got + ')'); }
   if (!ok) { const rb = await put(liveText); log('A check failed - put your old rules back automatically -> HTTP ' + rb.status); return report(); }

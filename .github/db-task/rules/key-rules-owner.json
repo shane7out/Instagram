@@ -422,5 +422,40 @@
     }
    }
   }
+ },
+ "key_content": {
+  ".read": false,
+  ".write": false,
+  "approved": {
+   ".read": true,
+   "$cid": {
+    ".write": "auth != null && auth.uid == '__OWNER_UID__'",
+    ".validate": "$cid.matches(/^[a-z0-9-]{3,60}$/) && newData.hasChildren(['type','title','body','at']) && newData.child('type').isString() && (newData.child('type').val() == 'ad' || newData.child('type').val() == 'article') && newData.child('title').isString() && newData.child('title').val().length >= 3 && newData.child('title').val().length <= 200 && newData.child('body').isString() && newData.child('body').val().length >= 2 && newData.child('body').val().length <= 30000 && newData.child('at').isNumber() && newData.child('at').val() == now && (!newData.child('summary').exists() || (newData.child('summary').isString() && newData.child('summary').val().length <= 400)) && (!newData.child('sources').exists() || (newData.child('sources').isString() && newData.child('sources').val().length <= 3000)) && (!newData.child('image').exists() || (newData.child('image').isString() && newData.child('image').val().matches(/^\\/content\\/img\\/[a-z0-9._-]{1,80}$/))) && (!newData.child('link').exists() || (newData.child('link').isString() && newData.child('link').val().length <= 300 && newData.child('link').val().matches(/^https:\\/\\/[A-Za-z0-9._~:\\/?#@!&=+%-]+$/)))",
+    "$other": {
+     ".validate": false
+    },
+    "type": {},
+    "title": {},
+    "summary": {},
+    "body": {},
+    "image": {},
+    "link": {},
+    "sources": {},
+    "at": {}
+   }
+  },
+  "notes": {
+   ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+   "$cid": {
+    ".write": "auth != null && auth.uid == '__OWNER_UID__'",
+    ".validate": "$cid.matches(/^[a-z0-9-]{3,60}$/) && newData.hasChildren(['decision','at']) && newData.child('decision').isString() && (newData.child('decision').val() == 'approved' || newData.child('decision').val() == 'not-approved') && (!newData.child('reason').exists() || (newData.child('reason').isString() && newData.child('reason').val().length <= 1000)) && newData.child('at').isNumber() && newData.child('at').val() == now",
+    "$other": {
+     ".validate": false
+    },
+    "decision": {},
+    "reason": {},
+    "at": {}
+   }
+  }
  }
 }

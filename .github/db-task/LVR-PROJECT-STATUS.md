@@ -54,6 +54,11 @@ action items below for the exact one-line commands.
 These are real, tested fixes sitting in the repo, waiting on you to run them.
 Nothing below has shipped to the live sites yet.
 
+### News approval button (2026-12-03): re-run `deploy-key-rules.sh`
+Adds the `key_content` section (approved ads and articles; anyone may READ the approved list, only the signed-in owner may approve or take down; review notes are owner-only).
+Same command and same safety as before (it saves your current rules, verifies, and puts them back by itself if any check fails; it now also checks a visitor can read the approved list, a stranger cannot approve, and you can).
+Until it is run, the Approve button on `review.html` says so and Shane's "approved" in chat is the approval (Claude then adds the id to `content/approved.json`). Rules tests: `rules/test-content-rules.js` + `run-content-rules-test.sh` (written, NOT yet run in the emulator).
+
 ### Dashboard — four patches, one command
 Fixes 23 CRM bugs (data-loss on import, dead buttons from a string/number id
 bug, missing export columns, stale "lapsed" counting), brings back the
