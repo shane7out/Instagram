@@ -9,6 +9,7 @@ import os, re, sys, pathlib
 DRY = '--dry-run' in sys.argv
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'sites' / 'key-technologies'
 PAT = re.compile(r'Key[ \t\r\n]+Technologies\b')
+PAT2 = re.compile(r'Key[ \t\r\n]+Private[ \t\r\n]+AI\b')   # 2026-12-03: the renamed Private LLM service
 SKIP = re.compile(r'(<script\b.*?</script>|<style\b.*?</style>|<textarea\b.*?</textarea>|<!--.*?-->|<[^>]+>)', re.S | re.I)
 files = changed = total = 0
 for d, dirs, fs in os.walk(ROOT):
@@ -25,6 +26,7 @@ for d, dirs, fs in os.walk(ROOT):
         for i, seg in enumerate(parts):
             if i % 2 == 1: continue          # a tag, script, style or comment: untouched
             new, k = PAT.subn('Key&nbsp;Technologies', seg)
+            new, k2 = PAT2.subn('Key&nbsp;Private&nbsp;AI', new); k += k2
             if k: parts[i] = new; n += k
         files += 1
         if n:
