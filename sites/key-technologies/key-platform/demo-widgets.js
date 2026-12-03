@@ -844,6 +844,18 @@ T.hardening=function(root){
    var x=chk[i];c[x[2]]++;q('#h1',root).textContent=c.Urgent;q('#h2',root).textContent=c['Needs fix'];q('#h3',root).textContent=c.OK;var d=document.createElement('div');d.className='rowstat';d.innerHTML='<span><b style="color:var(--ink)">'+esc(x[0])+'</b><br><small>'+esc(x[1])+'</small></span><span>'+tag(x[2],x[2]==='Urgent'?'solid':x[2]==='OK'?'mute':'outline')+'</span>';box.appendChild(d);i++},500)}
 };
 
+/* ---------- 00 Post-Quantum Security (Shane, 2026-12-03: offer it, make it number one, separate from the other security service) ---------- */
+T.quantum=function(root){
+ var items=[['Medical, legal or tax files',25],['Signed contracts and agreements',15],['Trade secrets and designs',20],['Customer records and ID documents',10],['Offsite backups',10],['Email archives',7],['Website logins and card payments (used once, then gone)',1]];
+ var rows=items.map(function(t,i){return '<tr><td><label class="checkline" style="margin:0!important"><input type="checkbox" data-i="'+i+'" checked><span>'+esc(t[0])+'</span></label></td><td><input type="number" min="0" max="60" value="'+t[1]+'" data-y="'+i+'" style="width:84px" aria-label="Years that '+esc(t[0])+' must stay private"></td><td id="qv'+i+'"></td></tr>'}).join('');
+ root.innerHTML='<div class="panel"><p class="muted" style="margin-bottom:10px">Tick what your business keeps and how many years it must stay private. The table sorts it into start now, plan this year, or keep an eye on. Every item is an example you can change.</p><div class="table-wrap"><table><thead><tr><th>What you keep</th><th>Years it must stay private</th><th>Priority</th></tr></thead><tbody>'+rows+'</tbody></table></div></div><div class="metrics three" style="margin-top:14px"><div class="metric"><label>Start now</label><strong id="qa">0</strong><small>10 years or more</small></div><div class="metric"><label>Plan this year</label><strong id="qb">0</strong><small>4 to 9 years</small></div><div class="metric"><label>Keep an eye on</label><strong id="qc">0</strong><small>under 4 years</small></div></div><p class="note" id="qn"></p>';
+ function calc(){var a=0,b=0,c=0;items.forEach(function(t,i){var on=q('[data-i="'+i+'"]',root).checked,y=+q('[data-y="'+i+'"]',root).value||0,cell=q('#qv'+i,root);if(!on){cell.innerHTML='<span class="muted">-</span>';return}
+  if(y>=10){a++;cell.innerHTML=tag('Start now','solid')}else if(y>=4){b++;cell.innerHTML=tag('Plan this year','outline')}else{c++;cell.innerHTML=tag('Keep an eye on','mute')}});
+  q('#qa',root).textContent=a;q('#qb',root).textContent=b;q('#qc',root).textContent=c;
+  q('#qn',root).innerHTML='<b>Rough idea only:</b> no quantum computer today can break the encryption protecting your data, and nobody knows exactly when one will. The worry is data that is recorded now and read later, so the longer something must stay private, the sooner it needs a plan. This is not a security audit.'}
+ on(root,'input','input',calc);on(root,'input','change',calc);calc();
+};
+
 /* ---------- LVR Points ---------- */
 T.points=function(root){
  var bal=21,hist=[],stick=null;

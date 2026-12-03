@@ -7,6 +7,21 @@ def e(file, path, title, desc, name, h2, steps, before, faq):
 D = lambda slug: ('key-platform/demos/%s.html' % slug, 'key-platform/demos/%s.html' % slug)
 
 MORE = {
+ 'post-quantum': e(*D('post-quantum'),
+  title='Post-Quantum Security for Business Data | KeyTechnologies.si',
+  desc='Find where your business relies on encryption that future quantum computers could break, and plan the move to new standards. Sample screen, made-up data.',
+  name='Post-quantum security readiness and migration planning',
+  h2='How post-quantum security planning works',
+  steps=['We list where your business uses encryption today: your website, VPN, email, devices, backups, signed documents and the software and vendors behind them.',
+         'We sort what you keep by how long it must stay private. Data that must stay secret for many years goes first, because it can be recorded now and read later.',
+         'We ask your vendors what they support for the new post-quantum standards, and which of your systems can be updated and which must be replaced.',
+         'We build a step-by-step plan: start with the long-lived secrets, run the old and new methods side by side where tools allow, test, then switch over and keep the plan current.'],
+  before='No quantum computer today can break the encryption that protects business data, and nobody knows exactly when one will. The reason to plan now is that encrypted data can be recorded today and read years from now. NIST published the first post-quantum standards in 2024, but that does not make any one system automatically safe, and no review can promise your systems are quantum-proof. We check what you actually use with your permission, and some systems depend on vendors who have not finished their own plans.',
+  faq=[('What does post-quantum mean?', 'It means encryption methods designed to stay secure even against future quantum computers. NIST published the first standards for them in August 2024.'),
+       ('Can quantum computers break my encryption today?', 'No. No quantum computer today can break the encryption that protects business data. The concern is data recorded now and read later, once such a computer exists.'),
+       ('Is this the same as your other security services?', 'No. Agentic Security and Network Hardening and Security and Technology cover today\'s threats and access. Post-quantum security is separate: it plans the move to new encryption standards for data that must stay private for years.'),
+       ('Can you make my business quantum-proof?', 'We make no promise of that. We find where you rely on encryption that could one day be broken, put long-lived secrets first and plan the move, with your vendors, to the new standards.'),
+       ('Do I have to replace everything?', 'Usually not. Many systems get updates from their vendors, and a plan sorts what can be updated, what must be replaced and what can wait.')]),
  'business-dashboards': e(*D('business-dashboards'),
   title='Business Dashboard Demo | KeyTechnologies.si',
   desc='Try a demo business dashboard for restaurants, dental and medical offices, law firms and clinics: sales or visits, busiest times and what needs attention. Made-up data.',
