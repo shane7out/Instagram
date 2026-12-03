@@ -145,13 +145,27 @@ scene('s7',7,topbar('Step 3','Their reward is ready.')+
  '<div id="dots" style="text-align:center;margin-top:30px"></div><div style="text-align:center;font-size:38px;font-weight:900;margin-top:12px"><span style="color:#4cc3f1">14</span> days to use it</div></div></div></div>'+cap('A one-of-a-kind code. It ends in 14 days.',3.2),
  function(l,el){var d=el.querySelector('#dots');var n=Math.round(Math.min(1,Math.max(0,(l-3.4)/2.2))*14);var s='';for(var i=0;i<14;i++)s+='<span style="display:inline-block;width:19px;height:19px;border-radius:50%;margin:0 4px;background:'+(i<n?'#00a8e1':'#1b2c3a')+'"></span>';d.innerHTML=s});
 
-/* NEW A: redeem at the counter */
-scene('sA',8,topbar('Step 4','Redeemed at the counter.')+
- '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin" style="justify-content:space-evenly"><div class="bz" style="margin:0">Bella Casa <span style="color:#7d97a9;font-size:20px">&nbsp;Staff screen</span></div>'+
- '<div class="fld hot" style="margin:0"><small>Guest code</small><span data-type="MJ-7K29" data-a="1.2,1.1,type"></span></div>'+
- '<div class="card a" data-a="3,.7,pop" style="padding:22px;text-align:center"><div id="vst" style="font-size:20px;letter-spacing:.2em;font-weight:900;color:#4cc3f1">CODE FOUND</div><div style="font-size:44px;font-weight:900;margin:8px 0 2px">FREE APPETIZER</div><div style="font-size:26px;color:#9bb4c4;font-weight:700">Mary J. &middot; 11 days left</div></div>'+
- '<div id="rb" class="a" data-a="3.8,.5,up" style="background:#fff;color:#10202c;border-radius:999px;padding:20px;font-size:32px;font-weight:900;text-align:center">Mark as used</div></div></div></div>'+cap('The server checks the code and marks the reward used.',2.2),
- function(l,el){var b=el.querySelector('#rb'),t=el.querySelector('#vst');var on=l>5.6;b.style.background=on?'#00a8e1':'#fff';b.style.color=on?'#04121f':'#10202c';b.style.boxShadow=on?'0 0 30px rgba(0,168,225,.8)':'none';b.innerHTML=on?ic('check',34,3)+' Redeemed':'Mark as used';t.textContent=on?'REDEEMED':'CODE FOUND';t.style.color=on?'#f9d75c':'#4cc3f1'});
+/* NEW A: one-tap redeem (Shane, 2026-12-03: the guest taps a button, it is used instantly, fireworks, stamped with date and time to the millisecond, a code for the restaurant; the cashier just watches) */
+scene('sA',8,topbar('Step 4','Redeemed with one tap.')+
+ '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin" style="justify-content:space-evenly"><div class="bz" style="margin:0">Bella Casa <span style="color:#7d97a9;font-size:20px">&nbsp;Mary&rsquo;s wallet</span></div>'+
+ '<div style="position:relative;height:430px">'+
+  '<div id="rc" class="card a" data-a="0.9,.7,pop" style="position:absolute;left:0;right:0;top:0;padding:22px 20px;text-align:center"><div style="font-size:18px;letter-spacing:.2em;color:#7d97a9;font-weight:900">YOUR REWARD</div><div style="color:#4cc3f1;margin:10px 0 2px">'+ic('gift',84,1.5)+'</div><div style="font-size:44px;font-weight:900;line-height:1.1">FREE APPETIZER</div><div style="font-size:24px;color:#9bb4c4;font-weight:700;margin:6px 0 14px">Code MJ-7K29 &middot; 11 days left</div><div id="rb" class="a" data-a="1.8,.5,up" style="background:#fff;color:#10202c;border-radius:999px;padding:20px;font-size:34px;font-weight:900">Redeem now</div></div>'+
+  '<div id="used" class="card" style="position:absolute;left:0;right:0;top:0;padding:22px 20px;text-align:center;opacity:0;border-color:#f9d75c;box-shadow:0 0 40px rgba(249,215,92,.4)"><div style="color:#f9d75c">'+ic('check',70,2.6)+'</div><div style="font-size:36px;font-weight:900;color:#f9d75c;letter-spacing:.08em">REDEEMED</div><div style="font-size:26px;font-weight:800;margin-top:4px">FREE APPETIZER &middot; Mary J.</div>'+
+  '<div style="border-top:3px dashed #3a5568;margin:16px 0 12px"></div><div style="font-size:17px;letter-spacing:.2em;color:#7d97a9;font-weight:900">STAMPED</div><div style="font-size:30px;font-weight:900;margin-top:4px">Dec 3, 2026</div><div style="font-size:38px;font-weight:900;color:#4cc3f1;font-variant-numeric:tabular-nums;margin-top:2px">7:42:18.307 PM</div>'+
+  '<div style="font-size:17px;letter-spacing:.2em;color:#7d97a9;font-weight:900;margin-top:12px">CODE FOR THE RESTAURANT</div><div style="font-size:44px;font-weight:900;letter-spacing:.08em;margin-top:2px">RX-4821</div></div></div>'+
+ '<div style="text-align:center"><span class="chip a" data-a="5.4,.5,up" style="font-size:21px;margin:0">Sample screen</span></div></div></div></div>'+
+ '<div id="fw" style="position:absolute;inset:0;pointer-events:none;z-index:6"></div>'+cap('One tap. Used instantly, stamped, with a code for the restaurant.',2.4),
+ function(l,el){
+  var rb=el.querySelector('#rb'),rc=el.querySelector('#rc'),us=el.querySelector('#used'),fw=el.querySelector('#fw');
+  if(!fw._p){fw._p=[];var cols=['#f9d75c','#fff','#4cc3f1','#ffe9a3','#7fd3f4'];var B=[[360,700,3.5],[190,520,3.8],[540,560,4.1],[360,430,4.4]];
+   for(var b=0;b<B.length;b++)for(var k=0;k<36;k++){var d=document.createElement('div');var sz=12+((k*7+b*3)%12);d.style.cssText='position:absolute;left:0;top:0;width:'+sz+'px;height:'+sz+'px;border-radius:'+(k%3?'50%':'2px')+';background:'+cols[(k+b)%5]+';opacity:0;box-shadow:0 0 10px '+cols[(k+b)%5];fw.appendChild(d);
+    fw._p.push({n:d,cx:B[b][0],cy:B[b][1],t0:B[b][2],a:(k/36)*6.2832+b*.4,v:(260+((k*37+b*53)%220))*(b?0.85:1)})}}
+  var tap=l>3.3,gone=l>3.55;
+  rb.style.background=tap?'#00a8e1':'#fff';rb.style.color=tap?'#04121f':'#10202c';rb.style.boxShadow=tap?'0 0 30px rgba(0,168,225,.8)':'none';
+  var p1=Math.max(0,Math.min(1,(l-3.5)/.4));
+  rc.style.opacity=gone?String(Math.max(0,1-p1)):rc.style.opacity;if(gone)rc.style.transform='scale('+(1+0.25*p1)+')';
+  var p2=Math.max(0,Math.min(1,(l-3.9)/.5));us.style.opacity=String(p2);us.style.transform='scale('+(0.85+0.15*p2)+')';
+  fw._p.forEach(function(q){var t=l-q.t0;if(t<0||t>1.8){q.n.style.opacity='0';return}var x=q.cx+Math.cos(q.a)*q.v*t,y=q.cy+Math.sin(q.a)*q.v*t+260*t*t;q.n.style.transform='translate('+x+'px,'+y+'px)';q.n.style.opacity=String(Math.max(0,1-t/1.8))})});
 
 /* NEW R1: every visit earns rewards */
 scene('sR1',8,topbar('Step 5','Every visit earns rewards.')+
