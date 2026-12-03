@@ -50,7 +50,8 @@
   .sw-card .go,.g-card .go{display:inline-block;}
   .g-card .go{margin-top:10px;}
 </style>
-<style id="nosway">html{overscroll-behavior-x:none}body{touch-action:pan-y pinch-zoom}</style></head>
+<style id="nosway">html{overscroll-behavior-x:none}body{touch-action:pan-y pinch-zoom}</style><style>.ktd{display:inline-flex;align-items:center;gap:6px;padding:2px;vertical-align:middle}.ktd i{display:block;width:8px;height:8px;border-radius:50%;background:#00a8e1;animation:ktdb 1.2s ease-in-out infinite}.ktd i:nth-child(2){animation-delay:.18s}.ktd i:nth-child(3){animation-delay:.36s}@keyframes ktdb{0%,70%,100%{transform:translateY(0);opacity:.45}35%{transform:translateY(-6px);opacity:1}}@media (prefers-reduced-motion:reduce){.ktd i{animation:none;opacity:.8}}</style>
+</head>
 <body>
 <header>
   <div class="wrap nav-row">
@@ -107,7 +108,7 @@
   <a class="btn btn-primary" style="width:100%" href="index.html#lead-short">Get My Free Review</a>
 </div>
 <main id="main">
-<section class="wrap city-hero" data-version="v1">
+<section class="wrap city-hero" data-version="v2">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Demo page</span></nav>
   <p class="eyebrow">For internal testing</p>
   <h1 id="dm-h">Demo page: <span class="accent">watch live changes</span> being made here</h1>
@@ -117,8 +118,8 @@
   </div>
   <div class="panel" style="margin:18px 0;padding:18px 20px">
     <h2 style="margin:0 0 10px;font-size:1.2em">The page you are looking at</h2>
-    <p style="margin:0 0 6px"><strong>Version:</strong> <span id="dm-v">v1</span></p>
-    <p style="margin:0 0 6px"><strong>Changed:</strong> <span id="dm-stamp">2026-12-03 18:47:37 UTC</span></p>
+    <p style="margin:0 0 6px"><strong>Version:</strong> <span id="dm-v">v2</span></p>
+    <p style="margin:0 0 6px"><strong>Changed:</strong> <span id="dm-stamp">2026-12-03 19:13:25 UTC</span></p>
     <p style="margin:0 0 6px"><strong>You opened it at:</strong> <span id="dm-open"></span></p>
     <p style="margin:0"><strong>Right now:</strong> <span id="dm-clock"></span></p>
   </div>
@@ -126,6 +127,7 @@
     <h2 style="margin:0 0 10px;font-size:1.2em">Live area</h2>
     <p style="margin:0" id="dm-live-p">Nothing has been changed yet. When a change is made, this area updates.</p>
   </div>
+  <p class="micro" style="color:var(--muted,#9bb4c4)" id="dm-watch"><span class="ktd" aria-hidden="true"><i></i><i></i><i></i></span> Watching for a new version. </p>
   <p class="micro" style="color:var(--muted,#9bb4c4)">This page checks for a new version every few seconds and tells you when one is ready. A change made here goes live in about four minutes, then shows up on the next check.</p>
 </section>
 <script>
@@ -141,7 +143,7 @@
     if(document.visibilityState==='hidden')return;
     fetch('demo.html?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
       var m=/data-version="([^"]+)"/.exec(t);
-      if(m&&m[1]!==cur){$('dm-bar').style.display='block';$('dm-bar-t').textContent='A new version is ready ('+m[1]+').'}
+      if(m&&m[1]!==cur){$('dm-watch').style.display='none';$('dm-bar').style.display='block';$('dm-bar-t').textContent='A new version is ready ('+m[1]+').'}
     }).catch(function(){});
   }
   setInterval(check,8000);
