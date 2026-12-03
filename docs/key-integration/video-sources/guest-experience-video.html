@@ -48,6 +48,7 @@ const ICON={
  scissors:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/>',
  sparkle:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
  weights:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
+ building:'<path d="M4 21V4h10v17M14 9h6v12M8 8h2M8 12h2M8 16h2M17 13h1M17 17h1M3 21h18"/>',
  nobell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4M4 4l16 16"/>'
 };
 function ic(n,sz,sw){return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="'+(sw||1.8)+'" stroke-linecap="round" stroke-linejoin="round">'+ICON[n]+'</svg>'}
@@ -64,14 +65,14 @@ function topbar(pill,h){return '<div class="top"><div class="pill a" data-a="0.2
 function cap(t,at){at=at||1.2;var w=t.split(' ').map(function(x){return '<span class="w">'+x+'</span>'}).join(' ');return '<div class="cap a" data-a="'+at+',0.6,fade" data-read="'+at+',0.3">'+w+'</div>'}
 
 /* S1 title */
-scene('s1',7,
+scene('s1',8,
  '<div class="full">'+
  '<div class="a" data-a="0.1,0.9,pop" style="width:640px;height:406px">'+STORE+'</div>'+
  '<div class="pill a" data-a="0.8,0.5,fade">Introducing</div>'+
  '<div id="ttl" style="text-align:center;font-weight:900;white-space:nowrap;font-size:54px"><span class="a" data-a="1.2,0.6,up" style="display:inline-block">Restaurant</span> <span class="a" data-a="1.5,0.6,up" style="display:inline-block">Guest</span> <span class="a b" data-a="1.8,0.6,up" style="display:inline-block">Experience</span></div>'+
- '<div class="a" data-a="2.6,0.9,fade" style="width:600px;text-align:center;font-size:38px;line-height:1.3;color:#b4c8d6;font-weight:600">One scan at the table starts a welcome offer, a menu that answers questions, and follow-up that runs on its own.</div>'+
+ '<div class="a" data-a="2.6,0.9,fade" style="width:600px;text-align:center;font-size:38px;line-height:1.3;color:#b4c8d6;font-weight:600">One scan starts a welcome offer, rewards, a menu that answers questions, and follow-up that runs on its own.</div>'+
  '<div style="text-align:center"><span class="chip a" data-a="3.8,0.5,up">A QR code on the table</span><span class="chip a" data-a="4.2,0.5,up">No app to install</span><span class="chip a" data-a="4.6,0.5,up">Permission first</span></div>'+
- '<div class="a b" data-a="5.4,0.8,fade" style="font-size:46px;font-weight:900">Here&rsquo;s how it works.</div></div>');
+ '<div class="a b" data-a="5.6,0.8,fade" style="font-size:38px;line-height:1.2;font-weight:900;text-align:center;width:640px">Shown at a restaurant.<br>Built for any business.</div></div>');
 
 /* S2 what it does */
 (function(){var rows=[['gift','Welcome offer','with a plain permission box'],['chat','A menu that answers','from the kitchen&rsquo;s own list'],['star','Review request','for every guest'],['cake','Birthday surprises','a note and a treat, when they say yes'],['rings','Anniversary greetings','a reason to celebrate with you'],['people','Bring-a-friend offer','new guests, same simple steps']];
@@ -109,6 +110,14 @@ scene('s4',9,topbar('How it starts','One scan at the table.')+
   vf.style.opacity=Math.max(0,Math.min(1,(l-1.4)*2));vf.style.transform='scale('+(1.18-0.18*Math.min(1,Math.max(0,(l-1.4)/0.7)))+')';
   if(p<0||p>1.2){s.style.opacity=0;return}var q=p>1?1:p;s.style.opacity=Math.min(1,q*6,(1.2-p)*6);s.style.top=(q*330)+'px'});
 
+/* NEW N: no username or password */
+scene('sN',7,'<div class="top"><div class="pill a" data-a="0.2,0.5,fade">Nothing to remember</div><div class="h a" data-a="0.45,0.7,up">No username.<br><span class="b">No password.</span></div></div>'+
+ '<div class="vis"><div class="card a rel" data-a="1.0,.7,pop" style="width:600px;padding:26px 30px"><div class="fld" style="margin:0 0 14px"><small>Username</small><span style="color:#4d6678">guest_4821</span></div><div class="fld" style="margin:0"><small>Password</small><span style="color:#4d6678">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div>'+
+ '<div id="nx" style="position:absolute;left:-14px;right:-14px;top:50%;height:9px;margin-top:-4px;background:#f9d75c;border-radius:5px;transform:rotate(-7deg) scaleX(0);transform-origin:left;box-shadow:0 0 24px rgba(249,215,92,.7)"></div></div>'+
+ '<div class="a" data-a="3.4,.7,pop" style="width:320px;height:320px;background:#fff;border-radius:28px;padding:20px;box-shadow:0 0 60px rgba(0,168,225,.55)">'+qrSvg()+'</div>'+
+ '<div class="a" data-a="4.8,.6,up" style="font-size:46px;font-weight:900;text-align:center">Just <span class="b">scan.</span> That&rsquo;s it.</div></div>'+cap('Nothing to create. Nothing to remember. Nothing to forget.',2.4),
+ function(l,el){var n=el.querySelector('#nx');var p=Math.max(0,Math.min(1,(l-2.2)/.6));n.style.transform='rotate(-7deg) scaleX('+p+')'});
+
 /* S5 welcome offer */
 scene('s5',9,topbar('Step 1','A welcome offer, before they order.')+
  '<div class="vis"><div class="phone a" data-a="0.6,0.8,up"><div class="pin mid"><div class="bz">Bella Casa</div>'+
@@ -144,8 +153,43 @@ scene('sA',8,topbar('Step 4','Redeemed at the counter.')+
  '<div id="rb" class="a" data-a="3.8,.5,up" style="background:#fff;color:#10202c;border-radius:999px;padding:20px;font-size:32px;font-weight:900;text-align:center">Mark as used</div></div></div></div>'+cap('The server checks the code and marks the reward used.',2.2),
  function(l,el){var b=el.querySelector('#rb'),t=el.querySelector('#vst');var on=l>5.6;b.style.background=on?'#00a8e1':'#fff';b.style.color=on?'#04121f':'#10202c';b.style.boxShadow=on?'0 0 30px rgba(0,168,225,.8)':'none';b.innerHTML=on?ic('check',34,3)+' Redeemed':'Mark as used';t.textContent=on?'REDEEMED':'CODE FOUND';t.style.color=on?'#f9d75c':'#4cc3f1'});
 
+/* NEW R1: every visit earns rewards */
+scene('sR1',8,topbar('Step 5','Every visit earns rewards.')+
+ '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin" style="justify-content:space-evenly"><div class="bz" style="margin:0">Bella Casa <span style="color:#7d97a9;font-size:20px">&nbsp;Mary&rsquo;s wallet</span></div>'+
+ '<div class="card" style="padding:20px;text-align:center"><div style="font-size:18px;letter-spacing:.2em;color:#7d97a9;font-weight:900">YOUR REWARDS</div><div id="bal" style="font-size:104px;font-weight:900;line-height:1.05;color:#4cc3f1;text-shadow:0 0 30px rgba(0,168,225,.6)">0</div></div>'+
+ [1,2,3,4].map(function(n,i){return '<div class="card row a" data-a="'+(1.6+i*1.2)+',.5,left" style="height:78px;padding:0 18px;gap:14px;border-color:#2a4a60"><div class="ico" style="width:48px;height:48px">'+ic('check',28,3)+'</div><div style="flex:1;font-size:27px;font-weight:800">Visit '+n+'</div><div style="font-size:30px;font-weight:900;color:#4cc3f1">+10</div></div>'}).join('')+
+ '<div style="text-align:center"><span class="chip a" data-a="6.6,.5,up" style="font-size:21px;margin:0">No cash value</span></div></div></div></div>'+cap('Every scan adds rewards to the guest&rsquo;s balance.',3.0),
+ function(l,el){var n=Math.max(0,Math.min(4,Math.floor((l-1.9)/1.2)+1));if(l<1.9)n=0;el.querySelector('#bal').textContent=String(n*10)});
+
+/* NEW R2: spend them your way, more visits unlock more */
+(function(){var rows=[['coffee','Free drink','15'],['cake','Free dessert','25'],['gift','Giveaway entry','30'],['star','Special event invitation','60']];
+ var h=topbar('Step 6','Spend them your way.')+'<div class="vis" style="justify-content:flex-start;gap:0;top:300px;height:800px"><div style="width:648px">';
+ rows.forEach(function(r,i){h+='<div class="card row a" data-a="'+(1.2+i*.8)+',.5,left" style="height:100px;padding:0 20px;margin-bottom:14px;gap:18px;border-color:#2a4a60"><div class="ico" style="width:64px;height:64px">'+ic(r[0],36)+'</div><div style="flex:1;font-size:33px;font-weight:900">'+r[1]+'</div><div style="font-size:26px;font-weight:900;color:#4cc3f1;border:2px solid #00a8e1;border-radius:999px;padding:6px 16px">'+r[2]+' rewards</div></div>'});
+ h+='</div><div class="a" data-a="4.8,.6,fade" style="width:648px;margin-top:22px;text-align:center;font-size:26px;letter-spacing:.16em;color:#f9d75c;font-weight:900">THE MORE THEY VISIT, THE MORE THEY UNLOCK</div>'+
+ '<div class="a" data-a="5.4,.7,up" style="width:640px;margin-top:20px;position:relative;height:190px"><div style="position:absolute;left:60px;right:60px;top:38px;height:6px;background:#2a4a60;border-radius:3px"></div><div id="mline" style="position:absolute;left:60px;top:38px;height:6px;width:0;background:#f9d75c;border-radius:3px;box-shadow:0 0 16px rgba(249,215,92,.7)"></div>';
+ [['3','a free drink'],['5','dessert on us'],['10','a special event']].forEach(function(m,i){h+='<div style="position:absolute;left:'+(60+i*260-70)+'px;top:0;width:140px;text-align:center"><div style="width:84px;height:84px;margin:0 auto;border-radius:50%;border:4px solid #f9d75c;background:#0b1a26;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#f9d75c;box-shadow:0 0 24px rgba(249,215,92,.4)">'+m[0]+'</div><div style="font-size:21px;color:#9bb4c4;font-weight:800;margin-top:8px">visits</div><div style="font-size:24px;font-weight:900;margin-top:2px;line-height:1.15">'+m[1]+'</div></div>'});
+ h+='</div></div>'+cap('You choose what rewards are worth. Examples shown.',7.4);
+ scene('sR2',10,h,function(l,el){var p=Math.max(0,Math.min(1,(l-6)/2.6));el.querySelector('#mline').style.width=(p*520)+'px'})})();
+
+/* NEW R3: special events and giveaways */
+scene('sR3',8,topbar('Step 7','Events and giveaways, too.')+
+ '<div class="vis"><div class="card a" data-a="0.9,.7,up" style="width:648px;padding:34px 30px;text-align:center"><div style="font-size:24px;letter-spacing:.2em;color:#f9d75c;font-weight:900">SPECIAL EVENT &middot; SATURDAY PARTY</div>'+
+ '<div class="row" style="justify-content:center;gap:30px;margin:22px 0 14px"><div><div style="font-size:92px;font-weight:900;line-height:1">200</div><div style="font-size:22px;color:#9bb4c4;font-weight:800;letter-spacing:.1em">GUESTS THERE</div></div><div style="font-size:56px;color:#4cc3f1;font-weight:900">&times;</div><div><div class="b" style="font-size:92px;font-weight:900;line-height:1">10</div><div style="font-size:22px;color:#9bb4c4;font-weight:800;letter-spacing:.1em">REWARDS EACH</div></div></div>'+
+ '<div style="font-size:30px;line-height:1.3;color:#cfe3f0;font-weight:700">A pool of 2,000 rewards, shared equally with everyone who checked in.</div></div>'+
+ '<div class="card a" data-a="3.4,.7,up" style="width:648px;padding:34px 30px;text-align:center"><div style="font-size:24px;letter-spacing:.2em;color:#f9d75c;font-weight:900">GIVEAWAY &middot; FRIDAY DRAWING</div>'+
+ '<div class="row" style="justify-content:center;gap:24px;margin:22px 0 4px"><div class="ico" style="width:112px;height:112px;border-color:#f9d75c;color:#f9d75c">'+ic('gift',66)+'</div><div style="text-align:left"><div style="font-size:46px;font-weight:900;line-height:1.1">Dinner for four</div><div style="font-size:28px;color:#9bb4c4;font-weight:700;margin-top:6px">Every visit earns an entry</div></div></div></div>'+
+ '<div class="a" data-a="5.6,.6,fade" style="text-align:center"><span class="chip" style="font-size:26px">Sample numbers</span><span class="chip" style="font-size:26px">No cash value</span></div></div>'+cap('Rewards can power parties, events and giveaways.',6.2),null);
+
+/* NEW R4: two programs, one scan */
+scene('sR4',8,'<div class="top"><div class="pill a" data-a="0.2,0.5,fade">Better together</div><div class="h a" data-a="0.45,0.7,up">Two programs.<br><span class="b">One scan.</span></div></div>'+
+ '<div class="vis" style="justify-content:flex-start;gap:22px;top:300px"><div style="width:660px;display:flex;gap:18px">'+
+ '<div class="card a" data-a="1.0,.7,left" style="flex:1;padding:22px 20px"><div style="font-size:20px;letter-spacing:.16em;color:#4cc3f1;font-weight:900;margin-bottom:12px">GUEST EXPERIENCE</div><div style="font-size:27px;font-weight:800;line-height:1.55">Welcome offers<br>Menu answers<br>Reviews<br>Birthdays<br>Anniversaries</div></div>'+
+ '<div class="card a" data-a="1.8,.7,up" style="flex:1;padding:22px 20px;border-color:#f9d75c;box-shadow:0 0 36px rgba(249,215,92,.3)"><div style="font-size:20px;letter-spacing:.16em;color:#f9d75c;font-weight:900;margin-bottom:12px">KEY REWARDS</div><div style="font-size:27px;font-weight:800;line-height:1.55">Earn every visit<br>Spend on what you choose<br>Events<br>Giveaways<br>One wallet</div></div></div>'+
+ '<div class="a" data-a="3.4,.6,fade" style="color:#4cc3f1">'+ic('check',56,2.4)+'</div>'+
+ '<div class="card a row" data-a="4.0,.8,pop" style="width:640px;padding:22px 26px;gap:26px"><div style="flex:none;width:150px;height:150px;background:#fff;border-radius:18px;padding:10px">'+qrSvg()+'</div><div><div style="font-size:21px;letter-spacing:.18em;color:#9bb4c4;font-weight:900">ONE SCAN</div><div style="font-size:36px;font-weight:900;line-height:1.15;margin-top:6px">One welcome, one wallet, one connection to every guest.</div></div></div></div>'+cap('The whole guest journey, connected.',5.4),null);
+
 /* S8 menu helper */
-scene('s8',22,topbar('Step 5','A menu that answers.')+
+scene('s8',22,topbar('Step 8','A menu that answers.')+
  '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin" style="padding-top:6px;overflow:hidden"><div class="bz" style="position:relative;z-index:3;background:#05090e;padding:2px 0 10px;margin:0">Bella Casa <span style="color:#4cc3f1;font-size:22px">&nbsp;AI menu</span></div>'+
  '<div style="position:relative;flex:1;overflow:hidden"><div id="chat" style="position:relative">'+
  '<div class="bub me a" data-a="1.3,.5,up">Do you have any chicken dishes?</div>'+
@@ -156,14 +200,14 @@ scene('s8',22,topbar('Step 5','A menu that answers.')+
  function(l,el){var c=el.querySelector('#chat');var p=Math.min(1,Math.max(0,(l-8.0)/1.0));var q=Math.min(1,Math.max(0,(l-10.2)/1.4));c.style.transform='translateY('+(-(p*80+q*130))+'px)'});
 
 /* S9 review */
-scene('s9',10,topbar('Step 6','Every guest is asked.')+
+scene('s9',10,topbar('Step 9','Every guest is asked.')+
  '<div class="vis one"><div class="phone a" data-a="0.5,0.8,up"><div class="pin mid" style="text-align:center"><div style="font-size:32px;color:#cfe3f0;font-weight:700">Thanks for dining,</div><div style="font-size:60px;font-weight:900;margin-top:4px">Mary!</div><div style="font-size:32px;font-weight:800;margin:28px 0 20px">How was your experience?</div><div id="stars" style="display:flex;justify-content:center;gap:10px"></div>'+
  '<div class="card a" data-a="4.6,.8,up" style="margin-top:44px;padding:26px"><div style="font-size:31px;font-weight:900">Share it on Google</div><div style="font-size:24px;color:#9bb4c4;margin:6px 0 18px">Help others find us</div><div style="background:#00a8e1;color:#04121f;border-radius:999px;padding:16px;font-size:29px;font-weight:900">Leave a Google review</div></div>'+
  '<div class="a" data-a="6,.7,fade" style="margin-top:28px;font-size:26px;color:#9bb4c4;font-weight:700">Or send a private note to the manager</div></div></div></div>'+cap('Everyone gets the same link. Anyone can send a private note.',2.6),
  function(l,el){var s=el.querySelector('#stars');var h='';for(var i=0;i<5;i++){var on=l>1.8+i*.5;h+='<span style="color:'+(on?'#f9d75c':'#2a3d4d')+';filter:'+(on?'drop-shadow(0 0 12px rgba(249,215,92,.8))':'none')+'">'+ic('star',70,1.4).replace('fill="none"','fill="'+(on?'currentColor':'none')+'"')+'</span>'}s.innerHTML=h});
 
 /* S10 birthday */
-scene('s10',20,topbar('Step 7','Birthdays are <span class="g">special.</span>')+
+scene('s10',20,topbar('Step 10','Birthdays are <span class="g">special.</span>')+
  '<div class="vis"><div class="rel a" data-a="0.8,1,pop" style="width:420px;height:364px">'+'<svg viewBox="0 0 300 260" width="420" height="364" fill="none" stroke="#f9d75c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g style="filter:drop-shadow(0 0 16px rgba(249,215,92,.75))"><ellipse cx="150" cy="238" rx="128" ry="14"/><rect x="40" y="170" width="220" height="62" rx="10" fill="#1a1405"/><path d="M40 190c14 0 14 14 28 14s14-14 28 14 14-14 28-14 14 14 28 14 14-14 28-14 14 14 28 14 14-14 28-14" stroke-width="4"/><rect x="72" y="112" width="156" height="58" rx="10" fill="#1a1405"/><path d="M72 130c13 0 13 12 26 12s13-12 26-12 13 12 26 12 13-12 26-12 13 12 26 12 13-12 26-12" stroke-width="4"/><rect x="104" y="64" width="92" height="48" rx="10" fill="#1a1405"/><path d="M122 64V42M150 64V36M178 64V42" stroke="#fff"/></g><circle cx="76" cy="212" r="3" fill="#fff" stroke="none"/><circle cx="120" cy="214" r="3" fill="#4cc3f1" stroke="none"/><circle cx="180" cy="212" r="3" fill="#fff" stroke="none"/><circle cx="224" cy="214" r="3" fill="#4cc3f1" stroke="none"/></svg>'+'<div class="fl" style="position:absolute;left:163px;top:30px;width:16px;height:28px"></div><div class="fl" style="position:absolute;left:202px;top:21px;width:16px;height:28px"></div><div class="fl" style="position:absolute;left:241px;top:30px;width:16px;height:28px"></div></div>'+
  '<div id="cd" style="text-align:center"></div>'+
  '<div class="rel" style="width:648px">'+
@@ -175,7 +219,7 @@ scene('s10',20,topbar('Step 7','Birthdays are <span class="g">special.</span>')+
   var cf=el.querySelectorAll('.cf');cf.forEach(function(n,i){var cyc=5.2;var q=((l-2.6-(i%20)*.22)%cyc+cyc)%cyc;if(l<2.6||l>18.4){n.style.opacity=0;return}var x0=(i*83)%680+20;n.style.opacity=Math.min(1,q*3,(cyc-q)*2);n.style.transform='translate('+(x0+Math.sin(q*3+i)*26)+'px,'+(300+q*70)+'px) rotate('+(q*260+i*40)+'deg)'})});
 
 /* S11 anniversary */
-scene('s11',18,topbar('Step 8','So are <span class="g">anniversaries.</span>')+
+scene('s11',18,topbar('Step 11','So are <span class="g">anniversaries.</span>')+
  '<div class="vis one"><div class="rel a" data-a="0.8,1,pop" style="width:460px;height:338px">'+'<svg viewBox="0 0 300 220" width="460" height="338" fill="none" stroke="#f9d75c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><g style="filter:drop-shadow(0 0 16px rgba(249,215,92,.75))"><circle cx="112" cy="130" r="70"/><circle cx="188" cy="130" r="70"/><path d="M112 60c14 14 14 14 0 0z" /><path d="M108 36l16-20 16 20-16 20z" fill="#1a1405"/><path d="M118 36h12M124 16v40" stroke="#fff" stroke-width="3"/></g><path d="M236 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff" stroke="none"/><path d="M52 60l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#4cc3f1" stroke="none"/></svg>'+'<div id="hearts" style="position:absolute;left:-120px;top:0;width:700px;height:338px"></div></div>'+
  '<div class="a" data-a="2,.6,fade" style="text-align:center;font-size:26px;letter-spacing:.16em;color:#9bb4c4;font-weight:800">SEPTEMBER 8 &middot; 5 YEARS TOGETHER</div>'+
  '<div class="rel" style="width:648px">'+
@@ -185,7 +229,7 @@ scene('s11',18,topbar('Step 8','So are <span class="g">anniversaries.</span>')+
  function(l,el){var hh=el.querySelector('#hearts');var h='';for(var i=0;i<9;i++){var q=l-1.4-i*.45;if(q<0)continue;var y=300-q*70;if(y<-40)continue;h+='<span style="position:absolute;left:'+(70+i*68)+'px;top:'+(y+20)+'px;color:#f9d75c;opacity:'+Math.min(1,q*2,(y+40)/200)+';transform:scale('+(0.7+0.5*((i*37)%10)/10)+')">'+ic('heart',44,2)+'</span>'}hh.innerHTML=h});
 
 /* S12 reminders + redeem */
-scene('s12',10,topbar('Step 9','Reminders, never spam.')+
+scene('s12',10,topbar('Step 12','Reminders, never spam.')+
  '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin" style="padding-top:8px;justify-content:space-between"><div><div class="bz">Bella Casa <span style="color:#7d97a9;font-size:20px">&nbsp;Text message</span></div>'+
  '<div class="bub ai a" data-a="1.4,.5,up">Mary, we still owe you that free appetizer!</div>'+
  '<div class="card a" data-a="3.2,.7,up" style="padding:18px;margin-top:6px"><div class="row" style="gap:16px"><div class="ico" style="width:72px;height:72px">'+ic('gift',42)+'</div><div><div style="font-size:28px;font-weight:900">FREE APPETIZER</div><div style="font-size:22px;color:#9bb4c4">MJ-7K29</div></div><div style="margin-left:auto;text-align:right;font-weight:900;font-size:48px;color:#4cc3f1;line-height:1">7<div style="font-size:16px;letter-spacing:.1em;color:#9bb4c4">DAYS LEFT</div></div></div></div>'+
@@ -194,7 +238,7 @@ scene('s12',10,topbar('Step 9','Reminders, never spam.')+
  '</div></div></div>'+cap('Gentle, timed reminders. Never more than the guest agreed to.',2.6),null);
 
 /* NEW B: guest control, STOP */
-scene('sB',8,topbar('Step 10','The guest stays in control.')+
+scene('sB',8,topbar('Step 13','The guest stays in control.')+
  '<div class="vis"><div class="phone a" data-a="0.5,0.8,up"><div class="pin" style="padding-top:8px;justify-content:space-between"><div><div class="bz">Bella Casa <span style="color:#7d97a9;font-size:20px">&nbsp;Text message</span></div>'+
  '<div class="bub ai a" data-a="1.2,.5,up">Happy birthday week, Mary! A dessert is waiting for you.</div>'+
  '<div class="bub me a" data-a="2.6,.5,up" style="font-weight:900;letter-spacing:.06em">STOP</div>'+
@@ -203,7 +247,7 @@ scene('sB',8,topbar('Step 10','The guest stays in control.')+
  '</div></div></div>'+cap('STOP works at any time, and it is honored right away.',2.4),null);
 
 /* S13 friends */
-scene('s13',9,topbar('Step 11','Guests bring friends.')+
+scene('s13',9,topbar('Step 14','Guests bring friends.')+
  '<div class="vis one"><div class="a" data-a="0.8,.8,pop" style="width:600px"><div class="row" style="justify-content:center;gap:56px;height:370px;align-items:flex-end"><div style="transform:scale(3);transform-origin:bottom;margin-bottom:10px">'+person('#fff')+'</div><div style="width:110px;height:6px;background:#00a8e1;border-radius:3px;box-shadow:0 0 22px #00a8e1;margin-bottom:150px"></div><div style="transform:scale(3);transform-origin:bottom;margin-bottom:10px">'+person('#9ad9f5')+'</div></div></div>'+
  '<div class="card a" data-a="2.4,.8,up" style="width:620px;padding:30px;text-align:center"><div style="font-size:21px;letter-spacing:.22em;color:#9bb4c4;font-weight:900">BRING A FRIEND</div><div style="font-size:50px;font-weight:900;margin:12px 0">A treat for you both</div><div style="font-size:29px;color:#cfe3f0;font-weight:600;margin-bottom:24px">Share the offer. Your friend scans the same code.</div><div style="background:#fff;color:#10202c;border-radius:999px;padding:18px;font-size:32px;font-weight:900">Share with a friend</div></div>'+
  '<div style="text-align:center"><span class="chip a" data-a="4.4,.5,up">Same simple steps</span><span class="chip a" data-a="4.9,.5,up">Same permission rules</span></div></div>'+cap('A friend starts their own visit with their own yes or no.',5.6),null);
@@ -242,11 +286,19 @@ scene('s13',9,topbar('Step 11','Guests bring friends.')+
   if(t.getAttribute('data-i')!==String(i)){t.setAttribute('data-i',String(i));t.innerHTML=g[1];t.setAttribute('dir',g[2]?'rtl':'ltr');n.innerHTML=g[0]}
   var ph=(l-1.4)%1.0;t.style.opacity=l<1.4?0:(l>=7.4?1:Math.max(0,Math.min(1,ph/.25,(1-ph)/.2)))})})();
 
+/* NEW X: any size, strong database */
+scene('sX',9,'<div class="top"><div class="pill a" data-a="0.2,0.5,fade">Any size</div><div class="h a" data-a="0.45,0.7,up">From one chair to<br><span class="b">millions of guests.</span></div></div>'+
+ '<div class="vis" style="justify-content:flex-start;gap:16px;top:316px"><div class="card row a" data-a="1.0,.6,left" style="width:440px;align-self:flex-start;margin-left:40px;padding:18px 22px;gap:18px"><div class="ico" style="width:68px;height:68px">'+ic('scissors',38)+'</div><div><div style="font-size:32px;font-weight:900">One barber shop</div><div style="font-size:22px;color:#9bb4c4;font-weight:700">A few hundred guests</div></div></div>'+
+ '<div class="card row a" data-a="2.0,.6,left" style="width:540px;align-self:flex-start;margin-left:40px;padding:18px 22px;gap:18px"><div class="ico" style="width:68px;height:68px">'+ic('building',38)+'</div><div><div style="font-size:32px;font-weight:900">A company, many locations</div><div style="font-size:22px;color:#9bb4c4;font-weight:700">Hundreds of thousands</div></div></div>'+
+ '<div class="card row a" data-a="3.0,.6,left" style="width:640px;align-self:flex-start;margin-left:40px;padding:18px 22px;gap:18px;border-color:#f9d75c;box-shadow:0 0 36px rgba(249,215,92,.3)"><div class="ico" style="width:68px;height:68px;border-color:#f9d75c;color:#f9d75c">'+ic('people',38)+'</div><div><div style="font-size:32px;font-weight:900">Millions of guests</div><div style="font-size:22px;color:#9bb4c4;font-weight:700">The same simple scan</div></div></div>'+
+ '<div class="a" data-a="4.4,.6,fade" style="width:648px;margin-top:12px;font-size:25px;letter-spacing:.14em;color:#f9d75c;font-weight:900;text-align:center">BUILT ON A STRONG CLOUD DATABASE</div>'+
+ '<div class="card a" data-a="5.0,.7,up" style="width:648px;padding:18px 24px"><div style="font-size:27px;font-weight:800;line-height:1.7"><span class="b">'+ic('check',26,3)+'</span> Secure by design<br><span class="b">'+ic('check',26,3)+'</span> Each business sees only its own guests<br><span class="b">'+ic('check',26,3)+'</span> No passwords for guests to lose</div></div></div>'+cap('Built on a cloud platform designed for millions of guests.',6.2),null);
+
 /* NEW D: other businesses */
-(function(){var rows=[['coffee','Coffee shop','A free pastry with your next latte'],['sparkle','Salon','A treat in your birthday month'],['scissors','Barber shop','A thank-you on your next cut'],['weights','Gym','Bring a friend to a free class']];
- var h='<div class="top"><div class="pill a" data-a="0.2,0.5,fade">Beyond restaurants</div><div class="h a" data-a="0.45,0.7,up">Not just for <span class="b">restaurants.</span></div></div><div class="vis" style="justify-content:center"><div style="width:660px;display:flex;flex-wrap:wrap;gap:20px;justify-content:center">';
- rows.forEach(function(r,i){h+='<div class="card a" data-a="'+(1.3+i*.9)+',.6,pop" style="width:320px;height:300px;padding:22px 20px;text-align:center;border-color:#2a4a60"><div class="ico" style="width:104px;height:104px;margin:0 auto 14px">'+ic(r[0],60)+'</div><div style="font-size:34px;font-weight:900">'+r[1]+'</div><div style="font-size:25px;line-height:1.25;color:#b4c8d6;font-weight:600;margin-top:10px">'+r[2]+'</div></div>'});
- h+='</div><div class="a" data-a="5.6,.6,fade" style="text-align:center;margin-top:26px"><span class="chip">Examples only</span><span class="chip">Same permission rules</span></div></div>'+cap('Ask us how it would fit your business.',6.6);
+(function(){var rows=[['scissors','Barber shop','A thank-you on your next cut'],['coffee','Coffee shop','A free pastry with your next latte'],['sparkle','Salon','A treat in your birthday month'],['weights','Gym','Bring a friend to a free class'],['people','Small company','Start with a single counter'],['building','Big company','One program, many locations']];
+ var h='<div class="top"><div class="pill a" data-a="0.2,0.5,fade">Any business</div><div class="h a" data-a="0.45,0.7,up">Not just for <span class="b">restaurants.</span></div></div><div class="vis" style="justify-content:center;top:292px;height:808px"><div style="width:660px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center">';
+ rows.forEach(function(r,i){h+='<div class="card a" data-a="'+(1.1+i*.7)+',.6,pop" style="width:322px;height:228px;padding:14px 16px;text-align:center;border-color:#2a4a60"><div class="ico" style="width:82px;height:82px;margin:0 auto 8px">'+ic(r[0],46)+'</div><div style="font-size:30px;font-weight:900">'+r[1]+'</div><div style="font-size:22px;line-height:1.2;color:#b4c8d6;font-weight:600;margin-top:6px">'+r[2]+'</div></div>'});
+ h+='</div><div class="a" data-a="5.6,.6,fade" style="text-align:center;margin-top:20px"><span class="chip">Examples only</span><span class="chip">Same permission rules</span></div></div>'+cap('Ask us how it would fit your business.',6.6);
  scene('sD',10,h)})();
 
 /* S15 close (2026-12-03: the headline sits in the top 58% so the contact card at the end never covers it; chips + line below, under the card) */
@@ -256,8 +308,8 @@ scene('s15',8,
  '<div class="pill a" data-a="1,.5,fade">Restaurant Guest Experience</div>'+
  '<div class="a" data-a="1.6,.8,up" style="width:660px;text-align:center;font-size:76px;line-height:1.04;font-weight:900">One scan.<br><span class="b">Many reasons to come back.</span></div></div>'+
  '<div style="position:absolute;left:0;right:0;top:790px;bottom:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px">'+
- '<div style="text-align:center;width:680px"><span class="chip a" data-a="2.2,.5,up" style="font-size:28px">Welcome offers</span><span class="chip a" data-a="2.5,.5,up" style="font-size:28px">Menu answers</span><span class="chip a" data-a="2.8,.5,up" style="font-size:28px">Reviews</span><br><span class="chip a g" data-a="3.1,.5,up" style="border-color:#f9d75c;color:#f9d75c;font-size:28px">Birthdays</span><span class="chip a g" data-a="3.4,.5,up" style="border-color:#f9d75c;color:#f9d75c;font-size:28px">Anniversaries</span><span class="chip a" data-a="3.7,.5,up" style="font-size:28px">Friends</span></div>'+
- '<div class="a" data-a="4.2,.8,fade" style="font-size:30px;color:#b4c8d6;font-weight:700">Texts only go to guests who said yes.</div></div>');
+ '<div style="text-align:center;width:680px"><span class="chip a" data-a="2.2,.5,up" style="font-size:28px">Welcome offers</span><span class="chip a" data-a="2.5,.5,up" style="font-size:28px">Menu answers</span><span class="chip a" data-a="2.8,.5,up" style="font-size:28px">Reviews</span><br><span class="chip a g" data-a="3.1,.5,up" style="border-color:#f9d75c;color:#f9d75c;font-size:28px">Rewards</span><span class="chip a g" data-a="3.4,.5,up" style="border-color:#f9d75c;color:#f9d75c;font-size:28px">Birthdays</span><span class="chip a g" data-a="3.7,.5,up" style="border-color:#f9d75c;color:#f9d75c;font-size:28px">Anniversaries</span><br><span class="chip a" data-a="4.0,.5,up" style="font-size:28px">Friends</span><span class="chip a" data-a="4.3,.5,up" style="font-size:28px">Any business</span></div>'+
+ '<div class="a" data-a="4.8,.8,fade" style="font-size:30px;color:#b4c8d6;font-weight:700">Texts only go to guests who said yes.</div></div>');
 
 /* confetti pieces for the birthday scene */
 (function(){var el=document.getElementById('s10');var cols=['#f9d75c','#fff','#4cc3f1','#ffe9a3'];for(var i=0;i<60;i++){var d=document.createElement('div');d.className='cf';d.style.cssText='position:absolute;left:0;top:0;width:'+(10+(i%3)*4)+'px;height:'+(18+(i%4)*4)+'px;background:'+cols[i%4]+';border-radius:2px;opacity:0;z-index:4';el.appendChild(d)}})();

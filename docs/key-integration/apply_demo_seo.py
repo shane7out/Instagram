@@ -119,10 +119,10 @@ HUB = dict(
 def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
 # a page can have its own share card (the picture people see when the link is sent in a message)
-OG_FILES = {'key-platform/demos/guest-journey.html': 'og-guest-experience-v2.png'}
+OG_FILES = {'key-platform/demos/guest-journey.html': 'og-guest-experience-v3.png'}
 # Shane, 2026-12-02: the link card people see when the page is sent must look inviting and survive Instagram's square crop (important content in the middle 630 px of the 1200x630 card).
 OG_TEXT = {'key-platform/demos/guest-journey.html': ('Watch: one scan at the table, start to finish',
-           "A 3-minute walkthrough of one restaurant guest's visit: a welcome offer, a menu that answers questions, birthday and anniversary greetings, and more. Sample data.",
+           "A 5-minute walkthrough of one guest's visit, shown at a restaurant and built for any business: a welcome offer, rewards, a menu that answers questions, birthday and anniversary greetings, and more. Sample data.",
            'Restaurant Guest Experience: a play button over the title, with welcome offers, birthdays and anniversaries.')}
 
 def head_block(path, title, desc, extra_graph):

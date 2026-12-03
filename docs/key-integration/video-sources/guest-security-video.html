@@ -1,0 +1,165 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/fonts/lato.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:720px;height:1280px;background:#000;overflow:hidden;font-family:Lato,Arial,sans-serif;color:#fff}
+#bg{position:absolute;inset:0}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.a{opacity:0}
+.top{position:absolute;left:0;right:0;top:64px;text-align:center}
+.pill{display:inline-block;background:#fff;color:#16222d;border-radius:999px;padding:10px 26px;font-weight:900;font-size:21px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 34px rgba(255,255,255,.35)}
+.h{margin:24px 0 0;padding:0 40px;font-size:68px;line-height:1.04;font-weight:900;letter-spacing:-.01em}
+.b{color:#4cc3f1}.g{color:#f9d75c}
+.cap{position:absolute;left:46px;right:46px;bottom:56px;text-align:center;font-size:33px;line-height:1.26;color:#60788a;font-weight:700}.cap .w{display:inline}
+.vis{position:absolute;left:0;right:0;top:304px;height:796px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}.vis.one{top:232px;height:868px}
+.full{position:absolute;left:0;right:0;top:56px;bottom:56px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.rel{position:relative}
+/* phone */
+.phone{position:relative;flex:none;width:430px;height:100%;border:4px solid #fff;border-radius:58px;background:#05090e;box-shadow:0 0 70px rgba(0,168,225,.38),inset 0 0 40px rgba(0,168,225,.10);overflow:hidden}
+.phone:before{content:"";position:absolute;left:50%;top:14px;width:120px;height:26px;margin-left:-60px;border-radius:14px;border:3px solid #fff;background:#000;z-index:5}
+.pin{position:absolute;left:0;right:0;top:64px;bottom:0;padding:0 26px;display:flex;flex-direction:column}.pin.mid{justify-content:center}
+.bz{font-weight:900;font-size:28px;margin:0 0 14px;color:#cfe3f0}
+/* generic */
+.card{border:3px solid #00a8e1;border-radius:28px;background:linear-gradient(#0b1a26,#071019);box-shadow:0 0 36px rgba(0,168,225,.35)}
+.row{display:flex;align-items:center;gap:24px}
+.ico{flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;border:3px solid #00a8e1;color:#4cc3f1;box-shadow:0 0 24px rgba(0,168,225,.45)}
+.bub{max-width:82%;padding:16px 20px;border-radius:26px;font-size:27px;line-height:1.28;font-weight:600;margin:0 0 14px}
+.bub.me{background:#00a8e1;color:#04121f;margin-left:auto;border-bottom-right-radius:8px}
+.bub.ai{background:#16222d;color:#fff;border:1px solid #2a3d4d;border-bottom-left-radius:8px}
+.chip{display:inline-block;border:2px solid #00a8e1;color:#cfe9f7;border-radius:999px;padding:10px 20px;font-size:24px;font-weight:800;margin:6px}
+.fld{border:3px solid #2a3d4d;border-radius:18px;padding:12px 18px;margin:0 0 14px;background:#0a141d}
+.fld small{display:block;font-size:17px;letter-spacing:.16em;color:#7d97a9;font-weight:900;text-transform:uppercase}
+.fld span{display:block;font-size:28px;font-weight:800;height:36px;line-height:36px;white-space:nowrap}
+.fld.hot{border-color:#00a8e1;box-shadow:0 0 28px rgba(0,168,225,.55)}
+</style>
+<div id="bg"></div>
+<div id="stage"></div>
+<script>
+const W=720,H=1280;
+const ICON={
+ gift:'<path d="M5 12h14v9H5zM3 8h18v4H3zM12 8v13M12 8C9 8 7 6 8.5 4.5S12 5 12 8zM12 8c3 0 5-2 3.5-3.5S12 5 12 8z"/>',
+ chat:'<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ cake:'<path d="M4 20h16M5 20v-6h14v6M5 14c2 0 2-2 3.5-2S10 14 12 14s2-2 3.5-2S17 14 19 14M12 12V8M12 8c-1.2-1.2-1-2.6 0-4 1 1.4 1.2 2.8 0 4z"/>',
+ rings:'<circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="14" r="5.5"/><path d="M7 5l2 2 2-2-2-2zM14 4l1.5 1.5L17 4l-1.5-1.5z"/>',
+ people:'<circle cx="8" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 20c0-4 2.5-6 5.5-6s5.5 2 5.5 6M14.5 15c.9-.5 1.7-.7 2.5-.7 2.6 0 4.5 1.7 4.5 5.7"/>',
+ check:'<path d="M5 13l4.5 4.5L19 7"/>',
+ heart:'<path d="M12 20S4 14.5 4 9a4 4 0 017-2.6A4 4 0 0120 9c0 5.5-8 11-8 11z"/>',
+ bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',
+ coffee:'<path d="M5 9h11v6a4 4 0 01-4 4H9a4 4 0 01-4-4zM16 10h2a2.5 2.5 0 010 5h-2M8 3v3M12 3v3"/>',
+ scissors:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/>',
+ sparkle:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+ weights:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
+ building:'<path d="M4 21V4h10v17M14 9h6v12M8 8h2M8 12h2M8 16h2M17 13h1M17 17h1M3 21h18"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3M12 15v2"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
+ phone2:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ nobell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4M4 4l16 16"/>'
+};
+function ic(n,sz,sw){return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="'+(sw||1.8)+'" stroke-linecap="round" stroke-linejoin="round">'+ICON[n]+'</svg>'}
+const STORE='<svg viewBox="0 0 520 330" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g style="filter:drop-shadow(0 0 14px rgba(120,210,255,.75))"><path d="M30 300H490"/><rect x="110" y="120" width="300" height="180"/><path d="M90 120L110 50H410L430 120Z" fill="#06121b"/><path d="M110 50V120M170 50V120M230 50V120M290 50V120M350 50V120M410 50V120" stroke-width="4"/><rect x="150" y="190" width="70" height="110"/><circle cx="205" cy="248" r="4" fill="#fff"/><rect x="260" y="170" width="120" height="90" rx="6"/><path d="M320 170V260M260 215H380" stroke-width="3"/><rect x="215" y="8" width="90" height="34" rx="8" stroke="#00a8e1"/><path d="M237 25H283" stroke="#00a8e1" stroke-width="4"/></g></svg>';
+function qrSvg(){var seed=7,r=function(){seed=(seed*16807)%2147483647;return seed/2147483647},o='',N=25;
+ function fin(x,y){o+='<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#10202c"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#10202c"/>'}
+ for(var y=0;y<N;y++)for(var x=0;x<N;x++){var inF=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!inF&&r()>.52)o+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#10202c"/>'}
+ fin(0,0);fin(18,0);fin(0,18);return '<svg viewBox="0 0 25 25" shape-rendering="crispEdges" style="width:100%;height:100%">'+o+'</svg>'}
+function person(c){return '<svg viewBox="0 0 60 110" width="60" height="110"><circle cx="30" cy="22" r="16" fill="'+(c||'#fff')+'"/><path d="M8 108c0-30 10-50 22-50s22 20 22 50z" fill="'+(c||'#fff')+'"/></svg>'}
+
+const S=[]; let T0=0;
+function scene(id,dur,html,fx){const el=document.createElement('div');el.className='scene';el.id=id;el.innerHTML=html;document.getElementById('stage').appendChild(el);S.push({id:id,el:el,s:T0,d:dur,fx:fx||null});T0+=dur}
+function topbar(pill,h){return '<div class="top"><div class="pill a" data-a="0.2,0.5,fade">'+pill+'</div><div class="h a" data-a="0.45,0.7,up">'+h+'</div></div>'}
+function cap(t,at){at=at||1.2;var w=t.split(' ').map(function(x){return '<span class="w">'+x+'</span>'}).join(' ');return '<div class="cap a" data-a="'+at+',0.6,fade" data-read="'+at+',0.3">'+w+'</div>'}
+
+/* V1 title */
+scene('v1',8,
+ '<div class="full">'+
+ '<div class="a" data-a="0.1,0.9,pop" style="width:380px;height:380px;color:#fff">'+ic('shield',380,0.6).replace('stroke="currentColor"','stroke="#fff" style="filter:drop-shadow(0 0 16px rgba(120,210,255,.75))"')+'</div>'+
+ '<div class="pill a" data-a="0.8,0.5,fade">Introducing</div>'+
+ '<div id="ttl" style="text-align:center;font-weight:900;white-space:nowrap;font-size:54px"><span class="a" data-a="1.2,0.6,up" style="display:inline-block">Guest</span> <span class="a" data-a="1.5,0.6,up" style="display:inline-block">Data</span> <span class="a b" data-a="1.8,0.6,up" style="display:inline-block">Security</span></div>'+
+ '<div class="a" data-a="2.6,0.9,fade" style="width:600px;text-align:center;font-size:38px;line-height:1.3;color:#b4c8d6;font-weight:600">How a guest&rsquo;s information stays protected, in plain English.</div>'+
+ '<div style="text-align:center"><span class="chip a" data-a="3.8,0.5,up">No passwords</span><span class="chip a" data-a="4.2,0.5,up">Permission first</span><span class="chip a" data-a="4.6,0.5,up">Private by design</span></div>'+
+ '<div class="a b" data-a="5.6,0.8,fade" style="font-size:38px;line-height:1.2;font-weight:900;text-align:center;width:640px">Built into the same QR program.<br>Built for any business.</div></div>');
+/* V2 why it matters */
+(function(){var rows=[['user','A name'],['phone2','A phone number'],['cake','A birthday']];
+ var h=topbar('Why it matters','Guests <span class="b">trust you</span> with their details.')+'<div class="vis" style="justify-content:center;gap:18px"><div style="width:640px">';
+ rows.forEach(function(r,i){h+='<div class="card row a" data-a="'+(1.2+i*.9)+',.6,left" style="height:156px;padding:0 28px;margin-bottom:22px;gap:26px;border-color:#2a4a60"><div class="ico" style="width:100px;height:100px">'+ic(r[0],58)+'</div><div style="flex:1;font-size:46px;font-weight:900">'+r[1]+'</div><div style="color:#f9d75c">'+ic('lock',56,1.8)+'</div></div>'});
+ h+='</div><div class="a" data-a="4.4,.7,fade" style="width:620px;text-align:center;font-size:40px;line-height:1.3;color:#cfe3f0;font-weight:700">Keeping it safe is part of a good guest experience.</div></div>'+cap('Protecting it is part of the service, not an extra.',5.4);
+ scene('v2',9,h)})();
+/* V3 no username or password */
+scene('v3',9,'<div class="top"><div class="pill a" data-a="0.2,0.5,fade">Nothing to steal</div><div class="h a" data-a="0.45,0.7,up">No username.<br><span class="b">No password.</span></div></div>'+
+ '<div class="vis"><div class="card a rel" data-a="1.0,.7,pop" style="width:600px;padding:26px 30px"><div class="fld" style="margin:0 0 14px"><small>Username</small><span style="color:#4d6678">guest_4821</span></div><div class="fld" style="margin:0"><small>Password</small><span style="color:#4d6678">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div>'+
+ '<div id="nx" style="position:absolute;left:-14px;right:-14px;top:50%;height:9px;margin-top:-4px;background:#f9d75c;border-radius:5px;transform:rotate(-7deg) scaleX(0);transform-origin:left;box-shadow:0 0 24px rgba(249,215,92,.7)"></div></div>'+
+ '<div class="a" data-a="3.6,.7,pop" style="width:300px;height:300px;background:#fff;border-radius:28px;padding:20px;box-shadow:0 0 60px rgba(0,168,225,.55)">'+qrSvg()+'</div>'+
+ '<div class="a" data-a="5.2,.6,up" style="width:640px;text-align:center;font-size:36px;line-height:1.25;font-weight:900">Stolen and reused passwords are a common way in.<br><span class="b">Here, there is none to steal.</span></div></div>'+cap('Guests just scan. Nothing to create, nothing to lose.',2.6),
+ function(l,el){var n=el.querySelector('#nx');var p=Math.max(0,Math.min(1,(l-2.2)/.6));n.style.transform='rotate(-7deg) scaleX('+p+')'});
+/* V4 ask for less */
+scene('v4',10,topbar('Collect less','Only what&rsquo;s <span class="b">needed.</span>')+
+ '<div class="vis"><div class="card a" data-a="0.9,.7,pop" style="width:640px;padding:34px 32px"><div class="fld" style="margin:0 0 22px;padding:18px 22px"><small>First name <b style="color:#4cc3f1">&middot; required</b></small><span data-type="Mary" data-a="1.4,.8,type"></span></div>'+
+ '<div class="fld" style="margin:0 0 22px;padding:18px 22px"><small>Birthday <b style="color:#f9d75c">&middot; optional</b></small><span style="color:#4d6678">skip</span></div>'+
+ '<div class="fld" style="margin:0 0 22px;padding:18px 22px"><small>Anniversary <b style="color:#f9d75c">&middot; optional</b></small><span style="color:#4d6678">skip</span></div>'+
+ '<div class="fld" style="margin:0;padding:18px 22px"><small>Phone for texts <b style="color:#f9d75c">&middot; only if they say yes</b></small><span style="color:#4d6678">skip</span></div></div>'+
+ '<div class="a" data-a="4.6,.7,up" style="width:620px;text-align:center;font-size:54px;line-height:1.2;font-weight:900">Data you never collect<br><span class="b">can&rsquo;t leak.</span></div></div>'+cap('A name is enough. The guest chooses the rest.',5.6),null);
+/* V5 permission first */
+scene('v5',10,topbar('Permission first','Texts need a <span class="b">yes.</span>')+
+ '<div class="vis"><div class="card a" data-a="0.9,.7,pop" style="width:648px;padding:36px 30px"><div class="row" style="gap:20px;align-items:flex-start"><div id="box5" style="flex:none;width:68px;height:68px;border:3px solid #7fd3f4;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#04121f"></div><div style="font-size:34px;line-height:1.3;color:#cfe3f0;font-weight:700">Yes, text me offers and greetings from Bella Casa. Reply STOP any time.</div></div></div>'+
+ '<div class="card a" data-a="4.0,.7,up" style="width:648px;padding:32px 30px;border-color:#2a4a60"><div style="font-size:22px;letter-spacing:.2em;color:#9bb4c4;font-weight:900;margin-bottom:12px">ALWAYS ON</div><div style="font-size:38px;font-weight:800;line-height:1.7"><span class="b">'+ic('check',28,3)+'</span> STOP is honored at once<br><span class="b">'+ic('check',28,3)+'</span> Quiet hours<br><span class="b">'+ic('check',28,3)+'</span> A limit on texts per guest</div></div></div>'+cap('No yes, no texts. And a guest can stop them any time.',5.6),
+ function(l,el){var b=el.querySelector('#box5');var on=l>2.4;b.style.background=on?'#00a8e1':'transparent';b.innerHTML=on?ic('check',34,3):''});
+/* V6 each business sees only its own guests */
+scene('v6',11,topbar('Separate by design','Each business sees <span class="b">its own guests.</span>')+
+ '<div class="vis" style="justify-content:flex-start;gap:22px;top:330px"><div style="width:660px;display:flex;gap:14px">'+
+ [['Bella Casa','Mary J.<br>Dan P.<br>Alex T.',0],['Corner Barber','Sam L.<br>Chris R.<br>Ben K.',1]].map(function(b,i){return '<div class="card a" data-a="'+(1.0+i*.8)+',.7,up" style="flex:1;padding:28px 18px;text-align:center"><div style="font-size:32px;font-weight:900;color:#4cc3f1;margin-bottom:14px">'+b[0]+'</div><div style="font-size:32px;font-weight:700;line-height:1.55;color:#cfe3f0">'+b[1]+'</div></div>'}).join('')+'</div>'+
+ '<div class="a" data-a="3.2,.6,fade" style="width:660px;display:flex;align-items:center;justify-content:center;gap:16px;color:#f9d75c"><div style="flex:1;height:4px;background:#f9d75c;border-radius:2px"></div>'+ic('lock',96,1.6)+'<div style="flex:1;height:4px;background:#f9d75c;border-radius:2px"></div></div>'+
+ '<div class="card a" data-a="4.4,.7,up" style="width:648px;padding:30px 28px;border-color:#2a4a60"><div style="font-size:33px;font-weight:800;line-height:1.6"><span class="b">'+ic('check',30,3)+'</span> Rules are enforced by the database itself<br><span class="b">'+ic('check',28,3)+'</span> Not just hidden on a screen<br><span class="b">'+ic('check',28,3)+'</span> A barber never sees a restaurant&rsquo;s guests</div></div></div>'+cap('Sample data. Each business only reaches its own guest list.',6.8),null);
+/* V7 private records */
+scene('v7',10,topbar('Private records','Written once. <span class="b">Never quietly changed.</span>')+
+ '<div class="vis"><div style="width:648px">'+
+ [['Mary J.','+10 rewards','Visit 1'],['Mary J.','+10 rewards','Visit 2'],['Mary J.','&minus;15 rewards','Free drink']].map(function(r,i){return '<div class="card row a" data-a="'+(1.0+i*.8)+',.6,left" style="height:136px;padding:0 26px;margin-bottom:18px;gap:22px;border-color:#2a4a60"><div class="ico" style="width:84px;height:84px">'+ic('check',46,3)+'</div><div style="flex:1"><div style="font-size:44px;font-weight:900">'+r[1]+'</div><div style="font-size:26px;color:#9bb4c4;font-weight:700">'+r[0]+' &middot; '+r[2]+'</div></div><div style="color:#f9d75c">'+ic('lock',52,1.8)+'</div></div>'}).join('')+'</div>'+
+ '<div class="card a" data-a="4.0,.7,up" style="width:640px;padding:28px 28px"><div style="font-size:34px;font-weight:800;line-height:1.55"><span class="b">'+ic('check',28,3)+'</span> A guest&rsquo;s wallet opens only with their own private code<br><span class="b">'+ic('check',28,3)+'</span> Nobody can list other people&rsquo;s wallets</div></div></div>'+cap('Every entry is added once and stays as it was.',6.0),null);
+/* V8 encrypted connection */
+scene('v8',8,'<div class="top"><div class="pill a" data-a="0.2,0.5,fade">In transit</div><div class="h a" data-a="0.45,0.7,up">Every scan is<br><span class="b">encrypted.</span></div></div>'+
+ '<div class="vis"><div class="a row" data-a="1.0,.8,pop" style="gap:26px"><div class="ico" style="width:190px;height:190px">'+ic('phone2',110,1.5)+'</div><div style="width:120px;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#4cc3f1 0 14px,transparent 14px 26px);box-shadow:0 0 18px #00a8e1"></div><div class="ico" style="width:190px;height:190px;border-color:#f9d75c;color:#f9d75c">'+ic('lock',110,1.5)+'</div></div>'+
+ '<div class="card a" data-a="3.2,.7,up" style="width:648px;padding:34px 28px;text-align:center"><div style="font-size:24px;letter-spacing:.2em;color:#9bb4c4;font-weight:900">ADDRESS BAR</div><div style="font-size:56px;font-weight:900;margin-top:12px"><span class="g">&#128274;</span> https://</div></div><div class="a" data-a="5.0,.6,fade" style="text-align:center"><span class="chip" style="font-size:26px">Encrypted in transit</span></div></div>'+cap('Pages, forms and scans travel over a secure connection.',4.6),null);
+/* V9 strong foundation */
+scene('v9',9,topbar('Strong foundation','Built to <span class="b">grow.</span>')+
+ '<div class="vis"><div style="width:620px">'+
+ [['scissors','One barber shop','A few hundred guests',440],['building','A company, many locations','Hundreds of thousands',540],['people','Millions of guests','The same simple scan',620]].map(function(r,i){return '<div class="card row a" data-a="'+(1.0+i*.9)+',.6,left" style="width:'+r[3]+'px;padding:18px 22px;margin-bottom:16px;gap:18px'+(i==2?';border-color:#f9d75c;box-shadow:0 0 36px rgba(249,215,92,.3)':'')+'"><div class="ico" style="width:68px;height:68px'+(i==2?';border-color:#f9d75c;color:#f9d75c':'')+'">'+ic(r[0],38)+'</div><div><div style="font-size:30px;font-weight:900">'+r[1]+'</div><div style="font-size:22px;color:#9bb4c4;font-weight:700">'+r[2]+'</div></div></div>'}).join('')+'</div>'+
+ '<div class="card a" data-a="4.4,.7,up" style="width:620px;padding:20px 26px"><div style="font-size:29px;font-weight:800;line-height:1.55"><span class="b">'+ic('check',28,3)+'</span> A strong cloud database<br><span class="b">'+ic('check',28,3)+'</span> A platform designed for millions of guests</div></div></div>'+cap('Security that is built in, at any size.',6.0),null);
+/* V10 tested */
+scene('v10',9,topbar('Tested','Tested, <span class="b">not just trusted.</span>')+
+ '<div class="vis"><div class="card a" data-a="0.9,.7,pop" style="width:620px;padding:26px 28px;text-align:center"><div style="font-size:20px;letter-spacing:.2em;color:#9bb4c4;font-weight:900">AUTOMATED CHECKS ON THE DATABASE RULES</div><div id="cnt" style="font-size:120px;font-weight:900;line-height:1.1;color:#4cc3f1;text-shadow:0 0 30px rgba(0,168,225,.6)">0</div><div style="font-size:30px;font-weight:800;color:#cfe3f0">checks passed</div></div>'+
+ '<div class="card a" data-a="4.2,.7,up" style="width:620px;padding:22px 26px"><div style="font-size:29px;font-weight:800;line-height:1.55"><span class="b">'+ic('check',28,3)+'</span> Who can read, who can write<br><span class="b">'+ic('check',28,3)+'</span> What can never be changed</div></div>'+
+ '<div class="a" data-a="6.0,.6,fade" style="text-align:center"><span class="chip">Sample count</span></div></div>'+cap('The rules are tested before they ever go live.',6.8),
+ function(l,el){var p=Math.max(0,Math.min(1,(l-1.4)/2.6));el.querySelector('#cnt').textContent=Math.round(p*p*(3-2*p)*500)+'+'});
+/* V11 honest */
+scene('v11',11,topbar('Plainly','What we <span class="b">can and can&rsquo;t</span> say.')+
+ '<div class="vis" style="justify-content:flex-start;gap:24px;top:326px"><div class="card a" data-a="1.0,.7,up" style="width:648px;padding:22px 26px"><div style="font-size:20px;letter-spacing:.2em;color:#4cc3f1;font-weight:900;margin-bottom:8px">WE DO</div><div style="font-size:34px;font-weight:800;line-height:1.5">Collect less, ask permission, limit who can see what, and keep testing</div></div>'+
+ '<div class="card a" data-a="3.6,.7,up" style="width:648px;padding:22px 26px;border-color:#f9d75c;box-shadow:0 0 36px rgba(249,215,92,.3)"><div style="font-size:20px;letter-spacing:.2em;color:#f9d75c;font-weight:900;margin-bottom:8px">NO ONE CAN</div><div style="font-size:34px;font-weight:800;line-height:1.5">Promise zero risk. No system is perfectly secure</div></div>'+
+ '<div class="card a" data-a="6.2,.7,up" style="width:648px;padding:22px 26px;border-color:#2a4a60"><div style="font-size:20px;letter-spacing:.2em;color:#9bb4c4;font-weight:900;margin-bottom:8px">BEFORE GOING LIVE</div><div style="font-size:34px;font-weight:800;line-height:1.5">Your attorney reviews your privacy terms</div></div></div>'+cap('Honest about limits, serious about the basics.',8.2),null);
+/* V12 what you can tell guests */
+scene('v12',9,topbar('Your promise','What you can <span class="b">tell your guests.</span>')+
+ '<div class="vis" style="justify-content:center"><div style="width:620px">'+
+ ['No password to remember or lose','Only the details they choose to share','Texts only with a yes, STOP any time','Private records, kept separate','Encrypted from the first scan'].map(function(t,i){return '<div class="card row a" data-a="'+(1.0+i*.8)+',.5,left" style="height:92px;padding:0 20px;margin-bottom:12px;gap:16px;border-color:#2a4a60"><div class="b">'+ic('check',40,3)+'</div><div style="font-size:29px;font-weight:800;line-height:1.2">'+t+'</div></div>'}).join('')+'</div></div>'+cap('Simple to explain, because it is simple by design.',5.4),null);
+/* V13 close */
+scene('v13',8,
+ '<div style="position:absolute;left:0;right:0;top:64px;height:676px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly">'+
+ '<div class="a" data-a="0.2,.9,pop" style="width:300px;height:300px">'+ic('shield',300,0.6).replace('stroke="currentColor"','stroke="#fff" style="filter:drop-shadow(0 0 16px rgba(120,210,255,.75))"')+'</div>'+
+ '<div class="pill a" data-a="1,.5,fade">Guest Data Security</div>'+
+ '<div class="a" data-a="1.6,.8,up" style="width:660px;text-align:center;font-size:76px;line-height:1.04;font-weight:900">Security you can<br><span class="b">explain to your guests.</span></div></div>'+
+ '<div style="position:absolute;left:0;right:0;top:790px;bottom:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px">'+
+ '<div style="text-align:center;width:680px"><span class="chip a" data-a="2.2,.5,up" style="font-size:28px">No passwords</span><span class="chip a" data-a="2.5,.5,up" style="font-size:28px">Permission first</span><br><span class="chip a" data-a="2.8,.5,up" style="font-size:28px">Separate by design</span><span class="chip a" data-a="3.1,.5,up" style="font-size:28px">Encrypted</span><span class="chip a" data-a="3.4,.5,up" style="font-size:28px">Tested</span></div>'+
+ '<div class="a" data-a="4.0,.8,fade" style="font-size:30px;color:#b4c8d6;font-weight:700">No system is perfectly secure.</div></div>');
+
+/* ---- engine ---- */
+(function(){var h=document.getElementById('ttl');h.style.fontSize='54px';var tw=0;[].forEach.call(h.children,function(c){tw+=c.getBoundingClientRect().width});tw+=2*54*0.28;if(tw>640)h.style.fontSize=Math.floor(54*640/tw)+'px'})();
+S.forEach(function(sc){sc.reads=[];[].forEach.call(sc.el.querySelectorAll('[data-read]'),function(n){var p=n.getAttribute('data-read').split(',');sc.reads.push({n:n,s:parseFloat(p[0]),per:parseFloat(p[1]),w:[].slice.call(n.querySelectorAll('.w'))})});sc.items=[];[].forEach.call(sc.el.querySelectorAll('[data-a]'),function(n){var p=n.getAttribute('data-a').split(',');sc.items.push({n:n,s:parseFloat(p[0]),d:parseFloat(p[1]),k:p[2],txt:n.getAttribute('data-type')})})});
+const ease=function(x){return 1-Math.pow(1-x,3)};
+window.TOTAL=T0;
+window.setT=function(t){
+ var bg=document.getElementById('bg');var px=(t*6)%34;bg.style.background='radial-gradient(560px 560px at '+(50+8*Math.sin(t*.3))+'% '+(34+6*Math.cos(t*.25))+'%,rgba(0,168,225,.20),transparent 70%),radial-gradient(circle,rgba(255,255,255,.10) 1.6px,transparent 2px) '+px+'px '+px+'px/34px 34px,#000';
+ S.forEach(function(sc){var l=t-sc.s;var vis=l>=-0.001&&l<sc.d;sc.el.style.visibility=vis?'visible':'hidden';if(!vis)return;
+  var o=Math.min(1,l/0.35,(sc.d-l)/0.35);sc.el.style.opacity=Math.max(0,o);
+  sc.items.forEach(function(it){var p=Math.min(1,Math.max(0,(l-it.s)/it.d)),e=ease(p),n=it.n;
+   if(it.k==='type'){n.textContent=it.txt.slice(0,Math.round(it.txt.length*p));return}
+   n.style.opacity=e;var tr='';if(it.k==='up')tr='translateY('+((1-e)*30)+'px)';else if(it.k==='left')tr='translateX('+((1-e)*-60)+'px)';else if(it.k==='pop')tr='scale('+(0.82+0.18*e)+')';n.style.transform=tr});
+  sc.reads.forEach(function(r){r.w.forEach(function(w,i){var on=(l-r.s)>=i*r.per;w.style.color=on?'#eaf4fa':'#60788a'})});
+  if(sc.fx)sc.fx(l,sc.el)})};
+setT(0);
+</script>
