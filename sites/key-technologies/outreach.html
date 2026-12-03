@@ -70,16 +70,16 @@
     if (!document.body) return;
     if (!btn) {
       btn = document.createElement('button'); btn.type = 'button'; btn.id = 'ownerAuthBtn';
-      btn.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147482000;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:#0d1d33;color:#fff;font:700 13px system-ui,sans-serif;cursor:pointer;display:none;';
+      btn.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147482000;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(144,202,249,.45);background:#0b3a73;color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;opacity:.85;';
       btn.addEventListener('click', function () { if (st) menu(); else pinPad(); });
       document.body.appendChild(btn);
     }
     getKey().then(function (k) {
       if (!k) { btn.style.display = 'none'; return; }
-      btn.style.display = 'block';
-      btn.textContent = st ? '🔒 Owner signed in' : '🔓 Owner sign-in';
+      btn.style.display = 'flex';
+      btn.innerHTML = st ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
       btn.setAttribute('aria-label', st ? 'Owner signed in. Open the owner menu' : 'Owner sign-in'); btn.title = st ? 'Owner signed in' : 'Owner sign-in';
-      btn.style.background = st ? '#0f5d34' : '#0b3a73';
+      btn.style.background = '#0b3a73';
     });
   }
   function banner(text) {
@@ -356,7 +356,7 @@ nav .dot{position:absolute;top:5px;right:calc(50% - 22px);min-width:18px;height:
 .chart i{flex:1;background:linear-gradient(#4fc3f0,#0a6fb8);border-radius:4px 4px 0 0;min-height:2px}
 .chart.l{height:auto;justify-content:space-between;color:var(--dim);font-size:11.5px;margin-top:4px}
 .fine{font-size:12.5px;color:var(--dim);line-height:1.45}
-#ownerAuthBtn{bottom:calc(76px + env(safe-area-inset-bottom))!important;right:10px!important;padding:8px 12px!important;font-size:12px!important;opacity:.95}
+#ownerAuthBtn{bottom:calc(76px + env(safe-area-inset-bottom))!important;right:10px!important;padding:0!important;opacity:.95}
 .sync{text-align:center;font-size:12.5px;min-height:18px;margin:-6px 0 10px;color:var(--dim)}
 .sel{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 .tog{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:14px;color:var(--ink);min-height:44px}

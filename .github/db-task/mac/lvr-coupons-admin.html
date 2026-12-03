@@ -69,16 +69,16 @@
     if (!document.body) return;
     if (!btn) {
       btn = document.createElement('button'); btn.type = 'button'; btn.id = 'ownerAuthBtn';
-      btn.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147482000;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:#0d1d33;color:#fff;font:700 13px system-ui,sans-serif;cursor:pointer;display:none;';
+      btn.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147482000;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(144,202,249,.45);background:#0b3a73;color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;opacity:.85;';
       btn.addEventListener('click', function () { if (st) menu(); else pinPad(); });
       document.body.appendChild(btn);
     }
     getKey().then(function (k) {
       if (!k) { btn.style.display = 'none'; return; }
-      btn.style.display = 'block';
-      btn.textContent = st ? '🔒 Owner signed in' : '🔓 Owner sign-in';
+      btn.style.display = 'flex';
+      btn.innerHTML = st ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
       btn.setAttribute('aria-label', st ? 'Owner signed in. Open the owner menu' : 'Owner sign-in'); btn.title = st ? 'Owner signed in' : 'Owner sign-in';
-      btn.style.background = st ? '#0f5d34' : '#7a2a00';
+      btn.style.background = '#7a2a00';
     });
   }
   function banner(text) {
