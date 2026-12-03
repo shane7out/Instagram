@@ -245,7 +245,7 @@ G1['body'] = f'''<article class="wrap guide">
 <p class="note">Facts above were checked against the PHP project&rsquo;s release notes on November 3, 2026. Hosting status and recommendations change quickly, so confirm with your host.</p>
 
 {cta()}
-{more([('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+{more([('Post-quantum security in plain English','What quantum computers could mean for today&rsquo;s encryption, and a 10-minute checklist.','post-quantum-security-plain-english.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
 </article>'''
 GUIDES['G1'] = G1
 
@@ -321,7 +321,7 @@ G2['body'] = f'''<article class="wrap guide">
 <div class="guide-cta"><h2>Want a real quote for your business?</h2>
 <p>Try the demo first, then book a free call. We will ask about your calls and tell you honestly if an AI receptionist is worth it for you.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/voice/">Try the receptionist demo</a></div></div>
-{more([('PHP2Shell: what small-business website owners should do now','Two critical PHP flaws were patched on October 21, 2026. A 10-minute checklist.','php2shell-small-business-websites.html'),('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+{more([('PHP2Shell: what small-business website owners should do now','Two critical PHP flaws were patched on October 21, 2026. A 10-minute checklist.','php2shell-small-business-websites.html'),('Post-quantum security in plain English','What quantum computers could mean for today&rsquo;s encryption, and a 10-minute checklist.','post-quantum-security-plain-english.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
 </article>'''
 RETIRED_GUIDES = ['ai-receptionist-cost']  # taken down at Shane's request (2026-11-05): anything to do with pricing
 
@@ -461,7 +461,7 @@ G4['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Curious what AI could do for your business?</h2>
 <p>Book a free call and we will talk it through, or run the Free Website Audit to see where your site stands.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../index.html#audit">Run the Free Website Audit</a></div></div>
-{more([('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html'),('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
+{more([('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html'),('Post-quantum security in plain English','What quantum computers could mean for today&rsquo;s encryption, and a 10-minute checklist.','post-quantum-security-plain-english.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('How to choose an AI consultant: 10 questions to ask','A plain checklist for small-business owners, including the warning signs.','choose-an-ai-consultant.html')])}
 </article>"""
 GUIDES['G4'] = G4
 
@@ -518,7 +518,7 @@ G5['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Want to talk it through?</h2>
 <p>Book a free call and bring your questions, including these ten.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/">Try the demos</a></div></div>
-{more([('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html')])}
+{more([('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html'),('Post-quantum security in plain English','What quantum computers could mean for today&rsquo;s encryption, and a 10-minute checklist.','post-quantum-security-plain-english.html')])}
 </article>"""
 GUIDES['G5'] = G5
 
@@ -744,7 +744,7 @@ G9['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Want to talk it through?</h2>
 <p>Book a free call. Tell us the three questions you ask most about your business and we will tell you honestly what a dashboard for it could look like.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/demos/business-dashboards.html">Try the dashboard demo</a></div></div>
-{more([('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html')])}
+{more([('Post-quantum security in plain English','What quantum computers could mean for today&rsquo;s encryption, and a 10-minute checklist.','post-quantum-security-plain-english.html'),('What is AI? A plain-English guide','What AI and superintelligence mean and how to tell real help from hype.','what-is-ai-si.html')])}
 </article>"""
 GUIDES['G9'] = G9
 
@@ -911,7 +911,7 @@ G12['body'] = f"""<article class="wrap guide">
 <div class="guide-cta"><h2>Want to talk it through?</h2>
 <p>Book a free call. Tell us what you would want a rewards program to do and we will tell you honestly what it would take.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../key-platform/demos/key-rewards-events.html">Try the demo</a></div></div>
-{more([('AI for restaurants: 6 practical ways to save time','Phones, bookings, reviews, email and social posts, with a demo of each.','ai-for-restaurants.html'),('What a business dashboard should show (and what to leave off)','A plain guide to what belongs on a small-business dashboard.','business-dashboard-what-to-track.html')])}
+{more([('Post-quantum security in plain English','What quantum computers could mean for today&rsquo;s encryption, and a 10-minute checklist.','post-quantum-security-plain-english.html'),('What a business dashboard should show (and what to leave off)','A plain guide to what belongs on a small-business dashboard.','business-dashboard-what-to-track.html')])}
 </article>"""
 GUIDES['G12'] = G12
 
@@ -923,7 +923,7 @@ G13 = dict(slug='frequently-asked-questions', date='2026-11-07',
   short='Plain answers about the free call, what AI means, who owns your accounts, permission levels, the demos and Key Rewards.')
 G13['faq'] = [
  ('What does AI mean?', '<strong>AI stands for Artificial Intelligence.</strong> AI is artificial intelligence, software that can read, write, summarize and answer. Today, nearly all useful business tools are AI, and we put the most advanced AI available to work for you. Our plain-English guide, What is AI, goes into more detail.'),
- ('What does Key Technologies do?', 'We help small businesses use AI for the work that takes time: answering missed calls and texts, following up with new inquiries, replying to reviews, dashboards for the numbers you check every day, and guest rewards systems for restaurants. We start with one small, useful piece and add more once it works.'),
+ ('What does Key Technologies do?', 'We help small businesses use AI for the work that takes time: answering missed calls and texts, following up with new inquiries, replying to reviews, dashboards for the numbers you check every day, and rewards software for any business. We start with one small, useful piece and add more once it works.'),
  ('Is the first call really free?', 'Yes. The first call is a free, 30-minute, no-obligation conversation about your business and where AI could help. If it is not a fit, we will say so.'),
  ('Do I have to replace the software I already use?', 'Not necessarily. We look at what you already use first. Some tools can be connected, some are better left alone, and occasionally replacing one is the better fit. That is worked out with you, not assumed.'),
  ('Who owns my accounts and customer information?', 'You do. Your accounts, customer lists and systems stay in your name, and Key Technologies does not host or own them. Doing the work does mean trusting us with real access, the same as hiring any contractor, so access is limited to what each job needs.'),
