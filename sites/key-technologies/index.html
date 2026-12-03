@@ -214,10 +214,11 @@
   .launch-tag{color:var(--key-light);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.03em;margin-right:8px;}
 
   /* ---- hero ---- */
-  .hero{padding-block:36px 24px;border-top:none;position:relative;overflow:hidden;isolation:isolate;}
+  .hero{padding-block:28px 12px;border-top:none;position:relative;overflow:hidden;isolation:isolate;}
   .hero-grid{display:grid;grid-template-columns:minmax(0,860px);gap:48px;align-items:start;} /* 2026-11-11 (Shane): the form moved down to the Contact section, so the top is one column */
   @media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
   .hero-video{display:none;}
+  @media (min-width:1000px){#restaurants-start .industry-grid{grid-template-columns:repeat(4,1fr);}}
   @media (max-width:560px){
     #restaurants-start .industry-grid{grid-template-columns:1fr 1fr;gap:10px;}
     #restaurants-start .industry-card{padding:14px 13px;}
@@ -226,20 +227,21 @@
     #restaurants-start .industry-card .arrow{font-size:13px;}
   }
   @media (min-width:1000px){
-    .hero-grid{grid-template-columns:minmax(0,1fr) 270px;gap:56px;}
+    .hero-grid{grid-template-columns:minmax(0,1fr) 200px;gap:56px;}
     .hero-video{display:block;position:relative;margin-top:8px;text-decoration:none;color:var(--ink);}
-    .hero-video img{display:block;width:270px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 6px rgba(0,168,225,.10);}
-    .hero-video .hv-play{position:absolute;left:50%;top:calc(50% - 20px);transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:var(--btn-blue);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .15s;}
+    .hero-video img{display:block;width:200px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 6px rgba(0,168,225,.10);}
+    .hero-video .hv-play{position:absolute;left:50%;top:calc(50% - 20px);transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:var(--btn-blue);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .15s;}
     .hero-video:hover .hv-play{transform:translate(-50%,-50%) scale(1.08);}
     .hero-video .hv-cap{display:block;margin-top:14px;text-align:center;font-weight:800;font-size:15px;}
   }
   .hero h1{
-    font-size:clamp(27px,5.2vw,54px);font-weight:800;
+    font-size:clamp(25px,3.9vw,40px);font-weight:800;line-height:1.2;
   }
   .hero h1 .accent{color:var(--key-light);}
   #faq details .accent{color:var(--key-light);}
   .hero .eyebrow .accent{color:var(--ink);}
-  .hero-sub{margin-top:18px;font-size:19px;max-width:54ch;}
+  .hero-sub{margin-top:14px;font-size:17px;max-width:52ch;}
+  .hero-note{margin-top:12px;font-size:14px;color:var(--ink-dim);}
   .hero-ctas{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;}
   .hero-ctas .btn{flex:1 1 200px;}
   @media (min-width:901px){.hero-ctas .btn{flex:0 1 300px;}}
@@ -565,7 +567,6 @@
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="#services">Services</a></li>
-        <li><a href="#audit">Free Website Audit</a></li>
         <li><a href="#method">How It Works</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -636,16 +637,15 @@
     <div class="hero-grid">
       <div>
         <h1>We use AI/SI to <span class="accent">help your business grow,</span> with services for sales, customers, operations and more.</h1>
-                <p class="hero-sub" style="margin-top:10px;">We put the strongest AI available to work for you, with a person checking what matters. We do not sell &ldquo;Super Intelligence.&rdquo; Key&nbsp;Technologies connects your business to it, puts it to work and shows you how to use it, so you grow while you streamline.</p>
-        <p class="hero-sub" style="margin-top:10px;">Most at home with <a href="restaurants.html">restaurants and hospitality</a>, where Shane has worked for ten years. Glad to help any business.</p>
-        <p style="margin-top:22px;"><a class="btn btn-primary" href="#lead-short">Get My Free Review</a></p>
-        <p style="margin-top:10px;font-size:14px;color:var(--ink-dim);">Free. No obligation. A short form, then a real conversation. Or see it working first: <a href="#restaurants-start">restaurant demos</a> and <a href="#services">every service</a>.</p>
+                <p class="hero-sub">We put the strongest AI available to work for you, with a person checking what matters. We do not sell &ldquo;Super Intelligence.&rdquo; Most at home with <a href="restaurants.html">restaurants and hospitality</a>, and glad to help any business.</p>
+        <p style="margin-top:20px;"><a class="btn btn-primary" href="#lead-short">Get My Free Review</a></p>
+        <p class="hero-note">Free, no obligation. <a href="key-platform/demos/guest-journey.html">Watch the 5-minute restaurant video</a></p>
       </div>
 
       <a class="hero-video" href="key-platform/demos/guest-journey.html" aria-label="Watch the 5-minute restaurant guest experience video">
-        <img src="video/restaurant-guest-journey-poster-v8.jpg" width="270" height="480" alt="Still from the Restaurant Guest Experience video" loading="lazy">
+        <img src="video/restaurant-guest-journey-poster-v8.jpg" width="200" height="356" alt="Still from the Restaurant Guest Experience video" loading="lazy">
         <span class="hv-play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="#0f171e"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="hv-cap">Watch the 5-minute restaurant video</span>
+        <span class="hv-cap">Watch the 5-minute video</span>
       </a>
     </div>
   </section>
@@ -659,14 +659,13 @@
       <li class="reveal"><a class="trust-link" href="#results"><b>200,000+</b><span>Instagram followers across the local brands Shane has built</span></a></li>
       <li class="reveal"><a class="trust-link" href="#locations"><b>Worldwide</b><span>In person around our home markets, online anywhere</span></a></li>
     </ul>
-    <p class="scroll-cue"><a href="#services"><span>Keep scrolling: every service has a live demo you can try</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a></p>
   </section>
 
   <!-- ============ START HERE FOR RESTAURANTS (critique 2026-12-03: lead with the strongest, proven wedge) ============ -->
   <section class="wrap" id="restaurants-start">
     <div class="section-head reveal">
       <h2>Run a restaurant? Start here.</h2>
-      <p>This is where Key&nbsp;Technologies has the most real work to show: a rewards program, a guest experience and the phones, reviews and events around them. Each opens a live demo with fictional sample data.</p>
+      <p>Our most real work: a rewards program and a guest experience, with the phones and reviews around them. Each opens a live demo.</p>
     </div>
     <div class="industry-grid">
       <a class="industry-card" href="key-platform/demos/guest-journey.html">
@@ -689,16 +688,6 @@
         <p>Answer reviews quickly and flag the negative ones early.</p>
         <span class="arrow">Try the demo &rarr;</span>
       </a>
-      <a class="industry-card" href="key-platform/demos/key-rewards-events.html">
-        <h3>Guest Events &amp; Loyalty</h3>
-        <p>Share a pool of rewards equally among the guests who are really there.</p>
-        <span class="arrow">Try the demo &rarr;</span>
-      </a>
-      <a class="industry-card" href="restaurants.html">
-        <h3>Everything for restaurants</h3>
-        <p>Guest CRM, phones, review replies and a sales dashboard, in one place.</p>
-        <span class="arrow">Learn more &rarr;</span>
-      </a>
     </div>
   </section>
 
@@ -708,9 +697,7 @@
       <span class="eyebrow eyebrow-mark"><svg width="36" height="16" viewBox="0 4 116 50" aria-hidden="true" focusable="false"><defs><linearGradient id="ke1" x1="0" y1="5" x2="0" y2="53" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF3AE"/><stop offset=".22" stop-color="#F9D75C"/><stop offset=".48" stop-color="#E8B02C"/><stop offset=".56" stop-color="#BE8218"/><stop offset=".68" stop-color="#EFC443"/><stop offset=".88" stop-color="#FBE48A"/><stop offset="1" stop-color="#C99220"/></linearGradient></defs><g fill="none" stroke="url(#ke1)"><circle cx="24" cy="30" r="19" stroke-width="8"/><circle cx="24" cy="30" r="8.5" stroke-width="3"/></g><g fill="url(#ke1)"><rect x="42" y="26.5" width="72" height="7" rx="1"/><rect x="45" y="21" width="6" height="18" rx="2"/><rect x="55" y="23" width="5" height="14" rx="2"/><path d="M90,33H98V45H90ZM102,33H114V51H102Z"/></g></svg>Services</span>
       <h2>Where Key&nbsp;Technologies can help</h2>
       <p><b>Built in-house. Ready to plug in.</b></p>
-      <p>Used well, AI can do so many things for a business.</p>
-      <p>Every service below has one goal: a more profitable business, with lower costs, faster replies and clearer decisions.</p>
-      <p>These are the services we offer right now. <b>More services are coming soon.</b> Each has a live demo with clearly labeled fictional data.</p>
+      <p>Every service has one goal: a more profitable business, with lower costs, faster replies and clearer decisions. Each has a live demo with clearly labeled fictional data.</p>
     </div>
     <!--SERVICES-GRID-START-->
     <ol class="svc-list">
@@ -787,12 +774,11 @@
     <div class="section-head reveal">
       <span class="eyebrow eyebrow-mark"><svg width="36" height="16" viewBox="0 4 116 50" aria-hidden="true" focusable="false"><defs><linearGradient id="ke4" x1="0" y1="5" x2="0" y2="53" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF3AE"/><stop offset=".22" stop-color="#F9D75C"/><stop offset=".48" stop-color="#E8B02C"/><stop offset=".56" stop-color="#BE8218"/><stop offset=".68" stop-color="#EFC443"/><stop offset=".88" stop-color="#FBE48A"/><stop offset="1" stop-color="#C99220"/></linearGradient></defs><g fill="none" stroke="url(#ke4)"><circle cx="24" cy="30" r="19" stroke-width="8"/><circle cx="24" cy="30" r="8.5" stroke-width="3"/></g><g fill="url(#ke4)"><rect x="42" y="26.5" width="72" height="7" rx="1"/><rect x="45" y="21" width="6" height="18" rx="2"/><rect x="55" y="23" width="5" height="14" rx="2"/><path d="M90,33H98V45H90ZM102,33H114V51H102Z"/></g></svg>Free Tool</span>
       <h2>Get your website's AI Audit Grade</h2>
-      <p>Send us your website address and a person at Key&nbsp;Technologies will look it over: speed, accessibility,
-        search visibility, and whether it runs on software with known security problems (such as old PHP or
-        WordPress). We reply with what we find. Nothing is scanned automatically, so there is no instant grade.</p>
+      <p>Send us your website address and a person will look it over: speed, accessibility, search visibility and known security problems. We reply with what we find. Nothing is scanned automatically, so there is no instant grade.</p>
     </div>
 
-    <div class="lead-card" style="max-width:640px;">
+    <details class="more-form" style="max-width:640px;"><summary>Start the free website audit</summary>
+    <div class="lead-card" style="max-width:640px;margin-top:12px;">
       <span class="eyebrow">Free AI Website Audit</span>
       <h3>Audit your website</h3>
       <form id="auditForm" novalidate>
@@ -821,6 +807,7 @@
             <span class="grade-letter" id="auGradeLetter">—</span>
             <span class="grade-label">AI Grade</span>
           </div>
+    </details>
           <div class="score-grid" id="auScoreGrid"></div>
         </div>
         <div id="auSecurityLine" style="margin-top:16px;" hidden>
@@ -840,10 +827,7 @@
     <div class="section-head reveal">
       <span class="eyebrow eyebrow-mark"><svg width="36" height="16" viewBox="0 4 116 50" aria-hidden="true" focusable="false"><defs><linearGradient id="ke3" x1="0" y1="5" x2="0" y2="53" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF3AE"/><stop offset=".22" stop-color="#F9D75C"/><stop offset=".48" stop-color="#E8B02C"/><stop offset=".56" stop-color="#BE8218"/><stop offset=".68" stop-color="#EFC443"/><stop offset=".88" stop-color="#FBE48A"/><stop offset="1" stop-color="#C99220"/></linearGradient></defs><g fill="none" stroke="url(#ke3)"><circle cx="24" cy="30" r="19" stroke-width="8"/><circle cx="24" cy="30" r="8.5" stroke-width="3"/></g><g fill="url(#ke3)"><rect x="42" y="26.5" width="72" height="7" rx="1"/><rect x="45" y="21" width="6" height="18" rx="2"/><rect x="55" y="23" width="5" height="14" rx="2"/><path d="M90,33H98V45H90ZM102,33H114V51H102Z"/></g></svg>Industries</span>
       <h2>Built for how your industry actually works</h2>
-      <p>The same services above, applied specifically to the problems each one actually has. These are a
-        few of the industries Key&nbsp;Technologies works in most — not the only ones. We work with companies
-        of every kind and size, and no job is too big or too small. If there's a problem worth solving,
-        we'll find a way to solve it.</p>
+      <p>The same services, applied to how each industry works. These are a few we work in most, not the only ones.</p>
     </div>
     <div class="industry-grid">
       <a class="industry-card" href="restaurants.html">
@@ -877,8 +861,6 @@
         <span class="arrow">Learn more &rarr;</span>
       </a>
     </div>
-    <p style="margin-top:20px;">Don't see your industry here? That's fine &mdash; reach out anyway.
-      <a href="#lead-short">Get My Free Review &rarr;</a></p>
   </section>
 
   <!-- ============ THE KEY TECHNOLOGIES METHOD ============ -->
@@ -975,8 +957,6 @@
         Open it, tap around, and imagine the same thing built for your business. <a href="case-study-key-rewards.html">Read the case study</a>.</p>
       <div class="proof-actions">
         <a class="btn btn-primary" href="rewards.html">Get your free Key Rewards</a>
-        <a class="btn btn-ghost" href="marketplace-demo.html">Try the marketplace demo</a>
-        <a class="btn btn-ghost" href="#contact">Build one for my business</a>
       </div>
     </div>
   </section>
@@ -988,20 +968,7 @@
       <h2>Based in California and Nevada</h2>
       <p>Key&nbsp;Technologies works with businesses in person around its home markets, and remotely anywhere in the world.</p>
     </div>
-    <div class="loc-grid">
-      <div class="loc-card">
-        <h3>Manhattan Beach, California</h3>
-        <p>Serving Manhattan Beach, the South Bay, Los Angeles and Southern California businesses looking
-          to apply AI and automation to real operations.</p>
-      </div>
-      <div class="loc-card">
-        <h3>Las Vegas, Nevada</h3>
-        <p>Serving Las Vegas and Nevada businesses — including the restaurant and hospitality industry Shane
-          has worked in directly for a decade.</p>
-        <a class="demo-link" href="las-vegas.html">Las Vegas businesses &rarr;</a>
-      </div>
-    </div>
-    <p style="margin-top:16px;">Remote work isn't limited by geography: Shane and his team work with you online from anywhere in the world.</p>
+    <p>Manhattan Beach, California &middot; Las Vegas, Nevada &middot; <a href="las-vegas.html">Las Vegas businesses &rarr;</a></p>
   </section>
 
   <!--testimonials-home--><!--/testimonials-home-->
@@ -1015,12 +982,10 @@
     </div>
     <div class="g-grid">
       <a class="g-card reveal" href="guides/post-quantum-security-plain-english.html"><h3>Post-quantum security in plain English</h3><p>What quantum computers could mean for today's encryption, and a 10-minute checklist for business owners.</p><span class="go">Read the guide &rarr;</span></a>
-      <a class="g-card reveal" href="guides/php2shell-small-business-websites.html"><h3>PHP2Shell: what small-business website owners should do now</h3><p>Two critical PHP flaws were patched on October 21, 2026. A 10-minute checklist for your website.</p><span class="go">Read the guide &rarr;</span></a>
       <a class="g-card reveal" href="guides/what-is-ai-si.html"><h3>What is AI? A plain-English guide</h3><p>What AI and superintelligence mean, what AI can and cannot do for a small business today, and how to tell real help from hype.</p><span class="go">Read the guide &rarr;</span></a>
       <a class="g-card reveal" href="guides/choose-an-ai-consultant.html"><h3>How to choose an AI consultant: 10 questions to ask</h3><p>A plain checklist for small-business owners, including the warning signs.</p><span class="go">Read the guide &rarr;</span></a>
-      <a class="g-card reveal" href="guides/ai-terms-plain-english.html"><h3>AI terms in plain English: a glossary</h3><p>The AI words business owners hear most, each in one or two plain sentences.</p><span class="go">Read the guide &rarr;</span></a>
-      <a class="g-card reveal" href="guides/ai-for-restaurants.html"><h3>AI for restaurants: 6 practical ways to save time</h3><p>Phones, bookings, reviews, email and social posts, with a demo of each.</p><span class="go">Read the guide &rarr;</span></a>
     </div>
+    <p style="margin-top:16px;"><a href="guides/index.html">All guides &rarr;</a></p>
   </section>
 
   <!-- ============ FAQ ============ -->
