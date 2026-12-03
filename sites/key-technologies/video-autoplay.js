@@ -163,6 +163,24 @@
     }
     ['touchend', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, gesture, true); });
     // the page's own "Sound: on/off" button (kp-sound.js) calls this: start it with sound if it is not playing, turn the sound on (from the start if still early), or mute it
+    // ---- Watch tracking (Shane, 2026-12-03: "are we able to keep track of how long people are watching?"). Uses the site's own counter (key-platform/pv.js, window.KTTrack): names only, no typing, nothing for people with Do Not Track,
+    // and nothing for the owner's own browsers (pv.js stays off for them, so KTTrack is missing and this does nothing). Events: play, watched-Ns milestones of ACTUAL watch time, ended, form-click, left (with seconds watched).
+    var tslug = (location.pathname.split('/').pop() || 'page').replace(/\.html$/, '').slice(0, 40), tName = function (x) { return 'video:' + tslug + ':' + x; };
+    var watched = 0, lastT = null, mileDone = {}, playedOnce = false, leftSent = false, MILES = [5, 15, 30, 60, 90, 120, 180, 240, 300];
+    function track(x, extra) { try { if (window.KTTrack && window.KTTrack.event) window.KTTrack.event(tName(x), extra); } catch (e) {} }
+    v.addEventListener('playing', function () { if (!playedOnce) { playedOnce = true; track('play'); } lastT = v.currentTime; });
+    v.addEventListener('pause', function () { lastT = null; });
+    v.addEventListener('seeking', function () { lastT = null; });
+    v.addEventListener('seeked', function () { lastT = v.paused ? null : v.currentTime; });
+    v.addEventListener('timeupdate', function () {
+      if (v.paused || v.seeking || lastT === null) return;
+      var d = v.currentTime - lastT; lastT = v.currentTime; if (d > 0 && d < 2) watched += d;
+      MILES.forEach(function (m) { if (watched >= m && !mileDone[m]) { mileDone[m] = 1; track('watched-' + m + 's'); } });
+    });
+    v.addEventListener('ended', function () { track('ended'); });
+    function sendLeft() { if (leftSent || !playedOnce) return; leftSent = true; track('left', { dur: Math.min(86400, Math.round(watched)) }); }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { sendLeft(); } else { leftSent = false; } });
+    window.addEventListener('pagehide', sendLeft);
     v._ktToggleSound = function () { if (v.paused || v.ended) { userPaused = false; playWithSound(); } else if (v.muted) { unmute(false); } else { autoMuted = false; v.muted = true; } };
     // transcript times (and any [data-seek] button): play from that second, with sound (a tap is the touch the phone wants)
     if (cp) document.addEventListener('click', function (e) {
@@ -265,7 +283,7 @@
       var h = mk('p', 'margin:0;font-size:21px;line-height:1.2;font-weight:900;color:#fff', ec.title || 'Want this for your restaurant or business?');
       var tx = mk('p', 'margin:0 0 2px;font-size:14px;line-height:1.35;color:#c9d8e4', ec.text || '');
       var row = mk('div', 'display:flex;gap:10px;width:100%;align-items:stretch');
-      var ct = mk('a', 'flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#00a8e1;color:#04121f;font-family:inherit;font-weight:800;font-size:18px;line-height:1.1;text-decoration:none', ec.label || 'Contact us'); ct.href = ec.href;
+      var ct = mk('a', 'flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#00a8e1;color:#04121f;font-family:inherit;font-weight:800;font-size:18px;line-height:1.1;text-decoration:none', ec.label || 'Contact us'); ct.href = ec.href; ct.addEventListener('click', function () { track('form-click'); });
       var shc = mk('button', 'min-height:52px;padding:0 18px;border-radius:14px;border:2px solid rgba(255,255,255,.55);background:rgba(15,23,30,.75);color:#fff;font-family:inherit;font-weight:800;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;gap:8px'); shc.type = 'button';
       shc.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg><span>Share</span>';
       row.appendChild(ct); row.appendChild(shc);

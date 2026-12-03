@@ -138,7 +138,7 @@
     if (extra) for (var k in extra) e[k] = extra[k];
     post('/events', e, true);
   }
-  window.KTTrack = { event: function (name) { event('c', name); }, lead: function (source) { event('l', 'lead:' + clean(source, 40)); }, pid: function () { return pid; } };
+  window.KTTrack = { event: function (name, extra) { event('c', name, extra); }, lead: function (source) { event('l', 'lead:' + clean(source, 40)); }, pid: function () { return pid; } };
 
   if (window.KT_NOT_FOUND) event('n', loc.pathname);
 
