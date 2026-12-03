@@ -1,106 +1,110 @@
 [
-[
-0.3,
-"Hi there, and welcome! Here's how one scan starts a friendly connection with every guest who walks in. We'll use a restaurant as our example, but it works for any business."
-],
-[
-10.4,
-"Here's what it does! A welcome offer. A menu that answers questions. A review request. Birthday surprises. Anniversary greetings. And a bring-a-friend offer. Texts only go to guests who said yes."
-],
-[
-23.6,
-"Most guests visit once, and then you never hear from them again. They eat, they leave, and nobody follows up. Those are guests you worked hard to win, and that's a missed chance."
-],
-[
-34.4,
-"It starts with a QR code on every table. The guest points their phone camera at it, and that's it. No app to install, nothing to download, and nothing to remember."
-],
-[
-45.2,
-"No username. No password. Nothing to create, nothing to remember, and nothing to forget. Your guest just scans the QR code."
-],
-[
-53.6,
-"Before they even order, the guest is offered a welcome gift, like a free appetizer on their next visit. It's their choice to say yes, or maybe later, and both are fine."
-],
-[
-64.4,
-"Then they share a few details. A name is enough. Their birthday and anniversary are optional, and they tick a box to say yes to text messages. That way, everything beyond a name is the guest's choice, and no texts go out without a yes first."
-],
-[
-80.0,
-"Their reward arrives with a one-of-a-kind code, good for fourteen days. So there's a real reason for them to come back soon."
-],
-[
-88.4,
-"The guest taps Redeem, and boom, fireworks! It's stamped to the millisecond, with a code or QR for your system. The cashier just watches."
-],
-[
-98.0,
-"Now the rewards! Every time a guest scans, they earn rewards, and the balance grows with every visit. It's a real reason to keep coming back."
-],
-[
-107.6,
-"You decide what rewards are worth: a free drink, a dessert, a giveaway entry, or a seat at a special event or party. And the more visits a guest makes, the more they can unlock."
-],
-[
-119.6,
-"Special events work too. Share a pool of rewards equally among the guests who are really there. Or run a giveaway, with entries earned by visiting."
-],
-[
-129.2,
-"Put the two together, and one scan does it all: the welcome, the offers, the greetings, and the rewards, in one simple, connected guest experience."
-],
-[
-138.8,
-"Next, a menu helper answers questions from the kitchen's own list. Say a guest asks about chicken, and it shows every chicken dish, with the prices. Then they ask about gluten, and it answers honestly: some dishes contain gluten, and the grilled lemon chicken is naturally gluten-free. And it always reminds the guest to tell the server about any allergies. It only answers from your written menu, and when it doesn't know, it says so."
-],
-[
-165.2,
-"After the meal, every guest is asked how it went, with a simple five-star rating. Everyone gets the same link to share a review on Google, and anyone can send a private note to the manager."
-],
-[
-177.2,
-"Birthdays are special! Here, Mary's birthday is a week away, and the countdown has started. A few days before, she gets a warm note: happy birthday week, and a birthday dessert is waiting for her at your restaurant. She just shows the text when she comes in, and she can reply to say she'll be there. Only guests who said yes receive these messages, and it's the kind of attention people remember."
-],
-[
-201.2,
-"So are anniversaries! If a guest shared their date, they get a warm greeting and a reason to celebrate with you. Here, Mary and Tom are marking five years together, so there's a dessert for two on the house this week. They can reply to save a quiet corner table, and they say yes, thank you! It's a small touch that shows you remembered, and guests notice."
-],
-[
-222.8,
-"And the guest is always in control. Reply STOP at any time, and the texts stop right away. Quiet hours are always respected, too."
-],
-[
-232.4,
-"Happy guests bring friends! One tap shares the offer, your friend scans the same code, with the same simple steps. They start their own visit with their own yes or no."
-],
-[
-243.2,
-"And for you, a simple view of the week: every birthday and anniversary coming up, so no special day slips by. This week there are three birthdays and two anniversaries, each marked greeting ready. This is sample data."
-],
-[
-257.6,
-"You decide what to offer: your restaurant's name, your welcome gift, your own birthday and anniversary treats, and exactly how long each reward lasts."
-],
-[
-267.2,
-"It also speaks your guests' language! Spanish, Chinese, Korean, Vietnamese, Filipino, Arabic, and many more. We can build it in virtually any language. Important wording should still get a human check."
-],
-[
-280.4,
-"And it's built to grow, from one location to millions of guests. It runs on a strong cloud database and platform, with security built in from the start, at any size."
-],
-[
-291.2,
-"It's for restaurants, and for any other business that could need it. Small businesses, big companies, and everything in between, anywhere. We handle it all, so ask us how it would fit yours."
-],
-[
-303.2,
-"One scan. Many reasons to come back. Welcome offers, menu answers, reviews, rewards, birthday and anniversary greetings, and friends."
-],
-[
-312.5,
-"If you would like to have this for your business, fill out the form, and we'll get right back to you."
-]
+ [
+  0.3,
+  "Hi there, and welcome! Here's how one scan starts a friendly connection with every guest who walks in. We'll use a restaurant as our example, but it works for any business."
+ ],
+ [
+  10.4,
+  "Here's what it does! A welcome offer. A menu that answers questions. A review request. Birthday surprises. Anniversary greetings. And a bring-a-friend offer. Texts only go to guests who said yes."
+ ],
+ [
+  23.6,
+  "Most guests visit once, and then you never hear from them again. They eat, they leave, and nobody follows up. Those are guests you worked hard to win, and that's a missed chance."
+ ],
+ [
+  34.4,
+  "It starts with a QR code on every table. The guest points their phone camera at it, and that's it. No app to install, nothing to download, and nothing to remember."
+ ],
+ [
+  45.2,
+  "No username. No password. Nothing to create, nothing to remember, and nothing to forget. Your guest just scans the QR code."
+ ],
+ [
+  53.6,
+  "Before they even order, the guest is offered a welcome gift, like a free appetizer on their next visit. It's their choice to say yes, or maybe later, and both are fine."
+ ],
+ [
+  64.4,
+  "Then they share a few details. A name is enough. Their birthday and anniversary are optional, and they tick a box to say yes to text messages. That way, everything beyond a name is the guest's choice, and no texts go out without a yes first."
+ ],
+ [
+  80.0,
+  "Their reward arrives with a one-of-a-kind code, good for fourteen days. So there's a real reason for them to come back soon."
+ ],
+ [
+  88.4,
+  "The guest taps Redeem, and boom, fireworks! It's stamped to the millisecond, with a code or QR for your system. The cashier just watches."
+ ],
+ [
+  98.0,
+  "Now the rewards! Every time a guest scans, they earn rewards, and the balance grows with every visit. It's a real reason to keep coming back."
+ ],
+ [
+  107.6,
+  "Or snap the receipt. Once it's checked, the rewards arrive!"
+ ],
+ [
+  111.933,
+  "You decide what rewards are worth: a free drink, a dessert, a giveaway entry, or a seat at a special event or party. And the more visits a guest makes, the more they can unlock."
+ ],
+ [
+  123.933,
+  "Special events work too. Share a pool of rewards equally among the guests who are really there. Or run a giveaway, with entries earned by visiting."
+ ],
+ [
+  133.533,
+  "Put the two together, and one scan does it all: the welcome, the offers, the greetings, and the rewards, in one simple, connected guest experience."
+ ],
+ [
+  143.133,
+  "Next, a menu helper answers questions from the kitchen's own list. Say a guest asks about chicken, and it shows every chicken dish, with the prices. Then they ask about gluten, and it answers honestly: some dishes contain gluten, and the grilled lemon chicken is naturally gluten-free. And it always reminds the guest to tell the server about any allergies. It only answers from your written menu, and when it doesn't know, it says so."
+ ],
+ [
+  169.533,
+  "After the meal, every guest is asked how it went, with a simple five-star rating. Everyone gets the same link to share a review on Google, and anyone can send a private note to the manager."
+ ],
+ [
+  181.533,
+  "Birthdays are special! Here, Mary's birthday is a week away, and the countdown has started. A few days before, she gets a warm note: happy birthday week, and a birthday dessert is waiting for her at your restaurant. She just shows the text when she comes in, and she can reply to say she'll be there. Only guests who said yes receive these messages, and it's the kind of attention people remember."
+ ],
+ [
+  205.533,
+  "So are anniversaries! If a guest shared their date, they get a warm greeting and a reason to celebrate with you. Here, Mary and Tom are marking five years together, so there's a dessert for two on the house this week. They can reply to save a quiet corner table, and they say yes, thank you! It's a small touch that shows you remembered, and guests notice."
+ ],
+ [
+  227.133,
+  "And the guest is always in control. Reply STOP at any time, and the texts stop right away. Quiet hours are always respected, too."
+ ],
+ [
+  236.733,
+  "Happy guests bring friends! One tap shares the offer, your friend scans the same code, with the same simple steps. They start their own visit with their own yes or no."
+ ],
+ [
+  247.533,
+  "And for you, a simple view of the week: every birthday and anniversary coming up, so no special day slips by. This week there are three birthdays and two anniversaries, each marked greeting ready. This is sample data."
+ ],
+ [
+  261.933,
+  "You decide what to offer: your restaurant's name, your welcome gift, your own birthday and anniversary treats, and exactly how long each reward lasts."
+ ],
+ [
+  271.533,
+  "It also speaks your guests' language! Spanish, Chinese, Korean, Vietnamese, Filipino, Arabic, and many more. We can build it in virtually any language. Important wording should still get a human check."
+ ],
+ [
+  284.733,
+  "And it's built to grow, from one location to millions of guests. It runs on a strong cloud database and platform, with security built in from the start, at any size."
+ ],
+ [
+  295.533,
+  "It's for restaurants, and for any other business that could need it. Small businesses, big companies, and everything in between, anywhere. We handle it all, so ask us how it would fit yours."
+ ],
+ [
+  307.533,
+  "One scan. Many reasons to come back. Welcome offers, menu answers, reviews, rewards, birthday and anniversary greetings, and friends."
+ ],
+ [
+  316.833,
+  "If you would like to have this for your business, fill out the form, and we'll get right back to you."
+ ]
 ]

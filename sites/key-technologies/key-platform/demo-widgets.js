@@ -838,18 +838,18 @@ T.rewardsbiz=function(root){
  var st={bal:0,issued:0,out:0,members:128,log:[]},RED=20;
  root.innerHTML='<div class="two-columns"><div class="panel"><h3>Your customer</h3><p class="muted">Sam has a rewards wallet. No app, no password: just Sam\'s own link.</p>'+
  '<div class="metric" style="margin:10px 0"><label>Sam\'s rewards</label><strong id="rb-bal">0</strong></div>'+
- '<label for="rb-rule">Your rule for earning</label><select id="rb-rule"><option value="spend">1 reward for every 1 spent, on a verified receipt</option><option value="visit">10 rewards for each visit</option></select>'+
- '<div id="rb-spendbox"><label for="rb-spend">Amount on the receipt: <b id="rb-sv">40</b></label><input id="rb-spend" type="range" min="10" max="100" step="5" value="40"></div>'+
- '<div class="action-row"><button class="primary" id="rb-earn" type="button">Sam earns rewards</button><button class="outline" id="rb-redeem" type="button">Sam redeems an offer ('+RED+')</button></div>'+
- '<div id="rb-msg" class="muted" style="margin-top:12px" aria-live="polite">Press "Sam earns rewards" to start.</div></div>'+
+ '<label for="rb-rule">Your rule for earning</label><select id="rb-rule"><option value="spend">1 reward for every 1 spent, from a photo of the receipt</option><option value="visit">10 rewards for each visit</option></select>'+
+ '<div id="rb-spendbox"><label for="rb-spend">Amount on the receipt in the photo: <b id="rb-sv">40</b></label><input id="rb-spend" type="range" min="10" max="100" step="5" value="40"></div>'+
+ '<div class="action-row"><button class="primary" id="rb-earn" type="button">Sam takes a photo of the receipt</button><button class="outline" id="rb-redeem" type="button">Sam redeems an offer ('+RED+')</button></div>'+
+ '<div id="rb-msg" class="muted" style="margin-top:12px" aria-live="polite">Press the button to see Sam earn rewards.</div></div>'+
  '<div class="panel"><h3>Your dashboard</h3><p class="muted">What you see as the business.</p><div class="metrics three" style="grid-template-columns:repeat(2,1fr)"><div class="metric"><label>Members</label><strong id="rb-m">128</strong></div><div class="metric"><label>Rewards issued</label><strong id="rb-i">0</strong></div><div class="metric"><label>Redeemed</label><strong id="rb-r">0</strong></div><div class="metric"><label>Outstanding</label><strong id="rb-o">0</strong></div></div><h3 style="margin-top:16px">Recent activity</h3><div id="rb-log" class="muted">Nothing yet.</div><p class="micro" style="margin-top:12px">Fictional sample data. Nothing is sent or stored.</p></div></div>';
  function draw(){q('#rb-bal',root).textContent=st.bal;q('#rb-m',root).textContent=st.members;q('#rb-i',root).textContent=st.issued;q('#rb-r',root).textContent=st.out;q('#rb-o',root).textContent=st.issued-st.out;q('#rb-redeem',root).disabled=st.bal<RED;
   q('#rb-log',root).innerHTML=st.log.length?st.log.slice(-5).reverse().map(function(l){return '<div class="rowstat"><span>'+esc(l[0])+'</span><span>'+esc(l[1])+'</span></div>'}).join(''):'Nothing yet.'}
- function rule(){q('#rb-spendbox',root).style.display=q('#rb-rule',root).value==='spend'?'block':'none'}
+ function rule(){var sp=q('#rb-rule',root).value==='spend';q('#rb-spendbox',root).style.display=sp?'block':'none';q('#rb-earn',root).textContent=sp?'Sam takes a photo of the receipt':'Sam checks in for a visit'}
  q('#rb-rule',root).onchange=rule;rule();
  q('#rb-spend',root).oninput=function(){q('#rb-sv',root).textContent=this.value};
  q('#rb-earn',root).onclick=function(){var spend=q('#rb-rule',root).value==='spend',n=spend?+q('#rb-spend',root).value:10;st.bal+=n;st.issued+=n;st.log.push([spend?'Receipt verified':'Visit checked in','+'+n]);
-  q('#rb-msg',root).innerHTML='<b>Sam earned '+n+' rewards.</b> '+(spend?'The receipt was checked first, then the rewards were added.':'The visit was checked in, then the rewards were added.');draw()};
+  q('#rb-msg',root).innerHTML='<b>Sam earned '+n+' rewards.</b> '+(spend?'Sam took a photo of the receipt and uploaded it. Once the receipt was checked, the rewards were added.':'The visit was checked in, then the rewards were added.');draw()};
  q('#rb-redeem',root).onclick=function(){if(st.bal<RED)return;st.bal-=RED;st.out+=RED;var code=['K7','4M','92','QX','R8','3T'].sort(function(){return Math.random()-.5}).slice(0,3).join('');st.log.push(['Offer redeemed','-'+RED]);
   q('#rb-msg',root).innerHTML='<b>Offer redeemed.</b> Your team sees this code and checks it: <b style="letter-spacing:.12em">'+esc(code)+'</b>';draw()};
  draw();
