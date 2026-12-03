@@ -64,7 +64,7 @@ body{min-height:100vh}
 .two-columns,.two,.demo-layout,.split,.inbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .inbox{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 .column-stack,.stack,.three-stack{display:grid;gap:16px}
-@media(max-width:860px){.two-columns,.two,.demo-layout,.split,.inbox{grid-template-columns:1fr}}
+@media(max-width:860px){.two-columns,.two,.demo-layout,.split,.inbox{grid-template-columns:minmax(0,1fr)}.two-columns>.panel,.demo-layout>.panel{min-width:0}}
 .flow-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:stretch}
 .flow-arrow{display:none}
 .flow-step>span:first-child,.step>span:first-child{font-size:13px;font-weight:800;color:var(--key-light);letter-spacing:.06em}
@@ -254,3 +254,7 @@ body.kp-touring{padding-bottom:84px}
 .demo-tile{min-height:0}
 .kp-tourstart{display:inline-flex;align-items:center;gap:8px}
 .kp-libtools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 4px}
+/* 2026-12-03: two-column metric rows that become one column on narrow phones (the inline two-column style overflowed at 320px) */
+.metrics.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.metrics.two .metric{min-width:0;overflow-wrap:anywhere}
+@media (max-width:400px){.metrics.two{grid-template-columns:1fr}}

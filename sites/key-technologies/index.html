@@ -459,6 +459,8 @@
 
   /* ---- results ---- */
   .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;}
+  .stat-row.two{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:760px){.stat-row.two{grid-template-columns:1fr;}}
   @media (max-width:760px){.stat-row{grid-template-columns:1fr;}}
   .stat-card{
     background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 20px;
@@ -916,7 +918,7 @@
       <h2>Let the work speak for itself</h2>
       <p>Shane has always shown people what he'd already created, and the interest grew from there. His social media brands reach real people today, not a slide deck of projections. Showing the real thing is the same approach behind every tool Key&nbsp;Technologies builds.</p>
     </div>
-    <div class="stat-row" style="grid-template-columns:repeat(2,1fr)">
+    <div class="stat-row two">
       <div class="stat-card">
         <div class="stat-number">200,000+</div>
         <div class="stat-label">Combined Instagram followers across every brand Shane has built</div>
