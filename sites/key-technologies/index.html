@@ -308,9 +308,6 @@
   /* ---- services ---- */
   /* services: everything visible at once, grouped (build_services_grid.py) */
   .svc-list.svc-collapsed li:nth-child(n+9){display:none;}
-  .ig-hello{display:inline-block;margin:0 0 12px;padding:8px 14px;border:1px solid var(--key-blue);border-radius:999px;font-size:14px;color:var(--ink);background:rgba(0,168,225,.10);}
-  .ig-hello[hidden]{display:none;}
-  .ig-hello a{color:var(--key-light);font-weight:700;}
   .svc-more{text-align:center;margin-top:18px;}
   .opt{font-weight:400;color:var(--ink-dim);font-size:.85em;}
   .ktd{display:inline-flex;align-items:center;gap:6px;padding:2px;vertical-align:middle;}.ktd i{display:block;width:8px;height:8px;border-radius:50%;background:#00a8e1;animation:ktdb 1.2s ease-in-out infinite;}.ktd i:nth-child(2){animation-delay:.18s;}.ktd i:nth-child(3){animation-delay:.36s;}@keyframes ktdb{0%,70%,100%{transform:translateY(0);opacity:.45;}35%{transform:translateY(-6px);opacity:1;}}@media (prefers-reduced-motion:reduce){.ktd i{animation:none;opacity:.8;}}
@@ -622,7 +619,6 @@
   <section class="hero wrap">
     <div class="hero-grid">
       <div>
-        <p id="igHello" class="ig-hello" hidden>Welcome from Instagram. Run a restaurant? <a href="#restaurants-start">Start with the restaurant demos</a>.</p>
         <h1>We use AI/SI to <span class="accent">help your business grow,</span> with services for sales, customers, operations and more.</h1>
                 <p class="hero-sub" style="margin-top:10px;">We put the strongest AI available to work for you, with a person checking what matters. We do not sell &ldquo;Super Intelligence.&rdquo; Key&nbsp;Technologies connects your business to it, puts it to work and shows you how to use it, so you grow while you streamline.</p>
         <p class="hero-sub" style="margin-top:10px;">Most at home with <a href="restaurants.html">restaurants and hospitality</a>, where Shane has worked for ten years. Glad to help any business.</p>
@@ -1301,14 +1297,6 @@
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
-
-  // visitors who arrive from the Instagram app or an Instagram link get a one-line welcome that points at the restaurant demos
-  (function(){
-    var el = document.getElementById("igHello");
-    if(!el) return;
-    var q = (location.search || "").toLowerCase(), ua = (navigator.userAgent || "");
-    if(/utm_source=(instagram|ig)\b/.test(q) || /Instagram/i.test(ua)) el.hidden = false;
-  })();
 
   // services: show the first eight, the rest one tap away (all of them stay in the page for search engines and screen readers)
   (function(){
