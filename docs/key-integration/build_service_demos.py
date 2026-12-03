@@ -85,8 +85,8 @@ def briefing_block(slug, margin='margin-top:22px'):
 
 # Hosted explainer videos (our own copy of the file, shared by Shane). slug -> (mp4, poster, heading, one honest line, credit note)
 HOSTED_VIDEOS = {
- 'guest-journey': ('../../video/restaurant-guest-journey-v16.mp4', '../../video/restaurant-guest-journey-poster-v7.jpg', 'Watch: one guest\'s visit, start to finish',
-                   'A short animated walk-through of one guest\'s visit, from the code on the table to the birthday and anniversary greetings, the counter and the owner\'s settings.',
+ 'guest-journey': ('../../video/restaurant-guest-journey-v17.mp4', '../../video/restaurant-guest-journey-poster-v7.jpg', 'Watch: one guest\'s visit, start to finish',
+                   'A short animated walk-through of one guest\'s visit, from the code on the table to the birthday and anniversary greetings, the counter, the owner\'s settings and the languages it can speak.',
                    'This animation was made by KeyTechnologies.si for this page.'),
 }
 # Transcript of the ON-SCREEN WORDS of each hosted video (no speech-to-text here; read frame by frame every 3 s; the seconds between lines are not listed). slug -> list of (time, text)
@@ -109,9 +109,10 @@ HOSTED_TRANSCRIPTS = {
   ('3:02', 'Step 11, guests bring friends: "A treat for you both. Share the offer. Your friend scans the same code." Share with a friend. Same simple steps, same permission rules. "A friend starts their own visit with their own yes or no."'),
   ('3:12', 'For the owner, remember every special day (sample data): 3 birthdays and 2 anniversaries this week. Mary J., birthday, Thursday. Dan and Priya, anniversary, Saturday. Alex T., birthday, Sunday. Sam and Lee, anniversary, Tuesday. Each marked "Greeting ready." Only guests who said yes. "Your week at a glance, so no birthday or anniversary slips by."'),
   ('3:26', 'For the owner, you choose the offers (sample settings for Bella Casa): welcome offer, free appetizer; birthday treat, dessert on the house; anniversary treat, dessert for two; reward good for 14 days. "You decide what to offer. Every reward has an end date."'),
-  ('3:35', 'Not just for restaurants (examples only): a coffee shop, a free pastry with your next latte; a salon, a treat in your birthday month; a barber shop, a thank-you on your next cut; a gym, bring a friend to a free class. Same permission rules. "Ask us how it would fit your business."'),
-  ('3:46', 'The close: "One scan. Many reasons to come back." Welcome offers, menu answers, reviews, birthdays, anniversaries, friends. "Texts only go to guests who said yes."'),
-  ('3:56', 'The voice: "If you would like to have this for your business, fill out the form, and we\'ll get right back to you." A contact card follows with a Fill out the form button.'),
+  ('3:35', 'Every language: "In your guests\' language." The welcome offer (a free appetizer on the next visit) shown in Spanish, Chinese, Korean, Vietnamese, Filipino and Arabic, with chips for Spanish, Chinese, Japanese, Korean, Vietnamese, Filipino, Russian, Arabic, Hindi, Portuguese, French, Italian, German, Turkish, Greek and "many more". Sample translations. "Virtually any language, in writing and by voice. A person should check the important wording."'),
+  ('3:48', 'Not just for restaurants (examples only): a coffee shop, a free pastry with your next latte; a salon, a treat in your birthday month; a barber shop, a thank-you on your next cut; a gym, bring a friend to a free class. Same permission rules. "Ask us how it would fit your business."'),
+  ('3:59', 'The close: "One scan. Many reasons to come back." Welcome offers, menu answers, reviews, birthdays, anniversaries, friends. "Texts only go to guests who said yes."'),
+  ('4:08', 'The voice: "If you would like to have this for your business, fill out the form, and we\'ll get right back to you." A contact card follows with a Fill out the form button.'),
  ],
 }
 # Narration for the click-to-play video (read aloud by the visitor's own device voice, step by step with the picture): slug -> [(seconds, text)]
@@ -120,7 +121,7 @@ HOSTED_TRANSCRIPTS = {
 HOSTED_VOICE_IN_VIDEO = {'guest-journey'}
 # Shane, 2026-12-02: point restaurants from the QR walkthrough to Key Rewards (a separate tool; both can give free food; to be linked up later). Plain markup, no promises, no pricing.
 # End card over the last seconds of the click-to-play video (video-autoplay.js data-end-card): slug -> dict
-HOSTED_ENDCARD = {'guest-journey': {'at': 235.8, 'title': 'Want this for your business?', 'text': "Fill out the form and we'll get right back to you.", 'label': 'Fill out the form', 'href': '../../index.html?from=guest-video#lead-short', 'logo': '../../brand/key-gold.svg', 'site': 'KeyTechnologies.si'}}
+HOSTED_ENDCARD = {'guest-journey': {'at': 248.2, 'title': 'Want this for your business?', 'text': "Fill out the form and we'll get right back to you.", 'label': 'Fill out the form', 'href': '../../index.html?from=guest-video#lead-short', 'logo': '../../brand/key-gold.svg', 'site': 'KeyTechnologies.si'}}
 HOSTED_NEXT = {'guest-journey': '<div class="next-level" style="margin:0 0 16px;padding:14px 16px;border:1px solid var(--line,#2b3a48);border-radius:14px;background:rgba(0,168,225,.06)"><span class="eyebrow">Next level</span><h2 style="font-size:1.2em;margin:6px 0 8px">Want to go further? Key Rewards is a good upgrade</h2><p style="margin:0 0 10px">The walkthrough above is your own QR program. It welcomes each guest, answers menu questions and keeps in touch under your restaurant\'s name.</p><p style="margin:0 0 10px"><strong>Key Rewards</strong> is a separate service we offer: one rewards balance that guests earn and use across participating restaurants. Both can give out free food, and we plan to have the two work side by side.</p><p style="margin:0 0 12px">Every restaurant is different, and each setup takes time and is unique to you, so we send you a custom quote after a short conversation.</p><div class="action-row"><a class="btn btn-primary" href="../../index.html#contact">Ask for a custom quote</a><a class="btn btn-ghost" href="rewards.html">See Key Rewards &rarr;</a></div></div>'}
 HOSTED_NARRATION = {
  'guest-journey': [
@@ -143,10 +144,10 @@ HOSTED_NARRATION = {
 }
 # What needs care in a hosted video (honest wording): slug -> text shown under it
 HOSTED_CARE = {
- 'guest-journey': 'What needs care: the people, restaurant, prices and codes in this video are made up. The gluten-free answer is an example only. A real menu helper answers only from the kitchen\'s own written list and says so when it does not know, and a guest with an allergy should always tell the server. Birthdays and anniversaries are optional for the guest, and greetings and reminders go only to guests who agreed, with STOP honored. Nobody can promise how many guests come back, and we do not.',
+ 'guest-journey': 'What needs care: the people, restaurant, prices and codes in this video are made up. The gluten-free answer is an example only. A real menu helper answers only from the kitchen\'s own written list and says so when it does not know, and a guest with an allergy should always tell the server. Birthdays and anniversaries are optional for the guest, and greetings and reminders go only to guests who agreed, with STOP honored. The translations in the language scene are samples; AI translation is strong for everyday wording, and anything important should be checked by a person who speaks the language. Nobody can promise how many guests come back, and we do not.',
 }
 HOSTED_META = {  # for the VideoObject markup
- 'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT4M2S', date='2026-12-02', share_text="Watch one restaurant guest's visit, from a QR code on the table to birthday and anniversary greetings.", desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, birthday and anniversary greetings, reminder texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
+ 'guest-journey': dict(name="Restaurant guest experience: one guest's visit, start to finish", dur='PT4M15S', date='2026-12-02', share_text="Watch one restaurant guest's visit, from a QR code on the table to birthday and anniversary greetings.", desc='An animated example of one restaurant guest: a QR code on the table, a welcome offer with a permission box, an AI menu helper, a review request, birthday and anniversary greetings, reminder texts, and a bring-a-friend offer. Made-up restaurant and guest.'),
 }
 def hosted_hero(slug, label, title, tag):
     """Hero for a service whose page IS a video: two columns on a computer (video left, words right), one column on a phone."""
