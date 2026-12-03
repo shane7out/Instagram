@@ -156,6 +156,15 @@
     ['touchend', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, gesture, true); });
     // the page's own "Sound: on/off" button (kp-sound.js) calls this: start it with sound if it is not playing, turn the sound on (from the start if still early), or mute it
     v._ktToggleSound = function () { if (v.paused || v.ended) { userPaused = false; playWithSound(); } else if (v.muted) { unmute(false); } else { autoMuted = false; v.muted = true; } };
+    // transcript times (and any [data-seek] button): play from that second, with sound (a tap is the touch the phone wants)
+    if (cp) document.addEventListener('click', function (e) {
+      var sb = e.target && e.target.closest && e.target.closest('[data-seek]'); if (!sb) return;
+      var at = parseFloat(sb.getAttribute('data-seek')) || 0;
+      try { v.currentTime = at; } catch (x) {}
+      userPaused = false; started = true; v.muted = false; v.volume = 1; autoMuted = false; guardUntil = Date.now() + 600; showOv(false);
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () { showOv(true); });
+      try { w.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {}
+    });
     function start() {
       v.muted = false; v.volume = 1;
       var p = v.play();
