@@ -148,7 +148,14 @@
     document.addEventListener('touchmove', function (e) { var t = e.touches && e.touches[0]; if (t && (Math.abs(t.clientX - tx) > 10 || Math.abs(t.clientY - ty) > 10)) moved = true; }, { capture: true, passive: true });
     function gesture(e) {
       if (e.target && e.target.closest && e.target.closest('[data-nogesture]')) return;   // share controls never restart the video
-      if (e.type === 'touchend' && moved) return;                                  // a scroll swipe is not a tap
+      if (e.type === 'touchend' && moved) {                                        // a scroll swipe is not a tap, but (Shane, 2026-12-03) try to start the first play with sound as the swipe ends:
+        // some phones count the end of a swipe as the touch they need; where a phone does not, the play is refused and the big button simply stays. Never after the person has paused it.
+        if (needTap && inView && !userPaused && (v.currentTime || 0) < 0.3 && !v.ended) {
+          var r = v.getBoundingClientRect(), vis = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+          if (vis >= 0.5 * r.height) { v.muted = false; v.volume = 1; started = true; var sp = v.play(); if (sp && sp.catch) sp.catch(function () {}); }
+        }
+        return;
+      }
       if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;     // Tab or arrow keys are not a tap
       if (needTap && inView) playWithSound();
       if (autoMuted && v.muted) unmute(!!(e.target && e.target.closest && e.target.closest('[data-vbar]')));   // a tap on the bar's own buttons turns the sound on but does what the button says (no restart)
