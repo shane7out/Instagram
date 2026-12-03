@@ -32,3 +32,33 @@ Standing rules that still apply: no pricing on the site, nobody can "sell" in ou
 2. Data separation (item 3), built and tested while the attorney works.
 3. Languages (item 4), Spanish first.
 4. Payments (item 1) last, once the first customers and the terms are known. Until then: an interest list, no price on the site.
+
+## Added 2026-12-03 (evening): master dashboard, price draft, video length, and the "shares" idea
+
+### Master dashboard and the revenue share (design, not built)
+- Same technology as today (static site + the database with owner-only rules). Needs the data separation in item 3 first: every receipt, reward and restaurant carries a business id.
+- Each participating restaurant has an agreed percentage (example 25%). The master dashboard (Shane only, signed in as owner) shows, per restaurant and per month: approved receipt totals, the agreed percentage, the amount owed, and a printable or CSV statement.
+- The restaurant sees only its own numbers. Receipt photos are visible to that restaurant and to Shane.
+- Keep this separate in wording from the software subscription: the share is the restaurant side (Key Rewards for diners), the subscription is the software for other businesses. Needs the written agreement and attorney review before any money is collected.
+- Needs the total to be READ from the photo (the video and demo already show it). Confirm the live app does this; otherwise the customer enters the total until it does.
+
+### Price draft (PRIVATE, not on the site; the standing rule is no pricing on the site until Shane lifts it)
+| Plan | Price per month | Emails | Texts | Notes |
+|---|---|---|---|---|
+| Starter | 29.99 | up to 500 | none | updates and new features included |
+| Starter + texting | 39.99 | up to 500 | 500 | texting is +10 |
+| Growth | 49.00 | 1,000 | 1,000 | vs two Starter+texting plans at 79.98: saves about 39% |
+| Scale (suggested) | 99.00 | 3,000 | 3,000 | vs three Growth plans at 147: saves about 33% |
+- Texting is limited to the United States and a few other countries; email works worldwide (already on the site).
+- COST WARNING: texts cost real money (commonly around one to two cents each in the US plus carrier and registration fees; Shane must confirm with the provider). At that cost 500 texts for 10 and 1,000 texts for 49 leave very little after card fees and support. Check real costs before publishing any price.
+- Money questions: card fees, tax on software by place, refunds and cancelling, what happens past the monthly limit (stop, or buy a bigger plan), and who answers support. Attorney and accountant.
+- Pricing tied to a stock price: NOT recommended (see below).
+
+### Video length
+- No fixed limit. The restaurant video stays at 5:00 (guest side). A separate software video can run 6 to 7 minutes if it is in clear chapters: (1) what the software is, (2) the customer side with the receipt photo, (3) the business dashboard, (4) the master dashboard and the monthly statement, (5) languages and email and text reach, (6) how to start. No prices in the video (standing rule). Each chapter gets its own transcript entry so people can jump to it.
+
+### The "shares" idea (NOT BUILT, NOT MARKETED; attorney first)
+- Giving away shares or units valued by another company's stock price can be treated as securities, a promotion or a sweepstakes depending on the place; it conflicts with our own standing rules (rewards have no cash value; no staking or prize schemes before an attorney approves).
+- Using another company's name and share price in our promotion suggests a connection or endorsement that does not exist and may need that company's permission.
+- Do not repeat claims that other people give away shares; we cannot verify them.
+- Safer ideas to ask the attorney about: a fixed-value founding-member bonus with no stock reference.
