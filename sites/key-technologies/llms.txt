@@ -72,5 +72,6 @@ Key Technologies works worldwide and can communicate in any language using AI, i
 ## Key Rewards (Las Vegas Restaurants)
 - [Key Rewards](https://keytechnologies.si/rewards.html): a rewards program for dining at participating Las Vegas restaurants. Rewards are used for free offers at participating restaurants; each reward is worth $1 in credit toward an offer and cannot be exchanged for cash.
 - [Rewards demo](https://keytechnologies.si/key-platform/demos/rewards.html)
+- [How we handle your data and access](https://keytechnologies.si/trust.html): what access we ask for, where information is kept, what we do not claim, how to report a security concern.
 - [Program terms](https://keytechnologies.si/rewards-terms.html) and [privacy](https://keytechnologies.si/rewards-privacy.html)
 

@@ -307,6 +307,10 @@
 
   /* ---- services ---- */
   /* services: everything visible at once, grouped (build_services_grid.py) */
+  .svc-list.svc-collapsed li:nth-child(n+9){display:none;}
+  .svc-more{text-align:center;margin-top:18px;}
+  .opt{font-weight:400;color:var(--ink-dim);font-size:.85em;}
+  .ktd{display:inline-flex;align-items:center;gap:6px;padding:2px;vertical-align:middle;}.ktd i{display:block;width:8px;height:8px;border-radius:50%;background:#00a8e1;animation:ktdb 1.2s ease-in-out infinite;}.ktd i:nth-child(2){animation-delay:.18s;}.ktd i:nth-child(3){animation-delay:.36s;}@keyframes ktdb{0%,70%,100%{transform:translateY(0);opacity:.45;}35%{transform:translateY(-6px);opacity:1;}}@media (prefers-reduced-motion:reduce){.ktd i{animation:none;opacity:.8;}}
   .svc-list{list-style:none;margin:0;padding:0;counter-reset:svc;columns:2;column-gap:44px;}
   @media (max-width:760px){.svc-list{columns:1;}}
   .svc-list li{counter-increment:svc;break-inside:avoid;display:grid;grid-template-columns:2.2em 1fr auto;column-gap:6px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);}
@@ -616,10 +620,10 @@
     <div class="hero-grid">
       <div>
         <h1>We use AI/SI to <span class="accent">help your business grow,</span> with services for sales, customers, operations and more.</h1>
-                <p class="hero-sub" style="margin-top:10px;">Your competitors are starting to use it. Key&nbsp;Technologies connects your business to it,
-          puts it to work and shows you how to use it, so you grow while you streamline.</p>
+                <p class="hero-sub" style="margin-top:10px;">We put the strongest AI available to work for you, with a person checking what matters. We do not sell &ldquo;Super Intelligence.&rdquo; Key&nbsp;Technologies connects your business to it, puts it to work and shows you how to use it, so you grow while you streamline.</p>
+        <p class="hero-sub" style="margin-top:10px;">Most at home with <a href="restaurants.html">restaurants and hospitality</a>, where Shane has worked for ten years. Glad to help any business.</p>
         <p style="margin-top:22px;"><a class="btn btn-primary" href="#lead-short">Get My Free Review</a></p>
-        <p style="margin-top:10px;font-size:14px;color:var(--ink-dim);">Free. No obligation. Or scroll down, see the services and try a live demo of each first.</p>
+        <p style="margin-top:10px;font-size:14px;color:var(--ink-dim);">Free. No obligation. A short form, then a real conversation. Or see it working first: <a href="#restaurants-start">restaurant demos</a> and <a href="#services">every service</a>.</p>
       </div>
 
     </div>
@@ -635,6 +639,46 @@
       <li class="reveal"><a class="trust-link" href="#locations"><b>Worldwide</b><span>In person around our home markets, online anywhere</span></a></li>
     </ul>
     <p class="scroll-cue"><a href="#services"><span>Keep scrolling: every service has a live demo you can try</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a></p>
+  </section>
+
+  <!-- ============ START HERE FOR RESTAURANTS (critique 2026-12-03: lead with the strongest, proven wedge) ============ -->
+  <section class="wrap" id="restaurants-start">
+    <div class="section-head reveal">
+      <h2>Run a restaurant? Start here.</h2>
+      <p>This is where Key&nbsp;Technologies has the most real work to show: a rewards program, a guest experience and the phones, reviews and events around them. Each opens a live demo with fictional sample data.</p>
+    </div>
+    <div class="industry-grid">
+      <a class="industry-card" href="key-platform/demos/guest-journey.html">
+        <h3>Restaurant Guest Experience</h3>
+        <p>One QR scan starts a welcome offer, a menu that answers questions and a review request. Watch the 5-minute video.</p>
+        <span class="arrow">Watch and try it &rarr;</span>
+      </a>
+      <a class="industry-card" href="rewards.html">
+        <h3>Key Rewards</h3>
+        <p>One rewards balance earned at any participating restaurant and used at any of them. Built by Key&nbsp;Technologies for the LasVegas_Restaurants community.</p>
+        <span class="arrow">See how it works &rarr;</span>
+      </a>
+      <a class="industry-card" href="key-platform/voice/index.html">
+        <h3>Phone &amp; Text Answering</h3>
+        <p>An AI receptionist that answers calls and captures leads, so a call or message never goes unanswered.</p>
+        <span class="arrow">Try the demo &rarr;</span>
+      </a>
+      <a class="industry-card" href="key-platform/demos/reviews-reputation.html">
+        <h3>Reviews &amp; Reputation</h3>
+        <p>Answer reviews quickly and flag the negative ones early.</p>
+        <span class="arrow">Try the demo &rarr;</span>
+      </a>
+      <a class="industry-card" href="key-platform/demos/key-rewards-events.html">
+        <h3>Guest Events &amp; Loyalty</h3>
+        <p>Share a pool of rewards equally among the guests who are really there.</p>
+        <span class="arrow">Try the demo &rarr;</span>
+      </a>
+      <a class="industry-card" href="restaurants.html">
+        <h3>Everything for restaurants</h3>
+        <p>Guest CRM, phones, review replies and a sales dashboard, in one place.</p>
+        <span class="arrow">Learn more &rarr;</span>
+      </a>
+    </div>
   </section>
 
   <!-- ============ SERVICES ============ -->
@@ -684,6 +728,7 @@
       <li class="reveal"><a class="svc-name" href="key-platform/demos/rewards.html">Key Rewards</a><span class="svc-desc">One universal rewards balance. Earn at any participating restaurant and use it at any of them.</span><a class="svc-demo" href="key-platform/demos/rewards.html" aria-label="Try the Key Rewards demo">Demo &rarr;</a></li>
     </ol>
     <!--SERVICES-GRID-END-->
+    <p class="svc-more" id="svcMoreWrap" hidden><button type="button" class="btn btn-ghost" id="svcMore" aria-expanded="false">Show all services</button></p>
     <p class="reveal" style="margin-top:18px;text-align:center;font-weight:900;font-size:18px;">More services coming soon.</p>
   </section>
 
@@ -1060,16 +1105,16 @@
 
       <div class="lead-card" id="lead-short" style="max-width:640px;margin-bottom:22px;">
         <form id="shortLeadForm" novalidate>
-          <p class="form-note">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-          <div class="name-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="field"><label for="s-name-first">First name <span class="req" aria-hidden="true">*</span></label><input id="s-name-first" name="firstName" type="text" autocomplete="given-name" required maxlength="40"></div><div class="field"><label for="s-name-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="s-name-last" name="lastName" type="text" autocomplete="family-name" required maxlength="40"></div></div>
-<div class="field"><label for="s-name-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="s-name-business" name="business" type="text" autocomplete="organization" required maxlength="100"></div><!--QUALIFIERS--><div class="field"><label for="s-name-business-does">What does your business do? <span class="req" aria-hidden="true">*</span></label><input id="s-name-business-does" name="businessDoes" type="text" required maxlength="160" placeholder="For example: family dental practice"></div><div class="field"><label for="s-name-business-want">What do you want done? <span class="req" aria-hidden="true">*</span></label><textarea id="s-name-business-want" name="wantDone" rows="3" required maxlength="600" placeholder="The result you are after, in a sentence or two"></textarea></div><div class="field"><label for="s-name-business-when">When do you want to start? <span class="req" aria-hidden="true">*</span></label><select id="s-name-business-when" name="startWhen" required><option value="">Choose one</option><option>As soon as possible</option><option>Within 30 days</option><option>In 1 to 3 months</option><option>More than 3 months from now</option></select></div><!--/QUALIFIERS-->
+          <p class="form-note">Four quick things and you are done. Fields marked <span class="req" aria-hidden="true">*</span> are required; the rest can wait for the call.</p>
+          <div class="name-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="field"><label for="s-name-first">First name <span class="req" aria-hidden="true">*</span></label><input id="s-name-first" name="firstName" type="text" autocomplete="given-name" required maxlength="40"></div><div class="field"><label for="s-name-last">Last name <span class="opt">(optional)</span></label><input id="s-name-last" name="lastName" type="text" autocomplete="family-name" maxlength="40"></div></div>
+<div class="field"><label for="s-name-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="s-name-business" name="business" type="text" autocomplete="organization" required maxlength="100"></div><!--QUALIFIERS--><div class="field"><label for="s-name-business-does">What does your business do? <span class="opt">(optional)</span></label><input id="s-name-business-does" name="businessDoes" type="text" maxlength="160" placeholder="For example: family dental practice"></div><div class="field"><label for="s-name-business-want">What do you want done? <span class="req" aria-hidden="true">*</span></label><textarea id="s-name-business-want" name="wantDone" rows="3" required maxlength="600" placeholder="The result you are after, in a sentence or two"></textarea></div><div class="field"><label for="s-name-business-when">When do you want to start? <span class="opt">(optional)</span></label><select id="s-name-business-when" name="startWhen"><option value="">Choose one</option><option>As soon as possible</option><option>Within 30 days</option><option>In 1 to 3 months</option><option>More than 3 months from now</option></select></div><!--/QUALIFIERS-->
           <div class="field">
             <label for="s-email">Email <span class="req" aria-hidden="true">*</span></label>
             <input id="s-email" name="email" type="email" autocomplete="email" required>
           </div>
           <div class="field">
-            <label for="s-phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
-            <input id="s-phone" name="phone" type="tel" autocomplete="tel" required>
+            <label for="s-phone">Phone Number <span class="opt">(optional)</span></label>
+            <input id="s-phone" name="phone" type="tel" autocomplete="tel">
           </div>
           <button class="btn btn-primary" type="submit">Get My Free Review</button>
           <p class="form-status" id="shortLeadStatus" role="status"></p>
@@ -1158,6 +1203,7 @@
       <li><a href="#faq">FAQ</a></li>
       <li><a href="keys/">Key</a></li>
       <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="trust.html">Data &amp; access</a></li>
       <li><a href="terms.html">Terms</a></li>
     </ul>
     <a class="foot-phone" href="book.html">Book a Call</a>
@@ -1252,6 +1298,22 @@
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  // services: show the first eight, the rest one tap away (all of them stay in the page for search engines and screen readers)
+  (function(){
+    var ol = document.querySelector("#services .svc-list"), wrap = document.getElementById("svcMoreWrap"), btn = document.getElementById("svcMore");
+    if(!ol || !wrap || !btn) return;
+    var n = ol.children.length;
+    if(n <= 8) return;
+    ol.classList.add("svc-collapsed");
+    wrap.hidden = false;
+    btn.textContent = "Show all " + n + " services";
+    btn.addEventListener("click", function(){
+      var open = ol.classList.toggle("svc-collapsed") === false;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Show fewer services" : "Show all " + n + " services";
+    });
+  })();
+
   (function(){
     var acctToken = "";
     try { acctToken = localStorage.getItem("lvr_wallet_token") || ""; } catch(e) {}
@@ -1306,7 +1368,7 @@
 
       var submitBtn = form.querySelector('[type="submit"]');
       submitBtn.disabled = true;
-      status.textContent = "Sending…";
+      status.innerHTML = '<span class="ktd" aria-hidden="true"><i></i><i></i><i></i></span> Sending…';
       status.className = "form-status";
 
       KTLead.send(KEY_LEADS_DB_URL.replace(/\/$/, "") + "/leads.json", KEY_FORMSPREE_URL, data).then(function(){
