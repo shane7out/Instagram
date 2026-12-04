@@ -73,6 +73,7 @@ Key Technologies works worldwide and can communicate in any language using AI, i
 ## Key Rewards (Las Vegas Restaurants)
 - [Key Rewards](https://keytechnologies.si/rewards.html): a rewards program for dining at participating Las Vegas restaurants. Rewards are used for free offers at participating restaurants; each reward is worth $1 in credit toward an offer and cannot be exchanged for cash.
 Note: the demos on this site are just some of the projects Key Technologies has built from scratch.
+- [Education](https://keytechnologies.si/education.html): a paid program of short video lessons that teach people to use AI/SI tools; the first lessons are being prepared, and an interest list is open.
 - [Rewards software for your business](https://keytechnologies.si/rewards-software.html): a rewards program for customers with no password, a dashboard, events and giveaways, set up in your language. Includes a ten-minute animated tour (video with transcript and audio-only version).
 - [Case study: Key Rewards](https://keytechnologies.si/case-study-key-rewards.html): how a no-password restaurant rewards program was built, how it works and what is real today.
 - [How we handle your data and access](https://keytechnologies.si/trust.html): what access we ask for, where information is kept, what we do not claim, how to report a security concern.

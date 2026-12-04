@@ -102,7 +102,7 @@ function form(){head();SHOWN=Date.now();
  function field(id,lab,type,ac,mode,max){var l=el("label",null,lab);l.setAttribute("for",id);var i=el("input");i.id=id;i.type=type;i.name=id;i.autocomplete=ac;if(mode)i.inputMode=mode;i.maxLength=max||60;inp[id]=i;return [l,i]}
  function add(x,wrap){var w=wrap||f;w.appendChild(x[0]);w.appendChild(x[1])}
  f.appendChild(el("p","fs","About you"));var r1=el("div","row2"),d1=el("div"),d2=el("div");add(field("first","First name","text","given-name"),d1);add(field("last","Last name","text","family-name"),d2);r1.appendChild(d1);r1.appendChild(d2);f.appendChild(r1);
- f.appendChild(el("p","fs","Your Instagram"));add(field("ig","Instagram handle (required)","text","off",null,31));inp.ig.placeholder="@yourhandle";inp.ig.autocapitalize="none";inp.ig.setAttribute("autocorrect","off");
+ f.appendChild(el("p","fs","Your social media (optional)"));add(field("ig","Instagram or other social media handle (optional)","text","off",null,31));inp.ig.placeholder="@yourhandle";inp.ig.autocapitalize="none";inp.ig.setAttribute("autocorrect","off");
  f.appendChild(el("p","fs","How we reach you"));add(field("phone","Mobile phone","tel","tel","tel",30));inp.phone.placeholder="702 555 0123";add(field("email","Email","email","email","email",254));inp.email.placeholder="name@example.com";
  f.appendChild(el("p","fs","Where you live"));add(field("street","Street address (add your apartment or unit)","text","street-address",null,100));inp.street.placeholder="123 Main St, Apt 4";
  add(field("zip","Las Vegas ZIP code","text","postal-code","numeric",5));inp.zip.placeholder="89101";
@@ -110,7 +110,7 @@ function form(){head();SHOWN=Date.now();
  var hp=el("div","hp"),hl=el("label",null,"Leave this empty"),hi=el("input");hi.type="text";hi.name="website";hi.tabIndex=-1;hi.autocomplete="off";hl.setAttribute("for","website");hi.id="website";hp.appendChild(hl);hp.appendChild(hi);hp.setAttribute("aria-hidden","true");f.appendChild(hp);
  var cks={};
  function chk(id,html){var l=el("label","chk"),c=el("input");c.type="checkbox";c.id=id;l.appendChild(c);var sp=el("span");sp.innerHTML=html;l.appendChild(sp);f.appendChild(l);cks[id]=c}
- chk("ia","<b>My Instagram account is active.</b> I posted in the last 60 days, and I follow @LasVegas_Restaurants.");
+ chk("ia","<b>If I typed a handle, my account is active.</b> I posted in the last 60 days, and I follow @LasVegas_Restaurants.");
  chk("ag","<b>I am 18 or older, and I agree to the <a href=\"key-rules.html\" target=\"_blank\" rel=\"noopener\">Rule Book</a> and the <a href=\"rewards-privacy.html\" target=\"_blank\" rel=\"noopener\">privacy page</a>.</b>");
  chk("em","<b>Yes, send me updates by email and text.</b> Message and data rates may apply. Message frequency varies. Reply STOP to stop or HELP for help. You can opt out any time.");
  cks.lv=cks.em;cks.sm=cks.em;
@@ -127,12 +127,12 @@ function form(){head();SHOWN=Date.now();
  f.addEventListener("submit",function(ev){ev.preventDefault();er.className="err";
   var v={first:inp.first.value.trim(),last:inp.last.value.trim(),ig:inp.ig.value.trim().replace(/^@+/,""),phone:inp.phone.value.trim(),email:inp.email.value.trim(),trade:cks.tr.checked,street:inp.street.value.trim(),city:"Las Vegas",state:"NV",zip:inp.zip.value.trim()};
   if(!v.first)return bad("Please type your first name.",inp.first);if(!v.last)return bad("Please type your last name.",inp.last);
-  if(!/^[A-Za-z0-9._]{1,30}$/.test(v.ig))return bad("Please type your Instagram handle, like @yourhandle. Letters, numbers, dots and underscores only.",inp.ig);
+  if(v.ig&&!/^[A-Za-z0-9._]{1,30}$/.test(v.ig))return bad("That handle does not look right. Type it like @yourhandle (letters, numbers, dots and underscores only), or leave it empty.",inp.ig);v.hasIg=!!v.ig;if(!v.ig)v.ig="none";   /* the handle is optional (Shane, 2026-12-04); the database rule still needs a handle-shaped value, so an empty one is saved as "none" */
   if(v.phone.replace(/\D/g,"").length<10)return bad("Please type your mobile phone number with the area code.",inp.phone);
   if(!validEmail(v.email))return bad("Please type a real email address, like name@example.com.",inp.email);
   if(v.street.length<5||!/\d/.test(v.street))return bad("Please type your street address, with the house or building number.",inp.street);
   if(!/^89\d{3}$/.test(v.zip))return bad("Please type your 5 digit Las Vegas ZIP code. It starts with 89.",inp.zip);
-  if(!cks.ia.checked)return bad("To join, your Instagram account must be active. Tick the box to say you posted in the last 60 days and you follow us.",cks.ia);
+  if(v.hasIg&&!cks.ia.checked)return bad("If you share a handle, your account must be active. Tick the box to say you posted in the last 60 days and you follow us.",cks.ia);
   if(!cks.lv.checked)return bad("Please tick the box so we can send you updates.",cks.lv);
   if(!cks.em.checked)return bad("Please tick the box so we can send you updates.",cks.em);
   if(!cks.sm.checked)return bad("To join, please tick the box that says we can text you.",cks.sm);
@@ -146,7 +146,7 @@ function form(){head();SHOWN=Date.now();
 /* The sign-up switch doubles as a rules marker: once the new database rules are live the switch is set to true or false (never empty). Until then we send the older record shape the old rules accept, so a sign-up is never lost. */
 var RULES_NEW=false;
 function paused(cb){if(DEMO){RULES_NEW=true;return cb(false)}fetch("https://lvr-data-a60c1-default-rtdb.firebaseio.com/key_settings/signupsPaused.json").then(function(r){return r.ok?r.json():null}).then(function(v){RULES_NEW=(v===true||v===false);cb(v===true)}).catch(function(){cb(false)})}
-function rec(v){var r={first:v.first,last:v.last,email:v.email,phone:v.phone,ig:v.ig,street:v.street,city:v.city,state:"NV",zip:v.zip,consent:true,emailOk:true,smsOk:true,igActive:true,ageOk:true,rulesOk:true,trade:!!v.trade,rv:"v3"};if(VID)r.vid=VID;try{var P=localStorage.getItem("kt_pid");if(/^[a-z0-9]{10,40}$/.test(P||""))r.pid=P}catch(e){}return r}
+function rec(v){var r={first:v.first,last:v.last,email:v.email,phone:v.phone,ig:v.ig,street:v.street,city:v.city,state:"NV",zip:v.zip,consent:true,emailOk:true,smsOk:true,igActive:!!v.hasIg,ageOk:true,rulesOk:true,trade:!!v.trade,rv:"v3"};if(VID)r.vid=VID;try{var P=localStorage.getItem("kt_pid");if(/^[a-z0-9]{10,40}$/.test(P||""))r.pid=P}catch(e){}return r}
 function join(v,cb){var r=rec(v);if(!RULES_NEW){delete r.ageOk;delete r.rulesOk;delete r.pid}
  fingerprint(v.email).then(function(id){
   if(DEMO){var o=lget();if(!o[id]){r.at=Date.now();o[id]=r;lset(o)}return cb(true)}
