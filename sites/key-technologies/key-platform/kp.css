@@ -279,3 +279,6 @@ body.kp-touring{padding-bottom:84px}
 .kw-pad{height:88px;flex:none}.kw-it{height:44px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-weight:700;color:var(--ink-dim);font-size:17px;white-space:nowrap;user-select:none}.kw-it.on{color:var(--ink);font-weight:900;font-size:18px}
 .kw-social{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px}
 .kw-consent{display:grid;gap:6px;margin-top:12px}
+
+/* 2026-12-04 (Shane: "don't use so much the pill look"): chips, tags, tabs and small buttons are soft rectangles, not capsules */
+.kp-switch a,.kp-tabs .nav,.kp-chip,.kp-soundbtn,.tag,.pill,.status,.popular,.demo-chip,.tierIndex,.demo-tile .dt-cat,.chip,.eyebrow-pill,.kt-chip{border-radius:10px!important}

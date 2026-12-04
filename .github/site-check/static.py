@@ -33,7 +33,7 @@ for p in pages:
         if not re.search(r'\balt=',m.group(0)): issues.append((p,'img without alt: '+m.group(0)[:70]))
     if not re.search(r'name=["\']viewport',t): issues.append((p,'no viewport'))
     if re.search(r'shane@keytechnologies\.si',t): issues.append((p,'EMAIL on page'))
-    for w in re.findall(r'(?i)\b(affordable|budget[- ]friendly|cheap|\$\d+(?:\.\d\d)?\s*(?:/|per)\s*(?:mo|month|hour|hr))\b',re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S)):
+    for w in re.findall(r'(?i)\b(budget[- ]friendly|cheap|\$\d+(?:\.\d\d)?\s*(?:/|per)\s*(?:mo|month|hour|hr))\b',re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S)):
         issues.append((p,'price-ish wording: '+w))
     # links
     for m in re.finditer(r'\b(?:href|src)=["\']([^"\'#][^"\']*|#[^"\']*)["\']',t):

@@ -21,7 +21,7 @@
   }
   function toast(msg) {
     var t = document.createElement('div'); t.setAttribute('role', 'status'); t.setAttribute('data-nogesture', '1'); t.textContent = msg;
-    t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483000;background:#0f171e;color:#fff;border:2px solid #00a8e1;border-radius:999px;padding:14px 22px;font:800 17px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5)';
+    t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483000;background:#0f171e;color:#fff;border:2px solid #00a8e1;border-radius:14px;padding:14px 22px;font:800 17px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5)';
     document.body.appendChild(t); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2600);
   }
   function sharePopup(d, opener) {
@@ -57,11 +57,11 @@
     var cp = v.hasAttribute('data-click-to-play'), STEP = cp ? 30 : 10;
     var w = document.createElement('div'); w.style.cssText = 'position:relative'; v.parentNode.insertBefore(w, v); w.appendChild(v);
     var b = document.createElement('button'); b.type = 'button'; b.textContent = '🔊 Tap for sound'; b.hidden = true;
-    b.style.cssText = 'position:absolute;left:12px;bottom:58px;z-index:3;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid #00a8e1;background:rgba(15,23,30,.92);color:#fff;font:800 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 0 0 4px rgba(0,168,225,.25)';
+    b.style.cssText = 'position:absolute;left:12px;bottom:58px;z-index:3;min-height:48px;padding:0 20px;border-radius:14px;border:2px solid #00a8e1;background:rgba(15,23,30,.92);color:#fff;font:800 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 0 0 4px rgba(0,168,225,.25)';
     // (Shane, 2026-12-02: "remove the button that says tap for sound") the button is no longer put on the page; the speaker icon in the bar and a tap anywhere still turn the sound on
     var ov = document.createElement('button'); ov.type = 'button'; ov.hidden = true; ov.setAttribute('aria-label', 'Play the video with sound');
     ov.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:56px;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:rgba(0,0,0,.28);color:#fff;cursor:pointer;font:800 17px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-radius:inherit';
-    ov.innerHTML = '<span style="width:84px;height:84px;border-radius:50%;background:#00a8e1;color:#04121f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(0,168,225,.28)"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span style="background:rgba(15,23,30,.9);padding:10px 16px;border-radius:999px;border:1px solid #00a8e1">Tap to play with sound</span>';
+    ov.innerHTML = '<span style="width:84px;height:84px;border-radius:50%;background:#00a8e1;color:#04121f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(0,168,225,.28)"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span style="background:rgba(15,23,30,.9);padding:10px 16px;border-radius:14px;border:1px solid #00a8e1">Tap to play with sound</span>';
     if (cp) {
       ov.setAttribute('aria-label', 'Play the video');
       // Shane, 2026-12-02: bring back the big button with its label, "just a little more translucent" (the first half-size try was not wanted). The whole picture is the tap target.
@@ -117,7 +117,7 @@
     ['play', 'pause', 'timeupdate', 'volumechange', 'loadedmetadata', 'ended', 'seeked'].forEach(function (n) { v.addEventListener(n, paint); }); paint();
     function toggle() { if (Date.now() < guardUntil) return; if (v.paused) { userPaused = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { userPaused = true; pausedByScroll = false; v.pause(); } }
     function skipBy(d) { if (Date.now() < guardUntil) return; var t = (v.currentTime || 0) + d; var end = v.duration || 0; if (t < 0) t = 0; if (end && t > end - 0.05) t = end - 0.05; try { v.currentTime = t; } catch (e) {} }
-    var fl = document.createElement('div'); fl.setAttribute('aria-hidden', 'true'); fl.style.cssText = 'position:absolute;top:42%;z-index:3;padding:10px 16px;border-radius:999px;background:rgba(15,23,30,.88);border:1px solid #00a8e1;color:#fff;font:800 18px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;pointer-events:none;opacity:0;transition:opacity .25s'; w.appendChild(fl);
+    var fl = document.createElement('div'); fl.setAttribute('aria-hidden', 'true'); fl.style.cssText = 'position:absolute;top:42%;z-index:3;padding:10px 16px;border-radius:14px;background:rgba(15,23,30,.88);border:1px solid #00a8e1;color:#fff;font:800 18px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;pointer-events:none;opacity:0;transition:opacity .25s'; w.appendChild(fl);
     var flT = 0; function flash(txt, left) { fl.textContent = txt; fl.style.left = left ? '10%' : ''; fl.style.right = left ? '' : '10%'; fl.style.opacity = '1'; clearTimeout(flT); flT = setTimeout(function () { fl.style.opacity = '0'; }, 550); }
     bk.addEventListener('click', function () { skipBy(-STEP); flash('\u2212' + STEP + ' s', true); if (!cp) showCtl(); }); fw.addEventListener('click', function () { skipBy(STEP); flash('+' + STEP + ' s', false); if (!cp) showCtl(); });
     pp.addEventListener('click', function () { toggle(); if (v.paused) showCtl(); }); pp2.addEventListener('click', function () { toggle(); showCtl(); });
@@ -279,7 +279,7 @@
       var card = document.createElement('div'); card.setAttribute('role', 'region'); card.setAttribute('aria-label', ec.title || 'Contact us');
       card.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:56px;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0;text-align:center;color:#fff;border-radius:inherit;opacity:0;transition:opacity .6s;pointer-events:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif';
       var mk = function (tag, css, txt) { var e = document.createElement(tag); if (css) e.style.cssText = css; if (txt != null) e.textContent = txt; return e; };
-      var again = mk('button', 'position:absolute;top:12px;right:12px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(15,23,30,.7);color:#fff;font-family:inherit;font-weight:700;font-size:14px;line-height:1;cursor:pointer;pointer-events:auto', '↻ Watch again'); again.type = 'button';
+      var again = mk('button', 'position:absolute;top:12px;right:12px;min-height:40px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(15,23,30,.7);color:#fff;font-family:inherit;font-weight:700;font-size:14px;line-height:1;cursor:pointer;pointer-events:auto', '↻ Watch again'); again.type = 'button';
       var h = mk('p', 'margin:0;font-size:21px;line-height:1.2;font-weight:900;color:#fff', ec.title || 'Want this for your restaurant or business?');
       var tx = mk('p', 'margin:0 0 2px;font-size:14px;line-height:1.35;color:#c9d8e4', ec.text || '');
       var row = mk('div', 'display:flex;gap:10px;width:100%;align-items:stretch');

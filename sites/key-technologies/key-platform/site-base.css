@@ -400,3 +400,6 @@
     padding:10px 16px;border-radius:0 0 8px 0;z-index:100;
   }
   .skip-link:focus{left:0;}
+
+/* 2026-12-04 (Shane: "don't use so much the pill look"): chips, tags, tabs and small buttons are soft rectangles, not capsules */
+.kp-switch a,.kp-tabs .nav,.kp-chip,.kp-soundbtn,.tag,.pill,.status,.popular,.demo-chip,.tierIndex,.demo-tile .dt-cat,.chip,.eyebrow-pill,.kt-chip{border-radius:10px!important}
