@@ -1,36 +1,43 @@
 {
  "id": "post-ai-security-2026-12-04",
  "type": "post",
- "title": "AI is now on both sides of security: what happened this week",
- "summary": "AI tools helped defenders find weak spots and helped attackers move faster. A short plain-English look at this week's security news, and what a small business can do about it.",
+ "title": "The U.S. is moving to new encryption: what the June order means for you",
+ "summary": "The White House has set a plan and deadlines to move from today's encryption to quantum-safe standards. A short plain-English look, and four steps a small business can take.",
+ "link": "https://keytechnologies.si/guides/post-quantum-security-plain-english.html",
  "blocks": [
   {
-   "p": "This week's security news has one theme: AI tools are now used on both sides. Defenders use them to find weak spots. Attackers use them to move faster."
+   "p": "Today's common encryption was built for a world without large quantum computers. The U.S. government has now set a plan, with deadlines, to move to new quantum-safe standards."
   },
   {
-   "h": "What was reported"
+   "h": "What the order says"
   },
   {
    "li": [
-    "Microsoft described an attack on an internet provider where AI helped with parts of the break-in. About three servers were reached in around 13 minutes. Microsoft said there is no evidence the AI ran the whole attack on its own.",
-    "Security briefings this week also point to serious flaws in common software that attackers were already using, with the U.S. cyber agency CISA telling federal agencies to patch them quickly.",
-    "The pattern behind both: the time between a fix being published and someone attacking the old version keeps getting shorter."
+    "On June 22, 2026 the White House issued an order called \"Securing the Nation Against Advanced Cryptographic Attacks\".",
+    "The Office of Management and Budget coordinates the move across federal agencies, and each agency names a migration lead within 30 days.",
+    "Buying rules are being written so that covered government contractors follow NIST's post-quantum standards by the end of 2030, and the Commerce Department has a pilot due by the end of 2027."
    ]
+  },
+  {
+   "h": "Why it matters beyond government"
+  },
+  {
+   "p": "Information copied today can be kept and unlocked later. So records that must stay private for many years are the first to plan for."
   },
   {
    "h": "What a small business can do"
   },
   {
    "li": [
-    "Turn on automatic updates for computers, phones, routers and the software you run.",
-    "Use two-step sign-in on email, banking and your website.",
-    "Make a short list of what you run and how old each piece is.",
-    "Ask who is responsible for updating each one, and write the name down."
+    "List where you use encryption: your website, email, VPN, backups and the software you rely on.",
+    "Sort what you keep by how long it must stay private.",
+    "Ask your vendors what their plan is for the new standards.",
+    "Plan now. There is no need to panic, and no need to rush a rushed fix."
    ]
   },
   {
-   "note": "AI/SI are tools, and they work for both sides. This post summarizes news reports. It is not security advice for your situation, and no system is perfectly secure. Details may change as the reports are updated."
+   "note": "AI/SI are tools, and this post is a plain summary of public reports. It is not a security audit, not legal advice, and no system is perfectly secure. Dates and details may change as the order is carried out."
   }
  ],
- "sources": "The Hacker News: Microsoft details AI-assisted ISP attack | https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html\nCloud Security Alliance: CISO Daily Briefing, December 2, 2026 | https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261202\nDEV Community: AI Attack Watch, December 3, 2026 | https://dev.to/errorbudget/ai-attack-watch-3-dec-2026-cisa-confirms-agentic-frameworks-are-hitting-us-agencies-125m"
+ "sources": "The White House: Securing the Nation Against Advanced Cryptographic Attacks (June 2026) | https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/\nSecurityWeek: Trump signs executive order accelerating post-quantum cryptography migration | https://www.securityweek.com/trump-signs-executive-order-accelerating-post-quantum-cryptography-migration/\nCloud Security Alliance: The Quantum Executive Orders of June 2026 | https://labs.cloudsecurityalliance.org/research/quantum-executive-orders-2026-cybersecurity-recommendations/"
 }
