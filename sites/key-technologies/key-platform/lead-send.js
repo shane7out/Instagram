@@ -22,6 +22,8 @@
     }
     if (extra) for (k in extra) m[k] = extra[k];
     m.submittedAt = new Date().toISOString();
+    // Shane, 2026-12-04: so "Reply" in the alert email goes straight to the person who filled in the form
+    if (data.email && !m._replyto) m._replyto = String(data.email).slice(0, 120);
     // a readable email subject so alerts are easy to tell apart in the inbox
     if (!m._subject) {
       var who = String(data.name || data.restaurant || data.email || 'someone').slice(0, 60);
@@ -77,6 +79,8 @@
                ['phone', phoneOk, 'Please enter a phone number we can reach you on (with area code).']];
     for (var i = 0; i < chk.length; i++) {
       var el = f.elements[chk[i][0]];
+      // the three qualifier questions are only enforced where the form itself marks them required (a field labelled optional must never block the send)
+      if (el && /^(businessDoes|wantDone|startWhen)$/.test(chk[i][0]) && !el.required) continue;
       if (el && !chk[i][1](el.value || '')) return { el: el, msg: chk[i][2] };
     }
     return null;
