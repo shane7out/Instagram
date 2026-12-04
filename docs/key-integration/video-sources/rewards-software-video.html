@@ -311,10 +311,10 @@ scene('s8',22,topbar('Menu answers','A menu that answers.')+
 /* R12 dashboard */
 scene('r12',14,topbar('For the business','Your <span class="b">dashboard.</span>')+
  '<div class="vis" style="justify-content:center"><div style="width:650px;display:flex;flex-wrap:wrap;gap:18px;justify-content:center">'+
- [['Members','128','m12a'],['Rewards issued','2,340','m12b'],['Redeemed','410','m12c'],['Still outstanding','1,930','m12d']].map(function(r,i){return '<div class="card a" data-a="'+(1.0+i*1.4)+',.7,pop" style="width:316px;padding:26px 14px;text-align:center"><div style="font-size:21px;letter-spacing:.16em;color:#9bb4c4;font-weight:900;text-transform:uppercase">'+r[0]+'</div><div id="'+r[2]+'" data-v="'+r[1]+'" style="font-size:76px;font-weight:900;line-height:1.15;color:#4cc3f1;text-shadow:0 0 30px rgba(0,168,225,.5)">0</div></div>'}).join('')+'</div>'+
+ [['Members','128','m12a'],['Rewards issued','2,340','m12b'],['Redeemed','410','m12c'],['Still outstanding','1,930','m12d']].map(function(r,i){return '<div class="card a" data-a="'+(1.0+i*1.4)+',.7,pop" style="width:316px;padding:26px 14px;text-align:center"><div style="font-size:21px;letter-spacing:.16em;color:#9bb4c4;font-weight:900;text-transform:uppercase">'+r[0]+'</div><div id="'+r[2]+'" data-v="'+r[1]+'" style="font-size:76px;font-weight:900;line-height:1.15;color:#4cc3f1;text-shadow:0 0 30px rgba(0,168,225,.5)">'+r[1]+'</div></div>'}).join('')+'</div>'+
  '<div class="a" data-a="7.6,.6,fade" style="text-align:center"><span class="chip">Sample data</span></div>'+
  '<div class="a" data-a="8.6,.7,fade" style="width:620px;text-align:center;font-size:34px;line-height:1.3;color:#cfe3f0;font-weight:700">Who joined, what was earned, and what is still out there.</div></div>'+cap('The numbers a rewards program needs, in one place.',10.4),
- function(l,el){['m12a','m12b','m12c','m12d'].forEach(function(id,i){var n=el.querySelector('#'+id),v=n.getAttribute('data-v'),num=parseInt(v.replace(/,/g,''),10),p=lerp(l,1.4+i*1.4,3.4+i*1.4);var x=Math.round(num*p*p*(3-2*p));n.textContent=x.toLocaleString('en-US')})});
+ function(l,el){});   /* Shane 2026-12-04: no rolling or ticking numbers; each tile pops in with its number already in place */
 /* R13 monthly */
 scene('r13',12,topbar('Reporting','Month by month, <span class="b">at a glance.</span>')+
  '<div class="vis" style="justify-content:center;gap:24px"><div class="card a" data-a="1.0,.7,pop" style="width:650px;padding:26px 26px 18px">'+sec('REWARDS ISSUED PER MONTH (SAMPLE)','#4cc3f1')+
