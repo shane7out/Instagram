@@ -13,7 +13,7 @@
     opts = opts || {};
     box.textContent = '';
     var art = el('article', 'kc-item');
-    art.appendChild(el('p', 'kc-type', item.type === 'ad' ? 'Ad' : 'Article'));
+    art.appendChild(el('p', 'kc-type', item.type === 'ad' ? 'Ad' : (item.type === 'post' ? 'Post' : 'Article')));
     art.appendChild(el('h2', 'kc-title', item.title || ''));
     if (item.image && /^\/content\/img\/[a-z0-9._-]{1,80}$/.test(item.image)) { var img = el('img', 'kc-img'); img.src = item.image; img.alt = ''; img.loading = 'lazy'; art.appendChild(img); }
     blocks(item).forEach(function (b) {
