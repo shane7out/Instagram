@@ -327,7 +327,7 @@
       });
     });
     var cpAuto = cp && v.hasAttribute('data-autoplay') && !skip && 'IntersectionObserver' in window;   // Shane, 2026-12-02: "start playing as soon as it pulls up, like scrolling Instagram"
-    if (cp && !cpAuto) { showOv(true); if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio < 0.1 && !v.paused) { pausedByScroll = true; v.pause(); } }); }, { threshold: [0, 0.1] }).observe(v); return; }
+    if (cp && !cpAuto) { showOv(true); /* Shane, 2026-12-04: scrolling away never pauses a video; it keeps playing and talking. Only a tap on the picture (or the pause button) pauses it. */ return; }
     if (skip || !('IntersectionObserver' in window)) return;
     var minR = cpAuto ? 0.5 : 0.15;   // the picture starts when about half of it is on screen
     new IntersectionObserver(function (es) {
@@ -335,7 +335,7 @@
         inView = e.isIntersecting;
         if (e.isIntersecting && !started && e.intersectionRatio >= minR) { started = true; start(); }
         else if (e.isIntersecting && e.intersectionRatio >= minR && started && v.paused && !userPaused && !v.ended && pausedByScroll) { pausedByScroll = false; var rp = v.play(); if (rp && rp.catch) rp.catch(function () {}); }
-        else if ((!e.isIntersecting || e.intersectionRatio < 0.15) && started && !v.paused) { pausedByScroll = true; v.pause(); }
+        /* (no pause when scrolled out of view: Shane, 2026-12-04) */
       });
     }, { threshold: [0.15, 0.4, 0.5] }).observe(v);
     if (!cp) v.addEventListener('pause', function () { if (pausedByScroll) return; if (!document.hidden && v.dataset.sys !== '1' && w.getBoundingClientRect().bottom > 0 && w.getBoundingClientRect().top < innerHeight && !v.ended) userPaused = true; });
