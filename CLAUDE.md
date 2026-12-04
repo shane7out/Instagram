@@ -80,3 +80,7 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 ## Standing rule: videos never end on a black screen, and never end like a commercial (decided 2026-12-04)
 - Shane: "I don't want to ever see a black screen ... chop the end off ... make that pop-up like the 7-minute video ... we don't want to make it like a commercial and an ad."
   Every new video: cut it where the content ends (no outro, no logo sting, no "buy now" ending). The picture must stay on screen at the end: video-autoplay.js steps back a hair so the last frame stays, and a short quiet end card (data-end-card: one title, one line, one button, Share) pops up over it, as on the rewards video. Keep the card gentle (an invitation, not a pitch). Test by looking at the last 2 seconds before shipping. Also keep data-share on every video.
+
+## Standing rule: what expires and what does not (decided 2026-12-04)
+- Shane: Key Rewards (the keys) and the rewards customers earn NEVER expire ("I don't think people should lose those"). Coupons, offers and gift cards DO expire (coupons 30 days at most, a Key Rewards gift card 14 days). Points can be either: a business may give points that expire and points that do not; the customer always sees the date.
+  Say it that way everywhere (pages, videos, ads, share cards). Never write "keys expire after 60 days". The marketplace and Treasury "Key Rewards points/credit good for 60 days" is the one place still on a 60-day clock (it is "points"); ask Shane before changing it. Attorney reads this wording before launch.
