@@ -136,7 +136,7 @@ def head_block(path, title, desc, extra_graph):
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     ogt, ogd, oga = OG_TEXT.get(path, (title, desc, None))
     extra = ('<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%s"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s">' % (esc(oga), esc(ogt), esc(ogd))) if oga else ''
-    return (H_START + '\n<link rel="canonical" href="%s">\n<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s%s">%s<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">%s</script>\n' % (url, esc(ogt), esc(ogd), url, BASE, OG_FILES.get(path, 'og-image-5.png'), extra, ld) + H_END)
+    return (H_START + '\n<link rel="canonical" href="%s">\n<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s%s">%s<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">%s</script>\n' % (url, esc(ogt), esc(ogd), url, BASE, OG_FILES.get(path, 'og-image-6.png'), extra, ld) + H_END)
 
 def body_block(cfg):
     steps = ''.join('<li>%s</li>' % esc(x) for x in cfg['steps'])
