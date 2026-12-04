@@ -96,3 +96,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 ## Standing rule: short replies that fit Shane's phone screen (decided 2026-12-04)
 - Shane reads on his phone: "Always give me stuff like this to fit my screen. Don't give it to me so large I can't see it." Keep every reply short: a few lines, plain words, at most 3 to 5 bullets, no long tables or walls of text. Put detail in the notes files, not in chat. Ask at most one question.
+
+## Standing rule: balanced spacing, nothing touches (decided 2026-12-04, "you know how OCD I am")
+- Shane is exacting about layout: in pictures, posters, share cards, video scenes and pages, no text may touch a phone frame, a box edge or the screen edge. Leave generous, even space above and below every block (title, phone, caption), balance the top and bottom margins, and look at the finished frame before sending it.

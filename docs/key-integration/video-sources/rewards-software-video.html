@@ -325,12 +325,12 @@ scene('r13',12,topbar('Reporting','Month by month, <span class="b">at a glance.<
  function(l,el){[].forEach.call(el.querySelectorAll('.bar'),function(b,i){var p=lerp(l,2.0+i*.5,3.4+i*.5);b.style.height=(p*+b.getAttribute('data-h')*3.2)+'px'})});
 /* R13a real CRM screen (blurred sample records) */
 scene('r13a',15,topbar('Our own CRM','The CRM <span class="b">we built.</span>')+
- '<div class="vis" style="justify-content:center;gap:18px">'+phone('<div style="position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;border-radius:54px"><img id="crmimg" src="c1.png" style="position:absolute;left:0;top:40px;width:100%;display:block"></div>',440,900)+
+ '<div class="vis" style="justify-content:center;gap:40px;padding-top:34px">'+phone('<div style="position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;border-radius:54px"><img id="crmimg" src="c1.png" style="position:absolute;left:0;top:40px;width:100%;display:block"></div>',440,800)+
  '<div class="a" data-a="1.2,.6,fade" style="text-align:center"><span class="chip" style="margin:0">Real CRM screen &middot; sample records &middot; names blurred</span></div></div>'+cap('Real screens. Sample records. Names blurred.',9.6),
- function(l,el){var p=lerp(l,2.6,12.6);p=p*p*(3-2*p);el.querySelector('#crmimg').style.transform='translateY('+(-p*640)+'px)'});
+ function(l,el){var p=lerp(l,2.6,12.6);p=p*p*(3-2*p);el.querySelector('#crmimg').style.transform='translateY('+(-p*700)+'px)'});
 /* R13b real clean-up tool */
 scene('r13b',13,topbar('Clean data','Duplicates <span class="b">merged.</span>')+
- '<div class="vis" style="justify-content:center;gap:18px">'+phone('<div style="position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;border-radius:54px"><img id="crmimg2" src="c3.png" style="position:absolute;left:0;top:40px;width:100%;display:block"></div>',440,900)+
+ '<div class="vis" style="justify-content:center;gap:40px;padding-top:34px">'+phone('<div style="position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;border-radius:54px"><img id="crmimg2" src="c3.png" style="position:absolute;left:0;top:40px;width:100%;display:block"></div>',440,800)+
  '<div class="a" data-a="6.4,.6,up" style="text-align:center"><span class="chip" style="margin:0">Find duplicates</span><span class="chip" style="margin:0">Undo an import</span></div></div>'+cap('Nothing changes until you confirm.',8.8),
  function(l,el){var p=lerp(l,1.5,5.5);p=p*p*(3-2*p);el.querySelector('#crmimg2').style.transform='translateY('+(-p*60)+'px)'});
 /* R14 events */
