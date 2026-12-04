@@ -2,8 +2,6 @@
    Sound is made in the browser (no audio files). It only plays after a tap or click. */
 (function(){
 'use strict';
-/* the menu's spoken welcome (plays once, then "Hear it again") lives in its own file, loaded from here so every page gets it */
-try{var cs=document.currentScript;if(cs&&cs.src){var mw=document.createElement('script');mw.src=cs.src.replace('kp-sound.js','menu-welcome.js');mw.defer=true;document.head.appendChild(mw)}}catch(e){}
 var on=true;
 try{on=localStorage.getItem('kpSound')!=='off'}catch(e){}
 var ctx=null;
