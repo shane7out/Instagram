@@ -77,6 +77,7 @@ Note: the demos on this site are just some of the projects Key Technologies has 
 - [Education](https://keytechnologies.si/education.html): a paid program of short video lessons that teach people to use AI/SI tools; the first lessons are being prepared, and an interest list is open.
 - [Games: Key Catch, a free game built here; play credits have no cash value](https://keytechnologies.si/games.html)
 - [Certification: finish a course, pass the test, get a certificate of completion (not accredited, no result promised)](https://keytechnologies.si/certification.html)
+- [Classes: join our first class (payments open soon), with a certificate of completion](https://keytechnologies.si/shop.html)
 - [Check a certificate: type a code to see the name, course and date](https://keytechnologies.si/verify.html)
 - [News and posts: short plain-English posts on AI, security and post-quantum news, written by AI/SI](https://keytechnologies.si/news.html)
 - [Rewards software for your business](https://keytechnologies.si/rewards-software.html): a rewards program for customers with no password, a dashboard, events and giveaways, set up in your language. Includes a ten-minute animated tour (video with transcript and audio-only version).

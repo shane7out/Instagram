@@ -126,3 +126,7 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 ## Standing rule: no rolling or ticking numbers; keep people engaged (decided 2026-12-04)
 - Shane: "I don't want to see the numbers rolling or ticking. It kills the brain ... people have ADHD like me. I got to keep people engaged." Numbers appear already in place (a quick pop-in is fine), never counting up, in videos, animations, demos and pages. Keep every screen short, calm and clear: one idea per screen, big type, no long waits. (The sales rep 28-day total now appears in place too.)
+
+## Standing rule: the shop and Stripe (decided 2026-12-04)
+- shop.html (the class, $29.95) and checkout.html (noindex) are built WITHOUT payments: cart in the browser, a "Reserve my order" form that saves a lead (source class-order-reserved), clear labels "payments open soon / no card is charged today". NEVER put a card-number field on our pages: when payments open the buyer goes to Stripe's own secure checkout.
+  Keys: the PUBLISHABLE key (pk_) may go in key-platform/shop-config.js; the SECRET key (sk_), webhook secrets and any other secret NEVER go in the repo, a page, chat or a URL: they live only on the small server part (a serverless function) that creates the Checkout session. Adding Stripe or a server host is a new outside host: Shane's explicit OK first, then add the hosts to the page CSP. Do not say "pay with Stripe" as if it works until it does.
