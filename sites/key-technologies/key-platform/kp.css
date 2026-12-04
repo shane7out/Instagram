@@ -285,3 +285,6 @@ body.kp-touring{padding-bottom:84px}
 
 /* small labels: 6px so they never read as capsules */
 .tag,.pill,.status,.badge,.demo-chip,.tierIndex,.dt-cat,.kd-t,em.fl,em.op,.real-tag,.demo-tag,.demo-tag2,.prac-tag,.ready-pill,.sampletag,.pickup{border-radius:6px!important}
+
+/* 2026-12-04 (Shane: the KEY PLATFORM row runs off the page and has to be swiped): on a phone the row is hidden (the same links are in the menu); only the sound switch, if the page has one, stays */
+@media(max-width:760px){.kp-switch{flex-wrap:wrap;overflow:visible}.kp-switch>a,.kp-switch>.lbl{display:none}.kp-switch:not(:has(button)){display:none}.kp-switch .kp-soundbtn{margin-left:auto}}

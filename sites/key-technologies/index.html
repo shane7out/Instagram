@@ -221,7 +221,15 @@
   @media (min-width:1000px){#built-start .industry-grid{grid-template-columns:repeat(4,1fr);}}
   @media (max-width:560px){
     #built-start .industry-grid{grid-template-columns:1fr 1fr;gap:10px;}
-    #built-start .industry-card{padding:14px 13px;}
+    #watch .watch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  #watch .watch-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+  #watch .watch-card:hover{border-color:var(--key-blue);transform:translateY(-2px)}
+  #watch .wc-img{display:block;aspect-ratio:4/3;overflow:hidden;background:#05080c;position:relative}
+  #watch .wc-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+  #watch .wc-img:after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(0,168,225,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%2304121f'/%3E%3C/svg%3E") center/26px no-repeat}
+  #watch .wc-t{display:block;padding:12px 14px 14px}#watch .wc-t b{display:block;font-size:16px;line-height:1.25}#watch .wc-t small{display:block;color:var(--ink-dim);font-size:13px;line-height:1.35;margin-top:4px}
+  @media(max-width:999px){#watch .watch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#watch .wc-t{padding:10px 11px 12px}#watch .wc-t b{font-size:14.5px}}
+  #built-start .industry-card{padding:14px 13px;}
     #built-start .industry-card h3{font-size:15px;}
     #built-start .industry-card p{font-size:12.5px;margin-top:6px;line-height:1.4;}
     #built-start .industry-card .arrow{font-size:13px;}
@@ -715,6 +723,21 @@
       </a>
     </div>
     <p class="built-note reveal" style="margin:20px 0 0;color:var(--ink-dim);font-weight:700;text-align:center">These are just some of the projects we have built from scratch.</p>
+  </section>
+
+  <!-- ============ WATCH (2026-12-04, Shane: show the video on the front page, but not as if it is the only thing we do) ============ -->
+  <section class="wrap" id="watch">
+    <div class="section-head reveal">
+      <h2>Watch it work</h2>
+      <p>Short videos you can watch in a minute or in ten. Pick one, or press Play all.</p>
+    </div>
+    <div class="watch-grid">
+      <a class="watch-card" href="videos.html?v=0"><span class="wc-img"><img src="video/rewards-software-tour-poster-v2.jpg" alt="" loading="lazy" width="360" height="640"></span><span class="wc-t"><b>Rewards Software: the full tour</b><small>9:46 &middot; receipt photo, birthdays, dashboard, CRM</small></span></a>
+      <a class="watch-card" href="videos.html?v=2"><span class="wc-img"><img src="video/guest-data-security-poster-v2.jpg" alt="" loading="lazy" width="360" height="640"></span><span class="wc-t"><b>Guest Data Security</b><small>2:23 &middot; how customer information stays protected</small></span></a>
+      <a class="watch-card" href="videos.html?v=4"><span class="wc-img"><img src="video/ai-and-patching-matt-murphy-poster.jpg" alt="" loading="lazy" width="360" height="640"></span><span class="wc-t"><b>AI and patching</b><small>2:32 &middot; what fast updates mean for a small business</small></span></a>
+      <a class="watch-card" href="videos.html?v=3"><span class="wc-img"><img src="video/education-lesson-1-poster.jpg" alt="" loading="lazy" width="360" height="640"></span><span class="wc-t"><b>AI classes</b><small>0:15 &middot; a first look at our education lessons</small></span></a>
+    </div>
+    <p style="margin:18px 0 0;text-align:center"><a class="btn btn-ghost" href="videos.html">See all videos</a></p>
   </section>
 
   <!-- ============ SERVICES ============ -->
