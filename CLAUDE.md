@@ -71,3 +71,8 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 ## Standing rule: "Key Technologies" never splits across two lines (decided 2026-12-03)
 - In visible page text the words "Key Technologies" are joined with a non-breaking space (&nbsp;). After ANY generator or page edit, run `python3 docs/key-integration/keep_key_technologies_together.py` as one of the last steps (it is idempotent and only touches body text). New text you write by hand should use `Key&nbsp;Technologies`.
 - The bio on the home page says Shane is genuinely excited about this technology, in his own words (2026-12-03). Keep it.
+
+## Standing rule: NO PILL SHAPES (decided 2026-12-04, said twice: "always remember, don't make these a pill, it looks ugly")
+- Shane: chips, tags, tabs, labels and buttons must never be full capsules (border-radius 999px). Use a soft squarish rectangle (border-radius about 10-12px), or a chamfered "octagon" corner (clip-path) for filled labels, in the site, the videos, posters, ads and new pages.
+  Only true circles (round icon buttons, dots) and thin progress bars may stay round. The video engine already draws octagon labels (.pill) and soft chips; the site has an override in kp.css / site-base.css. Before shipping new UI, search it for 999px.
+- Standing rule (2026-12-04): the wording "affordable / fits your budget" is allowed in a premium tone ("we shape it to fit your budget, without cutting corners"); never "cheap". Still no numbers or prices.
