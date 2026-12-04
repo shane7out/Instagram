@@ -37,6 +37,13 @@ h1{font-size:28px;line-height:1.1;margin:4px 0 4px}h2{font-size:12.5px;letter-sp
 .login{align-items:stretch}.brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 26px}.brand img{width:72px!important;height:auto;margin:0!important}.bw{font-weight:900;font-size:22px;letter-spacing:.06em}.bw span{color:var(--blue)}
 .mailrow{display:flex;align-items:stretch;border:2px solid #2a3d4d;border-radius:12px;background:#0a141d;overflow:hidden}.mailrow input{flex:1;min-width:0;border:0!important;border-radius:0!important;background:transparent!important;text-align:right;padding-right:4px!important}.mailrow b{display:flex;align-items:center;padding:0 14px 0 0;font-size:16px;color:#9fb0c3;white-space:nowrap}
 .top{flex-direction:column;align-items:stretch;gap:8px}.top .br{display:flex;align-items:center;justify-content:center;gap:10px}.top .br b{font-size:16px;letter-spacing:.07em;font-weight:900;white-space:nowrap}.top .br b span{color:var(--blue)}.top .r2{display:flex;align-items:center;justify-content:space-between;gap:10px}.top .me b{display:block;font-size:15px}.top .me small{display:block;color:var(--dim);font-size:12px}.top a.bd{flex:none!important;font-size:12.5px!important;padding:8px 10px!important;line-height:1.1}.top .sp{flex:0 0 96px}.top .bc{flex:1;text-align:center;line-height:1.1;min-width:0}.top .bc b{display:block;font-size:15px;letter-spacing:.06em;font-weight:900;white-space:nowrap}.top .bc b span{color:var(--blue)}.top .bc small{display:block;color:var(--dim);font-size:11.5px;letter-spacing:.1em;font-weight:800;margin-top:3px}.top a.bd{flex:0 0 96px;font-size:12px;padding:7px 6px}
+.run{position:relative;margin:4px 0 16px;border-radius:18px;padding:18px 16px 14px;background:radial-gradient(120% 90% at 50% 0%,rgba(0,168,225,.28),rgba(0,168,225,.05) 60%),#0d1a25;border:1.5px solid rgba(76,195,241,.7);box-shadow:0 0 0 4px rgba(0,168,225,.08),0 14px 40px rgba(0,120,170,.25);text-align:center;overflow:hidden}
+.run .rk{font-size:12.5px;font-weight:900;letter-spacing:.18em;color:#4cc3f1}.run .rd{font-size:15px;font-weight:800;margin:4px 0 12px;color:#dfe9f0}
+.run .seg{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:0 0 14px}.run .seg i{display:block;height:10px;border-radius:3px;background:linear-gradient(#4cc3f1,#0a86c0)}.run .seg i.t{box-shadow:0 0 12px 2px rgba(76,195,241,.9);background:#fff}
+.run .big{font-size:clamp(38px,12vw,54px);font-weight:900;line-height:1.05;letter-spacing:-.01em;color:#fff;text-shadow:0 0 28px rgba(76,195,241,.55)}.run .cap{font-size:15px;color:#b9cddb;margin:2px 0 14px;font-weight:700}
+.run .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.run .two div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 8px}.run .two b{display:block;font-size:19px;font-weight:900;color:#fff}.run .two span{display:block;font-size:12px;color:#9fb4c4;font-weight:700;margin-top:2px}
+.run .day{font-size:14px;color:#dfe9f0;font-weight:700;margin:2px 0 0}.run .day b{color:#4cc3f1}
+.run .fine{font-size:11.5px;color:#8fa6b6;margin:10px 0 0;line-height:1.4}
 [hidden]{display:none!important}
 </style></head><body><div id="app">
 <section id="login" class="login">
@@ -53,6 +60,11 @@ h1{font-size:28px;line-height:1.1;margin:4px 0 4px}h2{font-size:12.5px;letter-sp
   <div class="welcome"><div class="wl">Good evening, Zach</div><p id="wmsg">You have <b>1 new inquiry</b> and <b>4 calls</b> today. Start with <b>Desert Rose Dental</b>: they wrote in at 5:41 PM and asked for a demo.</p></div><h1 id="hi">Shooter Zach&rsquo;s mailbox</h1><p class="sub" id="today">Friday, December 4, 2026</p>
   <div class="goal"><svg viewBox="0 0 80 80" width="84" height="84" aria-hidden="true"><circle cx="40" cy="40" r="33" fill="none" stroke="#243546" stroke-width="9"/><circle id="rg" cx="40" cy="40" r="33" fill="none" stroke="#00a8e1" stroke-width="9" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .6s ease"/><text id="rt" x="40" y="47" text-anchor="middle" fill="#fff" font-size="22" font-weight="900" font-family="Lato,system-ui,sans-serif">0/4</text></svg><div><b id="gt">Today&rsquo;s goal: 4 calls</b><small id="gs">Tap a number to call, then tick it off.</small><span class="streak">3-day streak</span></div></div>
   <div class="stats"><div><b id="sN">1</b><span>New</span></div><div><b id="sT">4</b><span>To call</span></div><div><b id="sD">0</b><span>Done today</span></div></div>
+  <section class="run" id="run" aria-label="Your 28-day run"><div class="rk">YOUR 28-DAY RUN</div><div class="rd" id="runDay">Day 28 of 28</div><div class="seg" id="runSeg" aria-hidden="true"></div>
+   <div class="big" id="runBig">$0</div><div class="cap">in your account so far</div>
+   <div class="two"><div><b id="runSales">$0</b><span>in sales so far</span></div><div><b id="runAvg">$0</b><span>your day average to your account</span></div></div>
+   <p class="day" id="runToday"></p>
+   <p class="fine">Sample numbers, to show how this screen will work. They are not a promise of earnings. Real numbers come from your own sign-in.</p></section>
   <h2 id="mail">New inquiry</h2>
   <article class="card new"><div class="stamp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Received Fri, Dec 4, 2026 &middot; 5:41 PM (Las Vegas)</div>
    <div class="biz">Desert Rose Dental</div><div class="who">Maria Alvarez &middot; Office manager</div>
@@ -83,4 +95,18 @@ document.getElementById("claim").onclick=function(){this.textContent="Yours";thi
 [].forEach.call(document.querySelectorAll(".bot a"),function(a){a.onclick=function(e){e.preventDefault();[].forEach.call(document.querySelectorAll(".bot a"),function(x){x.classList.remove("on")});a.classList.add("on");var t=document.getElementById(a.getAttribute("data-s"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}});
 draw();
 })();
-</script></body></html>
+</script><script>(function(){
+/* Change these numbers to change the screen: the sales and account amounts per day, how many days in the run, and which day today is. */
+var E={days:28,today:28,salesDay:68000,acctDay:11000};
+var $=function(i){return document.getElementById(i)},usd=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+var acct=E.acctDay*E.today,sales=E.salesDay*E.today;
+$("runDay").textContent="Day "+E.today+" of "+E.days;
+var seg="";for(var i=1;i<=E.days;i++)seg+='<i'+(i===E.today?' class="t"':'')+(i>E.today?' style="opacity:.25"':'')+'></i>';$("runSeg").innerHTML=seg;
+$("runSales").textContent=usd(sales);$("runAvg").textContent=usd(E.acctDay)+" a day";
+$("runToday").innerHTML="Today: <b>"+usd(E.salesDay)+"</b> in sales and <b>"+usd(E.acctDay)+"</b> to your account.";
+var big=$("runBig"),reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function go(){if(reduce){big.textContent=usd(acct);return}var t0=performance.now(),D=1600;(function f(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);big.textContent=usd(acct*e);if(p<1)requestAnimationFrame(f)})(t0)}
+big.textContent=usd(acct);
+var home=$("home");if(home&&window.MutationObserver){new MutationObserver(function(){if(!home.hidden){go();}}).observe(home,{attributes:true,attributeFilter:["hidden"]})}
+})();</script>
+</body></html>
