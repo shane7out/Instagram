@@ -76,6 +76,12 @@
     </video:video>
   </url>
   <url>
+    <loc>https://keytechnologies.si/games.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://keytechnologies.si/rewards-software.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
