@@ -77,6 +77,7 @@ Note: the demos on this site are just some of the projects Key Technologies has 
 - [Demo videos](https://keytechnologies.si/videos.html): every demo video in one place, with Play all.
 - [Education](https://keytechnologies.si/education.html): a paid program of short video lessons that teach people to use AI/SI tools; the first lessons are being prepared, and an interest list is open.
 - [Games: Key Catch, a free game built here; play credits have no cash value](https://keytechnologies.si/games.html)
+- [Certification: finish a course, pass the test, get a certificate of completion (not accredited, no result promised)](https://keytechnologies.si/certification.html)
 - [Rewards software for your business](https://keytechnologies.si/rewards-software.html): a rewards program for customers with no password, a dashboard, events and giveaways, set up in your language. Includes a ten-minute animated tour (video with transcript and audio-only version).
 - [Case study: Key Rewards](https://keytechnologies.si/case-study-key-rewards.html): how a no-password restaurant rewards program was built, how it works and what is real today.
 - [How we handle your data and access](https://keytechnologies.si/trust.html): what access we ask for, where information is kept, what we do not claim, how to report a security concern.
