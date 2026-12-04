@@ -25,3 +25,11 @@
 - Does the certificate carry your name as signer (and a signature image)?
 - Free to take the test, or part of the paid course?
 - Attorney read: the word "certified" and the "not accredited" wording.
+
+## Update 2026-12-04 (later): the certificate, the check page, and three honest limits
+BUILT: key-platform/kt-cert.js draws the certificate (name, course, date, seal, one-of-a-kind code, QR code to verify.html?c=CODE, print-ready landscape, SAMPLE mark when it is a sample); certification.html shows it after the practice test; verify.html checks a code (the sample code KT-SAMP-0001 works now; real codes read `key_certificates/<code>` in the database and say "not switched on yet" until the rules are deployed).
+RULES TO ADD (Mac step, not deployed): `key_certificates: { "$code": { ".read": true, ".write": owner-only, ".validate": name/course/date strings, short } }`, and no listing (read only one code at a time: do NOT give `.read` on the parent). Issuing a certificate = the owner (or the test service) writes the record.
+THREE HONEST LIMITS (Shane asked for "blockchain, forever, like a college degree"):
+1. BLOCKCHAIN: not built and not claimed. A record in our database that anyone can check by code is simple, cheap and enough. A public blockchain stamp (a fingerprint of each certificate) can be added later, but it needs an outside service (a new host: Shane's OK first) and the word must be true when we use it.
+2. "FOREVER / FOR LIFE": we cannot promise it. The page says we keep the records and show them while we run the service. Plan: a yearly export of all records, and a written promise about what happens if we ever close (hand over or publish the list).
+3. "COLLEGE / DEGREE": do not use the words college, university, degree, diploma or "accredited" (a private school may need state authorization; in Nevada this is regulated). The certificate says CERTIFICATE OF COMPLETION and "Key Technologies Education". Attorney first before any "college" wording, the word "certified", or an Academy name.

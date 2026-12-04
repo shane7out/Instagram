@@ -87,7 +87,7 @@
 .ct-q input{margin-right:8px}
 .ct-q.ok{border-color:#4cc3f1}.ct-q.no{border-color:#b86a6a}
 .ct-q .why{margin:8px 0 0;font-size:.92em;color:var(--ink-dim)}
-.ct-cert{max-width:560px;margin:18px auto;border:2px solid #4cc3f1;border-radius:16px;padding:30px 24px;text-align:center;background:radial-gradient(500px 260px at 50% 0%,rgba(0,168,225,.18),transparent 70%),#0b141b;position:relative}
+.ct-cert-old{max-width:560px;margin:18px auto;border:2px solid #4cc3f1;border-radius:16px;padding:30px 24px;text-align:center;background:radial-gradient(500px 260px at 50% 0%,rgba(0,168,225,.18),transparent 70%),#0b141b;position:relative}
 .ct-cert .ct-tag{font-weight:900;letter-spacing:.12em;font-size:.78em;color:#4cc3f1;line-height:1.5}
 .ct-cert h3{font-size:1.9em;margin:10px 0 4px}
 .ct-cert .nm{font-size:1.7em;font-weight:900;margin:14px 0}
@@ -95,14 +95,17 @@
 @media print{header,footer,.kp-switch,.ct-hide,#mobileMenu,.cta-bar{display:none!important}.ct-cert{break-inside:avoid}}
 </style>
 <div class="ct-steps"><div><b>1. Learn</b>Short video lessons that show you how to use AI/SI tools, about 15 minutes a day.</div><div><b>2. Take the test</b>A short test on what the course covered. You can try again.</div><div><b>3. Get certified</b>Pass, and you get a certificate of completion with your name and a number.</div></div>
+<div class="sectionhead" style="margin-top:30px"><div><span class="eyebrow">What you get</span><h2>A certificate you can show, and anyone can check</h2></div></div>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:6px"><li><b>A certificate with your name</b> on it, with the course, the date, a seal and a one-of-a-kind code.</li><li><b>A code anyone can check.</b> An employer, a client or a friend types your code (or scans the QR code) on <a href="verify.html">our check page</a> and sees that it is real: your name, the course and the date.</li><li><b>Print it, save it, share it.</b> Put it on your wall, in your inbox, or on your profile.</li><li><b>Built to grow.</b> Take one course, then the next. Each one you pass gets its own certificate.</li></ul>
+<p class="small muted" style="margin-top:8px">The sample below shows the look. It carries a SAMPLE mark, because real certificates are issued only after you sign in and pass the real test, which opens soon.</p>
 <div class="sectionhead" id="test" style="margin-top:30px"><div><span class="eyebrow">Practice test</span><h2>Try a sample test</h2></div></div>
-<p>This is a practice test on the basics from Lesson 1: 8 questions, and 6 right passes. It shows how the real test will work. Your result is not saved.</p>
+<p>Try the practice test on the basics from Lesson 1: 8 questions, and 6 right passes. If you pass, you see a sample certificate with your name. Your result is not saved.</p>
 <form id="ctForm" novalidate></form>
 <p class="form-status" id="ctStatus" role="status" style="margin-top:10px"></p>
 <div id="ctCertWrap" hidden>
- <div class="ct-cert" id="ctCert"><div class="ct-tag">KEYTECHNOLOGIES.SI &middot; CERTIFICATE OF COMPLETION</div><h3>AI Tools Basics</h3><p class="small muted" style="margin:0">This certifies that</p><div class="nm" id="ctName"></div><p class="small muted" style="margin:0">completed the course and passed the test on <span id="ctDate"></span></p><div class="pr">PRACTICE: not an official certificate</div></div>
- <div class="field ct-hide" style="max-width:420px;margin:0 auto 10px"><label for="ct-name">Your name for the practice certificate</label><input id="ct-name" type="text" maxlength="60" placeholder="First and last name"></div>
- <p class="ct-hide" style="text-align:center"><button class="btn btn-ghost" type="button" id="ctPrint">Print or save this</button></p>
+ <div id="ctCert"></div>
+ <div class="field ct-hide" style="max-width:420px;margin:0 auto 10px"><label for="ct-name">Your name on the sample certificate</label><input id="ct-name" type="text" maxlength="60" placeholder="First and last name"></div>
+ <p class="ct-hide" style="text-align:center"><button class="btn btn-ghost" type="button" id="ctPrint">Print or save this sample</button> <a class="btn btn-ghost" href="verify.html?c=KT-SAMP-0001">Try the check page</a></p>
 </div>
 <div class="gm-box" style="margin-top:22px;border:1px solid var(--line,#2b3a48);border-radius:12px;background:rgba(0,168,225,.06);padding:14px 16px"><b>What the certificate is, and is not</b><p class="small" style="margin:6px 0 0">A Key&nbsp;Technologies certificate of completion shows you finished our course and passed our test. It is not a government license, it is not accredited by a school or board, and it is not an endorsement by any AI company or tool maker. We promise no job, income or result. Real certificates will carry a number that anyone can check on this site, which needs our member sign-in. That part is not switched on yet.</p></div>
 <div class="sectionhead" id="join-cert" style="margin-top:34px"><div><span class="eyebrow">Be first</span><h2>Join the certification list</h2></div></div>
@@ -117,6 +120,7 @@
 </form>
 </section>
 </main>
+<script src="key-platform/qrcode.js"></script><script src="key-platform/kt-cert.js"></script>
 <script src="key-platform/lead-send.js"></script>
 <script>(function(){
 var Q=[
@@ -139,7 +143,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var right=0,blank=0;
  if(right>=6){st.textContent="You got "+right+" of 8. That passes the practice test.";w.hidden=false;draw();w.scrollIntoView({behavior:"smooth",block:"center"})}
  else{st.textContent="You got "+right+" of 8. 6 passes. Read the short notes under the questions and try again.";w.hidden=true}
 });
-function draw(){var n=document.getElementById("ct-name").value.trim()||"Your name here";document.getElementById("ctName").textContent=n;document.getElementById("ctDate").textContent=new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}
+function draw(){var n=document.getElementById("ct-name").value.trim()||"Your Name";KTCert.render(document.getElementById("ctCert"),{name:n,course:"AI Tools Basics",date:new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),code:"KT-SAMP-0001",sample:true})}
 document.getElementById("ct-name").addEventListener("input",draw);
 document.getElementById("ctPrint").addEventListener("click",function(){draw();window.print()});
 var g=document.getElementById("gmForm"),gs=document.getElementById("gmStatus");
