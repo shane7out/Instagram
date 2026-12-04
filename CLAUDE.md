@@ -151,6 +151,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 ## Standing rule: home page order and the first screen (decided 2026-12-04)
 - Security is part of the first screen of the home page (headline and the line under it, hero video card is the 2-minute security video), with honest limits ("no system is perfectly secure, we promise no results"). In Industries, Restaurants come FIRST (Shane 2026-12-04; this replaces "do not lead with restaurants" for that list only).
-- The sample customer in the Rewards Software demo and tour is LISA O'REILLY (Shane's inside joke; neutral name on purpose, no jokes about anyone's name). The home bio has his UFO line in his own words.
+- The sample customer in the Rewards Software demo and tour is LISA O'REILLY (Shane's inside joke; neutral name on purpose, no jokes about anyone's name). The home bio has his UFO line in his own words, including that to him it "feels magical" (his personal feeling, in quotes, 2026-12-04; everywhere else we still say AI/SI are tools, not magic).
 - The menu's welcome is only SPOKEN once per device; there is no visible welcome box (removed at Shane's request 2026-12-04).
 - The 7-minute tour's bottom captions are the narration itself, placed above the player's control bar (Shane: the words must match what she says and must not touch the buttons).
