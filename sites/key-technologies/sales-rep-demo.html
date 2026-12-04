@@ -105,7 +105,8 @@ var seg="";for(var i=1;i<=E.days;i++)seg+='<i'+(i===E.today?' class="t"':'')+(i>
 $("runSales").textContent=usd(sales);$("runAvg").textContent=usd(E.acctDay)+" a day";
 $("runToday").innerHTML="Today: <b>"+usd(E.salesDay)+"</b> in sales and <b>"+usd(E.acctDay)+"</b> to your account.";
 var big=$("runBig"),reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-function go(){if(reduce){big.textContent=usd(acct);return}var t0=performance.now(),D=1600;(function f(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);big.textContent=usd(acct*e);if(p<1)requestAnimationFrame(f)})(t0)}
+function go(){big.textContent=usd(acct)}   /* no counting up (Shane, 2026-12-04): the number is simply there */
+big.textContent=usd(acct);return}var t0=performance.now(),D=1600;(function f(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);big.textContent=usd(acct*e);if(p<1)requestAnimationFrame(f)})(t0)}
 big.textContent=usd(acct);
 var home=$("home");if(home&&window.MutationObserver){new MutationObserver(function(){if(!home.hidden){go();}}).observe(home,{attributes:true,attributeFilter:["hidden"]})}
 })();</script>
