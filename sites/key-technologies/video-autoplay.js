@@ -269,6 +269,7 @@
           resumes.push(now);
           var buf = 'none'; try { if (v.buffered.length) buf = mmss(v.buffered.end(v.buffered.length - 1)); } catch (e) {}
           if (!noteEl) { noteEl = document.createElement('p'); noteEl.className = 'micro'; noteEl.setAttribute('role', 'status'); noteEl.style.cssText = 'margin:8px 0 0;text-align:center'; (w.parentNode || w).appendChild(noteEl); }
+          noteEl.style.display = 'none';   // Shane, 2026-12-04: no technical note under the video for visitors; the restart still happens and the facts go to the console
           noteEl.textContent = 'The video stopped by itself at ' + mmss(v.currentTime) + ' and was restarted. (Details: ready ' + v.readyState + ', network ' + v.networkState + ', loaded to ' + buf + ', events ' + evs.slice(-6).join(' ') + ')';
           var rp = v.play(); if (rp && rp.catch) rp.catch(function () { showOv(true); });
         }, 400);
