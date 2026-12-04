@@ -146,5 +146,11 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - mindset.html: course for people who feel "soft" and want to get stronger slowly ("you can't do this overnight"), planned not open, interest form (source mindset-interest). Not therapy; no result promised; no price. The word "snowflake" is NOT used on the site (Shane's brand is direct, but we do not name-call visitors); say so if he asks.
 - The hamburger menu opens with a short welcome (text plus our voice, key-platform/menu-welcome.js, video/menu-welcome.m4a): plays ONCE per device (localStorage ktMenuWelcomeHeard), then "Hear it again" / "Share an idea". It is loaded from kp-sound.js so every page gets it.
 
-## Standing rule: payment is due up front, said with a joke (decided 2026-12-04)
-- Shane: "100% of our payments are due in advance. Financing might be an option; contact us first. Why? We have nobody in accounting. It is all automated. We spend our time on AI, not chasing money. Make it a joke." On the site: home FAQ "Why is payment due up front?" (plus FAQ schema), a one-line note on shop.html and checkout.html, llms.txt. Keep it light and plain; never promise financing (say "might be an option, contact us first"); no prices.
+## Standing rule: payment is due up front, no exceptions, no joke (decided 2026-12-04)
+- Shane: payment is due up front, 100%, no exceptions; financing might be an option (contact us first). He first asked for a joke about why (no accounting department), then took it back: "take that lame joke out ... it's payment up front and we move forward." So: plain wording only (home FAQ "Is payment due up front?", a one-line note on shop and checkout, llms.txt); no jokes, no reasons, never promise financing, no prices.
+
+## Standing rule: home page order and the first screen (decided 2026-12-04)
+- Security is part of the first screen of the home page (headline and the line under it, hero video card is the 2-minute security video), with honest limits ("no system is perfectly secure, we promise no results"). In Industries, Restaurants come FIRST (Shane 2026-12-04; this replaces "do not lead with restaurants" for that list only).
+- The sample customer in the Rewards Software demo and tour is LISA O'REILLY (Shane's inside joke; neutral name on purpose, no jokes about anyone's name). The home bio has his UFO line in his own words.
+- The menu's welcome is only SPOKEN once per device; there is no visible welcome box (removed at Shane's request 2026-12-04).
+- The 7-minute tour's bottom captions are the narration itself, placed above the player's control bar (Shane: the words must match what she says and must not touch the buttons).
