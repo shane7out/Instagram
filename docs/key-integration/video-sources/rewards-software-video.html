@@ -232,10 +232,10 @@ scene('r9',13,topbar('Your choice','Automatic, <span class="b">or you check.</sp
   el.querySelector('#n9').textContent=manual?'Prefer to look first? Check each photo yourself, then the rewards follow.':'With automatic, there is nothing for you to do. Every photo is still saved for you to see.'});
 /* R10 redeem */
 scene('r10',12,topbar('Redeeming','A simple <span class="b">code.</span>')+
- '<div class="vis" style="justify-content:center;gap:24px"><div class="row" style="gap:20px;align-items:stretch;width:664px">'+
- '<div class="card a" data-a="1.0,.7,left" style="flex:1;padding:22px 18px;text-align:center">'+sec('MARY SHOWS')+'<div style="font-size:30px;font-weight:800;color:#cfe3f0">Free drink</div><div style="font-size:60px;font-weight:900;color:#4cc3f1;letter-spacing:.06em;margin-top:10px">KT-4821</div></div>'+
- '<div class="card a" data-a="3.4,.7,up" style="flex:1;padding:22px 18px;text-align:center">'+sec('YOUR TEAM CHECKS')+'<div id="v10" style="font-size:34px;font-weight:900;line-height:1.3;margin-top:10px;color:#4d6678">Checking&hellip;</div></div></div>'+
- '<div class="card a" data-a="7.0,.7,up" style="width:640px;padding:22px 26px"><div style="font-size:31px;font-weight:800;line-height:1.55">'+chk('Checked on the spot')+'<br>'+chk('Used once')+'<br>'+chk('Rewards have no cash value')+'</div></div></div>'+cap('Easy for a customer, easy for your team.',8.6),
+ '<div class="vis" style="justify-content:center;gap:22px">'+
+ '<div class="card a" data-a="1.0,.7,up" style="width:640px;padding:22px 26px;text-align:center">'+sec('1 &middot; MARY SHOWS')+'<div style="font-size:30px;font-weight:800;color:#cfe3f0">Free drink</div><div style="font-size:60px;font-weight:900;color:#4cc3f1;letter-spacing:.06em;margin-top:8px">KT-4821</div></div>'+
+ '<div class="card a" data-a="3.4,.7,up" style="width:640px;padding:22px 26px;text-align:center">'+sec('2 &middot; YOUR TEAM CHECKS')+'<div id="v10" style="font-size:34px;font-weight:900;line-height:1.3;margin-top:10px;color:#4d6678">Checking&hellip;</div></div>'+
+ '<div class="card a" data-a="7.0,.7,up" style="width:640px;padding:22px 26px"><div style="text-align:center">'+sec('3 &middot; EVERY TIME')+'</div><div style="font-size:31px;font-weight:800;line-height:1.55;margin-top:8px">'+chk('Checked on the spot')+'<br>'+chk('Used once')+'<br>'+chk('Rewards have no cash value')+'</div></div></div>'+cap('Easy for a customer, easy for your team.',8.6),
  function(l,el){var v=el.querySelector('#v10');var on=l>5.4;v.innerHTML=on?'<span class="b">'+ic('check',40,3)+'</span> Valid<br><span style="font-size:24px;color:#9bb4c4">Marked as used</span>':'Checking&hellip;';v.style.color=on?'#fff':'#4d6678'});
 /* R11 recap */
 scene('r11',16,topbar('Start to finish','One visit, <span class="b">six steps.</span>')+
