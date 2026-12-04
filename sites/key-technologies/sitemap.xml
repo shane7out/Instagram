@@ -74,6 +74,13 @@
       <video:content_loc>https://keytechnologies.si/video/education-lesson-1-ai-tools-basics-v1.mp4</video:content_loc>
       <video:duration>110</video:duration>
     </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://keytechnologies.si/video/education-lesson-1-poster-v2.jpg</video:thumbnail_loc>
+      <video:title>Full Claude Course: from basics to power user</video:title>
+      <video:description>A short preview of a course on Claude, made for about 15 minutes a day. The images are AI-generated.</video:description>
+      <video:content_loc>https://keytechnologies.si/video/education-lesson-1-claude-course-v4.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+    </video:video>
   </url>
   <url>
     <loc>https://keytechnologies.si/games.html</loc>
