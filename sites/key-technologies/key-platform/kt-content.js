@@ -35,7 +35,8 @@
       });
       art.appendChild(s);
     }
-    var foot = el('p', 'kc-label', opts.draft ? 'DRAFT. Not approved yet. When you approve it, this line is added: "' + LABEL + '"' : LABEL + (item.at ? ' ' + dateText(item.at) + '.' : ''));
+    var LABEL_AUTO = 'Written by AI/SI at Key Technologies. Published automatically and checked by Shane afterwards.';   // Shane, 2026-12-04: posts go up automatically; this line never says "approved" unless he really approved it
+    var foot = el('p', 'kc-label', opts.draft ? 'DRAFT. Not approved yet. When you approve it, this line is added: "' + LABEL + '"' : (item.auto ? LABEL_AUTO : LABEL) + (item.at ? ' ' + dateText(item.at) + '.' : ''));
     art.appendChild(foot);
     box.appendChild(art);
   }

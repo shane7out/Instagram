@@ -39,5 +39,6 @@
    "note": "AI/SI are tools, and this post is a plain summary of public reports. It is not a security audit, not legal advice, and no system is perfectly secure. Dates and details may change as the order is carried out."
   }
  ],
- "sources": "The White House: Securing the Nation Against Advanced Cryptographic Attacks (June 2026) | https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/\nSecurityWeek: Trump signs executive order accelerating post-quantum cryptography migration | https://www.securityweek.com/trump-signs-executive-order-accelerating-post-quantum-cryptography-migration/\nCloud Security Alliance: The Quantum Executive Orders of June 2026 | https://labs.cloudsecurityalliance.org/research/quantum-executive-orders-2026-cybersecurity-recommendations/"
+ "sources": "The White House: Securing the Nation Against Advanced Cryptographic Attacks (June 2026) | https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/\nSecurityWeek: Trump signs executive order accelerating post-quantum cryptography migration | https://www.securityweek.com/trump-signs-executive-order-accelerating-post-quantum-cryptography-migration/\nCloud Security Alliance: The Quantum Executive Orders of June 2026 | https://labs.cloudsecurityalliance.org/research/quantum-executive-orders-2026-cybersecurity-recommendations/",
+ "approvedAt": 1796358152592
 }

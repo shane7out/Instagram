@@ -44,7 +44,7 @@
   <a class="kt-brand" href="index.html" aria-label="KeyTechnologies.si — home" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:.02em;margin:0 0 14px"><svg width="37" height="16" viewBox="0 4 116 50" aria-hidden="true" style="display:block;flex:none;filter:drop-shadow(0 0 4px rgba(0,168,225,.6)) drop-shadow(0 0 11px rgba(0,168,225,.35))"><defs><linearGradient id="kgp" x1="0" y1="5" x2="0" y2="53" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF3AE"/><stop offset=".22" stop-color="#F9D75C"/><stop offset=".48" stop-color="#E8B02C"/><stop offset=".56" stop-color="#BE8218"/><stop offset=".68" stop-color="#EFC443"/><stop offset=".88" stop-color="#FBE48A"/><stop offset="1" stop-color="#C99220"/></linearGradient></defs><g fill="none" stroke="url(#kgp)"><circle cx="24" cy="30" r="19" stroke-width="8"/><circle cx="24" cy="30" r="8.5" stroke-width="3"/></g><g fill="url(#kgp)"><rect x="42" y="26.5" width="72" height="7" rx="1"/><rect x="45" y="21" width="6" height="18" rx="2"/><rect x="55" y="23" width="5" height="14" rx="2"/><path d="M90,33H98V45H90ZM102,33H114V51H102Z"/></g><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M9,20A17,17 0 0 1 24,12" stroke-width="3" stroke-opacity=".9"/><path d="M46,28H112" stroke-width="1.6" stroke-opacity=".9"/><path d="M104,35V49" stroke-width="1.4" stroke-opacity=".8"/></g></svg><span>KEYTECHNOLOGIES<span style="color:#00a8e1">.SI</span></span></a>
   <a class="back" href="index.html">&larr; Back to Key&nbsp;Technologies</a>
   <h1>News</h1>
-  <p class="updated">Short ads and articles. Every one is written by AI/SI at Key&nbsp;Technologies and approved by Shane before it appears here.</p>
+  <p class="updated">Short posts and articles written by AI/SI at Key&nbsp;Technologies. Each one says whether Shane approved it first or checked it afterwards.</p>
   <div id="n-box"><p>Loading...</p></div>
   <noscript><p>This page needs JavaScript to show the latest items. You can also read our <a href="guides/index.html">guides</a>.</p></noscript>
   <div class="note"><strong>Honest caveat:</strong> these are plain-language pieces, not legal, financial or security advice, and they promise no results.</div>
@@ -59,7 +59,7 @@
     var items={}, db=res[0]||{}, ids=Array.isArray(res[1])?res[1]:[];
     Object.keys(db).forEach(function(k){var d=db[k]; if(d&&typeof d==='object'){d.id=k; items[k]=d}});
     return Promise.all(ids.filter(function(k){return /^[a-z0-9-]{3,60}$/.test(k)&&!items[k]}).map(function(k){
-      return jget('content/'+k+'.json').then(function(d){if(d){items[k]={id:k,type:d.type,title:d.title,summary:d.summary||'',body:JSON.stringify(d.blocks||[]),image:d.image||'',link:d.link||'',sources:d.sources||'',at:d.approvedAt||0}}})
+      return jget('content/'+k+'.json').then(function(d){if(d){items[k]={id:k,type:d.type,title:d.title,summary:d.summary||'',body:JSON.stringify(d.blocks||[]),image:d.image||'',link:d.link||'',sources:d.sources||'',auto:!!d.auto,at:d.approvedAt||0}}})
     })).then(function(){return items});
   }).then(function(items){
     var list=Object.keys(items).map(function(k){return items[k]}).sort(function(a,b){return (b.at||0)-(a.at||0)});
