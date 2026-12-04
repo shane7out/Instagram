@@ -237,6 +237,13 @@ scene('r10',12,topbar('Redeeming','A simple <span class="b">code.</span>')+
  '<div class="card a" data-a="3.4,.7,up" style="width:640px;padding:22px 26px;text-align:center">'+sec('2 &middot; YOUR TEAM CHECKS')+'<div id="v10" style="font-size:34px;font-weight:900;line-height:1.3;margin-top:10px;color:#4d6678">Checking&hellip;</div></div>'+
  '<div class="card a" data-a="7.0,.7,up" style="width:640px;padding:22px 26px"><div style="text-align:center">'+sec('3 &middot; EVERY TIME')+'</div><div style="font-size:31px;font-weight:800;line-height:1.55;margin-top:8px">'+chk('Checked on the spot')+'<br>'+chk('Used once')+'<br>'+chk('Rewards have no cash value')+'</div></div></div>'+cap('Easy for a customer, easy for your team.',8.6),
  function(l,el){var v=el.querySelector('#v10');var on=l>5.4;v.innerHTML=on?'<span class="b">'+ic('check',40,3)+'</span> Valid<br><span style="font-size:24px;color:#9bb4c4">Marked as used</span>':'Checking&hellip;';v.style.color=on?'#fff':'#4d6678'});
+/* R10b redeem to POS (coming soon) */
+scene('rp',13,topbar('Coming soon','Straight to <span class="b">your register.</span>')+
+ '<div class="vis" style="justify-content:center;gap:22px">'+
+ '<div class="card a" data-a="1.0,.7,up" style="width:640px;padding:22px 26px;text-align:center">'+sec('1 &middot; THE CUSTOMER TAPS REDEEM')+'<div style="font-size:34px;font-weight:900;line-height:1.2">Mary taps <span class="b">Redeem</span></div></div>'+
+ '<div class="card a" data-a="3.4,.7,up" style="width:640px;padding:22px 26px;text-align:center">'+sec('2 &middot; IT GOES TO YOUR POS')+'<div style="font-size:34px;font-weight:900;line-height:1.2">Sent to your system</div><div style="font-size:23px;color:#9bb4c4;font-weight:700;margin-top:6px">For systems that offer an open API</div></div>'+
+ '<div class="card a" data-a="5.8,.7,up" style="width:640px;padding:22px 26px;text-align:center">'+sec('3 &middot; APPLIED AT CHECKOUT')+'<div style="font-size:34px;font-weight:900;line-height:1.2">The reward is used</div></div>'+
+ '<div class="a" data-a="8.0,.6,fade" style="width:640px;text-align:center;border:2px dashed #f9d75c;border-radius:14px;padding:14px 18px;font-size:26px;font-weight:800;color:#f9d75c;line-height:1.3">Planned, not built yet. Ask us what is ready.</div></div>'+cap('Coming soon: redeem goes straight to your register.',9.4),null);
 /* R11 recap */
 scene('r11',16,topbar('Start to finish','One visit, <span class="b">six steps.</span>')+
  '<div class="vis" style="justify-content:center"><div style="width:640px">'+
@@ -325,12 +332,12 @@ scene('r13',12,topbar('Reporting','Month by month, <span class="b">at a glance.<
  function(l,el){[].forEach.call(el.querySelectorAll('.bar'),function(b,i){var p=lerp(l,2.0+i*.5,3.4+i*.5);b.style.height=(p*+b.getAttribute('data-h')*3.2)+'px'})});
 /* R13a real CRM screen (blurred sample records) */
 scene('r13a',15,topbar('Our own CRM','The CRM <span class="b">we built.</span>')+
- '<div class="vis" style="justify-content:center;gap:40px;padding-top:34px">'+phone('<div style="position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;border-radius:54px"><img id="crmimg" src="crm-sample-1.png" style="position:absolute;left:0;top:40px;width:100%;display:block"></div>',440,800)+
+ '<div class="vis" style="justify-content:center;gap:26px;padding-top:0">'+phone('<div style="position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;border-radius:54px"><img id="crmimg" src="crm-sample-1.png" style="position:absolute;left:0;top:40px;width:100%;display:block"></div>',440,700)+
  '<div class="a" data-a="1.2,.6,fade" style="text-align:center"><span class="chip" style="margin:0">Our CRM &middot; made-up sample records</span></div></div>'+cap('Made-up records, so you can see how it works.',9.6),
  function(l,el){var p=lerp(l,2.6,12.6);p=p*p*(3-2*p);el.querySelector('#crmimg').style.transform='translateY('+(-p*700)+'px)'});
 /* R13b real clean-up tool */
 scene('r13b',13,topbar('Clean data','Duplicates <span class="b">merged.</span>')+
- '<div class="vis" style="justify-content:center;gap:40px;padding-top:34px">'+phone('<div style="position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;border-radius:54px"><img id="crmimg2" src="crm-sample-2.png" style="position:absolute;left:0;top:40px;width:100%;display:block"></div>',440,800)+
+ '<div class="vis" style="justify-content:center;gap:26px;padding-top:0">'+phone('<div style="position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;border-radius:54px"><img id="crmimg2" src="crm-sample-2.png" style="position:absolute;left:0;top:40px;width:100%;display:block"></div>',440,700)+
  '<div class="a" data-a="6.4,.6,up" style="text-align:center"><span class="chip" style="margin:0">Find duplicates</span><span class="chip" style="margin:0">Undo an import</span></div></div>'+cap('Nothing changes until you confirm.',8.8),
  function(l,el){var p=lerp(l,1.5,5.5);p=p*p*(3-2*p);el.querySelector('#crmimg2').style.transform='translateY('+(-p*60)+'px)'});
 /* R14 events */
@@ -345,6 +352,13 @@ scene('r15',12,topbar('Your program','Make it <span class="b">your own.</span>')
  '<div class="vis" style="justify-content:center"><div class="card a" data-a="1.0,.7,pop" style="width:650px;padding:20px 26px">'+
  [['How rewards are earned','Per dollar, per visit, or at events'],['What they can be used for','A drink, a discount, a gift'],['Who can take part','Everyone, or only members'],['Messages and reminders','Only to people who said yes']].map(function(r,i){return '<div class="row a" data-a="'+(2.0+i*1.4)+',.5,left" style="padding:18px 0;'+(i?'border-top:2px solid #1d2f3d;':'')+'gap:16px"><div style="flex:1"><div style="font-size:32px;font-weight:900;line-height:1.15">'+r[0]+'</div><div style="font-size:23px;color:#9bb4c4;font-weight:700">'+r[1]+'</div></div><div class="tg" data-i="'+i+'" style="flex:none;width:92px;height:50px;border-radius:25px;background:#1d2f3d;position:relative"><i style="position:absolute;top:5px;left:5px;width:40px;height:40px;border-radius:50%;background:#fff"></i></div></div>'}).join('')+'</div></div>'+cap('You choose how it works. We build and test it with you.',9.2),
  function(l,el){[].forEach.call(el.querySelectorAll('.tg'),function(t,i){var on=l>(3.2+i*1.4);t.style.background=on?'#00a8e1':'#1d2f3d';t.firstChild.style.left=on?'47px':'5px'})});
+/* R15b expire or never expire */
+scene('rx',13,topbar('Your choice','Expire, or <span class="b">never expire.</span>')+
+ '<div class="vis" style="justify-content:center;gap:22px">'+
+ '<div class="card a" data-a="1.0,.7,up" style="width:640px;padding:22px 26px;text-align:center">'+sec('1 &middot; AN END DATE')+'<div style="font-size:36px;font-weight:900;line-height:1.2">Ends on a day you pick</div><div style="font-size:23px;color:#9bb4c4;font-weight:700;margin-top:6px">For example, a coupon for the month</div></div>'+
+ '<div class="card a" data-a="3.4,.7,up" style="width:640px;padding:22px 26px;text-align:center">'+sec('2 &middot; NEVER EXPIRES')+'<div style="font-size:36px;font-weight:900;line-height:1.2">Stays until it is used</div><div style="font-size:23px;color:#9bb4c4;font-weight:700;margin-top:6px">Your loyal customers keep what they earn</div></div>'+
+ '<div class="card a" data-a="5.8,.7,up" style="width:640px;padding:22px 26px;text-align:center;border-color:#4cc3f1">'+sec('3 &middot; MIX BOTH')+'<div style="font-size:36px;font-weight:900;line-height:1.2">Customers always see which</div></div>'+
+ '<div class="a" data-a="8.0,.6,fade" style="width:640px;text-align:center;font-size:25px;font-weight:700;color:#b4c8d6;line-height:1.3">Expiry rules differ by place. Ask your attorney.</div></div>'+cap('Every reward can expire, or never expire.',9.4),null);
 /* R16 locations */
 scene('r16',12,topbar('Big or small','One location <span class="b">or many.</span>')+
  '<div class="vis" style="justify-content:center;gap:24px"><div style="width:640px">'+
