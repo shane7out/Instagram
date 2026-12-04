@@ -76,3 +76,7 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - Shane: chips, tags, tabs, labels and buttons must never be full capsules (border-radius 999px). Use a soft squarish rectangle (border-radius about 10-12px), or a chamfered "octagon" corner (clip-path) for filled labels, in the site, the videos, posters, ads and new pages.
   Only true circles (round icon buttons, dots) and thin progress bars may stay round. The video engine already draws octagon labels (.pill) and soft chips; the site has an override in kp.css / site-base.css. Before shipping new UI, search it for 999px.
 - Standing rule (2026-12-04): the wording "affordable / fits your budget" is allowed in a premium tone ("we shape it to fit your budget, without cutting corners"); never "cheap". Still no numbers or prices.
+
+## Standing rule: videos never end on a black screen, and never end like a commercial (decided 2026-12-04)
+- Shane: "I don't want to ever see a black screen ... chop the end off ... make that pop-up like the 7-minute video ... we don't want to make it like a commercial and an ad."
+  Every new video: cut it where the content ends (no outro, no logo sting, no "buy now" ending). The picture must stay on screen at the end: video-autoplay.js steps back a hair so the last frame stays, and a short quiet end card (data-end-card: one title, one line, one button, Share) pops up over it, as on the rewards video. Keep the card gentle (an invitation, not a pitch). Test by looking at the last 2 seconds before shipping. Also keep data-share on every video.
