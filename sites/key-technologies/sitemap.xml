@@ -57,6 +57,12 @@
   </url>
 
   <url>
+    <loc>https://keytechnologies.si/videos.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://keytechnologies.si/education.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
