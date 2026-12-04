@@ -258,3 +258,12 @@ body.kp-touring{padding-bottom:84px}
 .metrics.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .metrics.two .metric{min-width:0;overflow-wrap:anywhere}
 @media (max-width:400px){.metrics.two{grid-template-columns:1fr}}
+
+.demo-tile .dt-key{display:inline-flex;align-items:center;height:34px}.demo-tile .dt-key img{display:block;height:24px;width:auto}
+
+/* 2026-12-04 polish pass: orphan tiles, bar rows, equal-height panels, scroll hint on wide tables */
+.rowstat .bar{display:block;width:100%;margin-top:0}
+.rowstat>span[style*="flex:1"]{display:flex;align-items:center}
+@media(max-width:700px){.metrics>:last-child:nth-child(odd),.metrics.two>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:861px){.two-columns{align-items:stretch}}
+@media(max-width:700px){.table-wrap{background:linear-gradient(to right,var(--card) 30%,rgba(0,0,0,0)) left center/28px 100% no-repeat local,linear-gradient(to left,var(--card) 30%,rgba(0,0,0,0)) right center/28px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(0,168,225,.35),rgba(0,0,0,0)) left center/10px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(0,168,225,.35),rgba(0,0,0,0)) right center/10px 100% no-repeat scroll}}
