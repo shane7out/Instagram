@@ -70,9 +70,10 @@ function start(){
       kr.listCheckins(eid).then(function(all){
         var mine=all.filter(function(c){return c.mkey===mkey})[0];
         if(mine){card('<span class="pill">You are checked in</span><h1 style="margin-top:10px">Thanks, '+esc(mine.name)+'</h1><p>You are checked in at <b>'+esc(rn)+'</b>. Staff confirm who is there. Rewards are shared equally among confirmed guests after the event ends.</p><p class="dim">Come back to this page after the event to see your rewards.</p><button class="btn" id="ref" type="button">Check again</button><p style="margin:14px 0 0"><a href="key-rewards-me.html">My rewards and messages</a></p>');$('#ref').onclick=start;return}
-        card('<h1>Check in at '+esc(rn)+'</h1><p class="dim">'+esc(ev.title)+'</p><form id="f" novalidate><label for="nm">Your first name</label><input id="nm" name="first" autocomplete="given-name" maxlength="40" value="'+esc(name)+'" required><button class="btn" type="submit">Check in</button></form><div class="msg" id="m" role="status"></div>');
-        $('#f').onsubmit=function(e){e.preventDefault();var n=KR.cleanName($('#nm').value),m=$('#m');m.className='msg';
-          if(!n){m.className='msg err';m.textContent='Please enter your first name.';$('#nm').focus();return}
+        card('<h1>Check in at '+esc(rn)+'</h1><p class="dim">'+esc(ev.title)+'</p><form id="f" novalidate><label for="nm">First name <span aria-hidden="true">*</span></label><input id="nm" name="first" autocomplete="given-name" maxlength="20" value="'+esc(String(name||'').split(' ')[0])+'" required><label for="nl" style="margin-top:10px">Last name <span aria-hidden="true">*</span></label><input id="nl" name="last" autocomplete="family-name" maxlength="20" value="'+esc(String(name||'').split(' ').slice(1).join(' '))+'" required><button class="btn" type="submit">Check in</button></form><div class="msg" id="m" role="status"></div>');
+        $('#f').onsubmit=function(e){e.preventDefault();var fn=KR.cleanName($('#nm').value),ln=KR.cleanName($('#nl').value),n=KR.cleanName(fn+' '+ln),m=$('#m');m.className='msg';
+          if(!fn){m.className='msg err';m.textContent='Please enter your first name.';$('#nm').focus();return}
+          if(!ln){m.className='msg err';m.textContent='Please enter your last name.';$('#nl').focus();return}
           try{localStorage.setItem(FN,n)}catch(x){}
           kr.checkIn(eid,{name:n,mkey:mkey}).then(function(r){if(r.ok||r.already)start();else{m.className='msg err';m.textContent=r.reason}});
         };

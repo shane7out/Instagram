@@ -40,6 +40,9 @@
       var el = lastForm.elements[p[0]];
       if (el && !data[p[0]]) data[p[0]] = String(el.value || '').trim().slice(0, p[1]);
     });
+    // optional social media handle (and which one it is): saved only when a handle was typed
+    var sh = lastForm.elements.socialHandle, sp = lastForm.elements.socialPlatform;
+    if (sh && String(sh.value || '').trim()) { data.socialHandle = String(sh.value).trim().slice(0, 60); if (sp) data.socialPlatform = String(sp.value || '').trim().slice(0, 30); }
   }
   function send(dbUrl, fsUrl, data, extra) {
     addQualifiers(data);

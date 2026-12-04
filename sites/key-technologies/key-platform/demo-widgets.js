@@ -834,22 +834,69 @@ T.migration=function(root){
 };
 
 /* ---------- Rewards software for a business: one customer earns and redeems, the business dashboard moves with it. Fictional sample data. ---------- */
+/* date wheel (month / day / year): a drum you scroll, with a small click as each item passes the middle. Used by the rewards sign-up demo. Clicks follow the demo sound switch (kpSound). */
+var kwCtx=null;
+function kwClick(strong){
+ try{if(localStorage.getItem('kpSound')==='off')return}catch(e){}
+ try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;kwCtx=kwCtx||new AC();if(kwCtx.state==='suspended')kwCtx.resume();
+  var c=kwCtx,t=c.currentTime,n=Math.floor(c.sampleRate*.014),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0),prev=0;
+  for(var i=0;i<n;i++){var w=Math.random()*2-1;d[i]=(w-prev)*Math.exp(-i/(c.sampleRate*.0016))*.5;prev=w}
+  var src=c.createBufferSource();src.buffer=buf;var g=c.createGain();g.gain.value=strong?.9:.55;src.connect(g);g.connect(c.destination);src.start(t);
+  var o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=strong?1900:2800;og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(strong?.12:.07,t+.002);og.gain.exponentialRampToValueAtTime(.0001,t+.03);o.connect(og);og.connect(c.destination);o.start(t);o.stop(t+.04);
+ }catch(e){}}
+function kWheel(host,items,start,onChange){
+ var H=44,last=start,raf=0;host.className='kw-col';host.setAttribute('role','listbox');host.tabIndex=0;
+ host.innerHTML='<div class="kw-pad"></div>'+items.map(function(t,i){return '<div class="kw-it" role="option" data-i="'+i+'">'+t+'</div>'}).join('')+'<div class="kw-pad"></div>';
+ function mark(i){[].forEach.call(host.children,function(c,k){if(c.classList)c.classList.toggle('on',k-1===i)})}
+ mark(start);host.scrollTop=start*H;
+ ['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){host.addEventListener(ev,function(){try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){kwCtx=kwCtx||new AC();if(kwCtx.state==='suspended')kwCtx.resume()}}catch(e){}},{passive:true})});
+ host.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var i=Math.max(0,Math.min(items.length-1,Math.round(host.scrollTop/H)));if(i!==last){last=i;kwClick(false);mark(i);if(onChange)onChange(i)}})},{passive:true});
+ host.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();var i=Math.max(0,Math.min(items.length-1,last+(e.key==='ArrowDown'?1:-1)));host.scrollTo({top:i*H,behavior:'smooth'})}});
+ return {get:function(){return last},set:function(i){last=i;mark(i);host.scrollTop=i*H}};
+}
+var KW_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function kDateWheel(host,label,def,onChange){
+ var yr=new Date().getFullYear(),years=[],days=[],d;for(d=yr;d>=1920;d--)years.push(String(d));for(d=1;d<=31;d++)days.push(String(d));
+ host.innerHTML='<div class="kw-label">'+label+'</div><div class="kw-wrap"><div class="kw-band" aria-hidden="true"></div><div class="kw-cols"><div data-k="m" style="width:122px"></div><div data-k="d" style="width:64px"></div><div data-k="y" style="width:84px"></div></div></div>';
+ var W={};function ch(){var m=W.m.get(),y=+years[W.y.get()],dim=new Date(y,m+1,0).getDate();if(W.d.get()+1>dim){W.d.set(dim-1);kwClick(true)}if(onChange)onChange({m:m,d:W.d.get()+1,y:y,text:KW_MONTHS[m]+' '+(W.d.get()+1)+', '+y})}
+ W.m=kWheel(host.querySelector('[data-k=m]'),KW_MONTHS,def[0],ch);W.d=kWheel(host.querySelector('[data-k=d]'),days,def[1]-1,ch);W.y=kWheel(host.querySelector('[data-k=y]'),years,yr-def[2],ch);
+ return {read:function(){var m=W.m.get(),dd=W.d.get()+1,y=+years[W.y.get()];return {m:m,d:dd,y:y,text:KW_MONTHS[m]+' '+dd+', '+y}}};
+}
 T.rewardsbiz=function(root){
- var st={bal:0,issued:0,out:0,members:128,log:[]},RED=20;
- root.innerHTML='<div class="two-columns"><div class="panel"><h3>Your customer</h3><p class="muted">Sam has a rewards wallet. No app, no password: just Sam\'s own link.</p>'+
- '<div class="metric" style="margin:10px 0"><label>Sam\'s rewards</label><strong id="rb-bal">0</strong></div>'+
+ var st={bal:0,issued:0,out:0,members:128,log:[],who:'Mary',joined:false},RED=20,bd=null,an=null;
+ root.innerHTML='<div class="panel" id="rb-signup"><h3>Sign up</h3><p class="muted">A customer joins in a few taps. First and last name are required. Everything else is optional.</p>'+
+ '<div class="two-columns" style="gap:10px"><div><label for="rb-fn">First name <b aria-hidden="true">*</b></label><input id="rb-fn" autocomplete="given-name" value="Mary" maxlength="30"></div><div><label for="rb-ln">Last name <b aria-hidden="true">*</b></label><input id="rb-ln" autocomplete="family-name" value="Jones" maxlength="30"></div></div>'+
+ '<div class="two-columns" style="gap:10px"><div><label for="rb-ph">Cell phone (for texts)</label><input id="rb-ph" type="tel" autocomplete="tel" placeholder="(702) 555-0142"></div><div><label for="rb-em">Email</label><input id="rb-em" type="email" autocomplete="email" placeholder="mary@example.com"></div></div>'+
+ '<label for="rb-sh">Social media handle (optional)</label><div class="kw-social"><select id="rb-sk" aria-label="Which social media"><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>X (Twitter)</option><option>LinkedIn</option><option>YouTube</option><option>Other</option></select><input id="rb-sh" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"></div>'+
+ '<div class="action-row" style="margin-top:12px"><button class="outline" id="rb-bdbtn" type="button" aria-expanded="false">Add my birthday</button><button class="outline" id="rb-anbtn" type="button" aria-expanded="false">Add my anniversary</button></div>'+
+ '<div class="kw-pair"><div id="rb-bd" hidden></div><div id="rb-an" hidden></div></div>'+
+ '<div class="kw-consent"><label class="check"><input type="checkbox" id="rb-ct"> Yes, text me (reply STOP any time)</label><label class="check"><input type="checkbox" id="rb-ce"> Yes, email me</label></div>'+
+ '<div class="action-row" style="margin-top:12px"><button class="primary" id="rb-join" type="button">Join</button></div><div id="rb-jmsg" class="muted" style="margin-top:10px" aria-live="polite"></div></div>'+
+ '<div class="two-columns"><div class="panel"><h3>Your customer</h3><p class="muted"><span class="rb-who">Mary</span> has a rewards wallet. No app, no password: just <span class="rb-who">Mary</span>\'s own link.</p>'+
+ '<div class="metric" style="margin:10px 0"><label><span class="rb-who">Mary</span>\'s rewards</label><strong id="rb-bal">0</strong></div>'+
  '<label for="rb-rule">Your rule for earning</label><select id="rb-rule"><option value="spend">1 reward for every $1 spent, from a photo of the receipt</option><option value="visit">10 rewards for each visit</option></select>'+
  '<div id="rb-spendbox"><label for="rb-spend">Total on the receipt in the photo: <b>$<span id="rb-sv">40</span></b></label><input id="rb-spend" type="range" min="10" max="100" step="5" value="40"></div>'+
- '<div class="action-row"><button class="primary" id="rb-earn" type="button">Sam takes a photo of the receipt</button><button class="outline" id="rb-redeem" type="button">Sam redeems an offer ('+RED+')</button></div>'+
- '<div id="rb-msg" class="muted" style="margin-top:12px" aria-live="polite">Press the button to see Sam earn rewards.</div></div>'+
+ '<div class="action-row"><button class="primary" id="rb-earn" type="button"><span class="rb-who">Mary</span> takes a photo of the receipt</button><button class="outline" id="rb-redeem" type="button"><span class="rb-who">Mary</span> redeems an offer ('+RED+')</button></div>'+
+ '<div id="rb-msg" class="muted" style="margin-top:12px" aria-live="polite">Press the button to see <span class="rb-who">Mary</span> earn rewards.</div></div>'+
  '<div class="panel"><h3>Your dashboard</h3><p class="muted">What you see as the business.</p><div class="metrics two"><div class="metric"><label>Members</label><strong id="rb-m">128</strong></div><div class="metric"><label>Rewards issued</label><strong id="rb-i">0</strong></div><div class="metric"><label>Redeemed</label><strong id="rb-r">0</strong></div><div class="metric"><label>Outstanding</label><strong id="rb-o">0</strong></div></div><h3 style="margin-top:16px">Recent activity</h3><div id="rb-log" class="muted">Nothing yet.</div><p class="micro" style="margin-top:12px">Fictional sample data. Nothing is sent or stored.</p></div></div>';
+ function names(){var f=q('#rb-fn',root).value.trim()||'Mary';[].forEach.call(root.querySelectorAll('.rb-who'),function(n){n.textContent=f})}
+ function toggle(btn,host,label,def,which){btn.onclick=function(){var open=host.hidden;host.hidden=!open;btn.setAttribute('aria-expanded',open);btn.textContent=open?'Remove my '+label:'Add my '+label;if(open&&!host.firstChild){var w=kDateWheel(host,label==='birthday'?'Birthday':'Anniversary',def,function(){});if(which==='b')bd=w;else an=w}if(!open){}}}
+ toggle(q('#rb-bdbtn',root),q('#rb-bd',root),'birthday',[5,21,1987],'b');toggle(q('#rb-anbtn',root),q('#rb-an',root),'anniversary',[8,8,2019],'a');
+ q('#rb-fn',root).oninput=names;
+ q('#rb-join',root).onclick=function(){var f=q('#rb-fn',root).value.trim(),l=q('#rb-ln',root).value.trim(),m=q('#rb-jmsg',root);
+  if(!f){m.textContent='Please enter a first name.';q('#rb-fn',root).focus();return}if(!l){m.textContent='Please enter a last name.';q('#rb-ln',root).focus();return}
+  var parts=[];if(!q('#rb-bd',root).hidden&&bd)parts.push('birthday '+bd.read().text);if(!q('#rb-an',root).hidden&&an)parts.push('anniversary '+an.read().text);
+  var h=q('#rb-sh',root).value.trim();if(h)parts.push(q('#rb-sk',root).value+' '+h);
+  var msg='Welcome, '+esc(f)+' '+esc(l)+'!'+(parts.length?' Saved: '+esc(parts.join(', '))+'.':'')+' ';
+  msg+=(q('#rb-ct',root).checked||q('#rb-ce',root).checked)?'Messages only go where you said yes.':'No messages will be sent unless you say yes.';
+  m.innerHTML='<b>'+msg+'</b>';if(!st.joined){st.joined=true;st.members+=1;st.log.push(['New member: '+f+' '+l,'+1']);kwClick(true)}names();draw()};
  function draw(){q('#rb-bal',root).textContent=st.bal;q('#rb-m',root).textContent=st.members;q('#rb-i',root).textContent=st.issued;q('#rb-r',root).textContent=st.out;q('#rb-o',root).textContent=st.issued-st.out;q('#rb-redeem',root).disabled=st.bal<RED;
   q('#rb-log',root).innerHTML=st.log.length?st.log.slice(-5).reverse().map(function(l){return '<div class="rowstat"><span>'+esc(l[0])+'</span><span>'+esc(l[1])+'</span></div>'}).join(''):'Nothing yet.'}
- function rule(){var sp=q('#rb-rule',root).value==='spend';q('#rb-spendbox',root).style.display=sp?'block':'none';q('#rb-earn',root).textContent=sp?'Sam takes a photo of the receipt':'Sam checks in for a visit'}
+ function rule(){var sp=q('#rb-rule',root).value==='spend';q('#rb-spendbox',root).style.display=sp?'block':'none';q('#rb-earn',root).innerHTML=(sp?'<span class="rb-who">'+esc(q('#rb-fn',root).value.trim()||'Mary')+'</span> takes a photo of the receipt':'<span class="rb-who">'+esc(q('#rb-fn',root).value.trim()||'Mary')+'</span> checks in for a visit')}
  q('#rb-rule',root).onchange=rule;rule();
  q('#rb-spend',root).oninput=function(){q('#rb-sv',root).textContent=this.value};
- q('#rb-earn',root).onclick=function(){var spend=q('#rb-rule',root).value==='spend',n=spend?+q('#rb-spend',root).value:10;st.bal+=n;st.issued+=n;st.log.push([spend?'Receipt verified':'Visit checked in','+'+n]);
-  q('#rb-msg',root).innerHTML='<b>Sam earned '+n+' rewards.</b> '+(spend?'Sam took a photo of the receipt. The total, $'+n+', was read from the photo, and the rewards were added once the receipt was checked.':'The visit was checked in, then the rewards were added.');draw()};
+ q('#rb-earn',root).onclick=function(){var who=q('#rb-fn',root).value.trim()||'Mary',spend=q('#rb-rule',root).value==='spend',n=spend?+q('#rb-spend',root).value:10;st.bal+=n;st.issued+=n;st.log.push([spend?'Receipt verified':'Visit checked in','+'+n]);
+  q('#rb-msg',root).innerHTML='<b>'+esc(who)+' earned '+n+' rewards.</b> '+(spend?esc(who)+' took a photo of the receipt. The total, $'+n+', was read from the photo, and the rewards were added once the receipt was checked.':'The visit was checked in, then the rewards were added.');draw()};
  q('#rb-redeem',root).onclick=function(){if(st.bal<RED)return;st.bal-=RED;st.out+=RED;var code=['K7','4M','92','QX','R8','3T'].sort(function(){return Math.random()-.5}).slice(0,3).join('');st.log.push(['Offer redeemed','-'+RED]);
   q('#rb-msg',root).innerHTML='<b>Offer redeemed.</b> Your team sees this code and checks it: <b style="letter-spacing:.12em">'+esc(code)+'</b>';draw()};
  draw();

@@ -267,3 +267,15 @@ body.kp-touring{padding-bottom:84px}
 @media(max-width:700px){.metrics>:last-child:nth-child(odd),.metrics.two>:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:861px){.two-columns{align-items:stretch}}
 @media(max-width:700px){.table-wrap{background:linear-gradient(to right,var(--card) 30%,rgba(0,0,0,0)) left center/28px 100% no-repeat local,linear-gradient(to left,var(--card) 30%,rgba(0,0,0,0)) right center/28px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(0,168,225,.35),rgba(0,0,0,0)) left center/10px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(0,168,225,.35),rgba(0,0,0,0)) right center/10px 100% no-repeat scroll}}
+
+/* date wheel (rewards sign-up demo): a drum with a click as each item passes the middle */
+.kw-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:12px}.kw-pair[hidden]{display:none}.kw-pair>div[hidden]{display:none}
+.kw-label{font-weight:800;margin:0 0 6px;color:var(--ink)}
+.kw-wrap{position:relative;display:inline-block;padding:0 8px;border-radius:16px;background:var(--bg-2);border:1px solid var(--line);width:100%;max-width:300px}
+.kw-cols{display:flex;gap:2px;justify-content:center}
+.kw-band{position:absolute;left:6px;right:6px;top:88px;height:44px;border-radius:10px;background:rgba(0,168,225,.16);border:1px solid rgba(0,168,225,.55);pointer-events:none}
+.kw-col{height:220px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-ms-overflow-style:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);outline:none;overscroll-behavior:contain}
+.kw-col::-webkit-scrollbar{display:none}.kw-col:focus-visible{box-shadow:0 0 0 2px var(--key-blue);border-radius:10px}
+.kw-pad{height:88px;flex:none}.kw-it{height:44px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-weight:700;color:var(--ink-dim);font-size:17px;white-space:nowrap;user-select:none}.kw-it.on{color:var(--ink);font-weight:900;font-size:18px}
+.kw-social{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px}
+.kw-consent{display:grid;gap:6px;margin-top:12px}

@@ -218,7 +218,7 @@
   .hero-grid{display:grid;grid-template-columns:minmax(0,860px);gap:48px;align-items:start;} /* 2026-11-11 (Shane): the form moved down to the Contact section, so the top is one column */
   @media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
   .hero-video{display:none;}
-  @media (min-width:1000px){#built-start .industry-grid{grid-template-columns:repeat(4,1fr);}}
+  @media (min-width:1000px){#built-start .industry-grid{grid-template-columns:repeat(3,1fr);}}
   @media (max-width:560px){
     #built-start .industry-grid{grid-template-columns:1fr 1fr;gap:10px;}
     #built-start .industry-card{padding:14px 13px;}
@@ -669,6 +669,11 @@
       <p>Big or small, we start from how your business works. Each of these opens a live demo you can try.</p>
     </div>
     <div class="industry-grid">
+      <a class="industry-card" href="key-platform/demos/custom-crm.html">
+        <h3>Custom CRM</h3>
+        <p>Every lead, customer and follow-up in one place, built around how your business works.</p>
+        <span class="arrow">Try the demo &rarr;</span>
+      </a>
       <a class="industry-card" href="key-platform/voice/index.html">
         <h3>Phone &amp; Text Answering</h3>
         <p>An AI receptionist that answers calls and captures leads, so a call or message never goes unanswered.</p>
@@ -688,6 +693,11 @@
         <h3>Rewards Software</h3>
         <p>A rewards program for your customers, with no password for them and a dashboard for you.</p>
         <span class="arrow">See how it works &rarr;</span>
+      </a>
+      <a class="industry-card" href="key-platform/demos/reviews-reputation.html">
+        <h3>Reviews &amp; Reputation</h3>
+        <p>Google and Yelp reviews in one list, with drafted replies in your voice.</p>
+        <span class="arrow">Try the demo &rarr;</span>
       </a>
     </div>
     <p class="built-note reveal" style="margin:20px 0 0;color:var(--ink-dim);font-weight:700;text-align:center">These are just some of the projects we have built from scratch.</p>
@@ -795,6 +805,7 @@
           <label for="au-phone">Phone <span class="req" aria-hidden="true">*</span></label>
           <input id="au-phone" name="phone" type="tel" autocomplete="tel" required>
         </div>
+<div class="field social-row"><label for="au-social">Social media handle <span class="opt">(optional)</span></label><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px"><select id="au-social-kind" name="socialPlatform" aria-label="Which social media"><option value="Instagram">Instagram</option><option value="TikTok">TikTok</option><option value="Facebook">Facebook</option><option value="X (Twitter)">X (Twitter)</option><option value="LinkedIn">LinkedIn</option><option value="YouTube">YouTube</option><option value="Other">Other</option></select><input id="au-social" name="socialHandle" type="text" maxlength="60" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
         <div class="field">
           <label for="au-url">Website address</label>
           <input id="au-url" name="url" type="text" placeholder="yourbusiness.com" autocomplete="url" required>
@@ -1063,16 +1074,17 @@
       <div class="lead-card" id="lead-short" style="max-width:640px;margin-bottom:22px;">
         <form id="shortLeadForm" novalidate>
           <p class="form-note">Four quick things and you are done. Fields marked <span class="req" aria-hidden="true">*</span> are required; the rest can wait for the call.</p>
-          <div class="name-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="field"><label for="s-name-first">First name <span class="req" aria-hidden="true">*</span></label><input id="s-name-first" name="firstName" type="text" autocomplete="given-name" required maxlength="40"></div><div class="field"><label for="s-name-last">Last name <span class="opt">(optional)</span></label><input id="s-name-last" name="lastName" type="text" autocomplete="family-name" maxlength="40"></div></div>
+          <div class="name-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="field"><label for="s-name-first">First name <span class="req" aria-hidden="true">*</span></label><input id="s-name-first" name="firstName" type="text" autocomplete="given-name" required maxlength="40"></div><div class="field"><label for="s-name-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="s-name-last" name="lastName" type="text" autocomplete="family-name" required maxlength="40"></div></div>
 <div class="field"><label for="s-name-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="s-name-business" name="business" type="text" autocomplete="organization" required maxlength="100"></div><!--QUALIFIERS--><div class="field"><label for="s-name-business-does">What does your business do? <span class="opt">(optional)</span></label><input id="s-name-business-does" name="businessDoes" type="text" maxlength="160" placeholder="For example: family dental practice"></div><div class="field"><label for="s-name-business-want">What do you want done? <span class="req" aria-hidden="true">*</span></label><textarea id="s-name-business-want" name="wantDone" rows="3" required maxlength="600" placeholder="The result you are after, in a sentence or two"></textarea></div><div class="field"><label for="s-name-business-when">When do you want to start? <span class="opt">(optional)</span></label><select id="s-name-business-when" name="startWhen"><option value="">Choose one</option><option>As soon as possible</option><option>Within 30 days</option><option>In 1 to 3 months</option><option>More than 3 months from now</option></select></div><!--/QUALIFIERS-->
           <div class="field">
             <label for="s-email">Email <span class="req" aria-hidden="true">*</span></label>
             <input id="s-email" name="email" type="email" autocomplete="email" required>
           </div>
           <div class="field">
-            <label for="s-phone">Phone Number <span class="opt">(optional)</span></label>
-            <input id="s-phone" name="phone" type="tel" autocomplete="tel">
+            <label for="s-phone">Cell phone <span class="req" aria-hidden="true">*</span> (for texts)</label>
+            <input id="s-phone" name="phone" type="tel" autocomplete="tel" required>
           </div>
+<div class="field social-row"><label for="s-social">Social media handle <span class="opt">(optional)</span></label><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px"><select id="s-social-kind" name="socialPlatform" aria-label="Which social media"><option value="Instagram">Instagram</option><option value="TikTok">TikTok</option><option value="Facebook">Facebook</option><option value="X (Twitter)">X (Twitter)</option><option value="LinkedIn">LinkedIn</option><option value="YouTube">YouTube</option><option value="Other">Other</option></select><input id="s-social" name="socialHandle" type="text" maxlength="60" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
           <button class="btn btn-primary" type="submit">Get My Free Review</button>
           <p class="form-status" id="shortLeadStatus" role="status"></p>
         </form>
@@ -1324,6 +1336,7 @@
           data[key] = value;
         }
       });
+      if(!String(data.socialHandle || '').trim()){ delete data.socialHandle; delete data.socialPlatform; }   // the social handle is optional: save nothing when it is empty
 
       var submitBtn = form.querySelector('[type="submit"]');
       submitBtn.disabled = true;
