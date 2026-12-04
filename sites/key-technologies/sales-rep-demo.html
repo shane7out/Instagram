@@ -45,7 +45,7 @@ h1{font-size:28px;line-height:1.1;margin:4px 0 4px}h2{font-size:12.5px;letter-sp
 .run .day{font-size:14px;color:#dfe9f0;font-weight:700;margin:2px 0 0}.run .day b{color:#4cc3f1}
 .run .fine{font-size:11.5px;color:#8fa6b6;margin:10px 0 0;line-height:1.4}
 [hidden]{display:none!important}
-</style></head><body><div id="app">
+</style></head><body data-ktbrand="own"><div id="app">
 <section id="login" class="login">
  <div class="brand"><img src="brand/key-gold.svg" alt="" width="64" height="28"><span class="bw">KEYTECHNOLOGIES<span>.SI</span></span></div>
  <h1>Sales team sign-in</h1><p class="sub">Your leads, your calls, your day, in one place.</p>
@@ -106,7 +106,6 @@ $("runSales").textContent=usd(sales);$("runAvg").textContent=usd(E.acctDay)+" a 
 $("runToday").innerHTML="Today: <b>"+usd(E.salesDay)+"</b> in sales and <b>"+usd(E.acctDay)+"</b> to your account.";
 var big=$("runBig"),reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function go(){big.textContent=usd(acct)}   /* no counting up (Shane, 2026-12-04): the number is simply there */
-big.textContent=usd(acct);return}var t0=performance.now(),D=1600;(function f(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);big.textContent=usd(acct*e);if(p<1)requestAnimationFrame(f)})(t0)}
 big.textContent=usd(acct);
 var home=$("home");if(home&&window.MutationObserver){new MutationObserver(function(){if(!home.hidden){go();}}).observe(home,{attributes:true,attributeFilter:["hidden"]})}
 })();</script>
