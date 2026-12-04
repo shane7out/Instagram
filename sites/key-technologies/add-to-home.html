@@ -33,7 +33,7 @@ h1{font-size:30px;line-height:1.1;margin:6px 0 8px;text-align:center}main>p{text
 </main>
 <script>
 (function(){
-var q=new URLSearchParams(location.search),TO=(q.get("to")||"/").replace(/[^A-Za-z0-9_\-./?=&]/g,"").slice(0,80),NAME=(q.get("n")||"").replace(/[^A-Za-z .'-]/g,"").slice(0,30);
+var q=new URLSearchParams(location.search);if(q.get("rep")==="1"){try{localStorage.setItem("kt_rep","1")}catch(e){}}var TO=(q.get("to")||"/").replace(/[^A-Za-z0-9_\-./?=&]/g,"").slice(0,80),NAME=(q.get("n")||"").replace(/[^A-Za-z .'-]/g,"").slice(0,30);
 var ua=navigator.userAgent||"",dev=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop";
 var inApp=/Instagram|FBAN|FBAV|Line\/|TikTok|Snapchat/.test(ua);
 var deferred=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;draw()});

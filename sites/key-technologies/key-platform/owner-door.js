@@ -13,6 +13,8 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('header a.logo, a.logo');
     if (!a) return;
+    // Sales reps (Shane, 2026-12-04): on a phone that was set up as a rep's (flag kt_rep, set by the rep's own invite / sign-in), ONE tap on the key goes straight to the rep screen. Nobody else has the flag, so for everyone else one tap still just goes to the top.
+    try { if (localStorage.getItem('kt_rep') === '1' && count === 0) { e.preventDefault(); location.href = '/sales-rep-demo.html#in'; return; } } catch (x) {}
     count += 1;
     if (timer) { clearTimeout(timer); timer = null; }
     if (count >= 5) { count = 0; e.preventDefault(); mark(); location.href = STATS; return; }
