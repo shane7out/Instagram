@@ -104,9 +104,17 @@
 <div role="main">
   
   
-  <h1>News</h1>
-    <p class="updated"><b>News brought to you by KeyTechnologies.si.</b> Newest first, updated every day. Short posts written by AI/SI at Key&nbsp;Technologies, with sources.</p>
-  <div id="n-box"><p>Loading...</p></div>
+  <style>
+.mh{margin:6px 0 4px;text-align:center;border-top:4px double #4a5d70;border-bottom:1px solid #2b3a48;padding:16px 0 12px}
+.mh-by{font:800 11.5px/1 Lato,Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#4cc3f1;margin:0 0 10px}
+.mh h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(52px,17vw,84px);line-height:.95;font-weight:700;letter-spacing:-.02em;margin:0;color:#fff}
+.mh-folio{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding-top:9px;border-top:1px solid #2b3a48;font:700 11.5px/1.5 Lato,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9fb4c4}
+.mh-sub{max-width:520px;margin:12px auto 0;font-family:Georgia,serif;font-style:italic;font-size:16px;line-height:1.45;color:#b8c8d6}
+.n-sec{font:800 12px/1 Lato,Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#9fb4c4;margin:26px 0 0;padding-bottom:10px;border-bottom:1px solid #4a5d70;display:flex;justify-content:space-between}
+.n-more{text-align:center;margin:22px 0 6px}
+</style>
+<div class="mh"><p class="mh-by">Brought to you by KeyTechnologies.si</p><h1>The News</h1><p class="mh-sub">Short, plain-English stories on AI, security and the technology behind your business. Written by AI/SI at Key&nbsp;Technologies, with sources.</p><div class="mh-folio"><span id="mhDate"></span><span>Newest first &middot; Updated every day</span></div></div>
+<div id="n-box"><p>Loading...</p></div>
   <noscript><p>This page needs JavaScript to show the latest items. You can also read our <a href="guides/index.html">guides</a>.</p></noscript>
   <div class="note"><strong>Honest caveat:</strong> these are plain-language pieces, not legal, financial or security advice, and they promise no results.</div>
 </div>
@@ -131,7 +139,7 @@
     var db=res[0]||{}, ids=(Array.isArray(res[1])?res[1]:[]).filter(function(k){return /^[a-z0-9-]{3,70}$/.test(k)});
     var dbItems=[];Object.keys(db).forEach(function(k){var d=db[k];if(d&&typeof d==='object'){d.id=k;dbItems.push(d)}});
     if(want){var p=dbItems.filter(function(x){return x.id===want})[0];return (p?Promise.resolve(p):load(want)).then(function(it){box.textContent='';if(it&&(p||ids.indexOf(want)>-1)){window.KTContent.render(it,box);var back=document.createElement('p');var a=document.createElement('a');a.href='news.html';a.textContent='All news';back.appendChild(a);box.appendChild(back);document.title=it.title+' | KeyTechnologies.si'}else{box.textContent='That item is not here.'}})}
-    var pos=0;box.textContent='';
+    var pos=0,lead=false;box.textContent='';
     var more=document.createElement('p');more.style.textAlign='center';var btn=document.createElement('button');btn.type='button';btn.className='btn btn-ghost';btn.textContent='Show older news';more.appendChild(btn);
     function next(){var batch=ids.slice(pos,pos+PAGE);pos+=PAGE;btn.disabled=true;
       return Promise.all(batch.map(load)).then(function(items){
@@ -139,13 +147,15 @@
         items.sort(function(a,b){return (b.at||0)-(a.at||0)});
         if(!items.length&&pos<=PAGE){box.textContent='Nothing here yet. The first items are coming soon.';return}
         if(more.parentNode)box.removeChild(more);
-        items.forEach(function(it){var d=document.createElement('div');d.style.marginBottom='18px';window.KTContent.render(it,d);box.appendChild(d)});
+        items.forEach(function(it){
+          if(!lead){lead=true;var d0=document.createElement('div');window.KTContent.render(it,d0,{href:'news.html?id='+it.id});box.appendChild(d0);var sec=document.createElement('div');sec.className='n-sec';sec.textContent='More stories';box.appendChild(sec);return}
+          var d=document.createElement('div');window.KTContent.render(it,d,{mode:'teaser',href:'news.html?id='+it.id});box.appendChild(d)});
         if(pos<ids.length){btn.disabled=false;box.appendChild(more)}
       })}
     btn.addEventListener('click',next);next();
   });
 })();
-</script><script src="key-platform/home-pop.js" defer></script><script src="key-platform/pv.js" defer></script><script src="key-platform/kp-sound.js" defer></script>
+</script><script src="key-platform/pv.js" defer></script><script src="key-platform/kp-sound.js" defer></script>
 <footer>
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="KeyTechnologies.si — home">
@@ -185,6 +195,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")c()});
 var y=document.getElementById("kpYear");if(y)y.textContent=new Date().getFullYear();
 try{if(localStorage.getItem("lvr_wallet_token")){var a=document.getElementById("mmAccount");if(a){a.href=a.href.replace("rewards.html","my-account.html");a.querySelector("span").textContent="My Account";a.querySelector("small").textContent="Logged in"}var f=document.getElementById("footAccount");if(f){f.href=f.href.replace("rewards.html","my-account.html");f.textContent="My Account"}}}catch(e){}
 })();function toast(t){var e=document.getElementById("toast");if(!e)return;e.textContent=t;e.className="";clearTimeout(window.__t);window.__t=setTimeout(function(){e.textContent=""},3500)}</script>
+<script>(function(){var e=document.getElementById('mhDate');if(e)e.textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'America/Los_Angeles'})+' \u00b7 Las Vegas'})();</script>
 <script src="key-platform/kp-sound.js" defer></script><script src="key-platform/kp-tour.js"></script>
 <!--KTCTA--><script src="/cta-bar.js" defer></script><!--/KTCTA-->
 <script src="key-platform/pv.js" defer></script>
