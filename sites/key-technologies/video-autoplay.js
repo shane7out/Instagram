@@ -17,7 +17,7 @@
   function shareData() {
     var c = document.querySelector('link[rel="canonical"]');
     var el = shareSrc;
-    return { title: (el && el.getAttribute('data-share-title')) || document.title, text: (el && el.getAttribute('data-share-text')) || '', url: (c && c.href) || (location.origin + location.pathname) };
+    return { title: (el && el.getAttribute('data-share-title')) || document.title, text: (el && el.getAttribute('data-share-text')) || '', url: (el && el.getAttribute('data-share-url')) || (c && c.href) || (location.origin + location.pathname) };
   }
   function toast(msg) {
     var t = document.createElement('div'); t.setAttribute('role', 'status'); t.setAttribute('data-nogesture', '1'); t.textContent = msg;
