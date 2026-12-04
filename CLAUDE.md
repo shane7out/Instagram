@@ -88,3 +88,8 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 ## Standing rule: videos keep playing when you scroll (decided 2026-12-04)
 - Shane: "when I'm scrolling and listening I want to scroll all the way to the end with him still talking ... when I'm scrolling I want them to continue playing; a tap pauses it, or turn the volume down." No video may pause because it scrolled out of view (video-autoplay.js no longer does). Silent looping animations (data-anim) may still pause off-screen to save the battery.
+
+## Standing rule: the class price is allowed on the site; services still have no prices (decided 2026-12-04)
+- Shane gave the price of the FIRST CLASS himself: $29.95, with a certificate of completion and levels (one level per class passed: pass 15 classes, you are Level 15; always more classes). That one price may be shown on certification.html and education.html. Every other price (services, software, setup) stays OFF the public site.
+  Do NOT write "a $200 value" or any "was/now" or "worth" figure unless Shane says what it is based on (a made-up reference price is a deceptive price claim). Until a payment processor exists (a new outside host needs Shane's OK) the button is "Reserve my spot", with no payment taken.
+  Never remove the "example / made-up" label from sample income numbers or sample certificates, and never put sample income figures next to an enroll button.

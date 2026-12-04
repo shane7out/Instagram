@@ -24,7 +24,7 @@
   '.kc-seal{flex:none;width:12cqw;height:12cqw;position:relative}' +
   '.kc-foot{font:700 1.2cqw/1.4 Lato,Arial,sans-serif;color:#46657a;letter-spacing:.03em}' +
   '.kc-qr{flex:none;width:8.6cqw;height:8.6cqw;background:#fff;padding:.5cqw;border:.12cqw solid #46657a}.kc-qr svg,.kc-qr img{width:100%;height:100%;display:block}.kc-sp{flex:none;width:8.6cqw}' +
-  '.kc-mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:900 15cqw/1 Lato,Arial,sans-serif;letter-spacing:.08em;color:rgba(190,60,60,.13);transform:rotate(-24deg)}' +
+  '.kc-ex{position:absolute;left:5.2cqw;top:5.2cqw;font:900 1.2cqw/1 Lato,Arial,sans-serif;letter-spacing:.18em;color:#7a8b97;border:.14cqw solid #9fb0bb;border-radius:.6cqw;padding:.6cqw .9cqw}' +
   '@media print{@page{size:landscape;margin:8mm}.kc{box-shadow:none;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
   var A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   function pick(n) { var s = '', a = new Uint32Array(n); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 4e9; }); for (var i = 0; i < n; i++) s += A[a[i] % A.length]; return s; }
@@ -44,10 +44,10 @@
       '<div class="kc-in"><div><div class="kc-brand"><img src="/brand/key-gold.svg" alt=""><div>KEYTECHNOLOGIES<span>.SI</span></div></div><div class="kc-edu">KEY TECHNOLOGIES EDUCATION</div></div>' +
       '<div><div class="kc-title">Certificate of Completion</div><div class="kc-rule"></div><div class="kc-sm">This certifies that</div></div>' +
       '<div class="kc-name">' + esc(o.name || 'Your Name') + '</div>' +
-      '<div><div class="kc-sm">has completed the course and passed the assessment</div><div class="kc-course" style="margin-top:.8cqw">' + esc(o.course || '') + '</div></div>' +
+      '<div><div class="kc-sm">has completed the course and passed the assessment</div><div class="kc-course" style="margin-top:.8cqw">' + esc(o.course || '') + (o.level ? ' &middot; LEVEL ' + esc(o.level) : '') + '</div></div>' +
       '<div class="kc-row"><div class="kc-sp"></div><div class="kc-col l">Date<b>' + esc(o.date || '') + '</b></div><div class="kc-seal">' + seal() + '</div><div class="kc-col r">Certificate code<b>' + esc(o.code || '') + '</b></div><div class="kc-qr" aria-hidden="true">' + qr(url) + '</div></div>' +
       '<div class="kc-foot">Check this certificate at keytechnologies.si/verify with the code or the QR code</div></div>' +
-      (o.sample ? '<div class="kc-mark" aria-hidden="true">SAMPLE</div>' : '') + '</div></div>';
+      (o.sample ? '<div class="kc-ex">EXAMPLE</div>' : '') + '</div></div>';
   }
   window.KTCert = { render: render, code: code };
 })();

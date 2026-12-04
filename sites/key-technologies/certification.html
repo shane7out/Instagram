@@ -92,12 +92,21 @@
 .ct-cert h3{font-size:1.9em;margin:10px 0 4px}
 .ct-cert .nm{font-size:1.7em;font-weight:900;margin:14px 0}
 .ct-cert .pr{display:inline-block;margin-top:12px;padding:6px 14px;border:2px dashed #b8c7d4;border-radius:10px;color:#b8c7d4;font-weight:800;font-size:.85em}
+.ct-cta{margin:26px 0 0;border:1.5px solid #4cc3f1;border-radius:16px;padding:20px 18px;background:radial-gradient(500px 240px at 50% 0%,rgba(0,168,225,.22),transparent 70%),#0b141b;text-align:center;box-shadow:0 0 0 4px rgba(0,168,225,.07)}
+.ct-cta .ct-k{font-weight:900;letter-spacing:.2em;font-size:.85em;color:#4cc3f1}.ct-cta .ct-p{font-size:3.2rem;font-weight:900;line-height:1.1;margin:6px 0}.ct-cta .ct-s{margin:0 auto 10px;max-width:520px}
+.ct-cta ul{list-style:none;margin:10px auto 16px;padding:0;display:grid;gap:6px;max-width:420px;text-align:left}.ct-cta li:before{content:"\2713";color:#4cc3f1;font-weight:900;margin-right:8px}
+.ct-cta .ct-f{font-size:.85em;color:var(--ink-dim);margin:12px auto 0;max-width:460px}
+.ct-lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0 0}.ct-lv div{border:1px solid var(--line,#2b3a48);border-radius:12px;background:rgba(0,168,225,.06);padding:12px 8px;text-align:center}.ct-lv b{display:block;font-size:2rem;font-weight:900;color:#4cc3f1;line-height:1.1}.ct-lv span{display:block;font-size:.85em;color:var(--ink-dim);margin-top:4px}
 @media print{header,footer,.kp-switch,.ct-hide,#mobileMenu,.cta-bar{display:none!important}.ct-cert{break-inside:avoid}}
 </style>
 <div class="ct-steps"><div><b>1. Learn</b>Short video lessons that show you how to use AI/SI tools, about 15 minutes a day.</div><div><b>2. Take the test</b>A short test on what the course covered. You can try again.</div><div><b>3. Get certified</b>Pass, and you get a certificate of completion with your name and a number.</div></div>
 <div class="sectionhead" style="margin-top:30px"><div><span class="eyebrow">What you get</span><h2>A certificate you can show, and anyone can check</h2></div></div>
 <ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:6px"><li><b>A certificate with your name</b> on it, with the course, the date, a seal and a one-of-a-kind code.</li><li><b>A code anyone can check.</b> An employer, a client or a friend types your code (or scans the QR code) on <a href="verify.html">our check page</a> and sees that it is real: your name, the course and the date.</li><li><b>Print it, save it, share it.</b> Put it on your wall, in your inbox, or on your profile.</li><li><b>Built to grow.</b> Take one course, then the next. Each one you pass gets its own certificate.</li></ul>
-<p class="small muted" style="margin-top:8px">The sample below shows the look. It carries a SAMPLE mark, because real certificates are issued only after you sign in and pass the real test, which opens soon.</p>
+<p class="small muted" style="margin-top:8px">The example below shows the look. It is an example with a made-up name, because real certificates are issued only after you sign in and pass the real test, which opens soon.</p>
+<div class="ct-cta" id="enroll"><div class="ct-k">THE FIRST CLASS</div><div class="ct-p">$29.95</div><p class="ct-s">Join our first class and finish with a certificate of completion, a code anyone can check, and your Level 1.</p><ul><li>Short video lessons, about 15 minutes a day</li><li>The test, with free retakes</li><li>Your certificate, with its code and QR</li><li>Your next class waiting: pass one, move to the next</li></ul><a class="btn btn-primary" href="#join-cert">Reserve my spot</a><p class="ct-f">Enrollment opens soon. Reserving a spot takes no payment on this page. We will contact you to finish enrolling.</p></div>
+<div class="sectionhead" style="margin-top:30px"><div><span class="eyebrow">Levels</span><h2>Every class you pass is a level</h2></div></div>
+<p>Pass your first class and you are <b>Level 1</b>. Pass the next and you are Level 2. Finish 15 classes and you are <b>Level 15</b>. There is always another class, and we keep adding more, so there is always a next level.</p>
+<div class="ct-lv" aria-label="Level examples"><div><b>1</b><span>First class</span></div><div><b>2</b><span>Next class</span></div><div><b>5</b><span>Five classes</span></div><div><b>15</b><span>Fifteen classes</span></div><div><b>&infin;</b><span>New classes keep coming</span></div></div>
 <div class="sectionhead" id="test" style="margin-top:30px"><div><span class="eyebrow">Practice test</span><h2>Try a sample test</h2></div></div>
 <p>Try the practice test on the basics from Lesson 1: 8 questions, and 6 right passes. If you pass, you see a sample certificate with your name. Your result is not saved.</p>
 <form id="ctForm" novalidate></form>
@@ -143,7 +152,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var right=0,blank=0;
  if(right>=6){st.textContent="You got "+right+" of 8. That passes the practice test.";w.hidden=false;draw();w.scrollIntoView({behavior:"smooth",block:"center"})}
  else{st.textContent="You got "+right+" of 8. 6 passes. Read the short notes under the questions and try again.";w.hidden=true}
 });
-function draw(){var n=document.getElementById("ct-name").value.trim()||"Your Name";KTCert.render(document.getElementById("ctCert"),{name:n,course:"AI Tools Basics",date:new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),code:"KT-SAMP-0001",sample:true})}
+function draw(){var n=document.getElementById("ct-name").value.trim()||"Your Name";KTCert.render(document.getElementById("ctCert"),{name:n,course:"AI Tools Basics",date:new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),code:"KT-SAMP-0001",level:1,sample:true})}
 document.getElementById("ct-name").addEventListener("input",draw);
 document.getElementById("ctPrint").addEventListener("click",function(){draw();window.print()});
 var g=document.getElementById("gmForm"),gs=document.getElementById("gmStatus");
