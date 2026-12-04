@@ -3,7 +3,7 @@
 Voice engine: Kokoro-82M (open source, Apache-2.0) through the PyPI package kokoro-onnx, run OFFLINE here; nothing in this script touches the website or an outside service.
 Setup (once, outside the repo): a venv with `pip install kokoro-onnx soundfile`, plus the model file model.onnx and the voice files from the HuggingFace repo onnx-community/Kokoro-82M-v1.0-ONNX
 (voices/<name>.bin) in a models/ folder; the voices are packed into models/voices.npz by this script.
-Usage:  python narrate_video.py <video_in.mp4> <video_out.mp4> [voice=af_heart] [workdir=.] [--pitch=1.05] [--speedup=1.06] [--fill=0.7] [--lines=file.json] [--only=1,2] [--mix-only]
+Usage:  python narrate_video.py <video_in.mp4> <video_out.mp4> [voice=af_heart] [workdir=.] [--pitch=1.05] [--speedup=1.06] [--fill=0.7] [--lines=file.json] [--only=1,2] [--sfx=clicks.wav] [--mix-only]
   voice may be a blend, e.g. "af_heart:0.6+af_bella:0.4" (brighter, more upbeat); --pitch lifts the voice by that factor without changing its speed (ffmpeg rubberband);
   --fill=0.7 makes each line last until 0.7 s before the next line starts (continuous talking, no long silences): the speaking speed of each line is adjusted by up to about 10% to land there; a line that cannot reach it is reported so its text can be edited.
   --speedup plays the WHOLE video (picture and sound together) that much faster: picture retimed losslessly with -itsscale (no re-encode), sound with atempo.
@@ -13,7 +13,7 @@ To upgrade the voice later (paid service or a recording), replace the per-line W
 import sys, json, os, subprocess, numpy as np, soundfile as sf, pathlib
 args = [a for a in sys.argv[1:] if not a.startswith('--')]; MIXONLY = '--mix-only' in sys.argv
 opt = {x.split('=')[0]: x.split('=')[1] for x in sys.argv[1:] if x.startswith('--') and '=' in x}
-PITCH = float(opt.get('--pitch', 1.0)); SPEEDUP = float(opt.get('--speedup', 1.0)); FILL = float(opt.get('--fill', 0))
+SFX = opt.get('--sfx'); PITCH = float(opt.get('--pitch', 1.0)); SPEEDUP = float(opt.get('--speedup', 1.0)); FILL = float(opt.get('--fill', 0))
 vin, vout = args[0], args[1]; voice = args[2] if len(args) > 2 else 'af_heart'; work = pathlib.Path(args[3] if len(args) > 3 else '.')
 lines = json.load(open(opt['--lines'] if '--lines' in opt else pathlib.Path(__file__).with_name('guest-experience-narration-lines.json')))   # --lines=path: another video's lines file (e.g. guest-security-narration-lines.json)
 SR = 24000; (work / 'lines').mkdir(exist_ok=True)
@@ -63,7 +63,8 @@ for i, (t, txt) in enumerate(lines):
 sf.write(work / 'narration_raw.wav', mix, SR)
 subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(work / 'narration_raw.wav'), '-af', 'highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=9', '-ar', '44100', str(work / 'narration.wav')])
 # room tone: a very faint pink-noise bed (about -60 dBFS, inaudible on a phone) so the track is never digital silence; some phones treat long total silence in a video's audio oddly
-subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(work / 'narration.wav'), '-f', 'lavfi', '-i', 'anoisesrc=color=pink:amplitude=0.001:sample_rate=44100:duration=%f' % dur,
-                       '-filter_complex', '[0:a][1:a]amix=inputs=2:duration=first:normalize=0[a]', '-map', '[a]', str(work / 'narration_tone.wav')])
+# --sfx=file.wav (optional): sound effects on the same timeline (44100 Hz, mono), e.g. the clicks of the date wheels in the rewards video; mixed under the voice
+subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', str(work / 'narration.wav'), '-f', 'lavfi', '-i', 'anoisesrc=color=pink:amplitude=0.001:sample_rate=44100:duration=%f' % dur] + (['-i', SFX] if SFX else []) +
+                      ['-filter_complex', ('[0:a][1:a][2:a]amix=inputs=3:duration=first:normalize=0[a]' if SFX else '[0:a][1:a]amix=inputs=2:duration=first:normalize=0[a]'), '-map', '[a]', str(work / 'narration_tone.wav')])
 subprocess.check_call(['ffmpeg', '-v', 'error', '-y'] + (['-itsscale', '%.10f' % (1 / SPEEDUP)] if SPEEDUP != 1.0 else []) + ['-i', vin, '-i', str(work / 'narration_tone.wav'), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy'] + (['-af', 'atempo=%f' % SPEEDUP] if SPEEDUP != 1.0 else []) + ['-c:a', 'aac', '-b:a', '96k', '-ac', '1', '-shortest', '-movflags', '+faststart', vout])
 print('wrote', vout)
