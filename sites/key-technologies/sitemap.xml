@@ -70,9 +70,9 @@
     <video:video>
       <video:thumbnail_loc>https://keytechnologies.si/video/education-lesson-1-poster.jpg</video:thumbnail_loc>
       <video:title>Full Claude Course: from basics to power user</video:title>
-      <video:description>A 15-second preview of a course on Claude, made for about 15 minutes a day: basics, prompting, artifacts, skills, workflows, connectors, automation and Claude Code. The images are AI-generated.</video:description>
-      <video:content_loc>https://keytechnologies.si/video/education-lesson-1-claude-course.mp4</video:content_loc>
-      <video:duration>15</video:duration>
+      <video:description>A short preview of a course on Claude, made for about 15 minutes a day: basics, prompting, artifacts, skills, workflows, connectors, automation and Claude Code. The images are AI-generated.</video:description>
+      <video:content_loc>https://keytechnologies.si/video/education-lesson-1-claude-course-v2.mp4</video:content_loc>
+      <video:duration>17</video:duration>
     </video:video>
   </url>
   <url>

@@ -142,7 +142,7 @@
     v.addEventListener('pause', function () { b.hidden = true; });
     v.addEventListener('ended', function () { b.hidden = true; });
     // Shane, 2026-12-04: never a black screen. When a video ends, step back a hair so its last picture stays on screen (paused) instead of a black frame.
-    v.addEventListener('ended', function () { try { if (v.duration && isFinite(v.duration)) v.currentTime = Math.max(0, v.duration - 0.12); } catch (e) {} });
+    v.addEventListener('ended', function () { userPaused = true; try { if (v.duration && isFinite(v.duration)) v.currentTime = Math.max(0, v.duration - 0.12); } catch (e) {} });   // userPaused: so the stall watchdog does not restart it (that looped 4 times at the end)
     v.addEventListener('volumechange', function () { if (!v.muted) b.hidden = true; });
     // first touch, click or key anywhere: sound on (only for a video the page started muted on its own)
     var tx = 0, ty = 0, moved = false;
