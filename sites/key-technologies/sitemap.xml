@@ -69,8 +69,8 @@
     <priority>0.7</priority>
     <video:video>
       <video:thumbnail_loc>https://keytechnologies.si/video/education-lesson-1-poster.jpg</video:thumbnail_loc>
-      <video:title>Full Claude Course: from basics to power user (by Jobescape)</video:title>
-      <video:description>A 15-second overview of a course on Claude: basics, prompting, artifacts, skills, workflows, connectors, automation and Claude Code. By Jobescape; the video says its images are AI-generated.</video:description>
+      <video:title>Full Claude Course: from basics to power user</video:title>
+      <video:description>A 15-second overview of a course on Claude: basics, prompting, artifacts, skills, workflows, connectors, automation and Claude Code. The images are AI-generated.</video:description>
       <video:content_loc>https://keytechnologies.si/video/education-lesson-1-claude-course.mp4</video:content_loc>
       <video:duration>15</video:duration>
     </video:video>
