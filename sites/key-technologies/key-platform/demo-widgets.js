@@ -890,7 +890,7 @@ T.rewardsbiz=function(root){
   var h=q('#rb-sh',root).value.trim();if(h)parts.push(q('#rb-sk',root).value+' '+h);
   var msg='Welcome, '+esc(f)+' '+esc(l)+'!'+(parts.length?' Saved: '+esc(parts.join(', '))+'.':'')+' ';
   msg+=(q('#rb-ct',root).checked||q('#rb-ce',root).checked)?'Messages only go where you said yes.':'No messages will be sent unless you say yes.';
-  m.innerHTML='<b>'+msg+'</b>';if(!st.joined){st.joined=true;st.members+=1;st.log.push(['New member: '+f+' '+l,'+1']);kwClick(true)}names();draw()};
+  m.innerHTML='<b>'+msg+'</b><div style="margin-top:8px"><a href="add-to-home.html?n='+encodeURIComponent(f)+'" style="font-weight:800">Save it to your phone (a quick guided walkthrough)</a></div>';if(!st.joined){st.joined=true;st.members+=1;st.log.push(['New member: '+f+' '+l,'+1']);kwClick(true)}names();draw()};
  function draw(){q('#rb-bal',root).textContent=st.bal;q('#rb-m',root).textContent=st.members;q('#rb-i',root).textContent=st.issued;q('#rb-r',root).textContent=st.out;q('#rb-o',root).textContent=st.issued-st.out;q('#rb-redeem',root).disabled=st.bal<RED;
   q('#rb-log',root).innerHTML=st.log.length?st.log.slice(-5).reverse().map(function(l){return '<div class="rowstat"><span>'+esc(l[0])+'</span><span>'+esc(l[1])+'</span></div>'}).join(''):'Nothing yet.'}
  function rule(){var sp=q('#rb-rule',root).value==='spend';q('#rb-spendbox',root).style.display=sp?'block':'none';q('#rb-earn',root).innerHTML=(sp?'<span class="rb-who">'+esc(q('#rb-fn',root).value.trim()||'Mary')+'</span> takes a photo of the receipt':'<span class="rb-who">'+esc(q('#rb-fn',root).value.trim()||'Mary')+'</span> checks in for a visit')}
