@@ -93,3 +93,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - Shane gave the price of the FIRST CLASS himself: $29.95, with a certificate of completion and levels (one level per class passed: pass 15 classes, you are Level 15; always more classes). That one price may be shown on certification.html and education.html. Every other price (services, software, setup) stays OFF the public site.
   Do NOT write "a $200 value" or any "was/now" or "worth" figure unless Shane says what it is based on (a made-up reference price is a deceptive price claim). Until a payment processor exists (a new outside host needs Shane's OK) the button is "Reserve my spot", with no payment taken.
   Never remove the "example / made-up" label from sample income numbers or sample certificates, and never put sample income figures next to an enroll button.
+
+## Standing rule: short replies that fit Shane's phone screen (decided 2026-12-04)
+- Shane reads on his phone: "Always give me stuff like this to fit my screen. Don't give it to me so large I can't see it." Keep every reply short: a few lines, plain words, at most 3 to 5 bullets, no long tables or walls of text. Put detail in the notes files, not in chat. Ask at most one question.
