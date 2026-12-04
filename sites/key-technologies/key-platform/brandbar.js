@@ -3,7 +3,7 @@
    get this self-contained bar: sticky at the top, solid navy, a 2 px blue rule, the gold key + wordmark, a Home button and a Menu button.
    A page that draws its own brand at the top (the sales rep screen, the invite page, other brands' demos, share-card pictures) opts out with <body data-ktbrand="own">. */
 (function () {
-  if (window.top !== window.self || document.querySelector('header #burgerBtn') || (document.body && document.body.getAttribute('data-ktbrand') === 'own')) return;
+  if (window.top !== window.self || document.querySelector('header #burgerBtn, header .nav-row, header .logo') || (document.body && document.body.getAttribute('data-ktbrand') === 'own')) return;
   var css = '#ktbb{position:sticky;top:0;z-index:2147482000;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 16px;background:#0a1824;border-bottom:2px solid #00a8e1;box-shadow:0 4px 22px rgba(0,168,225,.30);font-family:Lato,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;box-sizing:border-box;width:100%;margin:0}' +
     '#ktbb a.b{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:16px;letter-spacing:.03em;white-space:nowrap}#ktbb a.b img{height:18px;width:auto;display:block}#ktbb a.b span{color:#22c0f7}' +
     '#ktbb .r{display:flex;gap:8px}#ktbb .r a,#ktbb .r button{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1.5px solid #4cc3f1;border-radius:10px;background:#0f2a3d;color:#fff;cursor:pointer;padding:0;font:inherit}#ktbb svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +

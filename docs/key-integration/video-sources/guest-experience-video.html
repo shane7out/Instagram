@@ -112,11 +112,11 @@ scene('s4',9,topbar('How it starts','One scan at the table.')+
 
 /* NEW N: no username or password */
 scene('sN',7,'<div class="top"><div class="pill a" data-a="0.2,0.5,fade">Nothing to remember</div><div class="h a" data-a="0.45,0.7,up">No username.<br><span class="b">No password.</span></div></div>'+
- '<div class="vis"><div class="card a rel" data-a="1.0,.7,pop" style="width:600px;padding:26px 30px"><div class="fld" style="margin:0 0 14px"><small>Username</small><span style="color:#4d6678">guest_4821</span></div><div class="fld" style="margin:0"><small>Password</small><span style="color:#4d6678">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div>'+
- '<div id="nx" style="position:absolute;left:-14px;right:-14px;top:50%;height:9px;margin-top:-4px;background:#f9d75c;border-radius:5px;transform:rotate(-7deg) scaleX(0);transform-origin:left;box-shadow:0 0 24px rgba(249,215,92,.7)"></div></div>'+
+ '<div class="vis"><div class="card a rel" data-a="1.0,.7,pop" style="width:600px;padding:26px 30px"><div class="fld rel" style="margin:0 0 14px"><small>Username</small><span style="color:#4d6678">guest_4821</span><i class="nx" style="position:absolute;left:16px;right:16px;top:65%;height:8px;margin-top:-4px;background:#f9d75c;border-radius:4px;transform:scaleX(0);transform-origin:left;box-shadow:0 0 22px rgba(249,215,92,.7)"></i></div><div class="fld rel" style="margin:0"><small>Password</small><span style="color:#4d6678">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span><i class="nx" style="position:absolute;left:16px;right:16px;top:65%;height:8px;margin-top:-4px;background:#f9d75c;border-radius:4px;transform:scaleX(0);transform-origin:left;box-shadow:0 0 22px rgba(249,215,92,.7)"></i></div>'+
+ '</div>'+
  '<div class="a" data-a="3.4,.7,pop" style="width:320px;height:320px;background:#fff;border-radius:28px;padding:20px;box-shadow:0 0 60px rgba(0,168,225,.55)">'+qrSvg()+'</div>'+
  '<div class="a" data-a="4.8,.6,up" style="font-size:46px;font-weight:900;text-align:center">Just <span class="b">scan.</span> That&rsquo;s it.</div></div>'+cap('Nothing to create. Nothing to remember. Nothing to forget.',2.4),
- function(l,el){var n=el.querySelector('#nx');var p=Math.max(0,Math.min(1,(l-2.2)/.6));n.style.transform='rotate(-7deg) scaleX('+p+')'});
+ function(l,el){[].forEach.call(el.querySelectorAll('.nx'),function(n,i){var p=Math.max(0,Math.min(1,(l-2.0-i*.55)/.5));n.style.transform='scaleX('+p+')'})});
 
 /* S5 welcome offer */
 scene('s5',9,topbar('Step 1','A welcome offer, before they order.')+
