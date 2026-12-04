@@ -82,6 +82,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://keytechnologies.si/hiring.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://keytechnologies.si/mindset.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://keytechnologies.si/certification.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>

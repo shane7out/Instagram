@@ -81,6 +81,7 @@ body{min-height:100vh}
 .text-link:hover,.textbtn:hover{text-decoration:underline}
 .full-button,.full{width:100%;margin-top:10px}
 .small{font-size:13.5px;padding:9px 14px;min-height:40px}
+p.small,div.small,span.small{padding:0;min-height:0;font-size:14px;line-height:1.5}
 button:focus-visible,.nav:focus-visible{outline:2px solid var(--key-light);outline-offset:2px}
 button[disabled]{opacity:.5;cursor:not-allowed}
 
