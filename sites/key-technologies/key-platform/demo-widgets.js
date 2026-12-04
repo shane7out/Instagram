@@ -874,6 +874,7 @@ T.rewardsbiz=function(root){
  '<div class="action-row" style="margin-top:12px"><button class="primary" id="rb-join" type="button">Join</button></div><div id="rb-jmsg" class="muted" style="margin-top:10px" aria-live="polite"></div></div>'+
  '<div class="two-columns"><div class="panel"><h3>Your customer</h3><p class="muted"><span class="rb-who">Mary</span> has a rewards wallet. No app, no password: just <span class="rb-who">Mary</span>\'s own link.</p>'+
  '<div class="metric" style="margin:10px 0"><label><span class="rb-who">Mary</span>\'s rewards</label><strong id="rb-bal">0</strong></div>'+
+ '<label for="rb-appr">Receipt approval</label><select id="rb-appr"><option value="auto">Automatic (recommended): nothing for you to do</option><option value="manual">I check each receipt myself</option></select>'+
  '<label for="rb-rule">Your rule for earning</label><select id="rb-rule"><option value="spend">1 reward for every $1 spent, from a photo of the receipt</option><option value="visit">10 rewards for each visit</option></select>'+
  '<div id="rb-spendbox"><label for="rb-spend">Total on the receipt in the photo: <b>$<span id="rb-sv">40</span></b></label><input id="rb-spend" type="range" min="10" max="100" step="5" value="40"></div>'+
  '<div class="action-row"><button class="primary" id="rb-earn" type="button"><span class="rb-who">Mary</span> takes a photo of the receipt</button><button class="outline" id="rb-redeem" type="button"><span class="rb-who">Mary</span> redeems an offer ('+RED+')</button></div>'+
@@ -895,8 +896,11 @@ T.rewardsbiz=function(root){
  function rule(){var sp=q('#rb-rule',root).value==='spend';q('#rb-spendbox',root).style.display=sp?'block':'none';q('#rb-earn',root).innerHTML=(sp?'<span class="rb-who">'+esc(q('#rb-fn',root).value.trim()||'Mary')+'</span> takes a photo of the receipt':'<span class="rb-who">'+esc(q('#rb-fn',root).value.trim()||'Mary')+'</span> checks in for a visit')}
  q('#rb-rule',root).onchange=rule;rule();
  q('#rb-spend',root).oninput=function(){q('#rb-sv',root).textContent=this.value};
- q('#rb-earn',root).onclick=function(){var who=q('#rb-fn',root).value.trim()||'Mary',spend=q('#rb-rule',root).value==='spend',n=spend?+q('#rb-spend',root).value:10;st.bal+=n;st.issued+=n;st.log.push([spend?'Receipt verified':'Visit checked in','+'+n]);
-  q('#rb-msg',root).innerHTML='<b>'+esc(who)+' earned '+n+' rewards.</b> '+(spend?esc(who)+' took a photo of the receipt. The total, $'+n+', was read from the photo, and the rewards were added once the receipt was checked.':'The visit was checked in, then the rewards were added.');draw()};
+ function grant(who,spend,n){st.bal+=n;st.issued+=n;st.log.push([spend?'Receipt approved':'Visit checked in','+'+n]);
+  q('#rb-msg',root).innerHTML='<b>'+esc(who)+' earned '+n+' rewards.</b> '+(spend?esc(who)+' took a photo of the receipt. The total, $'+n+', was read from the photo, and the rewards were added'+(q('#rb-appr',root).value==='auto'?' automatically.':' after you checked it.'):'The visit was checked in, then the rewards were added.');draw()}
+ q('#rb-earn',root).onclick=function(){var who=q('#rb-fn',root).value.trim()||'Mary',spend=q('#rb-rule',root).value==='spend',n=spend?+q('#rb-spend',root).value:10;
+  if(spend&&q('#rb-appr',root).value==='manual'){q('#rb-msg',root).innerHTML='<b>Receipt waiting for you.</b> The total read from the photo is $'+n+'. Check it, then approve. <div class="action-row" style="margin-top:8px"><button class="primary" id="rb-ok" type="button">Approve receipt</button></div>';q('#rb-ok',root).onclick=function(){grant(who,true,n)};return}
+  grant(who,spend,n)};
  q('#rb-redeem',root).onclick=function(){if(st.bal<RED)return;st.bal-=RED;st.out+=RED;var code=['K7','4M','92','QX','R8','3T'].sort(function(){return Math.random()-.5}).slice(0,3).join('');st.log.push(['Offer redeemed','-'+RED]);
   q('#rb-msg',root).innerHTML='<b>Offer redeemed.</b> Your team sees this code and checks it: <b style="letter-spacing:.12em">'+esc(code)+'</b>';draw()};
  draw();
