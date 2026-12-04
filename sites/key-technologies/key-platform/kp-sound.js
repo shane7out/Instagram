@@ -1,4 +1,4 @@
-/* KEY Platform: a soft "tap" when you press a demo, with an on/off switch that is remembered in this browser.
+/* KEY Platform: a soft "tap" when you press a demo (the on/off switch was removed 2026-12-04).
    Sound is made in the browser (no audio files). It only plays after a tap or click. */
 (function(){
 'use strict';
@@ -42,5 +42,6 @@ function addToggle(){
  b.addEventListener('click',function(e){e.stopPropagation();on=!on;try{localStorage.setItem('kpSound',on?'on':'off')}catch(x){}paint();if(on)tick()});
  paint();row.appendChild(b);
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addToggle);else addToggle();
+/* Shane, 2026-12-04: no on/off button on the pages ("we don't need that"). Videos have their own player controls; the soft tap sound stays on. */
+var _kpOld=function(){var b=document.getElementById('kpSound');if(b&&b.parentNode)b.parentNode.removeChild(b)};_kpOld();
 })();
