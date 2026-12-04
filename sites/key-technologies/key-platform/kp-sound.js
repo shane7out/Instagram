@@ -12,15 +12,19 @@ function tick(){
   ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();
   var t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
   o.type='sine';o.frequency.setValueAtTime(1250,t);o.frequency.exponentialRampToValueAtTime(760,t+.06);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.09);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.09);
   o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.1);
  }catch(e){}
 }
 var SEL_HOME='a.demo-link,.demo-strip a,a.sw-card,a[data-tap],#mobileMenu a[href*="key-platform"]';
+var SEL_ALL='button,a.btn,.btn,summary,[role="button"],a.industry-card,a.watch-card,a.demo-tile,a.sw-card,a.svc-demo,a.svc-name,.kp-chip,.kp-switch a,.service-card a,.home-btn,#mobileMenu a,.mobile-menu a,.foot-links a,input[type=submit],a.back';
 var SEL='a.demo-tile,.demo-link,a.btn,button.primary,button.outline,button.btn,.kp-tabs .nav,.kp-chip,.kp-switch a,.service-card a';
 document.addEventListener('click',function(e){
- var t=e.target.closest&&e.target.closest(document.querySelector('.kp-main')?SEL:SEL_HOME);if(!t||t.disabled)return;
- tick();
+ var t=e.target.closest&&e.target.closest(SEL_ALL);if(!t||t.disabled)return;
+ if(t.closest&&t.closest('[data-vbar],[data-nosound],.vap-b,canvas'))return;   // the video bars have their own controls; no sound there
+ tick();   // Shane, 2026-12-04: a soft click on EVERY button, on every page
+ var old=false;try{old=t.matches(document.querySelector('.kp-main')?SEL:SEL_HOME)}catch(x){}
+ if(!old)return;   // only the demo links wait a moment so the tap is heard before the next page opens
  // let the tap be heard before another page opens
  if(t.tagName==='A'&&t.href&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!t.target&&t.href.split('#')[0]!==location.href.split('#')[0]){
   e.preventDefault();var href=t.href;document.body.classList.add('kp-leaving');setTimeout(function(){location.href=href},170);
