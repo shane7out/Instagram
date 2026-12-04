@@ -91,9 +91,9 @@
 <div class="gm-wrap" id="play">
  <div class="gm-card" aria-label="Key Catch game">
   <div class="gm-bar"><span>Score <b id="gmScore">0</b></span><span>Time <b id="gmTime">30</b></span><span>Best <b id="gmBest">0</b></span></div>
-  <canvas id="gmCanvas" width="360" height="480" aria-label="Key Catch play area. Tap the blue keys as they fall. Avoid the dark bolts."></canvas>
+  <canvas id="gmCanvas" width="360" height="480" aria-label="Key Catch play area. Tap the gold keys as they fall. Avoid the dark bolts."></canvas>
   <div class="gm-actions"><button class="primary" type="button" id="gmGo">Play Key Catch</button><span id="gmMsg" role="status" class="small muted"></span></div>
-  <p class="gm-note">Tap the blue keys before they fall. Do not tap the dark bolts. 30 seconds. A game of skill, no chance and no money.</p>
+  <p class="gm-note">Tap the gold keys before they fall. Do not tap the dark bolts. 30 seconds. A game of skill, no chance and no money.</p>
  </div>
  <div>
   <div class="gm-box"><b>Play credits: <span id="gmCred">0</span></b><p class="small" style="margin:6px 0 0">You earn 1 play credit for every 5 points. They are for fun and bragging rights, kept on this device only. Play credits have no cash value, cannot be bought, and cannot be exchanged for food or money.</p></div>
@@ -123,13 +123,13 @@ var items=[],score=0,left=30,run=false,last=0,spawn=0,raf=0,clock=0;
 function draw(){cx.clearRect(0,0,W,H);cx.fillStyle="#08111a";cx.fillRect(0,0,W,H);
  items.forEach(function(o){cx.save();cx.translate(o.x,o.y);cx.rotate(o.r);
   if(o.bad){cx.fillStyle="#2a3440";cx.strokeStyle="#6b7c8c";cx.lineWidth=3;cx.beginPath();cx.moveTo(6,-22);cx.lineTo(-10,3);cx.lineTo(0,3);cx.lineTo(-6,22);cx.lineTo(10,-3);cx.lineTo(0,-3);cx.closePath();cx.fill();cx.stroke()}
-  else{cx.strokeStyle="#4cc3f1";cx.fillStyle="#4cc3f1";cx.lineWidth=5;cx.beginPath();cx.arc(0,-14,9,0,6.3);cx.stroke();cx.beginPath();cx.moveTo(0,-5);cx.lineTo(0,22);cx.stroke();cx.beginPath();cx.moveTo(0,12);cx.lineTo(9,12);cx.moveTo(0,20);cx.lineTo(7,20);cx.stroke()}
+  else{var gd=cx.createLinearGradient(-10,-24,10,24);gd.addColorStop(0,"#fff3ae");gd.addColorStop(.45,"#f9d75c");gd.addColorStop(1,"#c9971f");cx.strokeStyle=gd;cx.shadowColor="rgba(249,215,92,.7)";cx.shadowBlur=14;cx.lineWidth=5.5;cx.lineCap="round";cx.beginPath();cx.arc(0,-14,9,0,6.3);cx.stroke();cx.beginPath();cx.moveTo(0,-5);cx.lineTo(0,22);cx.stroke();cx.beginPath();cx.moveTo(0,12);cx.lineTo(9,12);cx.moveTo(0,20);cx.lineTo(7,20);cx.stroke();cx.shadowBlur=0}
   cx.restore()});
  if(!run){cx.fillStyle="rgba(8,17,26,.55)";cx.fillRect(0,0,W,H);cx.fillStyle="#e8f1f8";cx.textAlign="center";cx.font="700 22px Lato,Arial,sans-serif";cx.fillText(left===30&&!score?"Ready?":"Time. Score "+score,W/2,H/2)}}
 function frame(t){if(!run)return;var dt=Math.min(.05,(t-last)/1000);last=t;
  spawn-=dt;if(spawn<=0){spawn=Math.max(.35,.8-(30-left)*.014);items.push({x:24+Math.random()*(W-48),y:-24,v:90+Math.random()*60+(30-left)*5,r:(Math.random()-.5)*.6,bad:Math.random()<.22})}
  items.forEach(function(o){o.y+=o.v*dt});items=items.filter(function(o){return o.y<H+30});draw();raf=requestAnimationFrame(frame)}
-function end(){run=false;clearInterval(clock);cancelAnimationFrame(raf);var earned=Math.floor(score/5);cred+=earned;ls("kg_cred",cred);cr.textContent=cred;
+function end(){run=false;clearInterval(clock);cancelAnimationFrame(raf);items=[];var earned=Math.floor(score/5);cred+=earned;ls("kg_cred",cred);cr.textContent=cred;
  if(score>best){best=score;ls("kg_best",best);bs.textContent=best;msg.textContent="New best! +"+earned+" play credits."}else msg.textContent="+"+earned+" play credits.";
  go.textContent="Play again";go.disabled=false;draw()}
 go.addEventListener("click",function(){items=[];score=0;left=30;spawn=0;run=true;sc.textContent=0;tm.textContent=30;msg.textContent="";go.disabled=true;go.textContent="Playing…";last=performance.now();
