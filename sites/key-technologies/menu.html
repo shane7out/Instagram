@@ -68,7 +68,7 @@
   .tally{margin:12px 0 4px;font-size:15px;padding:12px 14px;border-radius:12px;background:rgba(61,220,132,.07);border:1px solid rgba(61,220,132,.35);}
   .tally .trow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;}
   .tally .tused{font-weight:700;color:var(--ink);} .tally .tused b{font-size:24px;color:#3ddc84;font-weight:800;font-variant-numeric:tabular-nums;}
-  .tally .tflag{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:rgba(61,220,132,.16);color:#3ddc84;}
+  .tally .tflag{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:10px;background:rgba(61,220,132,.16);color:#3ddc84;}
   .tally .tbar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);margin:9px 0 8px;overflow:hidden;}
   .tally .tbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3ddc84,#2fb86c);}
   .tally .texp{display:block;color:var(--ink-dim);font-weight:600;font-size:13.5px;} .tally .texp b{color:var(--ink);}
@@ -98,23 +98,23 @@
   .vrow .vval{display:block;font-size:17px;font-weight:600;line-height:1.35;color:var(--ink);overflow-wrap:anywhere;}
   .vrow svg{display:block;}
   .vlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px;}
-  .vlink{display:inline-flex;align-items:center;gap:7px;min-height:40px;border:1px solid var(--control-line);border-radius:99px;padding:6px 14px 6px 10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;background:rgba(255,255,255,.03);}
+  .vlink{display:inline-flex;align-items:center;gap:7px;min-height:40px;border:1px solid var(--control-line);border-radius:10px;padding:6px 14px 6px 10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;background:rgba(255,255,255,.03);}
   .vlink:hover{border-color:var(--key-blue);color:var(--key-light);}
   [hidden]{display:none!important;}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0;}
-  .chip{font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--control-line);border-radius:99px;padding:8px 14px;cursor:pointer;}
+  .chip{font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--control-line);border-radius:10px;padding:8px 14px;cursor:pointer;}
   .chip.on{background:var(--btn-blue);border-color:var(--key-blue);color:#0f171e;}
   .vlink svg{flex:none;display:block;width:20px;height:20px;}
   .vnote{font-size:13px;color:var(--ink-dim);margin:6px 0 0;}
   .vcard .dish{border-bottom:0;padding:18px 0 4px;}
-  .pickup{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#bcd6ee;border:1px solid rgba(188,214,238,.45);border-radius:99px;padding:2px 9px;margin:0 6px 6px 0;}
-  .sampletag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(240,194,57,.5);border-radius:99px;padding:2px 9px;margin-bottom:6px;}
+  .pickup{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#bcd6ee;border:1px solid rgba(188,214,238,.45);border-radius:10px;padding:2px 9px;margin:0 6px 6px 0;}
+  .sampletag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(240,194,57,.5);border-radius:10px;padding:2px 9px;margin-bottom:6px;}
   .cost{grid-column:2;grid-row:1;text-align:right;white-space:nowrap;}
   .dish.has-pic .cost{grid-row:2;}
   .cost b{display:block;font-size:clamp(30px,7vw,40px);line-height:1;font-weight:800;color:var(--key-light);font-variant-numeric:tabular-nums;}
   .cost small{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);font-weight:700;}
   .dish .act{grid-column:1 / -1;margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
-  .tag{font-size:12.5px;font-weight:700;color:var(--green);border:1px solid rgba(61,220,132,.45);border-radius:99px;padding:3px 10px;}
+  .tag{font-size:12.5px;font-weight:700;color:var(--green);border:1px solid rgba(61,220,132,.45);border-radius:10px;padding:3px 10px;}
   .empty{padding:36px 0;color:var(--ink-dim);}
   .how{padding:30px 0 6px;}
   .how h2{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 12px;}
@@ -124,7 +124,7 @@
   .footer-note a{color:var(--ink-dim);}
   .own-bar{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(255,107,107,.6);background:rgba(255,107,107,.08);color:#ffb3b3;font-size:14.5px;line-height:1.45;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
   .own-bar button{font:inherit;font-weight:800;padding:8px 14px;border-radius:10px;border:1px solid #ff9a9a;background:transparent;color:#ffd0d0;cursor:pointer;}
-  .own-btn{flex:none;font:inherit;font-size:13px;font-weight:800;padding:6px 12px;border-radius:99px;border:1.5px solid #ff6b6b;background:rgba(255,107,107,.12);color:#ffb3b3;cursor:pointer;}
+  .own-btn{flex:none;font:inherit;font-size:13px;font-weight:800;padding:6px 12px;border-radius:10px;border:1.5px solid #ff6b6b;background:rgba(255,107,107,.12);color:#ffb3b3;cursor:pointer;}
   .own-btn.restore{border-color:#3ddc84;background:rgba(61,220,132,.12);color:#8ff0b8;}
   .is-removed{opacity:.45;}
   .own-back{position:fixed;inset:0;z-index:90;background:rgba(3,8,16,.8);display:flex;align-items:center;justify-content:center;padding:20px;}
@@ -139,7 +139,7 @@
   .vname .own-btn{float:right;margin-left:8px;}
 </style>
 <style>.home-link{display:inline-flex;align-items:center;gap:6px}.home-link svg{flex:none}@media (max-width:480px){.home-link{padding-left:10px!important;padding-right:10px!important}.home-link .hl-text{display:none}}@media (max-width:340px){.home-link{padding-left:8px!important;padding-right:8px!important}}@media (max-width:340px){header .logo-word{font-size:11px}#navJoin{padding-left:10px!important;padding-right:10px!important;font-size:13px}}</style>
-<style id="nosway">html{overscroll-behavior-x:none}body{touch-action:pan-y pinch-zoom}</style></head>
+<style id="nosway">html{overscroll-behavior-x:none}body{touch-action:pan-y pinch-zoom}</style><style id="no-pills-2">.tag,.pill,.status,.badge,.demo-chip,.tierIndex,.dt-cat,.kd-t,em.fl,em.op,.real-tag,.demo-tag,.demo-tag2,.prac-tag,.ready-pill,.sampletag,.pickup{border-radius:6px!important}em.fl,em.op,.chip,.lad-chip,.rest-chip,.vlink,.own-btn{border-radius:8px!important}</style></head>
 <body>
 <header>
   <div class="nav-row">
