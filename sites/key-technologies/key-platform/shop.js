@@ -1,7 +1,7 @@
 /* Key Technologies shop: catalog, cart (kept in this browser only), formatting. No card numbers are ever typed on our pages:
    when payments open, the buyer is sent to Stripe's own secure checkout page. */
 (function () {
-  var CATALOG = [{ id: 'class-1', name: 'AI Tools Basics: the first class', cents: 2995, blurb: 'Short video lessons, about 15 minutes a day. A test with free retakes. A certificate of completion with a code anyone can check, and your Level 1.', items: ['Video lessons you can watch at your pace', 'The test, with free retakes', 'Certificate of completion with its own code and QR', 'Level 1, and your next class waiting'] }];
+  var CATALOG = [{ id: 'class-1', name: 'AI Tools Basics: the first class', cents: 2995, blurb: 'Short video lessons, about 15 minutes a day. A test with free retakes. A certificate of completion with a code anyone can check, and your Level 1.', items: ['Video lessons you can watch at your pace', 'The test, with free retakes', 'Certificate of completion from KeyTechnologies.si, with its own code and QR', 'Learn and get certified in your own language: ask us for yours','Level 1, and your next class waiting'] }];
   var KEY = 'kt_cart';
   function get() { try { var c = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(c) ? c.filter(function (x) { return x && CATALOG.some(function (p) { return p.id === x.id; }) && x.qty > 0; }) : []; } catch (e) { return []; } }
   function set(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} }
