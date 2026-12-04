@@ -234,6 +234,15 @@
   "href": "demos/cybersecurity.html"
  },
  {
+  "slug": "ai-security-checkup",
+  "num": "34",
+  "title": "AI Security Check-Up",
+  "tag": "With your permission, AI tools look for known weaknesses in your online presence and key systems, then you get a ranked fix list and a plan a person walks through with you.",
+  "cat": "Websites & Security",
+  "thumb": "demos/thumbs/ai-security-checkup.jpg",
+  "href": "demos/ai-security-checkup.html"
+ },
+ {
   "slug": "mobile-apps",
   "num": "25",
   "title": "Mobile Apps",
