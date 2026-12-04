@@ -864,9 +864,9 @@ function kDateWheel(host,label,def,onChange){
 }
 T.rewardsbiz=function(root){
  var st={bal:0,issued:0,out:0,members:128,log:[],who:'Mary',joined:false},RED=20,bd=null,an=null;
- root.innerHTML='<div class="panel" id="rb-signup"><h3>Sign up</h3><p class="muted">A customer joins in a few taps. First and last name are required. Everything else is optional.</p>'+
+ root.innerHTML='<div class="panel" id="rb-signup"><h3>Sign up</h3><p class="muted">A customer joins in a few taps. First name, last name, cell phone and email are required. A social media handle is optional. (Sample details are filled in so you can try it.)</p>'+
  '<div class="two-columns" style="gap:10px"><div><label for="rb-fn">First name <b aria-hidden="true">*</b></label><input id="rb-fn" autocomplete="given-name" value="Mary" maxlength="30"></div><div><label for="rb-ln">Last name <b aria-hidden="true">*</b></label><input id="rb-ln" autocomplete="family-name" value="Jones" maxlength="30"></div></div>'+
- '<div class="two-columns" style="gap:10px"><div><label for="rb-ph">Cell phone (for texts)</label><input id="rb-ph" type="tel" autocomplete="tel" placeholder="(702) 555-0142"></div><div><label for="rb-em">Email</label><input id="rb-em" type="email" autocomplete="email" placeholder="mary@example.com"></div></div>'+
+ '<div class="two-columns" style="gap:10px"><div><label for="rb-ph">Cell phone <b aria-hidden="true">*</b></label><input id="rb-ph" type="tel" autocomplete="tel" value="(702) 555-0142" placeholder="(702) 555-0142"></div><div><label for="rb-em">Email <b aria-hidden="true">*</b></label><input id="rb-em" type="email" autocomplete="email" value="mary@example.com" placeholder="mary@example.com"></div></div>'+
  '<label for="rb-sh">Social media handle (optional)</label><div class="kw-social"><select id="rb-sk" aria-label="Which social media"><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>X (Twitter)</option><option>LinkedIn</option><option>YouTube</option><option>Other</option></select><input id="rb-sh" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"></div>'+
  '<div class="action-row" style="margin-top:12px"><button class="outline" id="rb-bdbtn" type="button" aria-expanded="false">Add my birthday</button><button class="outline" id="rb-anbtn" type="button" aria-expanded="false">Add my anniversary</button></div>'+
  '<div class="kw-pair"><div id="rb-bd" hidden></div><div id="rb-an" hidden></div></div>'+
@@ -886,6 +886,7 @@ T.rewardsbiz=function(root){
  q('#rb-fn',root).oninput=names;
  q('#rb-join',root).onclick=function(){var f=q('#rb-fn',root).value.trim(),l=q('#rb-ln',root).value.trim(),m=q('#rb-jmsg',root);
   if(!f){m.textContent='Please enter a first name.';q('#rb-fn',root).focus();return}if(!l){m.textContent='Please enter a last name.';q('#rb-ln',root).focus();return}
+  if(q('#rb-ph',root).value.replace(/\D/g,'').length<10){m.textContent='Please enter a cell phone number with the area code.';q('#rb-ph',root).focus();return}if(!/^[^ @]+@[^ @]+\.[^ @]+$/.test(q('#rb-em',root).value.trim())){m.textContent='Please enter an email address.';q('#rb-em',root).focus();return}
   var parts=[];if(!q('#rb-bd',root).hidden&&bd)parts.push('birthday '+bd.read().text);if(!q('#rb-an',root).hidden&&an)parts.push('anniversary '+an.read().text);
   var h=q('#rb-sh',root).value.trim();if(h)parts.push(q('#rb-sk',root).value+' '+h);
   var msg='Welcome, '+esc(f)+' '+esc(l)+'!'+(parts.length?' Saved: '+esc(parts.join(', '))+'.':'')+' ';

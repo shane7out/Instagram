@@ -17,7 +17,7 @@
  ],
  [
   61.55,
-  "Now let's follow one customer, Mary. Mary scans a code and fills in a short sign-up. First and last name are required. Her cell phone, email, and a social media handle are up to her. Then she taps join."
+  "Now let's follow one customer, Mary. Mary scans a code and fills in a short sign-up. First name, last name, cell phone, and email are required. A social media handle is optional. Then she taps join."
  ],
  [
   77.15,
@@ -137,7 +137,7 @@
  ],
  [
   533.15,
-  "Customers share only what they choose. First and last name are required. A phone and email are asked for, but messages only go where they said yes, and they can reply stop. A social handle is optional."
+  "A simple sign-up. First name, last name, cell phone, and email are required. A social handle is optional. Messages only go to people who said yes, and they can reply stop."
  ],
  [
   547.55,
