@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Book a Free Call | KeyTechnologies.si"><meta property="og:description" content="Thirty minutes, no cost, no obligation. Pick a time and we confirm by reply."><meta property="og:url" content="https://keytechnologies.si/book.html"><meta property="og:image" content="https://keytechnologies.si/og-image-5.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="/fonts/lato.css">
-<link rel="stylesheet" href="key-platform/site-base.css"><link rel="stylesheet" href="key-platform/kp.css"><script src="key-platform/lead-send.js" defer></script><style id="nosway">html{overscroll-behavior-x:none}body{touch-action:pan-y pinch-zoom}</style><style id="nav-balance">@media (min-width:1181px){.nav-cta .btn-ghost{height:auto;min-height:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;font-size:14.5px;font-weight:600;color:var(--ink-dim);}.nav-cta .btn-ghost:hover{color:var(--ink);background:none;}.nav-row{gap:28px}.nav-row nav{margin-left:auto}.nav-cta{gap:22px}}</style><style id="nav-late">@media (min-width:1181px){.nav-cta .btn-ghost{opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}html.nav-scrolled .nav-cta .btn-ghost{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}}</style><script id="nav-late-js">(function(){var d=document.documentElement,on=false;function f(){var s=(window.scrollY||d.scrollTop)>360;if(s!==on){on=s;d.classList.toggle("nav-scrolled",s)}}addEventListener("scroll",f,{passive:true});f()})();</script></head><body>
+<link rel="stylesheet" href="key-platform/site-base.css"><link rel="stylesheet" href="key-platform/kp.css"><script src="key-platform/lead-send.js" defer></script><style id="nosway">html{overscroll-behavior-x:none}body{touch-action:pan-y pinch-zoom}</style><style id="nav-balance">@media (min-width:1181px){.nav-cta .btn-ghost{height:auto;min-height:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;font-size:14.5px;font-weight:600;color:var(--ink-dim);}.nav-cta .btn-ghost:hover{color:var(--ink);background:none;}.nav-row{gap:28px}.nav-row nav{margin-left:auto}.nav-cta{gap:22px}}</style><style id="nav-late">@media (min-width:1181px){.nav-cta .btn-ghost{opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}html.nav-scrolled .nav-cta .btn-ghost{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}}</style><script id="nav-late-js">(function(){var d=document.documentElement,on=false;function f(){var s=(window.scrollY||d.scrollTop)>360;if(s!==on){on=s;d.classList.toggle("nav-scrolled",s)}}addEventListener("scroll",f,{passive:true});f()})();</script><style>.cal{width:100%;max-width:380px}.calh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}.calh b{font-size:18px}.calh button{width:44px;height:44px;border-radius:10px;border:1px solid var(--control-line,#3b4c5f);background:transparent;color:inherit;font-size:24px;cursor:pointer}.calh button:disabled{opacity:.3;cursor:default}.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calg>*{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;font-size:15px;font-style:normal;min-height:40px}.calg .wd{aspect-ratio:auto;min-height:24px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ink-dim,#9fb0c3)}.calg .off{color:#5a6c7e}.calg .open{border:2px solid #00a8e1;background:rgba(0,168,225,.14);color:#fff;font:inherit;font-weight:900;cursor:pointer}.calg .open.on{background:#00a8e1;color:#04121f}.calg .open:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}</style></head><body>
 <header>
   <div class="wrap nav-row">
     <a class="logo" href="index.html" aria-label="KeyTechnologies.si — home">
@@ -77,7 +77,7 @@
 <div class="two-columns" style="margin-top:26px;align-items:start">
 <div class="lead-card" aria-labelledby="pickh"><span class="eyebrow">Step 1</span><h2 id="pickh" style="margin-top:6px">Pick a day and time</h2>
 <div class="field"><label for="tz">Your time zone</label><select id="tz"></select></div>
-<p class="form-note" style="margin:8px 0 6px">Days with open times</p><div class="row" id="days" style="gap:8px" role="group" aria-label="Choose a day"></div>
+<p class="form-note" style="margin:8px 0 6px">Pick an open day</p><div class="row" id="days" style="gap:8px" role="group" aria-label="Choose a day"></div>
 <p class="form-note" style="margin:14px 0 6px" id="slotlabel">Choose a day to see times</p><div class="row" id="slots" style="gap:8px" role="group" aria-label="Choose a time"></div></div>
 <div class="lead-card" aria-labelledby="forh"><span class="eyebrow">Step 2</span><h2 id="forh" style="margin-top:6px">Where do we reach you?</h2>
 <div id="chosen" class="note" style="margin:10px 0 0">No time chosen yet.</div>
@@ -136,9 +136,11 @@ try{if(localStorage.getItem("lvr_wallet_token")){var a=document.getElementById("
 })();function toast(t){var e=document.getElementById("toast");if(!e)return;e.textContent=t;e.className="";clearTimeout(window.__t);window.__t=setTimeout(function(){e.textContent=""},3500)}</script>
 <script>(function(){
 /* ---- availability: edit here ---- */
-var HOURS={start:9,end:17,stepMin:30};      // Pacific Time, last slot starts before "end"
-var DAYS_AHEAD=14, MIN_HOURS_NOTICE=24, WEEKDAYS=[1,2,3,4,5]; // 1 = Monday
-var BLOCKED=[];                              // dates to close, like "2026-11-26"
+var HOURS={start:8,end:15,stepMin:30};      // Pacific Time, 8 AM to 3 PM: the last 30-minute call starts at 2:30 and ends at 3:00
+var HORIZON=100, MIN_HOURS_NOTICE=24;
+/* Shane, 2026-12-04: ONE Monday, ONE Tuesday, ONE Friday and ONE Saturday open every 3 weeks. The pattern repeats every 3 weeks counting from the week of Monday Dec 7, 2026 (week 0). day: 1=Mon .. 6=Sat; week: which week of the 3 (0, 1 or 2). Change the numbers to move a day. */
+var ANCHOR="2026-12-07",OPEN=[{day:1,week:0},{day:6,week:0},{day:5,week:1},{day:2,week:2}];
+var BLOCKED=["2026-12-24","2026-12-25","2026-12-31","2027-01-01"];                              // dates to close, like "2026-11-26"
 var LEADS="https://lvr-data-a60c1-default-rtdb.firebaseio.com/key_leads/leads.json",FS="https://formspree.io/f/mzeedbyb";
 var LA="America/Los_Angeles";
 function parts(t,tz){var f=new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(t)),o={};f.forEach(function(p){o[p.type]=+p.value});return o}
@@ -149,15 +151,34 @@ var myTz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||LA;
 var zones=[["America/Los_Angeles","Pacific Time"],["America/Denver","Mountain Time"],["America/Phoenix","Arizona"],["America/Chicago","Central Time"],["America/New_York","Eastern Time"]];
 if(!zones.some(function(z){return z[0]===myTz}))zones.unshift([myTz,myTz.replace(/_/g," ")]);
 zones.forEach(function(z){var o=document.createElement("option");o.value=z[0];o.textContent=z[1];if(z[0]===myTz)o.selected=true;tzSel.appendChild(o)});
-// build the open days (Pacific calendar days)
-var now=Date.now(),days=[];
-for(var k=0;k<DAYS_AHEAD+7&&days.length<DAYS_AHEAD;k++){var base=now+k*86400000,p=parts(base,LA),dt=new Date(Date.UTC(p.year,p.month-1,p.day)),dow=dt.getUTCDay();
- var key=p.year+"-"+("0"+p.month).slice(-2)+"-"+("0"+p.day).slice(-2);
- if(WEEKDAYS.indexOf(dow===0?7:dow)<0||BLOCKED.indexOf(key)>=0)continue;
+// build the open days (Pacific calendar days): one Monday, Tuesday, Friday and Saturday every 3 weeks
+var now=Date.now(),days=[],byKey={};
+var aP=ANCHOR.split("-"),aDay=Date.UTC(+aP[0],+aP[1]-1,+aP[2])/86400000;
+for(var k=0;k<HORIZON;k++){var base=now+k*86400000,p=parts(base,LA),dnum=Date.UTC(p.year,p.month-1,p.day)/86400000,dow=new Date(dnum*86400000).getUTCDay(),dw=dow===0?7:dow;
+ var key=p.year+"-"+("0"+p.month).slice(-2)+"-"+("0"+p.day).slice(-2);if(byKey[key]||BLOCKED.indexOf(key)>=0)continue;
+ var wk=((Math.floor((dnum-aDay)/7)%3)+3)%3,hit=OPEN.some(function(o){return o.day===dw&&o.week===wk});if(!hit)continue;
  var slots=[];for(var m=HOURS.start*60;m<HOURS.end*60;m+=HOURS.stepMin){var t=laToUtc(p.year,p.month,p.day,Math.floor(m/60),m%60);if(t>=now+MIN_HOURS_NOTICE*3600000)slots.push(t)}
- if(slots.length)days.push({key:key,slots:slots,first:slots[0]})}
+ if(slots.length){var d0={key:key,slots:slots,first:slots[0],y:p.year,m:p.month,d:p.day};days.push(d0);byKey[key]=d0}}
 var selDay=null,selSlot=null;
-function drawDays(){daysEl.innerHTML="";days.forEach(function(d){var b=document.createElement("button");b.type="button";b.className="kp-chip";b.setAttribute("aria-pressed",selDay===d?"true":"false");b.textContent=fmt(d.first,tzSel.value,{weekday:"short",month:"short",day:"numeric"});b.onclick=function(){selDay=d;selSlot=null;drawDays();drawSlots();showChosen()};daysEl.appendChild(b)});if(!days.length)daysEl.textContent="No open times right now. Please use the contact form on the main page."}
+var vm=null;
+function drawDays(){daysEl.innerHTML="";if(!days.length){daysEl.textContent="No open times right now. Please use the contact form on the main page.";return}
+ if(!vm){var f0=selDay||days[0];vm={y:f0.y,m:f0.m}}
+ var first=days[0],last=days[days.length-1],MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+ var wrap=document.createElement("div");wrap.className="cal";
+ var head=document.createElement("div");head.className="calh";
+ var pb=document.createElement("button");pb.type="button";pb.setAttribute("aria-label","Previous month");pb.textContent="\u2039";var nb=document.createElement("button");nb.type="button";nb.setAttribute("aria-label","Next month");nb.textContent="\u203a";
+ var ttl=document.createElement("b");ttl.textContent=MN[vm.m-1]+" "+vm.y;
+ pb.disabled=(vm.y*12+vm.m)<=(first.y*12+first.m);nb.disabled=(vm.y*12+vm.m)>=(last.y*12+last.m);
+ pb.onclick=function(){vm.m--;if(vm.m<1){vm.m=12;vm.y--}drawDays()};nb.onclick=function(){vm.m++;if(vm.m>12){vm.m=1;vm.y++}drawDays()};
+ head.appendChild(pb);head.appendChild(ttl);head.appendChild(nb);wrap.appendChild(head);
+ var g=document.createElement("div");g.className="calg";["S","M","T","W","T","F","S"].forEach(function(w){var c=document.createElement("i");c.className="wd";c.textContent=w;g.appendChild(c)});
+ var lead=new Date(Date.UTC(vm.y,vm.m-1,1)).getUTCDay(),dim=new Date(Date.UTC(vm.y,vm.m,0)).getUTCDate();
+ for(var i=0;i<lead;i++){g.appendChild(document.createElement("span"))}
+ for(var n=1;n<=dim;n++){var key=vm.y+"-"+("0"+vm.m).slice(-2)+"-"+("0"+n).slice(-2),dd=byKey[key],el;
+  if(dd){el=document.createElement("button");el.type="button";el.className="open"+(selDay===dd?" on":"");el.textContent=n;el.setAttribute("aria-pressed",selDay===dd?"true":"false");el.setAttribute("aria-label","Open day, "+MN[vm.m-1]+" "+n);(function(d){el.onclick=function(){selDay=d;selSlot=null;drawDays();drawSlots();showChosen()}})(dd)}
+  else{el=document.createElement("span");el.textContent=n;el.className="off"}
+  g.appendChild(el)}
+ wrap.appendChild(g);var lg=document.createElement("p");lg.className="form-note";lg.style.margin="8px 0 0";lg.textContent="Blue days are open. We keep just a few open days each month, so grab one while you can.";wrap.appendChild(lg);daysEl.appendChild(wrap)}
 function drawSlots(){slotsEl.innerHTML="";if(!selDay){document.getElementById("slotlabel").textContent="Choose a day to see times";return}document.getElementById("slotlabel").textContent="Times on "+fmt(selDay.first,tzSel.value,{weekday:"long",month:"long",day:"numeric"})+" ("+tzSel.options[tzSel.selectedIndex].text+")";
  selDay.slots.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="kp-chip";b.setAttribute("aria-pressed",selSlot===t?"true":"false");b.textContent=fmt(t,tzSel.value,{hour:"numeric",minute:"2-digit"});b.onclick=function(){selSlot=t;drawSlots();showChosen()};slotsEl.appendChild(b)})}
 function showChosen(){chosenEl.textContent=selSlot?"Requested: "+fmt(selSlot,tzSel.value,{weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})+" ("+tzSel.options[tzSel.selectedIndex].text+")":"No time chosen yet."}
