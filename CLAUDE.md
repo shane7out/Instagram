@@ -196,3 +196,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 ## Standing rule: the top bar (decided 2026-12-05, final shape)
 - Shane: no shouting. The name is written "KeyTechnologies.si" (mixed case, ".si" in blue), not all caps, on every page and bar. The key badge and the name sit CENTERED in the bar, the menu button on the right. There is NO separate Home button (Home is the first item of the menu); a tap anywhere on the bar opens the menu.
 - The menu-hint arrow is a ONE-TIME hint: shown on the first visit only (localStorage kt_menu_hint_done is set as soon as it shows), and skipped when there is no room beside the name.
+
+## Standing rule: the logo is the key alone, with a clean sans name (decided 2026-12-05, replaces the badge rule above)
+- Shane: "Let's get rid of the circle altogether. It's a little bit too much. Just use the key." The name is "KeyTechnologies.si": capital K and capital T, everything else lowercase, ".si" blue. Font: the device's own modern sans (San Francisco on iPhone: -apple-system / system-ui stack, weight 700), because Oracle's font (Oracle Sans) is Oracle's private, licensed brand font and cannot be used. Adding another font file needs Shane's OK (and a free licence, self-hosted, no outside host).
