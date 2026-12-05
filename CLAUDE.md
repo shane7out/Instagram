@@ -154,3 +154,8 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - The sample customer in the Rewards Software demo and tour is LISA O'REILLY (Shane's inside joke; neutral name on purpose, no jokes about anyone's name). The home bio has his UFO line in his own words, including that to him it "feels magical" (his personal feeling, in quotes, 2026-12-04; everywhere else we still say AI/SI are tools, not magic).
 - The menu has NO welcome of any kind (no box, no voice): Shane had it removed completely on 2026-12-04. Do not bring it back.
 - The 7-minute tour's bottom captions are the narration itself, placed above the player's control bar (Shane: the words must match what she says and must not touch the buttons).
+
+## Standing rule: act on good ideas without asking (decided 2026-12-05)
+- Shane: "Anytime you have an idea, just go ahead and automatically do it. You don't have to ask my permission. If I see it and it looks funny, I'll let you know."
+  So: when an improvement is clear, small and reversible (page polish, consistency, credibility, SEO, checks, notes), do it, push it, and tell him in a few lines what changed.
+  This does NOT lift the trust rules, the no-price / no-email / no-sell rules, "nothing live in the database until Shane runs the Mac command", the new-outside-host rule, secrets, or anything hard to undo or outward-facing (posting, sending, payments, deleting). Ask for those.
