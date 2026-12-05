@@ -1,3 +1,39 @@
+/* THANK-YOU POP-UP (Shane 2026-12-05: "as soon as they hit send they are waiting for a pop-up; I need one on every form"). Shown by KTLead.send() as soon as a form went through,
+   and callable by any other form: KTThanks.show({kind:'message'|'application'|'idea'|'sign-up'}). Gold key, Key Technologies, thank you, a Close button; Esc, the X and a tap outside also close it. */
+(function () {
+  var base = ''; try { base = (document.currentScript && document.currentScript.src) || ''; } catch (e) {}
+  var KEY = base ? base.replace(/key-platform\/[^\/]*$/, '') + 'brand/key-gold.svg' : '/brand/key-gold.svg';
+  var shown = 0;
+  function kindOf(src) { src = String(src || ''); if (/hiring/.test(src)) return 'application'; if (/idea/.test(src)) return 'idea'; if (/waitlist|signup|sign-up/.test(src)) return 'sign-up'; return 'message'; }
+  function show(o) {
+    o = o || {}; var kind = o.kind || kindOf(o.source), last = document.activeElement;
+    if (document.getElementById('ktThanks')) return;
+    var st = document.getElementById('ktThanksCss');
+    if (!st) { st = document.createElement('style'); st.id = 'ktThanksCss';
+      st.textContent = '#ktThanks{position:fixed;inset:0;z-index:2147483200;background:rgba(3,9,15,.82);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Lato,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;animation:ktthin .25s ease-out}' +
+        '@keyframes ktthin{from{opacity:0}to{opacity:1}}@keyframes ktthup{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}' +
+        '#ktThanks .ktt{position:relative;width:100%;max-width:440px;background:#0a1824;border:1.5px solid #00a8e1;border-radius:18px;box-shadow:0 0 60px rgba(0,168,225,.35);padding:34px 26px 26px;text-align:center;color:#fff;animation:ktthup .3s ease-out}' +
+        '#ktThanks .ktt img{display:block;width:92px;height:auto;margin:0 auto 12px;filter:drop-shadow(0 0 14px rgba(249,215,92,.55))}' +
+        '#ktThanks .ktb{font-weight:800;letter-spacing:.04em;font-size:15px;color:#fff;margin:0 0 18px}#ktThanks .ktb span{color:#22c0f7}' +
+        '#ktThanks h2{margin:0 0 12px;font-size:30px;line-height:1.12;font-weight:900;color:#fff}' +
+        '#ktThanks p{margin:0 0 10px;font-size:18px;line-height:1.45;color:#cfe0ec}#ktThanks p.kta{color:#4cc3f1;font-weight:700}' +
+        '#ktThanks .ktc{display:block;width:100%;margin-top:18px;min-height:52px;border:0;border-radius:12px;background:#00a8e1;color:#04121f;font:900 18px Lato,Arial,sans-serif;cursor:pointer}#ktThanks .ktc:focus-visible,#ktThanks .ktx:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}' +
+        '#ktThanks .ktx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:1.5px solid #4cc3f1;border-radius:10px;background:#0f2a3d;color:#fff;font-size:22px;line-height:1;cursor:pointer}';
+      document.head.appendChild(st); }
+    var what = kind === 'application' ? 'your application' : kind === 'idea' ? 'your idea' : 'your message';
+    var line = kind === 'application' ? 'We read every application, and if we see a fit we will reach out to you.' : 'We will reach back out to you as soon as possible.';
+    var d = document.createElement('div'); d.id = 'ktThanks'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'ktThanksH');
+    d.innerHTML = '<div class="ktt"><button type="button" class="ktx" aria-label="Close">&times;</button><img src="' + KEY + '" alt=""><div class="ktb">KEYTECHNOLOGIES<span>.SI</span></div><h2 id="ktThanksH">Thank you so much</h2><p>' + (kind === 'sign-up' ? 'You are on our list.' : 'We got ' + what + '.') + '</p><p>' + line + '</p><p class="kta">Have a beautiful day.</p><button type="button" class="ktc">Close</button></div>';
+    function close() { document.removeEventListener('keydown', key, true); if (d.parentNode) d.parentNode.removeChild(d); try { last && last.focus && last.focus(); } catch (e) {} }
+    function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'Tab') { e.preventDefault(); d.querySelector('.ktc').focus(); } }
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.ktc') || e.target.closest('.ktx')) close(); });
+    document.addEventListener('keydown', key, true);
+    document.body.appendChild(d); shown++;
+    try { d.querySelector('.ktc').focus(); } catch (e) {}
+  }
+  window.KTThanks = { show: show };
+})();
+
 /* Sends a lead two ways at once: saved to the lead database, and an email alert through Formspree.
    The visitor sees success if EITHER worked (the lead is not lost), and an error only if BOTH failed.
    The email alert never shows the database-only server-timestamp placeholder; it gets a readable submittedAt instead.
@@ -62,6 +98,7 @@
       if (!res[0] && !res[1]) throw new Error('could not send');
       // visitor counter: record only THAT a form was sent and which one (its name), never what was typed
       try { if (window.KTTrack) window.KTTrack.lead(String(data.source || 'form')); } catch (e) {}
+      try { if (window.KTThanks) window.KTThanks.show({ source: data.source }); } catch (e) {}
       return { saved: res[0], alerted: res[1] };
     });
   }

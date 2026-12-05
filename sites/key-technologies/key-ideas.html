@@ -57,7 +57,7 @@ if(DEMO){var d=document.createElement("p");d.className="demo";d.textContent="Pra
 var VID=window.KGT?KGT.vid():"";
 function rid(){var a=new Uint8Array(12);crypto.getRandomValues(a);var s="";for(var i=0;i<a.length;i++)s+=(a[i]%36).toString(36);return s+Date.now().toString(36)}
 function bad(m){var e=$("er");e.textContent=m;e.className="err on"}
-function thanks(){var a=$("app");a.innerHTML="";var b=document.createElement("p");b.className="brand";b.textContent="KeyTechnologies.si";a.appendChild(b);var h=document.createElement("h1");h.textContent="Thank you";a.appendChild(h);var p=document.createElement("p");p.className="lead";p.textContent="We got your idea. We read every one. Keep them coming.";a.appendChild(p);var l=document.createElement("a");l.className="btn";l.href="key-waitlist.html"+(DEMO?"?demo=1":"");l.textContent="Back to Key Rewards";a.appendChild(l);var m=document.createElement("a");m.className="btn o";m.href="key-ideas.html"+(DEMO?"?demo=1":"");m.textContent="Send another idea";a.appendChild(m)}
+function thanks(){try{if(window.KTThanks)KTThanks.show({kind:"idea"})}catch(e){}var a=$("app");a.innerHTML="";var b=document.createElement("p");b.className="brand";b.textContent="KeyTechnologies.si";a.appendChild(b);var h=document.createElement("h1");h.textContent="Thank you";a.appendChild(h);var p=document.createElement("p");p.className="lead";p.textContent="We got your idea. We read every one. Keep them coming.";a.appendChild(p);var l=document.createElement("a");l.className="btn";l.href="key-waitlist.html"+(DEMO?"?demo=1":"");l.textContent="Back to Key Rewards";a.appendChild(l);var m=document.createElement("a");m.className="btn o";m.href="key-ideas.html"+(DEMO?"?demo=1":"");m.textContent="Send another idea";a.appendChild(m)}
 $("f").addEventListener("submit",function(ev){ev.preventDefault();$("er").className="err";
  var ig=$("ig").value.trim().replace(/^@+/,""),tx=$("tx").value.trim();
  if(!/^[A-Za-z0-9._]{1,30}$/.test(ig))return bad("Please type your Instagram handle, like @yourhandle.");
@@ -72,6 +72,6 @@ $("f").addEventListener("submit",function(ev){ev.preventDefault();$("er").classN
 if(window.KGT)KGT.start("ideas","",DEMO);
 })();
 </script>
-<script src="key-platform/pv.js" defer></script>
+<script src="key-platform/lead-send.js" defer></script><script src="key-platform/pv.js" defer></script>
 <script src="key-platform/kp-sound.js" defer></script><script src="key-platform/menu-hint.js" defer></script><script src="/key-platform/brandbar.js" defer></script></body>
 </html>
