@@ -1228,3 +1228,4 @@ NEXT: real offers (members post their own, stored in the database with owner mod
 802. (2026-12-05) Dating site on hold at Shane's request; focus is Key Technologies only.
 803. (2026-12-05) certification.html Levels: 'as the classes get harder you will need a computer or access to a remote computer'.
 804. (2026-12-05) News masthead smaller (title clamp 34-54 px instead of 52-84, kicker 10.5 px with less letter spacing, dek 15 px); the 'Updated every day' folio now says 'Newest first' because the daily news tasks are paused. Put it back when they are turned on.
+805. (2026-12-05) News page: stories load by themselves as you scroll (10 at a time), 50 per page; page 2, page 3 appear with 'Older news, page N' and 'Newer news' links only when there are more than 50 (news.html?page=N). Tested with 120 fake stories: page 1 = 50 + link to page 2, page 3 = 20 + link back. Only 2 real stories exist now because the daily news tasks are paused.

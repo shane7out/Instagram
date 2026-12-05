@@ -144,6 +144,7 @@
   function load(k){return jget('content/'+k+'.json').then(function(d){return d?mk(k,d):null})}
   Promise.all([jget(DB),jget('content/approved.json?x='+Date.now())]).then(function(res){
     var db=res[0]||{}, ids=(Array.isArray(res[1])?res[1]:[]).filter(function(k){return /^[a-z0-9-]{3,70}$/.test(k)});
+    var BIG=50, pageNo=Math.max(1,parseInt((/[?&]page=(\d{1,3})/.exec(location.search)||[])[1],10)||1), total=ids.length; ids=ids.slice((pageNo-1)*BIG,pageNo*BIG);   // 50 stories per page; older ones go to page 2, page 3
     var dbItems=[];Object.keys(db).forEach(function(k){var d=db[k];if(d&&typeof d==='object'){d.id=k;dbItems.push(d)}});
     function pg(id){return 'news-'+id.replace(/^post-/,'')+'.html'}
     if(want&&ids.indexOf(want)>-1){location.replace(pg(want));return}
@@ -160,6 +161,7 @@
           if(!lead){lead=true;var d0=document.createElement('div');window.KTContent.render(it,d0,{href:pg(it.id)});box.appendChild(d0);var sec=document.createElement('div');sec.className='n-sec';sec.textContent='More stories';box.appendChild(sec);return}
           var d=document.createElement('div');window.KTContent.render(it,d,{mode:'teaser',href:pg(it.id)});box.appendChild(d)});
         if(pos<ids.length){btn.disabled=false;box.appendChild(more)}
+        else{var nav=document.createElement('p');nav.style.cssText='text-align:center;margin:26px 0 6px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap';if(pageNo>1){var na=document.createElement('a');na.href='news.html'+(pageNo>2?'?page='+(pageNo-1):'');na.textContent='\u2190 Newer news';nav.appendChild(na)}if(total>pageNo*BIG){var oa=document.createElement('a');oa.href='news.html?page='+(pageNo+1);oa.textContent='Older news, page '+(pageNo+1)+' \u2192';nav.appendChild(oa)}if(nav.childNodes.length)box.appendChild(nav)}
       })}
     btn.addEventListener('click',next);next();
     /* older stories load by themselves while you scroll (the button stays as a fallback) */
