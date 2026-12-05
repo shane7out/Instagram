@@ -833,7 +833,7 @@ T.migration=function(root){
  on(root,'input','input',calc);on(root,'input','change',calc);calc();
 };
 
-/* ---------- Rewards software for a business: one customer earns and redeems, the business dashboard moves with it. Fictional sample data. ---------- */
+/* ---------- Rewards for a business: one customer earns and redeems, the business dashboard moves with it. Fictional sample data. ---------- */
 /* date wheel (month / day / year): a drum you scroll, with a small click as each item passes the middle. Used by the rewards sign-up demo. Clicks follow the demo sound switch (kpSound). */
 var kwCtx=null;
 function kwClick(strong){
