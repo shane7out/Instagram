@@ -230,3 +230,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 ## Standing rule: no lonely last word (decided 2026-12-05)
 - Shane: "Try not to ever have one sentence end with just one word. It should end with at least 3 words." Built into every page by key-platform/kp-sound.js (the last three words of each paragraph, list item, heading and caption are joined with non-breaking spaces; headings balanced, paragraphs "pretty"). Tested at 390 and 320 px on five pages: 0 one-word last lines. In new generated text still avoid a final short word where you can.
+
+## Standing plan: certification levels, test and pricing (Shane, 2026-12-05; NOT built yet, do it when he asks)
+- Each level is harder than the one before. When this is built out: start from a TEST for each class/level, and work out a proposed price per level from the $29.95 first class and what a student gets for it (certificate, level, printable, backed by us and checkable online). Put the proposal in the notes for Shane to approve; the ONLY price that may appear on the public site stays $29.95 for the first class until he says otherwise. The certificate can be printed and is always backed by Key Technologies (verify.html). Promise no job, income or result.
