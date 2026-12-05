@@ -1205,3 +1205,4 @@ NEXT: real offers (members post their own, stored in the database with owner mod
 779. (2026-12-05) Home hero eyebrow is just 'AI/SI tools' (no 'Las Vegas, Nevada' on the first line; Las Vegas stays in the footer, locations and schema).
 780. (2026-12-05) Services order: 3 = Rewards (rewards-software.html), 4 = Key Rewards (rewards.html) right under it; list.json, home list, OfferCatalog updated; now 36 services (tile, las-vegas, llms.txt).
 781. (2026-12-05) Home services list shows the first 15 and a 'Show all 36 services' button (threshold 8 -> 15 in index.html; CSS li:nth-child(n+16)).
+782. (2026-12-05) Services 'see more' made loud: fade under the 15th service, line 'You are looking at 15 of 36 services. There are 21 more.', big blue button 'Keep going: see all 36 services'.
