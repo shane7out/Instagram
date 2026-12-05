@@ -137,7 +137,7 @@
      9 nav links plus the logo and Contact button, 1120px wasn't enough at
      ANY viewport width (the .wrap cap applies even on a 1920px screen),
      which was pushing "Services" flush against the logo with zero gap and
-     wrapping "Free Website Audit" to two lines. Give the header its own
+     wrapping "Website Audit" to two lines. Give the header its own
      wider container; body content keeps the narrower 1120px for readability. */
   header .wrap{max-width:1360px;}
   .nav-row{
@@ -725,7 +725,7 @@
       <li class="reveal"><a class="svc-name" href="key-platform/demos/private-llm.html">Private&nbsp;LLM&nbsp;Computer</a><span class="svc-desc">We build a Key&nbsp;Technologies computer with a private LLM already installed and ship it to you anywhere in the world; it knows your business and keeps it private.</span><a class="svc-demo" href="key-platform/demos/private-llm.html" aria-label="Try the Your Own AI demo">Demo &rarr;</a></li>
       <li class="reveal"><a class="svc-name" href="key-platform/demos/security-technology.html">Security &amp; Technology</a><span class="svc-desc">Check access before an AI tool touches your systems.</span><a class="svc-demo" href="key-platform/demos/security-technology.html" aria-label="Try the Security &amp; Technology demo">Demo &rarr;</a></li>
       <li class="reveal"><a class="svc-name" href="website-development.html">Website Development</a><span class="svc-desc">Websites with chat, personalization and lead capture built in.</span><a class="svc-demo" href="key-platform/demos/website-development.html" aria-label="Try the Website Development demo">Demo &rarr;</a></li>
-      <li class="reveal"><a class="svc-name" href="key-platform/demos/free-website-audit.html">Free Website Audit</a><span class="svc-desc">Send us your website address and a person looks it over: speed, accessibility, search visibility and known security weaknesses, then tells you what they find.</span><a class="svc-demo" href="key-platform/demos/free-website-audit.html" aria-label="Try the Free Website Audit demo">Demo &rarr;</a></li>
+      <li class="reveal"><a class="svc-name" href="key-platform/demos/free-website-audit.html">Website Audit</a><span class="svc-desc">Send us your website address and a person looks it over: speed, accessibility, search visibility and known security weaknesses, then tells you what they find.</span><a class="svc-demo" href="key-platform/demos/free-website-audit.html" aria-label="Try the Website Audit demo">Demo &rarr;</a></li>
       <li class="reveal"><a class="svc-name" href="key-platform/demos/custom-programming.html">Custom Website Programming</a><span class="svc-desc">Full custom-coded sites and web applications.</span><a class="svc-demo" href="key-platform/demos/custom-programming.html" aria-label="Try the Custom Website Programming demo">Demo &rarr;</a></li>
       <li class="reveal"><a class="svc-name" href="key-platform/demos/accessibility-ada.html">ADA &amp; Accessibility Compliance</a><span class="svc-desc">Make a site usable for everyone and reduce legal risk.</span><a class="svc-demo" href="key-platform/demos/accessibility-ada.html" aria-label="Try the ADA &amp; Accessibility Compliance demo">Demo &rarr;</a></li>
       <li class="reveal"><a class="svc-name" href="key-platform/demos/php-wordpress-migration.html">PHP &amp; WordPress Migration</a><span class="svc-desc">Move off PHP and WordPress to a modern custom stack.</span><a class="svc-demo" href="key-platform/demos/php-wordpress-migration.html" aria-label="Try the PHP &amp; WordPress Migration demo">Demo &rarr;</a></li>
@@ -859,9 +859,9 @@
       <p>Send us your website address and a person will look it over: speed, accessibility, search visibility and known security weaknesses. We reply with what we find. Nothing is scanned automatically, so there is no instant grade.</p>
     </div>
 
-    <details class="more-form" style="max-width:640px;"><summary>Start the free website audit</summary>
+    <details class="more-form" style="max-width:640px;"><summary>Start the website audit</summary>
     <div class="lead-card" style="max-width:640px;margin-top:12px;">
-      <span class="eyebrow">Free AI Website Audit</span>
+      <span class="eyebrow">AI Website Audit</span>
       <h3>Audit your website</h3>
       <form id="auditForm" novalidate>
         <p class="form-note">All fields are required.</p>
@@ -1353,7 +1353,7 @@
     <ul class="foot-links">
       <li><a href="#services">Services</a></li>
       <li><a href="#industries">Industries</a></li>
-      <li><a href="#audit">Free Website Audit</a></li>
+      <li><a href="#audit">Website Audit</a></li>
       <li><a href="#solutions">Solutions</a></li>
     <li><a href="guides/index.html">Guides</a></li>
     <li><a href="languages.html">Languages</a></li><!--testimonials-foot--><!--/testimonials-foot-->
@@ -1391,7 +1391,7 @@
   // ---- lead alert email (optional, additive) ----
   // Formspree is a free form-to-email service - no backend to write.
   // Covers all three forms on this site: the short "Get My Free Review"
-  // form, the full contact form, AND the Free Website Audit tool - every
+  // form, the full contact form, AND the Website Audit tool - every
   // one of them emails Shane the moment someone submits, once this is set.
   //
   // Setup (about 2 minutes, free):
@@ -1563,7 +1563,7 @@
   wireForm("shortLeadForm", "shortLeadStatus", "homepage-short-form");
   wireForm("fullLeadForm", "fullLeadStatus", "homepage-full-form");
 
-  // ---- Free Website Audit tool ----
+  // ---- Website Audit tool ----
   // No backend, so this runs entirely client-side. Two checks run in
   // parallel: Google's public PageSpeed Insights API (performance,
   // accessibility, best practices, SEO - needs KEY_PAGESPEED_API_KEY above
@@ -2096,7 +2096,7 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Free Website Audit",
+          "name": "Website Audit",
           "description": "A person looks over your website for speed, accessibility, search visibility and known security weaknesses, and tells you what they find."
         }
       },

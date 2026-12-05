@@ -148,7 +148,7 @@ curl -sL -o /tmp/ktcrm.sh https://raw.githubusercontent.com/shane7out/Instagram/
 Deploys a brand-new, separate tool at `lvr-data-a60c1.web.app/key-leads.html`
 — same PIN family (now 137900), reads `/key_leads/leads`, the
 Firebase node every lead form on the live site already writes to (homepage
-short/full forms, the Free Website Audit, and all 4 vertical-page forms).
+short/full forms, the Website Audit, and all 4 vertical-page forms).
 Built 2026-10-24 right after Formspree got wired up, because Shane asked how
 to view/delete leads and there was no viewer for the real database (only
 Formspree's own copy, which is self-service in its own dashboard). Shows

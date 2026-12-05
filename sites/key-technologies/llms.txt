@@ -5,7 +5,7 @@
 Key Technologies works worldwide and can communicate in any language using AI, in writing and by voice. Interactive demos on this site use made-up data, are not connected to any real system and do not send, book or charge anything.
 
 ## Start here
-- [Home: services and free website audit](https://keytechnologies.si/): all 36 services, FAQ and contact
+- [Home: services and website audit](https://keytechnologies.si/): all 36 services, FAQ and contact
 - [Book a free call](https://keytechnologies.si/book.html): request a call time (Mon to Fri, Pacific time); nothing is booked until confirmed
 - [Interactive demos](https://keytechnologies.si/key-platform/): a demo for each service
 - [Custom mobile apps](https://keytechnologies.si/mobile-apps.html): iPhone and Android apps, including an Android APK file the client owns, plus the websites and systems behind them
@@ -47,7 +47,7 @@ Key Technologies works worldwide and can communicate in any language using AI, i
 - [Private LLM Computer](https://keytechnologies.si/key-platform/demos/private-llm.html)
 - [Cybersecurity and network hardening](https://keytechnologies.si/key-platform/demos/cybersecurity.html)
 - [AI Security Check-Up: AI tools, with your permission, look for known weaknesses; a person reviews every finding; no guarantee](https://keytechnologies.si/key-platform/demos/ai-security-checkup.html)
-- [Free Website Audit: a person looks over your website for speed, accessibility, search visibility and known security weaknesses and tells you what they find](https://keytechnologies.si/key-platform/demos/free-website-audit.html)
+- [Website Audit: a person looks over your website for speed, accessibility, search visibility and known security weaknesses and tells you what they find](https://keytechnologies.si/key-platform/demos/free-website-audit.html)
 
 ## Locations
 - [Languages](https://keytechnologies.si/languages.html): working with Key Technologies in your language, in writing and by voice

@@ -104,7 +104,7 @@
      9 nav links plus the logo and Contact button, 1120px wasn't enough at
      ANY viewport width (the .wrap cap applies even on a 1920px screen),
      which was pushing "Services" flush against the logo with zero gap and
-     wrapping "Free Website Audit" to two lines. Give the header its own
+     wrapping "Website Audit" to two lines. Give the header its own
      wider container; body content keeps the narrower 1120px for readability. */
   header .wrap{max-width:1360px;}
   .nav-row{
