@@ -334,13 +334,13 @@
   function say(t,cls){var m=$('rv-msg');m.hidden=false;m.className='kc-msg '+(cls||'');m.textContent=t}
   function stat(t,cls){var m=$('rv-status');m.className='kc-msg '+(cls||'');m.textContent=t}
   function copy(t){try{navigator.clipboard.writeText(t).catch(function(){})}catch(e){}}
-  if(!id){stat('No draft id in the link. Ask Claude for the review link.','err');return}
+  if(!id){stat('No draft id in the link. Ask us for the review link.','err');return}
   fetch('content/'+id+'.json?x='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     item={type:d.type,title:d.title,summary:d.summary||'',body:JSON.stringify(d.blocks||[]),image:d.image||'',link:d.link||'',sources:d.sources||''};
     window.KTContent.render(item,$('rv-box'),{draft:true});
     $('rv-bar').hidden=false; $('rv-sub').textContent='Draft: '+id;
     check();
-  }).catch(function(){stat('I could not find that draft ('+id+'). Ask Claude for a new link.','err')});
+  }).catch(function(){stat('I could not find that draft ('+id+'). Ask us for a new link.','err')});
   function check(){
     fetch(DB+'/approved/'+id+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
       live=!!j; $('rv-down').hidden=!live;
@@ -348,7 +348,7 @@
     }).catch(function(){stat('Not on the public site yet. Read it, then press Approve or Not approve.')});
   }
   function owner(){ if(window.OWNER_AUTH&&window.OWNER_AUTH.signedIn())return true; if(window.OWNER_AUTH)window.OWNER_AUTH.dialog(); say('Sign in as owner first (the round button at the bottom right), then press the button again.','err'); return false }
-  function refused(){ say('The database did not accept that. If the one-time database step is not done yet, just tell Claude: "Approved '+id+'" and it will be published for you. (Copied that message for you.)','err'); copy('Approved '+id) }
+  function refused(){ say('The database did not accept that. If the one-time database step is not done yet, just tell us: "Approved '+id+'" and it will be published for you. (Copied that message for you.)','err'); copy('Approved '+id) }
   function put(path,body){return fetch(DB+path+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
   $('rv-ok').onclick=function(){
     if(!item||!owner())return;
@@ -365,7 +365,7 @@
   $('rv-send').onclick=function(){
     var why=$('rv-reason').value.trim(); if(!why){say('Write a short reason first.','err');return}
     var note='Not approved: '+id+' - '+why; copy(note);
-    var done=function(){say('Saved. I copied this for you, paste it to Claude: '+note,'ok')};
+    var done=function(){say('Saved. I copied this for you, send it to us: '+note,'ok')};
     if(window.OWNER_AUTH&&window.OWNER_AUTH.signedIn()){put('/notes/'+id,{decision:'not-approved',reason:why.slice(0,1000),at:{'.sv':'timestamp'}}).then(done,done)}else done();
   };
   $('rv-down').onclick=function(){

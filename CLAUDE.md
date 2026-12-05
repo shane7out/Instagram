@@ -17,6 +17,7 @@ See docs/key-integration/NEXT_STEPS.md (standing rules) and .github/db-task/LVR-
 every coupon expires within 30 days, no PIN changes, and nothing live in the database until Shane runs the Mac command.
 
 ## Standing rule: when Shane sends a video (decided 2026-12-01, "remember, you know what to do with it")
+- PAUSED 2026-12-05 (Shane: "we only want to use our marketing brand and layouts for right now. I might change that later"): do NOT publish other people's videos, creator credit cards, creator photos or creator-branded layouts on the public site. Use only Key Technologies' own brand, videos and layouts until he says otherwise. If he sends a video, tell him it is on hold and keep it in the notes, not on the site.
 - Do the whole job without asking: watch it fully (extract frames and the burned-in captions, no speech-to-text here), fact-check what can be checked, then put it where it belongs:
   the matching service page or guide (security videos go on the security pages: cybersecurity.html and security-technology.html and a briefing guide), in the right category.
   If we do not offer that as a service, propose it as a service (a demo like services 31 and 32). Shane may later take a service off; keep a backup folder instead of deleting.
@@ -250,3 +251,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 ## Standing rule: education shows only 5-second level previews, and never mentions Claude (decided 2026-12-05, replaces the 23-second previews)
 - Shane: "don't show people very much, only maybe like a 5-second of the video. Say this is level 1 and so forth, but don't talk about Claude." The education page, videos page, home card and sitemap show two NEW silent 5-second clips made for this (video/education-level-1-teaser-v2.mp4 and -2-; a star, the pill LEVEL 1 or LEVEL 2, a title, one line). No lesson content, no transcript, no audio, and no word Claude anywhere on public pages (robots.txt crawler names excepted). The old preview clips are in docs/key-integration/backup-education-full/previews/.
+
+## Standing rule: the word Claude never appears on the site (decided 2026-12-05)
+- Shane: "Don't talk about Claude anywhere." No public or private page text, video, certificate, schema or description says Claude (the Claude course previews and the creator guest video are off the site). Only exception: robots.txt crawler names (ClaudeBot and similar), which are technical rules, not text for people. Say "us" or "your AI/SI team" instead.
