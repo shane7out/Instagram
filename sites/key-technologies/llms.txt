@@ -84,6 +84,7 @@ Note: the demos on this site are just some of the projects Key Technologies has 
 - [Check a certificate: type a code to see the name, course and date](https://keytechnologies.si/verify.html)
 - [News and posts: short plain-English posts on AI, security and post-quantum news, written by AI/SI](https://keytechnologies.si/news.html)
 - [Rewards software for your business](https://keytechnologies.si/rewards-software.html): a rewards program for customers with no password, a dashboard, events and giveaways, set up in your language. Includes a ten-minute animated tour (video with transcript and audio-only version).
+- [Key Rewards and Rewards Software, side by side (video, 1:52)](https://keytechnologies.si/rewards.html#both): free keys for our audience, and a reward system for your own customers; made-up sample data, AI-narrated video with transcript.
 - [Case study: Key Rewards](https://keytechnologies.si/case-study-key-rewards.html): how a no-password restaurant rewards program was built, how it works and what is real today.
 - [How we handle your data and access](https://keytechnologies.si/trust.html): what access we ask for, where information is kept, what we do not claim, how to report a security concern.
 - [Program terms](https://keytechnologies.si/rewards-terms.html) and [privacy](https://keytechnologies.si/rewards-privacy.html)
