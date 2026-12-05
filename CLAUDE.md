@@ -56,7 +56,7 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 ## Standing rule: Las Vegas ONLY (decided 2026-12-03)
 - Shane: "Take Manhattan Beach out completely and just focus on Las Vegas. Don't let people know it is Manhattan Beach and Las Vegas. Just say Las Vegas only." Also removed from the top of the home page: the "most at home with restaurants and hospitality" line.
   Say "Las Vegas, Nevada" as the one location everywhere (footer, locations, schema address and areaServed, llms.txt, page descriptions). Do not name Manhattan Beach, the South Bay, Los Angeles, Southern California or California as where we are or where we work. The old Manhattan Beach and Los Angeles addresses already redirect to the home page.
-  Shane's real Instagram brands (OrangeCounty_Restaurants, SanDiego_Restaurants) and the CRM of about 10,000 restaurants in Las Vegas and Orange County stay as facts about the work he has built, not as service areas. "Online anywhere" may be said as how we work with people, without naming places.
+  Shane's real Instagram brands (OrangeCounty_Restaurants, SanDiego_Restaurants) and stay as facts about the work he has built, not as service areas (2026-12-05: Shane does NOT want his operation described: no CRM size, no number of restaurants or businesses he tracks, no "outreach database" anywhere public). "Online anywhere" may be said as how we work with people, without naming places.
 
 ## Standing rule: we never SELL, we SHOW (decided 2026-12-03)
 - Shane: "Don't ever use the word sell. We never sell anything. That has to go throughout the whole marketing. We don't sell, we show."
@@ -209,3 +209,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 ## Standing rule: it is "Rewards", never "Rewards Software" (decided 2026-12-05)
 - Shane: "Remember, I don't want the rewards software" (he had said: we call it Rewards and Key Rewards). Everywhere visible (pages, titles, descriptions, schema, llms.txt, cards, guides, the demo) say "Rewards" for the business system and "Key Rewards" for the keys. File names and addresses (rewards-software.html) stay as they are. The two Rewards videos (tour v15, pair v3) still show "Rewards Software" in their own picture/narration; fix when they are next re-made.
+
+## Standing rule: do not describe Shane's operation (decided 2026-12-05)
+- Shane: "Remove that part where I keep watch on 10,000 restaurants. Take that out everywhere. I don't want people to know my operation." Never state how many restaurants or businesses Shane tracks, that he runs an outreach database, or how his own CRM is used. The CRM is only offered as a service for the customer's business. Removed from the home bio and the 8 industry pages (restaurants, law, real estate, medical and dental, chiropractors, e-commerce, website development, mobile apps). The old generators build_*_page.py still contain the proof text: do not re-run them.

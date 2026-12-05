@@ -2,7 +2,7 @@
 """Builds sites/key-technologies/mobile-apps.html (Shane, 2026-11-17: "go heavily into the SEO ... custom apps for Android and Apple, and independent, like their own
 APK file ... known as the people that know how to build apps, websites"). Same layout, header, form and footer as the law-firm page, with the words replaced.
 Idempotent. Run from the repo root after build_restaurant_page.py. Adds the sitemap and llms.txt entries.
-Only claims already on the site are used (42+ years of computer and software experience; about 10,000 businesses in Shane's own CRM). No prices, no client
+Only claims already on the site are used (42+ years of computer and software experience; many businesses in Shane's own CRM). No prices, no client
 results, no reviews, no rankings. Platform facts are stated carefully: Android can install an APK file directly, iPhone apps go through the App Store or TestFlight."""
 import re, json, pathlib
 root = pathlib.Path('sites/key-technologies')
@@ -61,11 +61,11 @@ s = s[:i] + '<div class="service-grid">\n' + html + '    ' + s[j:]
 sub('<h2>Shane designed and runs his own CRM — this isn\'t theory</h2>', '<h2>We have been building software for a very long time</h2>')
 sub('''This is not just a CRM idea. Shane personally
       designed and operates a custom CRM and outreach database, tracking relationships and follow-ups across
-      about 10,000 businesses today. The same approach — built around how the work actually happens, not a
+      many businesses today. The same approach — built around how the work actually happens, not a
       generic template — is what gets built for your intake process.''',
     '''Shane has been building websites and software since long before
       apps existed, and still designs and runs his own custom systems today, including a CRM and outreach database
-      that tracks about 10,000 businesses. Apps, websites and the systems behind them are the same craft: built
+      that tracks many businesses. Apps, websites and the systems behind them are the same craft: built
       around how the work actually happens, not around a template.''')
 sub('<div class="stat-number">200,000+</div>', '<div class="stat-number">42+ yrs</div>')
 sub('<div class="stat-label">Combined audience built and grown from scratch across the brands Shane runs</div>', '<div class="stat-label">Hands-on experience with computers and software</div>')

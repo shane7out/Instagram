@@ -14,7 +14,7 @@ Last updated 2026-11-10. Honest note: nobody can promise rank #1. Ranking takes 
 - Guide "How Key Technologies works with a business, step by step" (2026-11-06): the process from the free call to a working system, what stays yours, what we will not do; FAQ schema; sitemap and llms.txt auto-added. Uses only claims already on the site (free 30-minute call, permission levels, accounts stay in your name).
 - Guide "AI phone answering for dental and law offices: what it should and should not do" (2026-11-06): general information, no legal, medical or compliance claims, links to the phone demo and the dental and law pages; sitemap and llms.txt auto-added.
 - Guide "How a restaurant rewards program works, and what to check before you start" (2026-11-07): general information, not legal advice; mentions the Key Rewards demo; no prices, no stats.
-- Restaurant page (the strongest vertical: Shane keeps watch on about 10,000 restaurants), Las Vegas page, languages page.
+- Restaurant page (the strongest vertical: Shane runs his own CRM), Las Vegas page, languages page.
 - Visitor counter + Owner report (Sources tab shows which pages and sites bring visitors).
 
 - Quality net (2026-11-10): the site-check workflow tests links, titles, descriptions, sitemap and every page in light and dark on phone widths on every push; structured data on all indexable pages parses and carries no prices, ratings or reviews; page speed is good (home page about 344 KB in total); tap targets enlarged; home headline now reads "We help you make your business smarter."; the key logo is blue.

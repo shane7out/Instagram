@@ -55,11 +55,11 @@ s = s[:i] + '<div class="service-grid">\n' + html + '    ' + s[j:]
 sub('<h2>Shane designed and runs his own CRM — this isn\'t theory</h2>', '<h2>Shane designs and runs his own systems — this isn\'t theory</h2>')
 sub('''This is not just a CRM idea. Shane personally
       designed and operates a custom CRM and outreach database, tracking relationships and follow-ups across
-      about 10,000 businesses today. The same approach — built around how the work actually happens, not a
+      many businesses today. The same approach — built around how the work actually happens, not a
       generic template — is what gets built for your intake process.''',
     '''This is not just an idea. Shane personally
       designed and operates a custom CRM and outreach database, tracking relationships and follow-ups across
-      about 10,000 businesses today. The same approach, built around how the work actually happens and not a
+      many businesses today. The same approach, built around how the work actually happens and not a
       generic template, is what gets built for your practice.''')
 sub('<div class="stat-number">200,000+</div>', '<div class="stat-number">~10,000</div>')
 sub('<div class="stat-label">Combined audience built and grown from scratch across the brands Shane runs</div>',
