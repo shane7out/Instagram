@@ -333,7 +333,7 @@
   .nav button{width:100%;display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:transparent;cursor:pointer;text-align:left;color:var(--dim)}
   .nav button:hover{background:rgba(255,255,255,.04);color:var(--ink)}
   .nav button.on{background:rgba(0,168,225,.14);color:var(--ink);box-shadow:inset 3px 0 0 var(--blue)}
-  .nav .n{margin-left:auto;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--dim)}
+  .nav .n{margin-left:auto;font-size:12px;font-weight:800;padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--dim)}
   .nav button.on .n{background:var(--blue);color:#04121f}
 
   .listcol{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--bg2)}
@@ -353,7 +353,7 @@
   .row.unread::after{content:"";position:absolute;right:16px;top:50%;margin-top:8px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
   .row .sub{color:var(--dim);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .row .when{color:var(--faint);font-size:12px;white-space:nowrap}
-  .chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--dim);white-space:nowrap}
+  .chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--dim);white-space:nowrap}
   .chip.signup{background:rgba(255,255,255,.10);color:#e6eef7}
   .chip.form{background:rgba(0,168,225,.16);color:#7fd6f5}
   .empty{padding:48px 24px;text-align:center;color:var(--faint)}
@@ -366,7 +366,7 @@
   .hero p{margin:4px 0 0;color:var(--dim)}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
   .status{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-  .status button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;font-weight:700;color:var(--dim)}
+  .status button{min-height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;font-weight:700;color:var(--dim)}
   .status button.on{background:var(--blue);border-color:var(--blue);color:#04121f}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-bottom:18px}
   .kv{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -377,7 +377,7 @@
   .placeholder b{display:block;font:700 22px Georgia,serif;color:var(--dim);margin-bottom:6px}
   .grp{position:sticky;top:0;z-index:2;padding:8px 16px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);background:var(--bg2);border-bottom:1px solid var(--line)}
   .skel{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
-  .skel i{display:block;border-radius:999px;background:linear-gradient(90deg,#1a2530,#243346,#1a2530);background-size:200% 100%;animation:sh 1.2s infinite}
+  .skel i{display:block;border-radius:8px;background:linear-gradient(90deg,#1a2530,#243346,#1a2530);background-size:200% 100%;animation:sh 1.2s infinite}
   .skel i:first-child{width:44px;height:44px}
   .skel b{display:block;height:12px;border-radius:6px;margin:6px 0 10px;background:linear-gradient(90deg,#1a2530,#243346,#1a2530);background-size:200% 100%;animation:sh 1.2s infinite}
   @keyframes sh{from{background-position:200% 0}to{background-position:-200% 0}}
@@ -395,7 +395,7 @@
     #app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
     .nav{display:flex;gap:8px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;background:var(--bg2)}
     .nav h2{display:none}
-    .nav button{width:auto;flex:none;border:1px solid var(--line2);border-radius:999px;min-height:38px}
+    .nav button{width:auto;flex:none;border:1px solid var(--line2);border-radius:8px;min-height:38px}
     .nav button.on{box-shadow:none}
     .listcol{border-right:0}
     .detail{display:none}
