@@ -106,7 +106,7 @@ window.addEventListener('load',darkCanvas);
    (for lists the page draws itself). Skips code, buttons, forms and anything with very long words. If joining would make a narrow screen scroll sideways, the
    joins that widened it are undone. Also asks the browser for balanced headings and pretty paragraphs. */
 (function(){
-var SEL='p,li,h1,h2,h3,h4,dd,figcaption,blockquote,summary,.svc-desc,.lead';
+var SEL='p,li,h2,h3,h4,dd,figcaption,blockquote,summary,.svc-desc,.lead';   // not h1: big headlines are only balanced, never joined
 var SKIP='script,style,pre,code,textarea,button,select,option,input,label,svg,[data-no-orphan]';
 try{var st=document.createElement('style');st.textContent='h1,h2,h3{text-wrap:balance}p,li,.svc-desc,.lead{text-wrap:pretty}';document.head.appendChild(st)}catch(e){}
 function lastText(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;while((n=w.nextNode())){if(n.nodeValue.trim())last=n}return last}
@@ -131,6 +131,7 @@ function run(){
     var a=document.querySelectorAll(SEL),i;
     for(i=0;i<a.length;i++){
       var el=a[i];if(el.__orph||el.closest(SKIP)||inColumns(el))continue;
+      if(parseFloat(getComputedStyle(el).fontSize)>26)continue;   // large type is left to the browser's balancing
       var n=lastText(el);if(!n||(n.parentNode&&n.parentNode.closest&&n.parentNode.closest(SKIP)))continue;
       var t=n.nodeValue,m=t.match(/(\S+)[ ]+(\S+)[ ]+(\S+)(\s*)$/);
       if(!m||(m[1]+m[2]+m[3]).length>30)continue;
