@@ -3,8 +3,8 @@
 and the same menu inside key-platform/brandbar.js. Edit the lists below, then run:  python3 docs/key-integration/sync_menus.py   (idempotent)."""
 import re,glob,os
 ROOT='sites/key-technologies'
-DESK=[('Home','index.html'),('Rewards Software','rewards-software.html'),('Key Rewards','rewards.html'),('We&rsquo;re hiring','hiring.html'),('About Shane','index.html#about'),('Services','index.html#services'),('Education','education.html'),('FAQ','index.html#faq')]
-EXPLORE=[('Home','index.html'),('Rewards Software','rewards-software.html'),('Key Rewards','rewards.html'),('We&rsquo;re hiring','hiring.html'),('About Shane','index.html#about'),('Services','index.html#services'),('Demo videos','videos.html'),('Education','education.html'),('Games','games.html'),('News','news.html'),('Mindset','mindset.html'),('Everything we built','index.html#everything'),('Guides','guides/index.html'),('Languages','languages.html'),('Industries','index.html#industries'),('Solutions','index.html#solutions'),('How It Works','index.html#method'),('Results','index.html#results')]
+DESK=[('Home','index.html'),('Rewards','rewards-software.html'),('Key Rewards','rewards.html'),('We&rsquo;re hiring','hiring.html'),('About Shane','index.html#about'),('Services','index.html#services'),('Education','education.html'),('FAQ','index.html#faq')]
+EXPLORE=[('Home','index.html'),('Rewards','rewards-software.html'),('Key Rewards','rewards.html'),('We&rsquo;re hiring','hiring.html'),('About Shane','index.html#about'),('Services','index.html#services'),('Demo videos','videos.html'),('Education','education.html'),('Games','games.html'),('News','news.html'),('Mindset','mindset.html'),('Everything we built','index.html#everything'),('Guides','guides/index.html'),('Languages','languages.html'),('Industries','index.html#industries'),('Solutions','index.html#solutions'),('How It Works','index.html#method'),('Results','index.html#results')]
 COMPANY=[('Las Vegas','las-vegas.html'),('Locations','index.html#locations'),('FAQ','index.html#faq')]
 def lis(items,pre,ind): return ''.join('\n%s<li><a href="%s%s">%s</a></li>'%(ind,pre,h,t) for t,h in items)+'\n'
 n=0

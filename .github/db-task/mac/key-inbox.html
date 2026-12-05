@@ -294,7 +294,7 @@
     var bar = document.createElement('div'); bar.id = 'ktbb'; bar.setAttribute('role', 'banner');
     bar.innerHTML = '<a class="b" href="' + SITE + '" aria-label="KeyTechnologies.si, home"><img src="' + SITE + 'brand/key-gold-120.png" alt=""><div>KEYTECHNOLOGIES<span>.SI</span></div></a><div class="r"><a href="' + SITE + '" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><button type="button" id="ktbBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>';
     var menu = document.createElement('nav'); menu.id = 'ktbm'; menu.setAttribute('aria-label', 'Menu');
-    var L = [['Website home', SITE], ['Inbox (website messages)', 'https://lvr-data-a60c1.web.app/key-inbox.html'], ['Dashboard (CRM and database)', 'https://lvr-data-a60c1.web.app/'], ['Key Technologies prospect list', 'https://lvr-data-a60c1.web.app/kt-crm.html'], ['Visitors', SITE + 'key-pageviews.html'], ['My email', 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1'], ['Rewards Software', SITE + 'rewards-software.html'], ['Key Rewards', SITE + 'rewards.html'], ['We’re hiring', SITE + 'hiring.html'], ['News', SITE + 'news.html']];
+    var L = [['Website home', SITE], ['Inbox (website messages)', 'https://lvr-data-a60c1.web.app/key-inbox.html'], ['Dashboard (CRM and database)', 'https://lvr-data-a60c1.web.app/'], ['Key Technologies prospect list', 'https://lvr-data-a60c1.web.app/kt-crm.html'], ['Visitors', SITE + 'key-pageviews.html'], ['My email', 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1'], ['Rewards', SITE + 'rewards-software.html'], ['Key Rewards', SITE + 'rewards.html'], ['We’re hiring', SITE + 'hiring.html'], ['News', SITE + 'news.html']];
     menu.innerHTML = '<button type="button" class="x" aria-label="Close menu">&times;</button><p>Owner tools</p>' + L.map(function (x) { return '<a href="' + x[1] + '">' + x[0] + '</a>'; }).join('');
     document.body.insertBefore(bar, document.body.firstChild); document.body.appendChild(menu);
     var b = document.getElementById('ktbBtn');
@@ -505,21 +505,48 @@
     header .iconbtn + .iconbtn{margin-left:0}
     header .brand small{display:none}
   }
+
+  /* ---- MODERN LOOK (Shane 2026-12-05: "make the inbox more modern; one click sign in; key and keytechnologies.si always up there") ---- */
+  :root{--bg:#0a1824;--bg2:#0c1d2c;--panel:#10263a;--card:#12283c;--line:#1b3550;--line2:#2b4a68}
+  body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Arial,sans-serif;background:linear-gradient(#0a1824,#07111a)}
+  #gate{background:radial-gradient(ellipse 70% 45% at 50% 40%,rgba(0,168,225,.30),transparent 70%),radial-gradient(circle,rgba(255,255,255,.06) 1.4px,transparent 1.8px) 0 0/30px 30px,linear-gradient(#0a1824,#071019);gap:18px}
+  #gate .gkey{width:84px;height:auto;display:block;filter:drop-shadow(0 0 16px rgba(249,215,92,.45))}
+  #gate .gname{font:800 22px/1 Lato,-apple-system,Arial,sans-serif;letter-spacing:.04em;color:#fff}#gate .gname span{color:#22c0f7}
+  .btn.big{min-height:54px;padding:0 44px;font-size:18px;font-weight:800;border-radius:14px;box-shadow:0 0 24px rgba(0,168,225,.35)}
+  .brand{text-transform:none;letter-spacing:-.01em;gap:10px}.brand span{font:800 24px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+  header{background:rgba(10,24,36,.9);border-bottom:1px solid var(--line)}
+  .search input{background:var(--panel);border-color:var(--line);border-radius:14px}
+  .iconbtn{border-radius:12px;background:var(--panel);border-color:var(--line)}
+  .nav{background:transparent;border-right-color:var(--line)}
+  .nav button{border-radius:12px;min-height:44px}.nav button.on{background:rgba(0,168,225,.16);box-shadow:none}
+  .listcol{background:transparent;border-right-color:var(--line)}
+  .listhead h3{font:800 22px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;letter-spacing:-.01em}
+  #list{padding:6px 10px 14px}
+  .row{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:8px 0;padding:14px;transition:border-color .15s,transform .1s}
+  .row:hover{background:var(--card);border-color:var(--line2)}.row:active{transform:scale(.995)}
+  .row.sel{background:rgba(0,168,225,.12);border-color:#00a8e1}.row.sel::before{display:none}
+  .av{background:linear-gradient(135deg,#22c0f7,#00a8e1);box-shadow:0 0 0 3px rgba(0,168,225,.15)}
+  .grp{position:static;background:transparent;border:0;padding:14px 6px 2px;color:#7fa3bc}
+  .detail{padding:24px clamp(16px,4vw,44px)}
+  .hero h2{font:800 clamp(24px,3.4vw,32px)/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;letter-spacing:-.01em}
+  .card,.msg{border-radius:18px;border-color:var(--line);background:var(--card)}
+  .msg{border-left:3px solid #00a8e1}
+  .placeholder b{font:800 22px -apple-system,Arial,sans-serif}
+  .toast{background:var(--panel);border-color:var(--line2)}
 </style>
 </head>
 <body>
 
 <div id="gate">
-  <div class="mark">Key Technologies</div>
-  <h1>Inbox</h1>
-  <p>Every message from your website forms and every sign-up, in one place. Opens only when you are signed in as the owner.</p>
-  <button type="button" class="btn gold" id="signInBtn">Sign in as owner</button>
-  <p id="gateMsg" role="status" style="min-height:22px;color:var(--red)"></p>
+  <img class="gkey" src="https://keytechnologies.si/brand/key-gold-120.png" alt="" width="84" height="40">
+  <div class="gname">KEYTECHNOLOGIES<span>.SI</span></div>
+  <button type="button" class="btn gold big" id="signInBtn">Sign in</button>
+  <p id="gateMsg" role="status" style="min-height:22px;color:var(--red);margin:0"></p>
 </div>
 
 <div id="app" class="hidden">
   <header>
-    <div class="brand"><span class="dot" aria-hidden="true"></span>Key Technologies <small>Inbox</small></div>
+    <div class="brand"><span>Inbox</span></div>
     <div class="search">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Search name, email, business, message" aria-label="Search the inbox" autocomplete="off">
