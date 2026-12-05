@@ -56,6 +56,16 @@
     v.setAttribute('playsinline', '');
     var cp = v.hasAttribute('data-click-to-play'), STEP = cp ? 30 : 10;
     var w = document.createElement('div'); w.style.cssText = 'position:relative'; v.parentNode.insertBefore(w, v); w.appendChild(v);
+    /* Shane 2026-12-05: "the bottom part was chopped off ... make sure it is all blue around it". The control bar sits over the bottom edge of the video, so a border drawn on the <video> itself was hidden there.
+       The border, rounded corners and size limits now belong to the WRAPPER, and the bar sits inside it: the blue line runs cleanly all the way round. */
+    (function () {
+      var cs = window.getComputedStyle(v), bw = parseFloat(cs.borderTopWidth) || 0;
+      if (!bw) return;
+      w.style.border = cs.borderTopWidth + ' ' + cs.borderTopStyle + ' ' + cs.borderTopColor; w.style.borderRadius = cs.borderTopLeftRadius; w.style.overflow = 'hidden'; w.style.boxSizing = 'border-box';
+      w.style.background = cs.backgroundColor; w.style.maxWidth = cs.maxWidth === 'none' ? '' : cs.maxWidth; w.style.marginLeft = v.style.marginLeft || (v.style.margin ? v.style.margin.split(' ').pop() : ''); w.style.marginRight = v.style.marginRight || (v.style.margin ? v.style.margin.split(' ').pop() : '');
+      w.style.marginTop = v.style.marginTop || ''; w.style.marginBottom = v.style.marginBottom || '';
+      v.style.border = '0'; v.style.borderRadius = '0'; v.style.maxWidth = 'none'; v.style.margin = '0'; w.setAttribute('data-vframe', '1');
+    })();
     var b = document.createElement('button'); b.type = 'button'; b.textContent = '🔊 Tap for sound'; b.hidden = true;
     b.style.cssText = 'position:absolute;left:12px;bottom:58px;z-index:3;min-height:48px;padding:0 20px;border-radius:14px;border:2px solid #00a8e1;background:rgba(15,23,30,.92);color:#fff;font:800 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 0 0 4px rgba(0,168,225,.25)';
     // (Shane, 2026-12-02: "remove the button that says tap for sound") the button is no longer put on the page; the speaker icon in the bar and a tap anywhere still turn the sound on
@@ -83,7 +93,7 @@
     v.setAttribute('disableremoteplayback', ''); v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback');
     v.style.cursor = 'pointer';
     var bar = document.createElement('div'); bar.setAttribute('data-vbar', '1'); bar.style.cssText = 'position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 10px;background:linear-gradient(transparent,rgba(0,0,0,.78));font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff';
-    var rd = (window.getComputedStyle(v).borderBottomLeftRadius || '0px'); bar.style.borderRadius = '0 0 ' + rd + ' ' + rd; bar.style.overflow = 'hidden';
+    var rd = (w.style.borderRadius || window.getComputedStyle(v).borderBottomLeftRadius || '0px'); if (w.getAttribute('data-vframe')) rd = '0px';   // the wrapper clips the corners now bar.style.borderRadius = '0 0 ' + rd + ' ' + rd; bar.style.overflow = 'hidden';
     if (!document.getElementById('vap-css')) { var st = document.createElement('style'); st.id = 'vap-css'; st.textContent = '.vap-b:focus-visible,.vap-r:focus-visible{outline:3px solid #7cc4ff;outline-offset:-3px}.vap-b:active{background:rgba(255,255,255,.16)!important}'; document.head.appendChild(st); }
     function mk(label) { var x = document.createElement('button'); x.type = 'button'; x.className = 'vap-b'; x.setAttribute('aria-label', label); x.style.cssText = 'flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center'; return x; }
     var sh = mk('Share this video'), pp = mk('Play'), bk = mk('Back ' + STEP + ' seconds'), fw = mk('Forward ' + STEP + ' seconds'), mu = mk('Sound'), sk = document.createElement('input'), tm = document.createElement('span');
