@@ -1,6 +1,6 @@
 /* Shared components for pages built after the homepage (city pages, etc.). Copied from the homepage styles; keep in sync if those change. */
   /* ---- trust strip ---- */
-  .trust-band{padding-block:0 12px;border-top:none;}
+  .trust-band{padding-block:0 32px;border-top:none;}
   .trust-grid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0;padding:0;}
   .trust-grid li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;}
   .trust-grid b{font-size:20px;font-weight:900;color:#fff;line-height:1.2;}
