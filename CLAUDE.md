@@ -238,3 +238,5 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - Shane: "Only give them a demo in the education. Don't give them the full access to watch a 1.5-minute video. Not right now." The education page, the videos page, the home card and the sitemap use 23-24 second PREVIEW clips of Lessons 1 and 2 (video/education-lesson-1-*-preview-v1.mp4); no full lesson video, no listen-only audio and no full transcript is on the live site. The full files are kept in docs/key-integration/backup-education-full/. Real protection (students only) needs private storage and sign-in, which comes with the payment step. Anything in the PUBLIC repo can still be found by someone who looks, so do not treat this as secret.
 
 - 2026-12-05: Shane put the DATING SITE on hold ("hold off on the dating site, focus on Key Technologies"). Do not bring it up, suggest steps for it, or include it in Mac steps until he raises it.
+
+- Certification classes (Shane, 2026-12-05): as the classes get harder, students will need a computer or access to a remote computer (said on certification.html, Levels section). Do not claim which classes work on a phone until he says.
