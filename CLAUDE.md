@@ -216,3 +216,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - 2026-12-05: the home hero eyebrow says only "AI/SI tools" (Shane: no Las Vegas, Nevada at the very top). Las Vegas stays everywhere else as the one location.
 
 - 2026-12-05: never say or imply that "all websites should be rebuilt" (Shane believes it but does not want it told). Say "we love building websites".
+
+## Standing rule: no sticky bottom button; "free" cheapens the site (decided 2026-12-05)
+- Shane: "Let's get rid of this button on the bottom. It's too heavy... anything to do with free devalues the website right off the gate." The sticky "Get My Free Review" bar (cta-bar.js) is deleted from every page and its installer script removed: never add a fixed bar at the bottom of the screen. Prefer wording without "free" in new buttons and headlines (the Free Website Audit service and the free Key Rewards keys are the exceptions Shane named himself; ask before using "free" anywhere else).
