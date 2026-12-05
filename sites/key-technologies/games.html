@@ -75,7 +75,7 @@
 <main id="main" class="wrap kp-main">
 <nav class="kp-switch" aria-label="Games"><span class="lbl">Games</span><a href="index.html">Home</a><a href="#play">Play</a><a href="#build">Help build the next game</a></nav>
 <section class="page active" style="display:block;padding-top:6px">
-<div class="hero"><span class="eyebrow">Games</span><h1 style="margin-top:10px">Play a game we built here</h1><p>We build tools for businesses, and we also build games. This is a small one, made inside this site. It is free to play. You can help us decide what to build next.</p></div>
+<div class="hero"><span class="eyebrow">Games</span><h1 style="margin-top:10px">Play a game we built here</h1><p>We build tools for businesses, and we also build games. These are small ones, made inside this site. It is free to play. You can help us decide what to build next.</p></div>
 <style>
 .gm-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 36px;align-items:start;margin-top:18px}
 @media(min-width:900px){.gm-wrap{grid-template-columns:minmax(0,420px) minmax(0,1fr)}}
@@ -86,14 +86,54 @@
 .gm-actions{padding:12px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .gm-actions .primary{border-radius:12px}
 .gm-note{padding:0 14px 14px;font-size:.88em;color:var(--ink-dim)}
+.gm-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px;max-width:520px}@media(min-width:560px){.gm-tabs{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
+.gm-tab{font:inherit;font-weight:800;font-size:14px;min-height:46px;padding:0 10px;border-radius:12px;border:1px solid var(--key-blue,#00a8e1);background:rgba(0,168,225,.08);color:var(--ink,#f6f8fb);cursor:pointer}.gm-tab[aria-pressed="true"]{background:var(--key-blue,#00a8e1);color:#04121f}
+.gm-panel[hidden]{display:none}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 14px}
+.mc{position:relative;aspect-ratio:1;border:1.5px solid rgba(76,195,241,.55);border-radius:12px;background:rgba(0,168,225,.14);color:#fff;cursor:pointer;padding:0;perspective:600px;font:inherit}
+.mc .back,.mc .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:11px;backface-visibility:hidden;transition:transform .35s}
+.mc .back{font-size:26px;font-weight:900;color:#4cc3f1;transform:rotateY(0)}.mc .face{transform:rotateY(180deg);background:#0f2a42;color:#f9d75c}
+.mc.up .back,.mc.done .back{transform:rotateY(-180deg)}.mc.up .face,.mc.done .face{transform:rotateY(0)}
+.mc.done{border-color:#4cc3f1;box-shadow:0 0 14px rgba(0,168,225,.55)}.mc.done .face{color:#4cc3f1}
+.lpwrap{padding:14px;display:flex;justify-content:center}#lpDial{width:100%;max-width:300px;height:auto;touch-action:none;cursor:pointer}
+.lpr{fill:#0f2a42;stroke:#00a8e1;stroke-width:3}.lpt{fill:none;stroke:#1d3a52;stroke-width:14}.lpz{fill:none;stroke:#4cc3f1;stroke-width:14;stroke-linecap:butt;filter:drop-shadow(0 0 6px rgba(76,195,241,.9))}.lpn{stroke:#f9d75c;stroke-width:4;stroke-linecap:round}.lph{fill:#f9d75c}
+#lpDial.ok .lpr{stroke:#4cc3f1;fill:#14405f}#lpDial.bad .lpr{stroke:#ff6b5e}
+.ccwrap{padding:12px 14px;min-height:300px}.ccb{display:grid;gap:6px}.ccr{display:flex;align-items:center;justify-content:space-between;gap:12px}.ccr.cur{margin-top:10px}
+.ccg{display:flex;gap:8px}.ccg span{width:44px;height:44px;border-radius:10px;border:1.5px solid rgba(76,195,241,.5);background:#0f2a42;color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}.ccr.cur .ccg span{background:rgba(0,168,225,.08)}.ccr.cur .ccg span.on{border-color:#4cc3f1;background:rgba(0,168,225,.25)}
+.ccf{display:grid;grid-template-columns:repeat(4,12px);gap:6px}.ccf i{width:12px;height:12px;border-radius:50%;display:block}.ccf i.ex{background:#4cc3f1}.ccf i.nr{border:2px solid #4cc3f1}
+.cckeys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0 14px 8px}.cckeys button{min-height:48px;border-radius:12px;border:1.5px solid rgba(76,195,241,.55);background:rgba(0,168,225,.16);color:#fff;font:900 20px Lato,system-ui,sans-serif;cursor:pointer}.cckeys button:active{background:#00a8e1;color:#04121f}.cckeys button.wide{grid-column:1/-1;font-size:14px;min-height:40px}
 .gm-box{border:1px solid var(--line,#2b3a48);border-radius:12px;background:rgba(0,168,225,.06);padding:14px 16px;margin:0 0 14px}
 </style>
+<div class="gm-tabs" role="group" aria-label="Choose a game"><button type="button" class="gm-tab" data-g="catch" aria-pressed="true">Key Catch</button><button type="button" class="gm-tab" data-g="match" aria-pressed="false">Key Match</button><button type="button" class="gm-tab" data-g="lock" aria-pressed="false">Lock Pick</button><button type="button" class="gm-tab" data-g="code" aria-pressed="false">Code Cracker</button></div>
 <div class="gm-wrap" id="play">
+ <div class="gm-left">
+ <div class="gm-panel" id="catch">
  <div class="gm-card" aria-label="Key Catch game">
   <div class="gm-bar"><span>Score <b id="gmScore">0</b></span><span>Time <b id="gmTime">30</b></span><span>Best <b id="gmBest">0</b></span></div>
   <canvas id="gmCanvas" width="360" height="480" aria-label="Key Catch play area. Tap the gold keys as they fall. Avoid the dark bolts."></canvas>
   <div class="gm-actions"><button class="primary" type="button" id="gmGo">Play Key Catch</button><span id="gmMsg" role="status" class="small muted"></span></div>
   <p class="gm-note">Tap the gold keys before they fall. Do not tap the dark bolts. 30 seconds. A game of skill, no chance and no money.</p>
+ </div>
+ </div>
+ <div class="gm-panel" id="match" hidden><div class="gm-card" aria-label="Key Match game">
+  <div class="gm-bar"><span>Moves <b id="mMoves">0</b></span><span>Best <b id="mBest">-</b></span></div>
+  <div class="mgrid" id="mGrid" aria-label="Key Match cards"></div>
+  <div class="gm-actions"><button class="primary" type="button" id="mGo">Shuffle</button><span id="mMsg" role="status" class="small muted"></span></div>
+  <p class="gm-note">Flip two cards at a time and find all 8 pairs. Fewer moves earn more play credits. A game of memory, no chance and no money.</p>
+ </div></div>
+ <div class="gm-panel" id="lock" hidden><div class="gm-card" aria-label="Lock Pick game">
+  <div class="gm-bar"><span>Lock <b id="lpLvl">1</b></span><span>Tries <b id="lpLives">3</b></span><span>Best <b id="lpBest">0</b></span></div>
+  <div class="lpwrap"><svg id="lpDial" viewBox="0 0 200 200" role="img" aria-label="Lock dial. A needle sweeps around. Tap Pick when it is inside the lit zone."><circle cx="100" cy="100" r="92" class="lpr"/><circle cx="100" cy="100" r="78" class="lpt"/><path id="lpZone" class="lpz" d=""/><g id="lpNeedle"><line x1="100" y1="100" x2="100" y2="18" class="lpn"/><circle cx="100" cy="100" r="9" class="lph"/></g></svg></div>
+  <div class="gm-actions"><button class="primary" type="button" id="lpGo">Play Lock Pick</button><button class="outline" type="button" id="lpPick">Pick!</button><span id="lpMsg" role="status" class="small muted"></span></div>
+  <p class="gm-note">Tap Pick when the needle is inside the lit zone. Each lock is faster and the zone is smaller. Three missed tries and it is over. A game of timing, no chance and no money.</p>
+ </div></div>
+ <div class="gm-panel" id="code" hidden><div class="gm-card" aria-label="Code Cracker game">
+  <div class="gm-bar"><span>Tries left <b id="ccLeft">8</b></span><span>Best <b id="ccBest">-</b></span></div>
+  <div class="ccwrap"><div id="ccBoard" class="ccb"></div><div class="ccr cur"><div class="ccg" id="ccCur"></div></div></div>
+  <div class="cckeys" id="ccKeys"></div>
+  <div class="gm-actions"><button class="primary" type="button" id="ccGo">New code</button><span id="ccMsg" role="status" class="small muted"></span></div>
+  <p class="gm-note">Crack the secret 4-number code in 8 tries. After each guess, filled blue dots mean a right number in the right place, outlined dots mean a right number in the wrong place. A game of logic, no chance and no money.</p>
+ </div></div>
  </div>
  <div>
   <div class="gm-box"><b>Play credits: <span id="gmCred">0</span></b><p class="small" style="margin:6px 0 0">You earn 1 play credit for every 5 points. They are for fun and bragging rights, kept on this device only. Play credits have no cash value, cannot be bought, and cannot be exchanged for food or money.</p></div>
@@ -114,6 +154,7 @@
 </section>
 </main>
 <script src="key-platform/lead-send.js"></script>
+<script src="key-platform/games-extra.js" defer></script>
 <script>(function(){
 var cv=document.getElementById("gmCanvas"),cx=cv.getContext("2d"),W=cv.width,H=cv.height;
 var sc=document.getElementById("gmScore"),tm=document.getElementById("gmTime"),bs=document.getElementById("gmBest"),cr=document.getElementById("gmCred"),go=document.getElementById("gmGo"),msg=document.getElementById("gmMsg");
