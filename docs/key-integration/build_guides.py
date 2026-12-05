@@ -454,7 +454,7 @@ G4['body'] = f"""<article class="wrap guide">
 </ol>
 
 <h2>Where Key Technologies fits</h2>
-<p>We help small and mid-sized businesses use AI in practical, safe ways: strategy, automation, AI assistants, phone and email help, custom software, security and training. The first conversation is free, with no obligation. Key Technologies does not guarantee results.</p>
+<p>We help small and mid-sized businesses use AI in practical, safe ways: strategy, automation, AI assistants, phone and email help, custom software, security and training. The first conversation is free, with no obligation.</p>
 
 {faq_html(G4['faq'])}
 
@@ -511,7 +511,7 @@ G5['body'] = f"""<article class="wrap guide">
 <p>It should feel like a diagnosis: questions about how your business runs today, where time or customers are lost, and what has been tried. You should leave knowing whether AI helps, where it helps first, and what a small first step looks like. Sometimes the honest answer is that a simpler fix works better.</p>
 
 <h2>Where Key Technologies fits</h2>
-<p>Key Technologies helps small and mid-sized businesses with AI strategy, automation, assistants, custom software, security and training. Our <a href="../key-platform/">demos</a> let you try each service with made-up data, and the founder, Shane Christensen, runs his own custom customer-tracking system. The first conversation is free, with no obligation. We do not guarantee results.</p>
+<p>Key Technologies helps small and mid-sized businesses with AI strategy, automation, assistants, custom software, security and training. Our <a href="../key-platform/">demos</a> let you try each service with made-up data, and the founder, Shane Christensen, runs his own custom customer-tracking system. The first conversation is free, with no obligation.</p>
 
 {faq_html(G5['faq'])}
 
@@ -558,7 +558,7 @@ G6['body'] = f"""<article class="wrap guide">
 <div class="tldr"><b>Short answer:</b> here are the AI words business owners hear most, each in one or two plain sentences. Skim for the one you just heard, or read it top to bottom. If a term is not here, <a href="../book.html">ask us on a free call</a>.</div>
 <dl class="glossary">{_items}</dl>
 <h2>Where to go next</h2>
-<p>If you are deciding whether AI can help your business, start with <a href="choose-an-ai-consultant.html">ten questions to ask any AI consultant</a>, then try our <a href="../key-platform/">interactive demos</a> (made-up data, nothing is sent or charged). The first conversation with us is free, with no obligation. Key Technologies does not guarantee results.</p>
+<p>If you are deciding whether AI can help your business, start with <a href="choose-an-ai-consultant.html">ten questions to ask any AI consultant</a>, then try our <a href="../key-platform/">interactive demos</a> (made-up data, nothing is sent or charged). The first conversation with us is free, with no obligation.</p>
 <div class="guide-cta"><h2>Have a question about an AI term or tool?</h2>
 <p>Book a free call and ask. We will tell you honestly what we know.</p>
 <div class="row"><a class="btn btn-primary" href="../book.html">Book a free call</a><a class="btn btn-ghost" href="../index.html#audit">Run the Free Website Audit</a></div></div>
@@ -616,7 +616,7 @@ G7['body'] = f"""<article class="wrap guide">
 <p>Pick one low-risk, repetitive job (after-hours call capture is common), keep a person in charge, and decide in advance how you will measure it. Review what the assistant did each week at the start and correct it. Add more only when the first job is working.</p>
 
 <h2>Where Key Technologies fits</h2>
-<p>We build custom intake systems and automation for law firms around how your firm actually works, with permission levels you set so you decide how much runs on its own. See our <a href="../law.html">law firm page</a>, try the <a href="../key-platform/">interactive demos</a> (made-up data), or book a free call. We do not guarantee results and we do not give legal advice.</p>
+<p>We build custom intake systems and automation for law firms around how your firm actually works, with permission levels you set so you decide how much runs on its own. See our <a href="../law.html">law firm page</a>, try the <a href="../key-platform/">interactive demos</a> (made-up data), or book a free call. We do not give legal advice.</p>
 
 {faq_html(G7['faq'])}
 
@@ -677,7 +677,7 @@ G8['body'] = f"""<article class="wrap guide">
 <p>Pick one low-risk job that involves no clinical decisions (after-hours call capture is common), keep a person in charge, and review what the assistant did each week at the start. Add more only when the first job is working and your privacy questions are answered.</p>
 
 <h2>Where Key Technologies fits</h2>
-<p>We build patient-communication systems and automation for medical and dental offices around how your office actually works, with permission levels you set. See our <a href="../medical-dental.html">medical and dental page</a>, try the <a href="../key-platform/">interactive demos</a> (made-up data), or book a free call. We do not guarantee results, and we do not give legal or medical advice.</p>
+<p>We build patient-communication systems and automation for medical and dental offices around how your office actually works, with permission levels you set. See our <a href="../medical-dental.html">medical and dental page</a>, try the <a href="../key-platform/">interactive demos</a> (made-up data), or book a free call. We do not give legal or medical advice.</p>
 
 {faq_html(G8['faq'])}
 

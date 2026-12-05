@@ -72,7 +72,7 @@ for k, d in enumerate(posts):
     if k + 1 < len(posts): nav += f'<a href="{posts[k+1]["slug"]}">Older: {e(posts[k+1]["title"])} &rarr;</a>'
     nav += '<a href="news.html">All news, newest first</a></nav>'
     css = '<style>.kc-pn{display:grid;gap:10px;margin:26px 0 0}.kc-pn a{display:block;border:1px solid #2b3a48;border-radius:12px;padding:12px 14px;color:#4cc3f1;font:700 15px/1.35 Lato,Arial,sans-serif;text-decoration:none}</style>'
-    mid = tpl[head_end:a_main] + '<section class="page active" style="display:block;padding-top:6px">\n<div role="main">\n' + css + body(d) + nav + '\n<div class="note"><strong>Honest caveat:</strong> these are plain-language pieces, not legal, financial or security advice, and they promise no results.</div>\n</div>\n'
+    mid = tpl[head_end:a_main] + '<section class="page active" style="display:block;padding-top:6px">\n<div role="main">\n' + css + body(d) + nav + '\n<div class="note"><strong>Honest caveat:</strong> these are plain-language pieces, not legal, financial or security advice.</div>\n</div>\n'
     rest = tpl[b_main:]
     # drop the list script of news.html, keep kt-content.js (it only adds the styling here)
     rest_js_a = rest.index('<script src="key-platform/kt-content.js"></script><script>'); rest_js_b = rest.index('</script>', rest_js_a + 60) + len('</script>')
