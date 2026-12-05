@@ -537,6 +537,10 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
     <div class="field car-only"><label for="f-source">Where this information came from (link)</label><input id="f-source" type="url" placeholder="https://"></div>
     <div class="field car-only"><label><input id="f-dnc" type="checkbox"> Do not contact (asked not to be contacted, or no consent)</label></div>
     <div class="field">
+      <label for="f-ig">Instagram name (for direct messages, no @)</label>
+      <input id="f-ig" type="text" placeholder="theirbusiness" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="30">
+    </div>
+    <div class="field">
       <label for="f-phone">Phone</label>
       <input id="f-phone" type="tel" placeholder="(555) 555-5555">
     </div>
@@ -726,9 +730,42 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
         copyToClipboard(script);
       });
     });
+    listEl.querySelectorAll('.dm-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ var p = prospects[btn.getAttribute('data-num')]; if (p) sendDm(p, +btn.getAttribute('data-dm')); });
+    });
     listEl.querySelectorAll('.edit-btn').forEach(function(btn){
       btn.addEventListener('click', function(){ openModal(prospects[btn.getAttribute('data-num')]); });
     });
+  }
+
+
+  // ================= INSTAGRAM DMs (Shane, 2026-12-05: "set it up for DMs, just like Las Vegas Restaurants") =================
+  // Same flow as the Outreach page: a SHORT first message, then a gentle follow-up about 3 days later (never more than 2 follow-ups).
+  // The button copies the message, opens their Instagram message box (ig.me), and marks the prospect as contacted. No email address and no cell number in a DM.
+  var DM_FIRST = "Hi {first}! Is your business ready for AI? We build things like an AI receptionist that answers calls and texts, so nothing gets missed, plus websites and small custom tools, all built in-house. Want a free, friendly look at where it could help? No pressure. keytechnologies.si";
+  var DM_FOLLOW = "Hi {first}, just a gentle check-in. If a free, no-pressure look at how {name} runs today sounds helpful, we would be happy to share a couple of ideas. And if now is not the right time, that is completely okay!";
+  function igClean(s) { s = String(s || '').trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@/, '').split(/[\/?#\s]/)[0]; return s.replace(/[^A-Za-z0-9._]/g, '').slice(0, 30); }
+  function dmDate(ms) { var d = new Date(ms); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function firstName(p) { var n = String(p.name || '').trim(); if (isPeopleVertical(p.vertical) && n) return n.split(/\s+/)[0]; return 'there'; }
+  function dmText(p, tpl) { return tpl.replace(/\{first\}/g, firstName(p)).replace(/\{name\}/g, (isPeopleVertical(p.vertical) ? (p.dealership || p.name) : p.name) || 'your business'); }
+  function dmButtons(p) {
+    if (!p.ig) return '';
+    var out = '';
+    if (!p.dm1At) out += '<button class="copy-btn dm-btn" data-dm="1" data-num="' + p.num + '">Message on Instagram</button>';
+    else if (!p.dm2At) out += '<button class="copy-btn dm-btn" data-dm="2" data-num="' + p.num + '">Follow-up message</button>';
+    else out += '<button class="copy-btn dm-btn" data-dm="2" data-num="' + p.num + '">Send another follow-up</button>';
+    return out;
+  }
+  function sendDm(p, which) {
+    if (p.dnc) { showToast('Marked do not contact'); return; }
+    var text = dmText(p, which === 1 ? DM_FIRST : DM_FOLLOW);
+    copyToClipboard(text);
+    var now = Date.now();
+    if (which === 1) p.dm1At = now; else p.dm2At = now;
+    if (!p.status || p.status === 'pending') p.status = 'contacted';
+    fbPut(NODE_PATH + '/' + p.num, p).then(function(){ render(); }).catch(function(){ showToast('Saved on this screen only; check connection'); });
+    showToast('Message copied. Paste it in Instagram and send.');
+    window.open('https://ig.me/m/' + encodeURIComponent(p.ig), '_blank', 'noopener');
   }
 
   function statusLabel(s) {
@@ -772,6 +809,7 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
           '</select>' +
         '</div>' +
         '<div class="card-meta">' +
+          (p.ig ? '@' + escapeHtml(p.ig) + (p.dm1At ? ' <span class="badge">first DM ' + dmDate(p.dm1At) + '</span>' : '') + (p.dm2At ? ' <span class="badge">follow-up ' + dmDate(p.dm2At) + '</span>' : '') + '<br>' : '') +
           (p.phone ? escapeHtml(p.phone) + '<br>' : '') +
           (p.email ? escapeHtml(p.email) + (emailKind(p.email) === 'shared' ? ' <span class="badge">shared inbox</span>' : emailKind(p.email) === 'bad' ? ' <span class="badge dnc">check this email</span>' : '') + '<br>' : '') +
           (p.address ? escapeHtml(p.address) : '') +
@@ -780,6 +818,7 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
         (p.notes ? '<div class="card-notes">' + escapeHtml(p.notes) + '</div>' : '') +
         '<div class="card-actions">' +
           phoneAction + emailAction +
+          dmButtons(p) +
           '<button class="copy-btn" data-num="' + p.num + '">Copy outreach script</button>' +
           '<button class="edit-btn" data-num="' + p.num + '">Edit</button>' +
           '<button class="del-btn" data-num="' + p.num + '">Remove</button>' +
@@ -830,6 +869,7 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
     document.getElementById('modalTitle').textContent = p ? 'Edit Prospect' : 'Add Prospect';
     document.getElementById('f-name').value = p ? (p.name||'') : '';
     document.getElementById('f-vertical').value = p ? (p.vertical||'Real Estate') : (activeTab !== 'all' ? activeTab : 'Real Estate');
+    document.getElementById('f-ig').value = p ? (p.ig||'') : '';
     document.getElementById('f-phone').value = p ? (p.phone||'') : '';
     document.getElementById('f-email').value = p ? (p.email||'') : '';
     document.getElementById('f-address').value = p ? (p.address||'') : '';
@@ -862,6 +902,9 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
       num: num,
       name: name,
       vertical: document.getElementById('f-vertical').value,
+      ig: igClean(document.getElementById('f-ig').value),
+      dm1At: (prospects[num] && prospects[num].dm1At) || 0,
+      dm2At: (prospects[num] && prospects[num].dm2At) || 0,
       phone: document.getElementById('f-phone').value.trim(),
       email: document.getElementById('f-email').value.trim(),
       address: document.getElementById('f-address').value.trim(),
@@ -983,7 +1026,7 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
     rd.readAsText(file);
   });
   document.getElementById('csvExport').addEventListener('click', function(){
-    var cols = ['num','name','vertical','dealership','role','brands','phone','email','address','website','sourceUrl','contactSourceUrl','confidence','distMiles','status','dnc','notes','addedAt','batchLabel'];
+    var cols = ['num','name','vertical','ig','dm1At','dm2At','dealership','role','brands','phone','email','address','website','sourceUrl','contactSourceUrl','confidence','distMiles','status','dnc','notes','addedAt','batchLabel'];
     var list = filteredList().filtered;
     var out = [cols.join(',')].concat(list.map(function(p){ return cols.map(function(c){ return csvCell(p[c]); }).join(','); })).join('\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'text/csv' })); a.download = 'crm-' + (activeTab === 'all' ? 'all' : activeTab.toLowerCase().replace(/[^a-z]+/g, '-')) + '.csv';
@@ -992,7 +1035,7 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
 
   // ================= CLEAN UP: duplicates and undo an import =================
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
-  function filledCount(p) { return ['phone','email','address','notes','website','role','brands','sourceUrl','dealership'].filter(function(k){ return p[k]; }).length; }
+  function filledCount(p) { return ['ig','phone','email','address','notes','website','role','brands','sourceUrl','dealership'].filter(function(k){ return p[k]; }).length; }
   var RANK = { pending: 0, dead: 0, contacted: 1, responded: 2, meeting: 3, client: 4 };
   function findDuplicateGroups() {
     var recs = Object.keys(prospects).map(function(k){ return prospects[k]; }).filter(Boolean);
