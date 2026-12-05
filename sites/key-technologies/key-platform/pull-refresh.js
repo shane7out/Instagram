@@ -10,8 +10,9 @@
   function ac() { try { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = ctx || new AC(); if (ctx.state === 'suspended') ctx.resume(); return ctx; } catch (e) { return null; } }
   function tone(c, f1, f2, t0, dur, vol) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f1, t0); o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
     g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur + .05); o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + .08); }
-  function tick() { var c = ac(); if (!c) return; try { tone(c, 1300, 900, c.currentTime, .05, .035); } catch (e) {} }
-  function chime() { var c = ac(); if (!c) return; try { var t = c.currentTime; tone(c, 520, 700, t, .16, .06); tone(c, 780, 1040, t + .14, .2, .055); tone(c, 1040, 1300, t + .3, .22, .04); } catch (e) {} }
+  function go(c, fn) { if (c.state === 'running') { try { fn(c); } catch (e) {} return; } try { var r = c.resume(); if (r && r.then) r.then(function () { try { fn(c); } catch (e) {} }).catch(function () {}); else fn(c); } catch (e) { try { fn(c); } catch (x) {} } }   // wakes a sleeping sound first, then plays
+  function tick() { var c = ac(); if (!c) return; go(c, function (c) { tone(c, 1300, 900, c.currentTime, .05, .035); }); }
+  function chime() { var c = ac(); if (!c) return; go(c, function (c) { var t = c.currentTime; tone(c, 520, 700, t, .16, .06); tone(c, 780, 1040, t + .14, .2, .055); tone(c, 1040, 1300, t + .3, .22, .04); }); }
   function typed() { var f = document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),textarea'), i; for (i = 0; i < f.length; i++) { if (f[i].readOnly || f[i].disabled) continue; if (String(f[i].value || '').trim()) return true; } return false; }
   function blocked(t) {
     if (!t || !t.closest) return true;

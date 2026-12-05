@@ -71,21 +71,20 @@
     if (!document.body) return;
     if (!btn) {
       btn = document.createElement('button'); btn.type = 'button'; btn.id = 'ownerAuthBtn';
-      btn.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147482000;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(144,202,249,.45);background:#0b3a73;color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;opacity:.85;';
-      btn.addEventListener('click', function () { if (st) menu(); else pinPad(); });
+      btn.style.cssText = 'position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom,14px));z-index:2147482000;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid #4cc3f1;background:#0f2a42;color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(0,168,225,.35);';
+      btn.addEventListener('click', function () { if (st) { signOut(); } pinPad(); });   // the padlock closes this screen: you are signed out and the PIN pad comes back (Shane 2026-12-05)
       document.body.appendChild(btn);
     }
     getKey().then(function (k) {
       if (!k) { btn.style.display = 'none'; return; }
       btn.style.display = 'flex';
-      btn.innerHTML = st ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
-      btn.setAttribute('aria-label', st ? 'Owner signed in. Open the owner menu' : 'Owner sign-in'); btn.title = st ? 'Owner signed in' : 'Owner sign-in';
-      btn.style.background = '#7a2a00';
+      btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="' + (st ? 'currentColor' : 'none') + '"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+      btn.setAttribute('aria-label', st ? 'Lock. Close this screen and ask for the PIN again' : 'Owner sign-in'); btn.removeAttribute('title');
     });
   }
   function banner(text) {
     if (!document.body) return;
-    if (!bar) { bar = document.createElement('div'); bar.setAttribute('role', 'alert'); bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:60px;z-index:2147482001;background:#7a2a00;color:#fff;padding:12px 14px;border-radius:12px;font:600 14px system-ui,sans-serif;cursor:pointer;'; bar.addEventListener('click', function () { bar.style.display = 'none'; pinPad(); }); document.body.appendChild(bar); }
+    if (!bar) { bar = document.createElement('div'); bar.setAttribute('role', 'alert'); bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:60px;z-index:2147482001;background:#0f2a42;border:1.5px solid #4cc3f1;color:#fff;padding:12px 14px;border-radius:12px;font:600 14px system-ui,sans-serif;cursor:pointer;'; bar.addEventListener('click', function () { bar.style.display = 'none'; pinPad(); }); document.body.appendChild(bar); }
     bar.textContent = text; bar.style.display = 'block'; setTimeout(function () { if (bar) bar.style.display = 'none'; }, 9000);
   }
   // OWNERPIN01 (Shane, 2026-11-25: "I just want to do pin numbers everywhere", no emails and passwords): the owner button opens the blue round PIN pad (same look as the LVR PIN screen).
@@ -312,6 +311,71 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
+<!--KTEXTRAS-START-->
+<script>
+/* OWNER EXTRAS (Shane 2026-12-05): a soft tick on every tap and pull-down-to-refresh with a soft chime, the same as the website (copies of key-platform/kp-sound.js and pull-refresh.js, because these pages live on another web address). */
+(function () {
+  'use strict';
+  if (window.__kpSound) return; window.__kpSound = 1;
+  var ctx = null, last = 0, sx = 0, sy = 0, st = 0, touched = 0, tapAt = 0;
+  function ac() { try { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = ctx || new AC(); return ctx; } catch (e) { return null; } }
+  function play(c) { try { var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1250, t); o.frequency.exponentialRampToValueAtTime(760, t + .06); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + .09); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .1); } catch (e) {} }
+  function tick() { var n = Date.now(); if (n - last < 70) return; last = n; var c = ac(); if (!c) return; if (c.state === 'running') play(c); else { try { var r = c.resume(); if (r && r.then) r.then(function () { play(c); }).catch(function () {}); else play(c); } catch (e) { play(c); } } }
+  function unlock() { var c = ac(); if (!c) return; try { c.resume(); var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {} }
+  ['touchstart', 'pointerdown', 'click'].forEach(function (t) { document.addEventListener(t, unlock, { once: true, passive: true, capture: true }); });
+  document.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); touched = 1; }, { passive: true, capture: true });
+  document.addEventListener('touchend', function (e) { if (!touched) return; touched = 0; var t = e.changedTouches && e.changedTouches[0]; if (!t) return; if (Math.abs(t.clientX - sx) > 12 || Math.abs(t.clientY - sy) > 12 || Date.now() - st > 600) return; tapAt = Date.now(); tick(); }, { passive: true, capture: true });
+  document.addEventListener('click', function () { if (Date.now() - tapAt < 500) return; tick(); }, { passive: true, capture: true });
+})();
+(function () {
+  'use strict';
+  if (window.__ktPtr || window.top !== window.self) return; window.__ktPtr = 1;
+  if (!('ontouchstart' in window)) return;   // phones and tablets only; a computer has its own refresh button
+  var ARM = 95, MAX = 150, ctx = null, start = null, el = null, pulled = 0, armed = false, busy = false;
+  function ac() { try { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = ctx || new AC(); if (ctx.state === 'suspended') ctx.resume(); return ctx; } catch (e) { return null; } }
+  function tone(c, f1, f2, t0, dur, vol) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f1, t0); o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur + .05); o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + .08); }
+  function go(c, fn) { if (c.state === 'running') { try { fn(c); } catch (e) {} return; } try { var r = c.resume(); if (r && r.then) r.then(function () { try { fn(c); } catch (e) {} }).catch(function () {}); else fn(c); } catch (e) { try { fn(c); } catch (x) {} } }   // wakes a sleeping sound first, then plays
+  function tick() { var c = ac(); if (!c) return; go(c, function (c) { tone(c, 1300, 900, c.currentTime, .05, .035); }); }
+  function chime() { var c = ac(); if (!c) return; go(c, function (c) { var t = c.currentTime; tone(c, 520, 700, t, .16, .06); tone(c, 780, 1040, t + .14, .2, .055); tone(c, 1040, 1300, t + .3, .22, .04); }); }
+  function typed() { var f = document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),textarea'), i; for (i = 0; i < f.length; i++) { if (f[i].readOnly || f[i].disabled) continue; if (String(f[i].value || '').trim()) return true; } return false; }
+  function blocked(t) {
+    if (!t || !t.closest) return true;
+    if (t.closest('input,textarea,select,video,canvas,iframe,svg[data-map],[contenteditable],[data-no-ptr],dialog[open],#ktThanks,#ktbm.on,.mobile-menu.open,.lp.on,#worldMap,.gm-card,.kp-switch')) return true;
+    for (var n = t; n && n !== document.body; n = n.parentElement) { var s = getComputedStyle(n); if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight && n.scrollTop > 0) return true; }
+    return typed();
+  }
+  function atTop() { return (window.pageYOffset || document.documentElement.scrollTop || 0) <= 0; }
+  function build() {
+    if (el) return; var st = document.createElement('style');
+    st.textContent = '#ktPtr{position:fixed;left:50%;top:0;z-index:2147482400;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#0a1824;border:2px solid #4cc3f1;box-shadow:0 0 18px rgba(76,195,241,.55);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;will-change:transform}#ktPtr svg{width:24px;height:24px;stroke:#4cc3f1;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#ktPtr.on svg{animation:ktptrs .7s linear infinite}@keyframes ktptrs{to{transform:rotate(360deg)}}#ktPtr.ok{background:#00a8e1}#ktPtr.ok svg{stroke:#04121f}';
+    document.head.appendChild(st); el = document.createElement('div'); el.id = 'ktPtr'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>'; document.body.appendChild(el);
+  }
+  function headerBottom() { var h = document.querySelector('header') || document.getElementById('ktbb'); return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0; }
+  function draw(p) { build(); var y = headerBottom() + p - 56; el.style.opacity = Math.min(1, p / 40); el.style.transform = 'translateY(' + Math.max(-60, y) + 'px) rotate(' + Math.round(p * 3) + 'deg)'; el.classList.toggle('ok', armed); }
+  function reset() { if (!el) return; el.style.transition = 'transform .25s,opacity .25s'; el.style.opacity = 0; el.style.transform = 'translateY(-60px)'; setTimeout(function () { if (el) el.style.transition = ''; }, 280); }
+  document.addEventListener('touchstart', function (e) {
+    ac();   // wakes the sound on this very touch, so it may play when you let go
+    start = null; pulled = 0; armed = false; if (busy || e.touches.length !== 1 || !atTop() || blocked(e.target)) return;
+    start = { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false };
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!start || busy) return; var t = e.touches[0], dy = t.clientY - start.y, dx = t.clientX - start.x;
+    if (!start.on) { if (dy < 12 || Math.abs(dx) > dy || !atTop()) { if (dy < -6 || Math.abs(dx) > 16) start = null; return; } start.on = true; }
+    if (e.cancelable) e.preventDefault();   // keeps the browser's own bounce and refresh out of the way
+    pulled = Math.min(MAX, (dy - 12) * .62); var a = pulled >= ARM * .62; if (a && !armed) tick(); armed = a; draw(pulled);
+  }, { passive: false });
+  function end() {
+    if (!start) return; var was = start.on; start = null; if (!was) return;
+    if (armed && !busy) { busy = true; build(); el.classList.add('on', 'ok'); el.style.transition = 'transform .2s'; el.style.opacity = 1; el.style.transform = 'translateY(' + (headerBottom() + 20) + 'px)'; chime(); setTimeout(function () { location.reload(); }, 650); }
+    else reset();
+    pulled = 0; armed = false;
+  }
+  document.addEventListener('touchend', end, { passive: true }); document.addEventListener('touchcancel', function () { if (start && start.on) reset(); start = null; armed = false; }, { passive: true });
+})();
+</script>
+<!--KTEXTRAS-END-->
 <!--OWNER-AUTH-END-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

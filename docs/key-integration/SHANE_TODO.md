@@ -16,3 +16,10 @@
 - Your own paid LLM front end (logins, payment, chat connected to Claude and other models, with a markup): needs a server part, logins, a payment processor, and a read of each provider's terms about resale and markup.
 - Home page and guides in the magazine look; polish list items; Square connection; money dashboard; re-render capsule shapes baked into the restaurant and security videos.
 - Small audit leftovers: h1 to h3 heading skips on checkout, verify, guest-data-security, my-account; the back/forward bar on three pages; restaurant-confirm, treasury and sign-agreement have no full brand bar.
+
+## Mac steps from 2026-12-05 (each is one command; nothing changes live until you run it)
+1. Dashboard (real CRM and database): bar with the gold key + Key Technologies PIN pad colors + tap sounds + pull-to-refresh:
+   curl -sL "https://raw.githubusercontent.com/shane7out/Instagram/claude/master-file-e6ofy0/.github/db-task/mac/deploy-dashboard-topbar.sh?$(date +%s)" -o /tmp/deploy-dashboard-topbar.sh && bash /tmp/deploy-dashboard-topbar.sh
+2. Inbox (website messages): small padlock circle bottom right that locks it and brings back the PIN, no green, bar on top, sounds, pull-to-refresh:
+   curl -sL "https://raw.githubusercontent.com/shane7out/Instagram/claude/master-file-e6ofy0/.github/db-task/mac/deploy-key-inbox.sh?$(date +%s)" -o /tmp/deploy-key-inbox.sh && bash /tmp/deploy-key-inbox.sh
+3. Other owner pages (prospect list, leads, outreach, advertisers, room, coupons, points admin): re-run their deploy scripts the same way (deploy-kt-crm.sh, deploy-key-leads.sh, deploy-kt-outreach.sh, deploy-key-room.sh) to get the same padlock and bar.

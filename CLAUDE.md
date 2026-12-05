@@ -164,3 +164,7 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - Shane: "I don't ever want the word problem... frustration or whatever. We figure out what your frustration is, and we build software to fix it."
   Never write problem, problems, problematic in any text on the site, in ads, articles, guides, demos, descriptions, scripts, videos or news posts. Say frustration, challenge, issue, weakness, risk, trouble, question or just say what it is (security: "weakness"; support: "issue"; hiring/sales: "frustration").
   The home section is "Frustration first. Technology second." Before publishing any new text, search it for "problem" the same way as for "sell". Only invisible code names and database keys (e.g. the outreach status key 'problem') are left.
+
+## Standing rule: who we say we are (decided 2026-12-05, replaces the 2026-12-03 headline rule)
+- Shane: "We're AI/SI developers. Everything we do is developing. We create software that helps you make money, we custom-build it from the ground up, and we use it to help your business grow, for security and many other things. Keep 'we do not promise results'."
+  Home hero: eyebrow "AI/SI developers · Las Vegas, Nevada", headline "We are AI/SI developers.", lead "We custom-build software from the ground up that makes your company more profitable.", then the line about frustration, growth, security and more, "These are tools", and "We do not promise results." Say "more profitable" with the no-promise line next to it; never a number or a price.
