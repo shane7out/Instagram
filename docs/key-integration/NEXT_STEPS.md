@@ -1204,3 +1204,4 @@ NEXT: real offers (members post their own, stored in the database with owner mod
 778. (2026-12-05) Home bio: junior high computer lab 'around 1985' (Shane). Open: '42+ years' appears in about 10 places; 1985 to 2026 is 41 years, so ask Shane whether to say 40+ instead.
 779. (2026-12-05) Home hero eyebrow is just 'AI/SI tools' (no 'Las Vegas, Nevada' on the first line; Las Vegas stays in the footer, locations and schema).
 780. (2026-12-05) Services order: 3 = Rewards (rewards-software.html), 4 = Key Rewards (rewards.html) right under it; list.json, home list, OfferCatalog updated; now 36 services (tile, las-vegas, llms.txt).
+781. (2026-12-05) Home services list shows the first 15 and a 'Show all 36 services' button (threshold 8 -> 15 in index.html; CSS li:nth-child(n+16)).
