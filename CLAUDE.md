@@ -176,7 +176,7 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 ## Standing rule: never the word "frustration" either; say what it does for the money (decided 2026-12-05)
 - Shane: "Take out the word frustration. I don't like that word either. We build software that makes you more money, makes you more profitable. That's it." Keep the progress steps (the "How it works" / method steps): Shane wants them, they show we keep progressing.
   Never write problem or frustration on the site, in ads, articles, scripts or videos. Use "gap" (as in "the Missed-Call Gap"), "what costs you money", "need", "your business", or just say what the software does. The home section is "Your business first. Technology second."
-  (Replaced 2026-12-05: the logo is the KEY ALONE again, no circle, 44x19, same gold key art on every bar; the circle touched the header line and Shane asked to go back. Do not put the circle back unless he asks.)
+  (2026-12-05, final: the key sits in the SOFT round badge (thin pale-blue ring, inner glow, no gold halo), 50 px, with the top bar 72 px tall so it never touches the line, and the KEYTECHNOLOGIES.SI name a little bigger (18 px, 15 px on phones). Shane: "That's actually better. I like that logo look." The key-alone version was tried and he preferred the badge.)
 
 ## Standing rule: we USE AI/SI tools to make you more money; we do not call ourselves "developers" (decided 2026-12-05, replaces "who we say we are")
 - Shane: "Take away that we're developers. Go back to the original thing, that we use this software to make money."
