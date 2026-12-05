@@ -1,4 +1,4 @@
-// ADSTXT04 (2026-12-05): Key Technologies first hello is a warm introduction (who we are, our services, "we would love to work with you"). ADSTXT03 was the 2026-11-27 point-first wording.
+// ADSTXT05 (2026-12-05): also exposes _advDMTextFor(mode, name) for the two separate DM buttons (patch-dashboard-dmkt.js). ADSTXT04: Key Technologies first hello is a warm introduction (who we are, our services, "we would love to work with you"). ADSTXT03 was the 2026-11-27 point-first wording.
 // ADSMSG02 (Shane, 2026-11-25): the Ads tab message toggle and the email tools.
 //  * a toggle at the top of the Ads tab: Las Vegas Restaurants | Key Technologies (which wording every Ads-tab DM and email uses), remembered on the device;
 //  * a second toggle: First hello | Follow-up (a short, gentle second message);
@@ -15,7 +15,7 @@ let s = fs.readFileSync(file, 'utf8');
 const REPLY = (process.env.REPLY_EMAIL || '').trim();
 if (REPLY && !/^[^\s@'"\\<>]+@[^\s@'"\\<>]+\.[^\s@'"\\<>]+$/.test(REPLY)) { console.error('ADSMSG02: REPLY_EMAIL does not look like an email address - nothing changed'); process.exit(4); }
 if (/ADSMSG02/.test(s)) {
-  if (!REPLY && /ADSTXT04/.test(s)) { console.log('ADSMSG02 with the 2026-11-27 wording (ADSTXT04) already present, skipping'); process.exit(0); }
+  if (!REPLY && /ADSTXT05/.test(s)) { console.log('ADSMSG02 with the 2026-11-27 wording (ADSTXT05) already present, skipping'); process.exit(0); }
   console.log('ADSMSG02 present: refreshing it' + (REPLY ? ' with the contact email' : ' with the newest wording'));
 }
 
@@ -69,7 +69,7 @@ if (!anchored) { console.error('ADSMSG02: could not find the top of the Ads tab 
 // 4) the messages, the switches and the email tools
 const JS = `
 <script>
-/* ADSMSG02 ADSTXT04 */
+/* ADSMSG02 ADSTXT05 */
 (function(){
   var MK='lv_ads_msg_mode_v1',KK='lv_ads_msg_kind_v1',AK='lv_ads_addr_v1',REPLY=__REPLY__;
   function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
@@ -110,6 +110,7 @@ const JS = `
   };
   M.lvr.first.body=M.lvr.first.dm; // the first sponsorship message reads the same as an email
   window._advDMText=function(n){n=n||'there';return M[mode()][kind()].dm(n)};
+  window._advDMTextFor=function(md,n){n=n||'there';return M[md==='kt'?'kt':'lvr'][kind()].dm(n)}; // the two separate DM buttons each ask for their own wording
   window._advMailParts=function(n){n=n||'there';var m=M[mode()][kind()];return {subject:m.subject(n),body:m.body(n)+(REPLY&&mode()==='kt'?'\\n'+REPLY:'')+foot()}};
   function nm(a){var o=(typeof advNameOverrideMap!=='undefined'&&advNameOverrideMap[a.num]);return o||a.name||'there'}
   function rows(){

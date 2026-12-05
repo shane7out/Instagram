@@ -39,6 +39,11 @@ curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --spe
 echo "ads patcher: $(wc -c < /tmp/patch-dashboard-ads.js) bytes" >> "$LOG"
 node /tmp/patch-dashboard-ads.js "$IDX" >> "$LOG" 2>&1
 echo "ads patch exit: $?" >> "$LOG"
+# two separate DM buttons on the Ads cards (Las Vegas Restaurants / Key Technologies, each with its own stamp); not fatal either
+curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --speed-time 6 --max-time 150 -o /tmp/patch-dashboard-dmkt.js "$RAWB/patch-dashboard-dmkt.js"
+echo "dmkt patcher: $(wc -c < /tmp/patch-dashboard-dmkt.js) bytes" >> "$LOG"
+node /tmp/patch-dashboard-dmkt.js "$IDX" >> "$LOG" 2>&1
+echo "dmkt patch exit: $?" >> "$LOG"
 
 if [ "$PATCH_RC" != "0" ]; then
   echo "PATCH REPORTED A FAILURE — restoring and stopping, nothing deployed" >> "$LOG"
