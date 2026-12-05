@@ -205,3 +205,4 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 ## Standing rule: there is always a way home (decided 2026-12-05, replaces "a tap anywhere on the bar opens the menu")
 - Shane: "If I'm not on the main page, I always want to have the option to get back to the main page." On every page except the home page the key and the name (KeyTechnologies.si) take you HOME with one tap. A tap on the empty part of the top bar, or on the menu button, opens the menu (Home is its first item). Two to six quick taps on the key still open the owner shortcuts. Never remove the way home again.
+- Clarified 2026-12-05 ("The home button is what I'm talking about"): the HOME BUTTON (house icon) is back in the top bar on every page except the home page, left of the menu button. The one-time menu arrow never shows while a Home button is visible. This replaces the "no separate Home button" line above.

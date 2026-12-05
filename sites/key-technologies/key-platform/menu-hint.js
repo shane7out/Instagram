@@ -23,6 +23,7 @@
     btn = find();
     if (!btn) { if (++tries < 20) setTimeout(start, 100); return; }
     if (!visible(btn)) return;   // computer layout: the links are already on the screen
+    var hb = document.querySelector('header .home-btn, #ktbb .r a[aria-label="Home"]'); if (hb && visible(hb)) return;   // Shane 2026-12-05: never show the arrow next to the Home button (it waits for the home page)
     var st = document.createElement('style');
     st.textContent = '#ktHint{position:fixed;z-index:2147482500;width:24px;height:20px;cursor:pointer;opacity:1;transition:opacity .4s;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 0 8px rgba(76,195,241,.85))}#ktHint svg{display:block}#ktHint .c1,#ktHint .c2,#ktHint .c3{opacity:0;animation:ktrt 1s ease-in-out 2}#ktHint .c2{animation-delay:.18s}#ktHint .c3{animation-delay:.36s}@keyframes ktrt{0%{opacity:0;transform:translateX(-8px)}35%{opacity:1}70%{opacity:1;transform:translateX(3px)}100%{opacity:0;transform:translateX(8px)}}.kt-hint-on{animation:ktring 1s ease-out 2}@keyframes ktring{0%{box-shadow:0 0 0 0 rgba(76,195,241,.7)}100%{box-shadow:0 0 0 12px rgba(76,195,241,0)}}@media (prefers-reduced-motion:reduce){#ktHint .c1,#ktHint .c2,#ktHint .c3{animation:none;opacity:.9}.kt-hint-on{animation:none}}';
     document.head.appendChild(st);
