@@ -7,7 +7,8 @@
    so three or five taps never open the Inbox by mistake. One tap still just takes you to the top of the page. Nothing opens without the owner sign-in on those pages:
    this only saves typing the address. No tracking, no network calls. */
 (function () {
-  var count = 0, timer = null, WAIT = 650;
+  var count = 0, timer = null, WAIT = 520;
+  var onHome = /^\/?(index\.html)?$/.test(location.pathname.replace(/^\/+/, ''));   // on the home page the key just jumps to the top; on other pages one tap goes home, but after a short wait so a multi-tap can finish
   // Shane, 2026-12-03: the owner's own browser is never counted; every real owner tap-sequence (2 to 5 taps) renews the "do not count me" flag
   function mark() { try { localStorage.setItem('kt_owner', '1'); } catch (x) {} }
   var INBOX = 'https://lvr-data-a60c1.web.app/key-inbox.html', STATS = '/key-pageviews.html', MAIL = 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1', DEMO = '/demo.html', CRM = 'https://lvr-data-a60c1.web.app/';   // the real owner dashboard (PIN keypad + Face ID), not the small prospect list kt-crm.html
@@ -17,12 +18,15 @@
     // Sales reps (Shane, 2026-12-04): on a phone that was set up as a rep's (flag kt_rep, set by the rep's own invite / sign-in), ONE tap on the key goes straight to the rep screen. Nobody else has the flag, so for everyone else one tap still just goes to the top.
     try { if (localStorage.getItem('kt_rep') === '1' && count === 0) { e.preventDefault(); location.href = '/sales-rep-demo.html#in'; return; } } catch (x) {}
     count += 1;
+    var homeHref = a.href;
+    if (!onHome) e.preventDefault();   // every tap waits for the count; a lone tap still goes home when the wait is over
     if (timer) { clearTimeout(timer); timer = null; }
     if (count >= 6) { count = 0; e.preventDefault(); mark(); location.href = CRM; return; }
     timer = setTimeout(function () {
       var n = count; count = 0; timer = null;
       if (n >= 2 && n <= 5) mark();
-      if (n === 2) location.href = INBOX;
+      if (n === 1 && !onHome && homeHref) location.href = homeHref;
+      else if (n === 2) location.href = INBOX;
       else if (n === 3) location.href = MAIL;
       else if (n === 5) location.href = STATS;
       else if (n === 4) location.href = DEMO;   // Shane, 2026-12-03: four quick taps open the Demo page (watch live changes). Two taps is still the Inbox.
