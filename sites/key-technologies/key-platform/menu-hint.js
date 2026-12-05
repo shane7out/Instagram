@@ -33,7 +33,7 @@
     arrow.innerHTML = '<svg viewBox="0 0 24 20" width="22" height="20" fill="none" stroke="#4cc3f1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l10 7-10 7"/></svg>';
     arrow.addEventListener('click', function () { done(); btn.click(); });   // a tap on the arrow opens the menu and ends the hint for good
     document.body.appendChild(arrow); btn.classList.add('kt-hint-on'); place();
-    window.addEventListener('resize', place); window.addEventListener('scroll', place, { passive: true });
+    window.addEventListener('resize', place); window.addEventListener('scroll', function () { place(); setTimeout(place, 120); setTimeout(place, 320); }, { passive: true });   // the Home button fades in while scrolling: re-check after it has settled
     btn.addEventListener('click', done, true);   // the first tap on the menu button: gone for good
     setTimeout(place, 600);
   }
