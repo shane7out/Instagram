@@ -1004,8 +1004,9 @@ function xmapDot(x, y, live, r, tip) { x = x.toFixed(0); y = y.toFixed(0); r = r
   return (live ? "<circle class='rip' cx='" + x + "' cy='" + y + "' r='" + (r * 4) + "'/><circle class='rip r2' cx='" + x + "' cy='" + y + "' r='" + (r * 4) + "'/>" : "") + "<circle class='core" + (live ? "" : " old") + "' cx='" + x + "' cy='" + y + "' r='" + r + "'>" + (tip ? "<title>" + tip + "</title>" : "") + "</circle>"; }
 function spanText(ms) { var m = Math.max(0, Math.round(ms / 60000)); if (m < 1) return "less than a minute"; if (m < 60) return m + " min"; return Math.floor(m / 60) + " h " + (m % 60) + " min"; }
 function openLive() {
-  var now = Date.now(), live = RAW.views.filter(function (v) { return v.t >= now - 300000; }).sort(function (a, b) { return b.t - a.t; }), by = {}, order = [];
-  live.forEach(function (v) { var k = v.pid || v.s || v.v || v.id; if (!by[k]) { by[k] = { v: v, n: 0 }; order.push(k); } by[k].n++; });
+  var now = Date.now(), live = RAW.views.filter(function (v) { return v.t >= now - 300000 && !v.rob; }).sort(function (a, b) { return b.t - a.t; }), by = {}, order = [];
+  var hiddenBots = {}; RAW.views.forEach(function (v) { if (v.t >= now - 300000 && v.rob) hiddenBots[v.pid || v.v || v.s || v.id] = 1; }); hiddenBots = Object.keys(hiddenBots).length;
+  live.forEach(function (v) { var k = v.pid || v.v || v.s || v.id; if (!by[k]) { by[k] = { v: v, n: 0 }; order.push(k); } by[k].n++; });
   var dots = "", list = "", placedN = 0;
   order.forEach(function (k) {
     var o = by[k], v = o.v, kn = v.pid && KNOWN[v.pid], xy = (typeof v.lat === "number" && typeof v.lon === "number") ? [v.lat, v.lon] : TZXY[v.tz];
@@ -1020,7 +1021,7 @@ function openLive() {
     pop.addEventListener("click", function (e) { if (e.target === pop || e.target.closest(".lp-x")) pop.classList.remove("on"); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") pop.classList.remove("on"); }); }
   pop.innerHTML = "<div class='lp-box'><button type='button' class='lp-x' aria-label='Close'>&times;</button><h2>On the site now</h2><p class='lp-note'>The last 5 minutes. No IP address or city is recorded any more (you removed it on 2026-12-03). The map dots are placed by each device&rsquo;s time zone, so they are rough. A name shows only when that person sent a form.</p>" +
-    (order.length ? "<div class='lp-sum'><div><b>" + order.length + "</b><span>on the site now</span></div><div><b>" + placedN + "</b><span>placed on the map</span></div></div><div class='lp-map xmap'><svg viewBox='0 60 2000 800' role='img' aria-label='Rough map of visitors on the site now'>" + xmapDefs() + xmapBase() + dots + "</svg></div>" + list : "<div class='empty'>Nobody on the site right now.</div>") + "</div>";
+    (order.length ? "<div class='lp-sum'><div><b>" + order.length + "</b><span>people on the site now" + (hiddenBots ? " (" + hiddenBots + " robot-like left out)" : "") + "</span></div><div><b>" + placedN + "</b><span>placed on the map</span></div></div><div class='lp-map xmap'><svg viewBox='0 60 2000 800' role='img' aria-label='Rough map of visitors on the site now'>" + xmapDefs() + xmapBase() + dots + "</svg></div>" + list : "<div class='empty'>Nobody on the site right now.</div>") + "</div>";
   pop.classList.add("on");
 }
 document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#kpiLive")) openLive(); });
@@ -1145,8 +1146,9 @@ function render() {
   var avgDur = withDur.length ? withDur.reduce(function (a, v) { return a + v.dur; }, 0) / withDur.length : 0;
   var avgSc = withDur.length ? withDur.reduce(function (a, v) { return a + v.sc; }, 0) / withDur.length : 0;
   var leads = events.filter(function (e) { return e.k === "l"; }).length, clicks = events.filter(function (e) { return e.k === "c"; }).length;
-  var live = RAW.views.filter(function (v) { return v.t >= Date.now() - 300000; }).sort(function (a, b) { return b.t - a.t; }), liveS = {}, li = 0;
-  live.forEach(function (v) { liveS[v.s || v.v || ("x" + (li++))] = 1; });
+  // "On now" = real-looking PEOPLE with a page load in the last 5 minutes: robot-like visits (many views in a minute) are left out, and one device counts once even with two tabs (2026-12-05)
+  var live = RAW.views.filter(function (v) { return v.t >= Date.now() - 300000 && !v.rob; }).sort(function (a, b) { return b.t - a.t; }), liveS = {}, li = 0;
+  live.forEach(function (v) { liveS[v.pid || v.v || v.s || ("x" + (li++))] = 1; });
   function k(n, l, cls) { var tag = cls === "live" ? "button type='button' id='kpiLive' aria-label='Show who is on the site now'" : "div", end = cls === "live" ? "button" : "div"; return "<" + tag + " class='kpi" + (cls ? " " + cls : "") + "'><div class='n'>" + n + "</div><div class='l'>" + l + "</div></" + end + ">"; }
   $("kpisA").innerHTML = k(Object.keys(liveS).length, "On now", "live") + k(views.length, "Views") + k(Object.keys(sessions).length, "Visits") + k(withDur.length ? durShort(avgDur) : "—", "Avg time");
   var people = {}; views.forEach(function (v) { people[v.pid || v.s || v.v || v.id] = 1; });
