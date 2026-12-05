@@ -228,7 +228,7 @@ try{if(localStorage.getItem("lvr_wallet_token")){var a=document.getElementById("
 })();
 (function(){var els=document.querySelectorAll(".reveal");
 if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{rootMargin:"0px 0px -8% 0px",threshold:0.05});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{rootMargin:"0px 0px 18% 0px",threshold:0});
 els.forEach(function(e){io.observe(e)});})();
 </script>
 <script src="key-platform/kp-sound.js?v=20261205aa" defer></script><script src="key-platform/menu-hint.js?v=20261205aa" defer></script><script src="key-platform/pull-refresh.js?v=20261205aa" defer></script><script src="key-platform/owner-door.js?v=20261205aa" defer></script>
