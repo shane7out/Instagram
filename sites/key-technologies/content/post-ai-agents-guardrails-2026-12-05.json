@@ -1,0 +1,39 @@
+{
+ "id": "post-ai-agents-guardrails-2026-12-05",
+ "type": "post",
+ "auto": true,
+ "topic": "ai",
+ "title": "Security leaders are cautious about letting AI agents act on their own",
+ "summary": "Recent surveys of security leaders show most are trying AI agents only on low-risk jobs, and many cannot yet say how many agents are running. A short look, and four steps for a small business.",
+ "blocks": [
+  {
+   "p": "AI agents are tools that can take actions, not just answer questions. Recent surveys of security leaders suggest most are going slowly with them."
+  },
+  {
+   "h": "What was reported"
+  },
+  {
+   "li": [
+    "An a16z survey found 36% of security leaders are comfortable letting AI agents act on their own for low-risk security actions today. About 60% expect to be comfortable in 12 months, and only 7% expect to allow it in most cases.",
+    "An Okta survey of more than 300 security leaders found fewer than half (47%) are confident they could identify all the AI agents running in their environment.",
+    "A Cloud Security Alliance study points the same way: agents act alone on low-risk tasks, with a person reviewing higher-risk ones."
+   ]
+  },
+  {
+   "h": "What a small business can do"
+  },
+  {
+   "li": [
+    "Keep a simple list of every AI tool and agent your team uses, and who set each one up.",
+    "Start with low-risk jobs, such as drafting or sorting, and keep a person in charge of anything that moves money, sends messages to customers or changes records.",
+    "Give each tool only the access it needs, and remove it when it is no longer used.",
+    "Check what an agent did, not only what it said it did."
+   ]
+  },
+  {
+   "note": "AI/SI are tools, and this post is a short plain summary of public survey reports. It is not a security audit and not advice for your situation. Survey results describe the people who answered, and no system is perfectly secure."
+  }
+ ],
+ "sources": "a16z: The New Security Agenda | https://a16z.com/the-new-security-agenda/\nOkta: Global CISO Insights 2026 | https://www.okta.com/newsroom/articles/global-ciso-insights-2026/\nCloud Security Alliance: More than half of organizations experience AI agent scope violations (study) | https://cloudsecurityalliance.org/articles/more-than-half-of-organizations-experience-ai-agent-scope-violations-cloud-security-alliance-study-finds",
+ "approvedAt": 1796500025988
+}
