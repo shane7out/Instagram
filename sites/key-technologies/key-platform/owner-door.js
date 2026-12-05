@@ -12,7 +12,7 @@
   function mark() { try { localStorage.setItem('kt_owner', '1'); } catch (x) {} }
   var INBOX = 'https://lvr-data-a60c1.web.app/key-inbox.html', STATS = '/key-pageviews.html', MAIL = 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1', DEMO = '/demo.html', CRM = 'https://lvr-data-a60c1.web.app/kt-crm.html';
   document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest && e.target.closest('header a.logo, a.logo');
+    var a = e.target && e.target.closest && e.target.closest('header a.logo, a.logo, #ktbb a.b');
     if (!a) return;
     // Sales reps (Shane, 2026-12-04): on a phone that was set up as a rep's (flag kt_rep, set by the rep's own invite / sign-in), ONE tap on the key goes straight to the rep screen. Nobody else has the flag, so for everyone else one tap still just goes to the top.
     try { if (localStorage.getItem('kt_rep') === '1' && count === 0) { e.preventDefault(); location.href = '/sales-rep-demo.html#in'; return; } } catch (x) {}
