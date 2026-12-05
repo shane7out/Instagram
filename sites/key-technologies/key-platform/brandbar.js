@@ -23,5 +23,5 @@
     menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put); else put();
-  try { var hs = document.createElement('script'); hs.src = '/key-platform/menu-hint.js'; hs.defer = true; document.head.appendChild(hs); } catch (e) {}
+  try { var hs = document.createElement('script'); hs.src = '/key-platform/menu-hint.js'; hs.defer = true; document.head.appendChild(hs); var ps = document.createElement('script'); ps.src = '/key-platform/pull-refresh.js'; ps.defer = true; document.head.appendChild(ps); } catch (e) {}
 })();
