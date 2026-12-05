@@ -218,8 +218,8 @@
  {
   "slug": "private-llm",
   "num": "22",
-  "title": "Your Own AI",
-  "tag": "Your own private AI that knows your business and keeps it private.",
+  "title": "Private LLM Computer",
+  "tag": "A Key Technologies computer with a private LLM already installed.",
   "cat": "AI Systems & Strategy",
   "thumb": "demos/thumbs/private-llm.jpg",
   "href": "demos/private-llm.html"

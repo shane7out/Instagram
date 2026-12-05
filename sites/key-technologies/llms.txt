@@ -44,7 +44,7 @@ Key Technologies works worldwide and can communicate in any language using AI, i
 - [Custom website and web application programming](https://keytechnologies.si/key-platform/demos/custom-programming.html)
 - [ADA and website accessibility](https://keytechnologies.si/key-platform/demos/accessibility-ada.html)
 - [PHP and WordPress migration](https://keytechnologies.si/key-platform/demos/php-wordpress-migration.html)
-- [Your Own AI](https://keytechnologies.si/key-platform/demos/private-llm.html)
+- [Private LLM Computer](https://keytechnologies.si/key-platform/demos/private-llm.html)
 - [Cybersecurity and network hardening](https://keytechnologies.si/key-platform/demos/cybersecurity.html)
 - [AI Security Check-Up: AI tools, with your permission, look for known weaknesses; a person reviews every finding; no guarantee](https://keytechnologies.si/key-platform/demos/ai-security-checkup.html)
 
