@@ -1216,3 +1216,4 @@ NEXT: real offers (members post their own, stored in the database with owner mod
 790. (2026-12-05) owner-door.js: three taps on the key do nothing now (two taps = Inbox). Tested: 2 taps open the Inbox address, 3 taps navigate nowhere. Cache 20261205q.
 791. (2026-12-05) Owner key taps remapped (owner-door.js): 3 = Inbox, 4 = web traffic report, 5 = dashboard; 2, 6+ nothing; the Demo page and webmail shortcuts are gone. Tested with real clicks (1 home, 2 none, 3 inbox, 4 traffic, 5 dashboard). Cache 20261205r.
 792. (2026-12-05) All four scheduled tasks paused at Shane's request (credits). The News page keeps its existing posts; no new daily posts until he turns the news tasks back on.
+793. (2026-12-05) Home hero: the two paragraphs under the headline ('We figure out what works...' and 'It also helps your business grow... These are tools.') removed (Shane); the headline already says AI/SI tools. Meta description unchanged.
