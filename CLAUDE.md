@@ -187,3 +187,8 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
   Home lead: "We figure out what works for your business, and we help you make more money with it." Do not write "custom-build", "from the ground up" or "developers" about Key Technologies in headlines, titles, descriptions or llms.txt.
 - Sounds: every sound on the site is the SAME soft tap (pull-to-refresh uses it too). Backgrounds: never white; html and body are dark (#0f171e) even when scrolling past the ends (darkCanvas in kp-sound.js, KTDARKHTML in each page style).
 - The menu hint arrow is small and pops twice, then stops (until the menu is tapped).
+
+## Standing rule: say "profitable", not "money" in the headline; services come before videos; the top bar opens the menu (decided 2026-12-05)
+- Shane: "Maybe we should use the word profitable, not money." Home headline: "We use AI/SI tools to help your business become more profitable." Lead: "We figure out what works for your business, and we help you become more profitable with it." (This replaces the "make more money" wording in the rules above.)
+- Home order: hero, trust band, SERVICES ("Where Key Technologies can help"), See what we have built, Watch it work (videos). Shane: "I want people to see all the services first, and then we start showing off the videos."
+- On phones a tap ANYWHERE on the top bar (the key, the name, the empty blue space) opens the menu (owner-door.js; two to six quick taps on the key still open the owner shortcuts). The logo no longer takes people home on a phone: the Home button does.
