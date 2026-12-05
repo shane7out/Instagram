@@ -100,3 +100,26 @@ function darkCanvas(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',darkCanvas);else darkCanvas();
 window.addEventListener('load',darkCanvas);
 })();
+
+/* No lonely last word (Shane, 2026-12-05: "try not to ever have one sentence end with just one word; at least 3 words"). In every paragraph, list item, heading and caption
+   the last three words are joined with non-breaking spaces, so the last line always holds at least three words. Runs on load and once more a moment later
+   (for lists the page draws itself). Skips code, buttons, forms and anything with very long words. Also asks the browser for balanced headings and pretty paragraphs. */
+(function(){
+var SEL='p,li,h1,h2,h3,h4,dd,figcaption,blockquote,summary,.svc-desc,.lead';
+var SKIP='script,style,pre,code,textarea,button,select,option,input,label,svg,[data-no-orphan]';
+try{var st=document.createElement('style');st.textContent='h1,h2,h3{text-wrap:balance}p,li,.svc-desc,.lead{text-wrap:pretty}';document.head.appendChild(st)}catch(e){}
+function lastText(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;while((n=w.nextNode())){if(n.nodeValue.trim())last=n}return last}
+function fix(el){
+  if(el.__orph||el.closest(SKIP))return;
+  var n=lastText(el);if(!n||(n.parentNode&&n.parentNode.closest&&n.parentNode.closest(SKIP)))return;
+  var t=n.nodeValue,m=t.match(/(\S+)[ ]+(\S+)[ ]+(\S+)(\s*)$/);
+  if(!m)return;
+  if((m[1]+m[2]+m[3]).length>30)return;
+  var i=t.length-m[0].length;
+  n.nodeValue=t.slice(0,i)+m[1]+'\u00A0'+m[2]+'\u00A0'+m[3]+m[4];
+  el.__orph=1;
+}
+function run(){try{var a=document.querySelectorAll(SEL);for(var i=0;i<a.length;i++)fix(a[i])}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.addEventListener('load',function(){run();setTimeout(run,1200)});
+})();

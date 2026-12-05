@@ -227,3 +227,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - 2026-12-05 (final owner shortcuts, replaces every earlier tap rule): quick taps on the key: THREE = Inbox, FOUR = web traffic report (key-pageviews.html), FIVE = owner dashboard (CRM). Two taps and six or more do nothing; one tap goes home.
 
 - 2026-12-05 (Shane: credits are tight, "pause them all for right now"): ALL FOUR scheduled tasks are PAUSED (enabled=false): the 2-hour check-in (trig_01LRZS3SN4DZ6V5jcquW5yiE), the morning news post (trig_014Q1PVNsxhzq1ZzdisfJJTE), the afternoon news post (trig_01LAak4hrVd8po7ULd5Ki9UT) and the weekly article draft (trig_0143Ms6Zqt3VV97fz7ZH28Ah). Turn each back on only when Shane says so (update_trigger enabled=true). Until then no daily posts are written.
+
+## Standing rule: no lonely last word (decided 2026-12-05)
+- Shane: "Try not to ever have one sentence end with just one word. It should end with at least 3 words." Built into every page by key-platform/kp-sound.js (the last three words of each paragraph, list item, heading and caption are joined with non-breaking spaces; headings balanced, paragraphs "pretty"). Tested at 390 and 320 px on five pages: 0 one-word last lines. In new generated text still avoid a final short word where you can.
