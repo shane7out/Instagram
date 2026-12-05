@@ -219,3 +219,5 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 ## Standing rule: no sticky bottom button; "free" cheapens the site (decided 2026-12-05)
 - Shane: "Let's get rid of this button on the bottom. It's too heavy... anything to do with free devalues the website right off the gate." The sticky "Get My Free Review" bar (cta-bar.js) is deleted from every page and its installer script removed: never add a fixed bar at the bottom of the screen. Prefer wording without "free" in new buttons and headlines (the Free Website Audit service and the free Key Rewards keys are the exceptions Shane named himself; ask before using "free" anywhere else).
+
+- 2026-12-05 (latest, replaces the one-time-per-visit hint): the menu arrow is ONE small arrow to the left of the menu button, slowly vibrating, with a soft glow on the button. It stays on the home page until the FIRST tap on the menu button (or on the arrow), then never shows again (localStorage kt_menu_hint_v2). Not shown next to a visible Home button, so only on the home page.

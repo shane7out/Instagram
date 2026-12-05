@@ -1210,3 +1210,4 @@ NEXT: real offers (members post their own, stored in the database with owner mod
 784. (2026-12-05) Wording: Rewards = your own, call it whatever you want; Key Rewards = our own version of Rewards, we just call it Key Rewards (cards, services 3 and 4, list.json, OfferCatalog, Rewards page 'Your choice').
 785. (2026-12-05) Sticky bottom 'Get My Free Review' bar removed from 85 pages (cta-bar.js and add_cta_bar.py deleted). Open question for Shane: whether to drop the word 'free' elsewhere (about 250 mentions, mostly 'Free Website Audit').
 786. (2026-12-05) Home hero: the small 'AI/SI tools' line above the headline removed (Shane: it looks funny); the headline is the first thing under the bar.
+787. (2026-12-05) Menu arrow rebuilt (key-platform/menu-hint.js): one small chevron, slow vibration, stays until the first menu tap, new storage key kt_menu_hint_v2 so everyone sees it once more. Cache 20261205p.
