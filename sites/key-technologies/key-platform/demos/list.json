@@ -299,11 +299,20 @@
  {
   "slug": "rewards",
   "num": "P",
-  "title": "Key Rewards",
-  "tag": "One universal rewards balance. Earn at any participating restaurant and use it at any of them.",
+  "title": "Rewards",
+  "tag": "Your own rewards system with your own look and feel: a receipt photo, no app, any language. Or connect to the Key Rewards network.",
   "cat": "Training & Rewards",
   "thumb": "demos/thumbs/rewards.jpg",
   "href": "../rewards-software.html"
+ },
+ {
+  "slug": "key-rewards",
+  "num": "P",
+  "title": "Key Rewards",
+  "tag": "Free keys for Las Vegas locals: use them for food, events and meet-ups, and share them with friends. Your business can accept them.",
+  "cat": "Training & Rewards",
+  "thumb": "demos/thumbs/rewards.jpg",
+  "href": "../rewards.html"
  },
  {
   "slug": "free-website-audit",
