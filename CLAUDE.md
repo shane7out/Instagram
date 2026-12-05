@@ -247,3 +247,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - 2026-12-05 (Shane, tokens): the certification build-out (tests per level, the proposed prices) is NOT to be started now; wait until he says so.
 
 - 2026-12-05: the first class is named "AI/SI Tools Basics" everywhere (never "AI Tools Basics"), and wherever the class or certificate appears AI/SI is spelled out once: "AI/SI means Artificial Intelligence and Superintelligence". The certificate (kt-cert.js) prints that line under the course name for any AI/SI course. The two lesson videos still show "AI Tools Basics" inside their own picture; fix when they are re-made.
+
+## Standing rule: education shows only 5-second level previews, and never mentions Claude (decided 2026-12-05, replaces the 23-second previews)
+- Shane: "don't show people very much, only maybe like a 5-second of the video. Say this is level 1 and so forth, but don't talk about Claude." The education page, videos page, home card and sitemap show two NEW silent 5-second clips made for this (video/education-level-1-teaser-v2.mp4 and -2-; a star, the pill LEVEL 1 or LEVEL 2, a title, one line). No lesson content, no transcript, no audio, and no word Claude anywhere on public pages (robots.txt crawler names excepted). The old preview clips are in docs/key-integration/backup-education-full/previews/.
