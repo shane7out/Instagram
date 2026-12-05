@@ -192,3 +192,7 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - Shane: "Maybe we should use the word profitable, not money." Home headline: "We use AI/SI tools to help your business become more profitable." Lead: "We figure out what works for your business, and we help you become more profitable with it." (This replaces the "make more money" wording in the rules above.)
 - Home order: hero, trust band, SERVICES ("Where Key Technologies can help"), See what we have built, Watch it work (videos). Shane: "I want people to see all the services first, and then we start showing off the videos."
 - On phones a tap ANYWHERE on the top bar (the key, the name, the empty blue space) opens the menu (owner-door.js; two to six quick taps on the key still open the owner shortcuts). The logo no longer takes people home on a phone: the Home button does.
+
+## Standing rule: the top bar (decided 2026-12-05, final shape)
+- Shane: no shouting. The name is written "KeyTechnologies.si" (mixed case, ".si" in blue), not all caps, on every page and bar. The key badge and the name sit CENTERED in the bar, the menu button on the right. There is NO separate Home button (Home is the first item of the menu); a tap anywhere on the bar opens the menu.
+- The menu-hint arrow is a ONE-TIME hint: shown on the first visit only (localStorage kt_menu_hint_done is set as soon as it shows), and skipped when there is no room beside the name.

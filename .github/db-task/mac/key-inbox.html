@@ -122,7 +122,7 @@
     function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
     // the same KEYTECHNOLOGIES.SI bar as every page (Shane, 2026-12-05: blue, matching the site), a small round photo, a greeting, and a close button
     var bar = mk('div', 'bar'), br = mk('div', 'br'), kimg = document.createElement('img'); kimg.src = 'https://keytechnologies.si/brand/key-gold-120.png'; kimg.alt = '';
-    br.appendChild(kimg); var bt = mk('div', null, 'KEYTECHNOLOGIES'); bt.appendChild(mk('span', null, '.SI')); br.appendChild(bt);
+    br.appendChild(kimg); var bt = mk('div', null, 'KeyTechnologies'); bt.appendChild(mk('span', null, '.si')); br.appendChild(bt);
     var xb = mk('button', 'x', '\u00d7'); xb.type = 'button'; xb.setAttribute('aria-label', 'Close'); xb.addEventListener('click', function () { g.remove(); });
     bar.appendChild(br); bar.appendChild(xb); g.appendChild(bar);
     var who = document.createElement('img'); who.className = 'who'; who.src = 'https://keytechnologies.si/images/shane-christensen-face-108.jpg'; who.alt = 'Shane'; inn.appendChild(who);
@@ -292,7 +292,7 @@
       '#ktbm{position:fixed;inset:0;z-index:2147483000;background:#0a1824;padding:76px 20px 30px;overflow:auto;display:none;font-family:Lato,-apple-system,Arial,sans-serif}#ktbm.on{display:block}#ktbm a{display:block;color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:15px 4px;border-bottom:1px solid #2b3a48}#ktbm p{margin:22px 4px 2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4cc3f1;font-weight:800}#ktbm .x{position:absolute;top:9px;right:20px;width:40px;height:40px;border:1.5px solid #4cc3f1;border-radius:10px;background:#0f2a3d;color:#fff;font-size:22px;cursor:pointer}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var bar = document.createElement('div'); bar.id = 'ktbb'; bar.setAttribute('role', 'banner');
-    bar.innerHTML = '<a class="b" href="' + SITE + '" aria-label="KeyTechnologies.si, home"><img src="' + SITE + 'brand/key-gold-120.png" alt=""><div>KEYTECHNOLOGIES<span>.SI</span></div></a><div class="r"><a href="' + SITE + '" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><button type="button" id="ktbBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>';
+    bar.innerHTML = '<a class="b" href="' + SITE + '" aria-label="KeyTechnologies.si, home"><img src="' + SITE + 'brand/key-gold-120.png" alt=""><div>KeyTechnologies<span>.si</span></div></a><div class="r"><a href="' + SITE + '" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><button type="button" id="ktbBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>';
     var menu = document.createElement('nav'); menu.id = 'ktbm'; menu.setAttribute('aria-label', 'Menu');
     var L = [['Website home', SITE], ['Inbox (website messages)', 'https://lvr-data-a60c1.web.app/key-inbox.html'], ['Dashboard (CRM and database)', 'https://lvr-data-a60c1.web.app/'], ['Key Technologies prospect list', 'https://lvr-data-a60c1.web.app/kt-crm.html'], ['Visitors', SITE + 'key-pageviews.html'], ['My email', 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1'], ['Rewards', SITE + 'rewards-software.html'], ['Key Rewards', SITE + 'rewards.html'], ['We’re hiring', SITE + 'hiring.html'], ['News', SITE + 'news.html']];
     menu.innerHTML = '<button type="button" class="x" aria-label="Close menu">&times;</button><p>Owner tools</p>' + L.map(function (x) { return '<a href="' + x[1] + '">' + x[0] + '</a>'; }).join('');
@@ -542,7 +542,7 @@
 
 <div id="gate">
   <img class="gkey" src="https://keytechnologies.si/brand/key-gold-120.png" alt="" width="84" height="40">
-  <div class="gname">KEYTECHNOLOGIES<span>.SI</span></div>
+  <div class="gname">KeyTechnologies<span>.si</span></div>
   <button type="button" class="btn gold big" id="signInBtn">Sign in</button>
   <p id="gateMsg" role="status" style="min-height:22px;color:var(--red);margin:0"></p>
 </div>

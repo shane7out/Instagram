@@ -1,4 +1,4 @@
-/* Hamburger hint (Shane 2026-12-05). On EVERY page load a small arrow pops up at once, just left of the Home and menu buttons, pointing right at them,
+/* Hamburger hint (Shane 2026-12-05). ONE time only (the first visit), a small arrow pops up at once, just left of the Home and menu buttons, pointing right at them,
    with a soft glow around the menu button. It goes away by itself after a few seconds. The first time someone taps the menu button (or the arrow) it is
    gone for good on that browser (localStorage kt_menu_hint_done). No words, no sound, no voice. */
 (function () {
@@ -13,6 +13,8 @@
     if (!arrow || !btn) return; if (!visible(btn)) { arrow.style.display = 'none'; return; }
     var r = btn.getBoundingClientRect(), left = r.left, p = btn.previousElementSibling;
     if (p && visible(p)) { var q = p.getBoundingClientRect(); if (Math.abs(q.top - r.top) < 8 && r.left - q.right < 40) left = q.left; }
+    var lg = document.querySelector('header .logo, #ktbb a.b'), lr = lg && lg.getBoundingClientRect();
+    if (lr && r.left - lr.right < 34) { arrow.style.display = 'none'; return; }   // no room beside the name (very small phones): the glow around the button is the hint
     arrow.style.display = 'block'; arrow.style.left = Math.round(left - 30) + 'px'; arrow.style.top = Math.round(r.top + r.height / 2 - 10) + 'px';
   }
   function find() { return document.getElementById('burgerBtn') || document.getElementById('ktbBtn'); }
@@ -27,9 +29,10 @@
     arrow.innerHTML = '<svg viewBox="0 0 50 40" width="24" height="20" fill="none" stroke="#4cc3f1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M6 7l11 13-11 13"/><path class="c2" d="M20 7l11 13-11 13"/><path class="c3" d="M34 7l11 13-11 13"/></svg>';
     arrow.addEventListener('click', function () { done(); btn.click(); });   // a tap on the arrow opens the menu and ends the hint for good
     document.body.appendChild(arrow); btn.classList.add('kt-hint-on'); place();
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}   // Shane 2026-12-05: a ONE-TIME hint: once it has been shown, never again on this browser
     window.addEventListener('resize', place);
     btn.addEventListener('click', done, true);
-    timer = setTimeout(stop, 2600);   // it pops up, shows itself, and leaves; it is back on the next page until the menu has been tapped once
+    timer = setTimeout(stop, 2600);   // it pops up, shows itself, and leaves; it is shown one time only
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
