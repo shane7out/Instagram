@@ -214,3 +214,5 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - Shane: "Remove that part where I keep watch on 10,000 restaurants. Take that out everywhere. I don't want people to know my operation." Never state how many restaurants or businesses Shane tracks, that he runs an outreach database, or how his own CRM is used. The CRM is only offered as a service for the customer's business. Removed from the home bio and the 8 industry pages (restaurants, law, real estate, medical and dental, chiropractors, e-commerce, website development, mobile apps). The old generators build_*_page.py still contain the proof text: do not re-run them.
 
 - 2026-12-05: the home hero eyebrow says only "AI/SI tools" (Shane: no Las Vegas, Nevada at the very top). Las Vegas stays everywhere else as the one location.
+
+- 2026-12-05: never say or imply that "all websites should be rebuilt" (Shane believes it but does not want it told). Say "we love building websites".
