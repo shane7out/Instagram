@@ -19,19 +19,19 @@
     if (mb && t && t.closest) { bar = t.closest('header, #ktbb'); if (bar && !a && t.closest('button, a, input, select, label')) bar = null; }
     if (!a && !bar) return;
     if (!a && !mb) return;
+    // the empty part of the bar opens the menu at once; the key and the name are the way HOME (Shane, 2026-12-05: "if I'm not on the main page, I always want the option to get back")
+    if (!a) { e.preventDefault(); e.stopPropagation(); mb.click(); return; }
     // Sales reps (Shane, 2026-12-04): on a phone that was set up as a rep's (flag kt_rep, set by the rep's own invite / sign-in), ONE tap on the key goes straight to the rep screen. Nobody else has the flag, so for everyone else one tap still just goes to the top.
     try { if (localStorage.getItem('kt_rep') === '1' && count === 0) { e.preventDefault(); location.href = '/sales-rep-demo.html#in'; return; } } catch (x) {}
     count += 1;
     var homeHref = a && a.href;
-    if (mb) { e.preventDefault(); e.stopPropagation(); if (count === 1) mb.click(); }   // first tap opens or closes the menu at once; extra quick taps only count for the owner shortcuts
-    else if (!onHome) e.preventDefault();   // every tap waits for the count; a lone tap still goes home when the wait is over
+    if (!onHome) e.preventDefault();   // every tap waits for the count; a lone tap still goes home when the wait is over
     if (timer) { clearTimeout(timer); timer = null; }
     if (count >= 6) { count = 0; e.preventDefault(); mark(); location.href = CRM; return; }
     timer = setTimeout(function () {
       var n = count; count = 0; timer = null;
       if (n >= 2 && n <= 5) mark();
-      if (n === 1 && mb) { /* the menu already toggled on the first tap */ }
-      else if (n === 1 && !onHome && homeHref) location.href = homeHref;
+      if (n === 1 && !onHome && homeHref) location.href = homeHref;
       else if (n === 2) location.href = INBOX;
       else if (n === 3) location.href = MAIL;
       else if (n === 5) location.href = STATS;

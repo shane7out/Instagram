@@ -202,3 +202,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 - 2026-12-05 (latest, replaces the centered layout): the key and name sit on the LEFT, the menu button on the RIGHT; name a little smaller (21 px desktop, 17 px phones). Shane approved a free look-alike font for the name (self-hosted, free licence, nothing from an outside host): NOT done yet, waiting for his credits; do it when he is back (needs a font file with a free licence, kept with its licence text).
 - Nothing touches a line: keep at least about 28 px between a block and the divider line under it (the blue tiles under the home headline touched the line on 2026-12-05; fixed in index.html, site-extra.css and rewards-software.html; a gap audit over 87 pages found no others).
+
+## Standing rule: there is always a way home (decided 2026-12-05, replaces "a tap anywhere on the bar opens the menu")
+- Shane: "If I'm not on the main page, I always want to have the option to get back to the main page." On every page except the home page the key and the name (KeyTechnologies.si) take you HOME with one tap. A tap on the empty part of the top bar, or on the menu button, opens the menu (Home is its first item). Two to six quick taps on the key still open the owner shortcuts. Never remove the way home again.
