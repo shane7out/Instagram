@@ -103,23 +103,44 @@ window.addEventListener('load',darkCanvas);
 
 /* No lonely last word (Shane, 2026-12-05: "try not to ever have one sentence end with just one word; at least 3 words"). In every paragraph, list item, heading and caption
    the last three words are joined with non-breaking spaces, so the last line always holds at least three words. Runs on load and once more a moment later
-   (for lists the page draws itself). Skips code, buttons, forms and anything with very long words. Also asks the browser for balanced headings and pretty paragraphs. */
+   (for lists the page draws itself). Skips code, buttons, forms and anything with very long words. If joining would make a narrow screen scroll sideways, the
+   joins that widened it are undone. Also asks the browser for balanced headings and pretty paragraphs. */
 (function(){
 var SEL='p,li,h1,h2,h3,h4,dd,figcaption,blockquote,summary,.svc-desc,.lead';
 var SKIP='script,style,pre,code,textarea,button,select,option,input,label,svg,[data-no-orphan]';
 try{var st=document.createElement('style');st.textContent='h1,h2,h3{text-wrap:balance}p,li,.svc-desc,.lead{text-wrap:pretty}';document.head.appendChild(st)}catch(e){}
 function lastText(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;while((n=w.nextNode())){if(n.nodeValue.trim())last=n}return last}
-function fix(el){
-  if(el.__orph||el.closest(SKIP))return;
-  var n=lastText(el);if(!n||(n.parentNode&&n.parentNode.closest&&n.parentNode.closest(SKIP)))return;
-  var t=n.nodeValue,m=t.match(/(\S+)[ ]+(\S+)[ ]+(\S+)(\s*)$/);
-  if(!m)return;
-  if((m[1]+m[2]+m[3]).length>30)return;
-  var i=t.length-m[0].length;
-  n.nodeValue=t.slice(0,i)+m[1]+'\u00A0'+m[2]+'\u00A0'+m[3]+m[4];
-  el.__orph=1;
+var DONE=[];
+function inColumns(el){   // on a narrow screen, text inside a box that sits in a multi-column grid is left alone (joining there widens the columns)
+  if(document.documentElement.clientWidth>=480)return false;
+  for(var a=el.parentElement,k=0;a&&k<8;a=a.parentElement,k++){var c=getComputedStyle(a);if(c.display==='grid'&&String(c.gridTemplateColumns).trim().split(/\s+/).length>=2)return true}
+  return false;
 }
-function run(){try{var a=document.querySelectorAll(SEL);for(var i=0;i<a.length;i++)fix(a[i])}catch(e){}}
+function heal(){   // joining made something too wide for the screen: undo the joins that sit past the edge or overflow their box
+  var de=document.documentElement,W=de.clientWidth,i,d,r;
+  for(var pass=0;pass<4&&de.scrollWidth>W+1;pass++){
+    var undone=0;
+    for(i=0;i<DONE.length;i++){d=DONE[i];if(d[0].__orph!==1)continue;r=d[0].getBoundingClientRect();
+      var box=d[0].closest('li,a,div'),br=box&&box.getBoundingClientRect();
+      if(d[0].scrollWidth>d[0].clientWidth+1||r.right>W+1||(br&&br.right>W+1)){d[1].nodeValue=d[2];d[0].__orph=-1;undone++}}
+    if(!undone)break;
+  }
+}
+function run(){
+  try{
+    var a=document.querySelectorAll(SEL),i;
+    for(i=0;i<a.length;i++){
+      var el=a[i];if(el.__orph||el.closest(SKIP)||inColumns(el))continue;
+      var n=lastText(el);if(!n||(n.parentNode&&n.parentNode.closest&&n.parentNode.closest(SKIP)))continue;
+      var t=n.nodeValue,m=t.match(/(\S+)[ ]+(\S+)[ ]+(\S+)(\s*)$/);
+      if(!m||(m[1]+m[2]+m[3]).length>30)continue;
+      var k=t.length-m[0].length;
+      n.nodeValue=t.slice(0,k)+m[1]+'\u00A0'+m[2]+'\u00A0'+m[3]+m[4];
+      el.__orph=1;DONE.push([el,n,t]);
+    }
+    heal();
+  }catch(e){}
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-window.addEventListener('load',function(){run();setTimeout(run,1200)});
+window.addEventListener('load',function(){run();setTimeout(run,1200);setTimeout(heal,2500)});window.addEventListener('resize',function(){try{heal()}catch(e){}});
 })();
