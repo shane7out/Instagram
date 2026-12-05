@@ -254,3 +254,5 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 ## Standing rule: the word Claude never appears on the site (decided 2026-12-05)
 - Shane: "Don't talk about Claude anywhere." No public or private page text, video, certificate, schema or description says Claude (the Claude course previews and the creator guest video are off the site). Only exception: robots.txt crawler names (ClaudeBot and similar), which are technical rules, not text for people. Say "us" or "your AI/SI team" instead.
+
+- 2026-12-05 (Shane): no big "Free Website Audit" button at the bottom of the hamburger menu. The audit lives in the services/demo page and as a normal "Website Audit" item in the menu list (sync_menus.py). Do not add a big call-to-action button to the menu bottom.
