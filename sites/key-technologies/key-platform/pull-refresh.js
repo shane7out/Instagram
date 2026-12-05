@@ -11,8 +11,9 @@
   function tone(c, f1, f2, t0, dur, vol) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f1, t0); o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
     g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur + .05); o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + .08); }
   function go(c, fn) { if (c.state === 'running') { try { fn(c); } catch (e) {} return; } try { var r = c.resume(); if (r && r.then) r.then(function () { try { fn(c); } catch (e) {} }).catch(function () {}); else fn(c); } catch (e) { try { fn(c); } catch (x) {} } }   // wakes a sleeping sound first, then plays
-  function tick() { var c = ac(); if (!c) return; go(c, function (c) { tone(c, 1300, 900, c.currentTime, .05, .035); }); }
-  function chime() { var c = ac(); if (!c) return; go(c, function (c) { var t = c.currentTime; tone(c, 520, 700, t, .16, .06); tone(c, 780, 1040, t + .14, .2, .055); tone(c, 1040, 1300, t + .3, .22, .04); }); }
+  /* Shane 2026-12-05: ALL sounds are the same soft tap (same pitch, same volume as every button) */
+  function tick() { var c = ac(); if (!c) return; go(c, function (c) { var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1250, t); o.frequency.exponentialRampToValueAtTime(760, t + .06); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + .09); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .1); }); }
+  function chime() { tick(); }
   function typed() { var f = document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),textarea'), i; for (i = 0; i < f.length; i++) { if (f[i].readOnly || f[i].disabled) continue; if (String(f[i].value || '').trim()) return true; } return false; }
   function blocked(t) {
     if (!t || !t.closest) return true;

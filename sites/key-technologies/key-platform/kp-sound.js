@@ -84,4 +84,19 @@ document.addEventListener('click',function(e){
  var h=a.href;if(!/^https?:/.test(h)||h.split('#')[0]===location.href.split('#')[0])return;
  e.preventDefault();setTimeout(function(){location.href=h},130);
 },false);
+
+/* Shane 2026-12-05: "I don't want to see a white background ever, even when I scroll past the top or the bottom." The page behind the page (the area you see when it bounces) always takes the dark color of the page itself. */
+function darkCanvas(){
+ try{
+  var de=document.documentElement,b=document.body;if(!de||!b)return;
+  var bg=function(e){return getComputedStyle(e).backgroundColor};
+  var clear=function(c){return !c||c==='transparent'||/rgba\(0, 0, 0, 0\)/.test(c)||c==='rgb(255, 255, 255)'};
+  var col=clear(bg(b))?'#0f171e':bg(b);
+  if(clear(bg(de))||bg(de)==='rgb(255, 255, 255)'){de.style.backgroundColor=col}
+  if(clear(bg(b))){b.style.backgroundColor=col}
+  de.style.colorScheme='dark';
+ }catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',darkCanvas);else darkCanvas();
+window.addEventListener('load',darkCanvas);
 })();

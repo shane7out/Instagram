@@ -181,3 +181,9 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 ## Standing rule: we USE AI/SI tools to make you more money; we do not call ourselves "developers" (decided 2026-12-05, replaces "who we say we are")
 - Shane: "Take away that we're developers. Go back to the original thing, that we use this software to make money."
   Home hero: eyebrow "AI/SI tools · Las Vegas, Nevada", headline "We use AI/SI tools to help your business make more money.", lead "We custom-build the software from the ground up, so your company is more profitable.", then "It also helps your business grow, keeps it secure, and does much more. These are tools." Do not call Key Technologies "developers" or a "development company" in headlines, titles, descriptions or llms.txt (service pages such as website development stay as they are). No price, no number, no "frustration", no "problem".
+
+## Standing rule: we are people who use the software, we figure things out (decided 2026-12-05)
+- Shane: "We're not developers, just people that use the software. We figure stuff out and we help you make money. Let's just stick to that."
+  Home lead: "We figure out what works for your business, and we help you make more money with it." Do not write "custom-build", "from the ground up" or "developers" about Key Technologies in headlines, titles, descriptions or llms.txt.
+- Sounds: every sound on the site is the SAME soft tap (pull-to-refresh uses it too). Backgrounds: never white; html and body are dark (#0f171e) even when scrolling past the ends (darkCanvas in kp-sound.js, KTDARKHTML in each page style).
+- The menu hint arrow is small and pops twice, then stops (until the menu is tapped).
