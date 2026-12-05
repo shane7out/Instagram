@@ -199,10 +199,10 @@ G1['body'] = f'''<article class="wrap guide">
 <li>The fixed versions are <b>8.5.12, 8.4.27, 8.3.36 and 8.2.35</b>. The project strongly encourages updating immediately.</li>
 <li>PHP 8.2 is scheduled to reach the end of its official support on December 31, 2026.</li>
 </ul>
-<p class="note">Several technology blogs also report that WordPress.org does not plan a WordPress update, because the problem is in PHP and not in WordPress code. That is a report, so confirm with your host, but it matches how the fix works: it is installed on the server, not in WordPress.</p>
+<p class="note">Several technology blogs also report that WordPress.org does not plan a WordPress update, because the weakness is in PHP and not in WordPress code. That is a report, so confirm with your host, but it matches how the fix works: it is installed on the server, not in WordPress.</p>
 
 <h2>Are attackers actually using it?</h2>
-<p>Security news sites report that attackers began trying these flaws, in some reports even before the fix was public, and that at least some attempts have worked. Reports differ on how widespread the damage is, so treat the exact numbers with caution. The practical point is the same either way: this is not a purely theoretical problem, and the fix is simple to ask for.</p>
+<p>Security news sites report that attackers began trying these flaws, in some reports even before the fix was public, and that at least some attempts have worked. Reports differ on how widespread the damage is, so treat the exact numbers with caution. The practical point is the same either way: this is not a purely theoretical risk, and the fix is simple to ask for.</p>
 <p>PHP&rsquo;s developers also reportedly suggested a temporary setting change on servers that could not be updated right away. That is something for your host or developer to apply, not something to edit yourself, so mention it when you ask them.</p>
 
 <h2>Is my website affected?</h2>
@@ -332,7 +332,7 @@ G3 = dict(slug='ai-for-restaurants',
   h1='AI for restaurants: 6 practical ways to save time',
   short='Six practical uses of AI in a restaurant, what it should and should not do, and a demo of each.')
 G3['faq'] = [
- ('Will AI replace my staff?', 'No. The useful jobs are the repetitive ones: answering the same questions, sending reminders and drafting replies. Guests still want a person for a welcome, a problem or a special occasion.'),
+ ('Will AI replace my staff?', 'No. The useful jobs are the repetitive ones: answering the same questions, sending reminders and drafting replies. Guests still want a person for a welcome, a complaint or a special occasion.'),
  ('Can AI answer questions about allergies?', 'Not on its own. Allergy and food-safety questions should come from your approved menu information, and anything uncertain or urgent should go straight to a person on your team.'),
  ('Does AI work with OpenTable or my reservation system?', 'It depends on the system and what it allows. Many restaurants already use a reservation platform, and AI is often best placed beside it, handling phone questions and reminders. We would check your setup first.'),
  ('Is this expensive to try?', 'Start small. Pick the one task that costs you the most time, such as missed phone calls or review replies, and try that first. Our demos are free to try and use made-up data.')]
@@ -410,7 +410,7 @@ G4['faq'] = [
  ('Is AI the same as AGI?', 'No. AGI usually means an AI as capable as a person across most tasks. Superintelligence means beyond the best humans. Neither is a product you can buy today.'),
  ('Is Key Technologies building superintelligent AI?', 'No. We build practical systems for businesses (phone answering, content, CRM, automation) using the strongest AI tool available, with a person approving anything important.'),
  ('Can AI make mistakes?', 'Yes. AI can write a confident answer that is wrong, so anything that goes to a customer, touches money, or involves legal or medical matters should be checked by a person. Good systems are built with that in mind.'),
- ('Do I need to know how to use AI?', 'No. Start from the problem (missed calls, slow follow-up, repetitive work), not the tool. A free conversation is enough to find out whether AI helps and where.'),
+ ('Do I need to know how to use AI?', 'No. Start from what costs you money (missed calls, slow follow-up, repetitive work), not the tool. A free conversation is enough to find out whether AI helps and where.'),
  ('Where should a small business start?', 'Pick one repetitive job that costs you time or customers, try a small version, and measure the result before doing more. Our free Website Audit and a free call are two easy first steps.')]
 G4['body'] = f"""<article class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','index.html'),('What is AI?','')])}
@@ -446,7 +446,7 @@ G4['body'] = f"""<article class="wrap guide">
 
 <h2>How to tell real help from hype</h2>
 <ol>
-<li><b>Does it start with a problem or a tool?</b> A good provider asks what is going wrong in your business first.</li>
+<li><b>Does it start with your business or a tool?</b> A good provider asks what is going wrong in your business first.</li>
 <li><b>Can you see it working?</b> Ask for a demo or a live example, not only slides.</li>
 <li><b>Are the limits stated?</b> Honest providers say what AI will not do and where a person stays in charge.</li>
 <li><b>Who owns your accounts and data?</b> They should stay in your name.</li>
@@ -481,11 +481,11 @@ G5['body'] = f"""<article class="wrap guide">
 {crumbs_html([('Home','../index.html'),('Guides','index.html'),('How to choose an AI consultant','')])}
 <h1>{esc(G5['h1'])}</h1>
 <p class="byline">Key Technologies &middot; Published November 5, 2026</p>
-<div class="tldr"><b>Short answer:</b> choose the consultant who <b>starts with your problem, shows you something real, says what AI will not do, and leaves you owning your accounts and data</b>. The ten questions below help you check each of those. We are an AI consultancy ourselves, so we have written this to be useful whoever you hire.</div>
+<div class="tldr"><b>Short answer:</b> choose the consultant who <b>starts with your business, shows you something real, says what AI will not do, and leaves you owning your accounts and data</b>. The ten questions below help you check each of those. We are an AI consultancy ourselves, so we have written this to be useful whoever you hire.</div>
 
 <h2>The ten questions</h2>
 <ol>
-<li><b>What problem do you think I should solve first?</b> A good answer comes from questions about your business. A weak answer starts with a tool or a product name.</li>
+<li><b>What do you think I should fix first?</b> A good answer comes from questions about your business. A weak answer starts with a tool or a product name.</li>
 <li><b>Can I see something working?</b> Look for a demo you can try or a live system they run themselves. Slides are not proof.</li>
 <li><b>What will the AI not do on its own?</b> You want a clear line: what is automatic, what needs your approval, and what stays with a person.</li>
 <li><b>What happens when the AI is wrong?</b> AI can be confidently wrong. Ask how mistakes are caught, logged and fixed.</li>
@@ -1040,7 +1040,7 @@ G15['body'] = f"""<article class="wrap guide">
 <li><b>Is there a written agreement?</b> It should say what may be tested, when, and what happens to the findings.</li>
 <li><b>Who gets access to what?</b> Doing the work usually means real login access, the same as hiring any contractor, so it should be limited to what the job needs.</li>
 <li><b>Do my accounts stay in my name?</b> They should.</li>
-<li><b>Does a person approve changes?</b> Automated tools can flag problems, but a person should approve anything that changes your systems.</li>
+<li><b>Does a person approve changes?</b> Automated tools can flag issues, but a person should approve anything that changes your systems.</li>
 <li><b>Are the promises believable?</b> Be careful with guarantees that nothing will ever go wrong. Nobody can honestly promise that.</li>
 </ol>
 

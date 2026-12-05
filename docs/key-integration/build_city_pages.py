@@ -303,7 +303,7 @@ def body_for(c):
 </section>
 
 <section class="wrap" id="why">
-  <div class="section-head reveal"><span class="eyebrow">Why {cn}</span><h2>{esc(c['why_h'])}</h2><p>The same few problems come up again and again. Here is where AI helps and where a person should stay in charge.</p></div>
+  <div class="section-head reveal"><span class="eyebrow">Why {cn}</span><h2>{esc(c['why_h'])}</h2><p>The same few gaps come up again and again. Here is where AI helps and where a person should stay in charge.</p></div>
   <div class="why-grid">{why}</div>
 </section>
 

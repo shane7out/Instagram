@@ -161,9 +161,9 @@ T.permissions=function(root){
 T.brief=function(root){
  var probs=[['calls','We miss calls after hours','Voice answering with lead capture'],['quotes','Quotes take too long','Quote drafting tied to your price list'],['scatter','Information is scattered','Searchable knowledge system'],['reports','Reports are built by hand','Automatic weekly report'],['follow','Follow-ups slip through','Reminders and follow-up workflows']];
  var srcs=['Spreadsheets','Email','A CRM','Our website','Paper files'];
- root.innerHTML='<div class="two-columns"><div class="panel"><h3>Tell us about the business</h3><label for="bt">Business type</label><select id="bt"><option>Home services</option><option>Restaurant</option><option>Medical or dental office</option><option>Law firm</option><option>Retail shop</option></select><p class="micro" style="margin:14px 0 4px;font-weight:700">Biggest frustrations</p>'+probs.map(function(p,i){return '<label class="checkline"><input type="checkbox" data-p="'+i+'" '+(i<2?'checked':'')+'><span>'+p[1]+'</span></label>'}).join('')+'<p class="micro" style="margin:14px 0 4px;font-weight:700">Where does information live today?</p>'+srcs.map(function(s,i){return '<label class="checkline"><input type="checkbox" data-s="'+i+'" '+(i<2?'checked':'')+'><span>'+s+'</span></label>'}).join('')+'</div><div class="panel"><div class="panel-heading"><h3>Proposed system</h3>'+tag('Example','outline')+'</div><div id="bo"></div></div></div>';
+ root.innerHTML='<div class="two-columns"><div class="panel"><h3>Tell us about the business</h3><label for="bt">Business type</label><select id="bt"><option>Home services</option><option>Restaurant</option><option>Medical or dental office</option><option>Law firm</option><option>Retail shop</option></select><p class="micro" style="margin:14px 0 4px;font-weight:700">What costs you the most</p>'+probs.map(function(p,i){return '<label class="checkline"><input type="checkbox" data-p="'+i+'" '+(i<2?'checked':'')+'><span>'+p[1]+'</span></label>'}).join('')+'<p class="micro" style="margin:14px 0 4px;font-weight:700">Where does information live today?</p>'+srcs.map(function(s,i){return '<label class="checkline"><input type="checkbox" data-s="'+i+'" '+(i<2?'checked':'')+'><span>'+s+'</span></label>'}).join('')+'</div><div class="panel"><div class="panel-heading"><h3>Proposed system</h3>'+tag('Example','outline')+'</div><div id="bo"></div></div></div>';
  function calc(){var chosen=probs.filter(function(p,i){return q('[data-p="'+i+'"]',root).checked}),s=srcs.filter(function(x,i){return q('[data-s="'+i+'"]',root).checked});
-  if(!chosen.length){q('#bo',root).innerHTML='<p class="muted">Pick at least one frustration.</p>';return}
+  if(!chosen.length){q('#bo',root).innerHTML='<p class="muted">Pick at least one.</p>';return}
   q('#bo',root).innerHTML='<p class="micro" style="font-weight:700">For a '+esc(q('#bt',root).value.toLowerCase())+'</p><ol style="padding-left:20px;margin:8px 0">'+chosen.map(function(p){return '<li>'+esc(p[2])+'</li>'}).join('')+'</ol><p class="micro" style="font-weight:700">Connects to</p><p>'+(s.length?s.map(esc).join(', '):'Nothing yet. We would start by organizing your information.')+'</p><p class="micro" style="font-weight:700;margin-top:10px">Phases</p><div class="rowstat"><span>1. Discovery and plan</span><span>1 to 2 weeks</span></div><div class="rowstat"><span>2. First working piece</span><span>2 to 4 weeks</span></div><div class="rowstat"><span>3. Tune, train staff, expand</span><span>ongoing</span></div><p class="note">Timelines are examples. We would also tell you what we would <b>not</b> automate, such as pricing decisions and anything that needs judgment.</p>'}
  on(root,'input','change',calc);on(root,'select','change',calc);calc();
 };
@@ -325,7 +325,7 @@ function scriptReader(root){
   {id:'form',n:'They sent the free-review form',when:'Someone asked for the free review. You are calling them, or they called in.',steps:[
    ['Open and say who you are','Hi {name}, this is {me} with Key Technologies. You asked for a free review for {biz}. Do you have a few minutes right now? Before we start: I like to take notes with an AI note-taker. Is that okay with you?','A clear yes. If it is a no, take notes by hand and carry on.'],
    ['Find out why today','What made you ask for the review today?','The real reason now: a missed call, a slow season, a competitor, a bad experience. Let them finish.'],
-   ['Say their frustration back','So what I am hearing is {their frustration, in their words}. Did I get that right?','A yes, or a correction. Fix it until they agree.'],
+   ['Say what they told you back','So what I am hearing is {what they told you, in their words}. Did I get that right?','A yes, or a correction. Fix it until they agree.'],
    ['Ask what they have tried','What have you tried so far, and what did not work about it?','Past tools and bad experiences. That is what they will test you on.'],
    ['Ask for the result they want','If that were solved a month from now, what would be different for you and {biz}?','Their own words for the result. Use those words again at the end.'],
    ['Explain in two sentences','Here is how we would approach it. We start with a review of how {biz} really works, then pick the one or two places AI could help, and show you a demo for your kind of business before anything is built. You approve each step.','Stop after two sentences and ask the next question.'],
@@ -357,13 +357,13 @@ function scriptReader(root){
    ['Open and name the referrer','Hi {name}, this is {me} with Key Technologies. {who sent them} mentioned you might be looking at AI for {biz}. Is that right? I like to take notes with an AI note-taker. Is that okay with you?','A yes to both. Thank the referrer later, not on this call.'],
    ['Ask what they were told','What did {who sent them} tell you about us?','What they expect. Correct anything that sounds like a promise.'],
    ['Find out why today','What made now the right time to look at this?','The real reason.'],
-   ['Say their frustration back','So {their frustration, in their words}. Did I get that right?','A yes, or a correction.'],
+   ['Say what they told you back','So {what they told you, in their words}. Did I get that right?','A yes, or a correction.'],
    ['Ask what they have tried','What have you tried so far?','Past tools and results.'],
    ['Explain in two sentences','We start with a free review of how {biz} works, then show you a demo for your kind of business. Nothing is built until you approve it.','Stop and ask a question.'],
    ['Ask for the decision','Would you like to start with the free review?','Wait for the answer.'],
    ['Book the next step','Let us book it now. Does {day and time} work?','A booked time and any other deciders.'],
    ['Close warmly','Thanks, {name}. I will let {who sent them} know we spoke, if that is okay with you.','Only mention the referrer again if they agree.']]},
-  {id:'curious',n:'"I am just curious about AI"',when:'No specific frustration yet. They are looking around.',steps:[
+  {id:'curious',n:'"I am just curious about AI"',when:'No specific need yet. They are looking around.',steps:[
    ['Open and say who you are','Hi {name}, this is {me} with Key Technologies. I understand you are curious about AI for {biz}. Is now a good time? I like to take notes with an AI note-taker. Is that okay with you?','A clear yes.'],
    ['Welcome the curiosity','A lot of owners are in the same spot, so you are in good company. What got you curious?','What they read or saw.'],
    ['Find one task','If you could hand off one task tomorrow, what would it be?','A real task, like answering calls, replying to reviews or booking.'],
@@ -585,11 +585,11 @@ function easyMode(root){
 
 /* the sample call with the coach panel updating line by line */
 function sampleCall(root){
- var PH=[['why','Why they called today'],['label','Their frustration, said back'],['tried','What they have tried'],['result','The result they want'],['concerns','Concerns answered'],['ask','Asked for the decision'],['next','Next step booked']];
+ var PH=[['why','Why they called today'],['label','What they told you, said back'],['tried','What they have tried'],['result','The result they want'],['concerns','Concerns answered'],['ask','Asked for the decision'],['next','Next step booked']];
  var CALLS={
   good:{n:'A well-run call',who:'Sam (sales rep) and Dana, owner of a fictional roofing company',L:[
-   ['rep','Thanks for making time, Dana. What made you want to talk today?',['why'],null,'Good: an open question about why now. Let her finish, then say her frustration back to her.'],
-   ['buyer','Honestly we miss calls after five o\'clock and I think we lose jobs because of it.',[],null,'She named the frustration. Say it back in her words and ask if you got it right.'],
+   ['rep','Thanks for making time, Dana. What made you want to talk today?',['why'],null,'Good: an open question about why now. Let her finish, then say it back to her.'],
+   ['buyer','Honestly we miss calls after five o\'clock and I think we lose jobs because of it.',[],null,'She named the need. Say it back in her words and ask if you got it right.'],
    ['rep','So after-hours calls go unanswered and some jobs walk away. Did I get that right?',['label'],null,'Wait for a yes. Then ask what she has already tried.'],
    ['buyer','Yes, exactly that.',[],null,'Ask what she has tried so far, and why it did not work.'],
    ['rep','What have you tried so far?',['tried'],null,'Listen for what she disliked about it. That is what she will test you on.'],
@@ -610,7 +610,7 @@ function sampleCall(root){
    note:'Keep opening with why they called. Next time, shorten the explanation so the buyer talks more.'},
   rushed:{n:'A rushed call',who:'Sam (sales rep) and Luis, owner of a fictional dental office',L:[
    ['rep','Hi Luis. Let me tell you about our AI receptionist, it answers calls, books visits and sends reminders, and we have set it up for a lot of offices.',[],null,'You started pitching before asking why he called. Ask what made him take the call today.',true],
-   ['buyer','Okay. We do get a lot of calls.',[],null,'Ask why now. You do not know his frustration yet.'],
+   ['buyer','Okay. We do get a lot of calls.',[],null,'Ask why now. You do not know his need yet.'],
    ['rep','It also integrates with most scheduling software and handles after-hours calls and cancellations and reminders, and you can customize the voice and the greeting and the questions it asks.',[],null,'Still pitching. Talk share is very high. Stop and ask a question.',true],
    ['buyer','Hm. Send me some info and I will take a look.',[],['Brush-off: "send me info"','Do not just send it. Ask what he would want to see in it, and book a time to go over it together.'],'A brush-off. Ask what would make the info useful, and book a time.'],
    ['rep','Sure, I will email it over. Let me know if you have questions.',[],null,'No question, no next step. Try: "What would you want it to show you? Can we look at it together Thursday?"'],

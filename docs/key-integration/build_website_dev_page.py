@@ -21,7 +21,7 @@ sub('content="Stop losing retainers to a slow intake process. Custom intake CRM 
     'content="Custom websites built by a developer with 42+ years of computer and software experience: fast, secure, easy to find, with lead capture built in."')
 s = s.replace('https://keytechnologies.si/law.html', 'https://keytechnologies.si/website-development.html')
 sub('</svg>AI for Law Firms</p>', '</svg>Website Development</p>')
-sub('</svg>The Firm Problem</span>', '</svg>Why It Matters</span>')
+sub('</svg>The Firm Gap</span>', '</svg>Why It Matters</span>')
 sub('Stop losing retainers to <span class="accent">slow intake.</span>', 'Websites built <span class="accent">around your business.</span>')
 sub('''Key Technologies builds custom intake CRM, document automation and phone/text answering
           for law firms in Las Vegas — so no lead sits untouched between the

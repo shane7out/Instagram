@@ -30,7 +30,7 @@ s = s.replace('https://keytechnologies.si/law.html', 'https://keytechnologies.si
 
 # eyebrow labels
 sub('</svg>AI for Law Firms</p>','</svg>AI for Restaurants</p>')
-sub('</svg>The Firm Problem</span>','</svg>The Missed-Call Problem</span>')
+sub('</svg>The Firm Gap</span>','</svg>The Missed-Call Gap</span>')
 
 # hero
 sub('Stop losing retainers to <span class="accent">slow intake.</span>',

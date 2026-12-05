@@ -167,8 +167,13 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 ## Standing rule: who we say we are (decided 2026-12-05, replaces the 2026-12-03 headline rule)
 - Shane: "We're AI/SI developers. Everything we do is developing. We create software that helps you make money, we custom-build it from the ground up, and we use it to help your business grow, for security and many other things. Keep 'we do not promise results'" (changed later the same day, see the next rule).
-  Home hero: eyebrow "AI/SI developers · Las Vegas, Nevada", headline "We are AI/SI developers.", lead "We custom-build software from the ground up that makes your company more profitable.", then the line about frustration, growth, security and more, and "These are tools." Never a number or a price.
+  Home hero: eyebrow "AI/SI developers · Las Vegas, Nevada", headline "We are AI/SI developers.", lead "We custom-build software from the ground up that makes your company more profitable.", then "We use it to help your business grow, stay secure and do much more. These are tools." Never a number or a price.
 
 ## Standing rule: do not print "we do not promise results" (decided 2026-12-05, replaces the earlier "keep it" and the no-promise lines in other rules)
 - Shane: "Take that out everywhere. That's just assumed." Do not write "we do not promise results", "we promise no results", "we do not guarantee results" or similar on pages, in descriptions, guides, news posts, ads, scripts or videos. We still NEVER claim or imply guaranteed results, income, rankings or outcomes; we just do not print the disclaimer.
   Left on purpose (different, specific honesty): "no system is perfectly secure", the Trust page, "not legal / financial / security advice", no cash value for rewards, prize and key goals "not promises yet", certificate and class wording (no job, income or result promised), "nobody can promise a ranking", and warnings about OTHER providers' guarantees in the guides. Videos recorded before this still say it aloud in a few places (see NEXT_STEPS 751).
+
+## Standing rule: never the word "frustration" either; say what it does for the money (decided 2026-12-05)
+- Shane: "Take out the word frustration. I don't like that word either. We build software that makes you more money, makes you more profitable. That's it." Keep the progress steps (the "How it works" / method steps): Shane wants them, they show we keep progressing.
+  Never write problem or frustration on the site, in ads, articles, scripts or videos. Use "gap" (as in "the Missed-Call Gap"), "what costs you money", "need", "your business", or just say what the software does. The home section is "Your business first. Technology second."
+  The key in the logo sits inside a round badge (navy circle, blue ring) everywhere: header, app and owner bars, PIN pad bar. Do not put the bare key back.

@@ -20,7 +20,7 @@ sub('content="Stop losing retainers to a slow intake process. Custom intake CRM 
     'content="Stop losing patients to missed calls and empty appointment slots. Custom systems and a practice dashboard built around how your clinic actually works."')
 s = s.replace('https://keytechnologies.si/law.html', 'https://keytechnologies.si/chiropractors-specialists.html')
 sub('</svg>AI for Law Firms</p>', '</svg>AI for Chiropractors &amp; Specialists</p>')
-sub('</svg>The Firm Problem</span>', '</svg>The Empty-Slot Problem</span>')
+sub('</svg>The Firm Gap</span>', '</svg>The Empty-Slot Gap</span>')
 sub('Stop losing retainers to <span class="accent">slow intake.</span>',
     'Stop losing patients to <span class="accent">missed calls</span> and empty slots.')
 sub('''Key Technologies builds custom intake CRM, document automation and phone/text answering
