@@ -240,3 +240,6 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - 2026-12-05: Shane put the DATING SITE on hold ("hold off on the dating site, focus on Key Technologies"). Do not bring it up, suggest steps for it, or include it in Mac steps until he raises it.
 
 - Certification classes (Shane, 2026-12-05): as the classes get harder, students will need a computer or access to a remote computer (said on certification.html, Levels section). Do not claim which classes work on a phone until he says.
+
+## Standing rule: the Company page (decided 2026-12-05)
+- Shane: the menu has no "Locations" and no "Las Vegas" item. The Company group is "Company" (company.html, a full SEO page about the company: who we are, what we do, method, founder, safety, questions, schema) and "FAQ". Keep company.html strong for search: honest, no pricing, no email, no operation details (no CRM size), "AI/SI tools", Las Vegas, Nevada. sync_menus.py holds the menu lists.
