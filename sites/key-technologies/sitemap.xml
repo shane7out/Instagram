@@ -69,17 +69,17 @@
     <priority>0.7</priority>
     <video:video>
       <video:thumbnail_loc>https://keytechnologies.si/video/education-lesson-1-claude-basics-poster-v1.jpg</video:thumbnail_loc>
-      <video:title>Lesson 1: Claude, simply</video:title>
+      <video:title>Lesson 1 preview: Claude, simply</video:title>
       <video:description>What Claude is, how to ask it well, and what artifacts, skills, workflows, connectors, automation and Claude Code mean. Written and narrated by AI/SI at Key Technologies.</video:description>
-      <video:content_loc>https://keytechnologies.si/video/education-lesson-1-claude-basics-v1.mp4</video:content_loc>
-      <video:duration>116</video:duration>
+      <video:content_loc>https://keytechnologies.si/video/education-lesson-1-claude-basics-preview-v1.mp4</video:content_loc>
+      <video:duration>24</video:duration>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://keytechnologies.si/video/education-lesson-1-ai-tools-basics-poster-v1.jpg</video:thumbnail_loc>
-      <video:title>Education Lesson 1: AI Tools Basics</video:title>
+      <video:title>Education Lesson 2 preview: AI Tools Basics</video:title>
       <video:description>Seven simple habits for using AI tools well: ask clearly, check the answer, protect private details, refine, build workflows, know what connectors are, and remember that you decide. Written and narrated by AI/SI at Key Technologies.</video:description>
-      <video:content_loc>https://keytechnologies.si/video/education-lesson-1-ai-tools-basics-v1.mp4</video:content_loc>
-      <video:duration>110</video:duration>
+      <video:content_loc>https://keytechnologies.si/video/education-lesson-1-ai-tools-basics-preview-v1.mp4</video:content_loc>
+      <video:duration>23</video:duration>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://keytechnologies.si/video/education-lesson-1-poster-v2.jpg</video:thumbnail_loc>
