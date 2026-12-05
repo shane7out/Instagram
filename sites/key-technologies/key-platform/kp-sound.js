@@ -4,21 +4,30 @@
 'use strict';
 if(window.__kpSound)return;window.__kpSound=1;
 var on=true;
-try{on=localStorage.getItem('kpSound')!=='off'}catch(e){}
+try{localStorage.removeItem('kpSound')}catch(e){}   // the old on/off switch is gone; a leftover "off" on a phone must never silence the taps (2026-12-05)
 var ctx=null;
 var lastT=0;
+function ac(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=ctx||new AC();return ctx}catch(e){return null}}
+function play(c){
+ try{
+  var t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+  o.type='sine';o.frequency.setValueAtTime(1250,t);o.frequency.exponentialRampToValueAtTime(760,t+.06);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.09);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.1);
+ }catch(e){}
+}
 function tick(){
  if(!on)return;
  var nw=Date.now();if(nw-lastT<70)return;lastT=nw;   // one soft tick per tap, never a stutter
- try{
-  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();
-  var t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
-  o.type='sine';o.frequency.setValueAtTime(1250,t);o.frequency.exponentialRampToValueAtTime(760,t+.06);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.09);
-  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.1);
- }catch(e){}
+ var c=ac();if(!c)return;
+ if(c.state==='running')play(c);
+ else{try{var r=c.resume();if(r&&r.then)r.then(function(){play(c)}).catch(function(){});else play(c)}catch(e){play(c)}}   // a phone may keep the sound asleep until a tap wakes it
 }
+/* wake the sound on the very first touch or click of the visit, so the first real tap is already heard (iPhone keeps web sound locked until then) */
+function unlock(){var c=ac();if(!c)return;try{c.resume();var b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}}
+document.addEventListener('touchstart',unlock,{once:true,passive:true,capture:true});
+document.addEventListener('pointerdown',unlock,{once:true,passive:true,capture:true});
+document.addEventListener('click',unlock,{once:true,passive:true,capture:true});
 var SEL_HOME='a.demo-link,.demo-strip a,a.sw-card,a[data-tap],#mobileMenu a[href*="key-platform"]';
 var SEL_ALL='button,a.btn,.btn,summary,[role="button"],a.industry-card,a.watch-card,a.demo-tile,a.sw-card,a.svc-demo,a.svc-name,.kp-chip,.kp-switch a,.service-card a,.home-btn,#mobileMenu a,.mobile-menu a,.foot-links a,input[type=submit],a.back';
 var SEL='a.demo-tile,.demo-link,a.btn,button.primary,button.outline,button.btn,.kp-tabs .nav,.kp-chip,.kp-switch a,.service-card a';
