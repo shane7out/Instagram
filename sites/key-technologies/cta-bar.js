@@ -1,0 +1,2 @@
+/* Retired 2026-12-05 (Shane: "get rid of this button on the bottom"). This stub stays only so a phone that still has an old copy of a page removes the bar instead of showing it. */
+(function () { function kill() { var e = document.querySelectorAll('.cta-bar,#cta-bar'); for (var i = 0; i < e.length; i++) e[i].parentNode && e[i].parentNode.removeChild(e[i]); document.body && (document.body.style.paddingBottom = ''); } kill(); document.addEventListener('DOMContentLoaded', kill); setTimeout(kill, 400); })();
