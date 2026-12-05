@@ -2,7 +2,7 @@
      TWO quick taps   -> your Inbox (the email-style screen of form messages and sign-ups; it asks for the owner sign-in),
      THREE quick taps -> straight to your email (Dynadot's webmail; it asks for the mailbox password there). Shane, 2026-12-02: "when I click 3 times, this is the only page I want to see, just bring me to the inbox" (the earlier PIN step is gone),
      FIVE quick taps  -> the owner stats (the visitor report),
-     SIX quick taps   -> the Key Technologies CRM (Shane, 2026-12-05; it opens behind the same owner PIN as the other owner screens).
+     SIX quick taps   -> the owner DASHBOARD, the real CRM and database on lvr-data-a60c1.web.app (Shane, 2026-12-05: it opens on the PIN keypad with Face ID). The small Key Technologies prospect list is a pill inside it.
    Each tap has to come within a moment of the one before; a pause starts the count over. After two taps the page waits a moment in case a third tap is coming,
    so three or five taps never open the Inbox by mistake. One tap still just takes you to the top of the page. Nothing opens without the owner sign-in on those pages:
    this only saves typing the address. No tracking, no network calls. */
@@ -10,7 +10,7 @@
   var count = 0, timer = null, WAIT = 650;
   // Shane, 2026-12-03: the owner's own browser is never counted; every real owner tap-sequence (2 to 5 taps) renews the "do not count me" flag
   function mark() { try { localStorage.setItem('kt_owner', '1'); } catch (x) {} }
-  var INBOX = 'https://lvr-data-a60c1.web.app/key-inbox.html', STATS = '/key-pageviews.html', MAIL = 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1', DEMO = '/demo.html', CRM = 'https://lvr-data-a60c1.web.app/kt-crm.html';
+  var INBOX = 'https://lvr-data-a60c1.web.app/key-inbox.html', STATS = '/key-pageviews.html', MAIL = 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1', DEMO = '/demo.html', CRM = 'https://lvr-data-a60c1.web.app/';   // the real owner dashboard (PIN keypad + Face ID), not the small prospect list kt-crm.html
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('header a.logo, a.logo, #ktbb a.b');
     if (!a) return;
