@@ -83,6 +83,10 @@ Note: the demos on this site are just some of the projects Key Technologies has 
 - [Classes: join our first class (payments open soon), with a certificate of completion](https://keytechnologies.si/shop.html)
 - [Check a certificate: type a code to see the name, course and date](https://keytechnologies.si/verify.html)
 - [News and posts: short plain-English posts on AI, security and post-quantum news, written by AI/SI](https://keytechnologies.si/news.html)
+<!--NEWS-LLMS-->
+- [Security leaders are cautious about letting AI agents act on their own](https://keytechnologies.si/news-ai-agents-guardrails-2026-12-05.html): December 5, 2026. Recent surveys of security leaders show most are trying AI agents only on low-risk jobs, and many cannot yet say how many agents are running. A short look, and four steps for a small business.
+- [The U.S. is moving to new encryption: what the June order means for you](https://keytechnologies.si/news-ai-security-2026-12-04.html): December 3, 2026. The White House has set a plan and deadlines to move from today's encryption to quantum-safe standards. A short plain-English look, and four steps a small business can take.
+<!--/NEWS-LLMS-->
 - [Rewards software for your business](https://keytechnologies.si/rewards-software.html): a rewards program for customers with no password, a dashboard, events and giveaways, set up in your language. Includes a ten-minute animated tour (video with transcript and audio-only version).
 - [Key Rewards and Rewards Software, side by side (video, 1:52)](https://keytechnologies.si/rewards.html#both): free keys for our audience, and a reward system for your own customers; made-up sample data, AI-narrated video with transcript.
 - [Case study: Key Rewards](https://keytechnologies.si/case-study-key-rewards.html): how a no-password restaurant rewards program was built, how it works and what is real today.

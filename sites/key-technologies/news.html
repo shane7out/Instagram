@@ -4,7 +4,7 @@
 <link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/lato.css">
 <link rel="stylesheet" href="key-platform/site-base.css"><link rel="stylesheet" href="key-platform/kp.css"><!--demo-seo-head-->
-<link rel="canonical" href="https://keytechnologies.si/news.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"News from KeyTechnologies.si","url":"https://keytechnologies.si/news.html","description":"Short ads and articles from Key Technologies, approved by Shane before they appear.","isPartOf":{"@type":"WebSite","name":"KeyTechnologies.si","url":"https://keytechnologies.si/"}}</script>
+<link rel="canonical" href="https://keytechnologies.si/news.html"><link rel="alternate" type="application/rss+xml" title="News from KeyTechnologies.si" href="news-feed.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"News from KeyTechnologies.si","url":"https://keytechnologies.si/news.html","description":"Short ads and articles from Key Technologies, approved by Shane before they appear.","isPartOf":{"@type":"WebSite","name":"KeyTechnologies.si","url":"https://keytechnologies.si/"}}</script>
 <!--/demo-seo-head-->
 <style id="nosway">html{overscroll-behavior-x:none}body{touch-action:pan-y pinch-zoom}</style><style id="nav-balance">@media (min-width:1181px){.nav-cta .btn-ghost{height:auto;min-height:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;font-size:14.5px;font-weight:600;color:var(--ink-dim);}.nav-cta .btn-ghost:hover{color:var(--ink);background:none;}.nav-row{gap:28px}.nav-row nav{margin-left:auto}.nav-cta{gap:22px}}</style><style id="nav-late">@media (min-width:1181px){.nav-cta .btn-ghost{opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}html.nav-scrolled .nav-cta .btn-ghost{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}}</style><script id="nav-late-js">(function(){var d=document.documentElement,on=false;function f(){var s=(window.scrollY||d.scrollTop)>360;if(s!==on){on=s;d.classList.toggle("nav-scrolled",s)}}addEventListener("scroll",f,{passive:true});f()})();</script><style>
   :root{
@@ -121,7 +121,8 @@
 </style>
 <div class="mh"><p class="mh-by">Brought to you by KeyTechnologies.si</p><h1>The News</h1><p class="mh-sub">Short, plain-English stories on AI, security and the technology behind your business. Written by AI/SI at Key&nbsp;Technologies, with sources.</p><div class="mh-folio"><span id="mhDate"></span><span>Newest first &middot; Updated every day</span></div></div>
 <div id="n-box"><p>Loading...</p></div>
-  <noscript><p>This page needs JavaScript to show the latest items. You can also read our <a href="guides/index.html">guides</a>.</p></noscript>
+  <noscript><p>Every story is listed in the archive below, newest first.</p></noscript>
+  <!--ARCHIVE--><details class="n-arch" style="margin:22px 0 0;border:1px solid #2b3a48;border-radius:12px;padding:10px 14px"><summary style="cursor:pointer;font-weight:800;min-height:32px">Archive: all 2 stories by date</summary><ul style="list-style:none;padding:0;margin:10px 0 0"><li style="padding:8px 0;border-top:1px solid #2b3a48"><span style="display:block;font:700 12px Lato,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9fb4c4">December 5, 2026</span><a href="news-ai-agents-guardrails-2026-12-05.html">Security leaders are cautious about letting AI agents act on their own</a></li><li style="padding:8px 0;border-top:1px solid #2b3a48"><span style="display:block;font:700 12px Lato,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9fb4c4">December 3, 2026</span><a href="news-ai-security-2026-12-04.html">The U.S. is moving to new encryption: what the June order means for you</a></li></ul></details><!--/ARCHIVE-->
   <div class="note"><strong>Honest caveat:</strong> these are plain-language pieces, not legal, financial or security advice, and they promise no results.</div>
 </div>
 
@@ -144,6 +145,8 @@
   Promise.all([jget(DB),jget('content/approved.json?x='+Date.now())]).then(function(res){
     var db=res[0]||{}, ids=(Array.isArray(res[1])?res[1]:[]).filter(function(k){return /^[a-z0-9-]{3,70}$/.test(k)});
     var dbItems=[];Object.keys(db).forEach(function(k){var d=db[k];if(d&&typeof d==='object'){d.id=k;dbItems.push(d)}});
+    function pg(id){return 'news-'+id.replace(/^post-/,'')+'.html'}
+    if(want&&ids.indexOf(want)>-1){location.replace(pg(want));return}
     if(want){var p=dbItems.filter(function(x){return x.id===want})[0];return (p?Promise.resolve(p):load(want)).then(function(it){box.textContent='';if(it&&(p||ids.indexOf(want)>-1)){window.KTContent.render(it,box);var back=document.createElement('p');var a=document.createElement('a');a.href='news.html';a.textContent='All news';back.appendChild(a);box.appendChild(back);document.title=it.title+' | KeyTechnologies.si'}else{box.textContent='That item is not here.'}})}
     var pos=0,lead=false;box.textContent='';
     var more=document.createElement('p');more.style.textAlign='center';var btn=document.createElement('button');btn.type='button';btn.className='btn btn-ghost';btn.textContent='Show older news';more.appendChild(btn);
@@ -154,11 +157,13 @@
         if(!items.length&&pos<=PAGE){box.textContent='Nothing here yet. The first items are coming soon.';return}
         if(more.parentNode)box.removeChild(more);
         items.forEach(function(it){
-          if(!lead){lead=true;var d0=document.createElement('div');window.KTContent.render(it,d0,{href:'news.html?id='+it.id});box.appendChild(d0);var sec=document.createElement('div');sec.className='n-sec';sec.textContent='More stories';box.appendChild(sec);return}
-          var d=document.createElement('div');window.KTContent.render(it,d,{mode:'teaser',href:'news.html?id='+it.id});box.appendChild(d)});
+          if(!lead){lead=true;var d0=document.createElement('div');window.KTContent.render(it,d0,{href:pg(it.id)});box.appendChild(d0);var sec=document.createElement('div');sec.className='n-sec';sec.textContent='More stories';box.appendChild(sec);return}
+          var d=document.createElement('div');window.KTContent.render(it,d,{mode:'teaser',href:pg(it.id)});box.appendChild(d)});
         if(pos<ids.length){btn.disabled=false;box.appendChild(more)}
       })}
     btn.addEventListener('click',next);next();
+    /* older stories load by themselves while you scroll (the button stays as a fallback) */
+    if('IntersectionObserver' in window){new IntersectionObserver(function(en){if(en[0].isIntersecting&&!btn.disabled&&more.parentNode)next()},{rootMargin:'600px'}).observe(btn)}
   });
 })();
 </script><script src="key-platform/pv.js" defer></script><script src="key-platform/kp-sound.js" defer></script><script src="key-platform/menu-hint.js" defer></script>
