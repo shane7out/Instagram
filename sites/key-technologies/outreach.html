@@ -504,11 +504,11 @@ nav .dot{position:absolute;top:5px;right:calc(50% - 22px);min-width:18px;height:
 'use strict';
 var MODE='kt';try{if(localStorage.getItem('outreachMode')==='lvr')MODE='lvr'}catch(e){}
 var LS=MODE==='lvr'?'outreachLVR1':'outreachV1',DAY=864e5,FOLLOW_DAYS=3,MAX_FOLLOW=2,CLOSE_DAYS=4,SAFE=900; /* Instagram refuses very long messages (about 1,000 characters), so every part stays under 900 */
-var MAXMSG=300; /* every message is kept SHORT: a hard limit of 300 characters */
+var MAXMSG=600; /* Shane 2026-12-05: room for a proper friendly introduction (Instagram allows far more); still kept under 600 characters */
 var DEF_KT={
- open:"Hi {first}! Is your business ready for AI? We build things like an AI receptionist that answers calls and texts, so nothing gets missed, plus websites and small custom tools, all built in-house. Want a free, friendly look at where it could help? No pressure. keytechnologies.si",
- follow:"Hi {first}, just a gentle check-in. If a free, no-pressure look at how {name} runs today sounds helpful, we would be happy to share a couple of ideas. And if now is not the right time, that is completely okay!",
- ask:"Happy to explain, {first}! We build AI receptionists, websites and small custom tools for local businesses, shaped around what {name} actually needs. A quick, friendly chat is the easiest way to see if it fits. Would tomorrow or the day after work? keytechnologies.si"
+ open:"Hi {first}! This is Shane with Key Technologies here in Las Vegas. We use AI/SI tools to help local businesses: an AI receptionist that answers calls and texts, websites, custom tools, rewards and more. We would love to work with {name}, and we are happy to share ideas whenever it suits you. Just reply here! keytechnologies.si",
+ follow:"Hi {first}, just a friendly follow-up from Key Technologies. We would still love to work with {name} and are happy to share a couple of ideas whenever the time is right. And if now is not the right time, that is completely okay!",
+ ask:"Happy to explain, {first}! We build AI receptionists, websites, rewards and small custom tools for local businesses, shaped around what {name} actually needs. A friendly chat is the easiest way to see if it fits. Would tomorrow or the day after work? keytechnologies.si"
 };
 var DEF_LVR={
  open:"Hey {first}, Las Vegas Restaurants here. We would love to get {name} in front of our Las Vegas followers. Do you have a minute to talk about how we can work together?",
@@ -520,7 +520,7 @@ var MSGN={open:'First hello',follow:'Check in',ask:'Answer'};
 var ST={new:['Not messaged yet','#aab9ca'],sent:['Waiting for a reply','#9fd6f2'],replied:['They replied','#5fd38d'],call:['Call booked','#4fc3f0'],won:['Client','#5fd38d'],no:['Not interested','#ff8a7a'],cold:['No answer','#8a97a8']};
 var D=load(),canSave=true,tab='today',filter='all',q='',lastFocus=null;
 function blank(){return {v:1,goal:60,pace:20,msgs:{},nextId:1,lastBackup:0,leads:[],removed:[]}}
-function load(){try{var o=JSON.parse(localStorage.getItem(LS)||'null');if(o&&Array.isArray(o.leads)){var b=blank();for(var k in o)b[k]=o[k];if(!Array.isArray(b.removed))b.removed=[];if(!b.goalSet&&(!b.goal||b.goal===25))b.goal=60;b.leads.forEach(function(l){if(!l.key)l.key='m'+l.id+'x'+(+l.t||0).toString(36)});Object.keys(b.msgs||{}).forEach(function(k){if(typeof b.msgs[k]==='string'&&b.msgs[k].length>MAXMSG)delete b.msgs[k]});return b}}catch(e){}return blank()}
+function load(){try{var o=JSON.parse(localStorage.getItem(LS)||'null');if(o&&Array.isArray(o.leads)){var b=blank();for(var k in o)b[k]=o[k];if(b.msgsV!==2){b.msgs={};b.msgsV=2}if(!Array.isArray(b.removed))b.removed=[];if(!b.goalSet&&(!b.goal||b.goal===25))b.goal=60;b.leads.forEach(function(l){if(!l.key)l.key='m'+l.id+'x'+(+l.t||0).toString(36)});Object.keys(b.msgs||{}).forEach(function(k){if(typeof b.msgs[k]==='string'&&b.msgs[k].length>MAXMSG)delete b.msgs[k]});return b}}catch(e){}return blank()}
 function save(noSync){try{localStorage.setItem(LS,JSON.stringify(D));canSave=true}catch(e){canSave=false}if(!noSync)scheduleFlush()}
 function $(i){return document.getElementById(i)}
 function h(tag,a){var e=document.createElement(tag);a=a||{};for(var k in a){var v=a[k];if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v)}
