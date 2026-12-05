@@ -1,29 +1,35 @@
-/* A quiet first-visit hint (Shane 2026-12-05): a small arrow under the hamburger button, no words, so people know that is where everything is.
-   It disappears the first time the button is pressed and never comes back on that device. No sound, no voice. */
+/* Hamburger hint (Shane 2026-12-05). On EVERY page load a small arrow pops up at once, just left of the Home and menu buttons, pointing right at them,
+   with a soft glow around the menu button. It goes away by itself after a few seconds. The first time someone taps the menu button (or the arrow) it is
+   gone for good on that browser (localStorage kt_menu_hint_done). No words, no sound, no voice. */
 (function () {
   if (window.__ktHint || window.top !== window.self) return; window.__ktHint = 1;
   var KEY = 'kt_menu_hint_done';
   try { if (localStorage.getItem(KEY)) return; } catch (e) {}
-  var tries = 0, arrow = null, btn = null;
-  function done() { try { localStorage.setItem(KEY, '1'); } catch (e) {} if (arrow && arrow.parentNode) arrow.parentNode.removeChild(arrow); arrow = null; window.removeEventListener('resize', place); }
+  var tries = 0, arrow = null, btn = null, timer = null;
+  function done() { try { localStorage.setItem(KEY, '1'); } catch (e) {} stop(); }
+  function stop() { clearTimeout(timer); if (btn) btn.classList.remove('kt-hint-on'); if (arrow) { var a = arrow; arrow = null; a.style.opacity = '0'; setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 400); } window.removeEventListener('resize', place); }
   function visible(b) { var r = b && b.getBoundingClientRect(); return r && r.width > 0 && r.height > 0; }
-  function place() { if (!arrow || !btn) return; if (!visible(btn)) { arrow.style.display = 'none'; return; } var hd = document.querySelector('header') || document.getElementById('ktbb'), r = btn.getBoundingClientRect(), hb = hd ? hd.getBoundingClientRect().bottom : r.bottom + 8;
-    arrow.style.display = 'block'; arrow.style.left = Math.round(r.left + r.width / 2 - 22) + 'px'; arrow.style.top = Math.round(Math.max(hb, r.bottom) + 14) + 'px'; }   /* clear of the header line, never touching it */
+  function place() {
+    if (!arrow || !btn) return; if (!visible(btn)) { arrow.style.display = 'none'; return; }
+    var r = btn.getBoundingClientRect(), left = r.left, p = btn.previousElementSibling;
+    if (p && visible(p)) { var q = p.getBoundingClientRect(); if (Math.abs(q.top - r.top) < 8 && r.left - q.right < 40) left = q.left; }
+    arrow.style.display = 'block'; arrow.style.left = Math.round(left - 58) + 'px'; arrow.style.top = Math.round(r.top + r.height / 2 - 20) + 'px';
+  }
   function find() { return document.getElementById('burgerBtn') || document.getElementById('ktbBtn'); }
   function start() {
     btn = find();
-    if (!btn) { if (++tries < 20) setTimeout(start, 250); return; }
+    if (!btn) { if (++tries < 20) setTimeout(start, 100); return; }
     if (!visible(btn)) return;   // computer layout: the links are already on the screen
     var st = document.createElement('style');
-    st.textContent = '#ktHint{position:fixed;z-index:2147482500;width:44px;height:52px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 0 8px rgba(76,195,241,.85))}#ktHint svg{display:block;margin:0 auto}#ktHint .c1,#ktHint .c2,#ktHint .c3{opacity:0;animation:ktup 1.5s ease-in-out infinite}#ktHint .c2{animation-delay:.22s}#ktHint .c1{animation-delay:.44s}@keyframes ktup{0%{opacity:0;transform:translateY(8px)}35%{opacity:1}70%{opacity:1;transform:translateY(-3px)}100%{opacity:0;transform:translateY(-8px)}}@media (prefers-reduced-motion:reduce){#ktHint .c1,#ktHint .c2,#ktHint .c3{animation:none;opacity:.9}}';
+    st.textContent = '#ktHint{position:fixed;z-index:2147482500;width:50px;height:40px;cursor:pointer;opacity:1;transition:opacity .4s;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 0 8px rgba(76,195,241,.85))}#ktHint svg{display:block}#ktHint .c1,#ktHint .c2,#ktHint .c3{opacity:0;animation:ktrt 1.1s ease-in-out infinite}#ktHint .c2{animation-delay:.18s}#ktHint .c3{animation-delay:.36s}@keyframes ktrt{0%{opacity:0;transform:translateX(-8px)}35%{opacity:1}70%{opacity:1;transform:translateX(3px)}100%{opacity:0;transform:translateX(8px)}}.kt-hint-on{animation:ktring 1.1s ease-out infinite}@keyframes ktring{0%{box-shadow:0 0 0 0 rgba(76,195,241,.7)}100%{box-shadow:0 0 0 12px rgba(76,195,241,0)}}@media (prefers-reduced-motion:reduce){#ktHint .c1,#ktHint .c2,#ktHint .c3{animation:none;opacity:.9}.kt-hint-on{animation:none}}';
     document.head.appendChild(st);
     arrow = document.createElement('div'); arrow.id = 'ktHint'; arrow.setAttribute('aria-hidden', 'true');
-    arrow.innerHTML = '<svg viewBox="0 0 44 52" width="44" height="52" fill="none" stroke="#4cc3f1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path class="c3" d="M10 44l12-11 12 11"/><path class="c2" d="M10 31l12-11 12 11"/><path class="c1" d="M10 18l12-11 12 11"/></svg>';
-    arrow.addEventListener('click', function () { done(); btn.click(); });   /* a tap on the arrow opens the menu and ends the hint for good */
-    document.body.appendChild(arrow); place();
-    window.addEventListener('resize', place); window.addEventListener('scroll', place, { passive: true });
+    arrow.innerHTML = '<svg viewBox="0 0 50 40" width="50" height="40" fill="none" stroke="#4cc3f1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M6 7l11 13-11 13"/><path class="c2" d="M20 7l11 13-11 13"/><path class="c3" d="M34 7l11 13-11 13"/></svg>';
+    arrow.addEventListener('click', function () { done(); btn.click(); });   // a tap on the arrow opens the menu and ends the hint for good
+    document.body.appendChild(arrow); btn.classList.add('kt-hint-on'); place();
+    window.addEventListener('resize', place);
     btn.addEventListener('click', done, true);
-    setTimeout(function () { if (arrow) place(); }, 800);
+    timer = setTimeout(stop, 5500);   // it pops up, shows itself, and leaves; it is back on the next page until the menu has been tapped once
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
