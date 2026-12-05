@@ -12,6 +12,7 @@
   function place() {
     if (!arrow || !btn) return; if (!visible(btn)) { arrow.style.display = 'none'; return; }
     var r = btn.getBoundingClientRect(), left = r.left, p = btn.previousElementSibling;
+    while (p && !visible(p)) p = p.previousElementSibling;   // skip hidden neighbours (the Home button is gone on phones); the arrow sits left of the account icon, never on top of it
     if (p && visible(p)) { var q = p.getBoundingClientRect(); if (Math.abs(q.top - r.top) < 8 && r.left - q.right < 40) left = q.left; }
     var lg = document.querySelector('header .logo, #ktbb a.b'), lr = lg && lg.getBoundingClientRect();
     if (lr && r.left - lr.right < 34) { arrow.style.display = 'none'; return; }   // no room beside the name (very small phones): the glow around the button is the hint
