@@ -2,11 +2,14 @@
    Sound is made in the browser (no audio files). It only plays after a tap or click. */
 (function(){
 'use strict';
+if(window.__kpSound)return;window.__kpSound=1;
 var on=true;
 try{on=localStorage.getItem('kpSound')!=='off'}catch(e){}
 var ctx=null;
+var lastT=0;
 function tick(){
  if(!on)return;
+ var nw=Date.now();if(nw-lastT<70)return;lastT=nw;   // one soft tick per tap, never a stutter
  try{
   var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();
@@ -21,7 +24,7 @@ var SEL_ALL='button,a.btn,.btn,summary,[role="button"],a.industry-card,a.watch-c
 var SEL='a.demo-tile,.demo-link,a.btn,button.primary,button.outline,button.btn,.kp-tabs .nav,.kp-chip,.kp-switch a,.service-card a';
 document.addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest(SEL_ALL);if(!t||t.disabled)return;
- if(t.closest&&t.closest('[data-vbar],[data-nosound],.vap-b,canvas'))return;   // the video bars have their own controls; no sound there
+ if(t.closest&&t.closest('[data-nosound]'))return;   // Shane 2026-12-05: EVERY click and touch makes the soft sound now, video play and pause bars and game boards included
  tick();   // Shane, 2026-12-04: a soft click on EVERY button, on every page
  var old=false;try{old=t.matches(document.querySelector('.kp-main')?SEL:SEL_HOME)}catch(x){}
  if(!old)return;   // only the demo links wait a moment so the tap is heard before the next page opens
@@ -48,4 +51,28 @@ function addToggle(){
 }
 /* Shane, 2026-12-04: no on/off button on the pages ("we don't need that"). Videos have their own player controls; the soft tap sound stays on. */
 var _kpOld=function(){var b=document.getElementById('kpSound');if(b&&b.parentNode)b.parentNode.removeChild(b)};_kpOld();
+
+/* Shane 2026-12-05: "Anytime they make a click I want a sound. Anywhere and everywhere. Every touch needs a click. Play and pause need a click." */
+var tapAt=0,sx=0,sy=0,st=0,touched=0;
+document.addEventListener('touchstart',function(e){if(e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();touched=1},{passive:true,capture:true});
+document.addEventListener('touchend',function(e){
+ if(!touched)return;touched=0;var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+ if(Math.abs(t.clientX-sx)>12||Math.abs(t.clientY-sy)>12||Date.now()-st>600)return;   // a scroll or a long press is not a tap
+ if(e.target&&e.target.closest&&e.target.closest('[data-nosound]'))return;
+ tapAt=Date.now();tick();
+},{passive:true,capture:true});
+document.addEventListener('click',function(e){
+ if(Date.now()-tapAt<500)return;   // this tap already made its sound
+ if(e.target&&e.target.closest&&e.target.closest('[data-nosound]'))return;
+ tick();
+},{passive:true,capture:true});
+
+/* every ordinary link waits a heartbeat so its click is heard before the next page opens (the sound would be cut off otherwise) */
+document.addEventListener('click',function(e){
+ if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var a=e.target&&e.target.closest&&e.target.closest('a[href]');
+ if(!a||a.target||a.hasAttribute('download')||(a.matches&&a.matches('.logo,#ktbb a.b,[data-nogesture],[data-nosound]')))return;
+ var h=a.href;if(!/^https?:/.test(h)||h.split('#')[0]===location.href.split('#')[0])return;
+ e.preventDefault();setTimeout(function(){location.href=h},130);
+},false);
 })();
