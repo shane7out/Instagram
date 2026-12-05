@@ -1207,3 +1207,4 @@ NEXT: real offers (members post their own, stored in the database with owner mod
 781. (2026-12-05) Home services list shows the first 15 and a 'Show all 36 services' button (threshold 8 -> 15 in index.html; CSS li:nth-child(n+16)).
 782. (2026-12-05) Services 'see more' made loud: fade under the 15th service, line 'You are looking at 15 of 36 services. There are 21 more.', big blue button 'Keep going: see all 36 services'.
 783. (2026-12-05) Home 'See what we have built' grid: Rewards (left) and Key Rewards (right) first, then Websites ('We love building websites...'), then the other cards. Shane also said all websites should be rebuilt, but NOT to tell people that: nothing on the site says it (do not add it).
+784. (2026-12-05) Wording: Rewards = your own, call it whatever you want; Key Rewards = our own version of Rewards, we just call it Key Rewards (cards, services 3 and 4, list.json, OfferCatalog, Rewards page 'Your choice').
