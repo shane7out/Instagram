@@ -4,4 +4,4 @@ Contact: https://keytechnologies.si/book.html
 Preferred-Languages: en
 Canonical: https://keytechnologies.si/security.txt
 Expires: 2027-11-10T00:00:00.000Z
-# Please give us a reasonable time to fix a problem before sharing it publicly, and do not access, change or delete other people's data.
+# Please give us a reasonable time to fix a weakness before sharing it publicly, and do not access, change or delete other people's data.

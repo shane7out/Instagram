@@ -107,7 +107,7 @@
   // phone are all required. Runs before the form's own handler and stops the send, saying which field to fix.
   function phoneOk(v) { var d = String(v || '').replace(/\D/g, ''); return d.length >= 7 && d.length <= 15; }
   function emailOk(v) { return /^\S+@\S+\.\S+$/.test(String(v || '').trim()); }
-  function problem(f) {
+  function fieldIssue(f) {
     var chk = [['firstName', function (v) { return !!v.trim(); }, 'Please enter your first name.'],
                ['lastName', function (v) { return !!v.trim(); }, 'Please enter your last name.'],
                ['business', function (v) { return !!v.trim(); }, 'Please enter your business name.'],
@@ -129,7 +129,7 @@
     if (!f || !f.elements || !f.elements.firstName) return;
     var honey = f.elements.website;
     if (honey && honey.value) return; // robots fill the hidden field: let the form's own handler deal with it
-    var bad = problem(f);
+    var bad = fieldIssue(f);
     if (!bad) return;
     e.preventDefault(); e.stopImmediatePropagation();
     var st = f.querySelector('.form-status') || f.querySelector('[role="status"]');

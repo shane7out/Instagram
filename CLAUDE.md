@@ -159,3 +159,8 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - Shane: "Anytime you have an idea, just go ahead and automatically do it. You don't have to ask my permission. If I see it and it looks funny, I'll let you know."
   So: when an improvement is clear, small and reversible (page polish, consistency, credibility, SEO, checks, notes), do it, push it, and tell him in a few lines what changed.
   This does NOT lift the trust rules, the no-price / no-email / no-sell rules, "nothing live in the database until Shane runs the Mac command", the new-outside-host rule, secrets, or anything hard to undo or outward-facing (posting, sending, payments, deleting). Ask for those.
+
+## Standing rule: never the word "problem" (decided 2026-12-05)
+- Shane: "I don't ever want the word problem... frustration or whatever. We figure out what your frustration is, and we build software to fix it."
+  Never write problem, problems, problematic in any text on the site, in ads, articles, guides, demos, descriptions, scripts, videos or news posts. Say frustration, challenge, issue, weakness, risk, trouble, question or just say what it is (security: "weakness"; support: "issue"; hiring/sales: "frustration").
+  The home section is "Frustration first. Technology second." Before publishing any new text, search it for "problem" the same way as for "sell". Only invisible code names and database keys (e.g. the outreach status key 'problem') are left.
