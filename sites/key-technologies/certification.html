@@ -80,7 +80,7 @@
 <main id="main" class="wrap kp-main">
 <nav class="kp-switch" aria-label="Certification"><span class="lbl">Certification</span><a href="index.html">Home</a><a href="education.html">Education</a><a href="#test">Practice test</a><a href="#join-cert">Join the list</a></nav>
 <section class="page active" style="display:block;padding-top:6px">
-<div class="hero"><span class="eyebrow">Certification</span><h1 style="margin-top:10px">Learn it. Take the test. Get certified.</h1><p>Finish a Key&nbsp;Technologies course, pass the test, and receive a certificate of completion from KeyTechnologies.si. AI/SI are tools, and this shows you learned to use them well. The first full course is being built.</p></div>
+<div class="hero"><span class="eyebrow">Certification</span><h1 style="margin-top:10px">Learn it. Take the test. Get certified.</h1><p>Finish a Key&nbsp;Technologies course, pass the test, and receive a certificate of completion from KeyTechnologies.si. AI/SI (Artificial Intelligence and Superintelligence) are tools, and this shows you learned to use them well. The first full course is being built.</p></div>
 <style>
 .ct-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px}
 .ct-steps div{border:1px solid var(--line,#2b3a48);border-radius:12px;background:rgba(0,168,225,.06);padding:14px 16px}
@@ -157,7 +157,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var right=0,blank=0;
  if(right>=6){st.textContent="You got "+right+" of 8. That passes the practice test.";w.hidden=false;draw();w.scrollIntoView({behavior:"smooth",block:"center"})}
  else{st.textContent="You got "+right+" of 8. 6 passes. Read the short notes under the questions and try again.";w.hidden=true}
 });
-function draw(){var n=document.getElementById("ct-name").value.trim()||"Your Name";KTCert.render(document.getElementById("ctCert"),{name:n,course:"AI Tools Basics",date:new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),code:"KT-SAMP-0001",level:1,sample:true})}
+function draw(){var n=document.getElementById("ct-name").value.trim()||"Your Name";KTCert.render(document.getElementById("ctCert"),{name:n,course:"AI/SI Tools Basics",date:new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),code:"KT-SAMP-0001",level:1,sample:true})}
 document.getElementById("ct-name").addEventListener("input",draw);
 document.getElementById("ctPrint").addEventListener("click",function(){draw();window.print()});
 var g=document.getElementById("gmForm"),gs=document.getElementById("gmStatus");

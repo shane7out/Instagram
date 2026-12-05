@@ -245,3 +245,5 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - Shane: the menu has no "Locations" and no "Las Vegas" item. The Company group is "Company" (company.html, a full SEO page about the company: who we are, what we do, method, founder, safety, questions, schema) and "FAQ". Keep company.html strong for search: honest, no pricing, no email, no operation details (no CRM size), "AI/SI tools", Las Vegas, Nevada. sync_menus.py holds the menu lists.
 
 - 2026-12-05 (Shane, tokens): the certification build-out (tests per level, the proposed prices) is NOT to be started now; wait until he says so.
+
+- 2026-12-05: the first class is named "AI/SI Tools Basics" everywhere (never "AI Tools Basics"), and wherever the class or certificate appears AI/SI is spelled out once: "AI/SI means Artificial Intelligence and Superintelligence". The certificate (kt-cert.js) prints that line under the course name for any AI/SI course. The two lesson videos still show "AI Tools Basics" inside their own picture; fix when they are re-made.

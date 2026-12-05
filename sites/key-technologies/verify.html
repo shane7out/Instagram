@@ -91,7 +91,7 @@
 <script>(function(){
 var f=document.getElementById("vForm"),inp=document.getElementById("v-code"),st=document.getElementById("vStatus"),box=document.getElementById("vCert");
 var DB="https://lvr-data-a60c1-default-rtdb.firebaseio.com/key_certificates/";
-var SAMPLE={name:"Janet Sample",course:"AI Tools Basics",date:"December 4, 2026",code:"KT-SAMP-0001",level:1,sample:true};
+var SAMPLE={name:"Janet Sample",course:"AI/SI Tools Basics",date:"December 4, 2026",code:"KT-SAMP-0001",level:1,sample:true};
 function clean(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,16)}
 function show(o,msg){KTCert.render(box,o);st.textContent=msg;box.scrollIntoView({behavior:"smooth",block:"start"})}
 function check(code){code=clean(code);inp.value=code;box.innerHTML="";

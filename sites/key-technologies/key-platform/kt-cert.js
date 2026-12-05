@@ -17,6 +17,7 @@
   '.kc-sm{font:italic 1.8cqw/1.3 Georgia,serif;color:#46657a;text-align:center}' +
   '.kc-name{font-size:6.2cqw;line-height:1.1;font-style:italic;font-weight:700;color:#10202c;padding:0 3cqw .5cqw;border-bottom:.15cqw solid #46657a;min-width:46cqw;max-width:74cqw;overflow-wrap:anywhere;text-align:center;margin-top:.8cqw}' +
   '.kc-course{font:900 2.7cqw/1.2 Lato,Arial,sans-serif;color:#0b3a55;letter-spacing:.02em;text-align:center;margin-top:.9cqw}' +
+  '.kc-def{font:italic 1.45cqw/1.3 Georgia,serif;color:#46657a;text-align:center;margin-top:.5cqw}' +
   '.kc-lv{display:inline-block;margin-left:1.2cqw;padding:.35cqw 1.2cqw;background:#0b3a55;color:#fff;font:900 1.9cqw/1.2 Lato,Arial,sans-serif;letter-spacing:.14em;border-radius:.5cqw;vertical-align:middle}' +
   '.kc-mid{display:flex;flex-direction:column;align-items:center}' +
   '.kc-row{display:flex;align-items:flex-end;justify-content:space-between;width:100%;gap:2cqw}' +
@@ -49,7 +50,7 @@
       '<div class="kc-mid"><div class="kc-title">Certificate of Completion</div><div class="kc-rule"></div><div class="kc-sm">This certifies that</div>' +
       '<div class="kc-name">' + esc(o.name || 'Your Name') + '</div>' +
       '<div class="kc-sm" style="margin-top:1.2cqw">has completed the course and passed the assessment</div>' +
-      '<div class="kc-course">' + esc(o.course || '') + (o.level ? '<span class="kc-lv">LEVEL ' + esc(o.level) + '</span>' : '') + '</div></div>' +
+      '<div class="kc-course">' + esc(o.course || '') + (o.level ? '<span class="kc-lv">LEVEL ' + esc(o.level) + '</span>' : '') + '</div>' + (/AI\/SI/.test(o.course || '') ? '<div class="kc-def">AI/SI means Artificial Intelligence and Superintelligence</div>' : '') + '</div>' +
       '<div class="kc-row"><div class="kc-col"><b class="sig">' + esc(o.signer || 'Shane Christensen') + '</b><div class="ln">' + esc(o.signerRole || 'Founder, Key Technologies') + '</div></div>' +
       '<div class="kc-seal">' + seal() + '</div>' +
       '<div class="kc-col"><b class="sig" style="font:700 2.1cqw/1.2 Georgia,serif;font-style:normal">' + esc(o.date || '') + '</b><div class="ln">Date issued</div></div></div>' +
