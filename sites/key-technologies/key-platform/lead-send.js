@@ -12,10 +12,10 @@
     if (!st) { st = document.createElement('style'); st.id = 'ktThanksCss';
       st.textContent = '#ktThanks{position:fixed;inset:0;z-index:2147483200;background:rgba(3,9,15,.82);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Lato,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;animation:ktthin .25s ease-out}' +
         '@keyframes ktthin{from{opacity:0}to{opacity:1}}@keyframes ktthup{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}' +
-        '#ktThanks .ktt{position:relative;width:100%;max-width:440px;background:#0a1824;border:1.5px solid #00a8e1;border-radius:18px;box-shadow:0 0 60px rgba(0,168,225,.35);padding:34px 26px 26px;text-align:center;color:#fff;animation:ktthup .3s ease-out}' +
-        '#ktThanks .ktt img{display:block;width:92px;height:auto;margin:0 auto 12px;filter:drop-shadow(0 0 14px rgba(249,215,92,.55))}' +
-        '#ktThanks .ktb{font-weight:800;letter-spacing:.04em;font-size:15px;color:#fff;margin:0 0 18px}#ktThanks .ktb span{color:#22c0f7}' +
-        '#ktThanks h2{margin:0 0 12px;font-size:30px;line-height:1.12;font-weight:900;color:#fff}' +
+        '#ktThanks .ktt{position:relative;width:100%;max-width:440px;background:#0a1824;border:1.5px solid #00a8e1;border-radius:18px;box-shadow:0 0 60px rgba(0,168,225,.35);padding:26px 24px 24px;text-align:center;color:#fff;animation:ktthup .3s ease-out}' +
+        '#ktThanks .ktt img{display:block;width:54px;height:auto;margin:0 auto 8px;filter:drop-shadow(0 0 8px rgba(249,215,92,.45))}' +
+        '#ktThanks .ktb{font-weight:800;letter-spacing:.04em;font-size:15px;color:#fff;margin:0 0 14px}#ktThanks .ktb span{color:#22c0f7}' +
+        '#ktThanks h2{margin:0 0 10px;font-size:28px;line-height:1.12;font-weight:900;color:#fff}' +
         '#ktThanks p{margin:0 0 10px;font-size:18px;line-height:1.45;color:#cfe0ec}#ktThanks p.kta{color:#4cc3f1;font-weight:700}' +
         '#ktThanks .ktc{display:block;width:100%;margin-top:18px;min-height:52px;border:0;border-radius:12px;background:#00a8e1;color:#04121f;font:900 18px Lato,Arial,sans-serif;cursor:pointer}#ktThanks .ktc:focus-visible,#ktThanks .ktx:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}' +
         '#ktThanks .ktx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:1.5px solid #4cc3f1;border-radius:10px;background:#0f2a3d;color:#fff;font-size:22px;line-height:1;cursor:pointer}';
