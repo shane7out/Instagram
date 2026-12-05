@@ -1,6 +1,6 @@
 /* Owner shortcuts (Shane, 2026-11-26, changed 2026-12-01: "remember, 2 and 5"). On the home page, tap or click the KeyTechnologies.si logo at the top left:
      TWO quick taps   -> your Inbox (the email-style screen of form messages and sign-ups; it asks for the owner sign-in),
-     THREE quick taps -> straight to your email (Dynadot's webmail; it asks for the mailbox password there). Shane, 2026-12-02: "when I click 3 times, this is the only page I want to see, just bring me to the inbox" (the earlier PIN step is gone),
+     THREE quick taps -> NOTHING (2026-12-05; it used to open your email) (Dynadot's webmail; it asks for the mailbox password there). Shane, 2026-12-02: "when I click 3 times, this is the only page I want to see, just bring me to the inbox" (the earlier PIN step is gone),
      FIVE quick taps  -> the owner stats (the visitor report),
      SIX quick taps   -> the owner DASHBOARD, the real CRM and database on lvr-data-a60c1.web.app (Shane, 2026-12-05: it opens on the PIN keypad with Face ID). The small Key Technologies prospect list is a pill inside it.
    Each tap has to come within a moment of the one before; a pause starts the count over. After two taps the page waits a moment in case a third tap is coming,
@@ -33,7 +33,7 @@
       if (n >= 2 && n <= 5) mark();
       if (n === 1 && !onHome && homeHref) location.href = homeHref;
       else if (n === 2) location.href = INBOX;
-      else if (n === 3) location.href = MAIL;
+      // n === 3: nothing (Shane 2026-12-05: two taps already open the mailbox/Inbox, so three taps do nothing)
       else if (n === 5) location.href = STATS;
       else if (n === 4) location.href = DEMO;   // Shane, 2026-12-03: four quick taps open the Demo page (watch live changes). Two taps is still the Inbox.
     }, WAIT);
