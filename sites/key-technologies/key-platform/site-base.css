@@ -406,3 +406,6 @@
 
 /* small labels: 6px so they never read as capsules */
 .tag,.pill,.status,.badge,.demo-chip,.tierIndex,.dt-cat,.kd-t,em.fl,em.op,.real-tag,.demo-tag,.demo-tag2,.prac-tag,.ready-pill,.sampletag,.pickup{border-radius:6px!important}
+
+/* narrow phones (320 and the 280 px folded Galaxy): a long headline breaks instead of running off the screen */
+h1,h2{overflow-wrap:anywhere}
