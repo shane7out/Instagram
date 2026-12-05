@@ -157,7 +157,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(x){return {'&':'&amp
 l.innerHTML=Object.keys(KEY_STATES).map(function(k){return '<span class="tag" title="'+esc(KEY_STATES[k])+'">'+k+'</span>'}).join('')+'<span class="muted" style="font-size:14px">draft = idea, prototype = demo, approved or available = may be quoted</span>';
 var demo={voice:'voice/index.html',email:'email/index.html'};
 c.innerHTML=KEY_CATALOG.map(function(s,i){var d=demo[s.id];return '<article class="service-card"><span class="num"><span class="demo-chip">'+s.state+'</span></span><h3>'+esc(s.name)+'</h3><p>'+esc(s.description)+'</p>'+(d?'<a class="demo-link" href="'+d+'"><span class="demo-chip">Demo</span> Try the demo &rarr;</a>':'<p style="margin-top:12px;font-size:14px">'+(KEY_SELLABLE(s.state)?'Can be quoted':'Not quotable yet')+'</p>')+'</article>'}).join('');})();</script>
-<script src="kp-sound.js?v=20261205q" defer></script><script src="menu-hint.js?v=20261205q" defer></script><script src="pull-refresh.js?v=20261205q" defer></script><script src="owner-door.js?v=20261205q" defer></script>
+<script src="kp-sound.js?v=20261205r" defer></script><script src="menu-hint.js?v=20261205r" defer></script><script src="pull-refresh.js?v=20261205r" defer></script><script src="owner-door.js?v=20261205r" defer></script>
 <script src="kp-tour.js"></script>
 <script>(function(){var b=document.getElementById("tourStart");if(b)b.addEventListener("click",function(){if(window.KPTour)window.KPTour.start()})})();</script>
 <script src="../key-platform/pv.js" defer></script>

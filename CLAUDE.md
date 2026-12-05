@@ -223,3 +223,5 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 - 2026-12-05 (latest, replaces the one-time-per-visit hint): the menu arrow is ONE small arrow to the left of the menu button, slowly vibrating, with a soft glow on the button. It stays on the home page until the FIRST tap on the menu button (or on the arrow), then never shows again (localStorage kt_menu_hint_v2). Not shown next to a visible Home button, so only on the home page.
 
 - 2026-12-05: on the key, THREE quick taps do NOTHING (two taps already open the Inbox/mailbox). Four = Demo page, five = stats, six = dashboard, as before.
+
+- 2026-12-05 (final owner shortcuts, replaces every earlier tap rule): quick taps on the key: THREE = Inbox, FOUR = web traffic report (key-pageviews.html), FIVE = owner dashboard (CRM). Two taps and six or more do nothing; one tap goes home.

@@ -1,11 +1,10 @@
-/* Owner shortcuts (Shane, 2026-11-26, changed 2026-12-01: "remember, 2 and 5"). On the home page, tap or click the KeyTechnologies.si logo at the top left:
-     TWO quick taps   -> your Inbox (the email-style screen of form messages and sign-ups; it asks for the owner sign-in),
-     THREE quick taps -> NOTHING (2026-12-05; it used to open your email) (Dynadot's webmail; it asks for the mailbox password there). Shane, 2026-12-02: "when I click 3 times, this is the only page I want to see, just bring me to the inbox" (the earlier PIN step is gone),
-     FIVE quick taps  -> the owner stats (the visitor report),
-     SIX quick taps   -> the owner DASHBOARD, the real CRM and database on lvr-data-a60c1.web.app (Shane, 2026-12-05: it opens on the PIN keypad with Face ID). The small Key Technologies prospect list is a pill inside it.
-   Each tap has to come within a moment of the one before; a pause starts the count over. After two taps the page waits a moment in case a third tap is coming,
-   so three or five taps never open the Inbox by mistake. One tap still just takes you to the top of the page. Nothing opens without the owner sign-in on those pages:
-   this only saves typing the address. No tracking, no network calls. */
+/* Owner shortcuts (Shane, final 2026-12-05). Tap or click the KeyTechnologies.si key at the top left several times quickly:
+     THREE quick taps -> your Inbox (the email-style screen of form messages and sign-ups; it asks for the owner sign-in),
+     FOUR quick taps  -> the web traffic report (who is on the site: key-pageviews.html),
+     FIVE quick taps  -> the owner DASHBOARD, the real CRM and database on lvr-data-a60c1.web.app (PIN keypad with Face ID).
+     Two taps and six or more do nothing. Each tap has to come within a moment of the one before; a pause starts the count over. After three taps the page waits
+     a moment in case a fourth or fifth is coming. One tap still just goes home (or to the top of the home page). Nothing opens without the owner sign-in on those pages:
+     this only saves typing the address. No tracking, no network calls. */
 (function () {
   var count = 0, timer = null, WAIT = 520;
   function menuBtn() { var b = document.getElementById('burgerBtn') || document.querySelector('#ktbb .r button'); return b && b.offsetParent !== null && getComputedStyle(b).display !== 'none' ? b : null; }
@@ -27,15 +26,15 @@
     var homeHref = a && a.href;
     if (!onHome) e.preventDefault();   // every tap waits for the count; a lone tap still goes home when the wait is over
     if (timer) { clearTimeout(timer); timer = null; }
-    if (count >= 6) { count = 0; e.preventDefault(); mark(); location.href = CRM; return; }
+    if (count >= 6) { count = 0; if (timer) { clearTimeout(timer); timer = null; } return; }   // six or more: nothing
+    if (count === 5) { count = 0; e.preventDefault(); mark(); location.href = CRM; return; }
     timer = setTimeout(function () {
       var n = count; count = 0; timer = null;
-      if (n >= 2 && n <= 5) mark();
+      if (n >= 3 && n <= 4) mark();
       if (n === 1 && !onHome && homeHref) location.href = homeHref;
-      else if (n === 2) location.href = INBOX;
-      // n === 3: nothing (Shane 2026-12-05: two taps already open the mailbox/Inbox, so three taps do nothing)
-      else if (n === 5) location.href = STATS;
-      else if (n === 4) location.href = DEMO;   // Shane, 2026-12-03: four quick taps open the Demo page (watch live changes). Two taps is still the Inbox.
+      else if (n === 3) location.href = INBOX;
+      else if (n === 4) location.href = STATS;
+      // two taps: nothing
     }, WAIT);
   }, true);
 })();

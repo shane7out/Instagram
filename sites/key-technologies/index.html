@@ -2298,11 +2298,11 @@
     els.forEach(function(e){io.observe(e)});
   })();
 </script>
-<script src="key-platform/kp-sound.js?v=20261205q" defer></script><script src="key-platform/menu-hint.js?v=20261205q" defer></script><script src="key-platform/pull-refresh.js?v=20261205q" defer></script>
+<script src="key-platform/kp-sound.js?v=20261205r" defer></script><script src="key-platform/menu-hint.js?v=20261205r" defer></script><script src="key-platform/pull-refresh.js?v=20261205r" defer></script>
 <script>/*home-top*/(function(){document.querySelectorAll('header a[href="index.html"],.mobile-menu a[href="index.html"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var mm=document.getElementById("mobileMenu"),bb=document.getElementById("burgerBtn");if(mm&&mm.classList.contains("open")){mm.classList.remove("open");if(bb){bb.setAttribute("aria-expanded","false");bb.setAttribute("aria-label","Open menu")}}var r=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"});try{history.replaceState(null,"","index.html")}catch(x){}});});})();</script>
 <script src="key-platform/pv.js" defer></script>
 <script>(function(){var h=document.querySelector('.home-btn');if(!h)return;function f(){var on=(window.pageYOffset||document.documentElement.scrollTop||0)>(window.innerHeight||600)*0.5;h.classList.toggle('hold',!on);}f();window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);})();</script>
-<script src="key-platform/owner-door.js?v=20261205q" defer></script><script>/* lead-short-focus (Shane, 2026-12-02: the "Contact us" button at the end of the restaurant video should take people straight into the form): a link to #lead-short puts the cursor in the first box */
+<script src="key-platform/owner-door.js?v=20261205r" defer></script><script>/* lead-short-focus (Shane, 2026-12-02: the "Contact us" button at the end of the restaurant video should take people straight into the form): a link to #lead-short puts the cursor in the first box */
 (function () { try {
   if (location.hash !== '#lead-short') return;
   var go = function () { var f = document.getElementById('s-name-first'), c = document.getElementById('lead-short'); if (!f || !c) return; c.scrollIntoView({ block: 'center' }); try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } };
