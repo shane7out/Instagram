@@ -941,6 +941,14 @@ T.hardening=function(root){
    var x=chk[i];c[x[2]]++;q('#h1',root).textContent=c.Urgent;q('#h2',root).textContent=c['Needs fix'];q('#h3',root).textContent=c.OK;var d=document.createElement('div');d.className='rowstat';d.innerHTML='<span><b style="color:var(--ink)">'+esc(x[0])+'</b><br><small>'+esc(x[1])+'</small></span><span>'+tag(x[2],x[2]==='Urgent'?'solid':x[2]==='OK'?'mute':'outline')+'</span>';box.appendChild(d);i++},500)}
 };
 
+/* ---------- 35 Free Website Audit (Shane, 2026-12-05) ---------- */
+T.webaudit=function(root){
+ var rows=[['Speed','Home page takes about 5 seconds to show on a phone','Needs fix'],['Accessibility','Several photos have no description for screen readers','Needs fix'],['Search visibility','Page titles repeat on 6 pages, so search engines cannot tell them apart','Needs fix'],['Known security weaknesses','The contact form software is two versions behind','Urgent'],['Phone view','Buttons and text are easy to read and tap','OK']];
+ root.innerHTML='<div class="panel"><div class="panel-heading"><h3>Audit of a fictional bakery website</h3><button class="primary" id="wa" type="button">Show the example audit</button></div><div id="wl" class="muted">Press the button to see what an audit looks like.</div></div><div id="wp"></div>';
+ q('#wa',root).onclick=function(){var box=q('#wl',root);box.className='';box.innerHTML=rows.map(function(x){return '<div class="rowstat"><span><b style="color:var(--ink)">'+esc(x[0])+'</b><br><small>'+esc(x[1])+'</small></span><span>'+tag(x[2],x[2]==='Urgent'?'solid':x[2]==='OK'?'mute':'outline')+'</span></div>'}).join('');
+  q('#wp',root).innerHTML='<div class="panel" style="margin-top:14px"><h3>Where to start</h3><ol style="padding-left:20px;margin:8px 0"><li><b style="color:var(--ink)">Known security weaknesses</b>: update the contact form software</li><li><b style="color:var(--ink)">Speed</b>: shrink the large photos</li><li><b style="color:var(--ink)">Accessibility</b>: add a short description to each photo</li><li><b style="color:var(--ink)">Search visibility</b>: give each page its own title</li></ol><p class="micro">Example findings on a made-up website. In a real audit a person looks over your site and tells you what they find. Nothing is scanned automatically, so there is no instant grade.</p><p style="margin-top:12px"><a class="btn btn-primary" href="../../index.html#audit">Get my free website audit</a></p></div>'}
+};
+
 /* ---------- 00 Post-Quantum Security (Shane, 2026-12-03: offer it, make it number one, separate from the other security service) ---------- */
 T.quantum=function(root){
  var items=[['Medical, legal or tax files',25],['Signed contracts and agreements',15],['Trade secrets and designs',20],['Customer records and ID documents',10],['Offsite backups',10],['Email archives',7],['Website logins and card payments (used once, then gone)',1]];
