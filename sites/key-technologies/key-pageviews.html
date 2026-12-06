@@ -93,11 +93,10 @@
   var PIN_EMAIL = 'treasurer@kt-rr.invalid', PIN_SALT = 'kt-rr-treasurer-v1';
   var PADCSS = '#oaPad{position:fixed;inset:0;z-index:2147483000;color:#fff;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;font:400 17px/1.4 Lato,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;' +
     'background:radial-gradient(ellipse 80% 55% at 50% 38%,rgba(0,168,225,.34) 0%,transparent 70%),radial-gradient(circle,rgba(255,255,255,.07) 1.4px,transparent 1.8px) 0 0/30px 30px,linear-gradient(#0b3a5e,#07243d 60%,#051a2d)}' +
-    '#oaPad .bar{position:absolute;left:0;right:0;top:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0a1824;border-bottom:2px solid #00a8e1;box-sizing:border-box}' +
-    '#oaPad .bar .br{display:flex;align-items:center;gap:10px;font:900 16px/1 Lato,system-ui,sans-serif;letter-spacing:.03em;color:#fff;white-space:nowrap}#oaPad .bar .br img{box-sizing:content-box;width:30px;height:13px;padding:16px 8px;border-radius:50%;border:1.5px solid #4cc3f1;background:radial-gradient(circle at 50% 30%,#14344c,#0a1824);object-fit:contain;display:block}#oaPad .bar .br span{color:#00a8e1}' +
+    '#oaPad .bar{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0a1824;border-bottom:2px solid #00a8e1;box-sizing:border-box}' +
+    '#oaPad .bar .br{display:flex;align-items:center;gap:10px;font:700 20px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#fff;white-space:nowrap}#oaPad .bar .br img{box-sizing:content-box;width:36px;height:15.5px;padding:0;border:0;border-radius:0;background:none;object-fit:contain;display:block}#oaPad .bar .br span{color:#22c0f7}' +
     '#oaPad .bar .x{width:42px;height:42px;border-radius:10px;border:1.5px solid #4cc3f1;background:#0f2a42;color:#fff;font:400 26px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}' +
-    '#oaPad .in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:74px 16px 70px;text-align:center;box-sizing:border-box}' +
-    '#oaPad .who{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #00a8e1;box-shadow:0 0 0 5px rgba(0,168,225,.16),0 6px 18px rgba(0,0,0,.35);display:block;margin:0 auto 12px;background:#0f2a42}' +
+    '#oaPad .in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 16px 70px;text-align:center;box-sizing:border-box}' +
     '#oaPad h1{font-size:21px;font-weight:900;letter-spacing:.01em;color:#fff;margin:0 0 4px}#oaPad p{color:#b9d6ea;margin:0 0 22px;font-size:14.5px}' +
     '#oaPad .dots{display:flex;gap:18px;justify-content:center;margin:0 0 30px;height:16px}#oaPad .dots i{width:15px;height:15px;border-radius:50%;border:2px solid #4cc3f1;background:transparent;transition:background .12s}#oaPad .dots i.on{background:#4cc3f1}#oaPad .dots.err i{background:#ff6b5e;border-color:#ff6b5e}#oaPad .dots.err{animation:oashake .4s}' +
     '@keyframes oashake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}' +
@@ -107,7 +106,7 @@
     '#oaPad .pad button small{display:block;font:800 9px/1 Lato,system-ui,sans-serif;letter-spacing:.2em;color:#9fd6f2;margin-top:3px;height:9px}' +
     '#oaPad .pad button:active{background:#00a8e1;color:#04121f}#oaPad .pad button:active small{color:#04121f}#oaPad .pad button.d{font-size:26px}#oaPad .pad button.e{visibility:hidden}#oaPad .pad button:focus-visible{outline:2px solid #fff;outline-offset:3px}' +
     '#oaPad .links{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom,16px));display:flex;flex-direction:column;align-items:center;gap:2px}#oaPad .links button{background:none;border:0;color:#9fd6f2;font:700 14px Lato,system-ui,sans-serif;padding:10px 12px;cursor:pointer;text-decoration:underline}#oaPad .links i{font:600 11.5px Lato,system-ui,sans-serif;font-style:normal;color:rgba(185,214,234,.7)}' +
-    '@media(max-height:720px){#oaPad .pad{grid-template-columns:repeat(3,64px);gap:9px 18px}#oaPad .pad button{width:64px;height:64px;font-size:27px}#oaPad .who{width:60px;height:60px;margin-bottom:8px}#oaPad .dots{margin-bottom:18px}#oaPad p{margin-bottom:12px}#oaPad .in{padding-top:66px}}';
+    '@media(max-height:720px){#oaPad .pad{grid-template-columns:repeat(3,64px);gap:9px 18px}#oaPad .pad button{width:64px;height:64px;font-size:27px}#oaPad .dots{margin-bottom:18px}#oaPad p{margin-bottom:12px}#oaPad .in{padding-top:66px}}';
   function pinDerive(pin) {
     var e = new TextEncoder();
     return crypto.subtle.importKey('raw', e.encode(pin), 'PBKDF2', false, ['deriveBits']).then(function (k) {
@@ -121,13 +120,11 @@
     var inn = document.createElement('div'); inn.className = 'in'; g.appendChild(inn);
     function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
     // the same KEYTECHNOLOGIES.SI bar as every page (Shane, 2026-12-05: blue, matching the site), a small round photo, a greeting, and a close button
-    var bar = mk('div', 'bar'), br = mk('div', 'br'), kimg = document.createElement('img'); kimg.src = 'https://keytechnologies.si/brand/key-gold-120.png'; kimg.alt = '';
-    br.appendChild(kimg); var bt = mk('div', null, 'KeyTechnologies'); bt.appendChild(mk('span', null, '.si')); br.appendChild(bt);
+    var bar = mk('div', 'bar'), br = mk('div', 'br'), kimg = document.createElement('img'); kimg.src = 'https://keytechnologies.si/brand/key-bar.svg'; kimg.alt = '';
+    br.appendChild(kimg); var bt = mk('div', null, ''); bt.appendChild(mk('span', null, 'Key')); bt.appendChild(document.createTextNode('Technologies')); bt.appendChild(mk('span', null, '.si')); br.appendChild(bt);
     var xb = mk('button', 'x', '\u00d7'); xb.type = 'button'; xb.setAttribute('aria-label', 'Close'); xb.addEventListener('click', function () { g.remove(); });
     bar.appendChild(br); bar.appendChild(xb); g.appendChild(bar);
-    var who = document.createElement('img'); who.className = 'who'; who.src = 'https://keytechnologies.si/images/shane-christensen-face-108.jpg'; who.alt = 'Shane'; inn.appendChild(who);
-    var hr = new Date().getHours(), hello = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
-    inn.appendChild(mk('h1', null, hello + ', Shane')); inn.appendChild(mk('p', null, 'Type your 6-digit PIN to open the owner tools.'));
+    inn.appendChild(mk('h1', null, 'Sign in')); inn.appendChild(mk('p', null, 'Type your 6-digit PIN to open the owner tools.'));
     var dots = mk('div', 'dots'); for (var i = 0; i < 6; i++) dots.appendChild(mk('i')); inn.appendChild(dots);
     var pad = mk('div', 'pad'), msg = mk('div', 'msg'); msg.setAttribute('role', 'alert');
     var pin = '', busy = false;
