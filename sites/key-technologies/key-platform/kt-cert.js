@@ -46,7 +46,7 @@
     var url = 'https://keytechnologies.si/verify.html?c=' + encodeURIComponent(o.code || '');
     el.innerHTML = '<div class="kc-wrap"><div class="kc" role="img" aria-label="Certificate of Completion for ' + esc(o.name || '') + '"><div class="kc-f1"></div><div class="kc-f2"></div><div class="kc-f3"></div>' +
       '<div class="kc-in">' +
-      '<div><div class="kc-brand"><img src="/brand/key-gold.svg" alt=""><div><span style="color:#22c0f7">Key</span>Technologies<span>.si</span></div></div><div class="kc-edu">KEY TECHNOLOGIES EDUCATION</div></div>' +
+      '<div><div class="kc-brand"><img src="/brand/key-gold.svg" alt=""><div>KeyTechnologies<span>.si</span></div></div><div class="kc-edu">KEY TECHNOLOGIES EDUCATION</div></div>' +
       '<div class="kc-mid"><div class="kc-title">Certificate of Completion</div><div class="kc-rule"></div><div class="kc-sm">This certifies that</div>' +
       '<div class="kc-name">' + esc(o.name || 'Your Name') + '</div>' +
       '<div class="kc-sm" style="margin-top:1.2cqw">has completed the course and passed the assessment</div>' +

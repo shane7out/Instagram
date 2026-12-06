@@ -12,7 +12,7 @@ const SRC = {
   'education-level-2-poster-v2': 'video/education-level-2-poster-v2.jpg'
 };
 const BAR = `<div style="position:absolute;left:0;right:0;top:0;height:88px;background:#0a1824;border-bottom:3px solid #00a8e1;box-shadow:0 6px 26px rgba(0,168,225,.35);display:flex;align-items:center;justify-content:center;gap:16px;z-index:5">
-<img src="http://localhost:8190/brand/key-bar.svg" style="width:68px;height:29px;display:block"><div style="font:700 40px/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#fff"><span style="color:#22c0f7">Key</span>Technologies<span style="color:#22c0f7">.si</span></div></div>`;
+<img src="http://localhost:8190/brand/key-bar.svg" style="width:68px;height:29px;display:block"><div style="font:700 40px/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#fff">KeyTechnologies<span style="color:#22c0f7">.si</span></div></div>`;
 (async () => {
   const b = await chromium.launch();
   for (const [name, src] of Object.entries(SRC)) {
