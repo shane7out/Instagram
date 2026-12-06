@@ -92,7 +92,7 @@
   // Key Technologies website information (leads, CRM, page views) and nothing in the LVR program. The PIN is never stored or sent. Email + password stays under the pad for the LVR rewards admin.
   var PIN_EMAIL = 'treasurer@kt-rr.invalid', PIN_SALT = 'kt-rr-treasurer-v1';
   var PADCSS = '#oaPad{position:fixed;inset:0;z-index:2147483000;color:#fff;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;font:400 17px/1.4 Lato,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;' +
-    'background:radial-gradient(ellipse 80% 55% at 50% 38%,rgba(0,168,225,.34) 0%,transparent 70%),radial-gradient(circle,rgba(255,255,255,.07) 1.4px,transparent 1.8px) 0 0/30px 30px,linear-gradient(#0b3a5e,#07243d 60%,#051a2d)}' +
+    'background:radial-gradient(ellipse 80% 55% at 50% 38%,rgba(0,168,225,.34) 0%,transparent 70%),linear-gradient(#0b3a5e,#07243d 60%,#051a2d)}' +
     '#oaPad .bar{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0a1824;border-bottom:2px solid #00a8e1;box-sizing:border-box}' +
     '#oaPad .bar .br{display:flex;align-items:center;gap:10px;font:700 20px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#fff;white-space:nowrap}#oaPad .bar .br img{box-sizing:content-box;width:36px;height:15.5px;padding:0;border:0;border-radius:0;background:none;object-fit:contain;display:block}#oaPad .bar .br span{color:#22c0f7}' +
     '#oaPad .bar .x{width:42px;height:42px;border-radius:10px;border:1.5px solid #4cc3f1;background:#0f2a42;color:#fff;font:400 26px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}' +
@@ -100,7 +100,7 @@
     '#oaPad h1{font-size:21px;font-weight:900;letter-spacing:.01em;color:#fff;margin:0 0 4px}#oaPad p{color:#b9d6ea;margin:0 0 22px;font-size:14.5px}' +
     '#oaPad .dots{display:flex;gap:18px;justify-content:center;margin:0 0 30px;height:16px}#oaPad .dots i{width:15px;height:15px;border-radius:50%;border:2px solid #4cc3f1;background:transparent;transition:background .12s}#oaPad .dots i.on{background:#4cc3f1}#oaPad .dots.err i{background:#ff6b5e;border-color:#ff6b5e}#oaPad .dots.err{animation:oashake .4s}' +
     '@keyframes oashake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}' +
-    '#oaPad .msg{height:20px;font-weight:700;font-size:13.5px;margin:20px 0 0;color:#ff8f84}#oaPad .msg.ok{color:#b9d6ea}' +
+    '#oaPad .msg{height:20px;font-weight:700;font-size:13.5px;margin:20px 0 0;color:#ff8f84;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;width:auto!important;min-height:0!important}#oaPad .msg.ok{color:#b9d6ea}' +
     '#oaPad .pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px 22px;margin:0 auto}' +
     '#oaPad .pad button{width:76px;height:76px;border-radius:50%;border:1.5px solid rgba(76,195,241,.55);background:rgba(0,168,225,.16);color:#fff;font:400 32px/1 Lato,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:background .1s}' +
     '#oaPad .pad button small{display:block;font:800 9px/1 Lato,system-ui,sans-serif;letter-spacing:.2em;color:#9fd6f2;margin-top:3px;height:9px}' +
