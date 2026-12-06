@@ -1,6 +1,6 @@
 # Security contact for keytechnologies.si
 # Found something that looks wrong or unsafe? Please tell us through the contact form (no email address is published on purpose):
-Contact: https://keytechnologies.si/book.html
+Contact: https://keytechnologies.si/index.html#contact
 Preferred-Languages: en
 Canonical: https://keytechnologies.si/security.txt
 Expires: 2027-11-10T00:00:00.000Z

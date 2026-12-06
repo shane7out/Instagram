@@ -202,7 +202,7 @@
   <div class="note"><b>Honest first.</b> Nobody can promise views or customers from posting a lot. What works is videos that are clearly useful to a business owner, posted steadily, with one clear next step. Volume only helps if each video is good, so the plan ramps up instead of starting at ten a day.</div>
 
   <div class="card"><h2>The goal</h2>
-    <p>Business owners (restaurants, dental and medical offices, chiropractors, law firms) watch a short, useful video, click through to the site and book a free call.</p></div>
+    <p>Business owners (restaurants, dental and medical offices, chiropractors, law firms) watch a short, useful video, click through to the site and send us a note.</p></div>
 
   <div class="card"><h2>Phases</h2>
     <div class="phase"><b>Weeks 1 to 2: 3 a day</b>Two Shorts and one how-to. Prove the routine and the quality. Set up each channel (name, banner, about text, playlists per theme).</div>
@@ -395,7 +395,7 @@ function slug(t){return (t||'video').toLowerCase().replace(/[^a-z0-9]+/g,'-').re
 function tl(page,src,camp){return SITE+(page==='index.html'?'':page)+'?utm_source='+src+'&utm_medium=video&utm_campaign='+camp}
 function captions(s){
   var title=(s.title||'A tip for business owners').trim(), camp=slug(title), th=THEMES[DI], tags=th[3], ai='Made with AI assistance. Demo numbers are made up.';
-  var page=tl(th[2],'youtube',camp), book=function(src){return tl('book.html',src,camp)};
+  var page=tl(th[2],'youtube',camp), book=function(src){return tl('index.html#contact',src,camp)};
   return {
     yt:{h:'YouTube',url:'https://studio.youtube.com',note:'Upload as a Short (vertical, under 3 minutes). In the upload form, say if realistic content is AI-made.',
       text:title.slice(0,90)+' #Shorts\n\n'+title+'\nTry it (made-up data): '+page+'\nFree call: '+book('youtube')+'\n\n'+ai+'\n'+tags+'\nKeyTechnologies.si'},
@@ -444,7 +444,7 @@ $('#addIdea').addEventListener('click',function(){var v=$('#newIdea').value.trim
 
 // ---------- links ----------
 THEMES.forEach(function(t){var o=document.createElement('option');o.value=t[2];o.textContent=t[1];$('#lkPage').appendChild(o)});
-[['Free call page','book.html'],['Home page','index.html'],['Restaurants page','restaurants.html'],['Chiropractors and specialists page','chiropractors-specialists.html']].forEach(function(t){var o=document.createElement('option');o.value=t[1];o.textContent=t[0];$('#lkPage').appendChild(o)});
+[['Contact section','index.html#contact'],['Home page','index.html'],['Restaurants page','restaurants.html'],['Chiropractors and specialists page','chiropractors-specialists.html']].forEach(function(t){var o=document.createElement('option');o.value=t[1];o.textContent=t[0];$('#lkPage').appendChild(o)});
 function link(){return tl($('#lkPage').value,$('#lkSrc').value,slug($('#lkSlug').value))}
 function showLink(){$('#lkOut').textContent=link()}
 $('#lkPage').addEventListener('change',showLink);$('#lkSrc').addEventListener('change',showLink);$('#lkSlug').addEventListener('input',showLink);
