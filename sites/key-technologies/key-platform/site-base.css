@@ -409,3 +409,9 @@
 
 /* narrow phones (320 and the 280 px folded Galaxy): a long headline breaks instead of running off the screen */
 h1,h2{overflow-wrap:anywhere}
+
+/* no big empty bands (Shane, 2026-12-06): less air between the last block and the footer */
+main.kp-main{padding-bottom:30px}
+footer{padding-block:30px}
+@media(max-width:600px){section.wrap{padding-block:38px!important}section.hero{padding-block:36px 30px!important}.cta-band{padding-block:36px!important}}
+footer>.wrap,footer .wrap:first-child{padding-block:22px 34px!important}
