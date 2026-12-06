@@ -516,6 +516,7 @@ div[style*="2147482500"]{background:rgba(0,0,0,.65)!important;}
 div[style*="2147482500"] > form{background:#0e2347!important;color:#ffffff!important;border-color:rgba(255,255,255,.2)!important;}
 div[style*="2147482500"] > form p:not(#oaMsg),div[style*="2147482500"] > form label{color:rgba(255,255,255,.66)!important;}
 div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(255,255,255,.3)!important;}
+.btn.nudge{animation:ktnudge 1.1s ease-in-out 3}@keyframes ktnudge{0%,100%{box-shadow:0 0 0 0 rgba(53,208,127,0)}50%{box-shadow:0 0 0 7px rgba(53,208,127,.35)}}@media(prefers-reduced-motion:reduce){.btn.nudge{animation:none}}
 </style></head>
 <body>
 <div class="wrap">
@@ -719,7 +720,7 @@ function nav(){
 function modeUI(){
  var k=$('mkt'),l=$('mlv');if(!k)return;
  k.setAttribute('aria-pressed',MODE==='kt'?'true':'false');l.setAttribute('aria-pressed',MODE==='lvr'?'true':'false');
- $('modenote').textContent=MODE==='kt'?'Selling Key Technologies. Messages go out from the Las Vegas Restaurants Instagram. This list is kept separate.':'Promoting Las Vegas Restaurants. This list is kept separate from the Key Technologies one.';
+ $('modenote').textContent=MODE==='kt'?'Promoting Key Technologies. Messages go out from the Las Vegas Restaurants Instagram. This list is kept separate.':'Promoting Las Vegas Restaurants. This list is kept separate from the Key Technologies one.';
  $('brandt').textContent=MODE==='kt'?'Key Technologies':'Las Vegas Restaurants';
  if(!k.dataset.on){k.dataset.on='1';
   [['mkt','kt'],['mlv','lvr']].forEach(function(x){$(x[0]).addEventListener('click',function(){if(MODE===x[1])return;try{localStorage.setItem('outreachMode',x[1])}catch(e){}location.reload()})})}
@@ -969,7 +970,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sheet')
 var sendQ=[],sendWait=0;
 function pickNext(){
  var L=lists(),q=L.reply.concat(L.due,L.neu),done=pickNext.skip||{};
- return q.filter(function(l){return !done[l.id]})[0]||null;
+ var left=q.filter(function(l){return !done[l.id]});for(var i=0;i<left.length;i++)if(left[i].ig)return left[i]; /* SMOOTH01: people with an Instagram name first */ return left[0]||null;
 }
 function startSend(){pickNext.skip={};openSheet();paintSend()}
 function paintSend(){
@@ -984,7 +985,7 @@ function paintSend(){
  var ph=h('div',{class:'phone'},h('div',{class:'who',text:l.short||l.name}));ps.forEach(function(x){ph.appendChild(h('div',{class:'b',text:x}))});P.appendChild(ph);
  P.appendChild(h('p',{class:'cnt',text:text.length+' characters'}));
  var go=h('button',{type:'button',class:'btn',style:'font-size:18px;padding:15px',text:l.ig?'1. Copy the message and open Instagram':'1. Copy the message'});
- go.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(ps.join('\n\n')).then(function(){toast('Copied. Paste it into Instagram and send.')},function(){toast('Could not copy. Use Copy in the business page.')});if(l.ig)window.open('https://ig.me/m/'+encodeURIComponent(l.ig),'_blank','noopener')});
+ go.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(ps.join('\n\n')).then(function(){toast('Copied. Paste it into Instagram and send.')},function(){toast('Could not copy. Use Copy in the business page.')});if(l.ig){window.__ktDmOpened=Date.now();window.__ktSentBtn=nx;window.open('https://ig.me/m/'+encodeURIComponent(l.ig),'_blank','noopener')}});
  P.appendChild(go);
  var nx=h('button',{type:'button',class:'btn green',style:'font-size:18px;padding:15px',text:'2. I sent it. Next'});
  var wait=Math.max(0,D.pace==null?20:D.pace),left=wait;
@@ -1013,12 +1014,27 @@ function openLead(id){
   var text=fill(l,tmpl(key)),ps=split(text);
   var ph=h('div',{class:'phone'},h('div',{class:'who',text:l.short||l.name}));ps.forEach(function(p){ph.appendChild(h('div',{class:'b',text:p}))});body.appendChild(ph);
   body.appendChild(h('p',{class:'cnt'+(ps.length>1?' split':''),text:ps.length>1?text.length+' characters. Too long for one message, so it is split into '+ps.length+' parts. Send them in order.':text.length+' characters. Fits in one message.'}));
-  ps.forEach(function(p,i){var lab=ps.length>1?'Copy part '+(i+1)+' of '+ps.length:'Copy message';
-   var b=h('button',{type:'button',class:'btn',text:lab,onclick:function(){copy(p,b,lab)}});body.appendChild(b)});
-  if(l.ig)body.appendChild(h('a',{class:'btn ghost',href:'https://ig.me/m/'+encodeURIComponent(l.ig),target:'_blank',rel:'noopener noreferrer',text:'Open their Instagram message'}));
-  else body.appendChild(h('p',{class:'note',text:'Add their Instagram name below to get a one-tap button that opens their messages.'}));
-  body.appendChild(h('button',{type:'button',class:'btn green',text:'I sent it ✓',onclick:function(){logSent(l,key,ps.length);toast('Logged '+fmtT(Date.now()));closeSheet()}}));
-  body.appendChild(h('p',{class:'note',text:'Tap this after you send it. It saves the time to the second.'}));
+  /* SMOOTH01 (Shane, 2026-12-06): ONE tap copies the message and opens Instagram; the green button is right under it; after "I sent it" the next business opens by itself. */
+  var igUrl=l.ig?'https://ig.me/m/'+encodeURIComponent(l.ig):'';
+  var sentBtn=h('button',{type:'button',class:'btn green',text:'I sent it ✓ — next',onclick:function(){
+   logSent(l,key,ps.length);toast('Logged '+fmtT(Date.now()));
+   var o=lists(),pool2=key==='follow'?o.due:o.neu,nx=null;
+   for(var i=0;i<pool2.length;i++){if(pool2[i].id!==l.id&&pool2[i].ig){nx=pool2[i];break}}
+   if(nx){openLead(nx.id)}else{toast('That was the last one in this list. Nice work.');closeSheet()}}});
+  if(l.ig){
+   var goLab=ps.length>1?'Copy part 1 and open Instagram':'Copy and open Instagram';
+   var go=h('button',{type:'button',class:'btn',text:goLab,onclick:function(){
+    copy(ps[0],go,goLab);window.__ktDmOpened=Date.now();window.__ktSentBtn=sentBtn;
+    window.open(igUrl,'_blank');toast(ps.length>1?'Part 1 copied. Paste it, send, then paste the next parts (buttons below).':'Copied. Paste it in Instagram, send it, then come back and tap the green button.')}});
+   body.appendChild(go);body.appendChild(sentBtn);
+   body.appendChild(h('p',{class:'note',text:'Tap this after you send it. It saves the time to the second and opens the next business.'}));
+   if(ps.length>1)ps.forEach(function(p,i){var lab='Copy part '+(i+1)+' of '+ps.length;var b=h('button',{type:'button',class:'btn ghost',text:lab,onclick:function(){copy(p,b,lab)}});body.appendChild(b)});
+  }else{
+   ps.forEach(function(p,i){var lab=ps.length>1?'Copy part '+(i+1)+' of '+ps.length:'Copy message';var b=h('button',{type:'button',class:'btn',text:lab,onclick:function(){copy(p,b,lab)}});body.appendChild(b)});
+   body.appendChild(h('p',{class:'note',text:'Add their Instagram name below to get a one-tap button that opens their messages.'}));
+   body.appendChild(sentBtn);
+   body.appendChild(h('p',{class:'note',text:'Tap this after you send it. It saves the time to the second.'}));
+  }
  }
  sendKeys.forEach(function(x){tabs.appendChild(h('button',{type:'button',class:'tab',text:x[1],onclick:function(){key=x[0];paintMsg()}}))});
  P.appendChild(tabs);P.appendChild(body);paintMsg();
@@ -1049,6 +1065,10 @@ function openLead(id){
  P.appendChild(h('button',{type:'button',class:'btn ghost',style:'color:var(--bad);border-color:rgba(255,138,122,.5)',text:'Remove this business',onclick:function(){if(window.confirm('Remove '+l.name+' and its history from your list?')){D.leads=D.leads.filter(function(x){return x.id!==l.id});if(l.key)D.removed.push(l.key);save();closeSheet()}}}));
  openSheet();
 }
+document.addEventListener('visibilitychange',function(){
+ if(document.visibilityState!=='visible'||!window.__ktDmOpened||Date.now()-window.__ktDmOpened>600000)return;
+ var b=window.__ktSentBtn;window.__ktDmOpened=0;if(!b||!document.body.contains(b))return;
+ try{b.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}b.classList.add('nudge');toast('Did you send it? Tap the green button.');setTimeout(function(){b.classList.remove('nudge')},4000)});
 render();
 if(isOwner())pull();
 })();
