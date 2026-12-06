@@ -1,4 +1,4 @@
-// ADSTXT05 (2026-12-05): also exposes _advDMTextFor(mode, name) for the two separate DM buttons (patch-dashboard-dmkt.js). ADSTXT04: Key Technologies first hello is a warm introduction (who we are, our services, "we would love to work with you"). ADSTXT03 was the 2026-11-27 point-first wording.
+// ADSTXT06 (2026-12-06): the Key Technologies first-hello DM is broken into short lines with a short list and ends 'Shane at keytechnologies.si'; a refresh keeps the saved contact email. ADSTXT05 (2026-12-05): also exposes _advDMTextFor(mode, name) for the two separate DM buttons (patch-dashboard-dmkt.js). ADSTXT04: Key Technologies first hello is a warm introduction (who we are, our services, "we would love to work with you"). ADSTXT03 was the 2026-11-27 point-first wording.
 // ADSMSG02 (Shane, 2026-11-25): the Ads tab message toggle and the email tools.
 //  * a toggle at the top of the Ads tab: Las Vegas Restaurants | Key Technologies (which wording every Ads-tab DM and email uses), remembered on the device;
 //  * a second toggle: First hello | Follow-up (a short, gentle second message);
@@ -12,10 +12,12 @@ const file = process.argv[2];
 if (!file) { console.error('usage: node patch-dashboard-ads.js index.html'); process.exit(1); }
 let s = fs.readFileSync(file, 'utf8');
 // The contact email (Key Technologies business emails ONLY; Las Vegas Restaurants messages never carry it) is handed in by the deploy script (REPLY_EMAIL, typed by Shane in Terminal) so it is never written into this public file.
-const REPLY = (process.env.REPLY_EMAIL || '').trim();
+let REPLY = (process.env.REPLY_EMAIL || '').trim();
 if (REPLY && !/^[^\s@'"\\<>]+@[^\s@'"\\<>]+\.[^\s@'"\\<>]+$/.test(REPLY)) { console.error('ADSMSG02: REPLY_EMAIL does not look like an email address - nothing changed'); process.exit(4); }
 if (/ADSMSG02/.test(s)) {
-  if (!REPLY && /ADSTXT05/.test(s)) { console.log('ADSMSG02 with the 2026-11-27 wording (ADSTXT05) already present, skipping'); process.exit(0); }
+  // keep the contact email that an earlier run saved into the page, so a wording refresh never drops it
+  if (!REPLY) { const km = s.match(/AK='lv_ads_addr_v1',REPLY=("(?:[^"\\]|\\.)*")/); if (km) { try { REPLY = String(JSON.parse(km[1]) || ''); } catch (e) {} } }
+  if (/ADSTXT06/.test(s)) { console.log('ADSMSG02 with the 2026-12-06 wording (ADSTXT06) already present, skipping'); process.exit(0); }
   console.log('ADSMSG02 present: refreshing it' + (REPLY ? ' with the contact email' : ' with the newest wording'));
 }
 
@@ -69,7 +71,7 @@ if (!anchored) { console.error('ADSMSG02: could not find the top of the Ads tab 
 // 4) the messages, the switches and the email tools
 const JS = `
 <script>
-/* ADSMSG02 ADSTXT05 */
+/* ADSMSG02 ADSTXT06 */
 (function(){
   var MK='lv_ads_msg_mode_v1',KK='lv_ads_msg_kind_v1',AK='lv_ads_addr_v1',REPLY=__REPLY__;
   function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
@@ -92,7 +94,7 @@ const JS = `
       subject:function(n){return 'Re: Sponsorship spot on @lasvegas_restaurants'}}
    },
    kt:{
-    first:{dm:function(n){return 'Hi '+n+'! This is Shane with Key Technologies here in Las Vegas. We use AI/SI tools to help local businesses: an AI receptionist that answers calls and texts, websites, custom tools, rewards and more. We would love to work with you, and we are happy to share ideas whenever it suits you. Just reply here! keytechnologies.si'},
+    first:{dm:function(n){return 'Hi '+n+'!\\n\\nThis is Shane with Key Technologies, here in Las Vegas.\\n\\nWe use AI/SI tools to help local businesses:\\n• An AI receptionist that answers calls and texts\\n• Websites and custom tools\\n• Rewards, and more\\n\\nWe would love to work with you, and we are happy to share ideas whenever it suits you.\\n\\nJust reply here!\\n\\nShane at keytechnologies.si'},
       body:function(n){return 'Hello '+n+' team,\\n\\n'+
       'We hope your week is going well!\\n\\n'+
       'We help local Las Vegas businesses save time with AI/SI, and we thought '+n+' might enjoy a couple of ideas. Things like:\\n'+
