@@ -68,14 +68,14 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <video:video>
-      <video:thumbnail_loc>https://keytechnologies.si/video/education-level-1-poster-v2.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://keytechnologies.si/video/education-level-1-poster-v2-kt.jpg</video:thumbnail_loc>
       <video:title>Education Level 1 preview: AI/SI Tools Basics</video:title>
       <video:description>A short preview of Level 1. It is fairly easy to get.</video:description>
       <video:content_loc>https://keytechnologies.si/video/education-level-1-teaser-v2.mp4</video:content_loc>
       <video:duration>5</video:duration>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://keytechnologies.si/video/education-level-2-poster-v2.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://keytechnologies.si/video/education-level-2-poster-v2-kt.jpg</video:thumbnail_loc>
       <video:title>Education Level 2 preview</video:title>
       <video:description>A short preview of Level 2. It is harder than Level 1.</video:description>
       <video:content_loc>https://keytechnologies.si/video/education-level-2-teaser-v2.mp4</video:content_loc>
@@ -130,7 +130,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <video:video>
-      <video:thumbnail_loc>https://keytechnologies.si/video/rewards-software-tour-poster-v2.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://keytechnologies.si/video/rewards-software-tour-poster-v3-kt.jpg</video:thumbnail_loc>
       <video:title>Rewards: a guided tour</video:title>
       <video:description>An animated tour of rewards for businesses: customers join without an app, earn rewards from a photo of the receipt, redeem with a simple code, and the business sees members, rewards and monthly reports. Made-up business and customers; sample data.</video:description>
       <video:content_loc>https://keytechnologies.si/video/rewards-software-tour-v15.mp4</video:content_loc>
@@ -508,7 +508,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://keytechnologies.si/video/restaurant-guest-journey-poster-v10.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://keytechnologies.si/video/restaurant-guest-journey-poster-v10-kt.jpg</video:thumbnail_loc>
       <video:title>Restaurant guest experience: one guest's visit, start to finish</video:title>
       <video:description>An animated example of one guest at a restaurant, built for any business: a QR code with no username or password, a welcome offer, rewards, events and giveaways, an AI menu helper, birthday and anniversary greetings, and more. Made-up restaurant and guest.</video:description>
       <video:content_loc>https://keytechnologies.si/video/restaurant-guest-journey-v28.mp4</video:content_loc>
@@ -521,7 +521,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
-      <video:thumbnail_loc>https://keytechnologies.si/video/guest-data-security-poster-v3.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://keytechnologies.si/video/guest-data-security-poster-v3-kt.jpg</video:thumbnail_loc>
       <video:title>Guest data security: how a guest program protects guest information</video:title>
       <video:description>An animated, plain-English explanation of how a QR guest program protects guest information: no passwords, collecting only what is needed, permission before texts, separate guest lists, encrypted connections and tests, and an honest look at limits. Made-up business and guests.</video:description>
       <video:content_loc>https://keytechnologies.si/video/guest-data-security-v3.mp4</video:content_loc>
