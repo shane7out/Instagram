@@ -524,6 +524,8 @@
   .xmap .core.old{fill:#4cc3f1;}
   .xmap .rip{fill:none;stroke:#4fe3b0;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:xmrip 2.6s ease-out infinite;}
   .xmap .rip.r2{animation-delay:1.3s;}
+  .xmap .zdot{fill:transparent;cursor:pointer;stroke:none;}
+  .zout{margin-left:8px;min-height:36px;padding:0 14px;border:1.5px solid #4cc3f1;border-radius:10px;background:#0f2a3d;color:#fff;font:800 14px Lato,-apple-system,Arial,sans-serif;cursor:pointer;}
   .xmap .zl{vector-effect:non-scaling-stroke;}
   .xmap .land.zl{stroke-width:1;}
   .xmap .gr.zl{stroke-width:1;}
@@ -1333,7 +1335,7 @@ function zoomSvg(cLat, cLon, degW, pts, label) {
   pts.slice().sort(function (a, b) { return a.n - b.n; }).forEach(function (p) {
     var x = mapX(p.lon), y = mapY(p.lat); if (x < z.x0 || x > z.x0 + z.w || y < z.y0 || y > z.y0 + z.h) return;
     var r = z.w * (label === "one" ? 0.02 : 0.014 + 0.016 * Math.sqrt(p.n / max));
-    dots += (p.live ? "<circle class='rip zl' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + (r * 3).toFixed(2) + "'/>" : "") + "<circle class='core zc" + (p.live ? "" : " old") + "' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + r.toFixed(2) + "'><title>" + esc(p.label + ": " + p.n + " view" + (p.n === 1 ? "" : "s")) + "</title></circle>";
+    dots += (p.live ? "<circle class='rip zl' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + (r * 3).toFixed(2) + "'/>" : "") + "<circle class='core zc" + (p.live ? "" : " old") + "' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + r.toFixed(2) + "'><title>" + esc(p.label + ": " + p.n + " view" + (p.n === 1 ? "" : "s")) + "</title></circle>" + (label === "one" ? "" : "<circle class='zdot' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + (r * 2.2).toFixed(2) + "' data-lat='" + p.lat + "' data-lon='" + p.lon + "'/>");
     if (label !== "one") txt += "<text class='zt' font-size='" + fs.toFixed(2) + "' x='" + (x + r * 1.5).toFixed(2) + "' y='" + (y + fs * 0.35).toFixed(2) + "'>" + esc(p.label) + "</text>";
   });
   if (label === "one") { var cx = mapX(cLon), cy = mapY(cLat); g += "<line class='eq zl' x1='" + cx.toFixed(2) + "' y1='" + z.y0.toFixed(2) + "' x2='" + cx.toFixed(2) + "' y2='" + (z.y0 + z.h).toFixed(2) + "'/><line class='eq zl' x1='" + z.x0.toFixed(2) + "' y1='" + cy.toFixed(2) + "' x2='" + (z.x0 + z.w).toFixed(2) + "' y2='" + cy.toFixed(2) + "'/>"; }
@@ -1354,7 +1356,17 @@ function renderMenuStat(views, events) {
   box.innerHTML = "<div class='kpis' style='grid-template-columns:repeat(3,1fr)'><div class='kpi'><div class='n'>" + yes + "</div><div class='l'>tapped Menu</div></div><div class='kpi'><div class='n'>" + no + "</div><div class='l'>did not tap it</div></div><div class='kpi'><div class='n'>" + pct + "%</div><div class='l'>tapped it</div></div></div>" +
     "<p class='note'>People counted since " + esc(new Date(first).toLocaleDateString([], { month: "short", day: "numeric" })) + " (robot-like visits left out). By page views: " + vYes + " of " + vTotal + " page views had a Menu tap. A person counts once, however many pages they opened.</p>";
 }
+var ZS = {}, LASTV = [];
+document.addEventListener("click", function (e) {
+  var t = e.target, out = t.closest && t.closest("[data-zoomout]");
+  if (out) { delete ZS[out.getAttribute("data-zoomout")]; renderZoom(LASTV); return; }
+  var d = t.closest && t.closest(".zdot"); if (!d) return;
+  var box = d.closest("#zoom1, #zoom2"); if (!box) return;
+  var lat = Number(d.getAttribute("data-lat")), lon = Number(d.getAttribute("data-lon")), w = Number(box.dataset.w) || 10;
+  ZS[box.id] = { lat: lat, lon: lon, w: Math.max(0.25, w / 3.5) }; renderZoom(LASTV);
+});
 function renderZoom(views) {
+  LASTV = views;
   var box1 = $("zoom1"), box2 = $("zoom2"), live4 = $("live4"); if (!box1) return;
   var now = Date.now(), byCity = {};
   views.forEach(function (v) {
@@ -1374,8 +1386,13 @@ function renderZoom(views) {
     var tot = ds.reduce(function (s, p) { return s + p.n; }, 0), acc = 0, d75 = 0; for (var i = 0; i < ds.length; i++) { acc += ds[i].n; d75 = ds[i].d; if (acc >= tot * 0.75) break; }
     var w1 = Math.max(16, Math.min(70, d75 * 5)), w2 = Math.max(1.2, Math.min(12, d75 * 2.2));
     var cc1 = pts.slice().sort(function (a, b) { return b.n - a.n; })[0];
-    box1.innerHTML = zoomSvg(cLat, cLon, w1, pts, "") + "<p class='note'>Centered where most visitors are. About " + miles(w1, cLat).toLocaleString() + " miles across.</p>";
-    box2.innerHTML = zoomSvg(cc1.lat, cc1.lon, w2, pts, "") + "<p class='note'>Closer, around " + esc(cc1.label) + ". About " + miles(w2, cc1.lat) + " miles across. Dots are rounded to about a mile.</p>";
+    var a1 = ZS.zoom1, a2 = ZS.zoom2;
+    if (a1) { cLat = a1.lat; cLon = a1.lon; w1 = a1.w; }
+    var c2 = a2 ? { lat: a2.lat, lon: a2.lon, label: a2.label || cc1.label } : cc1; if (a2) w2 = a2.w;
+    var back = function (id) { return "<button type='button' class='zout' data-zoomout='" + id + "'>Zoom out</button>"; };
+    box1.dataset.w = w1; box2.dataset.w = w2;
+    box1.innerHTML = zoomSvg(cLat, cLon, w1, pts, "") + "<p class='note'>" + (a1 ? "Zoomed in. " : "Centered where most visitors are. ") + "About " + miles(w1, cLat).toLocaleString() + " miles across. Tap a dot to zoom in on it. " + (a1 ? back("zoom1") : "") + "</p>";
+    box2.innerHTML = zoomSvg(c2.lat, c2.lon, w2, pts, "") + "<p class='note'>" + (a2 ? "Zoomed in. " : "Closer, around " + esc(cc1.label) + ". ") + "About " + miles(w2, c2.lat) + " miles across. Tap a dot to zoom in on it. " + (a2 ? back("zoom2") : "") + "</p>";
   }
   // the four live boxes: the four most recent real visitors
   var by = {}, order = [];
