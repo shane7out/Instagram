@@ -108,8 +108,10 @@
 .ccf{display:grid;grid-template-columns:repeat(4,12px);gap:6px}.ccf i{width:12px;height:12px;border-radius:50%;display:block}.ccf i.ex{background:#4cc3f1}.ccf i.nr{border:2px solid #4cc3f1}
 .cckeys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0 14px 8px}.cckeys button{min-height:48px;border-radius:12px;border:1.5px solid rgba(76,195,241,.55);background:rgba(0,168,225,.16);color:#fff;font:900 20px Lato,system-ui,sans-serif;cursor:pointer}.cckeys button:active{background:#00a8e1;color:#04121f}.cckeys button.wide{grid-column:1/-1;font-size:14px;min-height:40px}
 .gm-box{border:1px solid var(--line,#2b3a48);border-radius:12px;background:rgba(0,168,225,.06);padding:14px 16px;margin:0 0 14px}
+.egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 14px}.eb{aspect-ratio:1/1;border-radius:18px;border:1.5px solid rgba(76,195,241,.6);background:rgba(0,168,225,.14);color:#4cc3f1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:background .12s,box-shadow .12s,color .12s}.eb svg{width:44%;height:44%}
+.eb.lit{background:#00a8e1;color:#04121f;border-color:#8fdcf9;box-shadow:0 0 26px rgba(0,168,225,.85)}.egrid.wait .eb{cursor:default}.eb:focus-visible{outline:2px solid #fff;outline-offset:3px}
 </style>
-<div class="gm-tabs" role="group" aria-label="Choose a game"><button type="button" class="gm-tab" data-g="catch" aria-pressed="true">Key Catch</button><button type="button" class="gm-tab" data-g="match" aria-pressed="false">Key Match</button><button type="button" class="gm-tab" data-g="lock" aria-pressed="false">Lock Pick</button><button type="button" class="gm-tab" data-g="code" aria-pressed="false">Code Cracker</button></div>
+<div class="gm-tabs" role="group" aria-label="Choose a game"><button type="button" class="gm-tab" data-g="catch" aria-pressed="true">Key Catch</button><button type="button" class="gm-tab" data-g="match" aria-pressed="false">Key Match</button><button type="button" class="gm-tab" data-g="lock" aria-pressed="false">Lock Pick</button><button type="button" class="gm-tab" data-g="code" aria-pressed="false">Code Cracker</button><button type="button" class="gm-tab" data-g="echo" aria-pressed="false">Key Echo</button></div>
 <div class="gm-wrap" id="play">
  <div class="gm-left">
  <div class="gm-panel" id="catch">
@@ -138,6 +140,12 @@
   <div class="cckeys" id="ccKeys"></div>
   <div class="gm-actions"><button class="primary" type="button" id="ccGo">New code</button><span id="ccMsg" role="status" class="small muted"></span></div>
   <p class="gm-note">Crack the secret 4-number code in 8 tries. After each guess, filled blue dots mean a right number in the right place, outlined dots mean a right number in the wrong place. A game of logic, no chance and no money.</p>
+ </div></div>
+ <div class="gm-panel" id="echo" hidden><div class="gm-card" aria-label="Key Echo game">
+  <div class="gm-bar"><span>Round <b id="eRound">0</b></span><span>Best <b id="eBest">0</b></span></div>
+  <div class="egrid" id="eGrid" aria-label="Four keys. Watch them light up, then tap them in the same order."></div>
+  <div class="gm-actions"><button class="primary" type="button" id="eGo">Play Key Echo</button><span id="eMsg" role="status" class="small muted"></span></div>
+  <p class="gm-note">Watch the keys light up, then tap them in the same order. Every round adds one more. A game of memory, no chance and no money.</p>
  </div></div>
  </div>
  <div>
@@ -206,6 +214,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var g=function(n){ret
       <li><a href="index.html#audit">Website Audit</a></li>
       <li><a href="index.html#solutions">Solutions</a></li>
     <li><a href="guides/index.html">Guides</a></li>
+    <li><a href="education.html">Education</a></li>
     <li><a href="languages.html">Languages</a></li><!--testimonials-foot--><!--/testimonials-foot-->
       <li><a href="index.html#method">How It Works</a></li>
       <li><a href="rewards.html" id="footAccount">Member login</a></li>

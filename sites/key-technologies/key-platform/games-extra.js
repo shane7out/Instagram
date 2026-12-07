@@ -1,4 +1,4 @@
-/* Three more small games for games.html (Shane, 2026-12-05: "games. Make them creative and fun."): Key Match, Lock Pick, Code Cracker.
+/* Four more small games for games.html (Shane, 2026-12-05: "games. Make them creative and fun."): Key Match, Lock Pick, Code Cracker, Key Echo.
    Skill only, no chance, no money. Play credits are shared with Key Catch (kept on this device only, no cash value). No outside host, no tracking. */
 (function () {
   'use strict';
@@ -125,5 +125,42 @@
     for (var n = 1; n <= 6; n++) (function (d) { var b = el('button', null, String(d)); b.type = 'button'; b.setAttribute('aria-label', 'Number ' + d); b.addEventListener('click', function () { if (over || cur.length >= 4) return; cur.push(d); ccDraw(); if (cur.length === 4) ccSubmit(); }); ccKeys.appendChild(b); })(n);
     var back = el('button', 'wide', 'Delete'); back.type = 'button'; back.addEventListener('click', function () { if (!over) { cur.pop(); ccDraw(); } }); ccKeys.appendChild(back);
     ccGo.addEventListener('click', ccStart); ccStart(); ccMsg.textContent = 'Press New code to start, or just tap numbers.';
+  }
+
+  /* ---------- KEY ECHO: watch the keys light up, tap them back in the same order (Shane, 2026-12-07) ---------- */
+  var eGrid = $('eGrid'), eRound = $('eRound'), eBest = $('eBest'), eMsg = $('eMsg'), eGo = $('eGo');
+  if (eGrid) {
+    var EI = [0, 1, 3, 2], EN = ['Key', 'Star', 'Shield', 'Lock'], eBtn = [], seq = [], pos = 0, eRun = false, eShow = false, eTimers = [];
+    eBest.textContent = ls('kg_e_best') || '0';
+    EI.forEach(function (ic, i) {
+      var b = el('button', 'eb'); b.type = 'button'; b.setAttribute('aria-label', EN[i]);
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[ic] + '</svg>';
+      b.addEventListener('click', function () { ePress(i); });
+      eGrid.appendChild(b); eBtn.push(b);
+    });
+    function eLater(fn, ms) { var t = setTimeout(fn, ms); eTimers.push(t); }
+    function eFlash(i, ms) { eBtn[i].classList.add('lit'); eLater(function () { eBtn[i].classList.remove('lit'); }, ms); }
+    function eNext() {
+      seq.push(Math.floor(Math.random() * 4)); pos = 0; eRound.textContent = String(seq.length);
+      eShow = true; eGrid.classList.add('wait'); eMsg.textContent = 'Watch...';
+      var gap = Math.max(260, 560 - seq.length * 18), on = Math.max(170, gap - 140);
+      seq.forEach(function (v, k) { eLater(function () { eFlash(v, on); }, 700 + k * gap); });
+      eLater(function () { eShow = false; eGrid.classList.remove('wait'); eMsg.textContent = 'Your turn.'; }, 700 + seq.length * gap);
+    }
+    function eEnd() {
+      eRun = false; eShow = false; eGrid.classList.add('wait');
+      var done = seq.length - 1, earn = Math.ceil(done / 2); addCredits(earn);
+      var b = ls('kg_e_best'); if (done > b) { ls('kg_e_best', done); eBest.textContent = done; eMsg.textContent = 'New best: ' + done + ' rounds' + (earn ? '! +' + earn + ' play credits.' : '.'); }
+      else eMsg.textContent = done + ' round' + (done === 1 ? '' : 's') + (earn ? '. +' + earn + ' play credits.' : '.') + ' Press Play to try again.';
+    }
+    function ePress(i) {
+      if (!eRun || eShow) return;
+      eFlash(i, 160);
+      if (seq[pos] !== i) { eEnd(); return; }
+      pos++;
+      if (pos === seq.length) { eShow = true; eGrid.classList.add('wait'); eMsg.textContent = 'Nice.'; eLater(eNext, 700); }
+    }
+    function eStart() { eTimers.forEach(clearTimeout); eTimers = []; seq = []; eRun = true; eRound.textContent = '0'; eNext(); }
+    eGo.addEventListener('click', eStart); eGrid.classList.add('wait'); eMsg.textContent = 'Press Play to start.';
   }
 })();
