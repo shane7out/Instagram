@@ -20,6 +20,13 @@ for a in R['agents']:
     if miss: bad.append(i + ': must list as owner-only: ' + ', '.join(sorted(miss)))
     if set(a.get('may', [])) & MUST_BLOCK: bad.append(i + ': an owner-only action is in "may"')
     if not a.get('approval'): bad.append(i + ': no approval rule')
+    k = a.get('knowledge')
+    if k:
+        kp = os.path.join(H, k)
+        if not os.path.exists(kp): bad.append(i + ': knowledge file missing')
+        else:
+            kd = json.load(open(kp))
+            if a.get('enabled') and not kd.get('approved_by_owner'): bad.append(i + ': enabled but its facts are not approved by the owner')
     anchor = (a.get('tests') or '').split('#')[-1]
     if not anchor or not re.search(r'^## ' + re.escape(anchor) + r'\s*$', tests, re.M): bad.append(i + ': no test section "' + anchor + '" in AGENT_TESTS.md')
 print('agents:', len(R['agents']), '| enabled:', sum(1 for a in R['agents'] if a.get('enabled')))

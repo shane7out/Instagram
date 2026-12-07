@@ -1,0 +1,83 @@
+{
+ "_note": "Grounded facts for the reply drafter. Rebuilt from our own pages; changes reset approval until Shane approves.",
+ "version": 1,
+ "digest": "7444a101b417c49d",
+ "approved_by_owner": false,
+ "facts": [
+  {
+   "question": "What does AI/SI mean?",
+   "answer": "AI and SI are the same thing. Artificial Intelligence (AI) has been renamed Super Intelligence (SI). It is the same technology and the same software under its new name, not a new product. Key Technologies uses these tools to help your business: they read, write, summarize, answer questions and take on busywork that used to need a person at a keyboard. We write AI/SI because you will still hear both names. Either way you get the same practical tools, with a person checking anything that matters. Read the plain-English guide.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "Are AI and SI different software?",
+   "answer": "No. Artificial Intelligence was renamed Super Intelligence. It is the same technology and the same software, and only the name changed. You are not choosing between two kinds of software. The tools work on specific jobs today, such as answering calls and questions, drafting messages, sorting information and spotting patterns. They can make mistakes, so a person checks what matters.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "What does Key Technologies do?",
+   "answer": "Key Technologies helps businesses identify where AI, automation and better business systems can actually improve how they operate — then builds the systems to do it.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "How can AI help my business?",
+   "answer": "It depends on the business. AI can help with sales and lead follow-up, customer communication, repetitive operational work, organizing information, and more — the point of a Key Technologies review is figuring out which of those actually apply to you.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "Do I need to know how to use AI?",
+   "answer": "No. Most businesses don't, and that's the point of starting with your business instead of a specific tool. Key Technologies figures out what fits.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "Who does Key Technologies work with?",
+   "answer": "Any company, in any industry, that wants to become more profitable — if there's a system that can be built, fixed or improved, we'll find a way to do it, whether that's a small business or a large organization.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "What is an AI agent?",
+   "answer": "An AI agent is software that can carry out a defined task — like qualifying a lead, answering a common customer question, or pulling information together — rather than just responding to a single prompt.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "Can Key Technologies work with my existing software?",
+   "answer": "Usually, yes. The goal is to work with the systems a business already has rather than replace everything. That includes organizing business data so it is easier to find and use.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "Can Key Technologies help with security and networking?",
+   "answer": "Yes. Shane's background includes high-end computer security and networking, and that's part of how AI and automation get evaluated — not bolted on without regard for it.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "Who controls my website and data?",
+   "answer": "Your hosting account, your domain and your data stay in your name — Key Technologies doesn't host or own any of it. Doing the actual work does mean trusting Key Technologies with real login access, the same as hiring any contractor. In return, that work is backed by someone with 42 years of security, networking and technology experience. Key Technologies does everything reasonable to keep things secure — nobody can honestly promise nothing will ever go wrong, but the commitment is to take it seriously and do its best.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "What happens after I ask for my Opportunity Review?",
+   "answer": "Shane or the Key Technologies team follows up directly to learn more about your business and talk through whether — and where — AI makes sense for you.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "Is payment due up front?",
+   "answer": "All of our payments are due in advance, 100%. No exceptions. That is how we work, and it keeps everything simple and automated. Financing might be an option, so please contact us first, before you decide anything. We will go over the details with you directly.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "Can you work with me in my language?",
+   "answer": "Yes. Using AI, Key Technologies can communicate in virtually any language, in writing and by voice, so you can work with us in the language you are most comfortable in. For legal or medical documents, we also recommend a certified human translator.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "Do you offer email and text messaging worldwide?",
+   "answer": "Email, yes: anywhere in the world. Text messaging is limited to the United States and a few other countries, because each country has its own rules for texting. Ask us whether yours is covered.",
+   "source": "index.html (FAQ)"
+  },
+  {
+   "question": "What is your phone number?",
+   "answer": "You can call or text (702) 430-2150.",
+   "source": "site-config.json"
+  }
+ ]
+}
