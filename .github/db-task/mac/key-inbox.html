@@ -499,6 +499,7 @@
     #app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
     .nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:hidden;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;background:var(--bg2)}   /* 2026-12-07: nothing slides sideways; the four folders sit in a 2 by 2 grid */
     .nav button[data-src]{display:none}
+    .nav button[data-trash]{grid-column:1/-1}
     .nav h2{display:none}
     .nav button{width:100%;min-width:0;border:1px solid var(--line2);border-radius:8px;min-height:42px}
     .nav button.on{box-shadow:none}
@@ -621,7 +622,10 @@
     if (!items.length) { var sk = []; for (var q = 0; q < 6; q++) { var r0 = el('div', 'skel'); r0.appendChild(el('i')); var c0 = el('div'); c0.appendChild(el('b')); c0.appendChild(el('b')); r0.appendChild(c0); sk.push(r0); } $('list').replaceChildren.apply($('list'), sk); }
     var errs = [];
     function soft(p) { return get(p).catch(function (e) { errs.push(String((e && e.message) || e)); return undefined; }); }
-    return Promise.all([soft('/key_leads/leads'), soft('/key_waitlist'), soft('/kt_crm/prospects')]).then(function (res) {
+    return Promise.all([soft('/key_leads/leads'), soft('/key_waitlist'), soft('/kt_crm/prospects'), soft('/key_leads/trash')]).then(function (res) {
+      var tr = res[3] && typeof res[3] === 'object' ? res[3] : {}; trashItems = [];
+      Object.keys(tr).forEach(function (k) { var t = tr[k]; if (!t || typeof t !== 'object' || !t.data || typeof t.data !== 'object') return; var d = t.data; d._id = t.id; d._kind = t.kind === 'signup' ? 'signup' : 'form'; d._t = Number(d.createdAt) || Number(d.at) || Number(t.at) || 0; d._trash = 1; trashItems.push(d); });
+      trashItems.sort(function (a, b) { return b._t - a._t; });
       var leads = res[0] || {}, wl = res[1] || {}, out = []; crm = res[2] && typeof res[2] === 'object' ? res[2] : {}; /* HISTORY01 */
       /* undefined = the request failed; null = it worked and the list is simply empty */
       if (res[0] === undefined && res[1] === undefined) {
@@ -640,7 +644,7 @@
   // ================= RENDER =================
   function visible() {
     var q = query.trim().toLowerCase();
-    return items.filter(function (m) {
+    return (folder === 'trash' ? trashItems : items).filter(function (m) {
       if (folder === 'unread' && readSet[key(m)]) return false;
       if (folder === 'form' && m._kind !== 'form') return false;
       if (folder === 'signup' && m._kind !== 'signup') return false;
@@ -653,11 +657,12 @@
     var nav = $('nav'); nav.replaceChildren();
     var unread = items.filter(function (m) { return !readSet[key(m)]; }).length;
     var counts = {}; items.forEach(function (m) { if (m._kind === 'form' && m.source) counts[m.source] = (counts[m.source] || 0) + 1; });
-    function add(id, text, n) { var b = el('button'); b.type = 'button'; if (id.indexOf('src:') === 0) b.setAttribute('data-src', '1'); if (folder === id) b.className = 'on'; b.appendChild(el('span', null, text)); b.appendChild(el('span', 'n', String(n))); b.addEventListener('click', function () { folder = id; selected = null; $('app').classList.remove('reading'); renderAll(); }); nav.appendChild(b); }
+    function add(id, text, n) { var b = el('button'); b.type = 'button'; if (id.indexOf('src:') === 0) b.setAttribute('data-src', '1'); if (folder === id) b.className = 'on'; if (id === 'trash') b.setAttribute('data-trash', '1'); b.appendChild(el('span', null, text)); b.appendChild(el('span', 'n', String(n))); b.addEventListener('click', function () { folder = id; selected = null; $('app').classList.remove('reading'); renderAll(); }); nav.appendChild(b); }
     nav.appendChild(el('h2', null, 'Folders'));
     add('all', 'All messages', items.length); add('unread', 'Unread', unread);
     add('form', 'Website forms', items.filter(function (m) { return m._kind === 'form'; }).length);
     add('signup', 'Sign-ups', items.filter(function (m) { return m._kind === 'signup'; }).length);
+    add('trash', 'Trash', trashItems.length);
     var srcs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
     if (srcs.length) nav.appendChild(el('h2', null, 'By form'));
     srcs.forEach(function (s) { add('src:' + s, SOURCE_LABELS[s] || s, counts[s]); });
@@ -665,10 +670,21 @@
   /* SWIPE01: swipe left on a message to delete it. The message leaves the list at once; for 5 seconds "Undo" brings it back, then it is deleted for good (owner only). */
   var pendingDel = null;
   function delPath(m) { return DB + (m._kind === 'signup' ? '/key_waitlist/' : '/key_leads/leads/') + encodeURIComponent(m._id) + '.json'; }
+  /* TRASH01 (2026-12-07): nothing is lost for good. A deleted message is first copied to /key_leads/trash, then removed from the list; the Trash folder can bring it back. */
+  var trashItems = [];
+  function trashUrl(m) { return DB + '/key_leads/trash/' + encodeURIComponent(m._kind + '_' + m._id) + '.json'; }
+  function cleanCopy(m) { var c = {}; Object.keys(m).forEach(function (k) { if (k.charAt(0) !== '_') c[k] = m[k]; }); return c; }
+  function sendToTrash(m, keep) {
+    var put = fetch(trashUrl(m), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, keepalive: !!keep, body: JSON.stringify({ kind: m._kind, id: m._id, at: Date.now(), data: cleanCopy(m) }) });
+    var del = function () { return fetch(delPath(m), { method: 'DELETE', keepalive: !!keep }); };
+    if (keep) { del(); return put; }
+    return put.then(function (r) { if (!r.ok) throw 0; return del(); }).then(function (r) { if (!r.ok) throw 0; m._trash = 1; m._t = m._t || Date.now(); trashItems.unshift(m); });
+  }
   function commitDel(keep) {
     var p = pendingDel; if (!p) return; pendingDel = null; clearTimeout(p.timer); $('undoBar').classList.remove('show');
-    fetch(delPath(p.m), { method: 'DELETE', keepalive: !!keep }).then(function (r) { if (!r.ok) throw 0; }).catch(function () {
-      if (keep) return; items.push(p.m); items.sort(function (a, b) { return b._t - a._t; }); renderAll(); toast('Could not delete. Are you signed in?'); });
+    var pr = sendToTrash(p.m, keep); if (keep) return;
+    pr.then(function () { if (folder === 'trash') renderAll(); else renderNav(); }).catch(function () {
+      items.push(p.m); items.sort(function (a, b) { return b._t - a._t; }); renderAll(); toast('Could not delete. Are you signed in?'); });
   }
   function softDel(m) {
     commitDel(false);
@@ -696,7 +712,7 @@
   }
   function renderList() {
     var list = visible(), box = $('list'); box.replaceChildren();
-    var names = { all: 'All messages', unread: 'Unread', form: 'Website forms', signup: 'Sign-ups' };
+    var names = { all: 'All messages', unread: 'Unread', form: 'Website forms', signup: 'Sign-ups', trash: 'Trash' };
     $('listTitle').textContent = folder.indexOf('src:') === 0 ? (SOURCE_LABELS[folder.slice(4)] || folder.slice(4)) : names[folder];
     $('listCount').textContent = list.length + (list.length === 1 ? ' message' : ' messages');
     if (!list.length) { box.appendChild(el('div', 'empty', items.length ? 'Nothing matches.' : 'No messages yet. New form messages and sign-ups appear here.')); return; }
@@ -710,7 +726,7 @@
       mid.appendChild(el('div', 'sub', preview(m))); r.appendChild(mid); r.appendChild(el('div', 'when', stamp(m)));
       var open = function () { selected = k; readSet[k] = 1; saveRead(); $('app').classList.add('reading'); renderAll(); };
       r.addEventListener('click', function () { if (r.dataset.swiped) return; open(); }); r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-      var wrap = el('div', 'swp'); wrap.appendChild(el('div', 'swbg', 'Delete')); wrap.appendChild(r); wireSwipe(r, m, wrap); box.appendChild(wrap);
+      var wrap = el('div', 'swp'); wrap.appendChild(el('div', 'swbg', 'Delete')); wrap.appendChild(r); if (!m._trash) wireSwipe(r, m, wrap); box.appendChild(wrap);
     });
   }
   function link(text, href, cls) { var a = el('a', 'btn ' + (cls || ''), text); a.href = href; return a; }
@@ -743,7 +759,7 @@
   }
   function renderDetail() {
     var d = $('detail'); d.replaceChildren();
-    var m = items.filter(function (x) { return key(x) === selected; })[0];
+    var m = items.concat(trashItems).filter(function (x) { return key(x) === selected; })[0];
     if (!m) { var p = el('div', 'placeholder'); var inner = el('div'); inner.appendChild(el('b', null, 'Pick a message')); inner.appendChild(el('span', null, 'Click one on the left to read it.')); p.appendChild(inner); d.appendChild(p); return; }
     var back = el('button', 'btn back', '‹ Back to list'); back.type = 'button'; back.addEventListener('click', function () { $('app').classList.remove('reading'); }); d.appendChild(back);
     var nm = nameOf(m), hero = el('div', 'hero'); var av = el('div', 'av', initials(nm)); av.style.background = colorOf(m.email || nm); hero.appendChild(av);
@@ -775,13 +791,20 @@
       tb.appendChild(lb); tb.appendChild(rb); d.appendChild(tb);
     }
     /* DELETE01 (Shane 2026-12-07: "if I want to delete Jim I need a delete button"): owner-only delete of one message or sign-up, after a question */
-    var dz = el('div', 'actions'), db = el('button', 'btn', 'Delete this message'); db.type = 'button';
+    var dz = el('div', 'actions'), db = el('button', 'btn', m._trash ? 'Delete for good' : 'Delete this message'); db.type = 'button';
     db.addEventListener('click', function () {
-      if (!confirm('Delete the message from ' + nm + '? This cannot be undone.')) return;
-      var path = (m._kind === 'signup' ? '/key_waitlist/' : '/key_leads/leads/') + encodeURIComponent(m._id) + '.json';
-      fetch(DB + path, { method: 'DELETE' }).then(function (r) { if (!r.ok) throw 0; items = items.filter(function (x) { return x !== m; }); selected = null; $('app').classList.remove('reading'); renderAll(); toast('Deleted'); })
-        .catch(function () { toast('Could not delete. Are you signed in?'); });
+      if (m._trash) {
+        if (!confirm('Delete the message from ' + nm + ' for good? It cannot be brought back.')) return;
+        fetch(trashUrl(m), { method: 'DELETE' }).then(function (r) { if (!r.ok) throw 0; trashItems = trashItems.filter(function (x) { return x !== m; }); selected = null; $('app').classList.remove('reading'); renderAll(); toast('Deleted for good'); }).catch(function () { toast('Could not delete. Are you signed in?'); });
+        return;
+      }
+      if (!confirm('Delete the message from ' + nm + '? It goes to Trash, where you can bring it back.')) return;
+      items = items.filter(function (x) { return x !== m; });
+      sendToTrash(m, false).then(function () { selected = null; $('app').classList.remove('reading'); renderAll(); toast('Moved to Trash'); }).catch(function () { items.push(m); items.sort(function (a, b) { return b._t - a._t; }); renderAll(); toast('Could not delete. Are you signed in?'); });
     });
+    if (m._trash) { var rs = el('button', 'btn primary', 'Bring it back'); rs.type = 'button'; rs.addEventListener('click', function () {
+      var back = (m._kind === 'signup' ? DB + '/key_waitlist/' : DB + '/key_leads/leads/') + encodeURIComponent(m._id) + '.json';
+      fetch(back, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cleanCopy(m)) }).then(function (r) { if (!r.ok) throw 0; return fetch(trashUrl(m), { method: 'DELETE' }); }).then(function () { trashItems = trashItems.filter(function (x) { return x !== m; }); delete m._trash; items.push(m); items.sort(function (a, b) { return b._t - a._t; }); selected = null; $('app').classList.remove('reading'); renderAll(); toast('Brought back'); }).catch(function () { toast('Could not bring it back'); }); }); dz.appendChild(rs); }
     dz.appendChild(db); dz.style.marginTop = '18px';
     var body = m.wantDone || m.message || ''; var shown = {};
     if (body) { var bx = el('div', 'msg'); bx.appendChild(el('small', null, m.wantDone ? 'What they want done' : 'Message')); bx.appendChild(document.createTextNode(String(body))); d.appendChild(bx); shown.wantDone = 1; shown.message = 1; }
