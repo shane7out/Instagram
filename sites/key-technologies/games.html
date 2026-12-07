@@ -150,7 +150,7 @@
  </div>
  <div>
   <div class="gm-box"><b>Play credits: <span id="gmCred">0</span></b><p class="small" style="margin:6px 0 0">You earn 1 play credit for every 5 points. They are for fun and bragging rights, kept on this device only. Play credits have no cash value, cannot be bought, and cannot be exchanged for food or money.</p></div>
-  <div class="gm-box"><b>Saved scores and sign-in: coming</b><p class="small" style="margin:6px 0 0">Signing in so your score and credits follow you to any phone needs our member database, which is not switched on yet. Join the list below and we will tell you when it opens.</p></div>
+  <div class="gm-box" id="lbBox"><b>Leaderboard</b><p class="small" style="margin:6px 0 0">Loading…</p></div>
   <p class="small muted">Games are for entertainment. Nothing here is a promise of any prize or result. AI/SI are tools, and this game was built with them, then checked by a person.</p>
  </div>
 </div>
@@ -167,6 +167,7 @@
 </section>
 </main>
 <script src="key-platform/lead-send.js"></script>
+<script src="key-platform/kt-lb.js" defer></script>
 <script src="key-platform/games-extra.js" defer></script>
 <script>(function(){
 var cv=document.getElementById("gmCanvas"),cx=cv.getContext("2d"),W=cv.width,H=cv.height;
@@ -183,7 +184,7 @@ function draw(){cx.clearRect(0,0,W,H);cx.fillStyle="#08111a";cx.fillRect(0,0,W,H
 function frame(t){if(!run)return;var dt=Math.min(.05,(t-last)/1000);last=t;
  spawn-=dt;if(spawn<=0){spawn=Math.max(.35,.8-(30-left)*.014);items.push({x:24+Math.random()*(W-48),y:-24,v:90+Math.random()*60+(30-left)*5,r:(Math.random()-.5)*.6,bad:Math.random()<.22})}
  items.forEach(function(o){o.y+=o.v*dt});items=items.filter(function(o){return o.y<H+30});draw();raf=requestAnimationFrame(frame)}
-function end(){run=false;clearInterval(clock);cancelAnimationFrame(raf);items=[];var earned=Math.floor(score/5);cred+=earned;ls("kg_cred",cred);cr.textContent=cred;
+function end(){run=false;clearInterval(clock);cancelAnimationFrame(raf);items=[];var earned=Math.floor(score/5);try{window.KTLB&&KTLB.report("catch",score)}catch(e){}cred+=earned;ls("kg_cred",cred);cr.textContent=cred;
  if(score>best){best=score;ls("kg_best",best);bs.textContent=best;msg.textContent="New best! +"+earned+" play credits."}else msg.textContent="+"+earned+" play credits.";
  go.textContent="Play again";go.disabled=false;draw()}
 go.addEventListener("click",function(){items=[];score=0;left=30;spawn=0;run=true;sc.textContent=0;tm.textContent=30;msg.textContent="";go.disabled=true;go.textContent="Playing…";last=performance.now();

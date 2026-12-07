@@ -5,6 +5,7 @@
   var $ = function (i) { return document.getElementById(i); };
   function ls(k, v) { try { if (v === undefined) return Number(localStorage.getItem(k)) || 0; localStorage.setItem(k, String(v)); } catch (e) { return 0; } }
   function addCredits(n) { if (n <= 0) return; var c = ls('kg_cred') + n; ls('kg_cred', c); var el = $('gmCred'); if (el) el.textContent = c; }
+  function lb(g, v) { try { if (window.KTLB) window.KTLB.report(g, v); } catch (e) {} }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
   /* ---------- tabs ---------- */
@@ -59,7 +60,7 @@
       }
     }
     function mWin() {
-      var earn = moves <= 12 ? 3 : moves <= 18 ? 2 : 1; addCredits(earn);
+      var earn = moves <= 12 ? 3 : moves <= 18 ? 2 : 1; addCredits(earn); lb('match', moves);
       var best = ls('kg_m_best'); if (!best || moves < best) { ls('kg_m_best', moves); mBest.textContent = moves; mMsg.textContent = 'New best: ' + moves + ' moves! +' + earn + ' play credits.'; } else mMsg.textContent = 'All pairs in ' + moves + ' moves. +' + earn + ' play credits.';
     }
     mGo.addEventListener('click', mDeal); mDeal(); mGo.textContent = 'Shuffle';
@@ -81,7 +82,7 @@
     function lpDraw() { needle.setAttribute('transform', 'rotate(' + ang.toFixed(1) + ' 100 100)'); }
     function lpStats() { lpLvl.textContent = level; lpLives.textContent = lives; }
     function tick(t) { if (!run) return; var dt = Math.min(.05, (t - last) / 1000); last = t; ang = (ang + dir * speed * dt + 360) % 360; lpDraw(); raf = requestAnimationFrame(tick); }
-    function lpEnd() { run = false; cancelAnimationFrame(raf); var done = level - 1; addCredits(done); var b = ls('kg_lp_best'); if (done > b) { ls('kg_lp_best', done); lpBest.textContent = done; lpMsg.textContent = 'New best: ' + done + ' locks opened! +' + done + ' play credits.'; } else lpMsg.textContent = done + ' locks opened. +' + done + ' play credits.'; lpGo.disabled = false; lpGo.textContent = 'Play again'; lpPick.disabled = true; }
+    function lpEnd() { run = false; cancelAnimationFrame(raf); var done = level - 1; addCredits(done); lb('lock', done); var b = ls('kg_lp_best'); if (done > b) { ls('kg_lp_best', done); lpBest.textContent = done; lpMsg.textContent = 'New best: ' + done + ' locks opened! +' + done + ' play credits.'; } else lpMsg.textContent = done + ' locks opened. +' + done + ' play credits.'; lpGo.disabled = false; lpGo.textContent = 'Play again'; lpPick.disabled = true; }
     function pick() {
       if (!run) return;
       var a = ang, d = ((a - zStart) % 360 + 360) % 360, hit = d <= zSize;
@@ -117,7 +118,7 @@
     function ccSubmit() {
       if (over || cur.length < 4) return;
       var fb = score(cur); ccBoard.appendChild(ccRow(cur.slice(), fb)); tries++;
-      if (fb.exact === 4) { over = true; var earn = Math.max(1, MAXT - tries + 1); addCredits(earn); var b = ls('kg_cc_best'); if (!b || tries < b) { ls('kg_cc_best', tries); ccBest.textContent = tries; } ccMsg.textContent = 'Cracked in ' + tries + '! +' + earn + ' play credits.'; }
+      if (fb.exact === 4) { over = true; var earn = Math.max(1, MAXT - tries + 1); addCredits(earn); lb('code', tries); var b = ls('kg_cc_best'); if (!b || tries < b) { ls('kg_cc_best', tries); ccBest.textContent = tries; } ccMsg.textContent = 'Cracked in ' + tries + '! +' + earn + ' play credits.'; }
       else if (tries >= MAXT) { over = true; ccMsg.textContent = 'Out of tries. The code was ' + secret.join(' ') + '.'; }
       else ccMsg.textContent = 'Blue = right number, right place. Outlined = right number, wrong place.';
       cur = []; ccDraw();
@@ -149,7 +150,7 @@
     }
     function eEnd() {
       eRun = false; eShow = false; eGrid.classList.add('wait');
-      var done = seq.length - 1, earn = Math.ceil(done / 2); addCredits(earn);
+      var done = seq.length - 1, earn = Math.ceil(done / 2); addCredits(earn); lb('echo', done);
       var b = ls('kg_e_best'); if (done > b) { ls('kg_e_best', done); eBest.textContent = done; eMsg.textContent = 'New best: ' + done + ' rounds' + (earn ? '! +' + earn + ' play credits.' : '.'); }
       else eMsg.textContent = done + ' round' + (done === 1 ? '' : 's') + (earn ? '. +' + earn + ' play credits.' : '.') + ' Press Play to try again.';
     }
