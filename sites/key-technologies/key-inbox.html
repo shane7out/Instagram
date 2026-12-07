@@ -734,6 +734,15 @@
         fetch(DB + '/key_talent/profiles/' + encodeURIComponent(pid) + '.json', { method: 'DELETE' }).then(function (r) { if (!r.ok) throw 0; toast('Removed'); }).catch(function () { toast('Could not remove'); }); });
       tb.appendChild(lb); tb.appendChild(rb); d.appendChild(tb);
     }
+    /* DELETE01 (Shane 2026-12-07: "if I want to delete Jim I need a delete button"): owner-only delete of one message or sign-up, after a question */
+    var dz = el('div', 'actions'), db = el('button', 'btn', 'Delete this message'); db.type = 'button'; db.style.cssText = 'border-color:#e0707a;color:#ffb3b9';
+    db.addEventListener('click', function () {
+      if (!confirm('Delete the message from ' + nm + '? This cannot be undone.')) return;
+      var path = (m._kind === 'signup' ? '/key_waitlist/' : '/key_leads/leads/') + encodeURIComponent(m._id) + '.json';
+      fetch(DB + path, { method: 'DELETE' }).then(function (r) { if (!r.ok) throw 0; items = items.filter(function (x) { return x !== m; }); selected = null; $('app').classList.remove('reading'); renderAll(); toast('Deleted'); })
+        .catch(function () { toast('Could not delete. Are you signed in?'); });
+    });
+    dz.appendChild(db); dz.style.marginTop = '18px';
     var body = m.wantDone || m.message || ''; var shown = {};
     if (body) { var bx = el('div', 'msg'); bx.appendChild(el('small', null, m.wantDone ? 'What they want done' : 'Message')); bx.appendChild(document.createTextNode(String(body))); d.appendChild(bx); shown.wantDone = 1; shown.message = 1; }
     var card = el('dl', 'card'); var rows = 0;
@@ -746,6 +755,7 @@
     if (m._kind === 'signup') { var ck = el('div', 'kv'); ck.appendChild(el('dt', null, 'Agreed to')); ck.appendChild(el('dd', null, 'Email ' + (m.emailOk ? 'yes' : 'no') + ' · Text ' + (m.smsOk ? 'yes' : 'no') + ' · Terms ' + (m.consent ? 'yes' : 'no'))); card.appendChild(ck); rows++; }
     if (rows) d.appendChild(card);
     renderHistory(d, m); /* HISTORY01 */
+    d.appendChild(dz);
   }
   function renderAll() { renderNav(); renderList(); renderDetail(); var u = items.filter(function (m) { return !readSet[key(m)]; }).length; document.title = (u ? '(' + u + ') ' : '') + 'Key Technologies — Inbox'; }
 
