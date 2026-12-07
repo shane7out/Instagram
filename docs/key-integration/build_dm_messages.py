@@ -13,10 +13,14 @@ phone = json.load(open(P('docs/key-integration/site-config.json')))['phone']
 def render(t): return t.replace('{services}', str(n)).replace('(702) 430-2150', phone)
 FIRST, FOLLOW = render(cfg['first']), render(cfg['follow'])
 def dq(t): return json.dumps(t, ensure_ascii=False)                      # "...\n..." double-quoted JS string, {name} kept
-def sq(t):                                                               # inside patch files: 'Hi '+n+',\\n\\n...' (single quoted, doubled backslashes)
+def sq(t, email=True):                                                   # inside patch files: 'Hi '+n+',\\n\\n...' (single quoted, doubled backslashes)
+    tail_email = ''
+    if t.endswith('\n{email}'):
+        t = t[:-len('\n{email}')]
+        if email: tail_email = "+_ktDmEmail()"
     head, tail = t.split('{name}', 1)
     esc = lambda x: x.replace('\\', '\\\\').replace("'", "\\\\'").replace('\n', '\\\\n')
-    return "'" + esc(head) + "'+n+'" + esc(tail) + "'"
+    return "'" + esc(head) + "'+n+'" + esc(tail) + "'" + tail_email
 changed = []
 def edit(path, fn):
     p = P(path); t = open(p, encoding='utf-8').read(); u = fn(t)
@@ -41,12 +45,12 @@ def ads2(t):
         if re.search(r"^\s*(first|follow):\{dm:function\(n\)\{return '(Hello|Hi) '\+n\+',\\\\n\\\\n(Key Technologies is a Las Vegas|We offer |Following up on our earlier|Circling back)", ln):
             k = 'first' if ln.strip().startswith('first') else 'follow'
             new = sq(FIRST if k == 'first' else FOLLOW)
-            lines[i] = re.sub(r"(\{dm:function\(n\)\{return )'(?:Hello|Hi) '\+n\+'(?:\\\\'|[^'])*'(\},)", lambda m: m.group(1) + new + m.group(2), ln, 1); hits[k] += 1
+            lines[i] = re.sub(r"(\{dm:function\(n\)\{return )'(?:Hello|Hi) '\+n\+'(?:\\\\'|[^'])*'(?:\+_ktDmEmail\(\))?(\},)", lambda m: m.group(1) + new + m.group(2), ln, 1); hits[k] += 1
     if hits['first'] != 1 or hits['follow'] != 1: sys.exit('ads patch: expected one first and one follow line, found %r' % hits)
     return '\n'.join(lines).replace('ADSTXT11', 'ADSTXT12')
 edit('.github/db-task/mac/patch-dashboard-ads.js', ads2)
 def fb(t):
-    return sub1(r"(window\._advDMTextFor\?window\._advDMTextFor\('kt',name\):\()'(?:Hello|Hi) '\+name\+'(?:\\\\'|[^'])*'(\)\))", lambda m: m.group(1) + sq(FIRST).replace("'+n+'", "'+name+'") + m.group(2), t, 'dmkt fallback')
+    return sub1(r"(window\._advDMTextFor\?window\._advDMTextFor\('kt',name\):\()'(?:Hello|Hi) '\+name\+'(?:\\\\'|[^'])*'(\)\))", lambda m: m.group(1) + sq(FIRST, email=False).replace("'+n+'", "'+name+'") + m.group(2), t, 'dmkt fallback')
 edit('.github/db-task/mac/patch-dashboard-dmkt.js', fb)
 if '--check' in sys.argv:
     print('DM messages current' if not changed else 'DM MESSAGES OUT OF DATE in: ' + ', '.join(changed)); sys.exit(1 if changed else 0)

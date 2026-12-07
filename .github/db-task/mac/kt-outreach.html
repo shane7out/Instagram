@@ -538,8 +538,8 @@ var MODE='kt';try{if(localStorage.getItem('outreachMode')==='lvr')MODE='lvr'}cat
 var LS=MODE==='lvr'?'outreachLVR1':'outreachV1',DAY=864e5,FOLLOW_DAYS=3,MAX_FOLLOW=2,CLOSE_DAYS=4,SAFE=900; /* Instagram refuses very long messages (about 1,000 characters), so every part stays under 900 */
 var MAXMSG=600; /* Shane 2026-12-05: room for a proper friendly introduction (Instagram allows far more); still kept under 600 characters */
 var DEF_KT={
- open:"Hi {name},\n\nWe offer 36 AI services (AI has been renamed Super Intelligence, or SI) to help businesses grow: simple tools that answer calls and messages, follow up with new customers, and save your staff time.\n\nHappy to show you a few that fit your business, right here in a DM or in a demo. We'd love to work with you.\n\nKeyTechnologies.si\n(702) 430-2150",
- follow:"Hi {name},\n\nCircling back on our 36 AI services. Happy to show you a few that fit your business, right here in a DM or in a demo. No rush at all.\n\nKeyTechnologies.si\n(702) 430-2150",
+ open:"Hi {name},\n\nWe offer 36 AI services (AI has been renamed Super Intelligence, or SI) to help businesses grow: simple tools that answer calls and messages, follow up with new customers, and save your staff time.\n\nHappy to show you a few that fit your business, right here in a DM or in a demo. We'd love to work with you.\n\nKeyTechnologies.si\n(702) 430-2150\n{email}",
+ follow:"Hi {name},\n\nCircling back on our 36 AI services. Happy to show you a few that fit your business, right here in a DM or in a demo. No rush at all.\n\nKeyTechnologies.si\n(702) 430-2150\n{email}",
  ask:"Hello {name},\n\nThank you for asking. We build AI receptionists, websites and small custom tools for practices and businesses, shaped around what {name} actually needs.\n\nFeel free to reply here with any questions, and we will be glad to answer them.\n\nSincerely,\nShane Christensen\nKeyTechnologies.si"
 };
 var DEF_LVR={
@@ -571,7 +571,9 @@ function shorten(raw){
  return n;
 }
 function tmpl(k){return typeof D.msgs[k]==='string'&&D.msgs[k].length<=MAXMSG?D.msgs[k]:DEF[k]}
-function fill(l,t){return t.replace(/\{name\}/gi,l.short||shorten(l.name)||'your place').replace(/\{first\}/gi,clean(l.first)||'there')}
+function ktEmailOk(e){return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e)}
+function ktEmail(){try{var e=(localStorage.getItem('kt_dm_email')||'').trim();return ktEmailOk(e)?e:''}catch(x){return ''}} /* KTEMAIL01: the owner's email, kept on this device only, never in the code */
+function fill(l,t){return t.replace(/\n?\{email\}/gi,function(){var e=ktEmail();return e?'\n'+e:''}).replace(/\{name\}/gi,l.short||shorten(l.name)||'your place').replace(/\{first\}/gi,clean(l.first)||'there')}
 function sentences(t){var out=[],re=/[^.!?\n]+[.!?]*["')]*\s*|\n+/g,m;while((m=re.exec(t)))out.push(m[0]);return out}
 function split(t){
  t=t.replace(/[ \t]+\n/g,'\n').trim();if(t.length<=SAFE)return [t];
@@ -908,6 +910,15 @@ function vMore(v){
  pi.addEventListener('input',function(){var n=Math.max(0,Math.min(300,parseInt(pi.value,10)||0));D.pace=n;save()});
  v.appendChild(h('div',{class:'card'},h('label',{text:'Messages to send each day (up to 500)'}),gi,gw,h('label',{text:'Seconds to wait between messages'}),pi,h('p',{class:'note',text:'In Start sending, the Next button waits this long so the messages go out at a human pace.'})));
 
+ if(MODE==='kt'){ /* KTEMAIL01 */
+  v.appendChild(h('h2',{text:'Your email in the message'}));
+  var ei=h('input',{type:'email',inputmode:'email',autocomplete:'off',maxlength:'120',placeholder:'name@yourdomain.com',value:ktEmail(),'aria-label':'Your email address for the message'});
+  var en=h('p',{class:'note',text:''});
+  function eNote(){var v2=ei.value.trim();en.textContent=!v2?'Empty: the email line is left out of the message.':(ktEmailOk(v2)?'Saved. It is the last line of your first hello and check-in.':'That does not look like an email address yet.')}
+  ei.addEventListener('input',function(){var v2=ei.value.trim();try{if(!v2)localStorage.removeItem('kt_dm_email');else if(ktEmailOk(v2))localStorage.setItem('kt_dm_email',v2)}catch(x){}eNote()});
+  eNote();
+  v.appendChild(h('div',{class:'card'},h('label',{text:'Email shown in your Key Technologies messages'}),ei,en,h('p',{class:'note',text:'Kept on this device only. It is never written into the website or its code.'})));
+ }
  if(MODE==='kt'){
   v.appendChild(h('h2',{text:'Your pitch'}));
   var pc=h('div',{class:'card'});

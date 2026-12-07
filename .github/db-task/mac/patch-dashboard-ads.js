@@ -94,7 +94,7 @@ const JS = `
       subject:function(n){return 'Re: Sponsorship spot on @lasvegas_restaurants'}}
    },
    kt:{
-    first:{dm:function(n){return 'Hi '+n+',\\n\\nWe offer 36 AI services (AI has been renamed Super Intelligence, or SI) to help businesses grow: simple tools that answer calls and messages, follow up with new customers, and save your staff time.\\n\\nHappy to show you a few that fit your business, right here in a DM or in a demo. We\\'d love to work with you.\\n\\nKeyTechnologies.si\\n(702) 430-2150'},
+    first:{dm:function(n){return 'Hi '+n+',\\n\\nWe offer 36 AI services (AI has been renamed Super Intelligence, or SI) to help businesses grow: simple tools that answer calls and messages, follow up with new customers, and save your staff time.\\n\\nHappy to show you a few that fit your business, right here in a DM or in a demo. We\\'d love to work with you.\\n\\nKeyTechnologies.si\\n(702) 430-2150'+_ktDmEmail()},
       body:function(n){return 'Hello '+n+' team,\\n\\n'+
       'We hope your week is going well!\\n\\n'+
       'We help local Las Vegas businesses save time with AI/SI, and we thought '+n+' might enjoy a couple of ideas. Things like:\\n'+
@@ -105,12 +105,13 @@ const JS = `
       'Would a quick 10 minute chat this week be okay? Just reply and we will find a time that works for you.\\n\\n'+
       'Warm regards,\\nShane Christensen\\nKey Technologies\\nkeytechnologies.si'},
       subject:function(n){return 'A free idea or two for '+n}},
-    follow:{dm:function(n){return 'Hi '+n+',\\n\\nCircling back on our 36 AI services. Happy to show you a few that fit your business, right here in a DM or in a demo. No rush at all.\\n\\nKeyTechnologies.si\\n(702) 430-2150'},
+    follow:{dm:function(n){return 'Hi '+n+',\\n\\nCircling back on our 36 AI services. Happy to show you a few that fit your business, right here in a DM or in a demo. No rush at all.\\n\\nKeyTechnologies.si\\n(702) 430-2150'+_ktDmEmail()},
       body:function(n){return 'Hello '+n+' team,\\n\\nJust a gentle check-in on my earlier note. If a free, friendly look at where AI/SI could help '+n+' sounds useful, we would be happy to share a couple of ideas whenever the timing suits you.\\n\\nAnd if now is not the right time, no problem at all.\\n\\nWarm regards,\\nShane Christensen\\nKey Technologies\\nkeytechnologies.si'},
       subject:function(n){return 'Re: A free idea or two for '+n}}
    }
   };
   M.lvr.first.body=M.lvr.first.dm; // the first sponsorship message reads the same as an email
+  function _ktDmEmail(){try{var e=(localStorage.getItem('kt_dm_email')||'').trim();return /^[^\\s@<>"]+@[^\\s@<>"]+\\.[^\\s@<>"]+$/.test(e)?'\\n'+e:''}catch(x){return ''}} /* KTEMAIL01 */
   window._advDMText=function(n){n=n||'there';return M[mode()][kind()].dm(n)};
   window._advDMTextFor=function(md,n){n=n||'there';return M[md==='kt'?'kt':'lvr'][kind()].dm(n)}; // the two separate DM buttons each ask for their own wording
   window._advMailParts=function(n){n=n||'there';var m=M[mode()][kind()];return {subject:m.subject(n),body:m.body(n)+(REPLY&&mode()==='kt'?'\\n'+REPLY:'')+foot()}};
