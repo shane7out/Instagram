@@ -3,6 +3,10 @@
    get this self-contained bar: sticky at the top, solid navy, a 2 px blue rule, the gold key + wordmark, a Home button and a Menu button.
    A page that draws its own brand at the top (the sales rep screen, the invite page, other brands' demos, share-card pictures) opts out with <body data-ktbrand="own">. */
 (function () {
+  /* Shane 2026-12-07: the soft tap must be heard on the menu button on every page that has this bar, even a page that forgot kp-sound.js */
+  try { if (!window.__kpSoundLoading && !document.querySelector('script[src*="kp-sound.js"]')) { window.__kpSoundLoading = 1; var ks = document.createElement('script'); ks.src = '/key-platform/kp-sound.js'; ks.defer = true; document.head.appendChild(ks); } } catch (e) {}
+})();
+(function () {
   if (window.top !== window.self || document.querySelector('header #burgerBtn, header .nav-row, header .logo') || (document.body && document.body.getAttribute('data-ktbrand') === 'own')) return;
   var css = '#ktbb{position:sticky;top:0;z-index:2147482000;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px;padding:0 20px;background:#0a1824;border-bottom:2px solid #00a8e1;box-shadow:0 4px 22px rgba(0,168,225,.30);font-family:Lato,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;box-sizing:border-box;width:100%;margin:0}' +
     '#ktbb a.b{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em;white-space:nowrap;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif}#ktbb a.b img{box-sizing:content-box;width:36px;height:15.5px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;object-fit:contain;display:block}@media(max-width:360px){#ktbb a.b img{width:30px;height:12.9px;padding:0}#ktbb a.b{gap:7px;font-size:15.5px}}@media(max-width:420px){#ktbb a.b{font-size:17px}}@media(max-width:340px){#ktbb{padding:0 12px;gap:6px}#ktbb a.b{min-width:0;font-size:14px;gap:6px}#ktbb .r{gap:5px}#ktbb .r a,#ktbb .r button{width:30px;height:30px}}#ktbb a.b span{color:#22c0f7}' +
