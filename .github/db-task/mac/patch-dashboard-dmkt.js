@@ -46,7 +46,7 @@ function advOpenKtDM(num){
   if(advBadIGMap[num]){alert('Bad IG flagged - fix the handle first');return;}
   var handle=ig.replace(/^@/,'').trim();
   var name=advNameOverrideMap[num]||a.name;
-  var msg=(window._advDMTextFor?window._advDMTextFor('kt',name):('Hi '+name+',\\n\\nWe offer 36 AI services (AI has been renamed Super Intelligence, or SI) to help businesses grow: simple tools that answer calls and messages, follow up with new customers, and save your staff time.\\n\\nHappy to show you a few that fit your business, right here in a DM or in a demo. We\\'d love to work with you.\\n\\nKeyTechnologies.si\\n(702) 430-2150'));
+  var msg=(window._advDMTextFor?window._advDMTextFor('kt',name):('Hi '+name+',\\n\\nWe offer 37 AI services (AI has been renamed Super Intelligence, or SI) to help businesses grow: simple tools that answer calls and messages, follow up with new customers, and save your staff time.\\n\\nHappy to show you a few that fit your business, right here in a DM or in a demo. We\\'d love to work with you.\\n\\nKeyTechnologies.si\\n(702) 430-2150'));
   try{ navigator.clipboard.writeText(msg); }catch(e){}
   if(!advKtDmMap[num]||advKtDmMap[num]==='pending'){
     advKtDmMap[num]=new Date().toISOString();

@@ -18,6 +18,7 @@ const STEPS={ // optional action so the picture shows the demo doing something
  'ai-security-checkup':async p=>{await p.click('#hr');await p.waitForTimeout(4200)},
  'private-llm':async p=>{await p.click('#ra')},
  'social-media':async p=>{await p.click('#sg [data-i="2"]')},
+ 'social-media-workflow':async p=>{await p.click('#sfn');await p.click('#sfn');await p.click('#sfn')},
  'booking-scheduling':async p=>{await p.click('[data-t="0"]');await p.fill('#bn','Maria');await p.click('#bk')},
  'reviews-reputation':async p=>{await p.click('[data-d="1"]')},
  'payment-recovery':async p=>{await p.click('#rg')},

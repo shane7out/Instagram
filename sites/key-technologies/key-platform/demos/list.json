@@ -153,6 +153,15 @@
   "href": "demos/social-media.html"
  },
  {
+  "slug": "social-media-workflow",
+  "num": "37",
+  "title": "Social Media Workflow",
+  "tag": "A week of posts, planned and written by our tools, with you approving every post before it goes out. They schedule it in your own accounts and draft your replies.",
+  "cat": "Marketing & Content",
+  "thumb": "demos/thumbs/social-media-workflow.jpg",
+  "href": "demos/social-media-workflow.html"
+ },
+ {
   "slug": "reviews-reputation",
   "num": "15",
   "title": "Review & Reputation Management",

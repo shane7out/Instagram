@@ -5,7 +5,7 @@
 Key Technologies works worldwide and can communicate in any language using AI, in writing and by voice. Interactive demos on this site use made-up data, are not connected to any real system and do not send, book or charge anything.
 
 ## Start here
-- [Home: services and website audit](https://keytechnologies.si/): all 36 services, FAQ and contact
+- [Home: services and website audit](https://keytechnologies.si/): all 37 services, FAQ and contact
 - [Contact](https://keytechnologies.si/contact.html): call or text (702) 430-2150, or send us a note
 - [For doctors, dentists and attorneys](https://keytechnologies.si/professionals.html): AI/SI tools for practices
 - [Interactive demos](https://keytechnologies.si/key-platform/): a demo for each service
@@ -35,6 +35,7 @@ Key Technologies works worldwide and can communicate in any language using AI, i
 - [Custom AI systems](https://keytechnologies.si/key-platform/demos/custom-ai-systems.html)
 - [AI-assisted website development](https://keytechnologies.si/key-platform/demos/website-development.html)
 - [Content approval services](https://keytechnologies.si/key-platform/demos/social-media.html)
+- [Social media workflow](https://keytechnologies.si/key-platform/demos/social-media-workflow.html): a weekly plan of posts written by our tools, with you approving every post before it goes out
 - [Text message marketing](https://keytechnologies.si/key-platform/demos/text-marketing.html): texts to customers who opted in, with STOP, HELP, quiet hours and carrier registration built in; made-up data
 - [Installable business apps](https://keytechnologies.si/key-platform/demos/installable-apps.html): your dashboard, rewards or crew tool added to a phone's home screen and opened full screen like an app; made-up data
 - [Live sales call coach](https://keytechnologies.si/key-platform/demos/sales-call-coach.html): word-for-word scripts for each kind of incoming call, plus a coach that follows a call with everyone's consent, spots concerns and scores it with quotes; made-up call

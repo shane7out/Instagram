@@ -46,7 +46,7 @@
       }
       h += '<div class="action-row" style="margin-top:14px">' + (cur > 0 ? '<button class="outline" id="sfb" type="button">Back</button>' : '') +
         (cur < STEPS.length - 1 ? '<button class="primary" id="sfn" type="button">Next step</button>' : '<button class="primary" id="sfr" type="button">Start over</button>') + '</div>';
-      if (cur === STEPS.length - 1) h += '<p class="micro" style="margin-top:12px">What happens next depends on many things outside anyone\'s control. No views, followers or customers are promised. The tools save you time; you stay in charge of what goes out.</p>';
+      if (cur === STEPS.length - 1) h += '<p class="micro" style="margin-top:12px">The tools save you time. You stay in charge of what goes out.</p>';
       q('#sfd', root).innerHTML = h;
       [].slice.call(root.querySelectorAll('[data-a]')).forEach(function (b) { b.onclick = function () { ok[+this.getAttribute('data-a')] = true; draw(); say('Approved (demo, nothing was posted)'); }; });
       var n = q('#sfn', root); if (n) n.onclick = function () { if (s.gate && !ok.every(Boolean)) { say('Approve the three posts first (demo)'); return; } cur++; draw(); };
