@@ -3,7 +3,7 @@
 Hidden from the menu, sitemap and llms.txt until the first person is listed (noindex until then). Run from the repo root, then sync_menus (when going public) and keep_key_technologies_together.py."""
 import re, json, html
 ROOT = 'sites/key-technologies/'
-SHELL = open(ROOT + 'mindset.html', encoding='utf-8').read()
+SHELL = open('docs/key-integration/backup-mindset/mindset.html', encoding='utf-8').read()
 TEL = 'tel:+17024302150'; SMS = 'sms:+17024302150'
 KEY = '<span style="color:#22c0f7">Key</span>&nbsp;Technologies'
 

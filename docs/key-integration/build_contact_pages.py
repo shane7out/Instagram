@@ -4,7 +4,7 @@ Run from the repo root:  python3 docs/key-integration/build_contact_pages.py   (
 Shane 2026-12-07: a Contact page, and a page for doctors and attorneys. No scheduling, no email address shown, call + text + a note form."""
 import re, json, html
 ROOT = 'sites/key-technologies/'
-SHELL = open(ROOT + 'mindset.html', encoding='utf-8').read()
+SHELL = open('docs/key-integration/backup-mindset/mindset.html', encoding='utf-8').read()
 TEL = 'tel:+17024302150'; SMS = 'sms:+17024302150'
 KEY = '<span style="color:#22c0f7">Key</span>&nbsp;Technologies'
 
