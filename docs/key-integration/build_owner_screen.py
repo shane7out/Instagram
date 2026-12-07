@@ -62,10 +62,6 @@ iframe{display:block;width:100%;border:1.5px solid rgba(76,195,241,.35);border-r
     </nav><p class="hint">The ones on lvr-data-a60c1.web.app are a different address, so they may ask for the PIN once more.</p></section>
     <section class="sec"><h2>Email &amp; messages</h2><div id="boxInbox"></div></section>
     <section class="sec"><h2>Visitors</h2><div id="boxStats"></div></section>
-    <details class="taps"><summary>What the key taps do</summary>
-      <div><b>1 tap</b> on the key: Home (on the home page, back to the top)<br><b>3, 4 or 5 taps</b>: this screen (PIN pad, then your options)<br><b>2 taps, or 6 or more</b>: nothing<br>Tap fast: each tap within half a second of the last.</div>
-      
-    </details>
   </div>
 </main>
 <script>
