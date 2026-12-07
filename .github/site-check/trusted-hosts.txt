@@ -14,6 +14,7 @@ www.google-analytics.com                   # Google Analytics (off)
 *.google-analytics.com                     # Google Analytics (off)
 *.analytics.google.com                     # Google Analytics (off)
 formspree.io                               # form handler (not configured yet)
+ipwho.is                                   # visitor city lookup (visitor report; city only, no IP stored; Shane OK 2026-12-07)
 formsubmit.co                              # lead alert copy by email
 www.instagram.com                          # one embedded reel on two demo pages, chosen by Shane
 instagram.com                              # plain links

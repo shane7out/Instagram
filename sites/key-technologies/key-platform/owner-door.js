@@ -1,6 +1,6 @@
 /* Owner shortcuts (Shane, final 2026-12-05). Tap or click the KeyTechnologies.si key at the top left several times quickly:
-     THREE quick taps -> your Inbox (the email-style screen of form messages and sign-ups; it asks for the owner sign-in),
-     FOUR quick taps  -> the web traffic report (who is on the site: key-pageviews.html),
+     THREE quick taps -> the OWNER SCREEN (key-owner.html, 2026-12-07: your Inbox on top and the visitor stats right below, one PIN sign-in),
+     FOUR quick taps  -> the visitor stats alone (key-pageviews.html),
      FIVE quick taps  -> the owner DASHBOARD, the real CRM and database on lvr-data-a60c1.web.app (PIN keypad with Face ID).
      Two taps and six or more do nothing. Each tap has to come within a moment of the one before; a pause starts the count over. After three taps the page waits
      a moment in case a fourth or fifth is coming. One tap still just goes home (or to the top of the home page). Nothing opens without the owner sign-in on those pages:
@@ -11,7 +11,7 @@
   var onHome = /^\/?(index\.html)?$/.test(location.pathname.replace(/^\/+/, ''));   // on the home page the key just jumps to the top; on other pages one tap goes home, but after a short wait so a multi-tap can finish
   // Shane, 2026-12-03: the owner's own browser is never counted; every real owner tap-sequence (2 to 5 taps) renews the "do not count me" flag
   function mark() { try { localStorage.setItem('kt_owner', '1'); } catch (x) {} }
-  var INBOX = 'https://lvr-data-a60c1.web.app/key-inbox.html', STATS = '/key-pageviews.html', MAIL = 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1', DEMO = '/demo.html', CRM = 'https://lvr-data-a60c1.web.app/';   // the real owner dashboard (PIN keypad + Face ID), not the small prospect list kt-crm.html
+  var INBOX = '/key-owner.html', STATS = '/key-pageviews.html', MAIL = 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1', DEMO = '/demo.html', CRM = 'https://lvr-data-a60c1.web.app/';   // the real owner dashboard (PIN keypad + Face ID), not the small prospect list kt-crm.html
   document.addEventListener('click', function (e) {
     var t = e.target, a = t && t.closest && t.closest('header a.logo, a.logo, #ktbb a.b'), mb = menuBtn(), bar = null;
     // Shane, 2026-12-05: where the menu button is showing, a tap ANYWHERE on the top bar (the key, the name, or the empty blue space) opens the menu; a tap on the home or menu buttons themselves does their own job

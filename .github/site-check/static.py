@@ -132,7 +132,7 @@ for _base in ['.',os.path.join(_REPO,'.github/db-task')]:
 # DM wording and the phone number must match the service count / site-config (Shane 2026-12-07)
 try:
     import subprocess as _sp
-    for _s in ('docs/key-integration/build_dm_messages.py','docs/key-integration/apply_site_config.py'):
+    for _s in ('docs/key-integration/build_dm_messages.py','docs/key-integration/apply_site_config.py','docs/key-integration/build_owner_screen.py'):
         _r=_sp.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..',_s),'--check'],capture_output=True,text=True)
         if _r.returncode!=0: issues.append((_s,'service count: '+(_r.stdout.strip().splitlines() or ['out of date'])[-1][:120]))
 except Exception as _e: pass

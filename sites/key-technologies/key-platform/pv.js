@@ -1,11 +1,13 @@
-/* Key Technologies visitor counter: first-party database, plus one outside lookup for the rough place.
+/* Key Technologies visitor counter: first-party database, plus one outside lookup (ipwho.is) for the rough city.
    Records, in this site's own database (no ad network):
      - one record per page view: which page, when, the page that linked here (address only, no query), screen width,
        browser language, time zone, device type (phone/tablet/desktop), the in-app browser if there is one (Instagram,
        Facebook, TikTok), a campaign tag if the link had one (utm_*), a random tab id that is forgotten when the tab
        closes, and a random visitor id kept on this device so a returning visitor is recognised;
-     - NO place lookup any more (2026-12-03, Shane's decision): no IP address, city, map spot or internet provider is sent to an
-       outside service or recorded. The counter uses no outside service at all;
+     - the rough place (2026-12-07, Shane: "I want the city dots back"): one lookup to ipwho.is, which sees the visitor's IP address
+       to answer. We record ONLY the city, region, country and a map spot rounded to about a mile. The IP address itself and the
+       internet provider are NOT stored. The result is kept on the device for 12 hours; nothing is looked up for the owner's
+       browsers or for visitors with Do Not Track / Global Privacy Control;
      - how long the page was actually in view and how far down it was scrolled;
      - which main buttons and links were pressed (name only), which form was sent (the form's name only, never
        what was typed), and which addresses led to the "page not found" page;
@@ -90,9 +92,33 @@
     } catch (e) {}
   })();
 
-  // ---------- no place lookup (Shane, 2026-12-03: "never use my IP") ----------
-  // This counter no longer sends anyone's IP address to an outside service and records no IP, city, map spot or internet provider.
-  // Older records made before this date may still hold them; the owner report only shows what exists.
+  // ---------- the rough place (one outside lookup, kept on the device for 12 hours; no IP address and no provider are stored) ----------
+  function lookup(cb) {
+    var G = null; try { G = JSON.parse(localStorage.getItem('kt_geo2') || 'null'); } catch (e) {}
+    if (G && G.cc && Date.now() - (G.t || 0) < 12 * 3600 * 1000) return cb(G);
+    var done = false;
+    function fin(g) { if (done) return; done = true; if (g) { g.t = Date.now(); try { localStorage.setItem('kt_geo2', JSON.stringify(g)); } catch (e) {} } cb(g || null); }
+    function num(x) { x = Number(x); return isFinite(x) ? Math.round(x * 100) / 100 : null; }
+    try {
+      fetch('https://ipwho.is/?fields=success,city,region,country_code,latitude,longitude').then(function (r) { return r.json(); }).then(function (j) {
+        fin(j && j.success !== false && j.country_code ? { city: j.city, reg: j.region, cc: j.country_code, lat: num(j.latitude), lon: num(j.longitude) } : null);
+      }).catch(function () { fin(null); });
+    } catch (e) { fin(null); }
+    setTimeout(function () { fin(null); }, 6000);
+  }
+  lookup(function (g) {
+    if (!g) return;
+    var e = { t: Date.now(), k: 'g', p: page, v: vid };
+    if (sid) e.s = sid;
+    if (pid) e.pid = pid;
+    if (inapp) e.app = inapp;
+    if (g.city) e.city = clean(g.city, 80);
+    if (g.reg) e.reg = clean(g.reg, 80);
+    if (/^[A-Za-z]{2}$/.test(g.cc || '')) e.cc = String(g.cc).toUpperCase();
+    if (typeof g.lat === 'number' && g.lat >= -90 && g.lat <= 90) e.lat = g.lat;
+    if (typeof g.lon === 'number' && g.lon >= -180 && g.lon <= 180) e.lon = g.lon;
+    setTimeout(function () { if (newRules) post('/events', e, true); }, 1500);
+  });
 
   // ---------- events (names only) ----------
   var sent = 0;
