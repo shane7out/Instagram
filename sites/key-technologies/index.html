@@ -812,6 +812,28 @@
     <p class="built-note reveal" style="margin:20px 0 0;color:var(--ink-dim);font-weight:700;text-align:center">These are just some of the projects we have built from scratch.</p>
   </section>
 
+  <!-- ============ EDUCATION (2026-12-07, Shane: let people know about the education and the certificate) ============ -->
+  <section class="wrap kt-edu" id="education">
+    <div class="section-head reveal">
+      <span class="eyebrow">Education</span>
+      <h2>Learn AI/SI tools. Earn a certificate.</h2>
+      <p>All online, no classrooms. Short video lessons, about 15 minutes a day, that show you how to use AI/SI tools. These are tools, and you get better at them with practice.</p>
+    </div>
+    <div class="kt-edu-cert reveal" id="homeCert" aria-label="Example certificate"></div>
+    <p class="kt-edu-cap reveal">This is an example with a made-up name. Real certificates are issued after you finish a class and pass its test.</p>
+    <ul class="kt-edu-steps reveal">
+      <li><b>1</b><span><strong>Learn</strong>Short video lessons, at your pace.</span></li>
+      <li><b>2</b><span><strong>Take the test</strong>You can try again.</span></li>
+      <li><b>3</b><span><strong>Get your certificate</strong>Your name, the course, the date and a code anyone can check.</span></li>
+      <li><b>+</b><span><strong>Level up</strong>Every class you pass is a level. Each is harder than the one before, and there is always another.</span></li>
+    </ul>
+    <p class="kt-edu-fine reveal">A certificate of completion from Key&nbsp;Technologies. It is not a degree, not a government license and not accredited by a school or board.</p>
+    <p class="reveal" style="margin:22px 0 0;text-align:center"><a class="btn btn-primary" href="education.html">See the classes</a></p>
+  </section>
+  <style>.kt-edu-cert{max-width:600px;margin:26px auto 0}.kt-edu-cap{max-width:600px;margin:12px auto 0;text-align:center;color:var(--ink-dim);font-size:15px;line-height:1.5}.kt-edu-steps{list-style:none;margin:30px auto 0;padding:0;max-width:640px;display:grid;gap:14px}.kt-edu-steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 16px;border:1px solid rgba(34,192,247,.28);border-radius:12px;background:rgba(255,255,255,.03)}.kt-edu-steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(34,192,247,.14);color:#22c0f7;font:800 20px/1 Georgia,serif}.kt-edu-steps strong{display:block;margin-bottom:2px}.kt-edu-steps span{line-height:1.45;color:var(--ink-dim)}.kt-edu-steps strong{color:var(--ink,#fff)}.kt-edu-fine{max-width:640px;margin:18px auto 0;text-align:center;color:var(--ink-dim);font-size:14px;line-height:1.5}</style>
+  <script src="key-platform/qrcode.js"></script><script src="key-platform/kt-cert.js"></script>
+  <script>(function(){function go(){var e=document.getElementById("homeCert");if(!e||!window.KTCert)return;KTCert.render(e,{name:"Bob Smith",course:"AI/SI Tools Basics",date:new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),code:"KT-SAMP-0001",level:1,sample:true})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script>
+
   <!-- ============ WATCH (2026-12-04, Shane: show the video on the front page, but not as if it is the only thing we do) ============ -->
   <section class="wrap" id="watch">
     <div class="section-head reveal">
