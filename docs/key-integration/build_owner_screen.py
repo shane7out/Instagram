@@ -9,7 +9,7 @@ R = pathlib.Path(__file__).resolve().parents[2]
 SITE = R / 'sites/key-technologies'
 pv = (SITE / 'key-pageviews.html').read_text()
 auth = pv[pv.index('<!--OWNER-AUTH-START-->'):pv.index('<!--OWNER-AUTH-END-->') + len('<!--OWNER-AUTH-END-->')]
-csp = re.search(r'<meta http-equiv="Content-Security-Policy"[^>]*>', pv).group(0)
+csp = re.search(r'<meta http-equiv="Content-Security-Policy"[^>]*>', pv).group(0).replace(' https://nominatim.openstreetmap.org', '')   # the map lookup host is only for the stats page itself
 head_common = '<meta charset="utf-8"><!--KTSEC1-->' + csp + '\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n'
 inbox_src = (R / '.github/db-task/mac/key-inbox.html').read_text()
 if 'Content-Security-Policy' not in inbox_src:
