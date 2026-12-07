@@ -756,6 +756,8 @@ Added so far under this rule: Significant Other Kitchen & Cocktails (@significan
 Also added: Rebellion Market | Sandwich Shop + Deli (@rebellionmarketlv, Anthem, Henderson), num 60063, 2026-11-09 (verified: record, status "pending", attempts; script in commit ff7d440; 2,192 live records scanned, no duplicate found).
 Also added: Penny's Waikiki Malasadas (@pennyswaikikimalasadas, 8525 Blue Diamond Rd, Las Vegas; shared account with the Honolulu shop), num 60064, 2026-11-11 (verified: record, status "pending", attempts; script in commit f882a01; 2,170 live records scanned, no duplicate found).
 
+Also added 2026-12-07 (found by a sweep of Shane's uploaded screenshots; they had been missed since 2026-12-02): Hawthorne Craft Bar & Kitchen (@hawthornecbk, num 60081), Wing It | Las Vegas (@wingit702, num 60082), Cottonwood Station Eatery (@cottonwoodstation, num 60083) - verified: record, status "pending", attempts; 2,204 live records scanned, no duplicates. NOT added: Chef Chubby (@chefchubby, 89.5K followers, a food creator, not a restaurant): asked Shane whether it belongs in the influencer list.
+
 ---
 
 ## 11. Status as of 2026-10-08 (3-hour check-in routine running since 2026-10-07)
