@@ -50,3 +50,88 @@ The spec text received so far ends after section 3 ("Required initial deliverabl
 8. **Employee operations and reporting.** Complexity: medium.
 
 Nothing in stages 2 to 8 starts without a separate approval.
+
+---
+# Update: spec sections 4 to 10 received (read-only)
+
+The spec now covers architecture, Command Center, communications, AI voice inbound and outbound, the agent registry and the Intelligence Suite. Sections 11 and later (if any) have not been received.
+
+## A. Phone number audit (the spec asks for exact locations before any edit)
+(702) 430-2150 is already on the public site. I added it on 2026-12-07 before the spec arrived, so this is the exact map, for your review:
+- **92 pages:** footer line "Call or text (702) 430-2150" (a tel: link), typed into each page.
+- **Home page:** contact strip with Call and Text us buttons; home schema telephone.
+- **contact.html and professionals.html:** Call and Text buttons, page text, schema telephone, form error message.
+- **company.html:** line and schema telephone. **llms.txt:** contact line.
+- **Pictures:** the seven video covers (bottom strip), the link-preview picture og-image-9.jpg, five share cards (video/cards/*-kt.jpg, not on a page yet).
+- **DM messages:** the first hello and follow-up (outreach.html live; kt-outreach, kt-crm and the dashboard Ads patch wait for Mac deploys).
+- **Documents:** GOOGLE_BUSINESS_PROFILE.md.
+- **What the site does NOT say:** nothing on the site says calls forward to a personal cell or that an AI answers. The earlier chat advice about forwarding was general and is not on any page.
+- **Gap against the spec:** the number is hard-coded in all of the above. The spec wants it in one central configuration. Proposed: one small config file read by the page generator, so a change is made once. Pictures need a re-render.
+- **TextNow:** per the spec the number lives in the TextNow app. The repo has no TextNow code. Calls and texts through the app work for people; software cannot answer them.
+
+## B. Sections 4 and 5: architecture and Command Center
+| Requirement | Status | Notes |
+|---|---|---|
+| One authoritative data source (reuse CRM and master database) | Partial | Firebase Realtime Database is the single store today (leads, kt_crm, key_*, lvr_*). No tenant id. |
+| Tenant-aware records, server-side authorization | Missing | Authorization today is database rules, owner-only write. No server code exists. |
+| Shared identity and roles (owner, manager, employee, sales rep, platform admin) | Partial | Owner (email and PIN), Key Rewards members, restaurant portal and a co-editor in the dashboard. No manager, employee or sales-rep roles in the repo. |
+| Modular services by subscription | Missing | Services are pages and demos, not entitlements. |
+| Provider adapters (telephony, SMS, email, payments, e-sign, calendars, POS, payroll) | Missing | Only Formspree and Firebase are wired. EMAIL_PLAN.md is a plan. Stripe is not connected. |
+| Signed webhooks, retries, dead-letter, alerts | Missing | No server-side code to host them. |
+| Backups and restore procedure | Partial | Deploy scripts keep backups and undo scripts exist for rules. No tested restore for the database. |
+| Command Center | Partial | The LVR dashboard header and stat chips, key-pageviews, key-inbox. Not unified. The dashboard itself is on the Mac only. |
+| Live Activity Center, Daily Briefing | Missing | Possible later from database events once tenants and events exist. |
+| Demo numbers marked as demo | Working habit | Existing demos label made-up data. Keep. |
+
+## C. Section 6: Shared Communications Engine
+- **Working:** website messages and sign-ups (key-inbox), Instagram DM sending with a timeline of sent messages per business (DM room, kt-crm), opt-out handling is manual.
+- **Missing:** voice, SMS, email send and receive, internal messages, a single conversation timeline, delivery status, do-not-contact list, quiet hours.
+- **Reuse:** lead-send.js, key-inbox, the DM room's history per lead, the draft-then-approve pattern.
+
+## D. Section 7: AI receptionist (inbound)
+- **Exists:** a browser demo (key-platform/voice) with four sample businesses and scripted answers. No calls, no recording, no telephony.
+- **Blocking facts:** a TextNow number has no supported API or SIP, so the "two rings then KEY AI" flow cannot be built on it. It needs the public number (or a number that the business forwards to after no answer) to live at a telephony provider with an API. Whether TextNow numbers can be moved to such a provider must be checked with TextNow. Do not tell anyone it is active until tested.
+- **Needed before any build:** provider choice, tenant routing by dialed number, recording notice and retention rules (attorney review), no card data in transcripts, a fallback when the AI or provider is down.
+
+## E. Section 8: outbound AI sales
+- **Exists:** the DM room (human-sent Instagram messages with a daily goal and pacing), the prospect CRM, a sales call coach demo with scripted objection handling, a sales rep screen and a partner interest form.
+- **Missing:** lead assignment with the 5-lead cap and concurrency safety, calling, do-not-call screening, permitted hours, AI disclosure, proposals and e-signature, payments.
+- **Rule from the spec that matches yours:** no bulk outreach just because records exist. Today's DM room already sends one at a time, by you.
+
+## F. Sections 9 and 10: agent registry and Intelligence Suite
+| Module | Status | Reuse |
+|---|---|---|
+| 9 Agent registry, 50-agent demo | Missing (demo pages exist: AI agents, private LLM) | Demo pages as visuals, clearly marked sample |
+| 1 Orchestration | Missing | |
+| 2 Knowledge Brain | Prototype (private LLM demo answers from a document) | |
+| 3 Receptionist intelligence | Prototype (voice demo) | |
+| 4 Sales intelligence | Prototype (sales call coach) | |
+| 5 Conversation memory | Missing | CRM notes and history per lead |
+| 6 Analytics | Partial (page views, DM counts) | |
+| 7 Training center | Missing | |
+| 8 Objection library | Prototype (coach demo scripts) | |
+| 9 Lead scoring | Missing (CRM has manual flags) | |
+| 10 Call quality evaluator | Missing | |
+| 11 Human takeover center | Missing | |
+| 12 Onboarding automation | Missing | |
+| 13 Campaign simulator | Prototype (coach demo) | |
+| 14 Permission center | Missing | |
+| 15 Multi-business management | Missing | |
+
+## G. Updated decisions for Shane (adds to section 1 above)
+7. Which phone provider will carry the real AI calls, and do you want to move your number there or use a new one for the AI line?
+8. Where should server code run (Firebase paid plan or a Cloudflare Worker)? Both are new costs and a new outside service that you must approve.
+9. Does the pilot include doctors or attorneys (health and legal rules) or restaurants and general businesses?
+10. Should the number be centralized now (small, safe change) or only when the platform work starts?
+
+## H. Revised staged roadmap (no stage starts without your approval)
+0. Decisions 1 to 10 and any remaining spec sections. No code.
+1. Read-only look at the live dashboard (Mac command that prints its structure) and the open list bug.
+2. Central configuration (phone number and brand constants), a small safe change that touches the generator and pages only.
+3. Tenant and role design, written and tested in the rules emulator only.
+4. Unified inbox over key-inbox, DM history and notes.
+5. Email (EMAIL_PLAN.md), then provider-based voice and texting.
+6. Draft-only agents with human approval and the human takeover queue.
+7. Permissions center, knowledge versions, training and simulator (reusing the coach demo).
+8. Billing and onboarding automation (Stripe, legal review for commissions).
+9. Outbound AI sales only after compliance controls and attorney review.
