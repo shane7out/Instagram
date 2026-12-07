@@ -94,7 +94,7 @@ const JS = `
       subject:function(n){return 'Re: Sponsorship spot on @lasvegas_restaurants'}}
    },
    kt:{
-    first:{dm:function(n){return 'Hi '+n+'!\\n\\nThis is Shane with Key Technologies, here in Las Vegas.\\n\\nWe use AI/SI tools to help local businesses:\\n• An AI receptionist that answers calls and texts\\n• Websites and custom tools\\n• Rewards, and more\\n\\nWe would love to work with you, and we are happy to share ideas whenever it suits you.\\n\\nJust reply here!\\n\\nShane at keytechnologies.si'},
+    first:{dm:function(n){return 'Hi '+n+'!\\n\\nThis is Shane with Key Technologies, here in Las Vegas.\\n\\nWe use AI/SI tools to help local businesses:\\n• An AI receptionist that answers calls and texts\\n• Websites and custom tools\\n• Rewards, and more\\n\\nWe would love to work with you, and we are happy to share ideas whenever it suits you.\\n\\nJust reply here!\\n\\nShane Christensen\\nKeyTechnologies.si'},
       body:function(n){return 'Hello '+n+' team,\\n\\n'+
       'We hope your week is going well!\\n\\n'+
       'We help local Las Vegas businesses save time with AI/SI, and we thought '+n+' might enjoy a couple of ideas. Things like:\\n'+
