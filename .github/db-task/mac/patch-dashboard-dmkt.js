@@ -46,7 +46,7 @@ function advOpenKtDM(num){
   if(advBadIGMap[num]){alert('Bad IG flagged - fix the handle first');return;}
   var handle=ig.replace(/^@/,'').trim();
   var name=advNameOverrideMap[num]||a.name;
-  var msg=(window._advDMTextFor?window._advDMTextFor('kt',name):('Hello '+name+',\\n\\nKey Technologies is a Las Vegas business that uses AI/SI tools to help practices and businesses stay responsive and secure. For example:\\n• Answering calls and messages after hours\\n• Websites and online forms that are safe and easy to use\\n• Custom tools shaped around how your practice works\\n\\nWe would love to help you out. If it would be helpful, we are glad to share a few ideas. There is no obligation, and a quick reply here is all it takes.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si'));
+  var msg=(window._advDMTextFor?window._advDMTextFor('kt',name):('Hello '+name+',\\n\\nKey Technologies is a Las Vegas business that uses AI/SI tools to help practices grow and become more profitable. We start with how you earn, then build tools around it:\\n• Answering every call and message, even after hours\\n• Faster follow-up with new inquiries\\n• A secure website and forms that help bring in new business\\n• Custom tools that help your team save time\\n\\nWe would love to help you out. If it would be helpful, we are glad to share a few ideas. There is no obligation, and a quick reply here is all it takes.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si'));
   try{ navigator.clipboard.writeText(msg); }catch(e){}
   if(!advKtDmMap[num]||advKtDmMap[num]==='pending'){
     advKtDmMap[num]=new Date().toISOString();
