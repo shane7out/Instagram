@@ -148,7 +148,7 @@
       <span class="logo-word"><span style="color:#22c0f7">Key</span>Technologies<span>.si</span></span>
     </a>
     <a class="btn btn-ghost home-link" href="index.html" aria-label="Home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span class="hl-text">Home</span></a>
-    <a class="btn btn-ghost" href="rewards.html" id="navJoin">Join free</a>
+    <a class="btn btn-ghost" href="rewards.html" id="navJoin">Join</a>
   </div>
 </header>
 
@@ -166,7 +166,7 @@
   <section class="how">
     <h2>How it works</h2>
     <ol>
-      <li><b>Join free.</b> It takes a minute and you get your own account link.</li>
+      <li><b>Join.</b> It takes a minute and you get your own account link.</li>
       <li><b>Earn rewards</b> by sending in your receipt from a participating restaurant.</li>
       <li><b>Tap Redeem</b> on any item above. Your rewards come out of your balance and you get a code.</li>
       <li><b>Show the code</b> to your server. That is it.</li>
@@ -502,7 +502,7 @@
           '<div class="cost"><b>' + esc(it.pointCost) + '</b><small>rewards</small></div>' +
           '<p class="desc">' + esc(it.description) + '</p>' +
           '<div style="grid-column:1 / -1"' + (it.real ? ' id="liveTally"' : '') + '>' + (it.real ? '<div class="tally unset">Checking availability…</div>' : sampleTally(di++)) + '</div>' +
-          '<div class="act"><a class="btn btn-primary" href="rewards.html">Join free to redeem</a></div></article>';
+          '<div class="act"><a class="btn btn-primary" href="rewards.html">Join to redeem</a></div></article>';
       });
     });
     $("menu").innerHTML = html + creditsHtml();
@@ -536,7 +536,7 @@
           '<div style="grid-column:1 / -1">' + (it._id ? tallyHtml(Number(it.maxRedemptions) || 0, (Number(it.maxRedemptions) || 0) - (it._used || 0), it.expiresAt) : "") + '</div>' +
           '<div class="act">' + (hasAccount
               ? '<a class="btn btn-primary" href="my-account.html">Redeem in my account</a>'
-              : '<a class="btn btn-primary" href="rewards.html">Join free to redeem</a>') + '</div>' +
+              : '<a class="btn btn-primary" href="rewards.html">Join to redeem</a>') + '</div>' +
         '</article>';
       });
     });
