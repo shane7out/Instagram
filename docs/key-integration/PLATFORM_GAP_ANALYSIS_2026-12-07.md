@@ -135,3 +135,59 @@ The spec now covers architecture, Command Center, communications, AI voice inbou
 7. Permissions center, knowledge versions, training and simulator (reusing the coach demo).
 8. Billing and onboarding automation (Stripe, legal review for commissions).
 9. Outbound AI sales only after compliance controls and attorney review.
+
+---
+
+## Update: spec sections 11 to 16 (read-only audit, nothing changed)
+
+### I. KEY Workforce (section 11)
+| Area | Status today | Note |
+|---|---|---|
+| Hiring application with resume photo | Live (hiring.html, private lead list) | No job, pay or equal-opportunity claims (attorney first) |
+| Staff, time, teams, to-do tabs | Exist only on the LVR dashboard (Mac only, not in repo) | Needs a read-only look first (stage 1) |
+| Scheduling, time clock, shift exchange, overtime, PTO, onboarding documents, performance | Missing | |
+| Payroll prep | Missing | Prepare hours only; a payroll provider runs real payroll |
+Risks to settle before building: wage and hour law (overtime, breaks, minors), GPS and photo clock-in privacy and consent, storing IDs and tax forms (use a provider, not our database), and who may see pay data. Attorney review first.
+
+### J. CRM and Customer 360 (section 12)
+| Area | Status today |
+|---|---|
+| Lead list, notes, follow-up flags | Live: kt-crm, key-inbox, DM room |
+| One timeline per customer (calls, texts, email, DMs, proposals, invoices) | Missing |
+| Deals, tasks, segments, duplicate merge | Missing |
+Plan: extend the existing CRM, add a "customer" id that links today's records, no migration until you approve the written plan and a backup.
+
+### K. Sales, proposals, partner portal (section 13)
+| Area | Status today |
+|---|---|
+| Sales rep screen and demo | Prototype (sample data) |
+| Proposals, e-sign, partner portal, referral tracking | Missing |
+| Commissions | NOT finalized (wording exists on a few Mac pages only; none public) |
+Rule: no commission rate, price or promise is shown or coded until you and an attorney set it. Build tracking only (who referred whom), not payouts.
+
+### L. Billing, subscriptions, KEY Credits (section 14)
+| Area | Status today |
+|---|---|
+| Shop and checkout | Built without payments (reserve only) |
+| Credits | Private plan (CREDITS_PLAN_PRIVATE.md) and a private sample page (credits-demo.html, noindex) |
+| Planning tiers in the spec ($99, $199, $399, plus an inbound-line idea) | Private planning only. They must stay off the public site (standing rule). PRICING_BREAKDOWN_PRIVATE.md shows costs; the texting cost is the margin risk |
+| Metering, webhooks, idempotency, balance ledger | Missing; must run on a server, never in the browser |
+Needs your OK: Stripe (new outside host), a server place to run code (decision 8). Never raw card data on our pages.
+
+### M. Automation Studio (section 15)
+Missing. Reusable idea already built: the draft, approve, publish flow (review.html and content/*.json). Start with a small set of approved recipes (new lead, missed call, review request) that only create drafts for a person to approve.
+
+### N. Service catalog (section 16): honest status of the 36 listed services
+- Live and usable now: Website Audit report card, content and news approval flow, Key Rewards trial game, hiring form, contact and professionals forms, education preview (demo only).
+- Prototype (a working demo with made-up data): the other service demos, the rewards demo, sales rep demo, credits demo.
+- Planned (nothing built): AI receptionist for real calls, texting and email at scale, workforce tools, Customer 360, billing, automation studio, partner portal.
+- Unavailable until you decide: anything needing a phone provider, payment processor, or regulated-field review.
+Wording rule: a service is called "live" only if a customer can really use it today. Demos are labeled "demo" and sample numbers stay labeled "example".
+
+### O. New decisions for Shane (adds to 1 to 10)
+11. Workforce first or later? It carries the most legal risk (wages, privacy).
+12. Commissions: wait for the attorney before any partner portal?
+13. Planning prices stay private notes only. OK?
+
+### P. Roadmap change
+Stages 0 to 9 above stay. Workforce goes after stage 7, partner portal after stage 8, Automation Studio with stage 6. Still no stage starts without your approval.
