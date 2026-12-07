@@ -191,3 +191,38 @@ Wording rule: a service is called "live" only if a customer can really use it to
 
 ### P. Roadmap change
 Stages 0 to 9 above stay. Workforce goes after stage 7, partner portal after stage 8, Automation Studio with stage 6. Still no stage starts without your approval.
+
+---
+
+## Update: spec sections 17 to 21 (read-only audit, nothing changed)
+
+### Q. Security, privacy, governance (section 17): what exists today
+| Requirement | Status today |
+|---|---|
+| Tenant isolation enforced server-side | Missing. Today there is one owner (Firebase rules, owner-only write). No tenants yet |
+| Roles, least privilege | Partial: owner vs visitor in database rules. No staff or manager roles |
+| Secure sign-in, sessions | Partial: owner PIN pad (ownerAuth). MFA not present |
+| Secrets server-side only | Followed: no keys in the repo. No server place to hold them yet (decision 8) |
+| Audit logs | Missing (only per-feature records) |
+| Rate limiting, abuse prevention | Partial: form validation and Formspree/Firebase limits. No own limits |
+| Input validation, output encoding | Followed on the site (textContent only for content, shared lead validator) |
+| Secure uploads, malware scan | Partial: resume photo is shrunk in the browser and kept in the private list. No scanner |
+| Backups, restore, retention, deletion | Missing as a written policy and test |
+| Privacy-aware logging | Followed so far (no secrets in logs); needs a written rule |
+| Vendor review, incident response | Missing; write once providers are chosen |
+AI governance: explicit agent permissions, no self-granted permissions, test before publish, prompt-change audit, confidence thresholds and human takeover are all Missing. They are designed in the agent registry (section F). The existing rules already match two items: no invented facts, no promised results.
+
+### R. Development workflow (section 18)
+Already how this repository works: separate branch, small commits, site checks before shipping, no secrets, Mac-gated deploys. Gaps to add: automated tests for new server code (none yet), written migration and rollback notes per task, and a standard "after each task" report (files, tests, config variable names, rollback, deployed: no). I will use that report format from now on for platform work.
+
+### S. Roadmap (section 19) compared with ours
+Their stage order matches ours except: Workforce is their stage 6 (we put it later because of wage and privacy law, decision 11), and Billing is stage 7 (ours 8). Stage 1 (foundation) must add: audit log, roles, central config, backup and restore test, provider adapter pattern. Nothing starts without approval.
+
+### T. Open decisions (section 20): status
+1 database and hosting: Firebase Realtime Database today; server hosting open. 2 auth/tenant: owner only today. 3 production-ready: see section N. 4 phone provider: open, TextNow unverified (no API found). 5 to 10 providers (SMS, email, POS, payment, e-sign, payroll): all open. 11 to 13 pricing, $30 line, commissions: private notes only. 14 recording retention: open, attorney. 15 pilot businesses: open. 16 optional modules: later.
+
+### U. Acceptance standard (section 21)
+Adopted as the definition of done: role and tenant access, real data flow, failure paths, audit trail, phone and desktop, tests, no change to the existing CRM or site, no deploy without approval. A demo screen is never called "done" or "live".
+
+### V. Taxes (Shane, 2026-12-07)
+Shane confirmed a licensed tax professional will be involved. Page plan: education on how people can find savings and what to ask a professional, plus a request to talk with the licensed professional. Needs before build: the professional's name, license type and state shown on the page, and their approval of every word; no promised savings, no tax advice from AI, no pricing, no unsecured upload of tax documents or IDs.
