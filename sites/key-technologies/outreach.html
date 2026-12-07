@@ -515,7 +515,7 @@ var DEF_LVR={
 };
 var DEF=MODE==='lvr'?DEF_LVR:DEF_KT;
 var MSGN={open:'First hello',follow:'Check in',ask:'Answer'};
-var ST={new:['Not messaged yet','#aab9ca'],sent:['Waiting for a reply','#9fd6f2'],replied:['They replied','#5fd38d'],call:['Call booked','#4fc3f0'],won:['Client','#5fd38d'],no:['Not interested','#ff8a7a'],cold:['No answer','#8a97a8']};
+var ST={new:['Not messaged yet','#aab9ca'],sent:['Waiting for a reply','#9fd6f2'],replied:['They replied','#5fd38d'],call:['Interested','#4fc3f0'],won:['Client','#5fd38d'],no:['Not interested','#ff8a7a'],cold:['No answer','#8a97a8']};
 var D=load(),canSave=true,tab='today',filter='all',q='',lastFocus=null;
 function blank(){return {v:1,goal:60,pace:20,msgs:{},nextId:1,lastBackup:0,leads:[],removed:[]}}
 function load(){try{var o=JSON.parse(localStorage.getItem(LS)||'null');if(o&&Array.isArray(o.leads)){var b=blank();for(var k in o)b[k]=o[k];if(b.msgsV!==8){b.msgs={};b.msgsV=8}if(!Array.isArray(b.removed))b.removed=[];if(!b.goalSet&&(!b.goal||b.goal===25))b.goal=60;b.leads.forEach(function(l){if(!l.key)l.key='m'+l.id+'x'+(+l.t||0).toString(36)});Object.keys(b.msgs||{}).forEach(function(k){if(typeof b.msgs[k]==='string'&&b.msgs[k].length>MAXMSG)delete b.msgs[k]});return b}}catch(e){}return blank()}
@@ -676,7 +676,7 @@ var ICON={
 };
 function nav(){
  var L=lists(),dot=L.reply.length+L.due.length,nv=$('nav');nv.textContent='';
- [['today','Today'],['add','Add'],['all','Everyone'],['more','More']].forEach(function(x){
+ [['today','Today'],['add','Add'],['all','Everyone'],['more','Tally']].forEach(function(x){
   var b=h('button',{type:'button','aria-current':tab===x[0]?'page':false,onclick:function(){tab=x[0];q='';render();window.scrollTo(0,0)}});
   var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=ICON[x[0]];
   b.appendChild(s);b.appendChild(document.createTextNode(x[1]));
@@ -693,7 +693,7 @@ function modeUI(){
 }
 function render(){
  var v=$('view');v.textContent='';nav();modeUI();
- $('h1').textContent={today:'Today',add:'Add businesses',all:'Everyone',more:'Numbers and settings'}[tab];
+ $('h1').textContent={today:'Today',add:'Add businesses',all:'Everyone',more:'Tally and settings'}[tab];
  ({today:vToday,add:vAdd,all:vAll,more:vMore})[tab](v);
 
  if(!isOwner()&&syncState!=='off')setSync('off');else setSync(syncState);
@@ -850,18 +850,31 @@ function vAll(v){
  s.addEventListener('input',paint);paint();
 }
 /* ---------- More ---------- */
+/* TALLY01: counts for the More tab. Replies and stages are what the owner marks; nothing is guessed. */
+function tally(){
+ var T={tot:D.leads.length,messaged:0,first:0,follow:0,today:0,week:0,replied:0,interested:0,clients:0,afterFollow:0,no:0,cold:0,byType:{}},d0=new Date();d0.setHours(0,0,0,0);var t0=d0.getTime(),w0=Date.now()-7*DAY;
+ D.leads.forEach(function(l){var sent=l.ev.filter(function(e){return e.k==='sent'}),ty=(l.type||'').trim()||'Not set';
+  if(sent.length)T.messaged++;
+  sent.forEach(function(e){if(e.m==='follow')T.follow++;else if(e.m==='ask'){}else T.first++;if(e.t>=t0)T.today++;if(e.t>=w0)T.week++});
+  var rep=l.ev.filter(function(e){return e.k==='stage'&&(e.s==='replied'||e.s==='call'||e.s==='won')}),isRep=rep.length>0,isInt=l.ev.some(function(e){return e.k==='stage'&&(e.s==='call'||e.s==='won')});
+  if(isRep){T.replied++;var rt=Math.min.apply(null,rep.map(function(e){return e.t||0}));if(sent.some(function(e){return e.m==='follow'&&e.t<=rt}))T.afterFollow++}
+  if(isInt)T.interested++;if(l.stage==='won')T.clients++;if(l.stage==='no')T.no++;if(l.stage==='cold')T.cold++;
+  var o=T.byType[ty]||(T.byType[ty]={m:0,r:0,i:0});if(sent.length)o.m++;if(isRep)o.r++;if(isInt)o.i++});
+ return T}
 function vMore(v){
- var tot=D.leads.length,msent=0,messaged=0,replied=0,calls=0,won=0,days=[],k;
+ var days=[],k,T=tally(); /* TALLY01 */
  for(var i=13;i>=0;i--){var t=Date.now()-i*DAY;days.push({k:dayKey(t),n:0,d:new Date(t)})}
- D.leads.forEach(function(l){var m=nSent(l);msent+=m;if(m)messaged++;
-  var r=l.ev.some(function(e){return e.k==='stage'&&(e.s==='replied'||e.s==='call'||e.s==='won')});if(r)replied++;
-  if(l.ev.some(function(e){return e.k==='stage'&&(e.s==='call'||e.s==='won')}))calls++;
-  if(l.stage==='won')won++;
-  l.ev.forEach(function(e){if(e.k==='sent'){var d=dayKey(e.t);days.forEach(function(x){if(x.k===d)x.n++})}})});
+ D.leads.forEach(function(l){l.ev.forEach(function(e){if(e.k==='sent'){var d=dayKey(e.t);days.forEach(function(x){if(x.k===d)x.n++})}})});
  var mx=Math.max.apply(null,days.map(function(x){return x.n}).concat([1]));
+ v.appendChild(h('h2',{text:'Your tally'}));
+ var per=T.messaged>=10?h('div',{class:'card'},h('small',{text:'Out of every 100 businesses you messaged'}),h('div',{class:'big',style:'margin-top:6px'},h('b',{text:Math.round(T.replied/T.messaged*100)+' replied'}),h('span',{text:Math.round(T.interested/T.messaged*100)+' interested · '+Math.round(T.clients/T.messaged*100)+' became clients'}))):h('div',{class:'card'},h('div',{class:'empty',text:'Message at least 10 businesses to see your rates ('+T.messaged+' so far).'}));
+ v.appendChild(per);
  var st=h('div',{class:'stats'});
- [['Businesses',tot],['Messages sent',msent],['Replies',replied],['Reply rate',messaged?Math.round(replied/messaged*100)+'%':'0%'],['Calls booked',calls],['Clients',won]].forEach(function(x){st.appendChild(h('div',{class:'stat'},h('small',{text:x[0]}),h('b',{text:String(x[1])})))});
+ [['Businesses on your list',T.tot],['Businesses messaged',T.messaged],['First hellos sent',T.first],['Check-ins sent',T.follow],['Sent today',T.today],['Sent in the last 7 days',T.week],['Replied',T.replied],['Interested',T.interested],['Clients',T.clients],['Replies after a check-in',T.afterFollow],['Said not interested',T.no],['No answer',T.cold]].forEach(function(x){st.appendChild(h('div',{class:'stat'},h('small',{text:x[0]}),h('b',{text:String(x[1])})))});
  v.appendChild(st);
+ var types=Object.keys(T.byType).filter(function(k2){return T.byType[k2].m>0}).sort(function(x,y){return T.byType[y].m-T.byType[x].m}).slice(0,6);
+ if(types.length){var tc=h('div',{class:'card'},h('small',{text:'By kind of business (messaged / replied / interested)'}));types.forEach(function(k2){var o=T.byType[k2];tc.appendChild(h('div',{style:'display:flex;justify-content:space-between;gap:10px;margin-top:8px'},h('span',{text:k2}),h('b',{text:o.m+' / '+o.r+' / '+o.i})))});v.appendChild(tc)}
+ v.appendChild(h('p',{class:'note',text:'Instagram does not tell us who opened a message, so “seen” is not counted. Replies and stages are what you mark.'}));
  var ch=h('div',{class:'chart'});days.forEach(function(x){ch.appendChild(h('i',{style:'height:'+Math.max(2,Math.round(x.n/mx*100))+'%',title:x.n+' sent'}))});
  var lb=h('div',{class:'chart l'},h('span',{text:days[0].d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}),h('span',{text:'Messages sent, last 14 days'}),h('span',{text:'today'}));
  v.appendChild(h('div',{class:'card'},ch,lb));
@@ -993,7 +1006,7 @@ function openLead(id){
  /* what happened */
  P.appendChild(h('h2',{text:'What happened'}));
  var wh=h('div',{class:'btns'});
- [['replied','They replied'],['call','Call booked'],['won','Became a client'],['no','Not interested'],['cold','No answer'],['sent','Back to waiting']].forEach(function(x){
+ [['replied','They replied'],['call','Interested'],['won','Became a client'],['no','Not interested'],['cold','No answer'],['sent','Back to waiting']].forEach(function(x){
   if(x[0]===l.stage)return;wh.appendChild(h('button',{type:'button',class:'btn ghost',text:x[1],onclick:function(){setStage(l,x[0]);toast(ST[x[0]][0]);openLead(l.id)}}))});
  P.appendChild(wh);
  /* notes */
