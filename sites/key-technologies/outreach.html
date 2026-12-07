@@ -483,7 +483,8 @@ nav .dot{position:absolute;top:5px;right:calc(50% - 22px);min-width:18px;height:
 .modesw button[aria-pressed="true"]{background:linear-gradient(140deg,#4fc8f0,#00a8e1 55%,#0090c8);color:#04202e}
 .modenote{text-align:center;font-size:12.5px;color:var(--dim);margin:0 auto 6px;max-width:420px}
 </style>
-<style id="nosway">html{overscroll-behavior-x:none}body{touch-action:pan-y pinch-zoom}</style><style id="no-pills-2">.tag,.pill,.status,.badge,.demo-chip,.tierIndex,.dt-cat,.kd-t,em.fl,em.op,.real-tag,.demo-tag,.demo-tag2,.prac-tag,.ready-pill,.sampletag,.pickup{border-radius:6px!important}em.fl,em.op,.chip,.lad-chip,.rest-chip,.vlink,.own-btn{border-radius:8px!important}</style></head>
+<style id="nosway">html{overscroll-behavior-x:none}body{touch-action:pan-y pinch-zoom}</style><style id="no-pills-2">.tag,.pill,.status,.badge,.demo-chip,.tierIndex,.dt-cat,.kd-t,em.fl,em.op,.real-tag,.demo-tag,.demo-tag2,.prac-tag,.ready-pill,.sampletag,.pickup{border-radius:6px!important}em.fl,em.op,.chip,.lad-chip,.rest-chip,.vlink,.own-btn{border-radius:8px!important}.btn.nudge{animation:ktnudge 1.1s ease-in-out 3}@keyframes ktnudge{0%,100%{box-shadow:0 0 0 0 rgba(53,208,127,0)}50%{box-shadow:0 0 0 7px rgba(53,208,127,.35)}}@media(prefers-reduced-motion:reduce){.btn.nudge{animation:none}}
+</style></head>
 <body>
 <div class="wrap">
  <div class="brand" id="brandt">Key&nbsp;Technologies</div>
@@ -503,7 +504,7 @@ var MODE='kt';try{if(localStorage.getItem('outreachMode')==='lvr')MODE='lvr'}cat
 var LS=MODE==='lvr'?'outreachLVR1':'outreachV1',DAY=864e5,FOLLOW_DAYS=3,MAX_FOLLOW=2,CLOSE_DAYS=4,SAFE=900; /* Instagram refuses very long messages (about 1,000 characters), so every part stays under 900 */
 var MAXMSG=600; /* Shane 2026-12-05: room for a proper friendly introduction (Instagram allows far more); still kept under 600 characters */
 var DEF_KT={
- open:"Hi {first}! This is Shane with Key Technologies here in Las Vegas. We use AI/SI tools to help local businesses: an AI receptionist that answers calls and texts, websites, custom tools, rewards and more. We would love to work with {name}, and we are happy to share ideas whenever it suits you. Just reply here! keytechnologies.si",
+ open:"Hi {first}!\n\nThis is Shane with Key Technologies, here in Las Vegas.\n\nWe use AI/SI tools to help local businesses:\n• An AI receptionist that answers calls and texts\n• Websites and custom tools\n• Rewards, and more\n\nWe would love to work with {name}, and we are happy to share ideas whenever it suits you.\n\nJust reply here!\n\nShane at keytechnologies.si",
  follow:"Hi {first}, just a friendly follow-up from Key Technologies. We would still love to work with {name} and are happy to share a couple of ideas whenever the time is right. And if now is not the right time, that is completely okay!",
  ask:"Happy to explain, {first}! We build AI receptionists, websites, rewards and small custom tools for local businesses, shaped around what {name} actually needs. A friendly chat is the easiest way to see if it fits. Would tomorrow or the day after work? keytechnologies.si"
 };
@@ -517,7 +518,7 @@ var MSGN={open:'First hello',follow:'Check in',ask:'Answer'};
 var ST={new:['Not messaged yet','#aab9ca'],sent:['Waiting for a reply','#9fd6f2'],replied:['They replied','#5fd38d'],call:['Call booked','#4fc3f0'],won:['Client','#5fd38d'],no:['Not interested','#ff8a7a'],cold:['No answer','#8a97a8']};
 var D=load(),canSave=true,tab='today',filter='all',q='',lastFocus=null;
 function blank(){return {v:1,goal:60,pace:20,msgs:{},nextId:1,lastBackup:0,leads:[],removed:[]}}
-function load(){try{var o=JSON.parse(localStorage.getItem(LS)||'null');if(o&&Array.isArray(o.leads)){var b=blank();for(var k in o)b[k]=o[k];if(b.msgsV!==2){b.msgs={};b.msgsV=2}if(!Array.isArray(b.removed))b.removed=[];if(!b.goalSet&&(!b.goal||b.goal===25))b.goal=60;b.leads.forEach(function(l){if(!l.key)l.key='m'+l.id+'x'+(+l.t||0).toString(36)});Object.keys(b.msgs||{}).forEach(function(k){if(typeof b.msgs[k]==='string'&&b.msgs[k].length>MAXMSG)delete b.msgs[k]});return b}}catch(e){}return blank()}
+function load(){try{var o=JSON.parse(localStorage.getItem(LS)||'null');if(o&&Array.isArray(o.leads)){var b=blank();for(var k in o)b[k]=o[k];if(b.msgsV!==3){b.msgs={};b.msgsV=3}if(!Array.isArray(b.removed))b.removed=[];if(!b.goalSet&&(!b.goal||b.goal===25))b.goal=60;b.leads.forEach(function(l){if(!l.key)l.key='m'+l.id+'x'+(+l.t||0).toString(36)});Object.keys(b.msgs||{}).forEach(function(k){if(typeof b.msgs[k]==='string'&&b.msgs[k].length>MAXMSG)delete b.msgs[k]});return b}}catch(e){}return blank()}
 function save(noSync){try{localStorage.setItem(LS,JSON.stringify(D));canSave=true}catch(e){canSave=false}if(!noSync)scheduleFlush()}
 function $(i){return document.getElementById(i)}
 function h(tag,a){var e=document.createElement(tag);a=a||{};for(var k in a){var v=a[k];if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v)}
@@ -935,7 +936,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sheet')
 var sendQ=[],sendWait=0;
 function pickNext(){
  var L=lists(),q=L.reply.concat(L.due,L.neu),done=pickNext.skip||{};
- return q.filter(function(l){return !done[l.id]})[0]||null;
+ var left=q.filter(function(l){return !done[l.id]});for(var i=0;i<left.length;i++)if(left[i].ig)return left[i];return left[0]||null;
 }
 function startSend(){pickNext.skip={};openSheet();paintSend()}
 function paintSend(){
@@ -950,7 +951,7 @@ function paintSend(){
  var ph=h('div',{class:'phone'},h('div',{class:'who',text:l.short||l.name}));ps.forEach(function(x){ph.appendChild(h('div',{class:'b',text:x}))});P.appendChild(ph);
  P.appendChild(h('p',{class:'cnt',text:text.length+' characters'}));
  var go=h('button',{type:'button',class:'btn',style:'font-size:18px;padding:15px',text:l.ig?'1. Copy the message and open Instagram':'1. Copy the message'});
- go.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(ps.join('\n\n')).then(function(){toast('Copied. Paste it into Instagram and send.')},function(){toast('Could not copy. Use Copy in the business page.')});if(l.ig)window.open('https://ig.me/m/'+encodeURIComponent(l.ig),'_blank','noopener')});
+ go.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(ps.join('\n\n')).then(function(){toast('Copied. Paste it into Instagram and send.')},function(){toast('Could not copy. Use Copy in the business page.')});if(l.ig){window.__ktDmOpened=Date.now();window.__ktSentBtn=nx;window.open('https://ig.me/m/'+encodeURIComponent(l.ig),'_blank','noopener')}});
  P.appendChild(go);
  var nx=h('button',{type:'button',class:'btn green',style:'font-size:18px;padding:15px',text:'2. I sent it. Next'});
  var wait=Math.max(0,D.pace==null?20:D.pace),left=wait;
@@ -1015,6 +1016,10 @@ function openLead(id){
  P.appendChild(h('button',{type:'button',class:'btn ghost',style:'color:var(--bad);border-color:rgba(255,138,122,.5)',text:'Remove this business',onclick:function(){if(window.confirm('Remove '+l.name+' and its history from your list?')){D.leads=D.leads.filter(function(x){return x.id!==l.id});if(l.key)D.removed.push(l.key);save();closeSheet()}}}));
  openSheet();
 }
+document.addEventListener('visibilitychange',function(){
+ if(document.visibilityState!=='visible'||!window.__ktDmOpened||Date.now()-window.__ktDmOpened>600000)return;
+ var b=window.__ktSentBtn;window.__ktDmOpened=0;if(!b||!document.body.contains(b))return;
+ try{b.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}b.classList.add('nudge');toast('Did you send it? Tap the green button.');setTimeout(function(){b.classList.remove('nudge')},4000)});
 render();
 if(isOwner())pull();
 })();
