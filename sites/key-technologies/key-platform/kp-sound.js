@@ -145,3 +145,12 @@ function run(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 window.addEventListener('load',function(){run();setTimeout(run,1200);setTimeout(heal,2500)});window.addEventListener('resize',function(){try{heal()}catch(e){}});
 })();
+
+/* "Message us" button loader (Shane 2026-12-07): loads kt-chat.js on the website pages (it decides itself whether the page qualifies). */
+(function () {
+  try {
+    var me = document.currentScript, src = me && me.src ? me.src : '';
+    if (!src || window.__ktchat || document.getElementById('ktChatLoader')) return;
+    var s = document.createElement('script'); s.id = 'ktChatLoader'; s.src = src.replace(/kp-sound\.js[^\/]*$/, 'kt-chat.js?v=20261207a'); s.defer = true; document.head.appendChild(s);
+  } catch (e) {}
+})();
