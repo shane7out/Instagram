@@ -58,7 +58,7 @@ iframe{display:block;width:100%;border:1.5px solid rgba(76,195,241,.35);border-r
       <a href="https://lvr-data-a60c1.web.app/key-room.html">DM room</a><a href="key-content-studio.html">Content studio</a>
       <a href="talent.html">Talent board</a><a href="restaurant-rewards-treasury.html">Key Rewards treasury</a>
       <a href="key-rewards-dashboard.html">Key Rewards dashboard</a><a href="demo.html">Demo page</a>
-      <a href="https://webmail.dynadot.com/mailbox/folder.html?to-list=1">Webmail</a><a href="index.html">Website home</a>
+      <a href="index.html">Website home</a>
     </nav><p class="hint">The ones on lvr-data-a60c1.web.app are a different address, so they may ask for the PIN once more.</p></section>
     <section class="sec"><h2>Email &amp; messages</h2><div id="boxInbox"></div></section>
     <section class="sec"><h2>Visitors</h2><div id="boxStats"></div></section>
