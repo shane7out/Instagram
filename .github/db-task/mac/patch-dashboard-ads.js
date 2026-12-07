@@ -1,4 +1,4 @@
-// ADSTXT06 (2026-12-06): the Key Technologies first-hello DM is broken into short lines with a short list and ends 'Shane at keytechnologies.si'; a refresh keeps the saved contact email. ADSTXT05 (2026-12-05): also exposes _advDMTextFor(mode, name) for the two separate DM buttons (patch-dashboard-dmkt.js). ADSTXT04: Key Technologies first hello is a warm introduction (who we are, our services, "we would love to work with you"). ADSTXT03 was the 2026-11-27 point-first wording.
+// ADSTXT07 (2026-12-06): the Key Technologies first-hello DM is broken into short lines with a short list and ends 'Shane Christensen\\nKeyTechnologies.si'; a refresh keeps the saved contact email. ADSTXT05 (2026-12-05): also exposes _advDMTextFor(mode, name) for the two separate DM buttons (patch-dashboard-dmkt.js). ADSTXT04: Key Technologies first hello is a warm introduction (who we are, our services, "we would love to work with you"). ADSTXT03 was the 2026-11-27 point-first wording.
 // ADSMSG02 (Shane, 2026-11-25): the Ads tab message toggle and the email tools.
 //  * a toggle at the top of the Ads tab: Las Vegas Restaurants | Key Technologies (which wording every Ads-tab DM and email uses), remembered on the device;
 //  * a second toggle: First hello | Follow-up (a short, gentle second message);
@@ -17,7 +17,7 @@ if (REPLY && !/^[^\s@'"\\<>]+@[^\s@'"\\<>]+\.[^\s@'"\\<>]+$/.test(REPLY)) { cons
 if (/ADSMSG02/.test(s)) {
   // keep the contact email that an earlier run saved into the page, so a wording refresh never drops it
   if (!REPLY) { const km = s.match(/AK='lv_ads_addr_v1',REPLY=("(?:[^"\\]|\\.)*")/); if (km) { try { REPLY = String(JSON.parse(km[1]) || ''); } catch (e) {} } }
-  if (/ADSTXT06/.test(s)) { console.log('ADSMSG02 with the 2026-12-06 wording (ADSTXT06) already present, skipping'); process.exit(0); }
+  if (/ADSTXT07/.test(s)) { console.log('ADSMSG02 with the 2026-12-07 wording (ADSTXT07) already present, skipping'); process.exit(0); }
   console.log('ADSMSG02 present: refreshing it' + (REPLY ? ' with the contact email' : ' with the newest wording'));
 }
 
@@ -71,7 +71,7 @@ if (!anchored) { console.error('ADSMSG02: could not find the top of the Ads tab 
 // 4) the messages, the switches and the email tools
 const JS = `
 <script>
-/* ADSMSG02 ADSTXT06 */
+/* ADSMSG02 ADSTXT07 */
 (function(){
   var MK='lv_ads_msg_mode_v1',KK='lv_ads_msg_kind_v1',AK='lv_ads_addr_v1',REPLY=__REPLY__;
   function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
