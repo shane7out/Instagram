@@ -632,9 +632,15 @@
       /* undefined = the request failed; null = it worked and the list is simply empty */
       if (res[0] === undefined && res[1] === undefined) {
         var denied = errs.some(function (m) { return /HTTP 40[13]/.test(m); });
-        $('list').replaceChildren(el('div', 'empty', denied
-          ? 'The database did not allow this sign-in to read the messages (' + errs[0] + '). Sign out, sign in again as the owner, then press refresh. If it still says this, tell Claude this exact line.'
-          : 'Could not load (' + (errs[0] || 'no answer') + '). Check your connection, then press refresh.'));
+        var emp = el('div', 'empty', denied
+          ? 'This PIN sign-in is not allowed to read the messages (' + errs[0] + '). Your messages are safe. Sign in as the owner with your email and password instead.'
+          : 'Could not load (' + (errs[0] || 'no answer') + '). Check your connection, then press refresh.');
+        if (denied && window.OWNER_AUTH && window.OWNER_AUTH.passwordDialog) { /* OWNPW01 (2026-12-07): the PIN account cannot read the leads; the owner account can */
+          var ob = el('button', 'btn primary', 'Sign in as owner'); ob.type = 'button'; ob.style.marginTop = '14px';
+          ob.addEventListener('click', function () { if (!window.__ownPwOn) { window.__ownPwOn = 1; window.OWNER_AUTH.onChange(function () { if (window.OWNER_AUTH.signedIn()) load(); }); } window.OWNER_AUTH.passwordDialog(); });
+          emp.appendChild(el('br')); emp.appendChild(ob);
+        }
+        $('list').replaceChildren(emp);
         return;
       }
       Object.keys(leads).forEach(function (id) { var l = leads[id]; if (!l || typeof l !== 'object') return; l._id = id; l._kind = 'form'; l._t = Number(l.createdAt) || 0; out.push(l); });
