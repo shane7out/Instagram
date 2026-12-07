@@ -102,7 +102,7 @@ function form(){head();SHOWN=Date.now();
  function field(id,lab,type,ac,mode,max){var l=el("label",null,lab);l.setAttribute("for",id);var i=el("input");i.id=id;i.type=type;i.name=id;i.autocomplete=ac;if(mode)i.inputMode=mode;i.maxLength=max||60;inp[id]=i;return [l,i]}
  function add(x,wrap){var w=wrap||f;w.appendChild(x[0]);w.appendChild(x[1])}
  f.appendChild(el("p","fs","About you"));var r1=el("div","row2"),d1=el("div"),d2=el("div");add(field("first","First name","text","given-name"),d1);add(field("last","Last name","text","family-name"),d2);r1.appendChild(d1);r1.appendChild(d2);f.appendChild(r1);
- f.appendChild(el("p","fs","Your social media (optional)"));add(field("ig","Instagram or other social media handle (optional)","text","off",null,31));inp.ig.placeholder="@yourhandle";inp.ig.autocapitalize="none";inp.ig.setAttribute("autocorrect","off");
+ f.appendChild(el("p","fs","Your Instagram"));add(field("ig","Instagram handle *","text","off",null,31));inp.ig.placeholder="@yourhandle";inp.ig.autocapitalize="none";inp.ig.setAttribute("autocorrect","off");
  f.appendChild(el("p","fs","How we reach you"));add(field("phone","Mobile phone","tel","tel","tel",30));inp.phone.placeholder="702 555 0123";add(field("email","Email","email","email","email",254));inp.email.placeholder="name@example.com";
  f.appendChild(el("p","fs","Where you live"));add(field("street","Street address (add your apartment or unit)","text","street-address",null,100));inp.street.placeholder="123 Main St, Apt 4";
  add(field("zip","Las Vegas ZIP code","text","postal-code","numeric",5));inp.zip.placeholder="89101";
@@ -127,7 +127,7 @@ function form(){head();SHOWN=Date.now();
  f.addEventListener("submit",function(ev){ev.preventDefault();er.className="err";
   var v={first:inp.first.value.trim(),last:inp.last.value.trim(),ig:inp.ig.value.trim().replace(/^@+/,""),phone:inp.phone.value.trim(),email:inp.email.value.trim(),trade:cks.tr.checked,street:inp.street.value.trim(),city:"Las Vegas",state:"NV",zip:inp.zip.value.trim()};
   if(!v.first)return bad("Please type your first name.",inp.first);if(!v.last)return bad("Please type your last name.",inp.last);
-  if(v.ig&&!/^[A-Za-z0-9._]{1,30}$/.test(v.ig))return bad("That handle does not look right. Type it like @yourhandle (letters, numbers, dots and underscores only), or leave it empty.",inp.ig);v.hasIg=!!v.ig;if(!v.ig)v.ig="none";   /* the handle is optional (Shane, 2026-12-04); the database rule still needs a handle-shaped value, so an empty one is saved as "none" */
+  v.ig=v.ig.replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/[\/?].*$/,"");if(!/^[A-Za-z0-9._]{1,30}$/.test(v.ig))return bad("Please type your Instagram handle like @yourhandle (letters, numbers, dots and underscores only).",inp.ig);v.hasIg=!!v.ig;if(!v.ig)v.ig="none";   /* the handle is optional (Shane, 2026-12-04); the database rule still needs a handle-shaped value, so an empty one is saved as "none" */
   if(v.phone.replace(/\D/g,"").length<10)return bad("Please type your mobile phone number with the area code.",inp.phone);
   if(!validEmail(v.email))return bad("Please type a real email address, like name@example.com.",inp.email);
   if(v.street.length<5||!/\d/.test(v.street))return bad("Please type your street address, with the house or building number.",inp.street);

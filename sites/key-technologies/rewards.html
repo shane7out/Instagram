@@ -340,6 +340,10 @@
             <label for="r-phone">Phone <span class="req" aria-hidden="true">*</span></label>
             <input id="r-phone" name="phone" type="tel" autocomplete="tel" required>
           </div>
+          <div class="field">
+            <label for="r-ig">Instagram handle <span class="req" aria-hidden="true">*</span></label>
+            <input id="r-ig" name="ig" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" placeholder="@yourhandle" required maxlength="40">
+          </div>
           <label for="r-rules" style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--ink-dim);margin:2px 0 14px;cursor:pointer;">
             <input id="r-rules" type="checkbox" style="margin-top:3px;width:18px;height:18px;flex:none;">
             <span><b style="color:var(--ink);">I'm in.</b> I am 18 or older. I understand this is a game that gives rewards for eating at local restaurants. No purchase is necessary. 1 reward = $1 toward a free offer at a participating restaurant. Rewards can only be used for free offers at participating restaurants, not for anything else or for cash. Rewards are used when I claim an offer and are never refunded. I agree to the <a href="rewards-terms.html" target="_blank" rel="noopener">Key Rewards Program Terms</a> and have read the <a href="rewards-privacy.html" target="_blank" rel="noopener">Privacy page</a>, including that Key Rewards is a free promotion that may be paused, changed or ended, and rewards adjusted or taken back, at any time at its sole discretion, with nothing owed to me. I understand every sign-up is reviewed by hand and rewards are added only after I am approved, and that Round One members are shown on a leaderboard by first name and last initial.</span>
@@ -735,12 +739,15 @@
       '<div class="field"><label for="w-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="w-last" name="lastName" type="text" autocomplete="family-name" required maxlength="40"></div>' +
       '<div class="field"><label for="w-email">Email <span class="req" aria-hidden="true">*</span></label><input id="w-email" name="email" type="email" autocomplete="email" required></div>' +
       '<div class="field"><label for="w-phone">Phone <span class="req" aria-hidden="true">*</span></label><input id="w-phone" name="phone" type="tel" autocomplete="tel" required></div>' +
+      '<div class="field"><label for="w-ig">Instagram handle <span class="req" aria-hidden="true">*</span></label><input id="w-ig" name="ig" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" placeholder="@yourhandle" required maxlength="40"></div>' +
       '<button class="btn btn-primary" type="submit" id="w-btn">Notify me</button><p class="form-status" id="w-status" role="status"></p></form>';
     document.getElementById("waitForm").addEventListener("submit", function(e){
       e.preventDefault();
       var email = document.getElementById("w-email").value.trim(), st = document.getElementById("w-status");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.textContent = "Please enter a valid email."; st.className = "form-status err"; return; }
-      var data = { source: "lvr-rewards-waitlist", name: (document.getElementById("w-first").value.trim() + " " + document.getElementById("w-last").value.trim()).trim(), phone: document.getElementById("w-phone").value.trim(), email: email, createdAt: {".sv": "timestamp"}, landingPage: location.pathname };
+      var wig = cleanIg(document.getElementById("w-ig").value);
+      if (!/^[A-Za-z0-9._]{1,30}$/.test(wig)) { st.textContent = "Please type your Instagram handle like @yourhandle."; st.className = "form-status err"; return; }
+      var data = { source: "lvr-rewards-waitlist", ig: wig, name: (document.getElementById("w-first").value.trim() + " " + document.getElementById("w-last").value.trim()).trim(), phone: document.getElementById("w-phone").value.trim(), email: email, createdAt: {".sv": "timestamp"}, landingPage: location.pathname };
       document.getElementById("w-btn").disabled = true;
       KTLead.send(LEADS_URL, "https://formspree.io/f/mzeedbyb", data).then(function(){
         st.textContent = "Thanks - you're on the list."; st.className = "form-status ok";
@@ -757,6 +764,7 @@
       var lc = launchCfg(r.launch); if (lc) renderRound1(lc.limit);
     });
   });
+  function cleanIg(v) { return String(v || "").trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[\/?].*$/, "").replace(/^@+/, ""); }
   var form = document.getElementById("signupForm");
   var status = document.getElementById("signupStatus");
   form.addEventListener("submit", function(e){
@@ -779,6 +787,8 @@
     var name = (document.getElementById("r-name-first").value.trim() + " " + document.getElementById("r-name-last").value.trim()).trim();
     var email = document.getElementById("r-email").value.trim();
     var phone = document.getElementById("r-phone").value.trim();
+    var ig = cleanIg(document.getElementById("r-ig").value);
+    if (!/^[A-Za-z0-9._]{1,30}$/.test(ig)) { document.getElementById("r-ig").focus(); status.textContent = "Please type your Instagram handle like @yourhandle."; status.className = "form-status err"; return; }
     var token = genToken();
     var btn = document.getElementById("signupBtn");
     btn.disabled = true;
@@ -797,7 +807,7 @@
       });
     }).then(function(referrerKey){
       var rec = {
-        name: name, email: email, phone: phone,
+        name: name, email: email, phone: phone, ig: ig,
         points: 0, token: token, refCode: genRefCode(), source: "keytechnologies-rewards-signup",
         joinedAt: {".sv": "timestamp"},
         consent_rules: true, consent_rules_ts: {".sv": "timestamp"},
@@ -807,7 +817,7 @@
       madeReferrer = referrerKey || null;
       madeRec = { phone: phone, email: email, refCode: rec.refCode };
       // switched on by the owner at cut-over: phone, email and the personal-link token stay out of the public member list
-      if (privateLayout) { delete rec.phone; delete rec.email; delete rec.token; }
+      if (privateLayout) { delete rec.phone; delete rec.email; delete rec.token; delete rec.ig; }
       if (gateRes && gateRes.founding) rec.founding = true;
       // Every sign-up waits for the owner's approval (to keep out bots and fake accounts); welcome points are added on approval.
       if (pendingApproval) rec.status = "pending";
@@ -829,9 +839,9 @@
           fetch(DB_ROOT + "/lvr_member_private/" + encodeURIComponent(token) + ".json", { method: "PUT", headers: JH, body: JSON.stringify({ memberKey: j.name, phone: phone, email: email }) }).catch(function(){});
           if (madeRec && madeRec.refCode) fetch(DB_ROOT + "/lvr_refcodes/" + encodeURIComponent(madeRec.refCode) + ".json", { method: "PUT", headers: JH, body: JSON.stringify(j.name) }).catch(function(){});
           idHashes(phone, email).then(function(hs){ hs.forEach(function(h){ fetch(DB_ROOT + "/lvr_member_idx/" + h + ".json", { method: "PUT", headers: JH, body: JSON.stringify(j.name) }).catch(function(){}); }); }).catch(function(){});
-          var note = { source: "lvr-points-signup", name: name, email: email, phone: phone, status: pendingApproval ? "pending" : "approved", memberKey: j.name, createdAt: {".sv": "timestamp"}, landingPage: location.pathname };
+          var note = { source: "lvr-points-signup", ig: ig, name: name, ig: ig, email: email, phone: phone, status: pendingApproval ? "pending" : "approved", memberKey: j.name, createdAt: {".sv": "timestamp"}, landingPage: location.pathname };
           fetch(LEADS_URL, { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(note) }).catch(function(){});
-          fetch("https://formspree.io/f/mzeedbyb", { method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"}, body: JSON.stringify({ _subject: "New Key Rewards sign-up" + (pendingApproval ? " waiting for your approval" : ""), source: "lvr-points-signup", name: name, email: email, phone: phone, status: pendingApproval ? "WAITING FOR APPROVAL: open Rewards admin > Approvals" : "approved", message: "A new person signed up for Key Rewards. Open the Rewards admin, Approvals tab, to approve or decline." }) }).catch(function(){});
+          fetch("https://formspree.io/f/mzeedbyb", { method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"}, body: JSON.stringify({ _subject: "New Key Rewards sign-up" + (pendingApproval ? " waiting for your approval" : ""), source: "lvr-points-signup", name: name, instagram: "@" + ig, email: email, phone: phone, status: pendingApproval ? "WAITING FOR APPROVAL: open Rewards admin > Approvals" : "approved", message: "A new person signed up for Key Rewards. Open the Rewards admin, Approvals tab, to approve or decline." }) }).catch(function(){});
         }
       }).catch(function(){});
     }).then(function(){
