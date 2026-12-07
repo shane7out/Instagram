@@ -457,5 +457,28 @@
     "at": {}
    }
   }
+ },
+ "key_audit": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  ".write": false,
+  "$id": {
+   ".write": "auth != null && auth.uid == '__OWNER_UID__' && !data.exists() && newData.exists()",
+   ".validate": "newData.hasChildren(['actor','action','at']) && newData.child('at').val() == now",
+   "actor": {
+    ".validate": "newData.isString() && newData.val().length <= 60"
+   },
+   "action": {
+    ".validate": "newData.isString() && newData.val().length <= 80 && newData.val().length >= 2"
+   },
+   "target": {
+    ".validate": "newData.isString() && newData.val().length <= 200"
+   },
+   "detail": {
+    ".validate": "newData.isString() && newData.val().length <= 500"
+   },
+   "$other": {
+    ".validate": "$other == 'actor' || $other == 'action' || $other == 'target' || $other == 'detail' || $other == 'at'"
+   }
+  }
  }
 }

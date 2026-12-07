@@ -582,7 +582,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   // ================= STATE =================
-  var items = [], folder = 'all', query = '', selected = null, readSet = {};
+  var items = [], folder = 'all', query = '', selected = null, readSet = {}, crm = {}; /* HISTORY01 */
   try { readSet = JSON.parse(localStorage.getItem('ktInboxRead') || '{}') || {}; } catch (e) { readSet = {}; }
   function saveRead() { try { localStorage.setItem('ktInboxRead', JSON.stringify(readSet)); } catch (e) {} }
 
@@ -611,8 +611,8 @@
     if (!items.length) { var sk = []; for (var q = 0; q < 6; q++) { var r0 = el('div', 'skel'); r0.appendChild(el('i')); var c0 = el('div'); c0.appendChild(el('b')); c0.appendChild(el('b')); r0.appendChild(c0); sk.push(r0); } $('list').replaceChildren.apply($('list'), sk); }
     var errs = [];
     function soft(p) { return get(p).catch(function (e) { errs.push(String((e && e.message) || e)); return undefined; }); }
-    return Promise.all([soft('/key_leads/leads'), soft('/key_waitlist')]).then(function (res) {
-      var leads = res[0] || {}, wl = res[1] || {}, out = [];
+    return Promise.all([soft('/key_leads/leads'), soft('/key_waitlist'), soft('/kt_crm/prospects')]).then(function (res) {
+      var leads = res[0] || {}, wl = res[1] || {}, out = []; crm = res[2] && typeof res[2] === 'object' ? res[2] : {}; /* HISTORY01 */
       /* undefined = the request failed; null = it worked and the list is simply empty */
       if (res[0] === undefined && res[1] === undefined) {
         var denied = errs.some(function (m) { return /HTTP 40[13]/.test(m); });
@@ -672,6 +672,33 @@
     });
   }
   function link(text, href, cls) { var a = el('a', 'btn ' + (cls || ''), text); a.href = href; return a; }
+
+  /* HISTORY01: one customer, one timeline. Matches other messages and the CRM entry by email, phone or exact name. Read-only; text only. */
+  function normPhone(v) { var d = String(v || '').replace(/\D/g, ''); return d.length >= 10 ? d.slice(-10) : ''; }
+  function normEmail(v) { v = String(v || '').trim().toLowerCase(); return emailOk(v) ? v : ''; }
+  function sameCustomer(a, b) {
+    var ea = normEmail(a.email), eb = normEmail(b.email), pa = normPhone(a.phone), pb = normPhone(b.phone);
+    if (ea && ea === eb) return true; if (pa && pa === pb) return true;
+    var na = String(a.name || '').trim().toLowerCase(), nb = String(b.name || '').trim().toLowerCase();
+    return !!(na && na.length > 4 && na === nb);
+  }
+  function whenOf(t) { t = Number(t) || 0; return t ? new Date(t).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'earlier'; }
+  function renderHistory(d, m) {
+    var rows = [];
+    items.forEach(function (x) { if (x !== m && sameCustomer(m, x)) rows.push({ t: x._t, what: label(x) + ' message', note: preview(x) + (x.status ? ' · ' + safeStatus(x.status) : '') }); });
+    Object.keys(crm).forEach(function (id) {
+      var c = crm[id]; if (!c || typeof c !== 'object') return;
+      if (!sameCustomer(m, { email: c.email, phone: c.phone, name: c.name })) return;
+      var added = Date.parse(c.addedAt) || 0;
+      rows.push({ t: added, what: 'In the CRM list' + (c.vertical ? ' (' + c.vertical + ')' : ''), note: 'Status: ' + String(c.status || 'pending') + (c.notes ? ' · ' + String(c.notes).replace(/\s+/g, ' ').slice(0, 160) : '') });
+      ['dmSentAt', 'followUpAt', 'lastContact', 'contactedAt'].forEach(function (k) { if (c[k]) rows.push({ t: Date.parse(c[k]) || Number(c[k]) || 0, what: k === 'dmSentAt' ? 'First message sent' : k === 'followUpAt' ? 'Follow-up' : 'Contacted', note: '' }); });
+    });
+    var box = el('div', 'card'); box.appendChild(el('div', 'kv', '')).replaceChildren(el('dt', null, 'Customer history'), el('dd', null, rows.length ? rows.length + (rows.length === 1 ? ' other record' : ' other records') : 'Nothing else found for this person'));
+    rows.sort(function (a, b) { return b.t - a.t; }).slice(0, 12).forEach(function (r) {
+      var kv = el('div', 'kv'); kv.appendChild(el('dt', null, whenOf(r.t))); kv.appendChild(el('dd', null, r.what + (r.note ? ': ' + r.note : ''))); box.appendChild(kv);
+    });
+    d.appendChild(box);
+  }
   function renderDetail() {
     var d = $('detail'); d.replaceChildren();
     var m = items.filter(function (x) { return key(x) === selected; })[0];
@@ -702,6 +729,7 @@
     });
     if (m._kind === 'signup') { var ck = el('div', 'kv'); ck.appendChild(el('dt', null, 'Agreed to')); ck.appendChild(el('dd', null, 'Email ' + (m.emailOk ? 'yes' : 'no') + ' · Text ' + (m.smsOk ? 'yes' : 'no') + ' · Terms ' + (m.consent ? 'yes' : 'no'))); card.appendChild(ck); rows++; }
     if (rows) d.appendChild(card);
+    renderHistory(d, m); /* HISTORY01 */
   }
   function renderAll() { renderNav(); renderList(); renderDetail(); var u = items.filter(function (m) { return !readSet[key(m)]; }).length; document.title = (u ? '(' + u + ') ' : '') + 'Key Technologies — Inbox'; }
 

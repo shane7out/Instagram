@@ -1,0 +1,4 @@
+{
+  "_note": "ONE place for the company phone number. Change 'phone' here, then run: python3 docs/key-integration/apply_site_config.py  (it rewrites every page and tool). Check only: add --check.",
+  "phone": "(702) 430-2150"
+}

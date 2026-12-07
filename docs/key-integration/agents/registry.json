@@ -1,0 +1,50 @@
+{
+  "_note": "Agent registry (spec section F and 17). Every AI helper is listed here with exactly what it may do. Nothing else is allowed. Check with: python3 docs/key-integration/agents/check_agents.py",
+  "version": 1,
+  "agents": [
+    {
+      "id": "post-writer",
+      "name": "News post writer",
+      "purpose": "Writes one short, hedged news post with sources.",
+      "mode": "draft_only",
+      "may": ["read_public_web", "write_draft_file"],
+      "may_not_without_owner": ["publish", "send_message", "spend_money", "delete", "change_permissions"],
+      "approval": "Shane approves in review.html, or an automatic-publish rule he set (daily tasks, currently paused) with a label that says so",
+      "enabled": false,
+      "tests": "docs/key-integration/agents/AGENT_TESTS.md#post-writer"
+    },
+    {
+      "id": "article-drafter",
+      "name": "Weekly article drafter",
+      "purpose": "Writes a weekly article draft for review.",
+      "mode": "draft_only",
+      "may": ["read_public_web", "write_draft_file"],
+      "may_not_without_owner": ["publish", "send_message", "spend_money", "delete", "change_permissions"],
+      "approval": "Shane presses Approve in review.html",
+      "enabled": false,
+      "tests": "docs/key-integration/agents/AGENT_TESTS.md#article-drafter"
+    },
+    {
+      "id": "dm-drafter",
+      "name": "First hello and follow-up drafter",
+      "purpose": "Fills the approved DM templates with a lead's name; Shane taps send himself.",
+      "mode": "draft_only",
+      "may": ["read_crm", "write_draft_text"],
+      "may_not_without_owner": ["publish", "send_message", "spend_money", "delete", "change_permissions"],
+      "approval": "Shane copies and sends each message by hand",
+      "enabled": true,
+      "tests": "docs/key-integration/agents/AGENT_TESTS.md#dm-drafter"
+    },
+    {
+      "id": "reply-drafter",
+      "name": "Inbox reply drafter",
+      "purpose": "Suggests a reply to a website message using only approved company facts; flags anything unsure.",
+      "mode": "draft_only",
+      "may": ["read_inbox", "write_draft_text"],
+      "may_not_without_owner": ["publish", "send_message", "spend_money", "delete", "change_permissions", "quote_prices", "promise_results"],
+      "approval": "Shane reads, edits and sends",
+      "enabled": true,
+      "tests": "docs/key-integration/agents/AGENT_TESTS.md#reply-drafter"
+    }
+  ]
+}
