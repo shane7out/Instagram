@@ -50,7 +50,7 @@
       '<div class="kc-mid"><div class="kc-title">Certificate of Completion</div><div class="kc-rule"></div><div class="kc-sm">This certifies that</div>' +
       '<div class="kc-name">' + esc(o.name || 'Your Name') + '</div>' +
       '<div class="kc-sm" style="margin-top:1.2cqw">has completed the course and passed the assessment</div>' +
-      '<div class="kc-course">' + esc(o.course || '') + (o.level ? '<span class="kc-lv">LEVEL ' + esc(o.level) + '</span>' : '') + '</div>' + (/AI\/SI/.test(o.course || '') ? '<div class="kc-def">AI/SI means Artificial Intelligence and Superintelligence</div>' : '') + '</div>' +
+      '<div class="kc-course">' + esc(o.course || '') + (o.level ? '<span class="kc-lv">LEVEL ' + esc(o.level) + '</span>' : '') + '</div>' + (/AI\/SI/.test(o.course || '') ? '<div class="kc-def">AI/SI is one technology: Artificial Intelligence, now also called Superintelligence</div>' : '') + '</div>' +
       '<div class="kc-row"><div class="kc-col"><b class="sig">' + esc(o.signer || 'Shane Christensen') + '</b><div class="ln">' + esc(o.signerRole || 'Founder, Key Technologies') + '</div></div>' +
       '<div class="kc-seal">' + seal() + '</div>' +
       '<div class="kc-col"><b class="sig" style="font:700 2.1cqw/1.2 Georgia,serif;font-style:normal">' + esc(o.date || '') + '</b><div class="ln">Date issued</div></div></div>' +
