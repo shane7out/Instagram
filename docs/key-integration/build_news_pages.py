@@ -60,8 +60,8 @@ for k, d in enumerate(posts):
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": d['title'][:110], "description": d.get('summary', ''), "datePublished": d['dt'].isoformat(), "dateModified": d['dt'].isoformat(),
           "mainEntityOfPage": url, "url": url, "inLanguage": "en", "articleSection": KICK.get(d.get('topic'), 'News'),
           "author": {"@type": "Organization", "name": "Key Technologies (written by AI/SI)", "url": BASE}, "publisher": {"@type": "Organization", "name": "KeyTechnologies.si", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "apple-touch-icon.png"}},
-          "image": BASE + "og-image-6.png", "isPartOf": {"@type": "Blog", "name": "News from KeyTechnologies.si", "url": BASE + "news.html"}}
-    seo = (f'\n<link rel="canonical" href="{url}"><meta property="og:type" content="article"><meta property="og:title" content="{e(d["title"])}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}og-image-6.png"><meta name="twitter:card" content="summary_large_image">'
+          "image": BASE + "og-image-9.jpg", "isPartOf": {"@type": "Blog", "name": "News from KeyTechnologies.si", "url": BASE + "news.html"}}
+    seo = (f'\n<link rel="canonical" href="{url}"><meta property="og:type" content="article"><meta property="og:title" content="{e(d["title"])}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}og-image-9.jpg"><meta name="twitter:card" content="summary_large_image">'
            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<!--/demo-seo-head-->')
     page = tpl[:head_end]
     page = re.sub(r'<title>.*?</title>', f'<title>{e(d["title"])} | KeyTechnologies.si</title>', page, count=1, flags=re.S)

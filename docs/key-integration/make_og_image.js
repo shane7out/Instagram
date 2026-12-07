@@ -1,4 +1,4 @@
-// Makes the link-preview picture (og-image-8.png, 1200x630): the key + KeyTechnologies.si, the headline, the blue ring frame. No dots.
+// Makes the link-preview picture (og-image-9.jpg, 1200x630): the key + KeyTechnologies.si, the headline, the blue ring frame. No dots.
 // usage: NODE_PATH=$(npm root -g) node docs/key-integration/make_og_image.js   (site served on localhost:8190)
 const { chromium } = require('playwright');
 const HTML = `<body style="margin:0;width:1200px;height:630px;background:#0f171e;position:relative;overflow:hidden;font-family:Lato,-apple-system,'Segoe UI',Arial,sans-serif;color:#fff">
@@ -12,4 +12,4 @@ const HTML = `<body style="margin:0;width:1200px;height:630px;background:#0f171e
 <div style="position:absolute;left:0;right:0;bottom:78px;text-align:center;font-weight:700;font-size:32px;color:#b9d6ea;letter-spacing:.02em">Las Vegas, Nevada &nbsp;&middot;&nbsp; Call or text (702)&nbsp;430-2150</div></body>`;
 (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   await p.setContent(HTML); await p.waitForTimeout(1200);
-  await p.screenshot({ path: '/home/user/Instagram/sites/key-technologies/og-image-8.png' }); await b.close(); console.log('ok'); })();
+  await p.screenshot({ path: '/home/user/Instagram/sites/key-technologies/og-image-9.jpg', type: 'jpeg', quality: 90 }); await b.close(); console.log('ok'); })();
