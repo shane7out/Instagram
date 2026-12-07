@@ -650,7 +650,7 @@
         <details class="menu" id="menu">
           <summary class="btn sq" aria-label="More options">&#8943;</summary>
           <div class="menubox">
-            <button type="button" class="btn" id="alertBtn" aria-pressed="false">Alerts: off</button>
+            <button type="button" class="btn" id="alertBtn" aria-pressed="false">Alerts and chime: off</button>
             <button type="button" class="btn" id="autoBtn" aria-pressed="false">Auto-refresh: off</button>
             <button type="button" class="btn" id="csvViews">Download visits (CSV)</button>
             <button type="button" class="btn" id="csvEvents">Download clicks (CSV)</button>
@@ -986,13 +986,24 @@ function tone(freq, start, len) {
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
   o.start(t); o.stop(t + len + 0.05);
 }
+function chime(f, start, len, vol) {
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime + start;
+  o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(audioCtx.destination);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.start(t); o.stop(t + len + 0.05);
+}
 function beep(strong) {
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
-    if (strong) { tone(660, 0, 0.18); tone(880, 0.2, 0.18); tone(1175, 0.4, 0.3); } else { tone(740, 0, 0.18); }
+    if (strong) { chime(880, 0, 0.5, 0.22); chime(1175, 0.16, 0.55, 0.22); chime(1568, 0.34, 0.8, 0.2); }
+    else { chime(988, 0, 0.45, 0.16); chime(1319, 0.12, 0.7, 0.14); }   // a soft two-note chime for a new visit
   } catch (e) {}
 }
+// browsers only allow sound after a touch: the first tap anywhere on this page switches the sound on
+function unlockSound() { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); } catch (e) {} }
+document.addEventListener("pointerdown", unlockSound, { once: true, passive: true });
+document.addEventListener("keydown", unlockSound, { once: true });
 function toast(text, sub, cls) {
   var d = document.createElement("div"); d.className = "toast" + (cls ? " " + cls : ""); d.setAttribute("role", "status");
   d.textContent = text; if (sub) { var s = document.createElement("small"); s.textContent = sub; d.appendChild(s); }
@@ -1007,6 +1018,7 @@ function checkNew() {
   if (!ALERTS) return;
   if (seenViews === null) { seenViews = {}; seenEvents = {}; RAW.views.forEach(function (v) { seenViews[v.id] = 1; }); RAW.events.forEach(function (e) { seenEvents[e.id] = 1; }); return; }
   var nv = RAW.views.filter(function (v) { return !seenViews[v.id]; }), ne = RAW.events.filter(function (e) { return !seenEvents[e.id]; });
+  nv = nv.filter(function (v) { return !isMe(v); }); ne = ne.filter(function (e) { return !isMe(e); });
   nv.forEach(function (v) { seenViews[v.id] = 1; }); ne.forEach(function (e) { seenEvents[e.id] = 1; });
   var leads = ne.filter(function (e) { return e.k === "l"; });
   var asks = ne.filter(function (e) { return e.k === "c" && /book-a-call|phone/.test(e.n || ""); });
@@ -1026,7 +1038,7 @@ function checkNew() {
 document.addEventListener("visibilitychange", function () { if (!document.hidden) { unread = 0; document.title = "Visitors — Key Technologies"; } });
 function setAlerts(on, fromClick) {
   ALERTS = on; seenViews = null; seenEvents = null;
-  var b = $("alertBtn"); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "Alerts: on (checks every 20 s)" : "Alerts: off";
+  var b = $("alertBtn"); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "Alerts and chime: on" : "Alerts and chime: off";
   if (alertTimer) { clearInterval(alertTimer); alertTimer = null; }
   try { localStorage.setItem("kt_alerts", on ? "1" : "0"); } catch (e) {}
   if (!on) return;
@@ -1039,6 +1051,8 @@ function setAlerts(on, fromClick) {
   }
 }
 $("alertBtn").addEventListener("click", function () { setAlerts(!ALERTS, true); });
+// the chime is ON by default while this page is open (Shane 2026-12-07); the button switches it off and the choice is remembered
+try { if (localStorage.getItem("kt_alerts") !== "0") setTimeout(function () { setAlerts(true, false); }, 1200); } catch (e) {}
 
 // ---------- helpers ----------
 function refDomain(ref) {
@@ -1212,8 +1226,8 @@ function renderVideos(ve) {
 function render() {
   var days = Number($("range").value), cutoff = Math.max(days > 0 ? Date.now() - days * 86400000 : 0, LAUNCH);
   var keep = function (r) { return days === -1 ? r.t < LAUNCH : r.t >= cutoff; };
-  var views = RAW.views.filter(keep);
-  var events = RAW.events.filter(keep);
+  var views = RAW.views.filter(keep).filter(function (v) { return !isMe(v); });
+  var events = RAW.events.filter(keep).filter(function (e) { return !isMe(e); });
   // time on page and scroll depth, matched to a view by its code (keep the biggest value per view)
   var eng = {};
   events.forEach(function (e) { if (e.k === "d" && e.v) { var c = eng[e.v]; if (!c || (e.dur || 0) > c.dur) eng[e.v] = { dur: e.dur || 0, sc: e.sc || 0 }; } });
@@ -1343,6 +1357,40 @@ function zoomSvg(cLat, cLon, degW, pts, label) {
 }
 function miles(deg, lat) { return Math.round(deg * 69 * Math.cos(lat * Math.PI / 180)); }
 function wmedian(items, key) { var a = items.slice().sort(function (p, q) { return p[key] - q[key]; }), tot = a.reduce(function (s, p) { return s + p.n; }, 0), acc = 0; for (var i = 0; i < a.length; i++) { acc += a[i].n; if (acc >= tot / 2) return a[i][key]; } return 0; }
+
+// ---------- pinch to zoom, two-finger move, wheel and drag on the zoom maps (Shane 2026-12-07) ----------
+(function () {
+  var timer = null;
+  function geom(box) { var svg = box.querySelector("svg"); if (!svg) return null; var vb = svg.getAttribute("viewBox").split(" ").map(Number); return { svg: svg, x0: vb[0], y0: vb[1], w: vb[2], h: vb[3], r: svg.getBoundingClientRect() }; }
+  function setVB(g, x0, y0, w) { var h = w * 0.62; w = Math.min(2000, Math.max(2000 / 360 * 0.2, w)); h = w * 0.62; x0 = Math.max(0, Math.min(2000 - w, x0)); y0 = Math.max(0, Math.min(1000 - h, y0)); g.svg.setAttribute("viewBox", x0.toFixed(2) + " " + y0.toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2)); g.x0 = x0; g.y0 = y0; g.w = w; g.h = h; }
+  function settle(box) {
+    clearTimeout(timer); timer = setTimeout(function () {
+      var g = geom(box); if (!g) return;
+      ZS[box.id] = { lat: 90 - (g.y0 + g.h / 2) / 1000 * 180, lon: (g.x0 + g.w / 2) / 2000 * 360 - 180, w: g.w / 2000 * 360 }; renderZoom(LASTV);
+    }, 220);
+  }
+  function zoomAt(box, g, mx, my, scale) { var fx = (mx - g.r.left) / g.r.width, fy = (my - g.r.top) / g.r.height, ux = g.x0 + fx * g.w, uy = g.y0 + fy * g.h, w2 = g.w * scale; setVB(g, ux - fx * w2, uy - fy * (w2 * 0.62), w2); }
+  ["zoom1", "zoom2"].forEach(function (id) {
+    var box = document.getElementById(id), p0 = null;
+    // two fingers: pinch (and move); one finger keeps scrolling the page
+    box.addEventListener("touchstart", function (e) { if (e.touches.length === 2) { var a = e.touches[0], b = e.touches[1]; p0 = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), mx: (a.clientX + b.clientX) / 2, my: (a.clientY + b.clientY) / 2, g: geom(box) }; if (p0.g) { p0.x0 = p0.g.x0; p0.y0 = p0.g.y0; p0.w = p0.g.w; } else p0 = null; } else p0 = null; }, { passive: true });
+    box.addEventListener("touchmove", function (e) {
+      if (!p0 || e.touches.length !== 2) return; e.preventDefault();
+      var a = e.touches[0], b = e.touches[1], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), mx = (a.clientX + b.clientX) / 2, my = (a.clientY + b.clientY) / 2, g = p0.g;
+      var scale = p0.d / Math.max(10, d), w2 = p0.w * scale, fx = (p0.mx - g.r.left) / g.r.width, fy = (p0.my - g.r.top) / g.r.height;
+      var ux = p0.x0 + fx * p0.w, uy = p0.y0 + fy * (p0.w * 0.62);
+      var fx2 = (mx - g.r.left) / g.r.width, fy2 = (my - g.r.top) / g.r.height;
+      setVB(g, ux - fx2 * w2, uy - fy2 * (w2 * 0.62), w2);
+    }, { passive: false });
+    box.addEventListener("touchend", function (e) { if (p0 && e.touches.length < 2) { p0 = null; settle(box); } });
+    // computer: wheel zooms, drag moves
+    box.addEventListener("wheel", function (e) { var g = geom(box); if (!g) return; e.preventDefault(); zoomAt(box, g, e.clientX, e.clientY, e.deltaY > 0 ? 1.25 : 0.8); settle(box); }, { passive: false });
+    var drag = null;
+    box.addEventListener("mousedown", function (e) { var g = geom(box); if (!g || e.target.closest(".zdot, button")) return; drag = { x: e.clientX, y: e.clientY, g: g, x0: g.x0, y0: g.y0 }; });
+    window.addEventListener("mousemove", function (e) { if (!drag || !drag.g.svg.isConnected) return; var g = drag.g; setVB(g, drag.x0 - (e.clientX - drag.x) / g.r.width * g.w, drag.y0 - (e.clientY - drag.y) / g.r.height * g.h, g.w); });
+    window.addEventListener("mouseup", function () { if (drag) { var moved = drag.g.svg.isConnected; drag = null; if (moved) settle(box); } });
+  });
+})();
 function renderMenuStat(views, events) {
   var box = $("menuStat"); if (!box) return;
   var clicks = {}, first = 0;
@@ -1356,9 +1404,15 @@ function renderMenuStat(views, events) {
   box.innerHTML = "<div class='kpis' style='grid-template-columns:repeat(3,1fr)'><div class='kpi'><div class='n'>" + yes + "</div><div class='l'>tapped Menu</div></div><div class='kpi'><div class='n'>" + no + "</div><div class='l'>did not tap it</div></div><div class='kpi'><div class='n'>" + pct + "%</div><div class='l'>tapped it</div></div></div>" +
     "<p class='note'>People counted since " + esc(new Date(first).toLocaleDateString([], { month: "short", day: "numeric" })) + " (robot-like visits left out). By page views: " + vYes + " of " + vTotal + " page views had a Menu tap. A person counts once, however many pages they opened.</p>";
 }
+var ME = {}; try { ME = JSON.parse(localStorage.getItem("kt_report_me") || "{}") || {}; } catch (e) { ME = {}; }
+function isMe(v) { return !!(v && v.pid && ME[v.pid]); }
+function saveMe() { try { localStorage.setItem("kt_report_me", JSON.stringify(ME)); } catch (e) {} }
 var ZS = {}, LASTV = [];
 document.addEventListener("click", function (e) {
-  var t = e.target, out = t.closest && t.closest("[data-zoomout]");
+  var t = e.target, mb = t.closest && t.closest("[data-me]");
+  if (mb) { ME[mb.getAttribute("data-me")] = 1; saveMe(); render(); return; }
+  if (t.closest && t.closest("[data-meclear]")) { ME = {}; saveMe(); render(); return; }
+  var out = t.closest && t.closest("[data-zoomout]");
   if (out) { delete ZS[out.getAttribute("data-zoomout")]; renderZoom(LASTV); return; }
   var d = t.closest && t.closest(".zdot"); if (!d) return;
   var box = d.closest("#zoom1, #zoom2"); if (!box) return;
@@ -1390,13 +1444,13 @@ function renderZoom(views) {
     if (a1) { cLat = a1.lat; cLon = a1.lon; w1 = a1.w; }
     var c2 = a2 ? { lat: a2.lat, lon: a2.lon, label: a2.label || cc1.label } : cc1; if (a2) w2 = a2.w;
     var back = function (id) { return "<button type='button' class='zout' data-zoomout='" + id + "'>Zoom out</button>"; };
-    box1.dataset.w = w1; box2.dataset.w = w2;
+    box1.dataset.w = w1; box2.dataset.w = w2; box1.dataset.lat = cLat; box1.dataset.lon = cLon; box2.dataset.lat = c2.lat; box2.dataset.lon = c2.lon;
     box1.innerHTML = zoomSvg(cLat, cLon, w1, pts, "") + "<p class='note'>" + (a1 ? "Zoomed in. " : "Centered where most visitors are. ") + "About " + miles(w1, cLat).toLocaleString() + " miles across. Tap a dot to zoom in on it. " + (a1 ? back("zoom1") : "") + "</p>";
     box2.innerHTML = zoomSvg(c2.lat, c2.lon, w2, pts, "") + "<p class='note'>" + (a2 ? "Zoomed in. " : "Closer, around " + esc(cc1.label) + ". ") + "About " + miles(w2, c2.lat) + " miles across. Tap a dot to zoom in on it. " + (a2 ? back("zoom2") : "") + "</p>";
   }
   // the four live boxes: the four most recent real visitors
   var by = {}, order = [];
-  RAW.views.slice().sort(function (a, b) { return b.t - a.t; }).forEach(function (v) { if (v.rob) return; var k = v.pid || v.v || v.s || v.id; if (!by[k]) { by[k] = []; order.push(k); } by[k].push(v); });
+  RAW.views.slice().sort(function (a, b) { return b.t - a.t; }).forEach(function (v) { if (v.rob || isMe(v)) return; var k = v.pid || v.v || v.s || v.id; if (!by[k]) { by[k] = []; order.push(k); } by[k].push(v); });
   var html = "";
   order.slice(0, 4).forEach(function (k, i) {
     var vs = by[k], v = vs[0], isLive = v.t >= now - 300000, kn = v.pid && KNOWN[v.pid];
@@ -1414,9 +1468,10 @@ function renderZoom(views) {
       row("Place", esc(placeOf(v))) + row("On the site", esc(isLive ? spanText(now - startT) + " (since " + new Date(startT).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ")" : (v.dur != null ? dur(v.dur) + " on the last page" : ""))) +
       row("Now on", esc(pageName(v.page))) + row("Pages this visit", sv.length > 1 ? String(sv.length) : "") + row("Visitor", esc(visits)) + row("Device", esc(deviceText(v))) +
       row("Network", esc(net)) + row("IP address", v.ip ? "<span class='ip'>" + esc(v.ip) + "</span>" : "") + row("Came from", esc(srcName(v) || "direct")) +
-      row("Scrolled", v.sc != null ? v.sc + "%" : "") + row("Language", esc([v.lang, v.tz].filter(Boolean).join(" · "))) + (v.app ? row("Opened in", esc(v.app) + " app") : "") + "</div></div>";
+      row("Scrolled", v.sc != null ? v.sc + "%" : "") + row("Language", esc([v.lang, v.tz].filter(Boolean).join(" · "))) + (v.app ? row("Opened in", esc(v.app) + " app") : "") + (v.pid ? "<div class='zr'><span></span><button type='button' class='zout' data-me='" + esc(v.pid) + "'>This is me: hide my visits</button></div>" : "") + "</div></div>";
   });
-  live4.innerHTML = html || "<div class='empty'>Nobody yet.</div>";
+  var hid = Object.keys(ME).length;
+  live4.innerHTML = (html || "<div class='empty'>Nobody yet.</div>") + (hid ? "<p class='note' style='grid-column:1/-1'>" + hid + " of your own device" + (hid === 1 ? " is" : "s are") + " hidden from this report. <button type='button' class='zout' data-meclear='1'>Show them again</button></p>" : "");
 }
 function renderMap(views, events, days) {
   var geoViews = views.filter(function (v) { return typeof v.lat === "number" && typeof v.lon === "number"; });

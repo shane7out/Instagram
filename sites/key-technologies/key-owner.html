@@ -430,7 +430,7 @@ iframe{display:block;width:100%;border:1.5px solid rgba(76,195,241,.35);border-r
 <script>
 (function () {
   var gate = document.getElementById('gate'), screen = document.getElementById('screen'), built = false;
-  function frame(id, src, box) { var f = document.createElement('iframe'); f.id = id; f.src = src; f.title = id === 'fInbox' ? 'Email and messages' : 'Visitor stats'; f.setAttribute('loading', 'eager'); document.getElementById(box).appendChild(f); return f; }
+  function frame(id, src, box) { var f = document.createElement('iframe'); f.id = id; f.src = src; f.title = id === 'fInbox' ? 'Email and messages' : 'Visitor stats'; f.setAttribute('loading', 'eager'); f.setAttribute('allow', 'autoplay'); document.getElementById(box).appendChild(f); return f; }
   function fit() {
     var f = document.getElementById('fStats'); if (!f) return;
     try { var d = f.contentDocument, h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0); if (h > 300) f.style.height = (h + 8) + 'px'; } catch (e) {}
