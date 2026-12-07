@@ -4,10 +4,10 @@
        browser language, time zone, device type (phone/tablet/desktop), the in-app browser if there is one (Instagram,
        Facebook, TikTok), a campaign tag if the link had one (utm_*), a random tab id that is forgotten when the tab
        closes, and a random visitor id kept on this device so a returning visitor is recognised;
-     - the rough place (2026-12-07, Shane: "I want the city dots back"): one lookup to ipwho.is, which sees the visitor's IP address
-       to answer. We record ONLY the city, region, country and a map spot rounded to about a mile. The IP address itself and the
-       internet provider are NOT stored. The result is kept on the device for 12 hours; nothing is looked up for the owner's
-       browsers or for visitors with Do Not Track / Global Privacy Control;
+     - the rough place and the device (2026-12-07, Shane): one lookup to ipwho.is gives the IP address, city, region, country, a map spot
+       rounded to about a mile and the internet provider; the browser gives the system, browser, screen size, network type and phone model
+       where it says it. Only the signed-in owner can read these records. The place result is kept on the device for 12 hours; nothing is
+       looked up or recorded for the owner's browsers or for visitors with Do Not Track / Global Privacy Control;
      - how long the page was actually in view and how far down it was scrolled;
      - which main buttons and links were pressed (name only), which form was sent (the form's name only, never
        what was typed), and which addresses led to the "page not found" page;
@@ -92,32 +92,57 @@
     } catch (e) {}
   })();
 
-  // ---------- the rough place (one outside lookup, kept on the device for 12 hours; no IP address and no provider are stored) ----------
+  // ---------- the rough place and the device (Shane, 2026-12-07: "IP address, who is coming in, what phone, anything I can pull in") ----------
+  // One outside lookup (ipwho.is, kept on the device for 12 hours) gives the city, region, country, a map spot rounded to about a mile, the IP address and the
+  // internet provider. The device details come from the browser itself: system, browser, screen size, network type, and the phone model where the browser says it.
+  // All of it goes into a "g" event that only the signed-in owner can read.
+  function device() {
+    var ua = String(nav.userAgent || ''), d = {}, m;
+    if (/iPhone|iPad|iPod/.test(ua)) { d.os = /iPad/.test(ua) ? 'iPadOS' : 'iOS'; m = ua.match(/OS (\d+)[_.](\d+)/); if (m) d.osv = m[1] + '.' + m[2]; }
+    else if (/Android/.test(ua)) { d.os = 'Android'; m = ua.match(/Android (\d+(?:\.\d+)?)/); if (m) d.osv = m[1]; m = ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|\))/); if (m && !/^(K|Linux)$/.test(m[1])) d.mdl = clean(m[1], 40); }
+    else if (/Windows/.test(ua)) d.os = 'Windows';
+    else if (/Mac OS X|Macintosh/.test(ua)) d.os = 'macOS';
+    else if (/CrOS/.test(ua)) d.os = 'ChromeOS';
+    else if (/Linux/.test(ua)) d.os = 'Linux';
+    d.br = /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /FxiOS|Firefox/.test(ua) ? 'Firefox' : /CriOS|Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : '';
+    if (!d.br) delete d.br;
+    try { var sw = Math.round(screen.width || 0), sh = Math.round(screen.height || 0); if (sw && sh) d.scr = Math.min(sw, sh) + 'x' + Math.max(sw, sh); } catch (e) {}
+    try { if (window.devicePixelRatio) d.dpr = Math.round(window.devicePixelRatio * 100) / 100; } catch (e) {}
+    try { var c = nav.connection; if (c) { var t = c.type || c.effectiveType; if (t) d.net = clean(t, 12); } } catch (e) {}
+    return d;
+  }
   function lookup(cb) {
-    var G = null; try { G = JSON.parse(localStorage.getItem('kt_geo2') || 'null'); } catch (e) {}
+    var G = null; try { G = JSON.parse(localStorage.getItem('kt_geo3') || 'null'); } catch (e) {}
     if (G && G.cc && Date.now() - (G.t || 0) < 12 * 3600 * 1000) return cb(G);
     var done = false;
-    function fin(g) { if (done) return; done = true; if (g) { g.t = Date.now(); try { localStorage.setItem('kt_geo2', JSON.stringify(g)); } catch (e) {} } cb(g || null); }
+    function fin(g) { if (done) return; done = true; if (g) { g.t = Date.now(); try { localStorage.setItem('kt_geo3', JSON.stringify(g)); } catch (e) {} } cb(g || null); }
     function num(x) { x = Number(x); return isFinite(x) ? Math.round(x * 100) / 100 : null; }
     try {
-      fetch('https://ipwho.is/?fields=success,city,region,country_code,latitude,longitude').then(function (r) { return r.json(); }).then(function (j) {
-        fin(j && j.success !== false && j.country_code ? { city: j.city, reg: j.region, cc: j.country_code, lat: num(j.latitude), lon: num(j.longitude) } : null);
+      fetch('https://ipwho.is/?fields=success,ip,city,region,country_code,latitude,longitude,connection').then(function (r) { return r.json(); }).then(function (j) {
+        fin(j && j.success !== false && j.country_code ? { ip: j.ip, city: j.city, reg: j.region, cc: j.country_code, lat: num(j.latitude), lon: num(j.longitude), isp: j.connection && j.connection.isp } : null);
       }).catch(function () { fin(null); });
     } catch (e) { fin(null); }
     setTimeout(function () { fin(null); }, 6000);
   }
   lookup(function (g) {
-    if (!g) return;
+    g = g || {};
     var e = { t: Date.now(), k: 'g', p: page, v: vid };
     if (sid) e.s = sid;
     if (pid) e.pid = pid;
     if (inapp) e.app = inapp;
+    if (g.ip) e.ip = clean(g.ip, 45);
     if (g.city) e.city = clean(g.city, 80);
     if (g.reg) e.reg = clean(g.reg, 80);
     if (/^[A-Za-z]{2}$/.test(g.cc || '')) e.cc = String(g.cc).toUpperCase();
     if (typeof g.lat === 'number' && g.lat >= -90 && g.lat <= 90) e.lat = g.lat;
     if (typeof g.lon === 'number' && g.lon >= -180 && g.lon <= 180) e.lon = g.lon;
-    setTimeout(function () { if (newRules) post('/events', e, true); }, 1500);
+    if (g.isp) e.isp = clean(g.isp, 100);
+    var dv = device(), full = {}; for (var k in e) full[k] = e[k]; for (var k2 in dv) full[k2] = dv[k2];
+    // if the database has not been given the newer device fields yet, send the plain place event again so nothing is lost
+    setTimeout(function () {
+      if (!newRules) return;
+      try { fetch(DB + '/events.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(full), keepalive: true }).then(function (r) { if (r && r.ok === false) post('/events', e, true); }).catch(function () {}); } catch (x) {}
+    }, 1500);
   });
 
   // ---------- events (names only) ----------

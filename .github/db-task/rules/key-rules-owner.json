@@ -63,7 +63,7 @@
   "events": {
    "$id": {
     ".write": "!data.exists() && newData.exists()",
-    ".validate": "newData.hasChildren(['t','k']) && newData.child('t').isNumber() && newData.child('k').isString() && (newData.child('k').val() == 'd' || newData.child('k').val() == 'c' || newData.child('k').val() == 'l' || newData.child('k').val() == 'n' || newData.child('k').val() == 'g') && (!newData.child('p').exists() || (newData.child('p').isString() && newData.child('p').val().length <= 160)) && (!newData.child('s').exists() || (newData.child('s').isString() && newData.child('s').val().length <= 40)) && (!newData.child('v').exists() || (newData.child('v').isString() && newData.child('v').val().length <= 40)) && (!newData.child('n').exists() || (newData.child('n').isString() && newData.child('n').val().length <= 100)) && (!newData.child('dur').exists() || (newData.child('dur').isNumber() && newData.child('dur').val() >= 0 && newData.child('dur').val() <= 86400)) && (!newData.child('sc').exists() || (newData.child('sc').isNumber() && newData.child('sc').val() >= 0 && newData.child('sc').val() <= 100)) && (!newData.child('pid').exists() || (newData.child('pid').isString() && newData.child('pid').val().matches(/^[a-z0-9]{10,40}$/))) && (!newData.child('ip').exists() || (newData.child('ip').isString() && newData.child('ip').val().length <= 45)) && (!newData.child('city').exists() || (newData.child('city').isString() && newData.child('city').val().length <= 80)) && (!newData.child('reg').exists() || (newData.child('reg').isString() && newData.child('reg').val().length <= 80)) && (!newData.child('cc').exists() || (newData.child('cc').isString() && newData.child('cc').val().matches(/^[A-Z]{2}$/))) && (!newData.child('lat').exists() || (newData.child('lat').isNumber() && newData.child('lat').val() >= -90 && newData.child('lat').val() <= 90)) && (!newData.child('lon').exists() || (newData.child('lon').isNumber() && newData.child('lon').val() >= -180 && newData.child('lon').val() <= 180)) && (!newData.child('isp').exists() || (newData.child('isp').isString() && newData.child('isp').val().length <= 100)) && (!newData.child('app').exists() || (newData.child('app').isString() && newData.child('app').val().length <= 12))",
+    ".validate": "newData.hasChildren(['t','k']) && newData.child('t').isNumber() && newData.child('k').isString() && (newData.child('k').val() == 'd' || newData.child('k').val() == 'c' || newData.child('k').val() == 'l' || newData.child('k').val() == 'n' || newData.child('k').val() == 'g') && (!newData.child('p').exists() || (newData.child('p').isString() && newData.child('p').val().length <= 160)) && (!newData.child('s').exists() || (newData.child('s').isString() && newData.child('s').val().length <= 40)) && (!newData.child('v').exists() || (newData.child('v').isString() && newData.child('v').val().length <= 40)) && (!newData.child('n').exists() || (newData.child('n').isString() && newData.child('n').val().length <= 100)) && (!newData.child('dur').exists() || (newData.child('dur').isNumber() && newData.child('dur').val() >= 0 && newData.child('dur').val() <= 86400)) && (!newData.child('sc').exists() || (newData.child('sc').isNumber() && newData.child('sc').val() >= 0 && newData.child('sc').val() <= 100)) && (!newData.child('pid').exists() || (newData.child('pid').isString() && newData.child('pid').val().matches(/^[a-z0-9]{10,40}$/))) && (!newData.child('ip').exists() || (newData.child('ip').isString() && newData.child('ip').val().length <= 45)) && (!newData.child('city').exists() || (newData.child('city').isString() && newData.child('city').val().length <= 80)) && (!newData.child('reg').exists() || (newData.child('reg').isString() && newData.child('reg').val().length <= 80)) && (!newData.child('cc').exists() || (newData.child('cc').isString() && newData.child('cc').val().matches(/^[A-Z]{2}$/))) && (!newData.child('lat').exists() || (newData.child('lat').isNumber() && newData.child('lat').val() >= -90 && newData.child('lat').val() <= 90)) && (!newData.child('lon').exists() || (newData.child('lon').isNumber() && newData.child('lon').val() >= -180 && newData.child('lon').val() <= 180)) && (!newData.child('isp').exists() || (newData.child('isp').isString() && newData.child('isp').val().length <= 100)) && (!newData.child('app').exists() || (newData.child('app').isString() && newData.child('app').val().length <= 12)) && (!newData.child('os').exists() || (newData.child('os').isString() && newData.child('os').val().length <= 16)) && (!newData.child('osv').exists() || (newData.child('osv').isString() && newData.child('osv').val().length <= 16)) && (!newData.child('br').exists() || (newData.child('br').isString() && newData.child('br').val().length <= 24)) && (!newData.child('mdl').exists() || (newData.child('mdl').isString() && newData.child('mdl').val().length <= 40)) && (!newData.child('scr').exists() || (newData.child('scr').isString() && newData.child('scr').val().length <= 12)) && (!newData.child('dpr').exists() || (newData.child('dpr').isNumber() && newData.child('dpr').val() >= 0 && newData.child('dpr').val() <= 10)) && (!newData.child('net').exists() || (newData.child('net').isString() && newData.child('net').val().length <= 12))",
     "$other": {
      ".validate": false
     },
@@ -116,6 +116,27 @@
      ".validate": true
     },
     "app": {
+     ".validate": true
+    },
+    "os": {
+     ".validate": true
+    },
+    "osv": {
+     ".validate": true
+    },
+    "br": {
+     ".validate": true
+    },
+    "mdl": {
+     ".validate": true
+    },
+    "scr": {
+     ".validate": true
+    },
+    "dpr": {
+     ".validate": true
+    },
+    "net": {
      ".validate": true
     }
    }
