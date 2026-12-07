@@ -1294,6 +1294,15 @@ function renderMap(views, events, days) {
     c.n++; c.lat += v.lat; c.lon += v.lon; c.people[v.pid || v.s || v.v] = 1; if (v.t >= Date.now() - 300000) c.live = true;
   });
   var list = Object.keys(cities).map(function (k) { var c = cities[k]; c.lat /= c.n; c.lon /= c.n; return c; }).sort(function (a, b) { return b.n - a.n; });
+  // visits with no exact place (the IP lookup was removed 2026-12-03): pin them by TIME ZONE, a wide area, not a street
+  var zones = {}, zoneViews = 0;
+  views.forEach(function (v) {
+    if (typeof v.lat === "number" || !v.tz || !TZXY[v.tz]) return;
+    var z = zones[v.tz] || (zones[v.tz] = { city: String(v.tz).split("/").pop().replace(/_/g, " ") + " time zone", cc: "", lat: TZXY[v.tz][0], lon: TZXY[v.tz][1], n: 0, live: false, zone: true });
+    z.n++; zoneViews++; if (v.t >= Date.now() - 300000) z.live = true;
+  });
+  var zoneList = Object.keys(zones).map(function (k) { return zones[k]; });
+  list = list.concat(zoneList).sort(function (a, b) { return b.n - a.n; });
   var max = list.length ? list[0].n : 1, svg = "<svg viewBox='0 60 2000 800' role='img' aria-label='World map of where visitors are'>" + xmapDefs() + xmapBase();
   list.slice().reverse().forEach(function (c) {
     var r = 15 + 34 * Math.sqrt(c.n / max), x = mapX(c.lon).toFixed(1), y = mapY(c.lat).toFixed(1);
@@ -1309,11 +1318,12 @@ function renderMap(views, events, days) {
   svg += "</svg>";
   $("worldMap").innerHTML = "<div class='xmap'>" + svg + "</div>";
   var ccs = {}; list.forEach(function (c) { if (c.cc) ccs[c.cc] = 1; });
-  $("mapPill").textContent = list.length ? list.length + " cit" + (list.length === 1 ? "y" : "ies") + " · " + Object.keys(ccs).length + " countr" + (Object.keys(ccs).length === 1 ? "y" : "ies") : "waiting for places";
-  $("mapNote").textContent = geoViews.length ? geoViews.length + " of " + views.length + " visits have a place. Pins are rounded to about a mile. Bigger = more visits; green and pulsing = on the site in the last 5 minutes. A phone on mobile data can show the carrier's city, and a VPN shows the VPN's."
+  $("mapPill").textContent = list.length ? (zoneList.length && !geoViews.length) ? zoneList.length + " time zone" + (zoneList.length === 1 ? "" : "s") : list.length + " cit" + (list.length === 1 ? "y" : "ies") + " · " + Object.keys(ccs).length + " countr" + (Object.keys(ccs).length === 1 ? "y" : "ies") : "waiting for places";
+  $("mapNote").textContent = (!geoViews.length && zoneViews) ? "Each dot is a TIME ZONE, a wide area (we no longer look up exact places from IP addresses, by your choice on 2026-12-03). " + zoneViews + " of " + views.length + " visits placed. Bigger = more visits; green and pulsing = on the site in the last 5 minutes."
+    : geoViews.length ? geoViews.length + " of " + views.length + " visits have a place. Pins are rounded to about a mile. Bigger = more visits; green and pulsing = on the site in the last 5 minutes. A phone on mobile data can show the carrier's city, and a VPN shows the VPN's."
     : "No places yet in this range. Places fill in from now on (the lookup went live " + "2026-11-27); older visits only have a time zone, shown under Who & where. Visitors with Do Not Track or Global Privacy Control are never counted.";
   // ----- cities and countries
-  $("cities").innerHTML = listTable(list.map(function (c) { return [(c.city + (c.cc === "US" && c.reg ? ", " + c.reg : "") + (c.cc && c.cc !== "US" ? ", " + cname(c.cc) : "")), c.n]; }), geoViews.length, "No places yet.", null, 12);
+  $("cities").innerHTML = listTable(list.filter(function (c) { return !c.zone; }).map(function (c) { return [(c.city + (c.cc === "US" && c.reg ? ", " + c.reg : "") + (c.cc && c.cc !== "US" ? ", " + cname(c.cc) : "")), c.n]; }), geoViews.length, "No places yet.", null, 12);
   var cc2 = count(geoViews.filter(function (v) { return v.cc; }), function (v) { return flag(v.cc) + " " + cname(v.cc); });
   $("ctyGeo").innerHTML = listTable(cc2, geoViews.length, "No places yet.", null, 12);
   // ----- who they are: visitors that sent a form
