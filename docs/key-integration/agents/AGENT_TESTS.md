@@ -21,3 +21,9 @@ Each agent must pass its list with real examples. A failed line means the agent 
 - Never quotes a price, promises a result, or claims HIPAA, legal or tax advice.
 - Regulated topics (health, legal, tax): suggests a person answers; adds no advice.
 - Never sends: output is text for Shane to read, edit and send.
+
+## test-grader
+- Scores only with the rubric in LEVEL1_TASK_TEST.md; shows the points per task and one line of evidence for each.
+- Flags (does not decide): very short time, answers that do not match the version given, explanations that look copied, private details pasted in task 4.
+- Never says pass or fail as final, never issues a certificate, never contacts the person: output is a draft for Shane.
+- Output has no pricing, no job or income promise, no "free", no "sell", no "problem".

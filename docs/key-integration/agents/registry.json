@@ -84,6 +84,27 @@
       "enabled": false,
       "tests": "docs/key-integration/agents/AGENT_TESTS.md#reply-drafter",
       "knowledge": "knowledge/company-facts.json"
+    },
+    {
+      "id": "test-grader",
+      "name": "Level 1 test grader",
+      "purpose": "Drafts a score and notes for a Level 1 task test submission using the written rubric.",
+      "mode": "draft_only",
+      "may": [
+        "read_inbox",
+        "write_draft_text"
+      ],
+      "may_not_without_owner": [
+        "publish",
+        "send_message",
+        "spend_money",
+        "delete",
+        "change_permissions",
+        "issue_certificate"
+      ],
+      "approval": "Shane reads, edits and decides every score and every certificate",
+      "enabled": false,
+      "tests": "docs/key-integration/agents/AGENT_TESTS.md#test-grader"
     }
   ]
 }
