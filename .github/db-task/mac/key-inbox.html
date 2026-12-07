@@ -575,7 +575,7 @@
   var SOURCE_LABELS = {
     'homepage-short-form': 'Homepage', 'homepage-full-form': 'Homepage (full)', 'homepage-website-audit': 'Free review',
     'real-estate-landing': 'Real estate', 'medical-dental-landing': 'Medical / dental', 'law-landing': 'Law',
-    'ecommerce-landing': 'E-commerce', 'lvr-rewards-contact': 'LVR Rewards'
+    'ecommerce-landing': 'E-commerce', 'lvr-rewards-contact': 'LVR Rewards', 'talent-listing-request': 'Talent board request', 'talent-contact': 'Talent board contact'
   };
   var STATUSES = [['new', 'New'], ['contacted', 'Contacted'], ['responded', 'Responded'], ['client', 'Client'], ['dead', 'Not interested']];
   var HIDE_KEYS = { _id: 1, _kind: 1, _t: 1, pid: 1, landingPage: 1, consent: 1, emailOk: 1, smsOk: 1, createdAt: 1, at: 1, source: 1 };
@@ -717,6 +717,20 @@
         fetch(DB + '/key_leads/leads/' + encodeURIComponent(m._id) + '.json', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: s[0] }) })
           .then(function (r) { if (!r.ok) throw 0; m.status = s[0]; renderDetail(); toast('Marked ' + s[1].toLowerCase()); }).catch(function () { toast('Could not save. Are you signed in?'); }); }); st.appendChild(b); });
       d.appendChild(st);
+    }
+    if (m._kind === 'form' && m.source === 'talent-listing-request') { /* TALENT01: Shane checks the code on the check page, then lists the person on the public board (owner-only write) */
+      var tb = el('div', 'actions'), cc = String(m.certCode || '').toUpperCase(), okc = /^KT-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(cc), pid = cc.toLowerCase();
+      var chk = link('Check certificate code', 'https://keytechnologies.si/verify.html?c=' + encodeURIComponent(cc)); chk.target = '_blank'; chk.rel = 'noopener'; tb.appendChild(chk);
+      function putProfile(lv, ct) { var nm = String(m.displayName || '').trim().slice(0, 40); if (!okc || nm.length < 2) { toast('Needs a valid code and name'); return; }
+        var prof = { name: nm, level: lv, classes: ct, code: cc, at: Date.now() }; if (m.line) prof.line = String(m.line).slice(0, 160);
+        fetch(DB + '/key_talent/profiles/' + encodeURIComponent(pid) + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(prof) })
+          .then(function (r) { if (!r.ok) throw 0; toast('Listed on the board'); }).catch(function () { toast('Could not list. Are you signed in as owner?'); }); }
+      var lb = el('button', 'btn primary', 'List on the board'); lb.type = 'button'; lb.addEventListener('click', function () {
+        var lv = parseInt(prompt('Level for ' + (m.displayName || 'this person') + ' (after checking the code)?', '1'), 10); if (!(lv >= 1 && lv <= 99)) return;
+        var ct = parseInt(prompt('How many classes passed?', String(lv)), 10); if (!(ct >= 1 && ct <= 99)) return; putProfile(lv, ct); });
+      var rb = el('button', 'btn', 'Remove from the board'); rb.type = 'button'; rb.addEventListener('click', function () {
+        fetch(DB + '/key_talent/profiles/' + encodeURIComponent(pid) + '.json', { method: 'DELETE' }).then(function (r) { if (!r.ok) throw 0; toast('Removed'); }).catch(function () { toast('Could not remove'); }); });
+      tb.appendChild(lb); tb.appendChild(rb); d.appendChild(tb);
     }
     var body = m.wantDone || m.message || ''; var shown = {};
     if (body) { var bx = el('div', 'msg'); bx.appendChild(el('small', null, m.wantDone ? 'What they want done' : 'Message')); bx.appendChild(document.createTextNode(String(body))); d.appendChild(bx); shown.wantDone = 1; shown.message = 1; }

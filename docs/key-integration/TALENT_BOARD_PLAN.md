@@ -1,4 +1,7 @@
-# Talent board: match certified people with businesses that hire (PLAN, 2026-12-07, Shane's idea; NOT built, NOT public)
+# Talent board: match certified people with businesses that hire (Shane's idea, 2026-12-07). BUILT 2026-12-07 as a hidden page; goes public when the first person is listed.
+
+SHANE'S DECISION (2026-12-07): go straight to a PUBLIC board so people can find and hire certified people. BUILT: sites/key-technologies/talent.html (built by docs/key-integration/build_talent_page.py; noindex, not in the menu, sitemap or llms.txt until the first person is listed), database rules `key_talent` (public read of profiles only, owner-only write, no email or phone field possible; 18 emulator tests pass), and in the Inbox (key-inbox.html) a Check certificate code / List on the board / Remove button for 'talent-listing-request' leads. Flow: person sends a listing request with their certificate code, Shane checks the code on verify.html, taps List on the board; a business taps Contact on a card and the note reaches Shane as a 'talent-contact' lead. Needs Mac: deploy-key-rules.sh and deploy-key-inbox.sh. To go public when the first person is listed: remove the noindex line, add talent.html to sync_menus.py, sitemap, llms.txt and the footer.
+
 
 Idea (Shane): depending on a person's level, match them with people who are hiring. Post it for people to see, so businesses can contact certified people for freelance work.
 

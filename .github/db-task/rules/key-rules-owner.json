@@ -480,5 +480,37 @@
     ".validate": "$other == 'actor' || $other == 'action' || $other == 'target' || $other == 'detail' || $other == 'at'"
    }
   }
+ },
+ "key_talent": {
+  ".read": false,
+  ".write": false,
+  "profiles": {
+   ".read": true,
+   "$id": {
+    ".write": "auth != null && auth.uid == '__OWNER_UID__'",
+    ".validate": "$id.matches(/^[a-z0-9-]{5,40}$/) && newData.hasChildren(['name','level','classes','code','at'])",
+    "name": {
+     ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 40"
+    },
+    "level": {
+     ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 99"
+    },
+    "classes": {
+     ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 99"
+    },
+    "line": {
+     ".validate": "newData.isString() && newData.val().length <= 160"
+    },
+    "code": {
+     ".validate": "newData.isString() && newData.val().matches(/^KT-[A-Z0-9]{4}-[A-Z0-9]{4}$/)"
+    },
+    "at": {
+     ".validate": "newData.isNumber()"
+    },
+    "$other": {
+     ".validate": false
+    }
+   }
+  }
  }
 }
