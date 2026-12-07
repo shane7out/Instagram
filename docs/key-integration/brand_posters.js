@@ -13,6 +13,7 @@ const SRC = {
 };
 const BAR = `<div style="position:absolute;left:0;right:0;top:0;height:88px;background:#0a1824;border-bottom:3px solid #00a8e1;box-shadow:0 6px 26px rgba(0,168,225,.35);display:flex;align-items:center;justify-content:center;gap:16px;z-index:5">
 <img src="http://localhost:8190/brand/key-bar.svg" style="width:68px;height:29px;display:block"><div style="font:700 40px/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#fff">KeyTechnologies<span style="color:#22c0f7">.si</span></div></div>`;
+const PHONE_STRIP = `<div style="position:absolute;left:0;right:0;bottom:0;height:78px;background:#0a1824;border-top:3px solid #00a8e1;box-shadow:0 -6px 26px rgba(0,168,225,.35);display:flex;align-items:center;justify-content:center;font:700 30px/1 -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,Roboto,Helvetica,Arial,sans-serif;color:#fff;letter-spacing:.01em;z-index:5">Call or text&nbsp;<span style="color:#22c0f7">(702)&nbsp;430-2150</span></div>`;
 (async () => {
   const b = await chromium.launch();
   for (const [name, src] of Object.entries(SRC)) {
@@ -23,7 +24,7 @@ const BAR = `<div style="position:absolute;left:0;right:0;top:0;height:88px;back
       await p.setContent('<base href="http://localhost:8190/">' + html); await p.waitForTimeout(800);
       bg = 'data:image/png;base64,' + (await p.screenshot()).toString('base64');
     } else bg = 'http://localhost:8190/' + src;
-    await p.setContent('<body style="margin:0;width:720px;height:1280px;overflow:hidden;background:#03070c;position:relative"><img src="' + bg + '" style="position:absolute;left:0;top:'+(name==='sales-rep-howto-poster'?96:0)+'px;width:720px;height:1280px">' + BAR + '</body>');
+    await p.setContent('<body style="margin:0;width:720px;height:1280px;overflow:hidden;background:#03070c;position:relative"><img src="' + bg + '" style="position:absolute;left:0;top:'+(name==='sales-rep-howto-poster'?96:0)+'px;width:720px;height:1280px">' + BAR + PHONE_STRIP + '</body>');
     await p.waitForTimeout(800);
     await p.screenshot({ path: '/home/user/Instagram/sites/key-technologies/video/' + name + '-kt.jpg', type: 'jpeg', quality: 86 });
     await p.close(); console.log('ok', name);
