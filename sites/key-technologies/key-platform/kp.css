@@ -9,7 +9,7 @@ body{min-height:100vh}
 .kp-switch a{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:12px;border:1px solid var(--control-line);color:var(--ink-dim);text-decoration:none;font-size:14px;font-weight:600}
 .kp-switch a:hover{border-color:var(--key-blue);color:var(--ink)}
 .kp-switch a[aria-current=page]{border-color:var(--key-blue);background:rgba(0,168,225,.14);color:var(--ink)}
-.kp-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px;margin:0 0 6px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.kp-tabs{display:flex;gap:8px;flex-wrap:wrap;overflow:visible;padding:12px 0 14px;margin:0 0 6px;border-bottom:1px solid var(--line);scrollbar-width:none}
 .kp-tabs::-webkit-scrollbar{display:none}
 .kp-tabs .nav{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:12px;border:1px solid var(--control-line);background:transparent;color:var(--ink-dim);font:600 14px/1 Lato,sans-serif;cursor:pointer;white-space:nowrap}
 .kp-tabs .nav:hover{border-color:var(--key-blue);color:var(--ink)}
@@ -168,7 +168,7 @@ td{color:var(--ink)}
 
 /* ---- phone tweaks ---- */
 @media(max-width:600px){
- .kp-switch{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+ .kp-switch{flex-wrap:wrap;overflow:visible;padding-bottom:4px;scrollbar-width:none}
  .kp-switch::-webkit-scrollbar{display:none}
  .kp-switch a,.kp-switch .lbl{flex:none;white-space:nowrap}
  .metrics,.metrics.four,.metrics.three{grid-template-columns:repeat(2,minmax(0,1fr))}

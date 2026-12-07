@@ -483,15 +483,24 @@
   .copy{margin-left:10px;min-height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--dim);font-size:12px;cursor:pointer;vertical-align:middle}
   .copy:hover{border-color:var(--blue);color:var(--ink)}
   .tools{display:flex;gap:8px;align-items:center;margin-left:auto}
+  /* SWIPE01 (Shane 2026-12-07): swipe a message to the left to delete it, with a few seconds to undo */
+  .swp{position:relative;overflow:hidden;border-radius:12px}
+  .swp .swbg{position:absolute;inset:0;background:#c0392b;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:22px;font:800 15px/1 -apple-system,Arial,sans-serif;opacity:0}
+  .swp.go .swbg{opacity:1}
+  .swp .row{position:relative;background:var(--panel);touch-action:pan-y;will-change:transform}
+  #undoBar{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(30px);background:var(--card);border:1px solid var(--line2);padding:8px 8px 8px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:61;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px)}
+  #undoBar.show{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+  #undoBar button{min-height:40px;padding:0 16px;border:1.5px solid #4cc3f1;border-radius:10px;background:#0f2a3d;color:#fff;font:800 15px -apple-system,Arial,sans-serif;cursor:pointer}
   .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--line2);padding:10px 18px;border-radius:12px;opacity:0;transition:.2s;z-index:60}
   .toast.show{opacity:1;transform:translateX(-50%)}
 
   /* tablet + phone: one column at a time */
   @media (max-width:1000px){
     #app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
-    .nav{display:flex;gap:8px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;background:var(--bg2)}
+    .nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:hidden;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;background:var(--bg2)}   /* 2026-12-07: nothing slides sideways; the four folders sit in a 2 by 2 grid */
+    .nav button[data-src]{display:none}
     .nav h2{display:none}
-    .nav button{width:auto;flex:none;border:1px solid var(--line2);border-radius:8px;min-height:38px}
+    .nav button{width:100%;min-width:0;border:1px solid var(--line2);border-radius:8px;min-height:42px}
     .nav button.on{box-shadow:none}
     .listcol{border-right:0}
     .detail{display:none}
@@ -566,6 +575,7 @@
   <main class="detail" id="detail" aria-live="polite"></main>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div id="undoBar" role="status"><span id="undoTxt"></span><button type="button" id="undoBtn">Undo</button></div>
 
 <script>
 (function () {
@@ -643,7 +653,7 @@
     var nav = $('nav'); nav.replaceChildren();
     var unread = items.filter(function (m) { return !readSet[key(m)]; }).length;
     var counts = {}; items.forEach(function (m) { if (m._kind === 'form' && m.source) counts[m.source] = (counts[m.source] || 0) + 1; });
-    function add(id, text, n) { var b = el('button'); b.type = 'button'; if (folder === id) b.className = 'on'; b.appendChild(el('span', null, text)); b.appendChild(el('span', 'n', String(n))); b.addEventListener('click', function () { folder = id; selected = null; $('app').classList.remove('reading'); renderAll(); }); nav.appendChild(b); }
+    function add(id, text, n) { var b = el('button'); b.type = 'button'; if (id.indexOf('src:') === 0) b.setAttribute('data-src', '1'); if (folder === id) b.className = 'on'; b.appendChild(el('span', null, text)); b.appendChild(el('span', 'n', String(n))); b.addEventListener('click', function () { folder = id; selected = null; $('app').classList.remove('reading'); renderAll(); }); nav.appendChild(b); }
     nav.appendChild(el('h2', null, 'Folders'));
     add('all', 'All messages', items.length); add('unread', 'Unread', unread);
     add('form', 'Website forms', items.filter(function (m) { return m._kind === 'form'; }).length);
@@ -651,6 +661,38 @@
     var srcs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
     if (srcs.length) nav.appendChild(el('h2', null, 'By form'));
     srcs.forEach(function (s) { add('src:' + s, SOURCE_LABELS[s] || s, counts[s]); });
+  }
+  /* SWIPE01: swipe left on a message to delete it. The message leaves the list at once; for 5 seconds "Undo" brings it back, then it is deleted for good (owner only). */
+  var pendingDel = null;
+  function delPath(m) { return DB + (m._kind === 'signup' ? '/key_waitlist/' : '/key_leads/leads/') + encodeURIComponent(m._id) + '.json'; }
+  function commitDel(keep) {
+    var p = pendingDel; if (!p) return; pendingDel = null; clearTimeout(p.timer); $('undoBar').classList.remove('show');
+    fetch(delPath(p.m), { method: 'DELETE', keepalive: !!keep }).then(function (r) { if (!r.ok) throw 0; }).catch(function () {
+      if (keep) return; items.push(p.m); items.sort(function (a, b) { return b._t - a._t; }); renderAll(); toast('Could not delete. Are you signed in?'); });
+  }
+  function softDel(m) {
+    commitDel(false);
+    items = items.filter(function (x) { return x !== m; }); if (selected === key(m)) { selected = null; $('app').classList.remove('reading'); } renderAll();
+    $('undoTxt').textContent = 'Deleted ' + nameOf(m); $('undoBar').classList.add('show');
+    pendingDel = { m: m, timer: setTimeout(function () { commitDel(false); }, 5000) };
+  }
+  $('undoBtn').addEventListener('click', function () { var p = pendingDel; if (!p) return; pendingDel = null; clearTimeout(p.timer); $('undoBar').classList.remove('show'); items.push(p.m); items.sort(function (a, b) { return b._t - a._t; }); renderAll(); toast('Brought back'); });
+  window.addEventListener('pagehide', function () { commitDel(true); });
+  function wireSwipe(r, m, wrap) {
+    var x0 = 0, y0 = 0, dx = 0, on = false, dead = false, W = 0;
+    r.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) { dead = true; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; on = false; dead = false; W = r.offsetWidth; r.style.transition = 'none'; }, { passive: true });
+    r.addEventListener('touchmove', function (e) {
+      if (dead) return; var t = e.touches[0], ddx = t.clientX - x0, ddy = t.clientY - y0;
+      if (!on) { if (Math.abs(ddy) > 8 && Math.abs(ddy) > Math.abs(ddx)) { dead = true; return; } if (ddx < -12 && Math.abs(ddx) > Math.abs(ddy)) { on = true; wrap.classList.add('go'); } else return; }
+      e.preventDefault(); dx = Math.min(0, ddx); r.style.transform = 'translateX(' + dx + 'px)';
+    }, { passive: false });
+    function end() {
+      if (!on) return; r.dataset.swiped = '1'; if (dx >= -Math.min(130, W * 0.4)) setTimeout(function () { wrap.classList.remove('go'); }, 200); setTimeout(function () { delete r.dataset.swiped; }, 400);
+      if (dx < -Math.min(130, W * 0.4)) { r.style.transition = 'transform .18s'; r.style.transform = 'translateX(-105%)'; setTimeout(function () { softDel(m); }, 180); }
+      else { r.style.transition = 'transform .18s'; r.style.transform = 'translateX(0)'; }
+      on = false;
+    }
+    r.addEventListener('touchend', end); r.addEventListener('touchcancel', function () { if (on) { r.style.transition = 'transform .18s'; r.style.transform = 'translateX(0)'; on = false; wrap.classList.remove('go'); } });
   }
   function renderList() {
     var list = visible(), box = $('list'); box.replaceChildren();
@@ -667,8 +709,8 @@
       var mid = el('div'); var top = el('div', 'top'); top.appendChild(el('span', 'who', nm)); top.appendChild(el('span', 'chip ' + m._kind, label(m))); mid.appendChild(top);
       mid.appendChild(el('div', 'sub', preview(m))); r.appendChild(mid); r.appendChild(el('div', 'when', stamp(m)));
       var open = function () { selected = k; readSet[k] = 1; saveRead(); $('app').classList.add('reading'); renderAll(); };
-      r.addEventListener('click', open); r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-      box.appendChild(r);
+      r.addEventListener('click', function () { if (r.dataset.swiped) return; open(); }); r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      var wrap = el('div', 'swp'); wrap.appendChild(el('div', 'swbg', 'Delete')); wrap.appendChild(r); wireSwipe(r, m, wrap); box.appendChild(wrap);
     });
   }
   function link(text, href, cls) { var a = el('a', 'btn ' + (cls || ''), text); a.href = href; return a; }
