@@ -6,7 +6,8 @@ Key Technologies works worldwide and can communicate in any language using AI, i
 
 ## Start here
 - [Home: services and website audit](https://keytechnologies.si/): all 36 services, FAQ and contact
-- [Contact](https://keytechnologies.si/index.html#contact): call or text (702) 430-2150, send us a note, or send a direct message
+- [Contact](https://keytechnologies.si/contact.html): call or text (702) 430-2150, or send us a note
+- [For doctors, dentists and attorneys](https://keytechnologies.si/professionals.html): AI/SI tools for practices
 - [Interactive demos](https://keytechnologies.si/key-platform/): a demo for each service
 - [Custom mobile apps](https://keytechnologies.si/mobile-apps.html): iPhone and Android apps, including an Android APK file the client owns, plus the websites and systems behind them
 - [Custom website development](https://keytechnologies.si/website-development.html): custom websites with chat and lead capture, web applications, WordPress and PHP migration, accessibility and security

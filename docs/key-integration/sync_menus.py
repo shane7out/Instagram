@@ -4,8 +4,8 @@ and the same menu inside key-platform/brandbar.js. Edit the lists below, then ru
 import re,glob,os
 ROOT='sites/key-technologies'
 DESK=[('Home','index.html'),('Rewards','rewards-software.html'),('Key Rewards','rewards.html'),('We&rsquo;re hiring','hiring.html'),('About Shane','index.html#about'),('Services','index.html#services'),('Education','education.html'),('FAQ','index.html#faq')]
-EXPLORE=[('Home','index.html'),('Rewards','rewards-software.html'),('Key Rewards','rewards.html'),('We&rsquo;re hiring','hiring.html'),('About Shane','index.html#about'),('Services','index.html#services'),('Website Audit','key-platform/demos/free-website-audit.html'),('Demo videos','videos.html'),('Education','education.html'),('Games','games.html'),('News','news.html'),('Mindset','mindset.html'),('Everything we built','index.html#everything'),('Guides','guides/index.html'),('Languages','languages.html'),('Industries','index.html#industries'),('Solutions','index.html#solutions'),('How It Works','index.html#method'),('Results','index.html#results')]
-COMPANY=[('Company','company.html'),('FAQ','index.html#faq')]
+EXPLORE=[('Home','index.html'),('Rewards','rewards-software.html'),('Key Rewards','rewards.html'),('We&rsquo;re hiring','hiring.html'),('About Shane','index.html#about'),('Services','index.html#services'),('Website Audit','key-platform/demos/free-website-audit.html'),('Demo videos','videos.html'),('Education','education.html'),('Games','games.html'),('News','news.html'),('Mindset','mindset.html'),('Everything we built','index.html#everything'),('Guides','guides/index.html'),('Languages','languages.html'),('Industries','index.html#industries'),('Doctors &amp; attorneys','professionals.html'),('Solutions','index.html#solutions'),('How It Works','index.html#method'),('Results','index.html#results')]
+COMPANY=[('Company','company.html'),('Contact','contact.html'),('FAQ','index.html#faq')]
 def lis(items,pre,ind): return ''.join('\n%s<li><a href="%s%s">%s</a></li>'%(ind,pre,h,t) for t,h in items)+'\n'
 n=0
 for f in glob.glob(ROOT+'/**/*.html',recursive=True):
