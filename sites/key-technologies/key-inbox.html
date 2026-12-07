@@ -634,13 +634,8 @@
       if (res[0] === undefined && res[1] === undefined) {
         var denied = errs.some(function (m) { return /HTTP 40[13]/.test(m); });
         var emp = el('div', 'empty', denied
-          ? 'This PIN sign-in is not allowed to read the messages (' + errs[0] + '). Your messages are safe. Sign in as the owner with your email and password instead.'
+          ? 'Your messages are safe. This PIN is not allowed to read them yet (' + errs[0] + '). One update on your Mac fixes it; ask Claude for the command.'
           : 'Could not load (' + (errs[0] || 'no answer') + '). Check your connection, then press refresh.');
-        if (denied && window.OWNER_AUTH && window.OWNER_AUTH.passwordDialog) { /* OWNPW01 (2026-12-07): the PIN account cannot read the leads; the owner account can */
-          var ob = el('button', 'btn primary', 'Sign in as owner'); ob.type = 'button'; ob.style.marginTop = '14px';
-          ob.addEventListener('click', function () { if (!window.__ownPwOn) { window.__ownPwOn = 1; window.OWNER_AUTH.onChange(function () { if (window.OWNER_AUTH.signedIn()) load(); }); } window.OWNER_AUTH.passwordDialog(); });
-          emp.appendChild(el('br')); emp.appendChild(ob);
-        }
         $('list').replaceChildren(emp);
         return;
       }
