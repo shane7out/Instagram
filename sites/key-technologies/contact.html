@@ -78,20 +78,21 @@
 </div>
 
 <main id="main" class="wrap kp-main">
-<div class="hero"><span class="eyebrow">Contact</span><h1 style="margin-top:10px">Talk to <span style="color:#22c0f7">Key</span>&nbsp;Technologies</h1><p>We are based in Las Vegas, Nevada, and work with people online anywhere. Call, text or send a note. There is no obligation, and we will tell you honestly which tools could help.</p></div>
+<div class="hero"><span class="eyebrow">Contact</span><h1 style="margin-top:10px">Talk to <span style="color:#22c0f7">Key</span>&nbsp;Technologies</h1><p>We are based in Las Vegas, Nevada, and work with people online anywhere. Call us, text us, or send us a message. There is no obligation, and we will tell you honestly which tools could help.</p></div>
 <div class="panel" style="max-width:640px;margin:0 0 22px">
- <h2 style="margin:0 0 6px;font-size:1.15em">Call or text (702)&nbsp;430-2150</h2>
- <p style="margin:0 0 12px">Call or text us any time. A real person replies as soon as we can.</p>
- <div class="action-row"><a class="btn btn-primary" href="tel:+17024302150">Call</a><a class="btn btn-ghost" href="sms:+17024302150">Text us</a></div>
+ <h2 style="margin:0 0 6px;font-size:1.15em">Three ways to reach us</h2>
+ <p style="margin:0 0 14px">Pick the easiest one. A real person replies as soon as we can. Call or text (702)&nbsp;430-2150.</p>
+ <div class="reach3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><a class="btn btn-primary" href="tel:+17024302150">Call us</a><a class="btn btn-ghost" href="sms:+17024302150">Text us</a><a class="btn btn-ghost" href="#ctForm">Send a message</a></div>
+ <style>.reach3 .btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 6px;line-height:1.2;font-size:15px}@media(max-width:340px){.reach3{grid-template-columns:1fr!important}}</style>
 </div>
-<div class="sectionhead" style="margin-top:8px"><div><span class="eyebrow">Send a note</span><h2>Tell us a little about your business</h2></div></div>
-<form id="ctForm" class="panel" novalidate style="max-width:640px">
+<h2 style="margin:6px 0 10px;font-size:1.25em">Send us a message</h2>
+<form id="ctForm" class="panel" novalidate style="max-width:640px;scroll-margin-top:84px">
  <div class="name-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="field"><label for="ctForm-first">First name <span class="req" aria-hidden="true">*</span></label><input id="ctForm-first" name="firstName" type="text" autocomplete="given-name" required maxlength="40"></div><div class="field"><label for="ctForm-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="ctForm-last" name="lastName" type="text" autocomplete="family-name" required maxlength="40"></div></div>
  <div class="field"><label for="ctForm-biz">Business or practice name <span class="req" aria-hidden="true">*</span></label><input id="ctForm-biz" name="business" type="text" autocomplete="organization" required maxlength="120"></div>
  
  <div class="field"><label for="ctForm-phone">Phone number <span class="req" aria-hidden="true">*</span></label><input id="ctForm-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30"></div>
  <div class="field"><label for="ctForm-email">Email address <span class="req" aria-hidden="true">*</span></label><input id="ctForm-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
- <div class="field"><label for="ctForm-msg">What would you like help with? <span class="opt">(optional)</span></label><textarea id="ctForm-msg" name="message" rows="4" maxlength="800"></textarea></div>
+ <div class="field"><label for="ctForm-msg">What would you like help with? <span class="req" aria-hidden="true">*</span></label><textarea id="ctForm-msg" name="message" rows="4" maxlength="800" required></textarea></div>
  <p class="small muted" style="margin:6px 0 0">Please do not include private client, patient, bank or ID details. Use this form only for general questions.</p>
  <div class="action-row" style="margin-top:14px"><button class="primary" type="submit">Send my note</button></div>
  <p class="form-status" id="ctStatus" role="status" style="margin-top:10px"></p>
@@ -105,6 +106,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var v=function(n){ret
  var first=v("firstName"),last=v("lastName"),em=v("email"),ph=v("phone");
  if(!first){st.textContent="Please enter your first name.";f.elements.firstName.focus();return}
  if(!last){st.textContent="Please enter your last name.";f.elements.lastName.focus();return}
+ if(v("message").length<5){st.textContent="Please tell us a few words about what you need.";f.elements.message.focus();return}
  var d={source:"contact-page",createdAt:{".sv":"timestamp"},landingPage:location.pathname,firstName:first.slice(0,40),lastName:last.slice(0,40),email:em.slice(0,120),phone:ph.slice(0,30),business:v("business").slice(0,120),practice:v("practice").slice(0,40),message:v("message").slice(0,800)};
  st.textContent="Sending\u2026";
  KTLead.send("https://lvr-data-a60c1-default-rtdb.firebaseio.com/key_leads/leads.json","https://formspree.io/f/mzeedbyb",d).then(function(){st.textContent="Thank you. We got your note and will reply as soon as we can.";f.reset()}).catch(function(){st.textContent="That did not go through. Please check your connection and try again, or call or text (702) 430-2150."});

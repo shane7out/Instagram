@@ -81,9 +81,10 @@
 <style>.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0 8px}.pr-steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.pr-step{padding:12px 14px;border:1.5px solid #4cc3f1;border-radius:12px;background:rgba(0,168,225,.10)}.svc{display:block!important;padding:14px 16px;border:1.5px solid #4cc3f1;border-radius:14px;background:linear-gradient(160deg,rgba(0,168,225,.16),rgba(0,168,225,.05) 62%),#0f2a3d;box-shadow:0 0 16px rgba(0,168,225,.26)}</style>
 <div class="hero"><span class="eyebrow">For doctors, dentists and attorneys</span><h1 style="margin-top:10px">AI/SI tools to help your practice grow and become more profitable</h1><p>Key&nbsp;Technologies is a Las Vegas business that uses AI/SI tools to help practices grow. We start with how your practice earns, then build tools around it. These are tools, and a person checks anything that matters.</p></div>
 <div class="panel" style="max-width:640px;margin:0 0 22px">
- <h2 style="margin:0 0 6px;font-size:1.15em">Call or text (702)&nbsp;430-2150</h2>
- <p style="margin:0 0 12px">Call or text us any time. A real person replies as soon as we can.</p>
- <div class="action-row"><a class="btn btn-primary" href="tel:+17024302150">Call</a><a class="btn btn-ghost" href="sms:+17024302150">Text us</a></div>
+ <h2 style="margin:0 0 6px;font-size:1.15em">Three ways to reach us</h2>
+ <p style="margin:0 0 14px">Pick the easiest one. A real person replies as soon as we can. Call or text (702)&nbsp;430-2150.</p>
+ <div class="reach3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><a class="btn btn-primary" href="tel:+17024302150">Call us</a><a class="btn btn-ghost" href="sms:+17024302150">Text us</a><a class="btn btn-ghost" href="#prForm">Send a message</a></div>
+ <style>.reach3 .btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 6px;line-height:1.2;font-size:15px}@media(max-width:340px){.reach3{grid-template-columns:1fr!important}}</style>
 </div>
 <div class="sectionhead"><div><span class="eyebrow">What we help with</span><h2>Practical tools for a busy practice</h2></div></div>
 <div class="pr-grid"><article class="svc"><h3 style="margin:0 0 6px;font-size:1.05em">Answering calls and messages</h3><p style="margin:0">An assistant can pick up after hours, take details and pass anything urgent to a person, so a new inquiry is not lost overnight.</p></article><article class="svc"><h3 style="margin:0 0 6px;font-size:1.05em">Faster follow-up</h3><p style="margin:0">New inquiries get a prompt, polite reply that you approve, and reminders so people do not slip away.</p></article><article class="svc"><h3 style="margin:0 0 6px;font-size:1.05em">A secure website and forms</h3><p style="margin:0">A site and online forms built with care, so people can reach you easily and your accounts stay in your name.</p></article><article class="svc"><h3 style="margin:0 0 6px;font-size:1.05em">Tools shaped around your practice</h3><p style="margin:0">Intake, reminders and internal assistants built around how your practice really works, not a generic template.</p></article></div>
@@ -92,14 +93,14 @@
 <div class="sectionhead" style="margin-top:26px"><div><span class="eyebrow">Care with confidential information</span><h2>What we do and do not need</h2></div></div>
 <p>We do not need client or patient records to get started, and we ask you not to send them through this site. For anything regulated, such as health, legal or financial matters, have your own attorney or compliance adviser review the terms before you go live. We are not your lawyer or your doctor, and no system is perfectly secure. AI/SI tools can make mistakes, so a person checks what matters.</p>
 <p>See more for your field: <a href="law.html">law firms</a>, <a href="medical-dental.html">medical and dental offices</a> and <a href="chiropractors-specialists.html">chiropractors and specialists</a>.</p>
-<div class="sectionhead" style="margin-top:26px"><div><span class="eyebrow">Get in touch</span><h2>Send a note, or call or text</h2></div></div>
-<form id="prForm" class="panel" novalidate style="max-width:640px">
+<div class="sectionhead" style="margin-top:26px"><div><span class="eyebrow">Get in touch</span><h2>Send us a message</h2></div></div>
+<form id="prForm" class="panel" novalidate style="max-width:640px;scroll-margin-top:84px">
  <div class="name-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="field"><label for="prForm-first">First name <span class="req" aria-hidden="true">*</span></label><input id="prForm-first" name="firstName" type="text" autocomplete="given-name" required maxlength="40"></div><div class="field"><label for="prForm-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="prForm-last" name="lastName" type="text" autocomplete="family-name" required maxlength="40"></div></div>
  <div class="field"><label for="prForm-biz">Business or practice name <span class="req" aria-hidden="true">*</span></label><input id="prForm-biz" name="business" type="text" autocomplete="organization" required maxlength="120"></div>
  <div class="field"><label for="prForm-practice">Type of practice <span class="opt">(optional)</span></label><select id="prForm-practice" name="practice"><option value="">Choose one</option><option>Law firm</option><option>Medical practice</option><option>Dental practice</option><option>Chiropractic practice</option><option>Other</option></select></div>
  <div class="field"><label for="prForm-phone">Phone number <span class="req" aria-hidden="true">*</span></label><input id="prForm-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30"></div>
  <div class="field"><label for="prForm-email">Email address <span class="req" aria-hidden="true">*</span></label><input id="prForm-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
- <div class="field"><label for="prForm-msg">What would you like help with? <span class="opt">(optional)</span></label><textarea id="prForm-msg" name="message" rows="4" maxlength="800"></textarea></div>
+ <div class="field"><label for="prForm-msg">What would you like help with? <span class="req" aria-hidden="true">*</span></label><textarea id="prForm-msg" name="message" rows="4" maxlength="800" required></textarea></div>
  <p class="small muted" style="margin:6px 0 0">Please do not include private client, patient, bank or ID details. Use this form only for general questions.</p>
  <div class="action-row" style="margin-top:14px"><button class="primary" type="submit">Send my note</button></div>
  <p class="form-status" id="prStatus" role="status" style="margin-top:10px"></p>
@@ -112,6 +113,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var v=function(n){ret
  var first=v("firstName"),last=v("lastName"),em=v("email"),ph=v("phone");
  if(!first){st.textContent="Please enter your first name.";f.elements.firstName.focus();return}
  if(!last){st.textContent="Please enter your last name.";f.elements.lastName.focus();return}
+ if(v("message").length<5){st.textContent="Please tell us a few words about what you need.";f.elements.message.focus();return}
  var d={source:"professionals-page",createdAt:{".sv":"timestamp"},landingPage:location.pathname,firstName:first.slice(0,40),lastName:last.slice(0,40),email:em.slice(0,120),phone:ph.slice(0,30),business:v("business").slice(0,120),practice:v("practice").slice(0,40),message:v("message").slice(0,800)};
  st.textContent="Sending\u2026";
  KTLead.send("https://lvr-data-a60c1-default-rtdb.firebaseio.com/key_leads/leads.json","https://formspree.io/f/mzeedbyb",d).then(function(){st.textContent="Thank you. We got your note and will reply as soon as we can.";f.reset()}).catch(function(){st.textContent="That did not go through. Please check your connection and try again, or call or text (702) 430-2150."});

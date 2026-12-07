@@ -31,10 +31,10 @@
   var st = el('style', { id: 'ktChatCss' }); st.textContent = css; document.head.appendChild(st);
   var root = el('div', { id: 'ktChat' });
   root.innerHTML = '<div class="kcx" id="ktChatBox" role="dialog" aria-label="Message Key Technologies"><button type="button" class="kcc" aria-label="Close">&times;</button>' +
-    '<h2>Message Key&nbsp;Technologies</h2><p>Leave your number and a note. We reply as soon as we can.</p>' +
+    '<h2>Message Key&nbsp;Technologies</h2><p>Leave your number and a few words about what you need. We reply as soon as we can.</p>' +
     '<form id="ktChatForm" novalidate><label for="kcn">Your name</label><input id="kcn" name="name" type="text" autocomplete="name" maxlength="80" required>' +
     '<label for="kcp">Phone number</label><input id="kcp" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required>' +
-    '<label for="kcg">Your message <span style="font-weight:400">(optional)</span></label><textarea id="kcg" name="message" maxlength="600"></textarea>' +
+    '<label for="kcg">What is this about?</label><textarea id="kcg" name="message" maxlength="600" required placeholder="A few words so we know what to call you about"></textarea>' +
     '<div class="kch" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
     '<button type="submit" class="kcs">Send</button><p class="kcm" id="ktChatMsg" role="status"></p></form>' +
     '<div class="kcr"><a href="tel:' + TEL + '">Call</a><a href="sms:' + TEL + '">Text us</a></div></div>' +
@@ -53,6 +53,7 @@
       if (sent && Date.now() - sent < 20000) { msg.textContent = 'Already sent. Thank you.'; return; }
       if (v('name').length < 2) { msg.textContent = 'Please enter your name.'; f.elements.name.focus(); return; }
       if (v('phone').replace(/\D/g, '').length < 10) { msg.textContent = 'Please enter a phone number with area code.'; f.elements.phone.focus(); return; }
+      if (v('message').length < 5) { msg.textContent = 'Please tell us a few words about what this is for.'; f.elements.message.focus(); return; }
       var d = { source: 'chat-widget', createdAt: { '.sv': 'timestamp' }, landingPage: location.pathname, name: v('name').slice(0, 80), phone: v('phone').slice(0, 30), message: v('message').slice(0, 600) };
       var go = f.querySelector('.kcs'); go.disabled = true; msg.textContent = 'Sending…';
       need(null, function () {
