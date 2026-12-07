@@ -1,4 +1,4 @@
-/* "Message us" button (Shane 2026-12-07: a small button at the bottom right so people can reach us right away; the message lands in the Inbox and an email alert goes to the owner's phone).
+/* Small message icon (was "Message us" button) (Shane 2026-12-07: a small button at the bottom right so people can reach us right away; the message lands in the Inbox and an email alert goes to the owner's phone).
    A small soft rectangle (not a bar, not a pill), closable, never opens by itself. Sends through the same lead path as every other form (KTLead.send: lead list + email alert).
    Shown only on the website pages that have the standard header menu. No tracking, no outside files. */
 (function () {
@@ -13,9 +13,9 @@
   if (!base) base = location.pathname.indexOf('/guides/') >= 0 ? '../key-platform/' : 'key-platform/';
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in (attrs || {})) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
   var css = '#ktChat{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:45;font-family:Lato,-apple-system,Arial,sans-serif}' +
-    '#ktChat .kcb{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:0;border-radius:12px;background:#00a8e1;color:#04121f;font:800 15px/1 Lato,-apple-system,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(0,168,225,.35)}' +
-    '#ktChat .kcb svg{width:18px;height:18px;flex:none}' +
-    '#ktChat .kcx{position:absolute;right:0;bottom:58px;width:min(340px,calc(100vw - 28px));box-sizing:border-box;background:#0a1824;color:#fff;border:1.5px solid #00a8e1;border-radius:14px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:none}' +
+    '#ktChat .kcb{display:flex;align-items:center;gap:8px;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:#00a8e1;color:#04121f;cursor:pointer;opacity:.9;box-shadow:0 3px 12px rgba(0,168,225,.3)}' +
+    '#ktChat .kcb svg{width:16px;height:16px;flex:none}' +
+    '#ktChat .kcx{position:absolute;right:0;bottom:44px;width:min(340px,calc(100vw - 28px));box-sizing:border-box;background:#0a1824;color:#fff;border:1.5px solid #00a8e1;border-radius:14px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:none}' +
     '#ktChat.on .kcx{display:block}' +
     '#ktChat .kcx h2{margin:0 28px 4px 0;font:900 18px/1.2 Lato,-apple-system,Arial,sans-serif;color:#fff}#ktChat .kcx p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:#cfe0ec}' +
     '#ktChat .kcx label{display:block;margin:8px 0 4px;font-size:12.5px;font-weight:700;color:#9fd6f2}' +
@@ -23,11 +23,9 @@
     '#ktChat .kcx textarea{min-height:70px;resize:vertical}' +
     '#ktChat .kcx .kcs{display:block;width:100%;margin-top:12px;min-height:46px;border:0;border-radius:12px;background:#00a8e1;color:#04121f;font:900 16px Lato,-apple-system,Arial,sans-serif;cursor:pointer}' +
     '#ktChat .kcx .kcs[disabled]{opacity:.6}' +
-    '#ktChat .kcx .kcr{display:flex;gap:8px;margin-top:10px}#ktChat .kcx .kcr a{flex:1;text-align:center;padding:11px 8px;border:1.5px solid #4cc3f1;border-radius:10px;color:#fff;text-decoration:none;font-weight:800;font-size:14px}' +
     '#ktChat .kcx .kcm:empty{display:none}#ktChat .kcx .kcm{margin:8px 0 0;font-size:13.5px;color:#9fd6f2}' +
     '#ktChat .kcx .kcc{position:absolute;top:8px;right:8px;width:36px;height:36px;border:1.5px solid #4cc3f1;border-radius:10px;background:#0f2a3d;color:#fff;font-size:20px;line-height:1;cursor:pointer}' +
-    '#ktChat .kch{position:absolute;left:-9999px;opacity:0}' +
-    '@media(max-width:340px){#ktChat .kcb{padding:0 12px;font-size:14px}}';
+    '#ktChat .kch{position:absolute;left:-9999px;opacity:0}';
   var st = el('style', { id: 'ktChatCss' }); st.textContent = css; document.head.appendChild(st);
   var root = el('div', { id: 'ktChat' });
   root.innerHTML = '<div class="kcx" id="ktChatBox" role="dialog" aria-label="Message Key Technologies"><button type="button" class="kcc" aria-label="Close">&times;</button>' +
@@ -37,8 +35,8 @@
     '<label for="kcg">What is this about?</label><textarea id="kcg" name="message" maxlength="600" required placeholder="A few words so we know what to call you about"></textarea>' +
     '<div class="kch" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
     '<button type="submit" class="kcs">Send</button><p class="kcm" id="ktChatMsg" role="status"></p></form>' +
-    '<div class="kcr"><a href="tel:' + TEL + '">Call</a><a href="sms:' + TEL + '">Text us</a></div></div>' +
-    '<button type="button" class="kcb" id="ktChatBtn" aria-expanded="false" aria-controls="ktChatBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg><span>Message us</span></button>';
+    '</div>' +
+    '<button type="button" class="kcb" id="ktChatBtn" aria-label="Message us" title="Message us" aria-expanded="false" aria-controls="ktChatBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg></button>';
   function mount() {
     if (!document.body || document.getElementById('ktChat')) return; document.body.appendChild(root);
     var btn = document.getElementById('ktChatBtn'), box = document.getElementById('ktChatBox'), f = document.getElementById('ktChatForm'), msg = document.getElementById('ktChatMsg'), sent = 0;
@@ -57,9 +55,9 @@
       var d = { source: 'chat-widget', createdAt: { '.sv': 'timestamp' }, landingPage: location.pathname, name: v('name').slice(0, 80), phone: v('phone').slice(0, 30), message: v('message').slice(0, 600) };
       var go = f.querySelector('.kcs'); go.disabled = true; msg.textContent = 'Sending…';
       need(null, function () {
-        if (!window.KTLead) { go.disabled = false; msg.textContent = 'Sorry, that did not send. Please call or text ' + DISP + '.'; return; }
+        if (!window.KTLead) { go.disabled = false; msg.textContent = 'Sorry, that did not send. Please try again in a moment.'; return; }
         KTLead.send(DB, FS, d).then(function () { sent = Date.now(); msg.textContent = 'Thank you. We got your message and will reply as soon as we can.'; f.reset(); go.disabled = false; })
-          .catch(function () { go.disabled = false; msg.textContent = 'Sorry, that did not send. Please call or text ' + DISP + '.'; });
+          .catch(function () { go.disabled = false; msg.textContent = 'Sorry, that did not send. Please try again in a moment.'; });
       });
     });
   }
