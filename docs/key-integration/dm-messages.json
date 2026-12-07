@@ -1,0 +1,5 @@
+{
+  "_note": "The Key Technologies DM wording (Shane 2026-12-07). {name} = the business; {services} = the number of services on the site (read from key-platform/demos/list.json). Edit the wording HERE, then run: python3 docs/key-integration/build_dm_messages.py (it rewrites every DM tool). `--check` reports if a tool is out of date.",
+  "first": "Hi {name},\n\nWe offer {services} AI services (AI has been renamed Super Intelligence, or SI) to help businesses grow: simple tools that answer calls and messages, follow up with new customers, and save your staff time.\n\nHappy to show you a few that fit your business, right here in a DM or in a demo. We'd love to work with you.\n\nKeyTechnologies.si\n(702) 430-2150",
+  "follow": "Hi {name},\n\nCircling back on our {services} AI services. Happy to show you a few that fit your business, right here in a DM or in a demo. No rush at all.\n\nKeyTechnologies.si\n(702) 430-2150"
+}

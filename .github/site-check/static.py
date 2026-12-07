@@ -129,6 +129,13 @@ for _base in ['.',os.path.join(_REPO,'.github/db-task')]:
                 except OSError: continue
                 for _b in _BLOCK:
                     if _b in _t: issues.append((os.path.join(_d,_f),'untrusted host BLOCKED by Shane: '+_b))
+# DM wording and the phone number must match the service count / site-config (Shane 2026-12-07)
+try:
+    import subprocess as _sp
+    for _s in ('docs/key-integration/build_dm_messages.py','docs/key-integration/apply_site_config.py'):
+        _r=_sp.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..',_s),'--check'],capture_output=True,text=True)
+        if _r.returncode!=0: issues.append((_s,'service count: '+(_r.stdout.strip().splitlines() or ['out of date'])[-1][:120]))
+except Exception as _e: pass
 for _i in issues:
     if _i[1].startswith('untrusted host'): print(_i)
 HARD=('untrusted host','theme drift','service count','broken link','missing anchor','no title','no meta description','no canonical','EMAIL on page','price-ish','img without alt','sitemap URL missing')
