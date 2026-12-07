@@ -298,7 +298,7 @@
     // a page's own sticky header at the very top must sit under the bar, not behind it
     [].forEach.call(document.body.querySelectorAll('*'), function (el) {
       if (el === bar || bar.contains(el) || menu.contains(el)) return;
-      var c = getComputedStyle(el); if ((c.position === 'sticky' || c.position === 'fixed') && parseFloat(c.top) === 0 && el.offsetHeight < 200 && el.offsetWidth > 200 && c.bottom === 'auto') el.style.top = '58px';
+      var c = getComputedStyle(el); if ((c.position === 'sticky' || c.position === 'fixed') && parseFloat(c.top) === 0 && el.offsetHeight < 200 && el.offsetWidth > 200 && c.bottom === 'auto' && getComputedStyle(document.body).position !== 'fixed') el.style.top = '58px'; /* TOPFIX01 */
     });
   }
   function boot() { setTimeout(put, 450); }
