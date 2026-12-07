@@ -525,6 +525,7 @@
   .xmap .core.old{fill:#4cc3f1;}
   .xmap .rip{fill:none;stroke:#4fe3b0;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:xmrip 2.6s ease-out infinite;}
   .xmap .rip.r2{animation-delay:1.3s;}
+  .xmap .zat{fill:#cfe3f0;stroke:#07111a;stroke-width:2px;paint-order:stroke;font-family:Lato,-apple-system,Arial,sans-serif;vector-effect:non-scaling-stroke;opacity:.9;}
   .xmap .zdot{fill:transparent;cursor:pointer;stroke:none;}
   .zout{margin-left:8px;min-height:36px;padding:0 14px;border:1.5px solid #4cc3f1;border-radius:10px;background:#0f2a3d;color:#fff;font:800 14px Lato,-apple-system,Arial,sans-serif;cursor:pointer;}
   .xmap .zl{vector-effect:non-scaling-stroke;}
@@ -1339,8 +1340,31 @@ function deviceText(v) {
   if (v.scr) a.push(v.scr.replace("x", "×") + (v.dpr ? " @" + v.dpr + "x" : ""));
   return a.join(" · ");
 }
+// ---------- street maps (Shane 2026-12-07: "when I zoom in I want to see it down to the address"): OpenStreetMap tiles under the dots when zoomed in far enough ----------
+// OpenStreetMap is the one outside map host (tile.openstreetmap.org, approved by Shane 2026-12-07); only this owner report loads it. A visitor's dot is only accurate to about a mile (it comes from their internet connection), so the dot shows the area, not a house.
+function mproj(lat, lon, W) { var x = (lon + 180) / 360 * W, sn = Math.sin(lat * Math.PI / 180); sn = Math.max(-0.9999, Math.min(0.9999, sn)); return [x, (0.5 - Math.log((1 + sn) / (1 - sn)) / (4 * Math.PI)) * W]; }
+function minv(x, y, W) { var n = Math.PI * (1 - 2 * y / W); return [180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))), x / W * 360 - 180]; }
+function mercSvg(cLat, cLon, degW, pts, label) {
+  var z = Math.max(3, Math.min(18, Math.round(Math.log(984 / degW) / Math.LN2))), W = 256 * Math.pow(2, z), w = degW / 360 * W, h = w * 0.62, c = mproj(cLat, cLon, W);
+  var x0 = Math.max(0, Math.min(W - w, c[0] - w / 2)), y0 = Math.max(0, Math.min(W - h, c[1] - h / 2)), n = Math.pow(2, z), fs = w * 0.03, tiles = "", g = "";
+  for (var tx = Math.floor(x0 / 256); tx <= Math.floor((x0 + w) / 256); tx++) for (var ty = Math.floor(y0 / 256); ty <= Math.floor((y0 + h) / 256); ty++) {
+    if (ty < 0 || ty >= n) continue;
+    tiles += "<image href='https://tile.openstreetmap.org/" + z + "/" + (((tx % n) + n) % n) + "/" + ty + ".png' x='" + (tx * 256) + "' y='" + (ty * 256) + "' width='256.6' height='256.6' preserveAspectRatio='none'/>";
+  }
+  var max = 1; pts.forEach(function (p) { if (p.n > max) max = p.n; });
+  var dots = "", txt = "";
+  pts.slice().sort(function (a, b) { return a.n - b.n; }).forEach(function (p) {
+    var q = mproj(p.lat, p.lon, W), x = q[0], y = q[1]; if (x < x0 || x > x0 + w || y < y0 || y > y0 + h) return;
+    var r = w * (label === "one" ? 0.022 : 0.014 + 0.016 * Math.sqrt(p.n / max));
+    dots += (p.live ? "<circle class='rip zl' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + (r * 3).toFixed(2) + "'/>" : "") + "<circle class='core zc" + (p.live ? "" : " old") + "' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + r.toFixed(2) + "'><title>" + esc(p.label + ": " + p.n + " view" + (p.n === 1 ? "" : "s")) + "</title></circle>" + (label === "one" ? "" : "<circle class='zdot' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + (r * 2.2).toFixed(2) + "' data-lat='" + p.lat + "' data-lon='" + p.lon + "'/>");
+    if (label !== "one") txt += "<text class='zt' font-size='" + fs.toFixed(2) + "' x='" + (x + r * 1.5).toFixed(2) + "' y='" + (y + fs * 0.35).toFixed(2) + "'>" + esc(p.label) + "</text>";
+  });
+  txt += "<text class='zat' font-size='" + (fs * 0.62).toFixed(2) + "' x='" + (x0 + w - fs * 0.4).toFixed(2) + "' y='" + (y0 + h - fs * 0.4).toFixed(2) + "' text-anchor='end'>© OpenStreetMap contributors</text>";
+  return "<div class='xmap'><svg viewBox='" + x0.toFixed(2) + " " + y0.toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2) + "' data-proj='merc' data-w='" + W + "' role='img' aria-label='Street map'><defs><filter id='xmTile' color-interpolation-filters='sRGB'><feColorMatrix type='matrix' values='-0.4 0 0 0 0.45  0 -0.4 0 0 0.55  0 0 -0.4 0 0.65  0 0 0 1 0'/></filter></defs><g filter='url(#xmTile)'>" + tiles + "</g>" + g + dots + txt + "</svg></div>";
+}
 function zoomView(cLat, cLon, degW) { var w = degW * 2000 / 360, h = w * 0.62, x0 = mapX(cLon) - w / 2, y0 = mapY(cLat) - h / 2; x0 = Math.max(0, Math.min(2000 - w, x0)); y0 = Math.max(0, Math.min(1000 - h, y0)); return { x0: x0, y0: y0, w: w, h: h }; }
 function zoomSvg(cLat, cLon, degW, pts, label) {
+  if (degW <= 12) return mercSvg(cLat, cLon, degW, pts, label);
   var z = zoomView(cLat, cLon, degW), fs = z.w * 0.03, step = degW > 30 ? 10 : degW > 8 ? 2 : degW > 3 ? 1 : degW > 1 ? 0.25 : 0.05, g = "";
   var lon0 = (z.x0 / 2000) * 360 - 180, lon1 = ((z.x0 + z.w) / 2000) * 360 - 180, lat1 = 90 - z.y0 / 1000 * 180, lat0 = 90 - (z.y0 + z.h) / 1000 * 180;
   for (var lo = Math.ceil(lon0 / step) * step; lo <= lon1; lo += step) g += "<line class='gr zl' x1='" + mapX(lo).toFixed(2) + "' y1='" + z.y0.toFixed(2) + "' x2='" + mapX(lo).toFixed(2) + "' y2='" + (z.y0 + z.h).toFixed(2) + "'/>";
@@ -1362,12 +1386,12 @@ function wmedian(items, key) { var a = items.slice().sort(function (p, q) { retu
 // ---------- pinch to zoom, two-finger move, wheel and drag on the zoom maps (Shane 2026-12-07) ----------
 (function () {
   var timer = null;
-  function geom(box) { var svg = box.querySelector("svg"); if (!svg) return null; var vb = svg.getAttribute("viewBox").split(" ").map(Number); return { svg: svg, x0: vb[0], y0: vb[1], w: vb[2], h: vb[3], r: svg.getBoundingClientRect() }; }
-  function setVB(g, x0, y0, w) { var h = w * 0.62; w = Math.min(2000, Math.max(2000 / 360 * 0.2, w)); h = w * 0.62; x0 = Math.max(0, Math.min(2000 - w, x0)); y0 = Math.max(0, Math.min(1000 - h, y0)); g.svg.setAttribute("viewBox", x0.toFixed(2) + " " + y0.toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2)); g.x0 = x0; g.y0 = y0; g.w = w; g.h = h; }
+  function geom(box) { var svg = box.querySelector("svg"); if (!svg) return null; var vb = svg.getAttribute("viewBox").split(" ").map(Number), merc = svg.getAttribute("data-proj") === "merc", W = merc ? Number(svg.getAttribute("data-w")) : 2000; return { svg: svg, x0: vb[0], y0: vb[1], w: vb[2], h: vb[3], r: svg.getBoundingClientRect(), merc: merc, W: W, H: merc ? W : 1000 }; }
+  function setVB(g, x0, y0, w) { w = Math.min(g.W * (g.merc ? 40 : 360) / 360, Math.max(g.W / 360 * (g.merc ? 0.004 : 0.2), w)); var h = w * 0.62; x0 = Math.max(0, Math.min(g.W - w, x0)); y0 = Math.max(0, Math.min(g.H - h, y0)); g.svg.setAttribute("viewBox", x0.toFixed(2) + " " + y0.toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2)); g.x0 = x0; g.y0 = y0; g.w = w; g.h = h; }
   function settle(box) {
     clearTimeout(timer); timer = setTimeout(function () {
       var g = geom(box); if (!g) return;
-      ZS[box.id] = { lat: 90 - (g.y0 + g.h / 2) / 1000 * 180, lon: (g.x0 + g.w / 2) / 2000 * 360 - 180, w: g.w / 2000 * 360 }; renderZoom(LASTV);
+      var cc = g.merc ? minv(g.x0 + g.w / 2, g.y0 + g.h / 2, g.W) : [90 - (g.y0 + g.h / 2) / 1000 * 180, (g.x0 + g.w / 2) / 2000 * 360 - 180]; ZS[box.id] = { lat: cc[0], lon: cc[1], w: g.w / g.W * 360 }; renderZoom(LASTV);
     }, 220);
   }
   function zoomAt(box, g, mx, my, scale) { var fx = (mx - g.r.left) / g.r.width, fy = (my - g.r.top) / g.r.height, ux = g.x0 + fx * g.w, uy = g.y0 + fy * g.h, w2 = g.w * scale; setVB(g, ux - fx * w2, uy - fy * (w2 * 0.62), w2); }
@@ -1418,7 +1442,7 @@ document.addEventListener("click", function (e) {
   var d = t.closest && t.closest(".zdot"); if (!d) return;
   var box = d.closest("#zoom1, #zoom2"); if (!box) return;
   var lat = Number(d.getAttribute("data-lat")), lon = Number(d.getAttribute("data-lon")), w = Number(box.dataset.w) || 10;
-  ZS[box.id] = { lat: lat, lon: lon, w: Math.max(0.25, w / 3.5) }; renderZoom(LASTV);
+  ZS[box.id] = { lat: lat, lon: lon, w: Math.max(0.004, w / 3.5) }; renderZoom(LASTV);
 });
 function renderZoom(views) {
   LASTV = views;
@@ -1459,7 +1483,7 @@ function renderZoom(views) {
     var nSess = Object.keys(sessions).length, first = vs[vs.length - 1].t;
     var sid = v.s || v.v, sv = vs.filter(function (w) { return (w.s || w.v) === sid; }), startT = sv.length ? sv[sv.length - 1].t : v.t;
     var xy = (typeof v.lat === "number" && typeof v.lon === "number") ? [v.lat, v.lon] : null, map;
-    if (xy) map = zoomSvg(xy[0], xy[1], 0.3, [{ label: v.city || "", lat: xy[0], lon: xy[1], n: 1, live: isLive }], "one");
+    if (xy) map = zoomSvg(xy[0], xy[1], 0.03, [{ label: v.city || "", lat: xy[0], lon: xy[1], n: 1, live: isLive }], "one");
     else if (v.tz && TZXY[v.tz]) map = zoomSvg(TZXY[v.tz][0], TZXY[v.tz][1], 14, [{ label: String(v.tz).split("/").pop().replace(/_/g, " "), lat: TZXY[v.tz][0], lon: TZXY[v.tz][1], n: 1, live: isLive }], "");
     else map = "<div class='xmap'><div class='empty' style='padding:30px 10px'>No place for this visit.</div></div>";
     var row = function (a, b) { return b ? "<div class='zr'><span>" + a + "</span><b>" + b + "</b></div>" : ""; };
