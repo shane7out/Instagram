@@ -681,6 +681,7 @@
 
       <div class="panels">
         <section class="panel on" id="p-map" role="tabpanel" aria-labelledby="t-map">
+          <div class="card span2"><h2>The Menu button <span class="pill">top right corner</span></h2><div id="menuStat"></div></div>
           <div class="card span2"><h2>Where visitors are <span class="pill" id="mapPill">map</span></h2><div id="worldMap"></div><p class="note" id="mapNote"></p></div>
           <div class="card span2"><h2>Closer: where most visitors are <span class="pill">zoom 1</span></h2><div id="zoom1"></div></div>
           <div class="card span2"><h2>Closer still: the busiest place <span class="pill">zoom 2</span></h2><div id="zoom2"></div></div>
@@ -1274,6 +1275,7 @@ function render() {
   $("recent").innerHTML = vrows(views.slice().sort(function (a, b) { return b.t - a.t; }).slice(0, 40), true);
   renderMap(views, events, days);
   renderZoom(views);
+  renderMenuStat(views, events);
 }
 
 
@@ -1338,6 +1340,19 @@ function zoomSvg(cLat, cLon, degW, pts, label) {
 }
 function miles(deg, lat) { return Math.round(deg * 69 * Math.cos(lat * Math.PI / 180)); }
 function wmedian(items, key) { var a = items.slice().sort(function (p, q) { return p[key] - q[key]; }), tot = a.reduce(function (s, p) { return s + p.n; }, 0), acc = 0; for (var i = 0; i < a.length; i++) { acc += a[i].n; if (acc >= tot / 2) return a[i][key]; } return 0; }
+function renderMenuStat(views, events) {
+  var box = $("menuStat"); if (!box) return;
+  var clicks = {}, first = 0;
+  events.forEach(function (e) { if (e.k === "c" && e.n === "click:menu") { if (e.v) clicks[e.v] = 1; if (!first || e.t < first) first = e.t; } });
+  if (!first) { box.innerHTML = "<div class='empty'>Counting started with the newest site update. The first Menu tap will show here.</div>"; return; }
+  // only visits from the first counted tap on, so older visits (before this was counted) do not look like "did not tap"
+  var real = views.filter(function (v) { return !v.rob && v.t >= first - 3600000; }), people = {}, tapped = {};
+  real.forEach(function (v) { var k = v.pid || v.s || v.v || v.id; people[k] = 1; if (v.v && clicks[v.v]) tapped[k] = 1; });
+  var total = Object.keys(people).length, yes = Object.keys(tapped).length, no = total - yes, pct = total ? Math.round(yes / total * 100) : 0;
+  var vTotal = real.length, vYes = real.filter(function (v) { return v.v && clicks[v.v]; }).length;
+  box.innerHTML = "<div class='kpis' style='grid-template-columns:repeat(3,1fr)'><div class='kpi'><div class='n'>" + yes + "</div><div class='l'>tapped Menu</div></div><div class='kpi'><div class='n'>" + no + "</div><div class='l'>did not tap it</div></div><div class='kpi'><div class='n'>" + pct + "%</div><div class='l'>tapped it</div></div></div>" +
+    "<p class='note'>People counted since " + esc(new Date(first).toLocaleDateString([], { month: "short", day: "numeric" })) + " (robot-like visits left out). By page views: " + vYes + " of " + vTotal + " page views had a Menu tap. A person counts once, however many pages they opened.</p>";
+}
 function renderZoom(views) {
   var box1 = $("zoom1"), box2 = $("zoom2"), live4 = $("live4"); if (!box1) return;
   var now = Date.now(), byCity = {};

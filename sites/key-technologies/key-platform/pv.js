@@ -162,6 +162,8 @@
 
   var seen = {};
   document.addEventListener('click', function (ev) {
+    // the Menu button at the top right (Shane 2026-12-07: how many open it, how many never do); counted once per page view
+    try { if (!seen['click:menu'] && ev.target && ev.target.closest && ev.target.closest('#burgerBtn, #ktbb .r button, .burger, .menu-btn')) { seen['click:menu'] = 1; event('c', 'click:menu'); } } catch (x) {}
     var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
     if (!a) return;
     var h = a.getAttribute('href') || '', name = '';

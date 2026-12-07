@@ -40,17 +40,31 @@ iframe{display:block;width:100%;border:1.5px solid rgba(76,195,241,.35);border-r
 .taps b{color:#fff}
 .taps summary{cursor:pointer;font-weight:900;color:#fff}
 .hide{display:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 10px;border:1.5px solid #4cc3f1;border-radius:12px;background:#0f2a3d;color:#fff;font:800 15px/1.2 Lato,-apple-system,Arial,sans-serif;text-decoration:none}
+.hint{margin:10px 0 0;color:#9fb3c4;font-size:13px}
+@media(min-width:700px){.opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <div id="gate" class="gate"><h1 style="font:900 24px/1.2 Lato,-apple-system,Arial,sans-serif;margin:0 0 8px">Owner screen</h1><p>Email on top, your visitor stats right below. One sign-in.</p><button type="button" class="btn" id="gateBtn">Sign in with PIN</button></div>
   <div id="screen" class="hide">
+    <section class="sec"><h2>Your options</h2><nav class="opts" aria-label="Owner options">
+      <a href="#boxInbox">Email &amp; messages</a><a href="#boxStats">Visitors, live</a>
+      <a href="key-pageviews.html">Visitor stats, full screen</a><a href="https://lvr-data-a60c1.web.app/">CRM dashboard</a>
+      <a href="https://lvr-data-a60c1.web.app/kt-crm.html">Prospect CRM</a><a href="https://lvr-data-a60c1.web.app/key-leads.html">Leads</a>
+      <a href="https://lvr-data-a60c1.web.app/key-advertisers.html">Advertisers</a><a href="outreach.html">Outreach</a>
+      <a href="https://lvr-data-a60c1.web.app/key-room.html">DM room</a><a href="key-content-studio.html">Content studio</a>
+      <a href="talent.html">Talent board</a><a href="restaurant-rewards-treasury.html">Key Rewards treasury</a>
+      <a href="key-rewards-dashboard.html">Key Rewards dashboard</a><a href="demo.html">Demo page</a>
+      <a href="https://webmail.dynadot.com/mailbox/folder.html?to-list=1">Webmail</a><a href="index.html">Website home</a>
+    </nav><p class="hint">The ones on lvr-data-a60c1.web.app are a different address, so they may ask for the PIN once more.</p></section>
     <section class="sec"><h2>Email &amp; messages</h2><div id="boxInbox"></div></section>
     <section class="sec"><h2>Visitors</h2><div id="boxStats"></div></section>
     <details class="taps"><summary>What the key taps do</summary>
-      <div><b>1 tap</b> on the key: Home (on the home page, back to the top)<br><b>2 taps</b>: nothing<br><b>3 taps</b>: this screen (email on top, stats below)<br><b>4 taps</b>: the visitor stats alone<br><b>5 taps</b>: the CRM dashboard (its own PIN pad)<br><b>6 or more</b>: nothing<br>Tap fast: each tap within half a second of the last.</div>
-      <p style="margin:10px 0 0"><a class="btn" style="min-height:44px;line-height:44px" href="https://lvr-data-a60c1.web.app/">Open the CRM dashboard</a></p>
+      <div><b>1 tap</b> on the key: Home (on the home page, back to the top)<br><b>3, 4 or 5 taps</b>: this screen (PIN pad, then your options)<br><b>2 taps, or 6 or more</b>: nothing<br>Tap fast: each tap within half a second of the last.</div>
+      
     </details>
   </div>
 </main>
