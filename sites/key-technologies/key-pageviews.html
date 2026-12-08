@@ -536,6 +536,34 @@
   .xmap .rip.zl{stroke-width:2;}
   .xmap .zt{fill:#fff;stroke:#07111a;stroke-width:3px;paint-order:stroke;font-weight:700;font-family:Lato,-apple-system,Arial,sans-serif;vector-effect:non-scaling-stroke;}
   .zgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+  #mapPop{position:fixed;inset:0;z-index:8900;background:#07111a;display:none;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;}
+  #mapPop.on{display:block;}
+  #mapPop .mp-view{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#0a1824;}
+  #mapPop .mp-tiles{position:absolute;inset:0;filter:invert(1) hue-rotate(188deg) saturate(.75) brightness(.82) contrast(.95);}
+  #mapPop .mp-tiles img{position:absolute;max-width:none;display:block;-webkit-user-drag:none;pointer-events:none;}
+  #mapPop .mp-top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px 14px;background:linear-gradient(rgba(7,17,26,.94),rgba(7,17,26,.0));pointer-events:none;}
+  #mapPop .mp-top h2{margin:0;font-size:18px;line-height:1.2;flex:1;min-width:0;}
+  #mapPop .mp-top small{display:block;font-size:13px;color:#9bb4c4;font-weight:600;margin-top:2px;}
+  #mapPop .mp-x{pointer-events:auto;flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid #4cc3f1;background:#0f2a3d;color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  #mapPop .mp-btns{position:absolute;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 64px);z-index:5;display:flex;flex-direction:column;gap:8px;}
+  #mapPop .mp-btns button{width:46px;height:46px;border-radius:12px;border:1.5px solid #4cc3f1;background:#0f2a3d;color:#fff;font:800 24px/1 inherit;cursor:pointer;padding:0;}
+  #mapPop .mp-btns button.fit{font-size:13px;font-weight:800;}
+  #mapPop .mp-mk{position:absolute;left:0;top:0;z-index:3;will-change:transform;}
+  #mapPop .mp-dot{position:absolute;border-radius:50%;background:#4cc3f1;border:2.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.5);transform:translate(-50%,-50%);}
+  #mapPop .mp-mk.live .mp-dot{background:#7dffcf;}
+  #mapPop .mp-mk.live .mp-dot::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid #7dffcf;animation:mpPulse 1.8s ease-out infinite;}
+  @keyframes mpPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+  #mapPop .mp-mk.sel .mp-dot{box-shadow:0 0 0 5px rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.5);}
+  #mapPop .mp-lb{position:absolute;left:14px;top:-11px;white-space:nowrap;padding:3px 9px;border-radius:8px;background:rgba(7,17,26,.88);border:1px solid rgba(76,195,241,.55);color:#fff;font:700 12.5px/1.25 inherit;pointer-events:none;}
+  #mapPop .mp-hit{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;cursor:pointer;}
+  #mapPop .mp-info{position:absolute;left:10px;right:64px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;background:#0f1d2a;border:1.5px solid #4cc3f1;border-radius:14px;padding:12px 14px;display:none;}
+  #mapPop .mp-info.on{display:block;}
+  #mapPop .mp-info b{display:block;font-size:17px;margin-bottom:2px;}
+  #mapPop .mp-info span{display:block;font-size:14px;color:#c8d6e2;line-height:1.4;}
+  #mapPop .mp-info button{margin-top:10px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #4cc3f1;background:#0f2a3d;color:#fff;font:800 15px/1 inherit;cursor:pointer;}
+  #mapPop .mp-hint{position:absolute;left:12px;right:auto;bottom:calc(8px + env(safe-area-inset-bottom));z-index:4;font-size:12.5px;color:#cfe3f0;background:rgba(7,17,26,.78);border-radius:8px;padding:5px 9px;pointer-events:none;max-width:calc(100% - 24px);}
+  #mapPop .mp-hint.up{bottom:calc(150px + env(safe-area-inset-bottom));}
+  .mpopen{margin-top:8px;}
   .xmap .ring{fill:rgba(0,168,225,.14);stroke:#4cc3f1;stroke-width:2;stroke-dasharray:7 6;vector-effect:non-scaling-stroke;pointer-events:none;}
   .lp-p[data-vk],.vrow[data-vk],.zb[data-vk]{cursor:pointer;}
   .lp-p[data-vk]:active,.vrow[data-vk]:active{background:rgba(0,168,225,.08);}
@@ -703,9 +731,9 @@
       <div class="panels">
         <section class="panel on" id="p-map" role="tabpanel" aria-labelledby="t-map">
           <div class="card span2"><h2>The Menu button <span class="pill">top right corner</span></h2><div id="menuStat"></div></div>
-          <div class="card span2"><h2>Where visitors are <span class="pill" id="mapPill">map</span></h2><div id="worldMap"></div><p class="note" id="mapNote"></p></div>
-          <div class="card span2"><h2>Closer: where most visitors are <span class="pill">zoom 1</span></h2><div id="zoom1"></div></div>
-          <div class="card span2"><h2>Closer still: the busiest place <span class="pill">zoom 2</span></h2><div id="zoom2"></div></div>
+          <div class="card span2"><h2>Where visitors are <span class="pill" id="mapPill">map</span></h2><div id="worldMap"></div><button type="button" class="zout mpopen" data-mappop>Open the big map</button><p class="note" id="mapNote"></p></div>
+          <div class="card span2"><h2>Closer: where most visitors are <span class="pill">zoom 1</span></h2><div id="zoom1"></div><button type="button" class="zout mpopen" data-mappop>Open the big map</button></div>
+          <div class="card span2"><h2>Closer still: the busiest place <span class="pill">zoom 2</span></h2><div id="zoom2"></div><button type="button" class="zout mpopen" data-mappop>Open the big map</button></div>
           <div class="card span2"><h2>Live: the four latest visitors <span class="pill">zoom 3, updates every 15 s</span></h2><div class="zgrid" id="live4"></div></div>
           <div class="card"><h2>Top cities</h2><div id="cities"></div></div>
           <div class="card span2"><h2>Recent visitors <span class="pill">place, address, network</span></h2><div id="recentGeo"></div></div>
@@ -1148,6 +1176,134 @@ function openLive() {
   pop.classList.add("on");
 }
 document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#kpiLive")) openLive(); });
+
+
+// ---------- the big pop-up map (Shane 2026-12-08: "give me a pop-up map of where everybody is coming from ... zoom in with my fingers ... a little X in the corner to close") ----------
+// Tap a map (or "Open the big map"): a full-screen street map with every place on it. Two fingers pinch to zoom (and move), one finger drags, a double tap zooms in, the + and - buttons and the mouse wheel work too.
+// Tap a dot for the place and its latest visitor. The X (top right) or Escape closes it. Map pictures: OpenStreetMap, the one approved map host; the tiles are darkened here with a filter.
+var MP = null;
+function mapPoints() {
+  var now = Date.now(), by = {};
+  (LASTV || []).forEach(function (v) {
+    if (v.rob || isMe(v)) return;
+    var lat, lon, name, zone = false, kx = v.pid && KNOWN[v.pid], ex = kx && kx.addr ? geocode(kx.addr) : undefined;
+    if (ex) { lat = ex[0]; lon = ex[1]; name = (kx.name || "Visitor") + " · " + kx.addr.split(",")[0]; }
+    else if (typeof v.lat === "number" && typeof v.lon === "number") { lat = v.lat; lon = v.lon; name = (v.city || "Unknown") + (v.cc ? ", " + (v.cc === "US" && v.reg ? v.reg : cname(v.cc)) : ""); }
+    else if (v.tz && TZXY[v.tz]) { lat = TZXY[v.tz][0]; lon = TZXY[v.tz][1]; name = String(v.tz).split("/").pop().replace(/_/g, " ") + " time zone (rough)"; zone = true; }
+    else return;
+    var k = name, c = by[k] || (by[k] = { label: name, lat: 0, lon: 0, n: 0, live: false, zone: zone, last: 0, key: "", people: {} });
+    c.lat += lat; c.lon += lon; c.n++; c.people[v.pid || v.s || v.v || v.id] = 1; if (v.t >= now - 300000) c.live = true; if (v.t > c.last) { c.last = v.t; c.key = v.pid || v.s || v.v || v.id; }
+  });
+  return Object.keys(by).map(function (k) { var c = by[k]; c.lat /= c.n; c.lon /= c.n; c.np = Object.keys(c.people).length; return c; }).sort(function (a, b) { return b.n - a.n; });
+}
+function openMapPop() {
+  var pop = $("mapPop");
+  if (!pop) {
+    pop = document.createElement("div"); pop.id = "mapPop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "Map of where visitors are");
+    pop.innerHTML = "<div class='mp-view' id='mpView'><div class='mp-tiles' id='mpTiles'></div><div id='mpMk'></div></div><div class='mp-top'><h2>Where everybody is coming from<small id='mpSub'></small></h2><button type='button' class='mp-x' id='mpX' aria-label='Close the map'>&times;</button></div>" +
+      "<div class='mp-btns'><button type='button' id='mpIn' aria-label='Zoom in'>+</button><button type='button' id='mpOut' aria-label='Zoom out'>&minus;</button><button type='button' id='mpFit' class='fit' aria-label='Show everyone'>All</button></div>" +
+      "<div class='mp-hint' id='mpHint'>Pinch with two fingers to zoom. Drag to move. Tap a dot.</div><div class='mp-info' id='mpInfo'></div>";
+    document.body.appendChild(pop); mpInit(pop);
+  }
+  var pts = mapPoints(); MP = { pts: pts, lat: 30, lon: 0, z: 2, sel: -1, tiles: {}, W: 0, H: 0, moved: false };
+  pop.classList.add("on"); document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden";
+  MP.W = $("mpView").clientWidth; MP.H = $("mpView").clientHeight;
+  var ppl = 0, liveN = 0; pts.forEach(function (c) { ppl += c.np; if (c.live) liveN++; });
+  $("mpSub").textContent = pts.length ? pts.length + " place" + (pts.length === 1 ? "" : "s") + " · " + ppl + " visitor" + (ppl === 1 ? "" : "s") + (liveN ? " · " + liveN + " on the site now" : "") : "No places yet";
+  $("mpInfo").classList.remove("on"); $("mpHint").classList.remove("up"); $("mpHint").style.display = "";
+  mpFit(); mpMarkers(); mpRender();
+}
+function closeMapPop() { var pop = $("mapPop"); if (!pop) return; pop.classList.remove("on"); document.documentElement.style.overflow = ""; document.body.style.overflow = ""; if (MP) { MP.tiles = {}; $("mpTiles").textContent = ""; } MP = null; }
+function mpFit() {
+  if (!MP) return; var pts = MP.pts; if (!pts.length) { MP.lat = 30; MP.lon = 0; MP.z = 1.6; return; }
+  var a = 90, b = -90, c = 180, d = -180; pts.forEach(function (p) { a = Math.min(a, p.lat); b = Math.max(b, p.lat); c = Math.min(c, p.lon); d = Math.max(d, p.lon); });
+  MP.lat = (a + b) / 2; MP.lon = (c + d) / 2;
+  var availW = Math.max(120, MP.W - 90), availH = Math.max(120, MP.H - 260), z = 11;
+  for (; z > 1.2; z -= 0.25) { var S = 256 * Math.pow(2, z), p1 = mproj(Math.max(-80, a), c, S), p2 = mproj(Math.min(80, b), d, S); if (Math.abs(p2[0] - p1[0]) <= availW && Math.abs(p1[1] - p2[1]) <= availH) break; }
+  MP.z = Math.max(1.4, Math.min(z, pts.every(function (p) { return p.zone; }) ? 5 : 12));
+}
+function mpMarkers() {
+  var box = $("mpMk"); box.textContent = ""; if (!MP) return; var max = MP.pts.length ? MP.pts[0].n : 1;
+  MP.pts.forEach(function (p, i) {
+    var m = document.createElement("div"); m.className = "mp-mk" + (p.live ? " live" : ""); var sz = Math.round(14 + 14 * Math.sqrt(p.n / max));
+    m.innerHTML = "<span class='mp-dot' style='width:" + sz + "px;height:" + sz + "px'></span><span class='mp-lb'>" + esc(p.label) + " · " + p.n + "</span><span class='mp-hit' data-mp='" + i + "'></span>";
+    p.sz = sz; p.el = m; p.lbl = m.querySelector(".mp-lb"); box.appendChild(m);
+  });
+}
+function mpRender() {
+  if (!MP) return; var z = MP.z, S = 256 * Math.pow(2, z), c = mproj(MP.lat, MP.lon, S), W = MP.W, H = MP.H, zi = Math.max(1, Math.min(18, Math.round(z))), sc = Math.pow(2, z - zi), Si = 256 * Math.pow(2, zi), ci = mproj(MP.lat, MP.lon, Si), n = Math.pow(2, zi), layer = $("mpTiles");
+  var hw = W / 2 / sc, hh = H / 2 / sc, need = {};
+  for (var tx = Math.floor((ci[0] - hw) / 256); tx <= Math.floor((ci[0] + hw) / 256); tx++) for (var ty = Math.floor((ci[1] - hh) / 256); ty <= Math.floor((ci[1] + hh) / 256); ty++) {
+    if (ty < 0 || ty >= n) continue; var key = zi + "/" + tx + "/" + ty; need[key] = 1;
+    if (!MP.tiles[key]) { var im = document.createElement("img"); im.alt = ""; im.draggable = false; im.decoding = "async"; im.src = "https://tile.openstreetmap.org/" + zi + "/" + (((tx % n) + n) % n) + "/" + ty + ".png"; im.style.zIndex = zi; layer.appendChild(im); MP.tiles[key] = { el: im, zi: zi, tx: tx, ty: ty }; }
+  }
+  Object.keys(MP.tiles).forEach(function (k) {
+    var t = MP.tiles[k], s2 = Math.pow(2, z - t.zi), c2 = mproj(MP.lat, MP.lon, 256 * Math.pow(2, t.zi)), st = t.el.style, size = 256 * s2 + 0.6;
+    st.width = st.height = size + "px"; st.left = (W / 2 + (t.tx * 256 - c2[0]) * s2).toFixed(2) + "px"; st.top = (H / 2 + (t.ty * 256 - c2[1]) * s2).toFixed(2) + "px";
+  });
+  clearTimeout(MP.gc); MP.gc = setTimeout(function () { if (!MP) return; Object.keys(MP.tiles).forEach(function (k) { var t = MP.tiles[k]; if (!need[k]) { var s2 = Math.pow(2, MP.z - t.zi); if (t.zi !== zi || true) { if (t.el.parentNode) t.el.parentNode.removeChild(t.el); delete MP.tiles[k]; } } }); }, 500);
+  var maxN = MP.pts.length ? MP.pts[0].n : 1;
+  MP.pts.forEach(function (p, i) { var q = mproj(p.lat, p.lon, S), x = W / 2 + q[0] - c[0], y = H / 2 + q[1] - c[1]; p.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)"; p.el.style.display = (x < -60 || y < -60 || x > W + 60 || y > H + 60) ? "none" : ""; p.lbl.style.display = (i < 6 || p.n >= maxN * 0.3 || z >= 6 || i === MP.sel) ? "" : "none"; var flip = x > W - 190; p.lbl.style.left = flip ? "auto" : (Math.round(p.sz / 2 + 6) + "px"); p.lbl.style.right = flip ? (Math.round(p.sz / 2 + 6) + "px") : "auto"; p.el.classList.toggle("sel", i === MP.sel); });
+}
+function mpZoomAt(sx, sy, newZ) {
+  if (!MP) return; newZ = Math.max(1.2, Math.min(18, newZ)); var S0 = 256 * Math.pow(2, MP.z), c0 = mproj(MP.lat, MP.lon, S0), g = minv(c0[0] + sx - MP.W / 2, c0[1] + sy - MP.H / 2, S0);
+  var S1 = 256 * Math.pow(2, newZ), pg = mproj(g[0], g[1], S1), nc = minv(pg[0] - (sx - MP.W / 2), pg[1] - (sy - MP.H / 2), S1);
+  MP.z = newZ; MP.lat = Math.max(-80, Math.min(80, nc[0])); MP.lon = ((nc[1] + 540) % 360) - 180; mpRender();
+}
+function mpPan(dx, dy) { var S = 256 * Math.pow(2, MP.z), c = mproj(MP.lat, MP.lon, S), nc = minv(c[0] - dx, c[1] - dy, S); MP.lat = Math.max(-80, Math.min(80, nc[0])); MP.lon = ((nc[1] + 540) % 360) - 180; mpRender(); }
+function mpSelect(i) {
+  if (!MP) return; MP.sel = i; var info = $("mpInfo"), p = MP.pts[i]; if (!p) { info.classList.remove("on"); $("mpHint").classList.remove("up"); mpRender(); return; }
+  info.innerHTML = "<b>" + esc(p.label) + "</b><span>" + p.n + " visit" + (p.n === 1 ? "" : "s") + " from " + p.np + " visitor" + (p.np === 1 ? "" : "s") + (p.live ? " · on the site now" : " · last visit " + esc(ago(p.last))) + (p.zone ? " · only the time zone is known, so this dot is a wide area" : "") + "</span><button type='button' data-mpv='" + esc(p.key) + "'>Open the latest visitor &rsaquo;</button> <button type='button' data-mpz='" + i + "'>Zoom in here</button>";
+  info.classList.add("on"); $("mpHint").classList.add("up"); mpRender();
+}
+function mpInit(pop) {
+  var view = pop.querySelector("#mpView"), ptrs = {}, g = null, lastTap = 0, lastTapXY = null;
+  function xy(e) { var r = view.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function two() { var ks = Object.keys(ptrs); return ks.length >= 2 ? [ptrs[ks[0]], ptrs[ks[1]]] : null; }
+  view.addEventListener("pointerdown", function (e) {
+    if (!MP) return; var p = xy(e); ptrs[e.pointerId] = { x: p[0], y: p[1], sx: p[0], sy: p[1], t: Date.now() }; MP.moved = false; $("mpHint").style.display = "none";
+    var t2 = two(); if (t2) { var d = Math.hypot(t2[0].x - t2[1].x, t2[0].y - t2[1].y) || 1; g = { d: d, z: MP.z }; }
+  });
+  view.addEventListener("pointermove", function (e) {
+    if (!MP || !ptrs[e.pointerId]) return; var p = xy(e), o = ptrs[e.pointerId], dx = p[0] - o.x, dy = p[1] - o.y; o.x = p[0]; o.y = p[1];
+    if (Math.hypot(p[0] - o.sx, p[1] - o.sy) > 7) MP.moved = true;
+    var t2 = two();
+    if (t2 && g) { var d = Math.hypot(t2[0].x - t2[1].x, t2[0].y - t2[1].y) || 1, mx = (t2[0].x + t2[1].x) / 2, my = (t2[0].y + t2[1].y) / 2; mpZoomAt(mx, my, g.z + Math.log(d / g.d) / Math.LN2); }
+    else if (Object.keys(ptrs).length === 1 && MP.moved) mpPan(dx, dy);
+  });
+  function up(e) {
+    if (!MP) return; var o = ptrs[e.pointerId]; delete ptrs[e.pointerId]; g = null;
+    var t2 = two(); if (t2) g = { d: Math.hypot(t2[0].x - t2[1].x, t2[0].y - t2[1].y) || 1, z: MP.z };
+    if (!o || MP.moved || e.type === "pointercancel") return;
+    var hit = e.target.closest && e.target.closest("[data-mp]");
+    if (hit) { mpSelect(+hit.getAttribute("data-mp")); return; }
+    var now = Date.now(), p = xy(e);
+    if (now - lastTap < 320 && lastTapXY && Math.hypot(p[0] - lastTapXY[0], p[1] - lastTapXY[1]) < 30) { mpZoomAt(p[0], p[1], MP.z + 1); lastTap = 0; }
+    else { lastTap = now; lastTapXY = p; if (MP.sel >= 0) mpSelect(-1); }
+  }
+  view.addEventListener("pointerup", up); view.addEventListener("pointercancel", up); view.addEventListener("pointerleave", function (e) { if (ptrs[e.pointerId] && e.pointerType === "mouse") { delete ptrs[e.pointerId]; } });
+  view.addEventListener("wheel", function (e) { if (!MP) return; e.preventDefault(); var p = xy(e); mpZoomAt(p[0], p[1], MP.z - e.deltaY * 0.0022); }, { passive: false });
+  view.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+  pop.addEventListener("click", function (e) {
+    var t = e.target; if (!MP) return;
+    if (t.closest("#mpX")) { closeMapPop(); return; }
+    if (t.closest("#mpIn")) { mpZoomAt(MP.W / 2, MP.H / 2, MP.z + 1); return; }
+    if (t.closest("#mpOut")) { mpZoomAt(MP.W / 2, MP.H / 2, MP.z - 1); return; }
+    if (t.closest("#mpFit")) { mpFit(); mpRender(); return; }
+    var v = t.closest("[data-mpv]"); if (v) { openVisitor(v.getAttribute("data-mpv")); return; }
+    var z = t.closest("[data-mpz]"); if (z) { var p = MP.pts[+z.getAttribute("data-mpz")]; if (p) { MP.lat = p.lat; MP.lon = p.lon; MP.z = Math.max(MP.z, 11); mpRender(); } return; }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && MP) closeMapPop(); });
+  window.addEventListener("resize", function () { if (MP) { MP.W = view.clientWidth; MP.H = view.clientHeight; mpRender(); } });
+}
+var mpDown = null;
+document.addEventListener("pointerdown", function (e) { mpDown = [e.clientX, e.clientY]; }, true);
+document.addEventListener("click", function (e) {
+  var t = e.target; if (!t.closest) return;
+  if (t.closest("[data-mappop]")) { openMapPop(); return; }
+  var box = t.closest("#worldMap, #zoom1, #zoom2"); if (!box || t.closest(".zdot, button, a") || (mpDown && Math.hypot(e.clientX - mpDown[0], e.clientY - mpDown[1]) > 8)) return;
+  openMapPop();
+});
 
 // ---------- one visitor, close up (Shane 2026-12-08: "I want to see where people are coming from: the dot, then zoom in, and more detail") ----------
 // Tap a person in "On the site now" or in the recent visitors: a card with a map you can zoom from the region down to the block, a dashed ring for how exact the place is,
