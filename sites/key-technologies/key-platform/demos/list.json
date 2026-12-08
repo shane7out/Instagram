@@ -164,8 +164,8 @@
  {
   "slug": "reviews-reputation",
   "num": "15",
-  "title": "Review & Reputation Management",
-  "tag": "Answer reviews quickly and flag negative ones early.",
+  "title": "Reputation Management",
+  "tag": "Keep watch on your Yelp and Google reviews, reply faster, and flag unhappy customers early.",
   "cat": "Customers & Communication",
   "thumb": "demos/thumbs/reviews-reputation.jpg",
   "href": "demos/reviews-reputation.html"
