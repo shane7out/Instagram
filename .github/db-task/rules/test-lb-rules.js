@@ -3,7 +3,7 @@ const NS = 'demo-lvr-default-rtdb', BASE = 'http://127.0.0.1:9000';
 const b64u = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 const jwt = uid => b64u({ alg: 'none', typ: 'JWT' }) + '.' + b64u({ uid, user_id: uid, sub: uid, iat: Math.floor(Date.now() / 1000) }) + '.';
 const U1 = 'uid1uid1uid1uid1uid1uid1uid1', U2 = 'uid2uid2uid2uid2uid2uid2uid2';
-const TOK = { owner: jwt('TESTOWNER'), u1: jwt(U1), u2: jwt(U2) };
+const TOK = { owner: jwt('TESTOWNER'), treasurer: jwt('TESTTREASURER'), u1: jwt(U1), u2: jwt(U2) };
 async function call(who, method, p, body) {
   const auth = TOK[who] ? '&auth=' + TOK[who] : '';
   const r = await fetch(`${BASE}${p}.json?ns=${NS}${auth}`, { method, headers: { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -50,5 +50,13 @@ const L = '/key_lb';
   await t('a stranger cannot read the whole leaderboard folder', 'anon', 'GET', L, undefined, false);
   await t('the owner can read everything', 'owner', 'GET', L, undefined, true);
   await t('the owner can remove a player from the board', 'owner', 'DELETE', L + '/board/all/' + U1, undefined, true);
+  // moderation: the PIN account (treasurer) can remove and block a player
+  await t('a player cannot ban anyone', 'u1', 'PUT', L + '/banned/' + U2, true, false);
+  await t('the PIN account can read the whole leaderboard folder', 'treasurer', 'GET', L, undefined, true);
+  await t('the PIN account can block a player', 'treasurer', 'PUT', L + '/banned/' + U1, true, true);
+  await t('a blocked player cannot save a score', 'u1', 'PATCH', L + '/players/' + U1, { 'g/catch': 70 }, false);
+  await t('a blocked player cannot write a board entry', 'u1', 'PUT', L + '/board/all/' + U1, { n: 'Ann', t: 55 }, false);
+  await t('the PIN account can remove a player profile', 'treasurer', 'DELETE', L + '/players/' + U1, undefined, true);
+  await t('the PIN account can unblock', 'treasurer', 'DELETE', L + '/banned/' + U1, undefined, true);
   console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

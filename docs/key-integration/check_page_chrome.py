@@ -6,7 +6,7 @@ Also run the phone-width overflow check (see NEXT_STEPS 664) before shipping."""
 import os, sys
 ROOT = 'sites/key-technologies'
 bad = []
-SKIP = {'key-mail.html', 'key-pageviews.html', 'key-owner.html', 'key-inbox.html', 'outreach.html', 'menu.html'}   # owner screens and the sample restaurant menu: app-style on purpose
+SKIP = {'key-mail.html', 'key-pageviews.html', 'key-owner.html', 'key-inbox.html', 'key-lb-admin.html', 'outreach.html', 'menu.html'}   # owner screens and the sample restaurant menu: app-style on purpose
 for dp, dn, fn in os.walk(ROOT):
     for f in sorted(fn):
         if not f.endswith('.html'): continue

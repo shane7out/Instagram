@@ -56,7 +56,7 @@ iframe{display:block;width:100%;border:1.5px solid rgba(76,195,241,.35);border-r
       <a href="https://lvr-data-a60c1.web.app/kt-crm.html">Prospect CRM</a><a href="https://lvr-data-a60c1.web.app/key-leads.html">Leads</a>
       <a href="https://lvr-data-a60c1.web.app/key-advertisers.html">Advertisers</a><a href="outreach.html">Outreach</a>
       <a href="https://lvr-data-a60c1.web.app/key-room.html">DM room</a><a href="key-content-studio.html">Content studio</a>
-      <a href="talent.html">Talent board</a><a href="restaurant-rewards-treasury.html">Key Rewards treasury</a>
+      <a href="key-lb-admin.html">Leaderboard</a><a href="talent.html">Talent board</a><a href="restaurant-rewards-treasury.html">Key Rewards treasury</a>
       <a href="key-rewards-dashboard.html">Key Rewards dashboard</a><a href="demo.html">Demo page</a>
       <a href="index.html">Website home</a>
     </nav><p class="hint">The ones on lvr-data-a60c1.web.app are a different address, so they may ask for the PIN once more.</p></section>
@@ -90,7 +90,79 @@ iframe{display:block;width:100%;border:1.5px solid rgba(76,195,241,.35);border-r
 </body>
 </html>
 '''
-out = {SITE / 'key-owner.html': shell, SITE / 'key-inbox.html': inbox}
+admin = '''<!doctype html>
+<html lang="en">
+<head>
+''' + auth + '''
+''' + head_common + '''<title>Leaderboard | KeyTechnologies.si</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+html,body{margin:0;background:#0f171e;color:#fff;font-family:Lato,-apple-system,system-ui,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 12px 40px}
+h1{font:900 24px/1.2 Lato,-apple-system,Arial,sans-serif;margin:14px 0 6px}
+h2{margin:22px 0 8px;font:900 13px/1 Lato,-apple-system,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4cc3f1}
+p{color:#cfe0ec;line-height:1.5}.hide{display:none}
+.btn{display:inline-block;min-height:46px;padding:0 20px;border:0;border-radius:12px;background:#00a8e1;color:#04121f;font:900 16px Lato,-apple-system,Arial,sans-serif;cursor:pointer}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.1)}
+.row b{overflow-wrap:anywhere}.row .r{color:#9fb3c4;font-weight:800}.row .t{font-weight:800}
+.row button{min-height:38px;padding:0 12px;border:1.5px solid #4cc3f1;border-radius:10px;background:#0f2a3d;color:#fff;font:800 13px Lato,-apple-system,Arial,sans-serif;cursor:pointer}
+.box{border:1.5px solid rgba(76,195,241,.35);border-radius:12px;padding:6px 14px 10px}
+.win{margin:10px 0;padding:12px 14px;border:1.5px solid #4cc3f1;border-radius:12px;background:#0f2a3d}
+#msg{margin:10px 0;color:#9fd6f2;min-height:20px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="gate"><h1>Leaderboard</h1><p>See the monthly winners and remove a player who cheated.</p><button type="button" class="btn" id="gateBtn">Sign in with PIN</button></div>
+  <div id="screen" class="hide">
+    <h1>Leaderboard</h1><p>Remove and block takes a player off every board and stops them from saving scores. Their name stays taken.</p><div id="msg" role="status"></div>
+    <h2 id="hLast"></h2><div id="winners"></div><div class="box" id="lLast"></div>
+    <h2 id="hCur"></h2><div class="box" id="lCur"></div>
+    <h2>All time</h2><div class="box" id="lAll"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com', $ = function (i) { return document.getElementById(i); }, built = false;
+  function mk(off) { try { var d = new Date(); var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit' }).formatToParts(d), y = +p.filter(function (x) { return x.type === 'year'; })[0].value, m = +p.filter(function (x) { return x.type === 'month'; })[0].value + off; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return y + '-' + (m < 10 ? '0' : '') + m; } catch (e) { return ''; } }
+  var NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function label(k) { var a = k.split('-'); return NAMES[+a[1] - 1] + ' ' + a[0]; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function load(path) { return fetch(DB + path + '.json?orderBy=%22t%22&limitToLast=50').then(function (r) { return r.ok ? r.json() : null; }).then(function (o) { var a = []; Object.keys(o || {}).forEach(function (u) { var e = o[u]; if (e && typeof e.t === 'number') a.push({ u: u, n: String(e.n), t: e.t }); }); a.sort(function (x, y) { return y.t - x.t; }); return a; }); }
+  function draw(box, list) {
+    box.replaceChildren(); if (!list.length) { box.appendChild(el('p', null, 'No scores yet.')); return; }
+    list.forEach(function (e, i) {
+      var r = el('div', 'row'); r.appendChild(el('span', 'r', String(i + 1))); r.appendChild(el('b', null, e.n)); r.appendChild(el('span', 't', String(e.t)));
+      var b = el('button', null, 'Remove and block'); b.type = 'button'; b.addEventListener('click', function () { remove(e); }); r.appendChild(b); box.appendChild(r);
+    });
+  }
+  function remove(e) {
+    if (!confirm('Remove ' + e.n + ' from every board and block them from saving scores?')) return;
+    var cur = mk(0), prev = mk(-1), W = function (m, p, v) { return fetch(DB + p + '.json', { method: m, headers: { 'Content-Type': 'application/json' }, body: v === undefined ? undefined : JSON.stringify(v) }); };
+    W('PUT', '/key_lb/banned/' + e.u, true).then(function (r) { if (!r.ok) throw 0; return Promise.all([W('DELETE', '/key_lb/board/all/' + e.u), W('DELETE', '/key_lb/board/m/' + cur + '/' + e.u), W('DELETE', '/key_lb/board/m/' + prev + '/' + e.u), W('DELETE', '/key_lb/players/' + e.u)]); })
+      .then(function () { $('msg').textContent = e.n + ' was removed and blocked.'; show(); }).catch(function () { $('msg').textContent = 'Could not remove. Is the leaderboard switched on yet (Mac command)?'; });
+  }
+  function show() {
+    var cur = mk(0), prev = mk(-1);
+    $('hLast').textContent = label(prev) + ' (last month)'; $('hCur').textContent = label(cur) + ' (this month)';
+    load('/key_lb/board/m/' + prev).then(function (l) {
+      draw($('lLast'), l); var w = $('winners'); w.replaceChildren();
+      if (l.length) { var d = el('div', 'win'); d.appendChild(el('b', null, 'Top 3 for ' + label(prev) + ': ')); d.appendChild(document.createTextNode(l.slice(0, 3).map(function (e, i) { return (i + 1) + '. ' + e.n + ' (' + e.t + ')'; }).join('   '))); w.appendChild(d); }
+    });
+    load('/key_lb/board/m/' + cur).then(function (l) { draw($('lCur'), l); });
+    load('/key_lb/board/all').then(function (l) { draw($('lAll'), l); });
+  }
+  function state() { var on = !!(window.OWNER_AUTH && window.OWNER_AUTH.signedIn()); if (on && !built) { built = true; $('gate').classList.add('hide'); $('screen').classList.remove('hide'); show(); } else if (!on && built) location.reload(); }
+  $('gateBtn').addEventListener('click', function () { if (window.OWNER_AUTH) window.OWNER_AUTH.dialog(); });
+  function boot() { if (!window.OWNER_AUTH) return; window.OWNER_AUTH.onChange(state); state(); if (!window.OWNER_AUTH.signedIn()) window.OWNER_AUTH.dialog(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script src="/key-platform/brandbar.js"></script>
+</body>
+</html>
+'''
+out = {SITE / 'key-owner.html': shell, SITE / 'key-inbox.html': inbox, SITE / 'key-lb-admin.html': admin}
 if '--check' in sys.argv:
     bad = [str(p) for p, t in out.items() if not p.exists() or p.read_text() != t]
     if bad: print('OUT OF DATE (run build_owner_screen.py):', bad); sys.exit(1)

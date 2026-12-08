@@ -770,6 +770,7 @@
     var act = el('div', 'actions');
     if (emailOk(m.email)) act.appendChild(link('Reply by email', 'mailto:' + encodeURIComponent(String(m.email).trim()).replace(/%40/g, '@') + '?subject=' + encodeURIComponent('Re: your message to Key Technologies'), 'primary'));
     if (digits(m.phone).length >= 7) { act.appendChild(link('Call', 'tel:' + digits(m.phone))); act.appendChild(link('Text', 'sms:' + digits(m.phone))); }
+    if (!m.ig && /instagram/i.test(String(m.socialPlatform || '')) && m.socialHandle) m.ig = m.socialHandle;
     if (m.ig) { var h2 = String(m.ig).replace(/^@/, '').replace(/[^A-Za-z0-9._]/g, ''); if (h2) { var a = link('Instagram', 'https://www.instagram.com/' + h2 + '/'); a.target = '_blank'; a.rel = 'noopener'; act.appendChild(a); } }
     if (act.children.length) d.appendChild(act);
     if (m._kind === 'form') {

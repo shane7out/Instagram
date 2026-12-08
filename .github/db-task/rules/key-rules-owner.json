@@ -535,8 +535,8 @@
   }
  },
  "key_lb": {
-  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
-  ".write": "auth != null && auth.uid == '__OWNER_UID__'",
+  ".read": "auth != null && (auth.uid == '__OWNER_UID__' || auth.uid == '__TREASURER_UID__')",
+  ".write": "auth != null && (auth.uid == '__OWNER_UID__' || auth.uid == '__TREASURER_UID__')",
   "names": {
    "$lname": {
     ".read": true,
@@ -546,7 +546,7 @@
   "players": {
    "$uid": {
     ".read": "auth != null && auth.uid == $uid",
-    ".write": "auth != null && auth.uid == $uid",
+    ".write": "auth != null && auth.uid == $uid && !root.child('key_lb/banned/'+$uid).exists()",
     ".validate": "newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().matches(/^[A-Za-z0-9_]{3,16}$/) && root.child('key_lb/names/'+newData.child('name').val().toLowerCase()).val() == $uid && (!data.exists() || newData.child('name').val() == data.child('name').val())",
     "name": {
      ".validate": true
@@ -579,7 +579,7 @@
      "t"
     ],
     "$uid": {
-     ".write": "auth != null && auth.uid == $uid",
+     ".write": "auth != null && auth.uid == $uid && !root.child('key_lb/banned/'+$uid).exists()",
      ".validate": "newData.hasChildren(['n','t']) && newData.child('n').isString() && newData.child('n').val() == root.child('key_lb/players/'+$uid+'/name').val() && newData.child('t').isNumber() && newData.child('t').val() == (root.child('key_lb/players/'+$uid+'/g/catch').exists() ? root.child('key_lb/players/'+$uid+'/g/catch').val() : 0) + (root.child('key_lb/players/'+$uid+'/g/match').exists() ? root.child('key_lb/players/'+$uid+'/g/match').val() : 0) + (root.child('key_lb/players/'+$uid+'/g/lock').exists() ? root.child('key_lb/players/'+$uid+'/g/lock').val() : 0) + (root.child('key_lb/players/'+$uid+'/g/code').exists() ? root.child('key_lb/players/'+$uid+'/g/code').val() : 0) + (root.child('key_lb/players/'+$uid+'/g/echo').exists() ? root.child('key_lb/players/'+$uid+'/g/echo').val() : 0)",
      "n": {
       ".validate": true
@@ -599,7 +599,7 @@
      ],
      ".validate": "$month.matches(/^20[0-9]{2}-(0[1-9]|1[0-2])$/)",
      "$uid": {
-      ".write": "auth != null && auth.uid == $uid",
+      ".write": "auth != null && auth.uid == $uid && !root.child('key_lb/banned/'+$uid).exists()",
       ".validate": "newData.hasChildren(['n','t']) && newData.child('n').isString() && newData.child('n').val() == root.child('key_lb/players/'+$uid+'/name').val() && newData.child('t').isNumber() && newData.child('t').val() == (root.child('key_lb/players/'+$uid+'/mg/'+$month+'/catch').exists() ? root.child('key_lb/players/'+$uid+'/mg/'+$month+'/catch').val() : 0) + (root.child('key_lb/players/'+$uid+'/mg/'+$month+'/match').exists() ? root.child('key_lb/players/'+$uid+'/mg/'+$month+'/match').val() : 0) + (root.child('key_lb/players/'+$uid+'/mg/'+$month+'/lock').exists() ? root.child('key_lb/players/'+$uid+'/mg/'+$month+'/lock').val() : 0) + (root.child('key_lb/players/'+$uid+'/mg/'+$month+'/code').exists() ? root.child('key_lb/players/'+$uid+'/mg/'+$month+'/code').val() : 0) + (root.child('key_lb/players/'+$uid+'/mg/'+$month+'/echo').exists() ? root.child('key_lb/players/'+$uid+'/mg/'+$month+'/echo').val() : 0)",
       "n": {
        ".validate": true
@@ -612,6 +612,11 @@
       }
      }
     }
+   }
+  },
+  "banned": {
+   "$uid": {
+    ".validate": "newData.isBoolean()"
    }
   }
  }

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--OWNER-AUTH-START-->
+<script>
+// Owner sign-in (Firebase Auth, email + password). Optional: it stays dormant until ownerAuth/apiKey exists in the
+// database (the Mac script owner-setup.sh puts it there). Once signed in, every request this page makes to the
+// database carries the owner's sign-in token, so database rules can tell the owner from a stranger.
+// The password is never stored. The token lives in this browser tab (or on this Mac if "Stay signed in" is ticked).
+(function () {
+  if (window.OWNER_AUTH) return;
+  var DBH = 'lvr-data-a60c1-default-rtdb.firebaseio.com', SS = 'lvrOwnerAuth', KEEP = 'lvrOwnerAuthKeep', LOCK = 'lvrOwnerAuthLock', TRIES = 'lvrOwnerAuthTries';
+  var lockKey = null, lockSalt = null;
+  var st = null, apiKey = null, keyP = null, origFetch = window.fetch.bind(window), listeners = [];
+  try { st = JSON.parse(sessionStorage.getItem(SS) || localStorage.getItem(KEEP) || 'null'); } catch (e) {}
+  function hasLock() { try { return !!localStorage.getItem(LOCK); } catch (e) { return false; } }
+  function save(keep) {
+    try { sessionStorage.removeItem(SS); localStorage.removeItem(KEEP); } catch (e) {}
+    if (!st) return;
+    if (hasLock() || lockKey) { try { sessionStorage.setItem(SS, JSON.stringify(st)); } catch (e) {} if (lockKey) lockSave(); return; }  // PIN mode: nothing readable is left on the device
+    try { (keep || st.keep ? localStorage : sessionStorage).setItem(keep || st.keep ? KEEP : SS, JSON.stringify(st)); } catch (e) {}
+  }
+  function note() { listeners.forEach(function (f) { try { f(); } catch (e) {} }); render(); }
+  function getKey() {
+    if (apiKey) return Promise.resolve(apiKey);
+    if (!keyP) keyP = origFetch('https://' + DBH + '/ownerAuth/apiKey.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (k) { apiKey = (typeof k === 'string' && k) || null; return apiKey; }).catch(function () { return null; });
+    return keyP;
+  }
+  function refresh() {
+    if (!st || !st.refreshToken) return Promise.resolve(null);
+    return getKey().then(function (k) {
+      if (!k) return null;
+      return origFetch('https://securetoken.googleapis.com/v1/token?key=' + encodeURIComponent(k), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(st.refreshToken) })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j) { st = null; save(); note(); return null; }
+          st = { idToken: j.id_token, refreshToken: j.refresh_token, exp: Date.now() + (Number(j.expires_in) || 3600) * 1000 - 60000, uid: j.user_id, keep: st.keep };
+          save(); return st.idToken;
+        }).catch(function () { return null; });
+    });
+  }
+  function token() { if (!st) return Promise.resolve(null); if (Date.now() < st.exp) return Promise.resolve(st.idToken); return refresh(); }
+  // add the owner token to every database request this page makes
+  window.fetch = function (input, init) {
+    var isStr = typeof input === 'string', url = isStr ? input : (input && input.url) || '';
+    if (!st || url.indexOf(DBH) < 0 || /[?&](auth|access_token)=/.test(url) || !isStr) return origFetch(input, init);
+    return token().then(function (t) {
+      var u = t ? url + (url.indexOf('?') < 0 ? '?' : '&') + 'auth=' + encodeURIComponent(t) : url;
+      return origFetch(u, init).then(function (r) {
+        if (r.status === 401 && init && init.method && init.method !== 'GET') banner('The database refused that change. Sign in as owner (bottom right) and try again.');
+        return r;
+      });
+    });
+  };
+  function signIn(email, pw, keep) {
+    return getKey().then(function (k) {
+      if (!k) throw new Error('Owner sign-in is not set up yet. Run owner-setup.sh on the Mac first.');
+      return origFetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + encodeURIComponent(k), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: pw, returnSecureToken: true }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.error && /PASSWORD|EMAIL|INVALID|CREDENTIAL/i.test(j.error.message || '') ? 'That email or password is not right.' : 'Sign-in did not work. Try again.'); return j; }); });
+    }).then(function (j) {
+      st = { idToken: j.idToken, refreshToken: j.refreshToken, exp: Date.now() + (Number(j.expiresIn) || 3600) * 1000 - 60000, uid: j.localId, keep: !!keep };
+      save(keep); sdk('signIn', email, pw); note(); return st;
+    });
+  }
+  // optional bridge for pages whose data goes through the Firebase live (WebSocket) SDK instead of fetch: they define window.OWNER_AUTH_SDK
+  function sdk(m, a, b) { try { var h = window.OWNER_AUTH_SDK; if (h && typeof h[m] === 'function') h[m](a, b); } catch (e) {} }
+  function signOut() { sdk('signOut'); st = null; lockKey = null; lockSalt = null; try { localStorage.removeItem(LOCK); localStorage.removeItem(TRIES); } catch (e) {} save(); note(); }
+  // ---- tiny UI: a button bottom right + a sign-in box
+  var btn = null, bar = null;
+  function render() {
+    if (!document.body) return;
+    if (!btn) {
+      btn = document.createElement('button'); btn.type = 'button'; btn.id = 'ownerAuthBtn';
+      btn.style.cssText = 'position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom,14px));z-index:2147482000;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid #4cc3f1;background:#0f2a42;color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(0,168,225,.35);';
+      btn.addEventListener('click', function () { if (st) { signOut(); } pinPad(); });   // the padlock closes this screen: you are signed out and the PIN pad comes back (Shane 2026-12-05)
+      document.body.appendChild(btn);
+    }
+    getKey().then(function (k) {
+      if (!k) { btn.style.display = 'none'; return; }
+      btn.style.display = 'flex';
+      btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="' + (st ? 'currentColor' : 'none') + '"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+      btn.setAttribute('aria-label', st ? 'Lock. Close this screen and ask for the PIN again' : 'Owner sign-in'); btn.removeAttribute('title');
+    });
+  }
+  function banner(text) {
+    if (!document.body) return;
+    if (!bar) { bar = document.createElement('div'); bar.setAttribute('role', 'alert'); bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:60px;z-index:2147482001;background:#0f2a42;border:1.5px solid #4cc3f1;color:#fff;padding:12px 14px;border-radius:12px;font:600 14px system-ui,sans-serif;cursor:pointer;'; bar.addEventListener('click', function () { bar.style.display = 'none'; pinPad(); }); document.body.appendChild(bar); }
+    bar.textContent = text; bar.style.display = 'block'; setTimeout(function () { if (bar) bar.style.display = 'none'; }, 9000);
+  }
+  // OWNERPIN01 (Shane, 2026-11-25: "I just want to do pin numbers everywhere", no emails and passwords): the owner button opens the blue round PIN pad (same look as the LVR PIN screen).
+  // The 6-digit PIN is turned (PBKDF2, in this browser) into the password of the Treasury PIN account, i.e. the SAME PIN as the Treasury page. The database rules let that account open the
+  // Key Technologies website information (leads, CRM, page views) and nothing in the LVR program. The PIN is never stored or sent. Email + password stays under the pad for the LVR rewards admin.
+  var PIN_EMAIL = 'treasurer@kt-rr.invalid', PIN_SALT = 'kt-rr-treasurer-v1';
+  var PADCSS = '#oaPad{position:fixed;inset:0;z-index:2147483000;color:#fff;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;font:400 17px/1.4 Lato,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;' +
+    'background:radial-gradient(ellipse 80% 55% at 50% 38%,rgba(0,168,225,.34) 0%,transparent 70%),linear-gradient(#0b3a5e,#07243d 60%,#051a2d)}' +
+    '#oaPad .bar{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0a1824;border-bottom:2px solid #00a8e1;box-sizing:border-box}' +
+    '#oaPad .bar .br{display:flex;align-items:center;gap:10px;font:700 20px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#fff;white-space:nowrap}#oaPad .bar .br img{box-sizing:content-box;width:36px;height:15.5px;padding:0;border:0;border-radius:0;background:none;object-fit:contain;display:block}#oaPad .bar .br span{color:#22c0f7}' +
+    '#oaPad .bar .x{width:42px;height:42px;border-radius:10px;border:1.5px solid #4cc3f1;background:#0f2a42;color:#fff;font:400 26px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}' +
+    '#oaPad .in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 16px 70px;text-align:center;box-sizing:border-box}' +
+    '#oaPad h1{font-size:21px;font-weight:900;letter-spacing:.01em;color:#fff;margin:0 0 4px}#oaPad p{color:#b9d6ea;margin:0 0 22px;font-size:14.5px}' +
+    '#oaPad .dots{display:flex;gap:18px;justify-content:center;margin:0 0 30px;height:16px}#oaPad .dots i{width:15px;height:15px;border-radius:50%;border:2px solid #4cc3f1;background:transparent;transition:background .12s}#oaPad .dots i.on{background:#4cc3f1}#oaPad .dots.err i{background:#ff6b5e;border-color:#ff6b5e}#oaPad .dots.err{animation:oashake .4s}' +
+    '@keyframes oashake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}' +
+    '#oaPad .msg{height:20px;font-weight:700;font-size:13.5px;margin:20px 0 0;color:#ff8f84;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;width:auto!important;min-height:0!important}#oaPad .msg.ok{color:#b9d6ea}' +
+    '#oaPad .pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px 22px;margin:0 auto}' +
+    '#oaPad .pad button{width:76px;height:76px;border-radius:50%;border:1.5px solid rgba(76,195,241,.55);background:rgba(0,168,225,.16);color:#fff;font:400 32px/1 Lato,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:background .1s}' +
+    '#oaPad .pad button small{display:block;font:800 9px/1 Lato,system-ui,sans-serif;letter-spacing:.2em;color:#9fd6f2;margin-top:3px;height:9px}' +
+    '#oaPad .pad button:active{background:#00a8e1;color:#04121f}#oaPad .pad button:active small{color:#04121f}#oaPad .pad button.d{font-size:26px}#oaPad .pad button.e{visibility:hidden}#oaPad .pad button:focus-visible{outline:2px solid #fff;outline-offset:3px}' +
+    '#oaPad .links{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom,16px));display:flex;flex-direction:column;align-items:center;gap:2px}#oaPad .links button{background:none;border:0;color:#9fd6f2;font:700 14px Lato,system-ui,sans-serif;padding:10px 12px;cursor:pointer;text-decoration:underline}#oaPad .links i{font:600 11.5px Lato,system-ui,sans-serif;font-style:normal;color:rgba(185,214,234,.7)}' +
+    '@media(max-height:720px){#oaPad .pad{grid-template-columns:repeat(3,64px);gap:9px 18px}#oaPad .pad button{width:64px;height:64px;font-size:27px}#oaPad .dots{margin-bottom:18px}#oaPad p{margin-bottom:12px}#oaPad .in{padding-top:66px}}';
+  function pinDerive(pin) {
+    var e = new TextEncoder();
+    return crypto.subtle.importKey('raw', e.encode(pin), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: e.encode(PIN_SALT), iterations: 150000, hash: 'SHA-256' }, k, 256);
+    }).then(function (bits) { var u = new Uint8Array(bits), t = ''; for (var i = 0; i < u.length; i++) t += String.fromCharCode(u[i]); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); });
+  }
+  function pinPad() {
+    if (document.getElementById('oaPad') || !document.body) return;
+    if (!document.getElementById('oaPadCss')) { var cs = document.createElement('style'); cs.id = 'oaPadCss'; cs.textContent = PADCSS; document.head.appendChild(cs); }
+    var g = document.createElement('div'); g.id = 'oaPad'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Owner PIN');
+    var inn = document.createElement('div'); inn.className = 'in'; g.appendChild(inn);
+    function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    // the same KEYTECHNOLOGIES.SI bar as every page (Shane, 2026-12-05: blue, matching the site), a small round photo, a greeting, and a close button
+    var bar = mk('div', 'bar'), br = mk('div', 'br'), kimg = document.createElement('img'); kimg.src = 'https://keytechnologies.si/brand/key-bar.svg'; kimg.alt = '';
+    br.appendChild(kimg); var bt = mk('div', null, ''); bt.appendChild(mk('span', null, 'Key')); bt.appendChild(document.createTextNode('Technologies')); bt.appendChild(mk('span', null, '.si')); br.appendChild(bt);
+    var xb = mk('button', 'x', '\u00d7'); xb.type = 'button'; xb.setAttribute('aria-label', 'Close'); xb.addEventListener('click', function () { g.remove(); });
+    bar.appendChild(br); bar.appendChild(xb); g.appendChild(bar);
+    inn.appendChild(mk('h1', null, 'Sign in')); inn.appendChild(mk('p', null, 'Type your 6-digit PIN to open the owner tools.'));
+    var dots = mk('div', 'dots'); for (var i = 0; i < 6; i++) dots.appendChild(mk('i')); inn.appendChild(dots);
+    var pad = mk('div', 'pad'), msg = mk('div', 'msg'); msg.setAttribute('role', 'alert');
+    var pin = '', busy = false;
+    function paint() { for (var i = 0; i < 6; i++) dots.children[i].className = i < pin.length ? 'on' : ''; }
+    function bad(t) { msg.className = 'msg'; msg.textContent = t; dots.classList.add('err'); try { navigator.vibrate && navigator.vibrate(120); } catch (v) {} setTimeout(function () { pin = ''; dots.classList.remove('err'); paint(); }, 700); }
+    function submit() {
+      if (!window.crypto || !crypto.subtle) { bad('This browser cannot check a PIN.'); return; }
+      busy = true; msg.className = 'msg ok'; msg.textContent = 'Checking...';
+      pinDerive(pin).then(function (pw) {
+        return getKey().then(function (k) {
+          if (!k) throw new Error('PIN sign-in is not set up yet.');
+          return origFetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + encodeURIComponent(k), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: PIN_EMAIL, password: pw, returnSecureToken: true }) });
+        });
+      }).then(function (r) {
+        return r.json().then(function (j) {
+          if (!r.ok) { var m = (j && j.error && j.error.message) || ''; throw new Error(/TOO_MANY/i.test(m) ? 'Too many tries. Wait a few minutes.' : /EMAIL_NOT_FOUND/i.test(m) ? 'PIN sign-in is not set up yet.' : 'That PIN is not right.'); }
+          st = { idToken: j.idToken, refreshToken: j.refreshToken, exp: Date.now() + (Number(j.expiresIn) || 3600) * 1000 - 60000, uid: j.localId, keep: false, pin: true };
+          save(); g.remove(); note();
+        });
+      }).catch(function (e) { bad(e && e.message ? e.message : 'Could not check the PIN. Try again.'); }).then(function () { busy = false; });
+    }
+    function press(k) {
+      if (busy) return;
+      if (k === 'del') { pin = pin.slice(0, -1); paint(); return; }
+      if (pin.length >= 6) return;
+      pin += k; msg.textContent = ''; paint(); if (pin.length === 6) submit();
+    }
+    var LET = { '2': 'ABC', '3': 'DEF', '4': 'GHI', '5': 'JKL', '6': 'MNO', '7': 'PQRS', '8': 'TUV', '9': 'WXYZ' };
+    function kb(k, cls, label) { var b = mk('button', cls); if (cls === 'd') b.textContent = label || k; else { b.appendChild(document.createTextNode(label || k)); b.appendChild(mk('small', null, LET[k] || '')); } b.type = 'button'; b.setAttribute('aria-label', k === 'del' ? 'Delete the last digit' : k); b.addEventListener('click', function () { press(k); }); return b; }
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (k) { pad.appendChild(kb(k)); });
+    var em = mk('button', 'e'); em.type = 'button'; em.tabIndex = -1; em.setAttribute('aria-hidden', 'true'); pad.appendChild(em);
+    pad.appendChild(kb('0')); pad.appendChild(kb('del', 'd', '⌫'));
+    inn.appendChild(pad); inn.appendChild(msg);
+    var links = mk('div', 'links'), pw = mk('button', null, 'Use email and password'); pw.type = 'button';
+    pw.addEventListener('click', function () { g.remove(); dialog(); });
+    links.appendChild(pw); links.appendChild(mk('i', null, 'Owner only \u00b7 KeyTechnologies.si')); g.appendChild(links);
+    document.addEventListener('keydown', function onk(e) { if (!document.getElementById('oaPad')) { document.removeEventListener('keydown', onk); return; } if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('del'); else if (e.key === 'Escape') g.remove(); });
+    document.body.appendChild(g);
+  }
+  function dialog() {
+    var back = document.createElement('div');
+    back.style.cssText = 'position:fixed;inset:0;z-index:2147482500;background:rgba(5,26,45,.88);display:grid;place-items:center;padding:16px;';
+    back.innerHTML = '<form style="background:#0c2d4a;color:#fff;border:1.5px solid #00a8e1;border-radius:14px;padding:18px;max-width:360px;width:100%;font:15px system-ui,sans-serif;"><h3 style="margin:0 0 6px;font-size:18px;">Owner sign-in</h3><p style="margin:0 0 12px;color:#9fb3c8;font-size:13.5px;">Only you can change settings, approvals and rewards with this login.</p>' +
+      '<label style="display:block;font-weight:700;margin:6px 0 3px;" for="oaEmail">Email</label><input id="oaEmail" type="email" autocomplete="username" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #2c4864;background:#07111f;color:#fff;font-size:16px;">' +
+      '<label style="display:block;font-weight:700;margin:10px 0 3px;" for="oaPw">Password</label><input id="oaPw" type="password" autocomplete="current-password" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #2c4864;background:#07111f;color:#fff;font-size:16px;">' +
+      '<label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-size:13.5px;color:#9fb3c8;"><input id="oaKeep" type="checkbox"> Stay signed in on this Mac</label>' +
+      '<p id="oaMsg" role="status" style="min-height:20px;margin:4px 0;color:#ff9a9a;font-size:14px;"></p>' +
+      '<div style="display:flex;gap:8px;"><button type="button" id="oaNo" style="flex:1;padding:12px;border-radius:10px;border:1px solid #2c4864;background:transparent;color:#fff;font-weight:700;">Cancel</button><button type="submit" style="flex:1;padding:12px;border-radius:10px;border:0;background:#00a8e1;color:#0f171e;font-weight:800;">Sign in</button></div></form>';
+    document.body.appendChild(back);
+    var f = back.querySelector('form'), msg = back.querySelector('#oaMsg');
+    back.querySelector('#oaEmail').focus();
+    back.querySelector('#oaNo').addEventListener('click', function () { back.remove(); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); msg.style.color = '#9fb3c8'; msg.textContent = 'Signing in…';
+      signIn(back.querySelector('#oaEmail').value.trim(), back.querySelector('#oaPw').value, back.querySelector('#oaKeep').checked)
+        .then(function () { back.remove(); if (back.querySelector('#oaKeep').checked && !hasLock()) pinSetup(); }).catch(function (er) { msg.style.color = '#ff9a9a'; msg.textContent = er.message || 'Sign-in did not work.'; });
+    });
+  }
+
+  // ---- QUICK-UNLOCK PIN (this device only). Real security stays the email + password login; the PIN just saves typing on a device you trust.
+  // The saved sign-in is encrypted with the PIN (AES-GCM, key from PBKDF2 250,000 rounds) and never stored in plain text. 5 wrong PINs erase it
+  // and ask for the email and password again. The PIN itself is never stored or sent anywhere. Use 6 to 8 digits.
+  var enc = new TextEncoder(), dec = new TextDecoder();
+  function b64(a) { var u = new Uint8Array(a), r = ''; for (var i = 0; i < u.length; i++) r += String.fromCharCode(u[i]); return btoa(r); }
+  function unb64(x) { var b = atob(x), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function deriveKey(pin, salt) {
+    return crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']).then(function (k) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 250000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    });
+  }
+  function lockSave() {
+    if (!lockKey || !st || !st.refreshToken) return Promise.resolve();
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, lockKey, enc.encode(JSON.stringify({ refreshToken: st.refreshToken, uid: st.uid }))).then(function (ct) {
+      try { localStorage.setItem(LOCK, JSON.stringify({ s: b64(lockSalt), i: b64(iv), c: b64(ct) })); localStorage.removeItem(KEEP); } catch (e) {}
+    });
+  }
+  function shell(title, intro) {
+    var back = document.createElement('div');
+    back.style.cssText = 'position:fixed;inset:0;z-index:2147482500;background:rgba(5,26,45,.88);display:grid;place-items:center;padding:16px;';
+    back.innerHTML = '<form style="background:#0c2d4a;color:#fff;border:1.5px solid #00a8e1;border-radius:14px;padding:18px;max-width:360px;width:100%;font:15px system-ui,sans-serif;"><h3 style="margin:0 0 6px;font-size:18px;"></h3><p class="oaIntro" style="margin:0 0 12px;color:#9fb3c8;font-size:13.5px;"></p><div class="oaBody"></div><p id="oaMsg" role="status" style="min-height:20px;margin:4px 0;color:#ff9a9a;font-size:14px;"></p><div class="oaBtns" style="display:flex;gap:8px;"></div></form>';
+    back.querySelector('h3').textContent = title; back.querySelector('.oaIntro').textContent = intro;
+    document.body.appendChild(back); return back;
+  }
+  var PINSTYLE = 'width:100%;padding:12px;border-radius:8px;border:1px solid #2c4864;background:#07111f;color:#fff;font-size:22px;letter-spacing:.3em;text-align:center;box-sizing:border-box;';
+  var BTN1 = 'flex:1;padding:12px;border-radius:10px;border:1px solid #2c4864;background:transparent;color:#fff;font-weight:700;', BTN2 = 'flex:1;padding:12px;border-radius:10px;border:0;background:#00a8e1;color:#0f171e;font-weight:800;';
+  function pinSetup() {
+    var back = shell('Quick-unlock PIN', 'Optional. Next time on this device you only type this PIN instead of your email and password. Use 6 to 8 digits you will remember.');
+    back.querySelector('.oaBody').innerHTML = '<input id="oaP1" aria-label="PIN" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN" style="' + PINSTYLE + '"><input id="oaP2" aria-label="Same PIN again" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Same PIN again" style="' + PINSTYLE + 'margin-top:8px;">';
+    back.querySelector('.oaBtns').innerHTML = '<button type="button" id="oaNo" style="' + BTN1 + '">Skip</button><button type="submit" style="' + BTN2 + '">Save PIN</button>';
+    var msg = back.querySelector('#oaMsg'); back.querySelector('#oaP1').focus();
+    back.querySelector('#oaNo').addEventListener('click', function () { back.remove(); });
+    back.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault(); var a = back.querySelector('#oaP1').value, b = back.querySelector('#oaP2').value;
+      if (!/^\d{6,8}$/.test(a)) { msg.textContent = 'Use 6 to 8 digits, numbers only.'; return; }
+      if (a !== b) { msg.textContent = 'The two PINs do not match.'; return; }
+      if (!window.crypto || !crypto.subtle) { msg.textContent = 'This browser cannot do it. Keep using your email and password.'; return; }
+      msg.style.color = '#9fb3c8'; msg.textContent = 'Saving…';
+      lockSalt = crypto.getRandomValues(new Uint8Array(16));
+      deriveKey(a, lockSalt).then(function (k) { lockKey = k; return lockSave(); }).then(function () { try { localStorage.setItem(TRIES, '0'); } catch (er) {} save(); back.remove(); banner('Quick-unlock PIN saved on this device.'); render(); })
+        .catch(function () { lockKey = null; msg.style.color = '#ff9a9a'; msg.textContent = 'Could not save the PIN. Keep using your email and password.'; });
+    });
+  }
+  function unlockUI() {
+    if (document.getElementById('oaUnlock') || !hasLock()) return;
+    var back = shell('Enter your PIN', 'Owner quick-unlock for this device.'); back.id = 'oaUnlock';
+    back.querySelector('.oaBody').innerHTML = '<input id="oaPin" aria-label="PIN" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN" style="' + PINSTYLE + '">';
+    back.querySelector('.oaBtns').innerHTML = '<button type="button" id="oaNo" style="' + BTN1 + '">Use email and password</button><button type="submit" style="' + BTN2 + '">Unlock</button>';
+    var msg = back.querySelector('#oaMsg'), inp = back.querySelector('#oaPin'); inp.focus();
+    back.querySelector('#oaNo').addEventListener('click', function () { back.remove(); dialog(); });
+    back.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault(); var pin = inp.value, blob = null;
+      try { blob = JSON.parse(localStorage.getItem(LOCK) || 'null'); } catch (er) {}
+      if (!blob || !/^\d{6,8}$/.test(pin)) { msg.textContent = 'Enter your 6 to 8 digit PIN.'; return; }
+      msg.style.color = '#9fb3c8'; msg.textContent = 'Checking…';
+      deriveKey(pin, unb64(blob.s)).then(function (k) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(blob.i) }, k, unb64(blob.c)).then(function (pt) {
+          var p = JSON.parse(dec.decode(pt)); lockKey = k; lockSalt = unb64(blob.s);
+          st = { idToken: null, refreshToken: p.refreshToken, exp: 0, uid: p.uid, keep: true };
+          try { localStorage.setItem(TRIES, '0'); } catch (er) {}
+          return refresh().then(function (t) {
+            if (!t) { try { localStorage.removeItem(LOCK); } catch (er) {} lockKey = null; st = null; back.remove(); banner('Your saved sign-in has expired. Sign in with your email and password.'); dialog(); return; }
+            back.remove(); note();
+          });
+        });
+      }).catch(function () {
+        var n = 0; try { n = (Number(localStorage.getItem(TRIES)) || 0) + 1; localStorage.setItem(TRIES, String(n)); } catch (er) {}
+        if (n >= 5) { try { localStorage.removeItem(LOCK); localStorage.removeItem(TRIES); } catch (er) {} back.remove(); banner('Too many wrong PINs. The saved sign-in was erased. Use your email and password.'); dialog(); }
+        else { msg.style.color = '#ff9a9a'; msg.textContent = 'That PIN is not right (' + (5 - n) + ' tries left).'; inp.value = ''; inp.focus(); }
+      });
+    });
+  }
+  function menu() {
+    var pinMode = !!(st && st.pin);
+    var back = shell('Owner signed in', pinMode ? 'You are signed in with your PIN. The Key Technologies website information is open.' : (hasLock() ? 'Quick-unlock PIN is on for this device.' : 'Signed in with email and password.'));
+    back.querySelector('.oaBtns').style.flexDirection = 'column';
+    back.querySelector('.oaBtns').innerHTML = (pinMode ? '<button type="button" id="oaPw" style="' + BTN2 + '">Sign in with email and password (LVR rewards admin)</button>' : '') +
+      (!pinMode && hasLock() ? '<button type="button" id="oaPinOff" style="' + BTN1 + '">Remove the quick-unlock PIN</button>' : '') +
+      '<button type="button" id="oaOut" style="' + BTN1 + '">Sign out</button><button type="button" id="oaNo" style="' + BTN1 + '">Close</button>';
+    back.querySelector('#oaNo').addEventListener('click', function () { back.remove(); });
+    back.querySelector('#oaOut').addEventListener('click', function () { back.remove(); signOut(); });
+    var pw = back.querySelector('#oaPw'); if (pw) pw.addEventListener('click', function () { back.remove(); signOut(); dialog(); });
+    var off = back.querySelector('#oaPinOff'); if (off) off.addEventListener('click', function () { back.remove(); try { localStorage.removeItem(LOCK); localStorage.removeItem(TRIES); } catch (er) {} lockKey = null; save(true); banner('Quick-unlock PIN removed.'); });
+  }
+  window.OWNER_AUTH = { signedIn: function () { return !!st; }, uid: function () { return st && st.uid; }, signIn: signIn, signOut: signOut, dialog: pinPad, passwordDialog: dialog, onChange: function (f) { listeners.push(f); } };
+  function boot() { render(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  // a signed-in token that is older than its life is renewed in the background
+  setInterval(function () { if (st && Date.now() > st.exp - 120000) refresh(); }, 120000);
+})();
+</script>
+<script>
+/* KEYTECHNOLOGIES.SI brand bar on the owner tools (Shane 2026-12-05: "even when I am in my email or my CRM I want to see Key Technologies on top").
+   Same size and look as the website header: gold key 37x16, wordmark, Home and menu buttons. Skipped when the page already has the bar (key-platform/brandbar.js). */
+(function () {
+  var SITE = 'https://keytechnologies.si/';
+  function put() {
+    if (window.top !== window.self || document.getElementById('ktbb') || !document.body) return;
+    var css = '#ktbb{position:sticky;top:0;z-index:2147482000;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px;padding:0 20px;background:#0a1824;border-bottom:2px solid #00a8e1;box-shadow:0 4px 22px rgba(0,168,225,.30);font-family:Lato,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;box-sizing:border-box;width:100%;margin:0}' +
+    '#ktbb a.b{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em;white-space:nowrap;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif}#ktbb a.b img{box-sizing:content-box;width:36px;height:15.5px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;object-fit:contain;display:block}@media(max-width:360px){#ktbb a.b img{width:30px;height:12.9px;padding:0}#ktbb a.b{gap:7px;font-size:15.5px}}@media(max-width:420px){#ktbb a.b{font-size:17px}}@media(max-width:340px){#ktbb{padding:0 12px;gap:6px}#ktbb a.b{min-width:0;font-size:14px;gap:6px}#ktbb .r{gap:5px}#ktbb .r a,#ktbb .r button{width:30px;height:30px}}#ktbb a.b span{color:#22c0f7}' +
+    '#ktbb .r{display:flex;gap:8px;margin-left:auto}#ktbb .r a,#ktbb .r button{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1.5px solid #4cc3f1;border-radius:9px;background:#0f2a3d;color:#fff;cursor:pointer;padding:0;font:inherit}#ktbb .r #ktbBtn{width:auto;min-width:62px;padding:0 12px;font:800 15px/1 Lato,-apple-system,Arial,sans-serif;color:#fff;letter-spacing:.01em}@media(max-width:360px){#ktbb .r #ktbBtn{min-width:0;padding:0 9px;font-size:14px}}@media(max-width:300px){#ktbb .r #ktbBtn{padding:0 6px;font-size:12px}}#ktbb svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '#ktbm{position:fixed;inset:0;z-index:2147483000;background:#0a1824;padding:92px 20px 30px;overflow:auto;display:none;font-family:Lato,-apple-system,Arial,sans-serif}#ktbm.on{display:block}#ktbm a{display:block;color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:15px 4px;border-bottom:1px solid #2b3a48}#ktbm p{margin:22px 4px 2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4cc3f1;font-weight:800}#ktbm a.ac{border:1px solid #2b3a48;border-radius:12px;padding:12px 14px;margin-bottom:10px;border-bottom:1px solid #2b3a48}#ktbm a.ac small{display:block;font-weight:600;font-size:13px;color:#9fb3c4;margin-top:2px}#ktbm a.cta{border:0;border-radius:12px;background:#00a8e1;color:#04121f;text-align:center;margin:8px 0;padding:14px}#ktbm a.cta.g{background:transparent;border:1.5px solid #4cc3f1;color:#fff}#ktbm .x{position:absolute;top:15px;right:16px;width:42px;height:42px;border:1.5px solid #4cc3f1;border-radius:10px;background:#0f2a3d;color:#fff;font-size:22px;cursor:pointer}';
+    css += 'body:has(#ktbb) #hnav{display:none!important}body:has(#ktbb).hnav-on{padding-top:0!important}body:has(#ktbb).hnav-on header,body:has(#ktbb).hnav-on .vname{top:72px!important}body:has(#ktbb).hnav-on .mobile-menu{inset:72px 0 0 0!important}@media(max-width:700px){body:has(#ktbb).hnav-on header{position:static!important}}';
+    css += '@font-face{font-family:"KT Name";font-weight:700;font-display:swap;src:url(' + SITE + 'fonts/kt-name-700.woff2) format(\'woff2\')}#ktbb a.b,#ktbb a.b *{font-family:"KT Name",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.01em!important}';
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var bar = document.createElement('div'); bar.id = 'ktbb'; bar.setAttribute('role', 'banner');
+    bar.innerHTML = '<a class="b" href="' + SITE + '" aria-label="KeyTechnologies.si, home"><img src="' + SITE + 'brand/key-bar.svg" alt=""><div><span style="color:#22c0f7">Key</span>Technologies<span>.si</span></div></a><div class="r"><a href="' + SITE + '" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a><button type="button" id="ktbBtn" aria-label="Open menu" aria-expanded="false">Menu</button></div>';
+    var menu = document.createElement('nav'); menu.id = 'ktbm'; menu.setAttribute('aria-label', 'Menu');
+    var L = [['Website home', SITE], ['Inbox (website messages)', 'https://lvr-data-a60c1.web.app/key-inbox.html'], ['Dashboard (CRM and database)', 'https://lvr-data-a60c1.web.app/'], ['Key Technologies prospect list', 'https://lvr-data-a60c1.web.app/kt-crm.html'], ['Visitors', SITE + 'key-pageviews.html'], ['My email', 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1'], ['Rewards', SITE + 'rewards-software.html'], ['Key Rewards', SITE + 'rewards.html'], ['We’re hiring', SITE + 'hiring.html'], ['News', SITE + 'news.html']];
+    menu.innerHTML = '<button type="button" class="x" aria-label="Close menu">&times;</button><p>Owner tools</p>' + L.map(function (x) { return '<a href="' + x[1] + '">' + x[0] + '</a>'; }).join('');
+    document.body.insertBefore(bar, document.body.firstChild); document.body.appendChild(menu);
+    var b = document.getElementById('ktbBtn');
+    function set(o) { menu.classList.toggle('on', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+    b.addEventListener('click', function () { set(true); }); menu.querySelector('.x').addEventListener('click', function () { set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    // a page's own sticky header at the very top must sit under the bar, not behind it
+    [].forEach.call(document.body.querySelectorAll('*'), function (el) {
+      if (el === bar || bar.contains(el) || menu.contains(el)) return;
+      var c = getComputedStyle(el); if ((c.position === 'sticky' || c.position === 'fixed') && parseFloat(c.top) === 0 && el.offsetHeight < 200 && el.offsetWidth > 200 && c.bottom === 'auto') el.style.top = (bar.offsetHeight || 72) + 'px';
+    });
+  }
+  function boot() { setTimeout(put, 450); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<!--KTEXTRAS-START-->
+<script>
+/* OWNER EXTRAS (Shane 2026-12-05): a soft tick on every tap and pull-down-to-refresh with a soft chime, the same as the website (copies of key-platform/kp-sound.js and pull-refresh.js, because these pages live on another web address). */
+(function () {
+  'use strict';
+  if (window.__kpSound) return; window.__kpSound = 1;
+  var ctx = null, last = 0, sx = 0, sy = 0, st = 0, touched = 0, tapAt = 0;
+  function ac() { try { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = ctx || new AC(); return ctx; } catch (e) { return null; } }
+  function play(c) { try { var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1250, t); o.frequency.exponentialRampToValueAtTime(760, t + .06); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + .09); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .1); } catch (e) {} }
+  function tick() { var n = Date.now(); if (n - last < 70) return; last = n; var c = ac(); if (!c) return; if (c.state === 'running') play(c); else { try { var r = c.resume(); if (r && r.then) r.then(function () { play(c); }).catch(function () {}); else play(c); } catch (e) { play(c); } } }
+  function unlock() { var c = ac(); if (!c) return; try { c.resume(); var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {} }
+  ['touchstart', 'pointerdown', 'click'].forEach(function (t) { document.addEventListener(t, unlock, { once: true, passive: true, capture: true }); });
+  document.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); touched = 1; }, { passive: true, capture: true });
+  document.addEventListener('touchend', function (e) { if (!touched) return; touched = 0; var t = e.changedTouches && e.changedTouches[0]; if (!t) return; if (Math.abs(t.clientX - sx) > 12 || Math.abs(t.clientY - sy) > 12 || Date.now() - st > 600) return; tapAt = Date.now(); tick(); }, { passive: true, capture: true });
+  document.addEventListener('click', function () { if (Date.now() - tapAt < 500) return; tick(); }, { passive: true, capture: true });
+})();
+(function () {
+  'use strict';
+  if (window.__ktPtr || window.top !== window.self) return; window.__ktPtr = 1;
+  if (!('ontouchstart' in window)) return;   // phones and tablets only; a computer has its own refresh button
+  var ARM = 95, MAX = 150, ctx = null, start = null, el = null, pulled = 0, armed = false, busy = false;
+  function ac() { try { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = ctx || new AC(); if (ctx.state === 'suspended') ctx.resume(); return ctx; } catch (e) { return null; } }
+  function tone(c, f1, f2, t0, dur, vol) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f1, t0); o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur + .05); o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + .08); }
+  function go(c, fn) { if (c.state === 'running') { try { fn(c); } catch (e) {} return; } try { var r = c.resume(); if (r && r.then) r.then(function () { try { fn(c); } catch (e) {} }).catch(function () {}); else fn(c); } catch (e) { try { fn(c); } catch (x) {} } }   // wakes a sleeping sound first, then plays
+  /* Shane 2026-12-05: ALL sounds are the same soft tap (same pitch, same volume as every button) */
+  function tick() { var c = ac(); if (!c) return; go(c, function (c) { var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1250, t); o.frequency.exponentialRampToValueAtTime(760, t + .06); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + .09); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .1); }); }
+  function chime() { tick(); }
+  function typed() { var f = document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),textarea'), i; for (i = 0; i < f.length; i++) { if (f[i].readOnly || f[i].disabled) continue; if (String(f[i].value || '').trim()) return true; } return false; }
+  function blocked(t) {
+    if (!t || !t.closest) return true;
+    if (t.closest('input,textarea,select,video,canvas,iframe,svg[data-map],[contenteditable],[data-no-ptr],dialog[open],#ktThanks,#ktbm.on,.mobile-menu.open,.lp.on,#worldMap,.gm-card,.kp-switch')) return true;
+    for (var n = t; n && n !== document.body; n = n.parentElement) { var s = getComputedStyle(n); if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight && n.scrollTop > 0) return true; }
+    return typed();
+  }
+  function atTop() { return (window.pageYOffset || document.documentElement.scrollTop || 0) <= 0; }
+  function build() {
+    if (el) return; var st = document.createElement('style');
+    st.textContent = '#ktPtr{position:fixed;left:50%;top:0;z-index:2147482400;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#0a1824;border:2px solid #4cc3f1;box-shadow:0 0 18px rgba(76,195,241,.55);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;will-change:transform}#ktPtr svg{width:24px;height:24px;stroke:#4cc3f1;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#ktPtr.on svg{animation:ktptrs .7s linear infinite}@keyframes ktptrs{to{transform:rotate(360deg)}}#ktPtr.ok{background:#00a8e1}#ktPtr.ok svg{stroke:#04121f}';
+    document.head.appendChild(st); el = document.createElement('div'); el.id = 'ktPtr'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>'; document.body.appendChild(el);
+  }
+  function headerBottom() { var h = document.querySelector('header') || document.getElementById('ktbb'); return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0; }
+  function draw(p) { build(); var y = headerBottom() + p - 56; el.style.opacity = Math.min(1, p / 40); el.style.transform = 'translateY(' + Math.max(-60, y) + 'px) rotate(' + Math.round(p * 3) + 'deg)'; el.classList.toggle('ok', armed); }
+  function reset() { if (!el) return; el.style.transition = 'transform .25s,opacity .25s'; el.style.opacity = 0; el.style.transform = 'translateY(-60px)'; setTimeout(function () { if (el) el.style.transition = ''; }, 280); }
+  document.addEventListener('touchstart', function (e) {
+    ac();   // wakes the sound on this very touch, so it may play when you let go
+    start = null; pulled = 0; armed = false; if (busy || e.touches.length !== 1 || !atTop() || blocked(e.target)) return;
+    start = { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false };
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!start || busy) return; var t = e.touches[0], dy = t.clientY - start.y, dx = t.clientX - start.x;
+    if (!start.on) { if (dy < 12 || Math.abs(dx) > dy || !atTop()) { if (dy < -6 || Math.abs(dx) > 16) start = null; return; } start.on = true; }
+    if (e.cancelable) e.preventDefault();   // keeps the browser's own bounce and refresh out of the way
+    pulled = Math.min(MAX, (dy - 12) * .62); var a = pulled >= ARM * .62; if (a && !armed) tick(); armed = a; draw(pulled);
+  }, { passive: false });
+  function end() {
+    if (!start) return; var was = start.on; start = null; if (!was) return;
+    if (armed && !busy) { busy = true; build(); el.classList.add('on', 'ok'); el.style.transition = 'transform .2s'; el.style.opacity = 1; el.style.transform = 'translateY(' + (headerBottom() + 20) + 'px)'; chime(); setTimeout(function () { location.reload(); }, 650); }
+    else reset();
+    pulled = 0; armed = false;
+  }
+  document.addEventListener('touchend', end, { passive: true }); document.addEventListener('touchcancel', function () { if (start && start.on) reset(); start = null; armed = false; }, { passive: true });
+})();
+/* dark page behind the page: never a white strip when the page bounces */
+(function () { function d() { try { var de = document.documentElement, b = document.body, c = function (e) { return getComputedStyle(e).backgroundColor; }; var clear = function (x) { return !x || x === 'transparent' || /rgba\(0, 0, 0, 0\)/.test(x) || x === 'rgb(255, 255, 255)'; }; var col = clear(c(b)) ? '#0a1824' : c(b); if (clear(c(de))) de.style.backgroundColor = col; if (clear(c(b))) b.style.backgroundColor = col; de.style.colorScheme = 'dark'; } catch (e) {} } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', d); else d(); window.addEventListener('load', d); })();
+</script>
+<!--KTEXTRAS-END-->
+<!--OWNER-AUTH-END-->
+<meta charset="utf-8"><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Leaderboard | KeyTechnologies.si</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+html,body{margin:0;background:#0f171e;color:#fff;font-family:Lato,-apple-system,system-ui,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 12px 40px}
+h1{font:900 24px/1.2 Lato,-apple-system,Arial,sans-serif;margin:14px 0 6px}
+h2{margin:22px 0 8px;font:900 13px/1 Lato,-apple-system,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4cc3f1}
+p{color:#cfe0ec;line-height:1.5}.hide{display:none}
+.btn{display:inline-block;min-height:46px;padding:0 20px;border:0;border-radius:12px;background:#00a8e1;color:#04121f;font:900 16px Lato,-apple-system,Arial,sans-serif;cursor:pointer}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.1)}
+.row b{overflow-wrap:anywhere}.row .r{color:#9fb3c4;font-weight:800}.row .t{font-weight:800}
+.row button{min-height:38px;padding:0 12px;border:1.5px solid #4cc3f1;border-radius:10px;background:#0f2a3d;color:#fff;font:800 13px Lato,-apple-system,Arial,sans-serif;cursor:pointer}
+.box{border:1.5px solid rgba(76,195,241,.35);border-radius:12px;padding:6px 14px 10px}
+.win{margin:10px 0;padding:12px 14px;border:1.5px solid #4cc3f1;border-radius:12px;background:#0f2a3d}
+#msg{margin:10px 0;color:#9fd6f2;min-height:20px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="gate"><h1>Leaderboard</h1><p>See the monthly winners and remove a player who cheated.</p><button type="button" class="btn" id="gateBtn">Sign in with PIN</button></div>
+  <div id="screen" class="hide">
+    <h1>Leaderboard</h1><p>Remove and block takes a player off every board and stops them from saving scores. Their name stays taken.</p><div id="msg" role="status"></div>
+    <h2 id="hLast"></h2><div id="winners"></div><div class="box" id="lLast"></div>
+    <h2 id="hCur"></h2><div class="box" id="lCur"></div>
+    <h2>All time</h2><div class="box" id="lAll"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com', $ = function (i) { return document.getElementById(i); }, built = false;
+  function mk(off) { try { var d = new Date(); var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit' }).formatToParts(d), y = +p.filter(function (x) { return x.type === 'year'; })[0].value, m = +p.filter(function (x) { return x.type === 'month'; })[0].value + off; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return y + '-' + (m < 10 ? '0' : '') + m; } catch (e) { return ''; } }
+  var NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function label(k) { var a = k.split('-'); return NAMES[+a[1] - 1] + ' ' + a[0]; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function load(path) { return fetch(DB + path + '.json?orderBy=%22t%22&limitToLast=50').then(function (r) { return r.ok ? r.json() : null; }).then(function (o) { var a = []; Object.keys(o || {}).forEach(function (u) { var e = o[u]; if (e && typeof e.t === 'number') a.push({ u: u, n: String(e.n), t: e.t }); }); a.sort(function (x, y) { return y.t - x.t; }); return a; }); }
+  function draw(box, list) {
+    box.replaceChildren(); if (!list.length) { box.appendChild(el('p', null, 'No scores yet.')); return; }
+    list.forEach(function (e, i) {
+      var r = el('div', 'row'); r.appendChild(el('span', 'r', String(i + 1))); r.appendChild(el('b', null, e.n)); r.appendChild(el('span', 't', String(e.t)));
+      var b = el('button', null, 'Remove and block'); b.type = 'button'; b.addEventListener('click', function () { remove(e); }); r.appendChild(b); box.appendChild(r);
+    });
+  }
+  function remove(e) {
+    if (!confirm('Remove ' + e.n + ' from every board and block them from saving scores?')) return;
+    var cur = mk(0), prev = mk(-1), W = function (m, p, v) { return fetch(DB + p + '.json', { method: m, headers: { 'Content-Type': 'application/json' }, body: v === undefined ? undefined : JSON.stringify(v) }); };
+    W('PUT', '/key_lb/banned/' + e.u, true).then(function (r) { if (!r.ok) throw 0; return Promise.all([W('DELETE', '/key_lb/board/all/' + e.u), W('DELETE', '/key_lb/board/m/' + cur + '/' + e.u), W('DELETE', '/key_lb/board/m/' + prev + '/' + e.u), W('DELETE', '/key_lb/players/' + e.u)]); })
+      .then(function () { $('msg').textContent = e.n + ' was removed and blocked.'; show(); }).catch(function () { $('msg').textContent = 'Could not remove. Is the leaderboard switched on yet (Mac command)?'; });
+  }
+  function show() {
+    var cur = mk(0), prev = mk(-1);
+    $('hLast').textContent = label(prev) + ' (last month)'; $('hCur').textContent = label(cur) + ' (this month)';
+    load('/key_lb/board/m/' + prev).then(function (l) {
+      draw($('lLast'), l); var w = $('winners'); w.replaceChildren();
+      if (l.length) { var d = el('div', 'win'); d.appendChild(el('b', null, 'Top 3 for ' + label(prev) + ': ')); d.appendChild(document.createTextNode(l.slice(0, 3).map(function (e, i) { return (i + 1) + '. ' + e.n + ' (' + e.t + ')'; }).join('   '))); w.appendChild(d); }
+    });
+    load('/key_lb/board/m/' + cur).then(function (l) { draw($('lCur'), l); });
+    load('/key_lb/board/all').then(function (l) { draw($('lAll'), l); });
+  }
+  function state() { var on = !!(window.OWNER_AUTH && window.OWNER_AUTH.signedIn()); if (on && !built) { built = true; $('gate').classList.add('hide'); $('screen').classList.remove('hide'); show(); } else if (!on && built) location.reload(); }
+  $('gateBtn').addEventListener('click', function () { if (window.OWNER_AUTH) window.OWNER_AUTH.dialog(); });
+  function boot() { if (!window.OWNER_AUTH) return; window.OWNER_AUTH.onChange(state); state(); if (!window.OWNER_AUTH.signedIn()) window.OWNER_AUTH.dialog(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script src="/key-platform/brandbar.js"></script>
+</body>
+</html>
