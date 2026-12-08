@@ -46,7 +46,7 @@ function advOpenKtDM(num){
   if(advBadIGMap[num]){alert('Bad IG flagged - fix the handle first');return;}
   var handle=ig.replace(/^@/,'').trim();
   var name=advNameOverrideMap[num]||a.name;
-  var msg=(window._advDMTextFor?window._advDMTextFor('kt',name):('Hello '+name+',\\n\\nMy name is Shane Christensen with KeyTechnologies.si, here in Las Vegas.\\n\\nWe offer 37 AI/SI services (AI has been renamed Super Intelligence, or SI) to help businesses grow and become more profitable: tools that answer every call and message, follow up with new customers, and save your team time.\\n\\nI would be glad to show you a few that fit your business, right here in a message.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si\\n(702) 430-2150'));
+  var msg=(window._advDMTextFor?window._advDMTextFor('kt',name):('Hello '+name+',\\n\\nMy name is Shane Christensen with KeyTechnologies.si, here in Las Vegas.\\n\\nWe offer 37 AI/SI services (Artificial Intelligence, renamed Super Intelligence) that help businesses grow and become more profitable: tools that answer every call and message, follow up with new customers, and save your team time.\\n\\nI would be glad to show you the ones that fit {name}, right here in a message.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si\\n(702) 430-2150'));
   try{ navigator.clipboard.writeText(msg); }catch(e){}
   if(!advKtDmMap[num]||advKtDmMap[num]==='pending'){
     advKtDmMap[num]=new Date().toISOString();

@@ -6,7 +6,7 @@ export PATH="/Users/mac/Downloads/google-cloud-sdk/bin:/Users/mac/.local/bin:$PA
 F=/tmp/live-dashboard.html
 curl -sL --retry 6 --retry-delay 2 --retry-all-errors --connect-timeout 15 --max-time 60 -o "$F" "https://lvr-data-a60c1.web.app/?cb=$(date +%s)"
 echo "live dashboard: $(wc -c < $F | tr -d ' ') bytes, $(grep -ao 'APP_VERSION=[0-9]*' $F | head -1)"
-for M in KTBAR01 KTPIN01 OWNER-AUTH-START ADSMSG02 ADSTXT13 ADSTXT12 ADSTXT10 ADSTXT09 ADSTXT08 ADSTXT07 ADSTXT06 ADSTXT05 DMKT01 FACEID01; do printf "%s:%s " $M $(grep -ac "$M" $F); done; echo
+for M in KTBAR01 KTPIN01 OWNER-AUTH-START ADSMSG02 ADSTXT14 ADSTXT12 ADSTXT10 ADSTXT09 ADSTXT08 ADSTXT07 ADSTXT06 ADSTXT05 DMKT01 FACEID01; do printf "%s:%s " $M $(grep -ac "$M" $F); done; echo
 F="$F" node <<'NODE'
 const fs=require('fs'),cp=require('child_process');const s=fs.readFileSync(process.env.F,'utf8');
 const re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g;let m,n=0,bad=0;

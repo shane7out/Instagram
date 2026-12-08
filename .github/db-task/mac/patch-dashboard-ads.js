@@ -1,4 +1,4 @@
-// ADSTXT13 (2026-12-06): the Key Technologies first-hello DM is broken into short lines with a short list and ends 'Shane Christensen\\nKeyTechnologies.si'; a refresh keeps the saved contact email. ADSTXT05 (2026-12-05): also exposes _advDMTextFor(mode, name) for the two separate DM buttons (patch-dashboard-dmkt.js). ADSTXT04: Key Technologies first hello is a warm introduction (who we are, our services, "we would love to work with you"). ADSTXT03 was the 2026-11-27 point-first wording.
+// ADSTXT14 (2026-12-06): the Key Technologies first-hello DM is broken into short lines with a short list and ends 'Shane Christensen\\nKeyTechnologies.si'; a refresh keeps the saved contact email. ADSTXT05 (2026-12-05): also exposes _advDMTextFor(mode, name) for the two separate DM buttons (patch-dashboard-dmkt.js). ADSTXT04: Key Technologies first hello is a warm introduction (who we are, our services, "we would love to work with you"). ADSTXT03 was the 2026-11-27 point-first wording.
 // ADSMSG02 (Shane, 2026-11-25): the Ads tab message toggle and the email tools.
 //  * a toggle at the top of the Ads tab: Las Vegas Restaurants | Key Technologies (which wording every Ads-tab DM and email uses), remembered on the device;
 //  * a second toggle: First hello | Follow-up (a short, gentle second message);
@@ -17,7 +17,7 @@ if (REPLY && !/^[^\s@'"\\<>]+@[^\s@'"\\<>]+\.[^\s@'"\\<>]+$/.test(REPLY)) { cons
 if (/ADSMSG02/.test(s)) {
   // keep the contact email that an earlier run saved into the page, so a wording refresh never drops it
   if (!REPLY) { const km = s.match(/AK='lv_ads_addr_v1',REPLY=("(?:[^"\\]|\\.)*")/); if (km) { try { REPLY = String(JSON.parse(km[1]) || ''); } catch (e) {} } }
-  if (/ADSTXT13/.test(s)) { console.log('ADSMSG02 with the 2026-12-07 professional wording (ADSTXT13) already present, skipping'); process.exit(0); }
+  if (/ADSTXT14/.test(s)) { console.log('ADSMSG02 with the 2026-12-07 professional wording (ADSTXT14) already present, skipping'); process.exit(0); }
   console.log('ADSMSG02 present: refreshing it' + (REPLY ? ' with the contact email' : ' with the newest wording'));
 }
 
@@ -71,7 +71,7 @@ if (!anchored) { console.error('ADSMSG02: could not find the top of the Ads tab 
 // 4) the messages, the switches and the email tools
 const JS = `
 <script>
-/* ADSMSG02 ADSTXT13 */
+/* ADSMSG02 ADSTXT14 */
 (function(){
   var MK='lv_ads_msg_mode_v1',KK='lv_ads_msg_kind_v1',AK='lv_ads_addr_v1',REPLY=__REPLY__;
   function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
@@ -94,7 +94,7 @@ const JS = `
       subject:function(n){return 'Re: Sponsorship spot on @lasvegas_restaurants'}}
    },
    kt:{
-    first:{dm:function(n){return 'Hello '+n+',\\n\\nMy name is Shane Christensen with KeyTechnologies.si, here in Las Vegas.\\n\\nWe offer 37 AI/SI services (AI has been renamed Super Intelligence, or SI) to help businesses grow and become more profitable: tools that answer every call and message, follow up with new customers, and save your team time.\\n\\nI would be glad to show you a few that fit your business, right here in a message.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si\\n(702) 430-2150'+_ktDmEmail()},
+    first:{dm:function(n){return 'Hello '+n+',\\n\\nMy name is Shane Christensen with KeyTechnologies.si, here in Las Vegas.\\n\\nWe offer 37 AI/SI services (Artificial Intelligence, renamed Super Intelligence) that help businesses grow and become more profitable: tools that answer every call and message, follow up with new customers, and save your team time.\\n\\nI would be glad to show you the ones that fit {name}, right here in a message.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si\\n(702) 430-2150'+_ktDmEmail()},
       body:function(n){return 'Hello '+n+' team,\\n\\n'+
       'We hope your week is going well!\\n\\n'+
       'We help local Las Vegas businesses save time with AI/SI, and we thought '+n+' might enjoy a couple of ideas. Things like:\\n'+
@@ -105,7 +105,7 @@ const JS = `
       'Would a quick 10 minute chat this week be okay? Just reply and we will find a time that works for you.\\n\\n'+
       'Warm regards,\\nShane Christensen\\nKey Technologies\\nkeytechnologies.si'},
       subject:function(n){return 'A free idea or two for '+n}},
-    follow:{dm:function(n){return 'Hello '+n+',\\n\\nThis is Shane Christensen with KeyTechnologies.si, following up on my earlier message.\\n\\nWe offer 37 AI/SI services that help businesses answer every call and message, follow up with customers, and save time. I would be glad to show you the ones that fit your business.\\n\\nA reply here, or a call or text, is all it takes.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si\\n(702) 430-2150'+_ktDmEmail()},
+    follow:{dm:function(n){return 'Hello '+n+',\\n\\nThis is Shane Christensen with KeyTechnologies.si, checking back in.\\n\\nI did not want my last message to get lost: we offer 37 AI/SI services built to answer every call and message, follow up with customers, and save time, and I would be glad to walk through the ones that fit {name}.\\n\\nA reply here, or a call or text, is all it takes.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si\\n(702) 430-2150'+_ktDmEmail()},
       body:function(n){return 'Hello '+n+' team,\\n\\nJust a gentle check-in on my earlier note. If a free, friendly look at where AI/SI could help '+n+' sounds useful, we would be happy to share a couple of ideas whenever the timing suits you.\\n\\nAnd if now is not the right time, no problem at all.\\n\\nWarm regards,\\nShane Christensen\\nKey Technologies\\nkeytechnologies.si'},
       subject:function(n){return 'Re: A free idea or two for '+n}}
    }

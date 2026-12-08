@@ -11,7 +11,7 @@ cfg = json.load(open(P('docs/key-integration/dm-messages.json'), encoding='utf-8
 n = len(json.load(open(P('sites/key-technologies/key-platform/demos/list.json'), encoding='utf-8')))
 phone = json.load(open(P('docs/key-integration/site-config.json')))['phone']
 def render(t): return t.replace('{services}', str(n)).replace('(702) 430-2150', phone)
-FIRST, FOLLOW = render(cfg['first']), render(cfg['follow'])
+FIRST, FOLLOW, ASK = render(cfg['first']), render(cfg['follow']), render(cfg['ask'])
 def dq(t): return json.dumps(t, ensure_ascii=False)                      # "...\n..." double-quoted JS string, {name} kept
 def sq(t, email=True):                                                   # inside patch files: 'Hi '+n+',\\n\\n...' (single quoted, doubled backslashes)
     tail_email = ''
@@ -32,9 +32,10 @@ def sub1(pat, rep, t, label):
     if not m: sys.exit('could not find ' + label)
     return t[:m.start()] + rep(m) + t[m.end():]
 STR = r'"(?:[^"\\]|\\.)*"'
-def room(t):  # DEF_KT open + follow, and the saved-template version
-    t = sub1(r'(var DEF_KT=\{\s*open:)' + STR + r'(,\s*follow:)' + STR, lambda m: m.group(1) + dq(FIRST) + m.group(2) + dq(FOLLOW), t, 'DEF_KT')
-    return re.sub(r'b\.msgsV!==\d+\)\{b\.msgs=\{\};b\.msgsV=\d+\}', 'b.msgsV!==10){b.msgs={};b.msgsV=10}', t)
+def room(t):  # DEF_KT open + follow + ask, and the saved-template version
+    t = sub1(r'(var DEF_KT=\{\s*open:)' + STR + r'(,\s*follow:)' + STR + r'(,\s*ask:)' + STR,
+             lambda m: m.group(1) + dq(FIRST) + m.group(2) + dq(FOLLOW) + m.group(3) + dq(ASK), t, 'DEF_KT')
+    return re.sub(r'b\.msgsV!==\d+\)\{b\.msgs=\{\};b\.msgsV=\d+\}', 'b.msgsV!==11){b.msgs={};b.msgsV=11}', t)
 edit('sites/key-technologies/outreach.html', room)
 edit('.github/db-task/mac/kt-outreach.html', room)
 edit('.github/db-task/mac/kt-crm.html', lambda t: sub1(r'(var DM_FOLLOW = )' + STR, lambda m: m.group(1) + dq(FOLLOW), sub1(r'(var DM_FIRST = )' + STR, lambda m: m.group(1) + dq(FIRST), t, 'DM_FIRST'), 'DM_FOLLOW'))
@@ -47,7 +48,7 @@ def ads2(t):
             new = sq(FIRST if k == 'first' else FOLLOW)
             lines[i] = re.sub(r"(\{dm:function\(n\)\{return )'(?:Hello|Hi) '\+n\+'(?:\\\\'|[^'])*'(?:\+_ktDmEmail\(\))?(\},)", lambda m: m.group(1) + new + m.group(2), ln, 1); hits[k] += 1
     if hits['first'] != 1 or hits['follow'] != 1: sys.exit('ads patch: expected one first and one follow line, found %r' % hits)
-    return '\n'.join(lines).replace('ADSTXT12', 'ADSTXT13')
+    return '\n'.join(lines).replace('ADSTXT13', 'ADSTXT14')
 edit('.github/db-task/mac/patch-dashboard-ads.js', ads2)
 def fb(t):
     return sub1(r"(window\._advDMTextFor\?window\._advDMTextFor\('kt',name\):\()'(?:Hello|Hi) '\+name\+'(?:\\\\'|[^'])*'(\)\))", lambda m: m.group(1) + sq(FIRST, email=False).replace("'+n+'", "'+name+'") + m.group(2), t, 'dmkt fallback')
