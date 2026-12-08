@@ -34,7 +34,7 @@ def sub1(pat, rep, t, label):
 STR = r'"(?:[^"\\]|\\.)*"'
 def room(t):  # DEF_KT open + follow, and the saved-template version
     t = sub1(r'(var DEF_KT=\{\s*open:)' + STR + r'(,\s*follow:)' + STR, lambda m: m.group(1) + dq(FIRST) + m.group(2) + dq(FOLLOW), t, 'DEF_KT')
-    return re.sub(r'b\.msgsV!==\d+\)\{b\.msgs=\{\};b\.msgsV=\d+\}', 'b.msgsV!==9){b.msgs={};b.msgsV=9}', t)
+    return re.sub(r'b\.msgsV!==\d+\)\{b\.msgs=\{\};b\.msgsV=\d+\}', 'b.msgsV!==10){b.msgs={};b.msgsV=10}', t)
 edit('sites/key-technologies/outreach.html', room)
 edit('.github/db-task/mac/kt-outreach.html', room)
 edit('.github/db-task/mac/kt-crm.html', lambda t: sub1(r'(var DM_FOLLOW = )' + STR, lambda m: m.group(1) + dq(FOLLOW), sub1(r'(var DM_FIRST = )' + STR, lambda m: m.group(1) + dq(FIRST), t, 'DM_FIRST'), 'DM_FOLLOW'))
@@ -42,12 +42,12 @@ edit('.github/db-task/mac/kt-crm.html', lambda t: sub1(r'(var DM_FOLLOW = )' + S
 def ads2(t):
     lines = t.split('\n'); hits = {'first': 0, 'follow': 0}
     for i, ln in enumerate(lines):
-        if re.search(r"^\s*(first|follow):\{dm:function\(n\)\{return '(Hello|Hi) '\+n\+',\\\\n\\\\n(Key Technologies is a Las Vegas|We offer |Following up on our earlier|Circling back)", ln):
+        if re.search(r"^\s*(first|follow):\{dm:function\(n\)\{return '(Hello|Hi) '\+n\+'", ln) and '_ktDmEmail()' in ln:
             k = 'first' if ln.strip().startswith('first') else 'follow'
             new = sq(FIRST if k == 'first' else FOLLOW)
             lines[i] = re.sub(r"(\{dm:function\(n\)\{return )'(?:Hello|Hi) '\+n\+'(?:\\\\'|[^'])*'(?:\+_ktDmEmail\(\))?(\},)", lambda m: m.group(1) + new + m.group(2), ln, 1); hits[k] += 1
     if hits['first'] != 1 or hits['follow'] != 1: sys.exit('ads patch: expected one first and one follow line, found %r' % hits)
-    return '\n'.join(lines).replace('ADSTXT11', 'ADSTXT12')
+    return '\n'.join(lines).replace('ADSTXT12', 'ADSTXT13')
 edit('.github/db-task/mac/patch-dashboard-ads.js', ads2)
 def fb(t):
     return sub1(r"(window\._advDMTextFor\?window\._advDMTextFor\('kt',name\):\()'(?:Hello|Hi) '\+name\+'(?:\\\\'|[^'])*'(\)\))", lambda m: m.group(1) + sq(FIRST, email=False).replace("'+n+'", "'+name+'") + m.group(2), t, 'dmkt fallback')
