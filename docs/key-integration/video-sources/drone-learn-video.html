@@ -1,0 +1,225 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/fonts/lato.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:720px;height:1280px;background:#000;overflow:hidden;font-family:Lato,Arial,sans-serif;color:#fff}
+#bg{position:absolute;inset:0}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.a{opacity:0}
+.top{position:absolute;left:0;right:0;top:64px;text-align:center}
+.pill{display:inline-block;background:#fff;color:#16222d;padding:11px 30px;font-weight:900;font-size:21px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);filter:drop-shadow(0 0 16px rgba(255,255,255,.35))}
+.h{margin:24px 0 0;padding:0 40px;font-size:68px;line-height:1.04;font-weight:900;letter-spacing:-.01em}
+.b{color:#4cc3f1}.g{color:#f9d75c}
+.cap{position:absolute;left:46px;right:46px;bottom:56px;text-align:center;font-size:33px;line-height:1.26;color:#60788a;font-weight:700}.cap .w{display:inline}
+.vis{position:absolute;left:0;right:0;top:290px;height:760px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}.vis.one{top:232px;height:868px}
+.full{position:absolute;left:0;right:0;top:56px;bottom:56px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.rel{position:relative}
+/* phone */
+.phone{position:relative;flex:none;width:430px;height:100%;border:4px solid #fff;border-radius:58px;background:#05090e;box-shadow:0 0 70px rgba(0,168,225,.38),inset 0 0 40px rgba(0,168,225,.10);overflow:hidden}
+.phone:before{content:"";position:absolute;left:50%;top:14px;width:120px;height:26px;margin-left:-60px;border-radius:14px;border:3px solid #fff;background:#000;z-index:5}
+.pin{position:absolute;left:0;right:0;top:64px;bottom:0;padding:0 26px;display:flex;flex-direction:column}.pin.mid{justify-content:center}
+.bz{font-weight:900;font-size:28px;margin:0 0 14px;color:#cfe3f0}
+/* generic */
+.card{border:3px solid #00a8e1;border-radius:28px;background:linear-gradient(#0b1a26,#071019);box-shadow:0 0 36px rgba(0,168,225,.35)}
+.row{display:flex;align-items:center;gap:24px}
+.ico{flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;border:3px solid #00a8e1;color:#4cc3f1;box-shadow:0 0 24px rgba(0,168,225,.45)}
+.bub{max-width:82%;padding:16px 20px;border-radius:26px;font-size:27px;line-height:1.28;font-weight:600;margin:0 0 14px}
+.bub.me{background:#00a8e1;color:#04121f;margin-left:auto;border-bottom-right-radius:8px}
+.bub.ai{background:#16222d;color:#fff;border:1px solid #2a3d4d;border-bottom-left-radius:8px}
+.chip{display:inline-block;border:2px solid #00a8e1;color:#cfe9f7;border-radius:12px;padding:10px 20px;font-size:24px;font-weight:800;margin:6px}
+.fld{border:3px solid #2a3d4d;border-radius:18px;padding:12px 18px;margin:0 0 14px;background:#0a141d}
+.fld small{display:block;font-size:17px;letter-spacing:.16em;color:#7d97a9;font-weight:900;text-transform:uppercase}
+.fld span{display:block;font-size:28px;font-weight:800;height:36px;line-height:36px;white-space:nowrap}
+.fld.hot{border-color:#00a8e1;box-shadow:0 0 28px rgba(0,168,225,.55)}
+#subs{position:absolute;left:44px;right:44px;bottom:78px;text-align:center;font-size:34px;line-height:1.26;font-weight:800;color:#fff;text-shadow:0 2px 14px #000,0 0 4px #000;z-index:9;min-height:90px;text-wrap:balance}
+.dr{border:3px solid #00a8e1;border-radius:26px;background:linear-gradient(#0b1a26,#071019);box-shadow:0 0 36px rgba(0,168,225,.35)}
+</style>
+<div id="bg"></div>
+<div id="stage"></div><div id="subs"></div>
+<script>
+const W=720,H=1280;
+const ICON={
+ gift:'<path d="M5 12h14v9H5zM3 8h18v4H3zM12 8v13M12 8C9 8 7 6 8.5 4.5S12 5 12 8zM12 8c3 0 5-2 3.5-3.5S12 5 12 8z"/>',
+ chat:'<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ cake:'<path d="M4 20h16M5 20v-6h14v6M5 14c2 0 2-2 3.5-2S10 14 12 14s2-2 3.5-2S17 14 19 14M12 12V8M12 8c-1.2-1.2-1-2.6 0-4 1 1.4 1.2 2.8 0 4z"/>',
+ rings:'<circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="14" r="5.5"/><path d="M7 5l2 2 2-2-2-2zM14 4l1.5 1.5L17 4l-1.5-1.5z"/>',
+ people:'<circle cx="8" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 20c0-4 2.5-6 5.5-6s5.5 2 5.5 6M14.5 15c.9-.5 1.7-.7 2.5-.7 2.6 0 4.5 1.7 4.5 5.7"/>',
+ check:'<path d="M5 13l4.5 4.5L19 7"/>',
+ heart:'<path d="M12 20S4 14.5 4 9a4 4 0 017-2.6A4 4 0 0120 9c0 5.5-8 11-8 11z"/>',
+ bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',
+ coffee:'<path d="M5 9h11v6a4 4 0 01-4 4H9a4 4 0 01-4-4zM16 10h2a2.5 2.5 0 010 5h-2M8 3v3M12 3v3"/>',
+ scissors:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/>',
+ sparkle:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+ weights:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
+ building:'<path d="M4 21V4h10v17M14 9h6v12M8 8h2M8 12h2M8 16h2M17 13h1M17 17h1M3 21h18"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3M12 15v2"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
+ phone2:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ nobell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4M4 4l16 16"/>'
+};
+function ic(n,sz,sw){return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="'+(sw||1.8)+'" stroke-linecap="round" stroke-linejoin="round">'+ICON[n]+'</svg>'}
+Object.assign(ICON,{
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+ chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+ pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+ sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+ stack:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+ chat2:'<path d="M4 5h16v11H11l-5 4v-4H4z"/>'
+});
+function receiptHtml(w){
+ var it=[['Latte','5.50'],['Club sandwich','12.75'],['Garden salad','14.55'],['Cookies','3.00'],['Iced tea','7.00']];
+ var r='<div style="width:'+w+'px;background:#f3f5f7;color:#10202c;border-radius:6px;padding:22px 24px 26px;font-weight:700;box-shadow:0 10px 40px rgba(0,0,0,.5)">'+
+ '<div style="text-align:center;font-size:25px;font-weight:900;letter-spacing:.08em">CORNER COFFEE</div><div style="text-align:center;font-size:17px;color:#5b6b78;margin:2px 0 14px">Las Vegas &middot; Table 6</div>'+
+ '<div style="border-top:2px dashed #aab6bf;margin-bottom:10px"></div>';
+ it.forEach(function(x){r+='<div style="display:flex;justify-content:space-between;font-size:21px;line-height:1.55"><span>'+x[0]+'</span><span>'+x[1]+'</span></div>'});
+ r+='<div style="border-top:2px dashed #aab6bf;margin:10px 0 8px"></div><div id="rtot" style="display:flex;justify-content:space-between;font-size:27px;font-weight:900"><span>TOTAL</span><span>$42.80</span></div></div>';
+ return r}
+function phone(inner,w,h){return '<div class="phone" style="width:'+(w||410)+'px;height:'+(h||760)+'px">'+inner+'</div>'}
+function chk(t,sz){return '<span class="b">'+ic('check',sz||28,3)+'</span> '+t}
+function sec(t,c){return '<div style="font-size:20px;letter-spacing:.2em;color:'+(c||'#9bb4c4')+';font-weight:900;margin-bottom:8px">'+t+'</div>'}
+function rowcard(i,s,ic1,t,sub,w,extra){return '<div class="card row a" data-a="'+s+',.6,left" style="width:'+(w||640)+'px;padding:18px 24px;margin-bottom:18px;gap:22px;'+(extra||'')+'"><div class="ico" style="width:84px;height:84px">'+ic(ic1,46)+'</div><div style="flex:1"><div style="font-size:36px;font-weight:900;line-height:1.1">'+t+'</div>'+(sub?'<div style="font-size:24px;color:#9bb4c4;font-weight:700;margin-top:4px">'+sub+'</div>':'')+'</div></div>'}
+function lerp(l,a,b){return Math.max(0,Math.min(1,(l-a)/(b-a)))}
+function setv(el,sel,on){var n=el.querySelector(sel);if(n)n.style.opacity=on?1:0}
+const STORE='<svg viewBox="0 0 520 330" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g style="filter:drop-shadow(0 0 14px rgba(120,210,255,.75))"><path d="M30 300H490"/><rect x="110" y="120" width="300" height="180"/><path d="M90 120L110 50H410L430 120Z" fill="#06121b"/><path d="M110 50V120M170 50V120M230 50V120M290 50V120M350 50V120M410 50V120" stroke-width="4"/><rect x="150" y="190" width="70" height="110"/><circle cx="205" cy="248" r="4" fill="#fff"/><rect x="260" y="170" width="120" height="90" rx="6"/><path d="M320 170V260M260 215H380" stroke-width="3"/><rect x="215" y="8" width="90" height="34" rx="8" stroke="#00a8e1"/><path d="M237 25H283" stroke="#00a8e1" stroke-width="4"/></g></svg>';
+function qrSvg(){var seed=7,r=function(){seed=(seed*16807)%2147483647;return seed/2147483647},o='',N=25;
+ function fin(x,y){o+='<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#10202c"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#10202c"/>'}
+ for(var y=0;y<N;y++)for(var x=0;x<N;x++){var inF=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!inF&&r()>.52)o+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#10202c"/>'}
+ fin(0,0);fin(18,0);fin(0,18);return '<svg viewBox="0 0 25 25" shape-rendering="crispEdges" style="width:100%;height:100%">'+o+'</svg>'}
+function person(c){return '<svg viewBox="0 0 60 110" width="60" height="110"><circle cx="30" cy="22" r="16" fill="'+(c||'#fff')+'"/><path d="M8 108c0-30 10-50 22-50s22 20 22 50z" fill="'+(c||'#fff')+'"/></svg>'}
+
+const S=[]; let T0=0;
+function scene(id,dur,html,fx){const el=document.createElement('div');el.className='scene';el.id=id;el.innerHTML=html;document.getElementById('stage').appendChild(el);S.push({id:id,el:el,s:T0,d:dur,fx:fx||null});T0+=dur}
+function topbar(pill,h){return '<div class="top"><div class="pill a" data-a="0.2,0.5,fade">'+pill+'</div><div class="h a" data-a="0.45,0.7,up">'+h+'</div></div>'}
+function cap(t,at){at=at||1.2;var w=t.split(' ').map(function(x){return '<span class="w">'+x+'</span>'}).join(' ');return '<div class="cap a" data-a="'+at+',0.6,fade" data-read="'+at+',0.3">'+w+'</div>'}
+
+
+Object.assign(ICON,{
+ battery:'<rect x="2.5" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M8 10.5l-1.5 2.5h3L8 15.5"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ drone:'<circle cx="5.5" cy="5.5" r="2.8"/><circle cx="18.5" cy="5.5" r="2.8"/><circle cx="5.5" cy="18.5" r="2.8"/><circle cx="18.5" cy="18.5" r="2.8"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>',
+ usb:'<path d="M12 3v13M12 16a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4zM12 10l4-2.5V10M12 13l-4-2.5"/>',
+ laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+ pad:'<path d="M7 8h10a5 5 0 015 5v1a3 3 0 01-5.2 2L15 14H9l-1.8 2A3 3 0 012 14v-1a5 5 0 015-5z"/><path d="M8 10.5v3M6.5 12h3M16 11h.01M18 13h.01"/>',
+ goggles:'<path d="M3 8h18v7a2 2 0 01-2 2h-4l-1.5-2h-3L9 17H5a2 2 0 01-2-2z"/><circle cx="8" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/>',
+ wrench:'<path d="M14.5 6a4 4 0 005 5l-9.5 9.5a2.5 2.5 0 01-3.5-3.5L16 7.5M14.5 6a4 4 0 015-1l-2.5 2.5 1 1L20 6"/>',
+ flag:'<path d="M5 21V4M5 5h12l-2 4 2 4H5"/>',
+ rules:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>'
+});
+function K(c){return c||'#fff'}
+/* a quadcopter seen from above; props carry data-cx / data-cy so the scene can spin them */
+function droneSvg(sz,id,dim){var s='<svg viewBox="0 0 400 400" width="'+sz+'" height="'+sz+'" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><g style="filter:drop-shadow(0 0 14px rgba(120,210,255,.7))">';
+ var P=[[72,72],[328,72],[72,328],[328,328]];
+ s+='<path d="M200 200L72 72M200 200L328 72M200 200L72 328M200 200L328 328" stroke-width="15"/>';
+ P.forEach(function(p,i){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="64" stroke="#4cc3f1" stroke-width="2.5" stroke-dasharray="3 9" opacity=".7"/>'+
+  '<g class="pr" data-cx="'+p[0]+'" data-cy="'+p[1]+'"><path d="M'+(p[0]-72)+' '+p[1]+'H'+(p[0]+72)+'" stroke="#fff" stroke-width="9" opacity=".9"/></g>'+
+  '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="17" fill="#06121b" stroke="#00a8e1" stroke-width="6"/>'});
+ s+='<rect x="150" y="135" width="100" height="135" rx="26" fill="#06121b"/><rect x="172" y="118" width="56" height="30" rx="9" fill="#06121b" stroke="#00a8e1"/><circle cx="200" cy="133" r="7" fill="#00a8e1" stroke="none"/>'+
+  '<rect x="175" y="205" width="50" height="38" rx="9" stroke="#00a8e1" stroke-width="5"/><circle cx="188" cy="224" r="4" fill="#4cc3f1" stroke="none"/><circle cx="212" cy="224" r="4" fill="#4cc3f1" stroke="none"/>';
+ return s+'</g></svg>'}
+/* a Tiny Whoop: small body, four ring guards */
+function whoopSvg(sz){var s='<svg viewBox="0 0 300 300" width="'+sz+'" height="'+sz+'" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><g style="filter:drop-shadow(0 0 12px rgba(120,210,255,.7))">';
+ var P=[[78,78],[222,78],[78,222],[222,222]];
+ s+='<rect x="110" y="104" width="80" height="92" rx="20" fill="#06121b"/><path d="M150 150L78 78M150 150L222 78M150 150L78 222M150 150L222 222" stroke-width="8" opacity=".85"/>';
+ P.forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="58" fill="rgba(0,168,225,.07)"/><g class="pw" data-cx="'+p[0]+'" data-cy="'+p[1]+'"><path d="M'+(p[0]-42)+' '+p[1]+'H'+(p[0]+42)+'" stroke="#4cc3f1" stroke-width="7"/></g><circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#06121b" stroke="#00a8e1" stroke-width="5"/>'});
+ s+='<rect x="130" y="96" width="40" height="22" rx="7" fill="#06121b" stroke="#00a8e1"/><circle cx="150" cy="107" r="5" fill="#00a8e1" stroke="none"/>';
+ return s+'</g></svg>'}
+/* a radio controller from the front: two sticks that move */
+function radioSvg(w){return '<svg viewBox="0 0 520 330" width="'+w+'" height="'+Math.round(w*330/520)+'" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><g style="filter:drop-shadow(0 0 14px rgba(120,210,255,.7))">'+
+ '<rect x="238" y="6" width="44" height="62" rx="12" fill="#06121b"/>'+
+ '<path d="M30 118C30 84 54 64 92 64H428C466 64 490 84 490 118V222C490 278 456 318 400 318H120C64 318 30 278 30 222Z" fill="#06121b"/>'+
+ '<rect x="204" y="96" width="112" height="66" rx="12" stroke="#00a8e1" stroke-width="5"/><path d="M222 120H298M222 140H270" stroke="#4cc3f1" stroke-width="5"/>'+
+ '<circle cx="152" cy="212" r="66" stroke="#4cc3f1" stroke-width="3" stroke-dasharray="4 9"/><circle cx="368" cy="212" r="66" stroke="#4cc3f1" stroke-width="3" stroke-dasharray="4 9"/>'+
+ '<g id="stk1"><circle cx="152" cy="212" r="26" fill="#0b1a26" stroke="#00a8e1" stroke-width="8"/></g><g id="stk2"><circle cx="368" cy="212" r="26" fill="#0b1a26" stroke="#00a8e1" stroke-width="8"/></g>'+
+ '<circle cx="118" cy="98" r="9" fill="#06121b"/><circle cx="402" cy="98" r="9" fill="#06121b"/><path d="M168 86v10M352 86v10" stroke-width="5"/></g></svg>'}
+/* a laptop that shows a flight simulator: gates come toward you, the horizon rolls */
+function laptopSvg(w){return '<svg viewBox="0 0 560 360" width="'+w+'" height="'+Math.round(w*360/560)+'" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3550"/><stop offset="1" stop-color="#2b7399"/></linearGradient><clipPath id="scr"><rect x="84" y="36" width="392" height="232" rx="6"/></clipPath></defs><g style="filter:drop-shadow(0 0 14px rgba(120,210,255,.7))">'+
+ '<rect x="70" y="22" width="420" height="260" rx="20" fill="#06121b"/>'+
+ '<g clip-path="url(#scr)"><g id="hz" data-cx="280" data-cy="152"><rect x="0" y="-200" width="560" height="520" fill="url(#skyg)" stroke="none"/><rect x="0" y="170" width="560" height="260" fill="#0b2433" stroke="none"/><path d="M0 170H560" stroke="#4cc3f1" stroke-width="3"/>'+
+ '<path d="M280 170L40 330M280 170L170 330M280 170L280 330M280 170L390 330M280 170L520 330" stroke="#1d5b7a" stroke-width="2.5"/>'+
+ '<g class="gate" data-i="0"><rect x="-70" y="-48" width="140" height="96" rx="6" stroke="#7dffcf" stroke-width="5" vector-effect="non-scaling-stroke"/></g><g class="gate" data-i="1"><rect x="-70" y="-48" width="140" height="96" rx="6" stroke="#7dffcf" stroke-width="5" vector-effect="non-scaling-stroke"/></g><g class="gate" data-i="2"><rect x="-70" y="-48" width="140" height="96" rx="6" stroke="#7dffcf" stroke-width="5" vector-effect="non-scaling-stroke"/></g></g>'+
+ '<path d="M84 268L150 236L120 268Z" fill="#c8202a" stroke="none" opacity=".9"/><path d="M476 268L410 236L440 268Z" fill="#c8202a" stroke="none" opacity=".9"/><path d="M96 56h64M96 70h40" stroke="#fff" stroke-width="4" opacity=".75"/></g>'+
+ '<path d="M30 292H530L508 322H52Z" fill="#06121b"/><path d="M236 292V300H324V292" stroke-width="5"/></g></svg>'}
+function gogglesSvg(w){return '<svg viewBox="0 0 420 230" width="'+w+'" height="'+Math.round(w*230/420)+'" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><g style="filter:drop-shadow(0 0 14px rgba(120,210,255,.7))">'+
+ '<path d="M10 74C10 52 24 40 46 40H374C396 40 410 52 410 74V132C410 158 394 170 372 170H292L268 140H152L128 170H48C26 170 10 158 10 132Z" fill="#06121b"/>'+
+ '<circle cx="118" cy="104" r="44" stroke="#00a8e1" stroke-width="6" fill="#071e2e"/><circle cx="302" cy="104" r="44" stroke="#00a8e1" stroke-width="6" fill="#071e2e"/>'+
+ '<path d="M96 96q22-22 44 0" stroke="#7dffcf" stroke-width="5" opacity=".9"/><path d="M280 96q22-22 44 0" stroke="#7dffcf" stroke-width="5" opacity=".9"/>'+
+ '<path d="M40 20Q210 -12 380 20" stroke="#4cc3f1" stroke-width="7" opacity=".8"/></g></svg>'}
+function drow(s,icn,t,sub,w,big){return '<div class="dr row a" data-a="'+s+',.6,left" style="width:'+(w||640)+'px;padding:'+(big?'18px 24px':'12px 22px')+';gap:20px"><div class="ico" style="width:'+(big?76:64)+'px;height:'+(big?76:64)+'px">'+ic(icn,big?42:34)+'</div><div style="flex:1"><div style="font-size:'+(big?34:31)+'px;font-weight:900;line-height:1.12">'+t+'</div>'+(sub?'<div style="font-size:'+(big?25:23)+'px;color:#9bb4c4;font-weight:700;margin-top:3px;line-height:1.2">'+sub+'</div>':'')+'</div></div>'}
+function spinAll(el,sel,l,speed){[].forEach.call(el.querySelectorAll(sel),function(n,i){var a=((l*speed)+(i%2?37:0))%360;n.setAttribute('transform','rotate('+a.toFixed(1)+' '+n.getAttribute('data-cx')+' '+n.getAttribute('data-cy')+')')})}
+function bob(el,sel,l,amp,ph){var n=el.querySelector(sel);if(n)n.style.transform='translateY('+(Math.sin(l*1.6+(ph||0))*amp).toFixed(1)+'px)'}
+
+const D={"a": 9, "c": 12.2, "s": 13.1, "w": 12.4, "b": 14.6, "f": 16.5, "z": 9};
+const FR=function(d,x){return (d*x).toFixed(2)};
+/* A  intro */
+scene('a',D.a,'<div class="full">'+
+ '<div class="a rel" data-a="0.2,.9,pop" id="dA" style="width:430px;height:430px">'+droneSvg(430)+'</div>'+
+ '<div class="pill a" data-a="0.9,0.5,fade">FPV for beginners</div>'+
+ '<div id="ttl" style="display:none"></div><div style="text-align:center;font-weight:900;font-size:80px;line-height:1.08"><div class="a" data-a="1.3,0.6,up">Learn to fly</div><div class="a b" data-a="1.8,0.6,up">a drone online</div></div>'+
+ '<div class="a" data-a="2.8,0.9,fade" style="width:600px;text-align:center;font-size:35px;line-height:1.3;color:#b4c8d6;font-weight:600">Four steps, starting on your computer.</div>'+
+ '</div>',function(l,el){spinAll(el,'.pr',l,700);bob(el,'#dA',l,10)});
+/* B  step 1: controller */
+scene('c',D.c,topbar('Step 1','Get a <span class="b">controller.</span>')+
+ '<div class="vis" style="justify-content:space-evenly">'+
+ '<div class="a" data-a="0.9,.8,pop">'+radioSvg(580)+'</div>'+
+ '<div>'+drow(FR(D.c,0.40),'usb','Plugs in by USB',null,640,true)+'<div style="height:14px"></div>'+drow(FR(D.c,0.55),'pad','Works with simulators',null,640,true)+'<div style="height:14px"></div>'+drow(FR(D.c,0.70),'drone','Flies real drones later',null,640,true)+'</div>'+
+ '</div>',function(l,el){var a=el.querySelector('#stk1'),b=el.querySelector('#stk2');if(a)a.setAttribute('transform','translate('+(Math.sin(l*1.3)*16).toFixed(1)+' '+(Math.cos(l*1.7)*16).toFixed(1)+')');if(b)b.setAttribute('transform','translate('+(Math.cos(l*1.1)*16).toFixed(1)+' '+(Math.sin(l*1.9)*16).toFixed(1)+')')});
+/* C  step 2: simulator */
+scene('s',D.s,topbar('Step 2','Use a <span class="b">simulator.</span>')+
+ '<div class="vis" style="justify-content:space-evenly">'+
+ '<div class="a" data-a="0.9,.8,pop">'+laptopSvg(580)+'</div>'+
+ '<div>'+drow(FR(D.s,0.17),'laptop','FPV SkyDive: free to start',null,640,true)+'<div style="height:14px"></div>'+drow(FR(D.s,0.32),'star','Liftoff: a paid option',null,640,true)+'<div style="height:14px"></div>'+drow(FR(D.s,0.58),'check','Crash as much as you like',null,640,true)+'</div>'+
+ '</div>',function(l,el){var h=el.querySelector('#hz');if(h)h.setAttribute('transform','rotate('+(Math.sin(l*0.8)*6).toFixed(2)+' 280 152)');
+  [].forEach.call(el.querySelectorAll('.gate'),function(g){var i=+g.getAttribute('data-i'),p=((l*0.28)+i/3)%1,sc=0.12+p*p*2.7,o=Math.min(1,p*7)*(1-Math.max(0,(p-0.78)/0.22)),dx=Math.sin(l*0.6+i*2)*46*p,dy=Math.cos(l*0.5+i)*14*p;g.setAttribute('transform','translate('+(280+dx).toFixed(1)+' '+(150+dy).toFixed(1)+') scale('+sc.toFixed(3)+')');g.style.opacity=o.toFixed(2)})});
+/* D  step 3: Tiny Whoop and goggles */
+scene('w',D.w,topbar('Step 3','Fly a <span class="b">Tiny Whoop.</span>')+
+ '<div class="vis" style="justify-content:space-evenly">'+
+ '<div style="display:flex;align-items:center;justify-content:center;gap:26px"><div class="a" id="wh" data-a="0.9,.8,pop">'+whoopSvg(300)+'</div><div class="a" id="gg" data-a="1.4,.8,pop">'+gogglesSvg(330)+'</div></div>'+
+ '<div>'+drow(FR(D.w,0.16),'sparkle','Small, light and gentle',null,640,true)+'<div style="height:14px"></div>'+drow(FR(D.w,0.34),'goggles','Goggles show the camera view',null,640,true)+'<div style="height:14px"></div>'+drow(FR(D.w,0.82),'check','Practice in a big room',null,640,true)+'</div>'+
+ '</div>',function(l,el){spinAll(el,'.pw',l,760);bob(el,'#wh',l,9,0.5);bob(el,'#gg',l,6,2)});
+/* E  step 4: build */
+scene('b',D.b,topbar('Step 4','Build one <span class="b">yourself.</span>')+
+ '<div class="vis" style="justify-content:center;gap:0">'+
+ '<div style="display:flex;gap:22px;align-items:stretch">'+
+ '<div class="dr a" data-a="1.9,.7,up" style="width:318px;padding:18px 16px;text-align:center"><div id="bA" style="display:flex;justify-content:center;height:290px;align-items:center">'+droneSvg(290)+'</div><div style="font-size:34px;font-weight:900;margin:8px 0 10px;line-height:1.12">5 inch drone</div>'+
+ '<div class="a" data-a="'+FR(D.b,0.14)+',.5,fade" style="font-size:28px;font-weight:800;color:#cfe9f7;line-height:1.6">The standard size</div><div class="a" data-a="'+FR(D.b,0.30)+',.5,fade" style="font-size:28px;font-weight:800;color:#cfe9f7;line-height:1.6">Easier to solder</div><div class="a" data-a="'+FR(D.b,0.58)+',.5,fade" style="font-size:28px;font-weight:800;color:#9bb4c4;line-height:1.6">Costs a bit more</div></div>'+
+ '<div class="dr a" data-a="'+FR(D.b,0.62)+',.7,up" style="width:318px;padding:18px 16px;text-align:center"><div id="bB" style="display:flex;justify-content:center;height:290px;align-items:center">'+droneSvg(200)+'</div><div style="font-size:34px;font-weight:900;margin:8px 0 10px;line-height:1.12">3 to 3.5 inch drone</div>'+
+ '<div class="a" data-a="'+FR(D.b,0.68)+',.5,fade" style="font-size:28px;font-weight:800;color:#cfe9f7;line-height:1.6">Costs less overall</div><div class="a" data-a="'+FR(D.b,0.80)+',.5,fade" style="font-size:28px;font-weight:800;color:#cfe9f7;line-height:1.6">Needs less room</div><div class="a" data-a="'+FR(D.b,0.90)+',.5,fade" style="font-size:28px;font-weight:800;color:#9bb4c4;line-height:1.6">Harder to solder</div></div>'+
+ '</div></div>',function(l,el){spinAll(el,'.pr',l,700)});
+/* F  safety */
+scene('f',D.f,topbar('Before you fly','Safety <span class="b">comes first.</span>')+
+ '<div class="vis" style="justify-content:center">'+
+ drow(FR(D.f,0.06),'rules','Learn the local rules','In the US: the FAA TRUST test',640,true)+'<div style="height:12px"></div>'+
+ drow(FR(D.f,0.42),'flag','Register heavier drones','In the US: over 250 grams (0.55 lb)',640,true)+'<div style="height:12px"></div>'+
+ drow(FR(D.f,0.58),'eye','Keep it in sight','With a spotter beside you',640,true)+'<div style="height:12px"></div>'+
+ drow(FR(D.f,0.74),'battery','Charge in a fire-safe bag','Never leave it charging alone',640,true)+'<div style="height:12px"></div>'+
+ drow(FR(D.f,0.86),'wrench','Props off while you set up','No surprise spinning blades',640,true)+
+ '</div>',null);
+/* G  close */
+scene('z',D.z,'<div class="vis" style="justify-content:center;gap:20px">'+
+ '<div class="a rel" data-a="0.2,.9,pop" id="dZ" style="width:230px;height:230px">'+droneSvg(230)+'</div>'+
+ '<div style="text-align:center;font-weight:900;font-size:64px;line-height:1.08;margin-bottom:8px" class="a" data-a="0.8,0.6,up">Four <span class="b">simple steps</span></div>'+
+ '<div>'+drow(FR(D.z,0.19),'pad','Get a controller',null,600)+'<div style="height:12px"></div>'+drow(FR(D.z,0.31),'laptop','Practice in a simulator',null,600)+'<div style="height:12px"></div>'+drow(FR(D.z,0.43),'drone','Fly a Tiny Whoop',null,600)+'<div style="height:12px"></div>'+drow(FR(D.z,0.56),'wrench','Build your own drone',null,600)+'</div>'+
+ '</div>',function(l,el){spinAll(el,'.pr',l,700);bob(el,'#dZ',l,8)});
+
+/*SUBS*/window.SUBS=[[0.35, 2.34, "Want to learn to fly FPV drones,"], [2.34, 5.08, "where you fly by the camera's point of view?"], [5.08, 7.33, "Here is a simple path in four steps,"], [7.33, 10.38, "and the first ones happen right on your computer."], [11.15, 13.06, "Step one: get a controller."], [13.06, 16.32, "A low-cost radio, like the RadioMaster Pocket,"], [16.32, 20.93, "plugs into your computer by USB and works with flight simulators."], [20.93, 23.12, "Later, with the right receiver,"], [23.12, 25.04, "it can fly real drones too."], [25.79, 28.1, "Step two: practice in a simulator."], [28.1, 30.07, "FPV SkyDive is free to start,"], [30.07, 32.64, "and Liftoff is a low-cost paid option."], [32.64, 33.87, "Both are on Steam."], [33.87, 36.17, "You can crash as much as you like,"], [36.17, 38.01, "so you learn how the sticks"], [38.01, 40.79, "move the drone without breaking anything."], [41.51, 43.51, "Step three: fly a Tiny Whoop."], [43.51, 44.82, "It is a very small,"], [44.82, 47.92, "light drone that you fly with analog goggles."], [47.92, 50.06, "It is a gentle way to turn what"], [50.06, 53.24, "you learned in the simulator into real flying,"], [53.24, 55.72, "in a big room or a safe, open space."], [56.39, 58.02, "Step four: build your own."], [58.02, 60.47, "A five inch drone is the standard size."], [60.47, 61.91, "Parts are easy to find,"], [61.91, 64.92, "and the bigger electronics are easier to solder,"], [64.92, 66.05, "but it costs more."], [66.05, 67.74, "A three to three and a half"], [67.74, 70.38, "inch drone costs less and needs less room,"], [70.38, 73.07, "but the smaller parts are harder to solder."], [73.91, 75.33, "Before you fly outside,"], [75.33, 77.25, "learn the rules where you live."], [77.25, 78.54, "In the United States,"], [78.54, 80.95, "that means the FAA's TRUST safety test,"], [80.95, 83.92, "registering drones over two hundred fifty grams,"], [83.92, 85.9, "and keeping your drone in sight,"], [85.9, 87.5, "with a spotter beside you."], [87.5, 89.73, "Charge batteries in a fire-safe bag,"], [89.73, 92.94, "and take the propellers off while you set things up."], [93.71, 96.42, "That's the path: a controller, a simulator,"], [96.42, 98.82, "a Tiny Whoop, and then your own build."], [98.82, 101.48, "It takes practice, so go at your own pace."]];/*ENDSUBS*/
+/* ---- engine ---- */
+(function(){var h=document.getElementById('ttl');h.style.fontSize='54px';var tw=0;[].forEach.call(h.children,function(c){tw+=c.getBoundingClientRect().width});tw+=2*54*0.28;if(tw>640)h.style.fontSize=Math.floor(54*640/tw)+'px'})();
+S.forEach(function(sc){sc.reads=[];[].forEach.call(sc.el.querySelectorAll('[data-read]'),function(n){var p=n.getAttribute('data-read').split(',');sc.reads.push({n:n,s:parseFloat(p[0]),per:parseFloat(p[1]),w:[].slice.call(n.querySelectorAll('.w'))})});sc.items=[];[].forEach.call(sc.el.querySelectorAll('[data-a]'),function(n){var p=n.getAttribute('data-a').split(',');sc.items.push({n:n,s:parseFloat(p[0]),d:parseFloat(p[1]),k:p[2],txt:n.getAttribute('data-type')})})});
+const ease=function(x){return 1-Math.pow(1-x,3)};
+window.TOTAL=T0;
+window.setT=function(t){
+ var bg=document.getElementById('bg');var px=(t*6)%34;bg.style.background='radial-gradient(560px 560px at '+(50+8*Math.sin(t*.3))+'% '+(34+6*Math.cos(t*.25))+'%,rgba(0,168,225,.20),transparent 70%),radial-gradient(circle,rgba(255,255,255,.10) 1.6px,transparent 2px) '+px+'px '+px+'px/34px 34px,#000';
+ S.forEach(function(sc){var l=t-sc.s;var vis=l>=-0.001&&l<sc.d;sc.el.style.visibility=vis?'visible':'hidden';if(!vis)return;
+  var o=Math.min(1,l/0.35,(sc.d-l)/0.35);sc.el.style.opacity=Math.max(0,o);
+  sc.items.forEach(function(it){var p=Math.min(1,Math.max(0,(l-it.s)/it.d)),e=ease(p),n=it.n;
+   if(it.k==='type'){n.textContent=it.txt.slice(0,Math.round(it.txt.length*p));return}
+   n.style.opacity=e;var tr='';if(it.k==='up')tr='translateY('+((1-e)*30)+'px)';else if(it.k==='left')tr='translateX('+((1-e)*-60)+'px)';else if(it.k==='pop')tr='scale('+(0.82+0.18*e)+')';n.style.transform=tr});
+  sc.reads.forEach(function(r){r.w.forEach(function(w,i){var on=(l-r.s)>=i*r.per;w.style.color=on?'#eaf4fa':'#60788a'})});
+  if(sc.fx)sc.fx(l,sc.el)});
+ var rt=t*1.2,sb=document.getElementById('subs'),tx='';if(window.SUBS){for(var i=0;i<SUBS.length;i++){if(rt>=SUBS[i][0]&&rt<SUBS[i][1]){tx=SUBS[i][2];break}}}sb.textContent=tx.replace(/ (\S+) (\S+) (\S+)$/,' $1\u00a0$2\u00a0$3')};
+setT(0);
+</script>

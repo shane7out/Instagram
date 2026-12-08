@@ -6,6 +6,7 @@ then writes `window.SUBS=[[start,end,"text"],...]` between the markers /*SUBS*/ 
 import sys, json, re, soundfile as sf
 html, lines_p, wavdir = sys.argv[1:4]
 lines = json.load(open(lines_p))
+lines = [[t, re.sub(r'\b([A-Z]) ([A-Z]) ([A-Z])\b', r'\1\2\3', x)] for t, x in lines]   # letters spelled out for the voice (U S B) are shown as the real word (USB)
 def chunks(text):
     out = []
     for sent in re.split(r'(?<=[.?!])\s+', text.strip()):

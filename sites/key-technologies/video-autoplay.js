@@ -66,9 +66,11 @@
       w.style.marginTop = v.style.marginTop || ''; w.style.marginBottom = v.style.marginBottom || '';
       v.style.border = '0'; v.style.borderRadius = '0'; v.style.maxWidth = 'none'; v.style.margin = '0'; w.setAttribute('data-vframe', '1');
     })();
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = '🔊 Tap for sound'; b.hidden = true;
-    b.style.cssText = 'position:absolute;left:12px;bottom:58px;z-index:3;min-height:48px;padding:0 20px;border-radius:14px;border:2px solid #00a8e1;background:rgba(15,23,30,.92);color:#fff;font:800 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 0 0 4px rgba(0,168,225,.25)';
-    // (Shane, 2026-12-02: "remove the button that says tap for sound") the button is no longer put on the page; the speaker icon in the bar and a tap anywhere still turn the sound on
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = '🔊 Sound is off. Tap here.'; b.hidden = true;
+    b.style.cssText = 'position:absolute;left:14px;top:14px;z-index:3;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #4cc3f1;background:rgba(10,24,36,.9);color:#fff;font:800 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 0 0 3px rgba(0,168,225,.22)';
+    // Shane, 2026-12-08: "the audio has to be on every single video". A phone browser will not start SOUND by itself on a page the visitor has only just arrived at (a tap on a link does not count), so the picture starts muted
+    // (every phone allows that) and this small label says so; one tap on it, or anywhere on the page, turns the sound on and starts the video over from the beginning. It disappears as soon as the sound is on.
+    // (On an iPhone the owner can allow sound by itself for this site: Safari, the aA button, Website Settings, Auto-Play, Allow All Auto-Play.)
     var ov = document.createElement('button'); ov.type = 'button'; ov.hidden = true; ov.setAttribute('aria-label', 'Play the video with sound');
     ov.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:56px;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:rgba(0,0,0,.28);color:#fff;cursor:pointer;font:800 17px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-radius:inherit';
     ov.innerHTML = '<span style="width:84px;height:84px;border-radius:50%;background:#00a8e1;color:#04121f;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(0,168,225,.28)"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span style="background:rgba(15,23,30,.9);padding:10px 16px;border-radius:14px;border:1px solid #00a8e1">Tap to play with sound</span>';
@@ -78,7 +80,7 @@
       ov.innerHTML = '<span style="width:104px;height:104px;border-radius:50%;background:rgba(0,168,225,.62);color:#04121f;border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(0,168,225,.14),0 0 40px rgba(0,168,225,.35)"><svg viewBox="0 0 24 24" width="52" height="52" fill="currentColor" aria-hidden="true" focusable="false" style="margin-left:3px"><path d="M8 5v14l11-7z"/></svg></span>';   // Shane, 2026-12-03: no "Play the walkthrough" label; only the button over the first picture
       ov.style.background = 'rgba(0,0,0,.10)'; ov.style.backgroundRepeat = 'no-repeat'; ov.style.backgroundSize = '100% auto'; ov.style.backgroundPosition = 'top center';
     }
-    w.appendChild(ov);
+    w.appendChild(ov); w.appendChild(b);
     var needTap = false, inView = false;
     function showOv(on) { if (on && v.getAttribute('data-ec-on') === '1') on = false; needTap = on; ov.hidden = !on; ov.style.display = on ? 'flex' : 'none';
       if (cp) ov.style.backgroundImage = (on && v.poster && (v.currentTime || 0) < 0.3 && !v.ended) ? 'url("' + v.poster + '")' : 'none'; }   // before the first play the poster (the first picture) is drawn by the page itself, so every browser shows it   // no big play button behind the end card
