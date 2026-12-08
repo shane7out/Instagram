@@ -50,6 +50,10 @@ const L = '/key_lb';
   await t('a stranger cannot read the whole leaderboard folder', 'anon', 'GET', L, undefined, false);
   await t('the owner can read everything', 'owner', 'GET', L, undefined, true);
   await t('the owner can remove a player from the board', 'owner', 'DELETE', L + '/board/all/' + U1, undefined, true);
+  await t('a new game (stack) score is saved', 'u1', 'PATCH', L + '/players/' + U1, { 'g/stack': 60 }, true);
+  await t('the stack cap is 150', 'u1', 'PATCH', L + '/players/' + U1, { 'g/stack': 151 }, false);
+  await t('the rush cap is 100', 'u1', 'PATCH', L + '/players/' + U1, { 'g/rush': 101 }, false);
+  await t('a rush score is saved', 'u1', 'PATCH', L + '/players/' + U1, { 'g/rush': 80 }, true);
   // moderation: the PIN account (treasurer) can remove and block a player
   await t('a player cannot ban anyone', 'u1', 'PUT', L + '/banned/' + U2, true, false);
   await t('the PIN account can read the whole leaderboard folder', 'treasurer', 'GET', L, undefined, true);

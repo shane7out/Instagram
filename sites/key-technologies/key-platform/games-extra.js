@@ -164,4 +164,68 @@
     function eStart() { eTimers.forEach(clearTimeout); eTimers = []; seq = []; eRun = true; eRound.textContent = '0'; eNext(); }
     eGo.addEventListener('click', eStart); eGrid.classList.add('wait'); eMsg.textContent = 'Press Play to start.';
   }
+
+  /* ---------- KEY STACK: drop the sliding block on the tower; what hangs over is cut off (Shane, 2026-12-08) ---------- */
+  var skCv = $('skCanvas');
+  if (skCv) {
+    var skx = skCv.getContext('2d'), SW = skCv.width, SH = skCv.height, BH = 26, tower, mover, dir, spd, skRun = false, skLast = 0, skRaf = 0, floors = 0, perfect = 0, camY = 0;
+    var skF = $('skFloors'), skB = $('skBest'), skM = $('skMsg'), skG = $('skGo');
+    skB.textContent = ls('kg_sk_best') || '0';
+    function skDraw() {
+      skx.clearRect(0, 0, SW, SH); var g = skx.createLinearGradient(0, 0, 0, SH); g.addColorStop(0, '#0d2233'); g.addColorStop(1, '#08111a'); skx.fillStyle = g; skx.fillRect(0, 0, SW, SH);
+      var baseY = SH - 60 + camY;
+      tower.forEach(function (b, i) { var y = baseY - i * BH; skx.fillStyle = 'hsl(' + (198 + (i % 12) * 2) + ',90%,' + (38 + (i % 5) * 3) + '%)'; skx.fillRect(b.x, y, b.w, BH - 2); skx.fillStyle = 'rgba(255,255,255,.18)'; skx.fillRect(b.x, y, b.w, 3); });
+      if (mover) { var my = baseY - tower.length * BH; skx.fillStyle = '#9fe3ff'; skx.fillRect(mover.x, my, mover.w, BH - 2); skx.fillStyle = 'rgba(255,255,255,.4)'; skx.fillRect(mover.x, my, mover.w, 3); }
+      if (!skRun) { skx.fillStyle = 'rgba(8,17,26,.5)'; skx.fillRect(0, 0, SW, SH); skx.fillStyle = '#e8f1f8'; skx.textAlign = 'center'; skx.font = '700 22px Lato,Arial,sans-serif'; skx.fillText(floors ? floors + ' floors' : 'Ready?', SW / 2, SH / 2); }
+    }
+    function skReset() { tower = [{ x: (SW - 200) / 2, w: 200 }]; floors = 0; perfect = 0; camY = 0; dir = 1; spd = 130; mover = { x: 0, w: 200 }; skF.textContent = '0'; }
+    function skFrame(t) {
+      if (!skRun) return; var dt = Math.min(.05, (t - skLast) / 1000); skLast = t;
+      mover.x += dir * spd * dt; if (mover.x + mover.w > SW) { mover.x = SW - mover.w; dir = -1; } if (mover.x < 0) { mover.x = 0; dir = 1; }
+      var topY = SH - 60 - tower.length * BH, want = Math.max(0, 200 - topY); camY += (want - camY) * Math.min(1, dt * 6);
+      skDraw(); skRaf = requestAnimationFrame(skFrame);
+    }
+    function skDrop() {
+      if (!skRun) return; var top = tower[tower.length - 1], l = Math.max(mover.x, top.x), r = Math.min(mover.x + mover.w, top.x + top.w), ol = r - l;
+      if (ol <= 0) { skEnd(); return; }
+      var isP = Math.abs(mover.x - top.x) < 5; if (isP) { perfect++; l = top.x; ol = top.w; }
+      tower.push({ x: l, w: ol }); floors++; skF.textContent = String(floors);
+      spd = Math.min(380, 130 + floors * 7); mover = { x: dir > 0 ? 0 : SW - ol, w: ol }; skM.textContent = isP ? 'Perfect!' : '';
+    }
+    function skEnd() {
+      skRun = false; cancelAnimationFrame(skRaf); mover = null; var earn = Math.ceil(floors / 4); addCredits(earn); lb('stack', floors);
+      var b = ls('kg_sk_best'); if (floors > b) { ls('kg_sk_best', floors); skB.textContent = floors; skM.textContent = 'New best: ' + floors + ' floors! +' + earn + ' play credits.'; } else skM.textContent = floors + ' floors. +' + earn + ' play credits.';
+      skG.disabled = false; skG.textContent = 'Play again'; skDraw();
+    }
+    skG.addEventListener('click', function () { skReset(); skRun = true; skM.textContent = ''; skG.disabled = true; skG.textContent = 'Playing…'; skLast = performance.now(); skRaf = requestAnimationFrame(skFrame); });
+    skCv.addEventListener('pointerdown', function (e) { if (!skRun) return; e.preventDefault(); skDrop(); });
+    document.addEventListener('keydown', function (e) { if (skRun && e.code === 'Space') { e.preventDefault(); skDrop(); } });
+    skReset(); mover = null; skDraw();
+  }
+
+  /* ---------- NUMBER RUSH: tap 1 to 25 in order, as fast as you can; a wrong tap adds a second (Shane, 2026-12-08) ---------- */
+  var nrGrid = $('nrGrid');
+  if (nrGrid) {
+    var nrNext = $('nrNext'), nrBest = $('nrBest'), nrMsg = $('nrMsg'), nrGo = $('nrGo'), nrBtn = [], need = 1, nrRun = false, nrT0 = 0, pen = 0;
+    nrBest.textContent = ls('kg_nr_best') ? (ls('kg_nr_best') / 10).toFixed(1) + ' s' : '-';
+    function nrDeal() {
+      var n = []; for (var i = 1; i <= 25; i++) n.push(i); for (var k = n.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), x = n[k]; n[k] = n[j]; n[j] = x; }
+      nrGrid.innerHTML = ''; nrBtn = [];
+      n.forEach(function (v) { var b = el('button', 'nrb', String(v)); b.type = 'button'; b.addEventListener('click', function () { nrPress(v, b); }); nrGrid.appendChild(b); nrBtn.push(b); });
+    }
+    function nrPress(v, b) {
+      if (!nrRun) return;
+      if (v === need) { b.disabled = true; need++; nrNext.textContent = need <= 25 ? String(need) : '-'; if (need > 25) nrDone(); }
+      else { pen++; b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 220); }
+    }
+    function nrDone() {
+      nrRun = false; var secs = (performance.now() - nrT0) / 1000 + pen, shown = Math.round(secs * 10) / 10, pts = Math.max(0, Math.min(100, Math.round(100 - (secs - 12) * 4))), earn = Math.ceil(pts / 20); addCredits(earn); lb('rush', secs);
+      var b = ls('kg_nr_best'), tenth = Math.round(secs * 10);
+      if (!b || tenth < b) { ls('kg_nr_best', tenth); nrBest.textContent = shown.toFixed(1) + ' s'; nrMsg.textContent = 'New best: ' + shown.toFixed(1) + ' seconds! +' + earn + ' play credits.'; }
+      else nrMsg.textContent = shown.toFixed(1) + ' seconds' + (pen ? ' (with ' + pen + ' wrong tap' + (pen === 1 ? '' : 's') + ')' : '') + '. +' + earn + ' play credits.';
+      nrGo.disabled = false; nrGo.textContent = 'Play again'; nrGrid.classList.add('wait');
+    }
+    nrGo.addEventListener('click', function () { nrDeal(); need = 1; pen = 0; nrNext.textContent = '1'; nrMsg.textContent = ''; nrRun = true; nrGo.disabled = true; nrGo.textContent = 'Go!'; nrGrid.classList.remove('wait'); nrT0 = performance.now(); });
+    nrDeal(); nrBtn.forEach(function (b) { b.disabled = true; }); nrGrid.classList.add('wait'); nrMsg.textContent = 'Press Play, then find 1 to 25.';
+  }
 })();

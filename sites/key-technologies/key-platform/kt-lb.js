@@ -9,8 +9,8 @@
   'use strict';
   if (window.KTLB) return;
   var DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com', IDT = 'https://identitytoolkit.googleapis.com/v1', STS = 'https://securetoken.googleapis.com/v1/token';
-  var GAMES = ['catch', 'match', 'lock', 'code', 'echo'], CAP = { catch: 150, match: 100, lock: 150, code: 80, echo: 150 };
-  var NAMES = { catch: 'Key Catch', match: 'Key Match', lock: 'Lock Pick', code: 'Code Cracker', echo: 'Key Echo' };
+  var GAMES = ['catch', 'match', 'lock', 'code', 'echo', 'stack', 'rush'], CAP = { catch: 150, match: 100, lock: 150, code: 80, echo: 150, stack: 150, rush: 100 };
+  var NAMES = { catch: 'Key Catch', match: 'Key Match', lock: 'Lock Pick', code: 'Code Cracker', echo: 'Key Echo', stack: 'Key Stack', rush: 'Number Rush' };
   var apiKey = null, live = null, sess = null, tok = null, tokExp = 0, board = { m: null, all: null }, scope = 'm', busy = false, again = false, root = null, msg = '';
 
   function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -27,6 +27,8 @@
     else if (game === 'lock') v = raw * 3;
     else if (game === 'code') v = (9 - raw) * 10;
     else if (game === 'echo') v = raw * 3;
+    else if (game === 'stack') v = raw * 2;
+    else if (game === 'rush') v = Math.round(100 - (raw - 12) * 4);
     v = Math.floor(v); return Math.max(0, Math.min(CAP[game] || 0, v));
   }
 

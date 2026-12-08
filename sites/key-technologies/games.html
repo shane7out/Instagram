@@ -107,10 +107,11 @@
 .ccf{display:grid;grid-template-columns:repeat(4,12px);gap:6px}.ccf i{width:12px;height:12px;border-radius:50%;display:block}.ccf i.ex{background:#4cc3f1}.ccf i.nr{border:2px solid #4cc3f1}
 .cckeys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0 14px 8px}.cckeys button{min-height:48px;border-radius:12px;border:1.5px solid rgba(76,195,241,.55);background:rgba(0,168,225,.16);color:#fff;font:900 20px Lato,system-ui,sans-serif;cursor:pointer}.cckeys button:active{background:#00a8e1;color:#04121f}.cckeys button.wide{grid-column:1/-1;font-size:14px;min-height:40px}
 .gm-box{border:1px solid var(--line,#2b3a48);border-radius:12px;background:rgba(0,168,225,.06);padding:14px 16px;margin:0 0 14px}
+.nrgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:12px 14px}.nrb{aspect-ratio:1/1;border-radius:12px;border:1.5px solid rgba(76,195,241,.6);background:rgba(0,168,225,.12);color:#fff;font:800 20px Lato,-apple-system,Arial,sans-serif;cursor:pointer;padding:0}.nrb:disabled{opacity:.28;cursor:default}.nrb.bad{background:#0c3a56;border-color:#8fdcf9}.nrgrid.wait .nrb{cursor:default}.nrb:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 14px}.eb{aspect-ratio:1/1;border-radius:18px;border:1.5px solid rgba(76,195,241,.6);background:rgba(0,168,225,.14);color:#4cc3f1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:background .12s,box-shadow .12s,color .12s}.eb svg{width:44%;height:44%}
 .eb.lit{background:#00a8e1;color:#04121f;border-color:#8fdcf9;box-shadow:0 0 26px rgba(0,168,225,.85)}.egrid.wait .eb{cursor:default}.eb:focus-visible{outline:2px solid #fff;outline-offset:3px}
 </style>
-<div class="gm-tabs" role="group" aria-label="Choose a game"><button type="button" class="gm-tab" data-g="catch" aria-pressed="true">Key Catch</button><button type="button" class="gm-tab" data-g="match" aria-pressed="false">Key Match</button><button type="button" class="gm-tab" data-g="lock" aria-pressed="false">Lock Pick</button><button type="button" class="gm-tab" data-g="code" aria-pressed="false">Code Cracker</button><button type="button" class="gm-tab" data-g="echo" aria-pressed="false">Key Echo</button></div>
+<div class="gm-tabs" role="group" aria-label="Choose a game"><button type="button" class="gm-tab" data-g="catch" aria-pressed="true">Key Catch</button><button type="button" class="gm-tab" data-g="match" aria-pressed="false">Key Match</button><button type="button" class="gm-tab" data-g="lock" aria-pressed="false">Lock Pick</button><button type="button" class="gm-tab" data-g="code" aria-pressed="false">Code Cracker</button><button type="button" class="gm-tab" data-g="echo" aria-pressed="false">Key Echo</button><button type="button" class="gm-tab" data-g="stack" aria-pressed="false">Key Stack</button><button type="button" class="gm-tab" data-g="rush" aria-pressed="false">Number Rush</button></div>
 <div class="gm-wrap" id="play">
  <div class="gm-left">
  <div class="gm-panel" id="catch">
@@ -145,6 +146,18 @@
   <div class="egrid" id="eGrid" aria-label="Four keys. Watch them light up, then tap them in the same order."></div>
   <div class="gm-actions"><button class="primary" type="button" id="eGo">Play Key Echo</button><span id="eMsg" role="status" class="small muted"></span></div>
   <p class="gm-note">Watch the keys light up, then tap them in the same order. Every round adds one more. A game of memory, no chance and no money.</p>
+ </div></div>
+ <div class="gm-panel" id="stack" hidden><div class="gm-card" aria-label="Key Stack game">
+  <div class="gm-bar"><span>Floors <b id="skFloors">0</b></span><span>Best <b id="skBest">0</b></span></div>
+  <canvas id="skCanvas" width="360" height="480" aria-label="Key Stack play area. A block slides across. Tap to drop it on the tower." style="display:block;width:100%;height:auto;touch-action:manipulation"></canvas>
+  <div class="gm-actions"><button class="primary" type="button" id="skGo">Play Key Stack</button><span id="skMsg" role="status" class="small muted"></span></div>
+  <p class="gm-note">A block slides left and right. Tap to drop it on the tower. Anything that hangs over is cut off, so the next block gets smaller. A game of timing, no chance and no money.</p>
+ </div></div>
+ <div class="gm-panel" id="rush" hidden><div class="gm-card" aria-label="Number Rush game">
+  <div class="gm-bar"><span>Find <b id="nrNext">1</b></span><span>Best <b id="nrBest">-</b></span></div>
+  <div class="nrgrid" id="nrGrid" aria-label="Number Rush grid. Tap the numbers 1 to 25 in order."></div>
+  <div class="gm-actions"><button class="primary" type="button" id="nrGo">Play Number Rush</button><span id="nrMsg" role="status" class="small muted"></span></div>
+  <p class="gm-note">Tap the numbers 1 to 25 in order as fast as you can. A wrong tap adds one second. A game of speed and focus, no chance and no money.</p>
  </div></div>
  </div>
  <div>
