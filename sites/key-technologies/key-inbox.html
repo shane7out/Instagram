@@ -651,6 +651,7 @@
     var q = query.trim().toLowerCase();
     return (folder === 'trash' ? trashItems : items).filter(function (m) {
       if (folder === 'unread' && readSet[key(m)]) return false;
+      if (folder === 'followup' && !isDue(m)) return false;
       if (folder === 'form' && m._kind !== 'form') return false;
       if (folder === 'signup' && m._kind !== 'signup') return false;
       if (folder.indexOf('src:') === 0 && m.source !== folder.slice(4)) return false;
@@ -667,6 +668,7 @@
     add('all', 'All messages', items.length); add('unread', 'Unread', unread);
     add('form', 'Website forms', items.filter(function (m) { return m._kind === 'form'; }).length);
     add('signup', 'Sign-ups', items.filter(function (m) { return m._kind === 'signup'; }).length);
+    add('followup', 'Follow up', items.filter(isDue).length);
     add('trash', 'Trash', trashItems.length);
     var srcs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
     if (srcs.length) nav.appendChild(el('h2', null, 'By form'));
@@ -717,7 +719,7 @@
   }
   function renderList() {
     var list = visible(), box = $('list'); box.replaceChildren();
-    var names = { all: 'All messages', unread: 'Unread', form: 'Website forms', signup: 'Sign-ups', trash: 'Trash' };
+    var names = { all: 'All messages', unread: 'Unread', form: 'Website forms', signup: 'Sign-ups', followup: 'Follow up (2 days or more, still New)', trash: 'Trash' };
     $('listTitle').textContent = folder.indexOf('src:') === 0 ? (SOURCE_LABELS[folder.slice(4)] || folder.slice(4)) : names[folder];
     $('listCount').textContent = list.length + (list.length === 1 ? ' message' : ' messages');
     if (!list.length) { box.appendChild(el('div', 'empty', items.length ? 'Nothing matches.' : 'No messages yet. New form messages and sign-ups appear here.')); return; }
@@ -762,6 +764,29 @@
     });
     d.appendChild(box);
   }
+  /* REPLY01 (Shane 2026-12-08: "replies to leads and follow-ups"): ready-to-edit messages. They open in the mail app (or copy) so Shane reads and sends them himself from his own mailbox; nothing is sent from here. */
+  var PH = '(702) 430-2150';
+  function firstOf(m) { var f = String(m.firstName || m.first || '').trim(); if (!f) f = String(m.name || '').trim().split(/\s+/)[0] || ''; return f.replace(/[^A-Za-z'\-]/g, '') || 'there'; }
+  function kindOf(m) { var src = String(m.source || ''); if (/hiring/.test(src)) return 'hiring'; if (/lvr-points-signup|rewards-waitlist|key-rewards|waitlist/.test(src) || m._kind === 'signup') return 'rewards'; return 'general'; }
+  function draft(m, follow) {
+    var f = firstOf(m), k = kindOf(m), when = m._t ? new Date(m._t).toLocaleDateString([], { month: 'long', day: 'numeric' }) : 'recently', sig = '\n\nShane\nKey Technologies | Las Vegas, Nevada', talk = 'If talking is easier, text or call me at ' + PH + '.', subj, body;
+    if (k === 'hiring') {
+      subj = follow ? 'Following up on your application' : 'Thank you for applying to Key Technologies';
+      body = follow ? 'Hi ' + f + ',\n\nI wanted to follow up on the application you sent to Key Technologies on ' + when + '. Are you still interested? If so, tell me a good time for a short conversation, or text me at ' + PH + '.\n\nIf now is not the right time, that is completely fine. Just let me know.' + sig
+        : 'Hi ' + f + ',\n\nThank you for applying to work with Key Technologies. I enjoyed reading about you and would like to learn more. When are you available for a short conversation? ' + talk + '\n\nApplying does not guarantee a position, and nothing here is a job offer.' + sig;
+    } else if (k === 'rewards') {
+      subj = follow ? 'Your Key Rewards spot' : 'Thanks for joining Key Rewards';
+      body = follow ? 'Hi ' + f + ',\n\nA quick follow-up on your Key Rewards request from ' + when + '. We check every account by hand and approve people in the order they join, so thank you for your patience. I will message you when it is your turn.' + sig
+        : 'Hi ' + f + ',\n\nThanks for joining Key Rewards. We check every Instagram account by hand and approve people in the order they join. I will message you when it is your turn.' + sig;
+    } else {
+      subj = follow ? 'Following up on your message to Key Technologies' : 'Re: your message to Key Technologies';
+      body = follow ? 'Hi ' + f + ',\n\nI wanted to follow up on your message to Key Technologies from ' + when + '. Are you still interested in talking? If so, tell me a good time, or text me at ' + PH + ' and we will go from there.\n\nIf now is not the right time, that is completely fine. Just let me know.' + sig
+        : 'Hi ' + f + ',\n\nThanks for reaching out to Key Technologies. I read your message. To point you the right way, could you tell me a little more about what you would like help with and what your business does? ' + talk + sig;
+    }
+    return { subject: subj, body: body };
+  }
+  function mailto(m, d) { return 'mailto:' + encodeURIComponent(String(m.email).trim()).replace(/%40/g, '@') + '?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(d.body); }
+  function isDue(m) { return m._kind === 'form' && !m._trash && safeStatus(m.status) === 'new' && m._t && (Date.now() - m._t) > 48 * 3600 * 1000 && (emailOk(m.email) || digits(m.phone).length >= 7); }
   function renderDetail() {
     var d = $('detail'); d.replaceChildren();
     var m = items.concat(trashItems).filter(function (x) { return key(x) === selected; })[0];
@@ -770,8 +795,10 @@
     var nm = nameOf(m), hero = el('div', 'hero'); var av = el('div', 'av', initials(nm)); av.style.background = colorOf(m.email || nm); hero.appendChild(av);
     var h = el('div'); h.appendChild(el('h2', null, nm)); h.appendChild(el('p', null, label(m) + (fullStamp(m) ? ' · ' + fullStamp(m) : ''))); hero.appendChild(h); d.appendChild(hero);
     var act = el('div', 'actions');
-    if (emailOk(m.email)) act.appendChild(link('Reply by email', 'mailto:' + encodeURIComponent(String(m.email).trim()).replace(/%40/g, '@') + '?subject=' + encodeURIComponent('Re: your message to Key Technologies'), 'primary'));
-    if (digits(m.phone).length >= 7) { act.appendChild(link('Call', 'tel:' + digits(m.phone))); act.appendChild(link('Text', 'sms:' + digits(m.phone))); }
+    var dr = draft(m, false), df = draft(m, true);
+    if (emailOk(m.email)) { act.appendChild(link('Reply by email', mailto(m, dr), 'primary')); act.appendChild(link('Follow up by email', mailto(m, df))); }
+    if (digits(m.phone).length >= 7) { act.appendChild(link('Call', 'tel:' + digits(m.phone))); act.appendChild(link('Text a reply', 'sms:' + digits(m.phone) + '&body=' + encodeURIComponent(dr.body.replace(/^[\s\S]*?\n\n/, '').replace(/\n\nShane[\s\S]*$/, '')))); }
+    var cp = el('button', 'btn', 'Copy the reply'); cp.type = 'button'; cp.addEventListener('click', function () { try { navigator.clipboard.writeText(dr.subject + '\n\n' + dr.body).then(function () { toast('Copied'); }); } catch (e) { toast('Could not copy'); } }); act.appendChild(cp);
     if (!m.ig && /instagram/i.test(String(m.socialPlatform || '')) && m.socialHandle) m.ig = m.socialHandle;
     if (m.ig) { var h2 = String(m.ig).replace(/^@/, '').replace(/[^A-Za-z0-9._]/g, ''); if (h2) { var a = link('Instagram', 'https://www.instagram.com/' + h2 + '/'); a.target = '_blank'; a.rel = 'noopener'; act.appendChild(a); } }
     if (act.children.length) d.appendChild(act);
