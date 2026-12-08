@@ -397,11 +397,12 @@ p{color:#cfe0ec;line-height:1.5}.hide{display:none}
 .box{border:1.5px solid rgba(76,195,241,.35);border-radius:12px;padding:6px 14px 10px}
 .win{margin:10px 0;padding:12px 14px;border:1.5px solid #4cc3f1;border-radius:12px;background:#0f2a3d}
 #msg{margin:10px 0;color:#9fd6f2;min-height:20px}
+#ownerAuthBtn{display:none!important}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <div id="gate"><h1>Leaderboard</h1><p>See the monthly winners and remove a player who cheated.</p><button type="button" class="btn" id="gateBtn">Sign in with PIN</button></div>
+  <div id="gate"><h1>Leaderboard</h1><p>Opening the PIN screen…</p></div>
   <div id="screen" class="hide">
     <h1>Leaderboard</h1><p>Remove and block takes a player off every board and stops them from saving scores. Their name stays taken.</p><div id="msg" role="status"></div>
     <h2 id="hLast"></h2><div id="winners"></div><div class="box" id="lLast"></div>
@@ -441,8 +442,7 @@ p{color:#cfe0ec;line-height:1.5}.hide{display:none}
     load('/key_lb/board/all').then(function (l) { draw($('lAll'), l); });
   }
   function state() { var on = !!(window.OWNER_AUTH && window.OWNER_AUTH.signedIn()); if (on && !built) { built = true; $('gate').classList.add('hide'); $('screen').classList.remove('hide'); show(); } else if (!on && built) location.reload(); }
-  $('gateBtn').addEventListener('click', function () { if (window.OWNER_AUTH) window.OWNER_AUTH.dialog(); });
-  function boot() { if (!window.OWNER_AUTH) return; window.OWNER_AUTH.onChange(state); state(); if (!window.OWNER_AUTH.signedIn()) window.OWNER_AUTH.dialog(); }
+  function boot() { if (!window.OWNER_AUTH) return; window.OWNER_AUTH.onChange(state); state(); if (!window.OWNER_AUTH.signedIn()) location.replace('key-owner.html'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>

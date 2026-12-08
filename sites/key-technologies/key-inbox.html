@@ -72,7 +72,7 @@
     if (!btn) {
       btn = document.createElement('button'); btn.type = 'button'; btn.id = 'ownerAuthBtn';
       btn.style.cssText = 'position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom,14px));z-index:2147482000;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid #4cc3f1;background:#0f2a42;color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(0,168,225,.35);';
-      btn.addEventListener('click', function () { if (st) { signOut(); } pinPad(); });   // the padlock closes this screen: you are signed out and the PIN pad comes back (Shane 2026-12-05)
+      btn.addEventListener('click', function () { if (st) { signOut(); } if (window.top !== window.self) { try { window.top.location.reload(); } catch (e) {} return; } pinPad(); });   // the padlock closes this screen: you are signed out and the PIN pad comes back (Shane 2026-12-05)
       document.body.appendChild(btn);
     }
     getKey().then(function (k) {
@@ -849,7 +849,7 @@
     else if (!now && on) { on = false; items = []; selected = null; $('app').classList.add('hidden'); $('gate').classList.remove('hidden'); }
   }
   $('signInBtn').addEventListener('click', function () {
-    if (window.OWNER_AUTH) { $('gateMsg').textContent = ''; window.OWNER_AUTH.dialog(); } else $('gateMsg').textContent = 'Owner sign-in is not available on this page yet.';
+    if (window.OWNER_AUTH) { $('gateMsg').textContent = ''; (window.top !== window.self ? window.top.location.reload() : window.OWNER_AUTH.dialog()); } else $('gateMsg').textContent = 'Owner sign-in is not available on this page yet.';
   });
   if (window.OWNER_AUTH) window.OWNER_AUTH.onChange(state);
   setTimeout(state, 0);

@@ -422,6 +422,7 @@
   #gate button.linkbtn{background:none;border:none;color:rgba(255,255,255,.45);font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;padding:10px;margin-top:10px;font-family:inherit;}
   #gate .shake{animation:pvshake .4s;} @keyframes pvshake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
   body.pvlock #ownerAuthBtn{display:none!important;}
+  #gate #ownerBtn{display:none!important;}   /* Shane 2026-12-08: no owner email and password; the PIN and Face ID are the only way in */
   #bioOffer{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);z-index:2147482200;background:#12243a;border:1.5px solid rgba(20,147,255,.4);border-radius:16px;padding:16px 22px;width:min(300px,calc(100vw - 32px));text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);}
   #bioOffer[hidden]{display:none;} #bioOffer .bo-t{color:#fff;font-size:14px;font-weight:700;margin-bottom:12px;}
   #bioOffer .bo-b{display:flex;gap:10px;justify-content:center;} #bioOffer .bo-b button{border:none;border-radius:10px;padding:9px 20px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;}

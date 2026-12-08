@@ -18,11 +18,14 @@ if 'Content-Security-Policy' not in inbox_src:
     inbox = inbox_src.replace('<!--OWNER-AUTH-END-->', '<!--OWNER-AUTH-END-->\n' + csp + '\n<meta name="robots" content="noindex, nofollow">', 1)
 else:
     inbox = inbox_src
+inbox = inbox.replace("btn.addEventListener('click', function () { if (st) { signOut(); } pinPad(); });", "btn.addEventListener('click', function () { if (st) { signOut(); } if (window.top !== window.self) { try { window.top.location.reload(); } catch (e) {} return; } pinPad(); });").replace("window.OWNER_AUTH.dialog();", "(window.top !== window.self ? window.top.location.reload() : window.OWNER_AUTH.dialog());")
 shell = '''<!doctype html>
 <html lang="en">
 <head>
-''' + auth + '''
-''' + head_common + '''<title>Owner screen | KeyTechnologies.si</title>
+<meta charset="utf-8"><!--KTSEC1-->''' + csp + '''
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Owner screen | KeyTechnologies.si</title>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -33,31 +36,27 @@ html,body{margin:0;background:#0f171e;color:#fff;font-family:Lato,-apple-system,
 iframe{display:block;width:100%;border:1.5px solid rgba(76,195,241,.35);border-radius:12px;background:#0f171e}
 #fInbox{height:78vh;min-height:480px}
 #fStats{height:900px}
-.gate{margin:40px auto;max-width:420px;text-align:center}
-.gate p{color:#cfe0ec;line-height:1.5}
-.btn{display:inline-block;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:#00a8e1;color:#04121f;font:900 16px Lato,-apple-system,Arial,sans-serif;cursor:pointer;text-decoration:none;line-height:48px}
-.taps{margin:18px 0 0;padding:12px 14px;border:1.5px solid rgba(76,195,241,.35);border-radius:12px;color:#cfe0ec;font-size:14px;line-height:1.7}
-.taps b{color:#fff}
-.taps summary{cursor:pointer;font-weight:900;color:#fff}
+#fGate{position:fixed;left:0;right:0;bottom:0;top:72px;width:100%;height:calc(100% - 72px);border:0;border-radius:0;z-index:50;background:#06101c}
 .hide{display:none}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opts a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 10px;border:1.5px solid #4cc3f1;border-radius:12px;background:#0f2a3d;color:#fff;font:800 15px/1.2 Lato,-apple-system,Arial,sans-serif;text-decoration:none}
+.opts a.crm{grid-column:1/-1;min-height:60px;font-size:18px;background:#00a8e1;color:#04121f}
 .hint{margin:10px 0 0;color:#9fb3c4;font-size:13px}
 @media(min-width:700px){.opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <div id="gate" class="gate"><h1 style="font:900 24px/1.2 Lato,-apple-system,Arial,sans-serif;margin:0 0 8px">Owner screen</h1><p>Email on top, your visitor stats right below. One sign-in.</p><button type="button" class="btn" id="gateBtn">Sign in with PIN</button></div>
   <div id="screen" class="hide">
     <section class="sec"><h2>Your options</h2><nav class="opts" aria-label="Owner options">
-      <a href="key-pageviews.html">Visitor stats, full screen</a><a href="https://lvr-data-a60c1.web.app/">CRM dashboard</a>
+      <a class="crm" href="https://lvr-data-a60c1.web.app/">Open the CRM</a>
+      <a href="key-pageviews.html">Visitor stats, full screen</a>
       <a href="https://lvr-data-a60c1.web.app/kt-crm.html">Prospect CRM</a><a href="https://lvr-data-a60c1.web.app/key-leads.html">Leads</a>
       <a href="https://lvr-data-a60c1.web.app/key-advertisers.html">Advertisers</a><a href="outreach.html">Outreach</a>
       <a href="https://lvr-data-a60c1.web.app/key-room.html">DM room</a><a href="key-content-studio.html">Content studio</a>
-      <a href="key-lb-admin.html">Leaderboard</a><a href="talent.html">Talent board</a><a href="restaurant-rewards-treasury.html">Key Rewards treasury</a>
-      <a href="key-rewards-dashboard.html">Key Rewards dashboard</a><a href="demo.html">Demo page</a>
-      <a href="index.html">Website home</a>
+      <a href="key-lb-admin.html">Leaderboard</a><a href="talent.html">Talent board</a>
+      <a href="restaurant-rewards-treasury.html">Key Rewards treasury</a><a href="key-rewards-dashboard.html">Key Rewards dashboard</a>
+      <a href="demo.html">Demo page</a><a href="index.html">Website home</a>
     </nav><p class="hint">The ones on lvr-data-a60c1.web.app are a different address, so they may ask for the PIN once more.</p></section>
     <section class="sec"><h2>Email &amp; messages</h2><div id="boxInbox"></div></section>
     <section class="sec"><h2>Visitors</h2><div id="boxStats"></div></section>
@@ -65,24 +64,22 @@ iframe{display:block;width:100%;border:1.5px solid rgba(76,195,241,.35);border-r
 </main>
 <script>
 (function () {
-  var gate = document.getElementById('gate'), screen = document.getElementById('screen'), built = false;
-  function frame(id, src, box) { var f = document.createElement('iframe'); f.id = id; f.src = src; f.title = id === 'fInbox' ? 'Email and messages' : 'Visitor stats'; f.setAttribute('loading', 'eager'); f.setAttribute('allow', 'autoplay'); document.getElementById(box).appendChild(f); return f; }
-  function fit() {
-    var f = document.getElementById('fStats'); if (!f) return;
-    try { var d = f.contentDocument, h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0); if (h > 300) f.style.height = (h + 8) + 'px'; } catch (e) {}
-  }
-  function state() {
-    var on = !!(window.OWNER_AUTH && window.OWNER_AUTH.signedIn());
+  // ONE PIN pad (Shane 2026-12-08): the pad with the Face ID key is the one on the visitor report page. It opens here, full screen, in a frame; as soon as it has signed you in
+  // (same address, so the sign-in is shared) this page swaps it for your options, the email and the stats.
+  var screen = document.getElementById('screen'), built = false, gate = null;
+  function signed() { try { var o = JSON.parse(sessionStorage.getItem('lvrOwnerAuth') || localStorage.getItem('lvrOwnerAuthKeep') || 'null'); return !!(o && o.refreshToken); } catch (e) { return false; } }
+  function frame(id, src, box) { var f = document.createElement('iframe'); f.id = id; f.src = src; f.title = id === 'fInbox' ? 'Email and messages' : id === 'fGate' ? 'PIN' : 'Visitor stats'; f.setAttribute('allow', 'autoplay; publickey-credentials-get; publickey-credentials-create'); (box ? document.getElementById(box) : document.body).appendChild(f); return f; }
+  function fit() { var f = document.getElementById('fStats'); if (!f) return; try { var d = f.contentDocument, h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0); if (h > 300) f.style.height = (h + 8) + 'px'; } catch (e) {} }
+  function tick() {
+    var on = signed();
     if (on && !built) {
-      built = true; gate.classList.add('hide'); screen.classList.remove('hide');
+      built = true; if (gate) { gate.remove(); gate = null; } screen.classList.remove('hide');
       frame('fInbox', 'key-inbox.html', 'boxInbox');
-      var s = frame('fStats', 'key-pageviews.html', 'boxStats');
-      s.addEventListener('load', function () { fit(); setInterval(fit, 1500); });
+      var s = frame('fStats', 'key-pageviews.html', 'boxStats'); s.addEventListener('load', function () { fit(); setInterval(fit, 1500); });
     } else if (!on && built) { location.reload(); }
+    else if (!on && !gate) { gate = frame('fGate', 'key-pageviews.html'); }
   }
-  document.getElementById('gateBtn').addEventListener('click', function () { if (window.OWNER_AUTH) window.OWNER_AUTH.dialog(); });
-  function boot() { if (!window.OWNER_AUTH) return; window.OWNER_AUTH.onChange(state); state(); if (!window.OWNER_AUTH.signedIn()) window.OWNER_AUTH.dialog(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  tick(); setInterval(tick, 300);
 })();
 </script>
 <script src="/key-platform/brandbar.js"></script>
@@ -108,11 +105,12 @@ p{color:#cfe0ec;line-height:1.5}.hide{display:none}
 .box{border:1.5px solid rgba(76,195,241,.35);border-radius:12px;padding:6px 14px 10px}
 .win{margin:10px 0;padding:12px 14px;border:1.5px solid #4cc3f1;border-radius:12px;background:#0f2a3d}
 #msg{margin:10px 0;color:#9fd6f2;min-height:20px}
+#ownerAuthBtn{display:none!important}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <div id="gate"><h1>Leaderboard</h1><p>See the monthly winners and remove a player who cheated.</p><button type="button" class="btn" id="gateBtn">Sign in with PIN</button></div>
+  <div id="gate"><h1>Leaderboard</h1><p>Opening the PIN screen…</p></div>
   <div id="screen" class="hide">
     <h1>Leaderboard</h1><p>Remove and block takes a player off every board and stops them from saving scores. Their name stays taken.</p><div id="msg" role="status"></div>
     <h2 id="hLast"></h2><div id="winners"></div><div class="box" id="lLast"></div>
@@ -152,8 +150,7 @@ p{color:#cfe0ec;line-height:1.5}.hide{display:none}
     load('/key_lb/board/all').then(function (l) { draw($('lAll'), l); });
   }
   function state() { var on = !!(window.OWNER_AUTH && window.OWNER_AUTH.signedIn()); if (on && !built) { built = true; $('gate').classList.add('hide'); $('screen').classList.remove('hide'); show(); } else if (!on && built) location.reload(); }
-  $('gateBtn').addEventListener('click', function () { if (window.OWNER_AUTH) window.OWNER_AUTH.dialog(); });
-  function boot() { if (!window.OWNER_AUTH) return; window.OWNER_AUTH.onChange(state); state(); if (!window.OWNER_AUTH.signedIn()) window.OWNER_AUTH.dialog(); }
+  function boot() { if (!window.OWNER_AUTH) return; window.OWNER_AUTH.onChange(state); state(); if (!window.OWNER_AUTH.signedIn()) location.replace('key-owner.html'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
