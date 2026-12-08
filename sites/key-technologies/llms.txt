@@ -78,7 +78,7 @@ Key Technologies works worldwide and can communicate in any language using AI, i
 - [Key Rewards](https://keytechnologies.si/rewards.html): a rewards program for dining at participating Las Vegas restaurants. Rewards are used for free offers at participating restaurants; each reward is worth $1 in credit toward an offer and cannot be exchanged for cash.
 Note: the demos on this site are just some of the projects Key Technologies has built from scratch.
 - [Demo videos](https://keytechnologies.si/videos.html): every demo video in one place, with Play all.
-- [Education](https://keytechnologies.si/education.html): a paid program of short video lessons that teach people to use AI/SI tools; the first lessons are being prepared, and an interest list is open.
+- [Education](https://keytechnologies.si/education.html): a paid program of short video lessons that teach people to use AI/SI tools; the first lessons are being prepared, with a one-minute demo of each level, and an interest list is open.
 - [Games: Key Catch, a free game built here; play credits have no cash value](https://keytechnologies.si/games.html)
 - [We are hiring creative people: no experience needed, apply with an application and a resume photo or file; no job is promised](https://keytechnologies.si/hiring.html)
 - Payment: all payments are due in advance (100%), no exceptions; financing may be an option, contact us first.

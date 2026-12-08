@@ -69,17 +69,17 @@
     <priority>0.7</priority>
     <video:video>
       <video:thumbnail_loc>https://keytechnologies.si/video/education-level-1-poster-v2-kt.jpg</video:thumbnail_loc>
-      <video:title>Education Level 1 preview: AI/SI Tools Basics</video:title>
-      <video:description>A short preview of Level 1. It is fairly easy to get.</video:description>
-      <video:content_loc>https://keytechnologies.si/video/education-level-1-teaser-v2.mp4</video:content_loc>
-      <video:duration>5</video:duration>
+      <video:title>Education Level 1 demo: AI/SI Tools Basics</video:title>
+      <video:description>A one-minute demo of Level 1. It is fairly easy to get.</video:description>
+      <video:content_loc>https://keytechnologies.si/video/education-level-1-demo-v1.mp4</video:content_loc>
+      <video:duration>58</video:duration>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://keytechnologies.si/video/education-level-2-poster-v2-kt.jpg</video:thumbnail_loc>
-      <video:title>Education Level 2 preview</video:title>
-      <video:description>A short preview of Level 2. It is harder than Level 1.</video:description>
-      <video:content_loc>https://keytechnologies.si/video/education-level-2-teaser-v2.mp4</video:content_loc>
-      <video:duration>5</video:duration>
+      <video:title>Education Level 2 demo</video:title>
+      <video:description>A one-minute demo of Level 2. It is harder than Level 1.</video:description>
+      <video:content_loc>https://keytechnologies.si/video/education-level-2-demo-v1.mp4</video:content_loc>
+      <video:duration>58</video:duration>
     </video:video>
   </url>
   <url>

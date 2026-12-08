@@ -38,8 +38,7 @@ def close(level, title_a, title_b, line, sid='z', dur=6):
             "'<div class=\"a\" data-a=\"0.2,.9,pop\" style=\"width:230px;height:230px\">'+ic('star',230,0.6).replace('stroke=\"currentColor\"','stroke=\"#fff\" style=\"filter:drop-shadow(0 0 16px rgba(120,210,255,.75))\"')+'</div>'+"
             "'<div class=\"pill a\" data-a=\"0.6,0.5,fade\">Level %s</div>'+"
             "'<div style=\"text-align:center;font-weight:900;font-size:62px;white-space:nowrap\" class=\"a\" data-a=\"1.0,0.6,up\">%s <span class=\"b\">%s</span></div>'+"
-            "'<div class=\"a\" data-a=\"2.2,0.9,fade\" style=\"width:600px;text-align:center;font-size:36px;line-height:1.3;color:#b4c8d6;font-weight:600\">%s</div>'+"
-            "'</div>',null);\n") % (sid, dur, level, title_a, title_b, line)
+            "'</div>',null);\n") % (sid, dur, level, title_a, title_b)
 
 # ---------------- durations (animation seconds), set from the measured length of each spoken line ----------------
 DUR1 = dict(i=10, w=6, h=11, f=5.5, t=5, c=5, z=6)
@@ -49,7 +48,7 @@ if os.environ.get('DUR1'): DUR1 = json.loads(os.environ['DUR1'])
 if os.environ.get('DUR2'): DUR2 = json.loads(os.environ['DUR2'])
 # ---------------- Level 1 ----------------
 D = DUR1
-L1 = intro('1', 'AI/SI Tools', 'Basics', 'A first look.', D['i'])
+L1 = intro('1', 'AI/SI Tools', 'Basics', '', D['i'])
 L1 += topbar_scene('w', D['w'], 'Who it is for', 'Anyone, <span class=\\"b\\">any business.</span>', [
     row('0.8', 'people', 'Business owners', big=True), row('2.0', 'user', 'Teams', big=True), row('3.2', 'sparkle', 'Curious people', big=True)],
     "+'<div class=\"cap a\" data-a=\"4.6,0.6,fade\" style=\"color:#b4c8d6;bottom:150px\">No technical background needed.</div>'")
