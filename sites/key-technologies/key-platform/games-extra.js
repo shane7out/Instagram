@@ -9,14 +9,39 @@
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
   /* ---------- tabs ---------- */
-  var tabs = document.querySelectorAll('.gm-tab'), panels = document.querySelectorAll('.gm-panel');
+  /* Shane 2026-12-08: "I want to send the link and it has the name of the game" - a URL fragment (games.html#rush) can
+     switch tabs once the page is open, but a link-preview crawler never sees it, so every game shared the one generic
+     preview. Each game now has its own small page (games-<slug>.html, built by build_game_share_pages.py) with its own
+     title; the Share button below shares that page's link instead of the games.html#id one. Keep this map in sync with
+     that script's GAMES list. */
+  var GAME_PAGES = {
+    catch: { slug: 'key-catch', name: 'Key Catch', note: 'Tap the gold keys before they fall. Do not tap the dark bolts. 30 seconds. A game of skill, no chance and no money.' },
+    match: { slug: 'key-match', name: 'Key Match', note: 'Flip two cards at a time and find all 8 pairs. Fewer moves earn more play credits. A game of memory, no chance and no money.' },
+    lock: { slug: 'lock-pick', name: 'Lock Pick', note: 'Tap Pick when the needle is inside the lit zone. Each lock is faster and the zone is smaller. A game of timing, no chance and no money.' },
+    code: { slug: 'code-cracker', name: 'Code Cracker', note: 'Crack the secret 4-number code in 8 tries. A game of logic, no chance and no money.' },
+    echo: { slug: 'key-echo', name: 'Key Echo', note: 'Watch the keys light up, then tap them in the same order. A game of memory, no chance and no money.' },
+    stack: { slug: 'key-stack', name: 'Key Stack', note: 'A block slides left and right. Tap to drop it on the tower. A game of timing, no chance and no money.' },
+    rush: { slug: 'number-rush', name: 'Number Rush', note: 'Tap the numbers 1 to 25 in order as fast as you can. A game of speed and focus, no chance and no money.' }
+  };
+  var tabs = document.querySelectorAll('.gm-tab'), panels = document.querySelectorAll('.gm-panel'), shareBtn = $('gmShare');
+  function setShare(id) {
+    var g = GAME_PAGES[id];
+    if (shareBtn && g) { shareBtn.textContent = 'Share ' + g.name; shareBtn.setAttribute('data-url', 'https://keytechnologies.si/games-' + g.slug + '.html'); shareBtn.setAttribute('data-title', 'Play ' + g.name + ' | KeyTechnologies.si'); shareBtn.setAttribute('data-text', g.note); }
+  }
   function show(id) {
     [].forEach.call(panels, function (p) { p.hidden = p.id !== id; });
     [].forEach.call(tabs, function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-g') === id ? 'true' : 'false'); });
     try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    setShare(id);
   }
   [].forEach.call(tabs, function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-g')); }); });
-  var h = (location.hash || '').replace('#', ''); if (h && $(h) && $(h).classList.contains('gm-panel')) show(h);
+  var h = (location.hash || '').replace('#', ''); if (h && $(h) && $(h).classList.contains('gm-panel')) show(h); else setShare('catch');
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    var url = shareBtn.getAttribute('data-url'), title = shareBtn.getAttribute('data-title'), text = shareBtn.getAttribute('data-text');
+    if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { shareBtn.textContent = 'Link copied!'; setTimeout(function () { show((location.hash || '#catch').replace('#', '')); }, 1800); });
+    else window.prompt('Copy this link', url);
+  });
 
   /* ---------- KEY MATCH: flip two cards, find the pairs ---------- */
   var ICONS = [
@@ -206,8 +231,10 @@
   /* ---------- NUMBER RUSH: tap 1 to 25 in order, as fast as you can; a wrong tap adds a second (Shane, 2026-12-08) ---------- */
   var nrGrid = $('nrGrid');
   if (nrGrid) {
-    var nrNext = $('nrNext'), nrBest = $('nrBest'), nrMsg = $('nrMsg'), nrGo = $('nrGo'), nrBtn = [], need = 1, nrRun = false, nrT0 = 0, pen = 0;
+    var nrNext = $('nrNext'), nrTime = $('nrTime'), nrBest = $('nrBest'), nrMsg = $('nrMsg'), nrGo = $('nrGo'), nrBtn = [], need = 1, nrRun = false, nrT0 = 0, pen = 0, nrTick = 0;
     nrBest.textContent = ls('kg_nr_best') ? (ls('kg_nr_best') / 10).toFixed(1) + ' s' : '-';
+    function nrTimeNow() { return (performance.now() - nrT0) / 1000 + pen; }
+    function nrUpdateTime() { if (nrTime) nrTime.textContent = nrTimeNow().toFixed(1); if (nrRun) nrTick = setTimeout(nrUpdateTime, 100); }
     function nrDeal() {
       var n = []; for (var i = 1; i <= 25; i++) n.push(i); for (var k = n.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), x = n[k]; n[k] = n[j]; n[j] = x; }
       nrGrid.innerHTML = ''; nrBtn = [];
@@ -219,13 +246,14 @@
       else { pen++; b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 220); }
     }
     function nrDone() {
-      nrRun = false; var secs = (performance.now() - nrT0) / 1000 + pen, shown = Math.round(secs * 10) / 10, pts = Math.max(0, Math.min(100, Math.round(100 - (secs - 12) * 4))), earn = Math.ceil(pts / 20); addCredits(earn); lb('rush', secs);
+      nrRun = false; clearTimeout(nrTick); var secs = nrTimeNow(), shown = Math.round(secs * 10) / 10, pts = Math.max(0, Math.min(100, Math.round(100 - (secs - 12) * 4))), earn = Math.ceil(pts / 20); addCredits(earn); lb('rush', secs);
+      if (nrTime) nrTime.textContent = shown.toFixed(1);
       var b = ls('kg_nr_best'), tenth = Math.round(secs * 10);
       if (!b || tenth < b) { ls('kg_nr_best', tenth); nrBest.textContent = shown.toFixed(1) + ' s'; nrMsg.textContent = 'New best: ' + shown.toFixed(1) + ' seconds! +' + earn + ' play credits.'; }
       else nrMsg.textContent = shown.toFixed(1) + ' seconds' + (pen ? ' (with ' + pen + ' wrong tap' + (pen === 1 ? '' : 's') + ')' : '') + '. +' + earn + ' play credits.';
       nrGo.disabled = false; nrGo.textContent = 'Play again'; nrGrid.classList.add('wait');
     }
-    nrGo.addEventListener('click', function () { nrDeal(); need = 1; pen = 0; nrNext.textContent = '1'; nrMsg.textContent = ''; nrRun = true; nrGo.disabled = true; nrGo.textContent = 'Go!'; nrGrid.classList.remove('wait'); nrT0 = performance.now(); });
+    nrGo.addEventListener('click', function () { nrDeal(); need = 1; pen = 0; nrNext.textContent = '1'; if (nrTime) nrTime.textContent = '0.0'; nrMsg.textContent = ''; nrRun = true; nrGo.disabled = true; nrGo.textContent = 'Go!'; nrGrid.classList.remove('wait'); nrT0 = performance.now(); clearTimeout(nrTick); nrUpdateTime(); });
     nrDeal(); nrBtn.forEach(function (b) { b.disabled = true; }); nrGrid.classList.add('wait'); nrMsg.textContent = 'Press Play, then find 1 to 25.';
   }
 })();
