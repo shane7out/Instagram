@@ -69,7 +69,7 @@ iframe{display:block;width:100%;border:1.5px solid rgba(76,195,241,.35);border-r
   var screen = document.getElementById('screen'), built = false, gate = null;
   function signed() { try { var o = JSON.parse(sessionStorage.getItem('lvrOwnerAuth') || localStorage.getItem('lvrOwnerAuthKeep') || 'null'); return !!(o && o.refreshToken); } catch (e) { return false; } }
   function frame(id, src, box) { var f = document.createElement('iframe'); f.id = id; f.src = src; f.title = id === 'fInbox' ? 'Email and messages' : id === 'fGate' ? 'PIN' : 'Visitor stats'; f.setAttribute('allow', 'autoplay; publickey-credentials-get; publickey-credentials-create'); (box ? document.getElementById(box) : document.body).appendChild(f); return f; }
-  function fit() { var f = document.getElementById('fStats'); if (!f) return; try { var d = f.contentDocument, h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0); if (h > 300) f.style.height = (h + 8) + 'px'; } catch (e) {} }
+  function fit() { var f = document.getElementById('fStats'); if (!f) return; try { var d = f.contentDocument, bb = d.body ? d.body.getBoundingClientRect() : null, cs = d.body ? f.contentWindow.getComputedStyle(d.body) : null, h = bb ? Math.ceil(bb.height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0)) : 0;   /* the body's own height: scrollHeight can never shrink below the frame's own height, so the frame stayed tall (a big empty space) after a shorter tab was chosen */ if (h > 300 && Math.abs(h + 8 - f.offsetHeight) > 3) f.style.height = (h + 8) + 'px'; } catch (e) {} }
   function tick() {
     var on = signed();
     if (on && !built) {
