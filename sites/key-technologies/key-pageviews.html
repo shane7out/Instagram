@@ -511,7 +511,7 @@
   .kpi.live .n{color:var(--good);}
   button.kpi{font:inherit;color:inherit;cursor:pointer;width:100%;}
   button.kpi.live:active{transform:scale(.98);}
-  .lp{position:fixed;inset:0;z-index:9000;background:rgba(5,10,15,.82);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:14px 10px 40px;}
+  .lp{position:fixed;inset:0;z-index:2147482600;background:rgba(5,10,15,.82);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:14px 10px 40px;}
   .lp.on{display:flex;}
   .lp-box{position:relative;width:100%;max-width:560px;background:var(--bg-2,#121a22);border:1px solid var(--line);border-radius:16px;padding:16px 14px 18px;}
   .lp-box h2{margin:0 36px 4px 0;font-size:20px;}
@@ -538,7 +538,7 @@
   .xmap .rip.zl{stroke-width:2;}
   .xmap .zt{fill:#fff;stroke:#07111a;stroke-width:3px;paint-order:stroke;font-weight:700;font-family:Lato,-apple-system,Arial,sans-serif;vector-effect:non-scaling-stroke;}
   .zgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
-  #mapPop{position:fixed;inset:0;z-index:8900;background:#07111a;display:none;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;}
+  #mapPop{position:fixed;inset:0;z-index:2147482700;background:#07111a;display:none;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;}
   #mapPop.on{display:block;}
   #mapPop .mp-view{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#0a1824;}
   #mapPop .mp-tiles{position:absolute;inset:0;filter:invert(1) hue-rotate(188deg) saturate(.75) brightness(.82) contrast(.95);}
@@ -1162,7 +1162,7 @@ function openLive() {
   live.forEach(function (v) { var k = v.pid || v.v || v.s || v.id; if (!by[k]) { by[k] = { v: v, n: 0 }; order.push(k); } by[k].n++; });
   var dots = "", list = "", placedN = 0;
   order.forEach(function (k) {
-    var o = by[k], v = o.v, kn = v.pid && KNOWN[v.pid], xy = (typeof v.lat === "number" && typeof v.lon === "number") ? [v.lat, v.lon] : TZXY[v.tz];
+    var o = by[k], v = o.v, kn = v.pid && KNOWN[v.pid], xy = (typeof v.lat === "number" && typeof v.lon === "number") ? [v.lat, v.lon] : null;
     if (xy) { dots += xmapDot(mapX(xy[1]), mapY(xy[0]), true, 26); placedN++; }
     var firstT = v.t; RAW.views.forEach(function (w) { var wk = w.pid || w.s || w.v || w.id; if (wk === k && w.t >= now - 7200000 && w.t < firstT) firstT = w.t; });
     var span = spanText(now - firstT);
@@ -1191,8 +1191,7 @@ function mapPoints() {
     var lat, lon, name, zone = false, kx = v.pid && KNOWN[v.pid], ex = kx && kx.addr ? geocode(kx.addr) : undefined;
     if (ex) { lat = ex[0]; lon = ex[1]; name = (kx.name || "Visitor") + " · " + kx.addr.split(",")[0]; }
     else if (typeof v.lat === "number" && typeof v.lon === "number") { lat = v.lat; lon = v.lon; name = (v.city || "Unknown") + (v.cc ? ", " + (v.cc === "US" && v.reg ? v.reg : cname(v.cc)) : ""); }
-    else if (v.tz && TZXY[v.tz]) { lat = TZXY[v.tz][0]; lon = TZXY[v.tz][1]; name = String(v.tz).split("/").pop().replace(/_/g, " ") + " time zone (rough)"; zone = true; }
-    else return;
+    else return; // Shane 2026-12-08: a pin is only for a place a visit actually came from, never a time-zone guess
     var k = name, c = by[k] || (by[k] = { label: name, lat: 0, lon: 0, n: 0, live: false, zone: zone, last: 0, key: "", people: {} });
     c.lat += lat; c.lon += lon; c.n++; c.people[v.pid || v.s || v.v || v.id] = 1; if (v.t >= now - 300000) c.live = true; if (v.t > c.last) { c.last = v.t; c.key = v.pid || v.s || v.v || v.id; }
   });
@@ -1707,8 +1706,7 @@ function renderZoom(views) {
     var lat, lon, name, zone = false, kx = v.pid && KNOWN[v.pid], ex = kx && kx.addr ? geocode(kx.addr) : undefined;
     if (ex) { lat = ex[0]; lon = ex[1]; name = (kx.name || "Visitor") + " · " + kx.addr.split(",")[0]; }
     else if (typeof v.lat === "number" && typeof v.lon === "number") { lat = v.lat; lon = v.lon; name = (v.city || "Unknown") + (v.cc ? ", " + (v.cc === "US" && v.reg ? v.reg : v.cc) : ""); }
-    else if (v.tz && TZXY[v.tz]) { lat = TZXY[v.tz][0]; lon = TZXY[v.tz][1]; name = String(v.tz).split("/").pop().replace(/_/g, " ") + " time zone"; zone = true; }
-    else return;
+    else return; // Shane 2026-12-08: a pin is only for a place a visit actually came from, never a time-zone guess
     var k = name + "|" + (zone ? "z" : ""), c = byCity[k] || (byCity[k] = { label: name, lat: 0, lon: 0, n: 0, live: false, zone: zone });
     c.lat += lat; c.lon += lon; c.n++; if (v.t >= now - 300000) c.live = true;
   });
@@ -1740,7 +1738,6 @@ function renderZoom(views) {
     var xy = (typeof v.lat === "number" && typeof v.lon === "number") ? [v.lat, v.lon] : null, map, exa = kn && kn.addr ? geocode(kn.addr) : undefined;
     if (exa) map = zoomSvg(exa[0], exa[1], 0.006, [{ label: kn.addr, lat: exa[0], lon: exa[1], n: 1, live: isLive }], "one");
     else if (xy) map = zoomSvg(xy[0], xy[1], 0.03, [{ label: v.city || "", lat: xy[0], lon: xy[1], n: 1, live: isLive }], "one");
-    else if (v.tz && TZXY[v.tz]) map = zoomSvg(TZXY[v.tz][0], TZXY[v.tz][1], 14, [{ label: String(v.tz).split("/").pop().replace(/_/g, " "), lat: TZXY[v.tz][0], lon: TZXY[v.tz][1], n: 1, live: isLive }], "");
     else map = "<div class='xmap'><div class='empty' style='padding:30px 10px'>No place for this visit.</div></div>";
     var row = function (a, b) { return b ? "<div class='zr'><span>" + a + "</span><b>" + b + "</b></div>" : ""; };
     var visits = nSess <= 1 ? "New visitor, first time" : "Returning: " + nSess + " visits, first seen " + new Date(first).toLocaleDateString([], { month: "short", day: "numeric" });
@@ -1763,15 +1760,7 @@ function renderMap(views, events, days) {
     c.n++; c.lat += v.lat; c.lon += v.lon; c.people[v.pid || v.s || v.v] = 1; if (v.t >= Date.now() - 300000) c.live = true;
   });
   var list = Object.keys(cities).map(function (k) { var c = cities[k]; c.lat /= c.n; c.lon /= c.n; return c; }).sort(function (a, b) { return b.n - a.n; });
-  // visits with no exact place (the IP lookup was removed 2026-12-03): pin them by TIME ZONE, a wide area, not a street
-  var zones = {}, zoneViews = 0;
-  views.forEach(function (v) {
-    if (typeof v.lat === "number" || !v.tz || !TZXY[v.tz]) return;
-    var z = zones[v.tz] || (zones[v.tz] = { city: String(v.tz).split("/").pop().replace(/_/g, " ") + " time zone", cc: "", lat: TZXY[v.tz][0], lon: TZXY[v.tz][1], n: 0, live: false, zone: true });
-    z.n++; zoneViews++; if (v.t >= Date.now() - 300000) z.live = true;
-  });
-  var zoneList = Object.keys(zones).map(function (k) { return zones[k]; });
-  list = list.concat(zoneList).sort(function (a, b) { return b.n - a.n; });
+  // Shane 2026-12-08: a pin is only for a place a visit actually came from, never a time-zone guess, so visits with no exact place get no dot at all
   var max = list.length ? list[0].n : 1, svg = "<svg viewBox='0 60 2000 800' role='img' aria-label='World map of where visitors are'>" + xmapDefs() + xmapBase();
   list.slice().reverse().forEach(function (c) {
     var r = 15 + 34 * Math.sqrt(c.n / max), x = mapX(c.lon).toFixed(1), y = mapY(c.lat).toFixed(1);
@@ -1787,9 +1776,9 @@ function renderMap(views, events, days) {
   svg += "</svg>";
   $("worldMap").innerHTML = "<div class='xmap'>" + svg + "</div>";
   var ccs = {}; list.forEach(function (c) { if (c.cc) ccs[c.cc] = 1; });
-  $("mapPill").textContent = list.length ? (zoneList.length && !geoViews.length) ? zoneList.length + " time zone" + (zoneList.length === 1 ? "" : "s") : list.length + " cit" + (list.length === 1 ? "y" : "ies") + " · " + Object.keys(ccs).length + " countr" + (Object.keys(ccs).length === 1 ? "y" : "ies") : "waiting for places";
-  $("mapNote").textContent = (!geoViews.length && zoneViews) ? "Dots here are TIME ZONES, a wide area: these visits have no exact place (visits from Dec 3 to Dec 7 were not looked up; new visits get a city). " + zoneViews + " of " + views.length + " visits placed. Bigger = more visits; green and pulsing = on the site in the last 5 minutes."
-    : geoViews.length ? geoViews.length + " of " + views.length + " visits have a place. Pins are rounded to about a mile. Bigger = more visits; green and pulsing = on the site in the last 5 minutes. A phone on mobile data can show the carrier's city, and a VPN shows the VPN's."
+  $("mapPill").textContent = list.length ? list.length + " cit" + (list.length === 1 ? "y" : "ies") + " · " + Object.keys(ccs).length + " countr" + (Object.keys(ccs).length === 1 ? "y" : "ies") : "waiting for places";
+  $("mapNote").textContent = geoViews.length ? geoViews.length + " of " + views.length + " visits have a place. Pins are rounded to about a mile. Bigger = more visits; green and pulsing = on the site in the last 5 minutes. A phone on mobile data can show the carrier's city, and a VPN shows the VPN's."
+    : views.length ? "No visit in this range sent a real place, so no dots are shown (only a rough time zone, under Who & where). Visitors with Do Not Track or Global Privacy Control are never counted."
     : "No places yet in this range. Places fill in from now on (the lookup went live " + "2026-11-27); older visits only have a time zone, shown under Who & where. Visitors with Do Not Track or Global Privacy Control are never counted.";
   // ----- cities and countries
   $("cities").innerHTML = listTable(list.filter(function (c) { return !c.zone; }).map(function (c) { return [(c.city + (c.cc === "US" && c.reg ? ", " + c.reg : "") + (c.cc && c.cc !== "US" ? ", " + cname(c.cc) : "")), c.n]; }), geoViews.length, "No places yet.", null, 12);
