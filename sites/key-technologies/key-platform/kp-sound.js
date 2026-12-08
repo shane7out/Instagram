@@ -80,7 +80,7 @@ document.addEventListener('click',function(e){
 document.addEventListener('click',function(e){
  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  var a=e.target&&e.target.closest&&e.target.closest('a[href]');
- if(!a||a.target||a.hasAttribute('download')||(a.matches&&a.matches('.logo,#ktbb a.b,[data-nogesture],[data-nosound]')))return;
+ if(!a||a.target||a.hasAttribute('download')||(a.matches&&a.matches('.logo,#ktbb a.ktbl,[data-nogesture],[data-nosound]')))return;
  var h=a.href;if(!/^https?:/.test(h)||h.split('#')[0]===location.href.split('#')[0])return;
  e.preventDefault();setTimeout(function(){location.href=h},130);
 },false);

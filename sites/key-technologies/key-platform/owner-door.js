@@ -13,7 +13,7 @@
   function mark() { try { localStorage.setItem('kt_owner', '1'); } catch (x) {} }
   var INBOX = '/key-owner.html', STATS = '/key-pageviews.html', MAIL = 'https://webmail.dynadot.com/mailbox/folder.html?to-list=1', DEMO = '/demo.html', CRM = 'https://lvr-data-a60c1.web.app/';   // the real owner dashboard (PIN keypad + Face ID), not the small prospect list kt-crm.html
   document.addEventListener('click', function (e) {
-    var t = e.target, a = t && t.closest && t.closest('header a.logo, a.logo, #ktbb a.b'), mb = menuBtn(), bar = null;
+    var t = e.target, a = t && t.closest && t.closest('header a.logo, a.logo, #ktbb a.ktbl'), mb = menuBtn(), bar = null;
     // Shane, 2026-12-05: where the menu button is showing, a tap ANYWHERE on the top bar (the key, the name, or the empty blue space) opens the menu; a tap on the home or menu buttons themselves does their own job
     if (mb && t && t.closest) { bar = t.closest('header, #ktbb'); if (bar && !a && t.closest('button, a, input, select, label')) bar = null; }
     if (!a && !bar) return;
