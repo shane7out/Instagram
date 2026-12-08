@@ -406,6 +406,7 @@ h2{margin:18px 0 8px;font-size:12px;font-weight:900;letter-spacing:.16em;text-tr
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#1a8be0,#4fc3f0);border-radius:9px;transition:width .4s}
 .bar.done i{background:linear-gradient(90deg,#3fb56f,#5fd38d)}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 0}
+.lead.opened .t small{color:#7dffcf;font-weight:800}
 .chip{font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:10px;border:1px solid var(--line);color:var(--dim);background:var(--card2)}
 .chip.on{color:#06222f;background:var(--key);border-color:var(--key)}
 .lead{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:0 0 8px;min-height:62px;cursor:pointer}
@@ -541,7 +542,30 @@ function shorten(raw){
 function tmpl(k){return typeof D.msgs[k]==='string'&&D.msgs[k].length<=MAXMSG?D.msgs[k]:DEF[k]}
 function ktEmailOk(e){return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e)}
 function ktEmail(){try{var e=(localStorage.getItem('kt_dm_email')||'').trim();return ktEmailOk(e)?e:''}catch(x){return ''}} /* KTEMAIL01: the owner's email, kept on this device only, never in the code */
-function fill(l,t){return t.replace(/\n?\{email\}/gi,function(){var e=ktEmail();return e?'\n'+e:''}).replace(/\{name\}/gi,l.short||shorten(l.name)||'your place').replace(/\{first\}/gi,clean(l.first)||'there')}
+/* OUTLINK01 (Shane, 2026-12-08, "build the personal outreach links"): in the Key Technologies list the website line of the first hello and the follow-up becomes a personal link, https://keytechnologies.si/?o=CODE.
+   CODE is a random 7-character code kept with that business (it contains nothing about them). When the link is opened the site's own counter files the visit under that code, and this screen shows "opened your link" on that business.
+   The code-to-name list stays on this device only (localStorage kt_oc_map); the website and the database never hold the business name next to the code. */
+function ocNew(){var a='abcdefghijklmnopqrstuvwxyz0123456789',s='',i;try{var u=new Uint8Array(7);crypto.getRandomValues(u);for(i=0;i<7;i++)s+=a[u[i]%36]}catch(e){for(i=0;i<7;i++)s+=a[Math.floor(Math.random()*36)]}return s}
+function ocMapSave(){try{var m={};(D.leads||[]).forEach(function(x){if(x.oc)m[x.oc]={n:x.short||x.name||'',t:x.t||0}});localStorage.setItem('kt_oc_map',JSON.stringify(m))}catch(e){}}
+function ocCode(l){if(!l.oc){l.oc=ocNew();save();ocMapSave()}return l.oc}
+function fill(l,t){var out=t.replace(/\n?\{email\}/gi,function(){var e=ktEmail();return e?'\n'+e:''}).replace(/\{name\}/gi,l.short||shorten(l.name)||'your place').replace(/\{first\}/gi,clean(l.first)||'there');
+ if(MODE==='kt'&&l&&l.id)out=out.replace(/(^|\n)KeyTechnologies\.si(?=\n|$)/,function(m,p){return p+'https://keytechnologies.si/?o='+ocCode(l)});
+ return out}
+var OPENS={},opensAt=0,opensBusy=false;
+function fetchOpens(force){
+ if(MODE!=='kt'||opensBusy||!isOwner()||(!force&&Date.now()-opensAt<90000))return;
+ var codes={};(D.leads||[]).forEach(function(x){if(x.oc)codes[x.oc]=x});if(!Object.keys(codes).length)return;
+ opensBusy=true;
+ Promise.all([fetch(DBU+'/key_pageviews/hits.json').then(function(r){return r.ok?r.json():null}),fetch(DBU+'/key_pageviews/events.json').then(function(r){return r.ok?r.json():null})]).then(function(res){
+  var hits=res[0],evs=res[1];if(!hits)return;var o={},vm={};
+  Object.keys(hits).forEach(function(pg){var m=hits[pg]||{};Object.keys(m).forEach(function(id){var r=m[id],mm=r&&typeof r.src==='string'&&/^dm\/outreach\/([a-z0-9]{5,12})$/.exec(r.src);if(!mm||!codes[mm[1]])return;var c=mm[1],e=o[c]||(o[c]={n:0,first:r.t,last:r.t,city:''});e.n++;e.first=Math.min(e.first,r.t);e.last=Math.max(e.last,r.t);if(r.v)vm[r.v]=c})});
+  if(evs)Object.keys(evs).forEach(function(id){var e=evs[id];if(e&&e.k==='g'&&e.v&&vm[e.v]&&o[vm[e.v]]&&e.city)o[vm[e.v]].city=e.city+(e.reg&&e.cc==='US'?', '+e.reg:'')});
+  var changed=JSON.stringify(o)!==JSON.stringify(OPENS);OPENS=o;opensAt=Date.now();if(changed&&(tab==='today'||tab==='all'))render();
+ }).catch(function(){}).then(function(){opensBusy=false});
+}
+function openAgo(t){var m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':ago(t)}
+function openTxt(l){var o=l.oc&&OPENS[l.oc];return o?' · opened your link '+openAgo(o.last)+(o.city?' ('+o.city+')':''):''}
+setInterval(function(){if(!document.hidden)fetchOpens()},120000);
 function sentences(t){var out=[],re=/[^.!?\n]+[.!?]*["')]*\s*|\n+/g,m;while((m=re.exec(t)))out.push(m[0]);return out}
 function split(t){
  t=t.replace(/[ \t]+\n/g,'\n').trim();if(t.length<=SAFE)return [t];
@@ -701,16 +725,18 @@ function render(){
  ({today:vToday,add:vAdd,all:vAll,more:vMore})[tab](v);
 
  if(!isOwner()&&syncState!=='off')setSync('off');else setSync(syncState);
+ setTimeout(fetchOpens,400);
  if(!canSave)v.insertBefore(h('div',{class:'banner',text:'This browser is not saving. Turn off private browsing, or your list will be lost.'}),v.firstChild);
 }
 /* ---------- Today ---------- */
 function leadRow(l,label,soft,sub){
  var s=ST[l.stage];
- return h('button',{type:'button',class:'lead',onclick:function(){openLead(l.id)}},
+ return h('button',{type:'button',class:'lead'+(l.oc&&OPENS[l.oc]?' opened':''),onclick:function(){openLead(l.id)}},
   h('span',{class:'t'},h('b',{text:l.short||l.name}),h('small',{text:sub})),
   h('span',{class:'go'+(soft?' soft':''),text:label}));
 }
-function subFor(l){
+function subFor(l){return subFor0(l)+openTxt(l)}
+function subFor0(l){
  var ig=l.ig?'@'+l.ig:'no Instagram name yet';
  if(l.stage==='new')return ig+' · added '+ago(l.t);
  if(l.stage==='replied')return ig+' · they replied';

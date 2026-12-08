@@ -78,6 +78,13 @@
     var q = new URLSearchParams(loc.search), tag = [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join('/');
     if (tag) rec.src = clean(tag, 100);
   } catch (e) {}
+  // personal outreach link (Shane 2026-12-08): a link in one of our messages looks like keytechnologies.si/?o=CODE, a random code that contains nothing about the business. The visit is filed under it
+  // (in the existing campaign field, as dm/outreach/CODE) so the owner can see that the message was opened. Only the code is stored; the name stays on the owner's own device.
+  try {
+    var mo = /[?&]o=([a-z0-9]{5,12})(?:&|#|$)/i.exec(loc.search), oc = '';
+    if (mo) { oc = mo[1].toLowerCase(); try { sessionStorage.setItem('kt_oc', oc); } catch (e) {} } else { try { oc = sessionStorage.getItem('kt_oc') || ''; } catch (e) {} }
+    if (/^[a-z0-9]{5,12}$/.test(oc) && !rec.src) rec.src = 'dm/outreach/' + oc;
+  } catch (e) {}
   // If the database has not been given the newer rules yet it refuses the extra fields: send the plain hit again so no visit is ever lost
   var newRules = true;
   (function () {

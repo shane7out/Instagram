@@ -1101,7 +1101,8 @@ function download(name, text) {
   setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 function cap(k) { return k.charAt(0).toUpperCase() + k.slice(1); }
-function srcName(v) { return v.src ? "campaign: " + v.src : refDomain(v.ref); }
+function ocName(code) { try { var m = JSON.parse(localStorage.getItem("kt_oc_map") || "{}"); return m[code] && m[code].n ? m[code].n : ""; } catch (e) { return ""; } }
+function srcName(v) { var mo = v.src && /^dm\/outreach\/([a-z0-9]{5,12})$/.exec(v.src); if (mo) { var nm = ocName(mo[1]); return nm ? "your message to " + nm : "your outreach message (personal link)"; } return v.src ? "campaign: " + v.src : refDomain(v.ref); }
 function vrows(list, withTime) {
   if (!list.length) return "<div class='empty'>Nobody yet.</div>";
   return list.map(function (v) {
