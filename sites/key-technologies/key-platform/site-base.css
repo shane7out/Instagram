@@ -413,7 +413,7 @@ h1,h2{overflow-wrap:anywhere}
 /* no big empty bands (Shane, 2026-12-06): less air between the last block and the footer */
 main.kp-main{padding-bottom:30px}
 footer{padding-block:30px}
-@media(max-width:600px){section.wrap{padding-block:38px!important}section.hero{padding-block:36px 30px!important}.cta-band{padding-block:36px!important}}
+@media(max-width:600px){section.wrap{padding-block:26px!important}section.hero{padding-block:36px 30px!important}.cta-band{padding-block:26px!important}}
 footer>.wrap,footer .wrap:first-child{padding-block:22px 34px!important}
 
 /* Shane 2026-12-06: the same blue ring highlight around all the boxes */
