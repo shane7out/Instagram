@@ -16,7 +16,7 @@ sc.append('''const GOLD='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3d
 sc.append('''scene('p1',10,
  '<div class="full">'+
  '<div class="a" data-a="0.2,.9,pop" style="width:280px;height:280px">'+'''+KEYGLOW%280+'''+'</div>'+
- '<div class="pill a" data-a="0.8,0.5,fade">Two ways, side by side</div>'+
+ '<div class="pill a" data-a="0.8,0.5,fade">Builds a network, brings people back</div>'+
  '<div id="ttl" style="display:none"></div><div style="text-align:center;font-weight:900;font-size:74px;line-height:1.05;width:660px"><div class="a" data-a="1.2,0.6,up">Key Rewards</div><div class="a b" data-a="1.8,0.6,up" style="font-size:60px">+ Rewards</div></div>'+
  '<div class="a" data-a="3.0,0.9,fade" style="width:620px;text-align:center;font-size:32px;line-height:1.3;color:#b4c8d6;font-weight:600">One for our audience. One for your own customers.</div>'+
  '</div>',null);
@@ -61,7 +61,7 @@ sc.append('''scene('p8',12,
 open('keyrewards-pair-video.html','w',encoding='utf-8').write(head+'/* pair video */\n'+''.join(sc)+tail)
 dur=[10,11,11,11,12,11,10,12];st=[];t=0
 for d in dur: st.append(t);t+=d
-L=["Two ways to bring people back, side by side. Key Rewards is for our audience. Rewards is a reward system for your own customers. You stay in charge of both.",
+L=["We've got software that builds a network and brings people back into your business. You can customize it, or use ours. Key Rewards is for our audience. Rewards is a reward system for your own customers. You stay in charge of both.",
 "First, Key Rewards. They are free keys for Las Vegas locals, and they are part of Key Technologies. People use keys for food, events and meet-ups, and they can share them with friends.",
 "Here's why it matters to you. People who hold keys can come to your business, and you choose the offers. You can change them any time. It is one more way to be found by people looking for places to go.",
 "Second, Rewards. This one is yours. Your points, your offers, your rules. Customers join with their first name, last name, phone and email, and a social handle is optional.",
