@@ -96,12 +96,22 @@
     var rd = (w.style.borderRadius || window.getComputedStyle(v).borderBottomLeftRadius || '0px'); if (w.getAttribute('data-vframe')) rd = '0px';   // the wrapper clips the corners now bar.style.borderRadius = '0 0 ' + rd + ' ' + rd; bar.style.overflow = 'hidden';
     if (!document.getElementById('vap-css')) { var st = document.createElement('style'); st.id = 'vap-css'; st.textContent = '.vap-b:focus-visible,.vap-r:focus-visible{outline:3px solid #7cc4ff;outline-offset:-3px}.vap-b:active{background:rgba(255,255,255,.16)!important}'; document.head.appendChild(st); }
     function mk(label) { var x = document.createElement('button'); x.type = 'button'; x.className = 'vap-b'; x.setAttribute('aria-label', label); x.style.cssText = 'flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center'; return x; }
-    var sh = mk('Share this video'), pp = mk('Play'), bk = mk('Back ' + STEP + ' seconds'), fw = mk('Forward ' + STEP + ' seconds'), mu = mk('Sound'), sk = document.createElement('input'), tm = document.createElement('span');
-    sk.className = 'vap-r'; sk.type = 'range'; sk.min = 0; sk.max = 1000; sk.value = 0; sk.setAttribute('aria-label', 'Position in the video'); sk.style.cssText = 'flex:1;min-width:0;height:44px;margin:0;accent-color:#00a8e1;cursor:pointer;background:transparent';
-    tm.style.cssText = 'flex:none;min-width:34px;text-align:right;font-variant-numeric:tabular-nums;color:#dfe9f0'; tm.setAttribute('aria-hidden', 'true');
+    var sh = mk('Share this video'), pp = mk('Play'), bk = mk('Back ' + STEP + ' seconds'), fw = mk('Forward ' + STEP + ' seconds'), mu = mk('Sound'), sk = document.createElement('div'), tm = document.createElement('span');
+    // Shane, 2026-12-08: "when the video is finished that little white thing should be at the end ... a little clock ... people can scroll and fast forward". The phone's own range slider drew its thumb
+    // in different places (and as a wide capsule on new iPhones), so the slider is drawn by us: a thin track, a blue fill and a round white knob that sits exactly at the end when the video has ended.
+    sk.className = 'vap-r'; sk.setAttribute('role', 'slider'); sk.tabIndex = 0; sk.setAttribute('aria-label', 'Position in the video'); sk.setAttribute('aria-valuemin', '0'); sk.setAttribute('aria-valuemax', '1000'); sk.setAttribute('data-nogesture', '1');
+    sk.style.cssText = 'flex:1;min-width:0;height:44px;margin:0;position:relative;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent';
+    var skTrack = document.createElement('div'), skFill = document.createElement('div'), skKnob = document.createElement('div');
+    skTrack.style.cssText = 'position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:rgba(255,255,255,.3)';
+    skFill.style.cssText = 'position:absolute;left:0;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:#00a8e1;width:9px';
+    skKnob.style.cssText = 'position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(0,168,225,.35),0 1px 4px rgba(0,0,0,.5);left:9px';
+    sk.appendChild(skTrack); sk.appendChild(skFill); sk.appendChild(skKnob);
+    sk._val = 0; sk._drag = false;
+    sk.setVal = function (n) { n = Math.max(0, Math.min(1000, n)); sk._val = n; var pos = 'calc(9px + (100% - 18px) * ' + (n / 1000) + ')'; skFill.style.width = pos; skKnob.style.left = pos; sk.setAttribute('aria-valuenow', String(Math.round(n))); };
+    tm.style.cssText = 'flex:none;text-align:right;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums;color:#dfe9f0'; tm.setAttribute('aria-hidden', 'true');
     function sk10(fwd) { return '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true" focusable="false"><path d="' + (fwd ? 'M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6' : 'M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="16.6" font-size="8.2" font-weight="800" text-anchor="middle" fill="currentColor" font-family="-apple-system,Arial,sans-serif">' + STEP + '</text></svg>'; }
     bk.innerHTML = sk10(false); fw.innerHTML = sk10(true);
-    bar.appendChild(pp); if (cp) { bar.appendChild(bk); bar.appendChild(fw); } bar.appendChild(sk);   // Shane, 2026-12-02: down at the bottom it is just the play button (and the slider and the share arrow)
+    bar.appendChild(pp); if (cp) { bar.appendChild(bk); bar.appendChild(fw); } bar.appendChild(sk); bar.appendChild(tm);   // Shane, 2026-12-02: down at the bottom it is just the play button (and the slider and the share arrow)
     mu.setAttribute('data-nogesture', '1'); bar.appendChild(mu);   // Shane, 2026-12-04: a speaker symbol next to the share arrow on every video: tap it to turn the sound off (or back on)
     if (v.hasAttribute('data-share')) { sh.setAttribute('data-nogesture', '1'); sh.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg>'; sh.addEventListener('click', function () { doShare(sh); }); bar.appendChild(sh); }
     w.appendChild(bar);
@@ -124,10 +134,14 @@
       pp2.innerHTML = (v.paused ? ico('M8 5v14l11-7z') : ico('M6 5h4v14H6zM14 5h4v14h-4z')).replace(/width="22" height="22"/, 'width="44" height="44"'); pp2.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); if (!v.paused && ctl.style.opacity === '1') { clearTimeout(ctlT); ctlT = setTimeout(hideCtl, 3000); }
       mu.innerHTML = v.muted ? ico(SP, '<path d="M16 9l5 6M21 9l-5 6"' + ST + '/>') : ico(SP, '<path d="M16 8.5a5 5 0 010 7"' + ST + '/>'); mu.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
       mu.style.display = 'flex';   // Shane, 2026-12-02: no crossed-out speaker while the browser is holding the sound back; it appears once the sound is on (so it can be turned off)
-      if (!sk._drag) { sk.value = v.duration ? Math.round(1000 * v.currentTime / v.duration) : 0; } tm.textContent = fmt(v.currentTime); tm.style.display = bar.clientWidth && bar.clientWidth < 430 ? 'none' : ''; sh.style.display = bar.clientWidth && bar.clientWidth < 330 ? 'none' : 'flex'; sk.setAttribute('aria-valuetext', fmt(v.currentTime) + ' of ' + fmt(v.duration)); }
+      var dur = v.duration && isFinite(v.duration) ? v.duration : 0, atEnd = !!(dur && v._ktEnded && v.currentTime >= dur - 0.4), cur = atEnd ? dur : v.currentTime;
+      if (!sk._drag) sk.setVal(dur ? (atEnd ? 1000 : Math.round(1000 * v.currentTime / dur)) : 0);
+      tm.textContent = fmt(cur) + (dur ? ' / ' + fmt(dur) : '');   // Shane, 2026-12-08: a little clock with the length, on phones too
+      var narrow = bar.clientWidth && bar.clientWidth < 420; [pp, mu, sh].forEach(function (x) { x.style.width = narrow ? '38px' : '44px'; }); if (cp) { bk.style.display = fw.style.display = narrow ? 'none' : 'flex'; }   // on a phone-width bar the clock needs the room (double-tap the picture: back or forward 10 s) sh.style.display = bar.clientWidth && bar.clientWidth < 300 ? 'none' : 'flex';
+      sk.setAttribute('aria-valuetext', fmt(cur) + ' of ' + fmt(dur)); }
     ['play', 'pause', 'timeupdate', 'volumechange', 'loadedmetadata', 'ended', 'seeked'].forEach(function (n) { v.addEventListener(n, paint); }); paint();
     function toggle() { if (Date.now() < guardUntil) return; if (v.paused) { userPaused = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { userPaused = true; pausedByScroll = false; v.pause(); } }
-    function skipBy(d) { if (Date.now() < guardUntil) return; var t = (v.currentTime || 0) + d; var end = v.duration || 0; if (t < 0) t = 0; if (end && t > end - 0.05) t = end - 0.05; try { v.currentTime = t; } catch (e) {} }
+    function skipBy(d) { if (Date.now() < guardUntil) return; v._ktEnded = false; var t = (v.currentTime || 0) + d; var end = v.duration || 0; if (t < 0) t = 0; if (end && t > end - 0.05) t = end - 0.05; try { v.currentTime = t; } catch (e) {} }
     var fl = document.createElement('div'); fl.setAttribute('aria-hidden', 'true'); fl.style.cssText = 'position:absolute;top:42%;z-index:3;padding:10px 16px;border-radius:14px;background:rgba(15,23,30,.88);border:1px solid #00a8e1;color:#fff;font:800 18px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;pointer-events:none;opacity:0;transition:opacity .25s'; w.appendChild(fl);
     var flT = 0; function flash(txt, left) { fl.textContent = txt; fl.style.left = left ? '10%' : ''; fl.style.right = left ? '' : '10%'; fl.style.opacity = '1'; clearTimeout(flT); flT = setTimeout(function () { fl.style.opacity = '0'; }, 550); }
     bk.addEventListener('click', function () { skipBy(-STEP); flash('\u2212' + STEP + ' s', true); if (!cp) showCtl(); }); fw.addEventListener('click', function () { skipBy(STEP); flash('+' + STEP + ' s', false); if (!cp) showCtl(); });
@@ -142,16 +156,20 @@
     v.addEventListener('click', pictureTap);
     ctl.addEventListener('click', function (e) { if (e.target === ctl) pictureTap(e); });
     mu.addEventListener('click', function () { if (Date.now() < guardUntil) return; autoMuted = false; v.muted = !v.muted; if (!v.muted) v.volume = 1; });
-    sk.addEventListener('input', function () { sk._drag = true; if (v.duration) { try { v.currentTime = v.duration * sk.value / 1000; } catch (e) {} } });
-    sk.addEventListener('change', function () { sk._drag = false; });
-    sk.addEventListener('pointerup', function () { sk._drag = false; });
+    function skSeek(e) { var r = sk.getBoundingClientRect(), pf = Math.max(0, Math.min(1, (e.clientX - r.left - 9) / Math.max(1, r.width - 18))); sk.setVal(pf * 1000); v._ktEnded = false; if (v.duration && isFinite(v.duration)) { try { v.currentTime = Math.min(v.duration - 0.05, v.duration * pf); } catch (x) {} } }
+    sk.addEventListener('pointerdown', function (e) { e.stopPropagation(); sk._drag = true; try { sk.setPointerCapture(e.pointerId); } catch (x) {} skSeek(e); });
+    sk.addEventListener('pointermove', function (e) { if (sk._drag) { e.preventDefault(); skSeek(e); } });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { sk.addEventListener(n, function () { sk._drag = false; paint(); }); });
+    sk.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 5 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -5 : 0;
+      if (d) { e.preventDefault(); e.stopPropagation(); v._ktEnded = false; skipBy(d); } else if (e.key === 'Home') { e.preventDefault(); e.stopPropagation(); try { v.currentTime = 0; } catch (x) {} } else if (e.key === 'End') { e.preventDefault(); e.stopPropagation(); skipBy(1e6); } });
     function unmute(keep) { if (!keep) guardUntil = Date.now() + 600; var early = !keep && autoMuted && v.currentTime > 0 && v.currentTime < 25; v.muted = false; v.volume = 1; if (!v.muted) { b.hidden = true; autoMuted = false; } if (early && !v.muted) { try { v.currentTime = 0; } catch (e) {} }  // the first tap starts it over, so the sound is there from the beginning
       if (v.paused && !userPaused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
     b.addEventListener('click', function () { userPaused = false; unmute(); });
     v.addEventListener('play', function () { b.hidden = !v.muted; showOv(false); });
     if (cp) { v.addEventListener('pause', function () { if (!(cpAutoOn && pausedByScroll)) showOv(true); }); v.addEventListener('ended', function () { showOv(true); }); }
     v.addEventListener('pause', function () { b.hidden = true; });
-    v.addEventListener('ended', function () { b.hidden = true; });
+    v.addEventListener('ended', function () { b.hidden = true; v._ktEnded = true; paint(); });
+    v.addEventListener('playing', function () { v._ktEnded = false; });
     // Shane, 2026-12-04: never a black screen. When a video ends, step back a hair so its last picture stays on screen (paused) instead of a black frame.
     v.addEventListener('ended', function () { userPaused = true; try { if (v.duration && isFinite(v.duration)) v.currentTime = Math.max(0, v.duration - 0.12); } catch (e) {} });   // userPaused: so the stall watchdog does not restart it (that looped 4 times at the end)
     v.addEventListener('volumechange', function () { if (!v.muted) b.hidden = true; });

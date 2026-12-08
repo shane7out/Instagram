@@ -178,7 +178,7 @@ def hosted_hero(slug, label, title, tag):
     if slug in HOSTED_VOICE_IN_VIDEO: voice_ui = '<p class="micro" style="margin:10px 0 0;text-align:center">Narrated by an AI-generated voice. Turn the sound up to hear it.</p>'
     share_btn = ('<button type="button" class="btn btn-primary" data-share-btn style="width:100%%;margin-top:12px;gap:10px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 4.5l7.5 7.2-7.5 7.3v-4.2c-5.2 0-8.6 1.4-11 5.2.7-6.2 4.1-10.8 11-11.5z"/></svg>Share with a friend</button>') if share_attrs else ''
     endcard_attr = (" data-end-card='%s'" % _json.dumps(HOSTED_ENDCARD[slug], separators=(',', ':')).replace("'", '&#39;').replace('%', '%%')) if slug in HOSTED_ENDCARD else ''
-    video = ('<div class="vh-video"><video controls playsinline data-click-to-play data-autoplay data-wait-tap' + endcard_attr + ' preload="none" poster="%s" aria-label="%s"' + share_attrs + nar_attr + ' '
+    video = ('<div class="vh-video"><video controls playsinline data-click-to-play data-autoplay' + endcard_attr + ' preload="none" poster="%s" aria-label="%s"' + share_attrs + nar_attr + ' '
              'style="display:block;width:100%%;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1)">'
              '<source src="%s" type="video/mp4">Your browser cannot play this video.</video><script src="../../video-autoplay.js" defer></script>' + share_btn + voice_ui + '</div>') % (v[1], esc(v[2]), v[0])
     side = '<div class="vh-side"><p class="lead" style="margin:0 0 12px">%s</p><p style="margin:0 0 12px">%s</p>' % (esc(tag), esc(v[3]))
