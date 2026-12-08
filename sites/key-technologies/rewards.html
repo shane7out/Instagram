@@ -33,20 +33,7 @@
     gtag("config", KEY_GA_MEASUREMENT_ID);
   }
 </script>
-<script>
-  // Lightweight page-view counter - same as every other page on this site.
-  (function () {
-    try {
-      var page = location.pathname.split("/").pop() || "index.html";
-      var url = "https://lvr-data-a60c1-default-rtdb.firebaseio.com/key_pageviews/hits/" + encodeURIComponent(page.replace(/\./g, "_")) + ".json";
-      fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ t: Date.now(), ref: (document.referrer || "").split(/[?#]/)[0].slice(0, 200), w: window.innerWidth })
-      }).catch(function () {});
-    } catch (e) {}
-  })();
-</script>
+<script src="key-platform/pv.js" defer></script>
 <style>
   :root{
     --bg:#0f171e; --bg-2:#121a22; --card:#232f3e; --line:#37475a;

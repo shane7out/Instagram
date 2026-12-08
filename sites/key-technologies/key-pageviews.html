@@ -536,6 +536,21 @@
   .xmap .rip.zl{stroke-width:2;}
   .xmap .zt{fill:#fff;stroke:#07111a;stroke-width:3px;paint-order:stroke;font-weight:700;font-family:Lato,-apple-system,Arial,sans-serif;vector-effect:non-scaling-stroke;}
   .zgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+  .xmap .ring{fill:rgba(0,168,225,.14);stroke:#4cc3f1;stroke-width:2;stroke-dasharray:7 6;vector-effect:non-scaling-stroke;pointer-events:none;}
+  .lp-p[data-vk],.vrow[data-vk],.zb[data-vk]{cursor:pointer;}
+  .lp-p[data-vk]:active,.vrow[data-vk]:active{background:rgba(0,168,225,.08);}
+  .tapnote{display:block;color:#7cc4ff;font-size:13px;font-weight:700;margin-top:3px;}
+  #visCard .vc-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 40px 8px 0;}
+  #visCard .vc-h b{font-size:19px;line-height:1.25;}
+  #visCard .vc-z{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;}
+  #visCard .vc-z button{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid #4cc3f1;background:#0f2a3d;color:#fff;font:700 14px/1 inherit;cursor:pointer;}
+  #visCard .vc-z button.on{background:#00a8e1;color:#04121f;border-color:#00a8e1;}
+  #visCard .vc-z button.pm{width:46px;font-size:22px;font-weight:800;padding:0;}
+  #visCard h3{margin:16px 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7cc4ff;}
+  #visCard .vc-tr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 10px;font-size:14px;line-height:1.35;padding:6px 0;border-top:1px solid rgba(255,255,255,.07);}
+  #visCard .vc-tr span{color:#9bb4c4;font-variant-numeric:tabular-nums;}
+  #visCard .vc-tr em{display:block;font-style:normal;color:#9bb4c4;font-size:13px;}
+  #visCard .vc-src{font-size:13px;color:#9bb4c4;margin:2px 0 6px;}
   .zb{border:1.5px solid rgba(76,195,241,.3);border-radius:12px;overflow:hidden;background:#0b1620;}
   .zb .xmap svg{border-radius:0;}
   .zi{padding:12px 14px 14px;}
@@ -1121,7 +1136,7 @@ function openLive() {
     var firstT = v.t; RAW.views.forEach(function (w) { var wk = w.pid || w.s || w.v || w.id; if (wk === k && w.t >= now - 7200000 && w.t < firstT) firstT = w.t; });
     var span = spanText(now - firstT);
     var arrive = srcName(v), bits = [country(v.tz) + (v.tz && TZXY[v.tz] ? "" : ""), v.dev || "", v.lang ? "language " + v.lang : "", v.app ? "opened in the " + v.app + " app" : ""].filter(Boolean);
-    list += "<div class='lp-p'><i class='lp-dot" + (xy ? "" : " no") + "'></i><div><b>" + (kn ? "<span class='nm' style='display:inline'>" + esc(kn.name || "Someone") + (kn.business ? " · " + esc(kn.business) : "") + "</span> · " : "") + esc(pageName(v.page)) + "</b><span>" + esc(ago(v.t)) + (o.n > 1 ? " · " + o.n + " pages in the last 5 minutes" : "") + "</span><span class='lp-t'>On the site for " + esc(span) + "</span><span>Came from: " + esc(arrive || "direct") + "</span><span>" + esc(bits.join(" · ")) + (v.tz ? " · time zone " + esc(v.tz) : "") + (xy ? "" : " · no location sent yet") + "</span></div></div>";
+    list += "<div class='lp-p' data-vk='" + esc(k) + "'><i class='lp-dot" + (xy ? "" : " no") + "'></i><div><b>" + (kn ? "<span class='nm' style='display:inline'>" + esc(kn.name || "Someone") + (kn.business ? " · " + esc(kn.business) : "") + "</span> · " : "") + esc(pageName(v.page)) + "</b><span>" + esc(ago(v.t)) + (o.n > 1 ? " · " + o.n + " pages in the last 5 minutes" : "") + "</span><span class='lp-t'>On the site for " + esc(span) + "</span><span>Came from: " + esc(arrive || "direct") + "</span><span>" + esc(bits.join(" · ")) + (v.tz ? " · time zone " + esc(v.tz) : "") + (xy ? "" : " · no location sent for this visit") + "</span><span class='tapnote'>Tap for the map and details &rsaquo;</span></div></div>";
   });
   var pop = $("livePop");
   if (!pop) { pop = document.createElement("div"); pop.id = "livePop"; pop.className = "lp"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "On the site now"); document.body.appendChild(pop);
@@ -1132,6 +1147,65 @@ function openLive() {
   pop.classList.add("on");
 }
 document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#kpiLive")) openLive(); });
+
+// ---------- one visitor, close up (Shane 2026-12-08: "I want to see where people are coming from: the dot, then zoom in, and more detail") ----------
+// Tap a person in "On the site now" or in the recent visitors: a card with a map you can zoom from the region down to the block, a dashed ring for how exact the place is,
+// where it came from (their internet connection, their form address, or only the time zone), the network, and every page and button of their visit in order.
+var VZ = [{ w: 40, n: "Region" }, { w: 6, n: "State" }, { w: 0.8, n: "City" }, { w: 0.16, n: "Area" }, { w: 0.04, n: "Streets" }, { w: 0.01, n: "Block" }], VC = null;
+function visitorViews(k) { return RAW.views.filter(function (w) { return (w.pid || w.s || w.v || w.id) === k; }).sort(function (a, b) { return a.t - b.t; }); }
+function vcPoint(vs) {
+  var v = vs[vs.length - 1], kn = v.pid && KNOWN[v.pid], ex = kn && kn.addr ? geocode(kn.addr) : undefined, p = null;
+  vs.slice().reverse().some(function (w) { if (typeof w.lat === "number" && typeof w.lon === "number") { p = { lat: w.lat, lon: w.lon, src: "ip", w: w }; return true; } return false; });
+  if (ex) return { lat: ex[0], lon: ex[1], src: "addr", w: v };
+  if (p) return p;
+  var tz = vs.map(function (w) { return w.tz; }).filter(Boolean).pop();
+  if (tz && TZXY[tz]) return { lat: TZXY[tz][0], lon: TZXY[tz][1], src: "tz", w: v, tz: tz };
+  return null;
+}
+function vcMap() {
+  if (!VC) return; var pt = VC.pt, box = $("vcMap"), z = VZ[VC.z];
+  if (!pt) { box.innerHTML = "<div class='xmap'><div class='empty' style='padding:34px 10px'>No place could be worked out for this visit (no place was sent and the device sent no time zone).</div></div>"; $("vcNote").textContent = ""; return; }
+  var ring = pt.src === "ip" ? 0.03 : pt.src === "tz" ? 3 : 0.004;
+  box.innerHTML = zoomSvg(pt.lat, pt.lon, z.w, [{ label: VC.label, lat: pt.lat, lon: pt.lon, n: 1, live: VC.live, ring: ring }], "one");
+  $("vcNote").textContent = z.n + " view, about " + miles(z.w, pt.lat).toLocaleString() + " mile" + (miles(z.w, pt.lat) === 1 ? "" : "s") + " across. The dashed ring is how far off the place could be." + (z.w < 0.1 && pt.src !== "addr" ? " Close in, this is still an area, not a house: it comes from their internet connection." : "");
+  [].forEach.call(document.querySelectorAll("#visCard [data-vz]"), function (b) { var i = b.getAttribute("data-vz"); if (/^\d$/.test(i)) b.classList.toggle("on", +i === VC.z); });
+}
+function evLabel(e) { var n = String(e.n || ""); if (e.k === "l") return "Sent a form: " + n.replace(/^lead:/, ""); if (e.k === "n") return "Hit a page that was not found: " + n; if (/^video:/.test(n)) return "Video: " + n.replace(/^video:/, "").replace(/:/g, " · "); return n.replace(/^click:/, "Pressed: ").replace(/:/g, " · "); }
+function openVisitor(k) {
+  var vs = visitorViews(k); if (!vs.length) return;
+  var v = vs[vs.length - 1], now = Date.now(), kn = v.pid && KNOWN[v.pid], live = v.t >= now - 300000, pt = vcPoint(vs);
+  var vids = {}; vs.forEach(function (w) { if (w.v) vids[w.v] = 1; });
+  var evs = RAW.events.filter(function (e) { return e.v && vids[e.v] && e.k !== "g"; });
+  var geo = null; RAW.events.forEach(function (e) { if (e.k === "g" && e.v && vids[e.v] && (e.ip || e.isp) && (!geo || e.t > geo.t)) geo = e; });
+  var det = Object.assign({}, geo || {}, v); if (geo) { ["ip", "isp", "city", "reg", "cc", "os", "osv", "br", "scr", "mdl", "dpr", "net"].forEach(function (f) { if (det[f] == null && geo[f] != null) det[f] = geo[f]; }); }
+  var sessions = {}; vs.forEach(function (w) { sessions[w.s || w.v || w.id] = 1; }); var nS = Object.keys(sessions).length;
+  var row = function (a, b) { return b ? "<div class='zr'><span>" + a + "</span><b>" + b + "</b></div>" : ""; };
+  var srcTxt = !pt ? "" : pt.src === "ip" ? "From their internet connection (accurate to about a mile; a phone on mobile data can show the carrier's city, a VPN shows the VPN's)." : pt.src === "addr" ? "From the address they typed into one of our forms." : "Only the time zone of their device (" + esc(pt.tz) + "), a wide area. " + (vs.some(function (w) { return w.t > 1796601600000 / 1; }) ? "No exact place was sent for this visit: it was on a page that did not run the place lookup yet (fixed 2026-12-08), or the visitor's browser blocked it." : "");
+  VC = { z: pt ? (pt.src === "addr" ? 5 : pt.src === "tz" ? 0 : 3) : 0, pt: pt, live: live, label: placeOf(det) || "Visitor" };
+  var trail = vs.slice(-25).map(function (w) { return { t: w.t, h: "<b>" + esc(pageName(w.page)) + "</b>" + (w.dur != null ? "<em>" + esc(dur(w.dur)) + " on the page" + (w.sc != null ? " · scrolled " + w.sc + "%" : "") + "</em>" : "") }; })
+    .concat(evs.slice(-25).map(function (e) { return { t: e.t, h: "<b style='color:#7dffcf'>" + esc(evLabel(e)) + "</b>" }; })).sort(function (a, b) { return a.t - b.t; });
+  var tr = trail.map(function (x) { var d = new Date(x.t); return "<div class='vc-tr'><span>" + (d.toLocaleDateString([], { month: "short", day: "numeric" }) + "<br>" + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" })) + "</span><div>" + x.h + "</div></div>"; }).join("");
+  var zb = VZ.map(function (z, i) { return "<button type='button' data-vz='" + i + "'>" + z.n + "</button>"; }).join("");
+  var net = [det.isp, det.net].filter(Boolean).join(" · ");
+  var pop = $("visCard");
+  if (!pop) { pop = document.createElement("div"); pop.id = "visCard"; pop.className = "lp"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "One visitor"); document.body.appendChild(pop);
+    pop.addEventListener("click", function (e) {
+      if (e.target === pop || e.target.closest(".lp-x")) { pop.classList.remove("on"); return; }
+      var b = e.target.closest("[data-vz]"); if (!b || !VC) return; var a = b.getAttribute("data-vz");
+      VC.z = a === "+" ? Math.min(VZ.length - 1, VC.z + 1) : a === "-" ? Math.max(0, VC.z - 1) : +a; vcMap();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") pop.classList.remove("on"); }); }
+  pop.innerHTML = "<div class='lp-box'><button type='button' class='lp-x' aria-label='Close'>&times;</button><div class='vc-h'><b>" + (kn ? esc(kn.name || "Someone") + (kn.ig ? " @" + esc(kn.ig) : "") + " · " : "") + esc(placeOf(det) || "Place not known") + "</b><span class='" + (live ? "zl-on" : "zl-off") + "'>" + (live ? "LIVE NOW" : esc(ago(v.t))) + "</span></div>" +
+    "<div id='vcMap'></div><div class='vc-z'><button type='button' class='pm' data-vz='-' aria-label='Zoom out'>&minus;</button><button type='button' class='pm' data-vz='+' aria-label='Zoom in'>+</button>" + zb + "</div><p class='note' id='vcNote' style='margin:4px 0 0'></p>" + (srcTxt ? "<p class='vc-src'>" + srcTxt + "</p>" : "") +
+    "<h3>Where from</h3>" + row("Place", esc(placeOf(det))) + row("City / region", esc([det.city, det.reg].filter(Boolean).join(", "))) + row("Country", det.cc ? esc(flag(det.cc) + " " + cname(det.cc)) : esc(country(det.tz))) + row("Network", esc(net)) + row("IP address", det.ip ? "<span class='ip'>" + esc(det.ip) + "</span>" : "") + row("Time zone", esc(det.tz || "")) + row("Address", kn && kn.addr ? esc(kn.addr) : "") +
+    "<h3>Who</h3>" + row("Visitor", esc(nS <= 1 ? "New visitor, first time" : "Returning: " + nS + " visits, first seen " + new Date(vs[0].t).toLocaleDateString([], { month: "short", day: "numeric" }))) + row("Device", esc(deviceText(det))) + row("Language", esc(det.lang || "")) + row("Came from", esc(srcName(v) || "direct")) + (det.app ? row("Opened in", esc(det.app) + " app") : "") +
+    "<h3>What they did</h3>" + (tr || "<div class='empty'>Nothing recorded.</div>") + (v.pid ? "<div class='zr'><span></span><button type='button' class='zout' data-me='" + esc(v.pid) + "'>This is me: hide my visits</button></div>" : "") + "</div>";
+  pop.classList.add("on"); vcMap();
+}
+document.addEventListener("click", function (e) {
+  var t = e.target; if (!t.closest || t.closest("button, a, [data-me]")) return;
+  var r = t.closest("[data-vk]"); if (r) openVisitor(r.getAttribute("data-vk"));
+});
 
 // ---------- tabs (phone): each tab is one screen; on a computer everything shows at once ----------
 var TABS = ["map", "overview", "pages", "sources", "where", "actions", "recent"];
@@ -1359,6 +1433,7 @@ function mercSvg(cLat, cLon, degW, pts, label) {
   pts.slice().sort(function (a, b) { return a.n - b.n; }).forEach(function (p) {
     var q = mproj(p.lat, p.lon, W), x = q[0], y = q[1]; if (x < x0 || x > x0 + w || y < y0 || y > y0 + h) return;
     var r = w * (label === "one" ? 0.022 : 0.014 + 0.016 * Math.sqrt(p.n / max));
+    if (p.ring) dots += "<circle class='ring' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + (p.ring / degW * w).toFixed(2) + "'/>";
     dots += (p.live ? "<circle class='rip zl' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + (r * 3).toFixed(2) + "'/>" : "") + "<circle class='core zc" + (p.live ? "" : " old") + "' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + r.toFixed(2) + "'><title>" + esc(p.label + ": " + p.n + " view" + (p.n === 1 ? "" : "s")) + "</title></circle>" + (label === "one" ? "" : "<circle class='zdot' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + (r * 2.2).toFixed(2) + "' data-lat='" + p.lat + "' data-lon='" + p.lon + "'/>");
     if (label !== "one") txt += "<text class='zt' font-size='" + fs.toFixed(2) + "' x='" + (x + r * 1.5).toFixed(2) + "' y='" + (y + fs * 0.35).toFixed(2) + "'>" + esc(p.label) + "</text>";
   });
@@ -1377,6 +1452,7 @@ function zoomSvg(cLat, cLon, degW, pts, label) {
   pts.slice().sort(function (a, b) { return a.n - b.n; }).forEach(function (p) {
     var x = mapX(p.lon), y = mapY(p.lat); if (x < z.x0 || x > z.x0 + z.w || y < z.y0 || y > z.y0 + z.h) return;
     var r = z.w * (label === "one" ? 0.02 : 0.014 + 0.016 * Math.sqrt(p.n / max));
+    if (p.ring) dots += "<circle class='ring' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + (p.ring * 2000 / 360).toFixed(2) + "'/>";
     dots += (p.live ? "<circle class='rip zl' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + (r * 3).toFixed(2) + "'/>" : "") + "<circle class='core zc" + (p.live ? "" : " old") + "' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + r.toFixed(2) + "'><title>" + esc(p.label + ": " + p.n + " view" + (p.n === 1 ? "" : "s")) + "</title></circle>" + (label === "one" ? "" : "<circle class='zdot' cx='" + x.toFixed(2) + "' cy='" + y.toFixed(2) + "' r='" + (r * 2.2).toFixed(2) + "' data-lat='" + p.lat + "' data-lon='" + p.lon + "'/>");
     if (label !== "one") txt += "<text class='zt' font-size='" + fs.toFixed(2) + "' x='" + (x + r * 1.5).toFixed(2) + "' y='" + (y + fs * 0.35).toFixed(2) + "'>" + esc(p.label) + "</text>";
   });
@@ -1510,11 +1586,11 @@ function renderZoom(views) {
     var row = function (a, b) { return b ? "<div class='zr'><span>" + a + "</span><b>" + b + "</b></div>" : ""; };
     var visits = nSess <= 1 ? "New visitor, first time" : "Returning: " + nSess + " visits, first seen " + new Date(first).toLocaleDateString([], { month: "short", day: "numeric" });
     var net = [v.isp, v.net].filter(Boolean).join(" · ");
-    html += "<div class='zb'>" + map + "<div class='zi'><div class='zh'><b>" + (kn ? esc(kn.name || "Someone") + (kn.ig ? " @" + esc(kn.ig) : "") : "Visitor " + (i + 1)) + "</b><span class='" + (isLive ? "zl-on" : "zl-off") + "'>" + (isLive ? "LIVE NOW" : esc(ago(v.t))) + "</span></div>" +
+    html += "<div class='zb' data-vk='" + esc(k) + "'>" + map + "<div class='zi'><div class='zh'><b>" + (kn ? esc(kn.name || "Someone") + (kn.ig ? " @" + esc(kn.ig) : "") : "Visitor " + (i + 1)) + "</b><span class='" + (isLive ? "zl-on" : "zl-off") + "'>" + (isLive ? "LIVE NOW" : esc(ago(v.t))) + "</span></div>" +
       row("Place", esc(placeOf(v))) + row("On the site", esc(isLive ? spanText(now - startT) + " (since " + new Date(startT).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ")" : (v.dur != null ? dur(v.dur) + " on the last page" : ""))) +
       row("Now on", esc(pageName(v.page))) + row("Pages this visit", sv.length > 1 ? String(sv.length) : "") + row("Visitor", esc(visits)) + row("Device", esc(deviceText(v))) +
       (kn && kn.addr ? row("Address", esc(kn.addr) + (exa ? "" : " (looking it up on the map)")) : "") + row("Network", esc(net)) + row("IP address", v.ip ? "<span class='ip'>" + esc(v.ip) + "</span>" : "") + row("Came from", esc(srcName(v) || "direct")) +
-      row("Scrolled", v.sc != null ? v.sc + "%" : "") + row("Language", esc([v.lang, v.tz].filter(Boolean).join(" · "))) + (v.app ? row("Opened in", esc(v.app) + " app") : "") + (v.pid ? "<div class='zr'><span></span><button type='button' class='zout' data-me='" + esc(v.pid) + "'>This is me: hide my visits</button></div>" : "") + "</div></div>";
+      row("Scrolled", v.sc != null ? v.sc + "%" : "") + "<div class='zr'><span></span><span class='tapnote' style='margin:0'>Tap here to zoom in on the city &rsaquo;</span></div>" + row("Language", esc([v.lang, v.tz].filter(Boolean).join(" · "))) + (v.app ? row("Opened in", esc(v.app) + " app") : "") + (v.pid ? "<div class='zr'><span></span><button type='button' class='zout' data-me='" + esc(v.pid) + "'>This is me: hide my visits</button></div>" : "") + "</div></div>";
   });
   var hid = Object.keys(ME).length;
   live4.innerHTML = (html || "<div class='empty'>Nobody yet.</div>") + (hid ? "<p class='note' style='grid-column:1/-1'>" + hid + " of your own device" + (hid === 1 ? " is" : "s are") + " hidden from this report. <button type='button' class='zout' data-meclear='1'>Show them again</button></p>" : "");
@@ -1572,7 +1648,7 @@ function renderMap(views, events, days) {
   // ----- recent visitors with place, address and network
   $("recentGeo").innerHTML = views.length ? views.slice().sort(function (a, b) { return b.t - a.t; }).slice(0, 30).map(function (v) {
     var kn = v.pid && KNOWN[v.pid], bits = [pageName(v.page), srcName(v), v.dev || ""]; if (v.dur != null) bits.push(dur(v.dur)); if (v.sc != null) bits.push(v.sc + "% scrolled");
-    return "<div class='vrow'><div class='v1'><b>" + esc(placeOf(v)) + (kn ? " <span class='chip ok'>" + esc(kn.name) + "</span>" : "") + (kn && kn.ig ? "<span class='chip ig'>@" + esc(kn.ig) + "</span>" : "") + (v.app ? "<span class='chip app'>from " + esc(v.app) + "</span>" : "") + "</b><span>" + esc(ago(v.t)) + "</span></div>" +
+    return "<div class='vrow' data-vk='" + esc(v.pid || v.s || v.v || v.id) + "'><div class='v1'><b>" + esc(placeOf(v)) + (kn ? " <span class='chip ok'>" + esc(kn.name) + "</span>" : "") + (kn && kn.ig ? "<span class='chip ig'>@" + esc(kn.ig) + "</span>" : "") + (v.app ? "<span class='chip app'>from " + esc(v.app) + "</span>" : "") + "</b><span>" + esc(ago(v.t)) + "</span></div>" +
       "<div class='v2'>" + (v.ip ? "<span class='ip'>" + esc(v.ip) + "</span> · " : "") + (v.isp ? esc(v.isp) + " · " : "") + esc(bits.filter(Boolean).join(" · ")) + "</div></div>";
   }).join("") : "<div class='empty'>No visits in this range yet.</div>";
   // ----- how long they stay: distribution
