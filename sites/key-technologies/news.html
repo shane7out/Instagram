@@ -148,7 +148,11 @@
     if(want&&ids.indexOf(want)>-1){location.replace(pg(want));return}
     if(want){var p=dbItems.filter(function(x){return x.id===want})[0];return (p?Promise.resolve(p):load(want)).then(function(it){box.textContent='';if(it&&(p||ids.indexOf(want)>-1)){window.KTContent.render(it,box);var back=document.createElement('p');var a=document.createElement('a');a.href='news.html';a.textContent='All news';back.appendChild(a);box.appendChild(back);document.title=it.title+' | KeyTechnologies.si'}else{box.textContent='That item is not here.'}})}
     var pos=0,lead=false;box.textContent='';
-    var more=document.createElement('p');more.style.textAlign='center';var btn=document.createElement('button');btn.type='button';btn.className='btn btn-ghost';btn.textContent='Show older news';more.appendChild(btn);
+    var autoLoad='IntersectionObserver' in window;
+    var more=document.createElement('p');more.style.cssText='text-align:center;margin:18px 0 6px';var btn=document.createElement('button');btn.type='button';
+    if(autoLoad){btn.className='text-link';btn.style.cssText='background:none;border:0;padding:8px;color:var(--ink-dim,#9fb4c4);font:600 14px Lato,Arial,sans-serif;cursor:pointer';btn.textContent='Loading more stories…'}
+    else{btn.className='btn btn-ghost';btn.textContent='Show older news'}
+    more.appendChild(btn);
     function next(){var batch=ids.slice(pos,pos+PAGE);pos+=PAGE;btn.disabled=true;
       return Promise.all(batch.map(load)).then(function(items){
         items=items.filter(Boolean);if(pos<=PAGE)items=items.concat(dbItems);
@@ -162,8 +166,10 @@
         else{var nav=document.createElement('p');nav.style.cssText='text-align:center;margin:26px 0 6px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap';if(pageNo>1){var na=document.createElement('a');na.href='news.html'+(pageNo>2?'?page='+(pageNo-1):'');na.textContent='\u2190 Newer news';nav.appendChild(na)}if(total>pageNo*BIG){var oa=document.createElement('a');oa.href='news.html?page='+(pageNo+1);oa.textContent='Older news, page '+(pageNo+1)+' \u2192';nav.appendChild(oa)}if(nav.childNodes.length)box.appendChild(nav)}
       })}
     btn.addEventListener('click',next);next();
-    /* older stories load by themselves while you scroll (the button stays as a fallback) */
-    if('IntersectionObserver' in window){new IntersectionObserver(function(en){if(en[0].isIntersecting&&!btn.disabled&&more.parentNode)next()},{rootMargin:'600px'}).observe(btn)}
+    /* Shane 2026-12-09: "I just want to scroll and see what's next" - older stories load by themselves well before you
+       reach the bottom (600px ahead), so this reads as one continuous scroll, not a button to find and tap. Up to 50
+       stories load this way on one page before "Older news, page 2" appears - weeks of stories at the current pace. */
+    if(autoLoad){new IntersectionObserver(function(en){if(en[0].isIntersecting&&!btn.disabled&&more.parentNode)next()},{rootMargin:'600px'}).observe(btn)}
   });
 })();
 </script><script src="key-platform/pv.js" defer></script><script src="key-platform/kp-sound.js?v=20261205aa" defer></script><script src="key-platform/menu-hint.js?v=20261205aa" defer></script><script src="key-platform/pull-refresh.js?v=20261205aa" defer></script><script src="key-platform/owner-door.js?v=20261205aa" defer></script>
