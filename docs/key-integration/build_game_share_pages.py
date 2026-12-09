@@ -25,6 +25,7 @@ GAMES = [
     ("key-echo", "echo", "Key Echo", "Watch the keys light up, then tap them in the same order. Every round adds one more. A game of memory, no chance and no money."),
     ("key-stack", "stack", "Key Stack", "A block slides left and right. Tap to drop it on the tower. Anything that hangs over is cut off, so the next block gets smaller. A game of timing, no chance and no money."),
     ("number-rush", "rush", "Number Rush", "Tap the numbers 1 to 25 in order as fast as you can. A wrong tap adds one second. A game of speed and focus, no chance and no money."),
+    ("order-up", "order", "Order Up", "Serve each ticket: tap the food in the order shown. Every ticket is longer than the last. A wrong tap costs a life. A game of speed and focus, no chance and no money."),
 ]
 
 TPL = """<!doctype html>

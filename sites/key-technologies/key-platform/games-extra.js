@@ -21,7 +21,8 @@
     code: { slug: 'code-cracker', name: 'Code Cracker', note: 'Crack the secret 4-number code in 8 tries. A game of logic, no chance and no money.' },
     echo: { slug: 'key-echo', name: 'Key Echo', note: 'Watch the keys light up, then tap them in the same order. A game of memory, no chance and no money.' },
     stack: { slug: 'key-stack', name: 'Key Stack', note: 'A block slides left and right. Tap to drop it on the tower. A game of timing, no chance and no money.' },
-    rush: { slug: 'number-rush', name: 'Number Rush', note: 'Tap the numbers 1 to 25 in order as fast as you can. A game of speed and focus, no chance and no money.' }
+    rush: { slug: 'number-rush', name: 'Number Rush', note: 'Tap the numbers 1 to 25 in order as fast as you can. A game of speed and focus, no chance and no money.' },
+    order: { slug: 'order-up', name: 'Order Up', note: 'Serve each ticket: tap the food in the order shown. Every ticket is longer than the last. A game of speed and focus, no chance and no money.' }
   };
   var tabs = document.querySelectorAll('.gm-tab'), panels = document.querySelectorAll('.gm-panel'), shareBtn = $('gmShare');
   function setShare(id) {
@@ -255,5 +256,66 @@
     }
     nrGo.addEventListener('click', function () { nrDeal(); need = 1; pen = 0; nrNext.textContent = '1'; if (nrTime) nrTime.textContent = '0.0'; nrMsg.textContent = ''; nrRun = true; nrGo.disabled = true; nrGo.textContent = 'Go!'; nrGrid.classList.remove('wait'); nrT0 = performance.now(); clearTimeout(nrTick); nrUpdateTime(); });
     nrDeal(); nrBtn.forEach(function (b) { b.disabled = true; }); nrGrid.classList.add('wait'); nrMsg.textContent = 'Press Play, then find 1 to 25.';
+  }
+
+  /* ---------- ORDER UP: serve each ticket by tapping the food in the order shown; 3 misses and the shift is over (Shane 2026-12-09: "a game around restaurants") ---------- */
+  var ouGrid = $('ouGrid');
+  if (ouGrid) {
+    var FOOD = [
+      { n: 'Burger', svg: '<rect x="4" y="7" width="16" height="3" rx="1.5"/><rect x="4" y="11.3" width="16" height="2.6" rx="1"/><rect x="4" y="15" width="16" height="3" rx="1.5"/>' },
+      { n: 'Pizza', svg: '<path d="M12 4 20 19H4Z"/><circle cx="10.5" cy="13.5" r="1"/><circle cx="14" cy="15.2" r="1"/><circle cx="12" cy="10.3" r="1"/>' },
+      { n: 'Taco', svg: '<path d="M3 13a9 9 0 0 1 18 0Z"/><path d="M5.5 13q6.5 4 13 0"/>' },
+      { n: 'Soda', svg: '<path d="M6.3 8h12l-1.4 11.3a1.2 1.2 0 0 1-1.2 1H8.9a1.2 1.2 0 0 1-1.2-1Z"/><path d="M6 8 5 5h14l-1 3"/>' },
+      { n: 'Fries', svg: '<path d="M4.5 20h15M6.5 20V9M10 20V6.5M14 20V6.5M17.5 20V9"/>' },
+      { n: 'Donut', svg: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>' },
+      { n: 'Coffee', svg: '<path d="M5 9h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z"/><path d="M17 11h1.5a2 2 0 0 1 0 4H17"/><path d="M8.3 4.8q1 1.6 0 2.6M12 4.8q1 1.6 0 2.6"/>' },
+      { n: 'Ice cream', svg: '<path d="M8 11 12 21 16 11Z"/><circle cx="12" cy="7.8" r="4.2"/>' }
+    ];
+    var ouTicket = $('ouTicket'), ouTime = $('ouTime'), ouBest = $('ouBest'), ouMsg = $('ouMsg'), ouGo = $('ouGo'), ouRow = $('ouTicketRow');
+    var ouBtn = [], seq = [], pos = 0, lives = 3, ticketNo = 0, served = 0, ouRun = false, ouT0 = 0, ouTick = 0;
+    ouBest.textContent = ls('kg_ou_best') || '-';
+    FOOD.forEach(function (f, i) {
+      var b = el('button', 'oub'); b.type = 'button'; b.setAttribute('aria-label', f.n);
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + f.svg + '</svg>';
+      b.addEventListener('click', function () { ouPress(i); });
+      ouGrid.appendChild(b); ouBtn.push(b);
+    });
+    function ouSlotIcon(i) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + FOOD[i].svg + '</svg>'; }
+    function ouNewTicket() {
+      ticketNo++; ouTicket.textContent = String(ticketNo); pos = 0;
+      var len = Math.min(10, 2 + ticketNo); seq = []; for (var i = 0; i < len; i++) seq.push(Math.floor(Math.random() * FOOD.length));
+      ouRow.innerHTML = seq.map(function (f, i) { return '<span class="outs' + (i === 0 ? ' now' : '') + '">' + ouSlotIcon(f) + '</span>'; }).join('');
+    }
+    function ouUpdateRow() {
+      var slots = ouRow.querySelectorAll('.outs');
+      slots.forEach(function (s, i) { s.classList.toggle('done', i < pos); s.classList.toggle('now', i === pos); });
+    }
+    function ouTimeNow() { return (performance.now() - ouT0) / 1000; }
+    function ouUpdateTime() { if (ouTime) ouTime.textContent = ouTimeNow().toFixed(1); if (ouRun) ouTick = setTimeout(ouUpdateTime, 100); }
+    function ouPress(i) {
+      if (!ouRun) return;
+      if (seq[pos] === i) {
+        pos++; ouUpdateRow();
+        if (pos === seq.length) { served++; ouMsg.textContent = 'Served! Ticket ' + ticketNo + ' done.'; ouNewTicket(); }
+      } else {
+        lives--; ouBtn[i].classList.add('bad'); setTimeout(function () { ouBtn[i].classList.remove('bad'); }, 220);
+        ouMsg.textContent = lives > 0 ? (lives === 1 ? 'Wrong item! Last one, careful.' : 'Wrong item, ' + lives + ' left.') : '';
+        if (lives <= 0) ouEnd();
+      }
+    }
+    function ouEnd() {
+      ouRun = false; clearTimeout(ouTick); ouGrid.classList.add('wait');
+      var earn = Math.min(8, served); addCredits(earn); lb('order', served);
+      var b = ls('kg_ou_best');
+      if (served > b) { ls('kg_ou_best', served); ouBest.textContent = served; ouMsg.textContent = 'New best: ' + served + ' ticket' + (served === 1 ? '' : 's') + ' served! +' + earn + ' play credits.'; }
+      else ouMsg.textContent = served + ' ticket' + (served === 1 ? '' : 's') + ' served. +' + earn + ' play credits.';
+      ouGo.disabled = false; ouGo.textContent = 'Play again';
+    }
+    ouGo.addEventListener('click', function () {
+      lives = 3; ticketNo = 0; served = 0; ouMsg.textContent = ''; if (ouTime) ouTime.textContent = '0.0';
+      ouRun = true; ouGo.disabled = true; ouGo.textContent = 'Serving…'; ouGrid.classList.remove('wait');
+      ouT0 = performance.now(); clearTimeout(ouTick); ouUpdateTime(); ouNewTicket();
+    });
+    ouGrid.classList.add('wait'); ouMsg.textContent = 'Press Play, then tap the food in order.';
   }
 })();
