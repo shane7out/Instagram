@@ -331,5 +331,23 @@
   "cat": "Websites & Security",
   "thumb": "demos/thumbs/free-website-audit.jpg",
   "href": "demos/free-website-audit.html"
+ },
+ {
+  "slug": "auto-video-editor",
+  "num": "38",
+  "title": "Auto Video Editor",
+  "tag": "Upload a video and our tools edit it automatically: trimmed, captioned and reframed for every platform, with a person reviewing before it goes out.",
+  "cat": "Marketing & Content",
+  "thumb": "",
+  "href": "demos/auto-video-editor.html"
+ },
+ {
+  "slug": "social-media-scheduler",
+  "num": "39",
+  "title": "Social Media Scheduler",
+  "tag": "Plan your content once and schedule it across every platform your business uses, automatically, with you approving every post before it goes out.",
+  "cat": "Marketing & Content",
+  "thumb": "",
+  "href": "demos/social-media-scheduler.html"
  }
 ]
