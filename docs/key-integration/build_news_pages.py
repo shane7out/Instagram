@@ -79,15 +79,23 @@ for k, d in enumerate(posts):
     rest = rest[:rest_js_a] + '<script src="key-platform/kt-content.js"></script>' + rest[rest_js_b:]
     open(f'{SITE}/{d["slug"]}', 'w', encoding='utf-8').write(page + mid + rest)
 # ---- Archive list inside news.html (Shane 2026-12-08: "don't make me click the plus, let me scroll" - only collapse it once there are a lot, like 50)
+# Shane 2026-12-09: with only a couple of stories, "More stories" above already shows everything, so the archive
+# was just repeating the same list again. The page already shows the lead plus up to PAGE=10 more stories before
+# anyone needs "Show older news" (news.html PAGE=10), so the archive only earns its place once there is something
+# it alone can reach: more stories than that first view already shows.
+PAGE = 10
 BIG = 50
-if len(posts) < BIG:
-    arch = f'<!--ARCHIVE--><div class="n-arch" style="margin:22px 0 0;border:1px solid #2b3a48;border-radius:12px;padding:14px 14px 10px"><p style="font-weight:800;margin:0 0 4px">Archive: all {len(posts)} stories by date</p><ul style="list-style:none;padding:0;margin:10px 0 0">'
-    tail = '</ul></div><!--/ARCHIVE-->'
+if len(posts) <= PAGE + 1:
+    arch = '<!--ARCHIVE--><!--/ARCHIVE-->'
 else:
-    arch = f'<!--ARCHIVE--><details class="n-arch" style="margin:22px 0 0;border:1px solid #2b3a48;border-radius:12px;padding:10px 14px"><summary style="cursor:pointer;font-weight:800;min-height:32px">Archive: all {len(posts)} stories by date</summary><ul style="list-style:none;padding:0;margin:10px 0 0">'
-    tail = '</ul></details><!--/ARCHIVE-->'
-arch += ''.join(f'<li style="padding:8px 0;border-top:1px solid #2b3a48"><span style="display:block;font:700 12px Lato,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9fb4c4">{nice(d["dt"])}</span><a href="{d["slug"]}">{e(d["title"])}</a></li>' for d in posts)
-arch += tail
+    if len(posts) < BIG:
+        arch = f'<!--ARCHIVE--><div class="n-arch" style="margin:22px 0 0;border:1px solid #2b3a48;border-radius:12px;padding:14px 14px 10px"><p style="font-weight:800;margin:0 0 4px">Archive: all {len(posts)} stories by date</p><ul style="list-style:none;padding:0;margin:10px 0 0">'
+        tail = '</ul></div><!--/ARCHIVE-->'
+    else:
+        arch = f'<!--ARCHIVE--><details class="n-arch" style="margin:22px 0 0;border:1px solid #2b3a48;border-radius:12px;padding:10px 14px"><summary style="cursor:pointer;font-weight:800;min-height:32px">Archive: all {len(posts)} stories by date</summary><ul style="list-style:none;padding:0;margin:10px 0 0">'
+        tail = '</ul></details><!--/ARCHIVE-->'
+    arch += ''.join(f'<li style="padding:8px 0;border-top:1px solid #2b3a48"><span style="display:block;font:700 12px Lato,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9fb4c4">{nice(d["dt"])}</span><a href="{d["slug"]}">{e(d["title"])}</a></li>' for d in posts)
+    arch += tail
 if '<!--ARCHIVE-->' in tpl: tpl = re.sub(r'<!--ARCHIVE-->.*?<!--/ARCHIVE-->', lambda m: arch, tpl, flags=re.S)
 else: tpl = tpl.replace('  <div class="note"><strong>Honest caveat:', '  ' + arch + '\n  <div class="note"><strong>Honest caveat:', 1)
 tpl = tpl.replace('<noscript><p>This page needs JavaScript to show the latest items. You can also read our <a href="guides/index.html">guides</a>.</p></noscript>', '<noscript><p>Every story is listed in the archive below, newest first.</p></noscript>')
