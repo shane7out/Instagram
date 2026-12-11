@@ -16,7 +16,7 @@ NEEDLE = '<meta charset="utf-8">'
 # Built by docs/key-integration/build_owner_screen.py from its own template, not written here directly -
 # it already paints dark immediately in its own inline <style>, and hand-editing its output just makes
 # build_owner_screen.py --check think it's out of date. Skip these; patch the generator instead if it ever needs it.
-SKIP = {SITE + '/key-owner.html', SITE + '/key-inbox.html', SITE + '/key-lb-admin.html'}
+SKIP = {SITE + '/key-owner.html', SITE + '/key-inbox.html', SITE + '/key-lb-admin.html', SITE + '/rewards-layout-preview.html'}  # the last one is a light-background tool
 
 changed = []
 for path in glob.glob(SITE + '/**/*.html', recursive=True):
