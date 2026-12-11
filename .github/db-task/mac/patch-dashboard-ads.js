@@ -1,4 +1,4 @@
-// ADSTXT21 (2026-12-06): the Key Technologies first-hello DM is broken into short lines with a short list and ends 'Shane Christensen\\nKeyTechnologies.si'; a refresh keeps the saved contact email. ADSTXT05 (2026-12-05): also exposes _advDMTextFor(mode, name) for the two separate DM buttons (patch-dashboard-dmkt.js). ADSTXT04: Key Technologies first hello is a warm introduction (who we are, our services, "we would love to work with you"). ADSTXT03 was the 2026-11-27 point-first wording.
+// ADSTXT22 (2026-12-06): the Key Technologies first-hello DM is broken into short lines with a short list and ends 'Shane Christensen\\nKeyTechnologies.si'; a refresh keeps the saved contact email. ADSTXT05 (2026-12-05): also exposes _advDMTextFor(mode, name) for the two separate DM buttons (patch-dashboard-dmkt.js). ADSTXT04: Key Technologies first hello is a warm introduction (who we are, our services, "we would love to work with you"). ADSTXT03 was the 2026-11-27 point-first wording.
 // ADSMSG02 (Shane, 2026-11-25): the Ads tab message toggle and the email tools.
 //  * a toggle at the top of the Ads tab: Las Vegas Restaurants | Key Technologies (which wording every Ads-tab DM and email uses), remembered on the device;
 //  * a second toggle: First hello | Follow-up (a short, gentle second message);
@@ -17,7 +17,7 @@ if (REPLY && !/^[^\s@'"\\<>]+@[^\s@'"\\<>]+\.[^\s@'"\\<>]+$/.test(REPLY)) { cons
 if (/ADSMSG02/.test(s)) {
   // keep the contact email that an earlier run saved into the page, so a wording refresh never drops it
   if (!REPLY) { const km = s.match(/AK='lv_ads_addr_v1',REPLY=("(?:[^"\\]|\\.)*")/); if (km) { try { REPLY = String(JSON.parse(km[1]) || ''); } catch (e) {} } }
-  if (/ADSTXT21/.test(s)) { console.log('ADSMSG02 with the 2026-12-07 professional wording (ADSTXT21) already present, skipping'); process.exit(0); }
+  if (/ADSTXT22/.test(s)) { console.log('ADSMSG02 with the 2026-12-07 professional wording (ADSTXT22) already present, skipping'); process.exit(0); }
   console.log('ADSMSG02 present: refreshing it' + (REPLY ? ' with the contact email' : ' with the newest wording'));
 }
 
@@ -71,7 +71,7 @@ if (!anchored) { console.error('ADSMSG02: could not find the top of the Ads tab 
 // 4) the messages, the switches and the email tools
 const JS = `
 <script>
-/* ADSMSG02 ADSTXT21 */
+/* ADSMSG02 ADSTXT22 */
 (function(){
   var MK='lv_ads_msg_mode_v1',KK='lv_ads_msg_kind_v1',AK='lv_ads_addr_v1',REPLY=__REPLY__;
   function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
@@ -94,7 +94,7 @@ const JS = `
       subject:function(n){return 'Re: Sponsorship spot on @lasvegas_restaurants'}}
    },
    kt:{
-    first:{dm:function(n){return 'Hello '+n+',\\n\\nI am reaching out from KeyTechnologies.si, a Las Vegas company that builds custom software for businesses.\\n\\nWe use AI/SI tools and LLMs to design software around the way your business already works, to help your team spend less time on routine tasks and more time on growth. These are tools, and a person always reviews what matters.\\n\\nA few things we build:\\n• AI assistants that answer customer questions\\n• Custom CRMs and lead tracking to keep every inquiry organized\\n• Websites and apps shaped around your business\\n• Booking, email and review automation\\n• Dashboards that show you what is working\\n\\nA good first step is simply naming the one task that takes the most time in your week. Every project begins with a conversation about what your business needs.\\n\\nI am looking forward to talking with you.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si\\n(702) 430-2150'+_ktDmEmail()},
+    first:{dm:function(n){return 'Hello '+n+',\\n\\nI am reaching out from KeyTechnologies.si, a Las Vegas company that builds custom software for businesses.\\n\\nImagine less of your week going to routine tasks and more of it going to growth. We use AI/SI tools and LLMs to design software around the way your business already works. These are tools, and a person always reviews what matters.\\n\\nWhat we build:\\n• AI assistants that answer customer questions\\n• Custom CRMs and lead tracking to keep every inquiry organized\\n• Websites and apps shaped around your business\\n• Booking, email and review automation\\n• Dashboards that show you what is working\\n\\nNot sure where to begin? Tell me the one task that takes the most time in your week, and we will start there. One small tool or a full system, we would be glad to hear what you have in mind.\\n\\nI am looking forward to talking with you.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si\\n(702) 430-2150'+_ktDmEmail()},
       body:function(n){return 'Hello '+n+' team,\\n\\n'+
       'We hope your week is going well!\\n\\n'+
       'We help local Las Vegas businesses save time with AI/SI, and we thought '+n+' might enjoy a couple of ideas. Things like:\\n'+
