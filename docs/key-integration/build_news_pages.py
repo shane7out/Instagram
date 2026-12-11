@@ -56,7 +56,7 @@ head_end = tpl.index('<!--/demo-seo-head-->') + len('<!--/demo-seo-head-->')
 a_main = tpl.index('<section class="page active"'); b_main = tpl.index('</section>\n</main>')
 js_a = tpl.index('<script src="key-platform/kt-content.js"></script><script>'); js_b = tpl.index('</script>', js_a + 60) + len('</script>')
 for k, d in enumerate(posts):
-    url = BASE + d['slug']; desc = e(d.get('summary', '')[:300])
+    url = BASE + d['slug']; _s = d.get('summary', ''); desc = e(_s if len(_s) <= 155 else _s[:155].rsplit(' ', 1)[0].rstrip(',;:') + '…')
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": d['title'][:110], "description": d.get('summary', ''), "datePublished": d['dt'].isoformat(), "dateModified": d['dt'].isoformat(),
           "mainEntityOfPage": url, "url": url, "inLanguage": "en", "articleSection": KICK.get(d.get('topic'), 'News'),
           "author": {"@type": "Organization", "name": "Key Technologies (written by AI/SI)", "url": BASE}, "publisher": {"@type": "Organization", "name": "KeyTechnologies.si", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "apple-touch-icon.png"}},
