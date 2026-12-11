@@ -11,13 +11,16 @@ cd "$DASH" || { echo "NO DASH DIR ($DASH)"; exit 1; }
 curl -sL --retry 6 --retry-delay 2 --retry-all-errors --connect-timeout 15 --max-time 60 -o /tmp/live-before.html "https://lvr-data-a60c1.web.app/?cb=$(date +%s)"
 curl -sL --retry 6 --retry-delay 2 --retry-all-errors --connect-timeout 15 --max-time 60 -o /tmp/patch-dashboard-ads.js "$RAWB/patch-dashboard-ads.js?$(date +%s)"
 node --check /tmp/patch-dashboard-ads.js || { echo "The patch did not download correctly - nothing changed."; exit 1; }
-echo "live page: $(wc -c < /tmp/live-before.html | tr -d ' ') bytes, $(grep -ao 'APP_VERSION=[0-9]*' /tmp/live-before.html | head -1), ADSTXT14 already: $(grep -ac 'ADSTXT14' /tmp/live-before.html)" >> "$LOG"
+# the marker name bumps with every wording round (ADSTXT14, 15, 16, ...) - read whatever this freshly-downloaded patch actually uses instead of a number baked into this script, so a wording update never silently fails here again.
+MARK=$(grep -o 'ADSTXT[0-9]\+' /tmp/patch-dashboard-ads.js | head -1)
+[ -n "$MARK" ] || { echo "Could not find the ADSTXT marker in the downloaded patch. Nothing changed."; exit 1; }
+echo "live page: $(wc -c < /tmp/live-before.html | tr -d ' ') bytes, $(grep -ao 'APP_VERSION=[0-9]*' /tmp/live-before.html | head -1), marker: $MARK, already on live page: $(grep -ac "$MARK" /tmp/live-before.html)" >> "$LOG"
 [ "$(wc -c < /tmp/live-before.html | tr -d ' ')" -gt 100000 ] || { echo "Could not download the live page (too small). Nothing changed."; cat "$LOG"; exit 1; }
 cp -f index.html index.html.bak-dmtext 2>/dev/null
 cp -f /tmp/live-before.html /tmp/live-dmtext.html
 node /tmp/patch-dashboard-ads.js /tmp/live-dmtext.html >> "$LOG" 2>&1
 if [ "$?" != "0" ]; then echo "==== stopped, nothing uploaded ===="; cat "$LOG"; exit 1; fi
-grep -q 'ADSTXT14' /tmp/live-dmtext.html || { echo "The new wording did not go in (already current?). Nothing uploaded."; cat "$LOG"; exit 1; }
+grep -q "$MARK" /tmp/live-dmtext.html || { echo "The new wording did not go in (already current?). Nothing uploaded."; cat "$LOG"; exit 1; }
 F=/tmp/live-dmtext.html node <<'NODE' >> "$LOG" 2>&1
 const fs=require('fs'),cp=require('child_process');let s=fs.readFileSync(process.env.F,'utf8');
 const vm=s.match(/APP_VERSION\s*=\s*(\d+)/);if(vm){s=s.replace(/APP_VERSION\s*=\s*\d+/,'APP_VERSION='+(parseInt(vm[1],10)+1));console.log('APP_VERSION '+vm[1]+' -> '+(parseInt(vm[1],10)+1))}
@@ -34,5 +37,5 @@ curl -sL --retry 6 --retry-delay 2 --retry-all-errors --connect-timeout 15 --max
 export OVERLAY_FILES="index.html version.json"
 echo "-- deploying --" >> "$LOG"; node deploy-overlay.js >> "$LOG" 2>&1
 sleep 3; curl -s "https://lvr-data-a60c1.web.app/?cb=$(date +%s)" -o /tmp/live-after.html
-echo "live now: $(grep -ao 'APP_VERSION=[0-9]*' /tmp/live-after.html | head -1), ADSTXT14 marks: $(grep -ac 'ADSTXT14' /tmp/live-after.html), new wording: $(grep -ac 'We offer ' /tmp/live-after.html)" >> "$LOG"
+echo "live now: $(grep -ao 'APP_VERSION=[0-9]*' /tmp/live-after.html | head -1), $MARK marks: $(grep -ac "$MARK" /tmp/live-after.html)" >> "$LOG"
 echo "==== done ===="; cat "$LOG"
