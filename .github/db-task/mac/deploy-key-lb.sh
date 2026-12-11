@@ -90,6 +90,7 @@ const status = async (url, opts) => { try { return (await fetch(url, opts)).stat
   try {
     const su = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(apiKey)}`, { method: 'POST', headers: J, body: JSON.stringify({ email: `lb-${pn}@kt-lb.invalid`, password: 'probe-' + rnd + '-xx', returnSecureToken: true }) });
     const sj2 = await su.json().catch(() => ({}));
+    if (!su.ok) log('sign-up probe said: ' + (sj2 && sj2.error && sj2.error.message || ('HTTP ' + su.status)) + (sj2 && sj2.error && sj2.error.message === 'OPERATION_NOT_ALLOWED' ? ' -> Email/Password sign-in is OFF in Firebase Console > Authentication > Sign-in method; turn it on there, nothing to run here for that.' : ''));
     soft.push(['a new player can sign up (email sign-up is open)', su.status, 200]);
     if (su.ok && sj2.idToken) {
       const T = encodeURIComponent(sj2.idToken), U = sj2.localId, jb = o => ({ method: 'PUT', headers: J, body: JSON.stringify(o) });
