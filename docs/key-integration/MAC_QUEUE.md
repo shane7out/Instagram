@@ -7,9 +7,9 @@ DONE: deploy-key-rules.sh (2026-12-07, ALL CHECKS PASSED: PIN can read the leads
 TO RUN, in this order:
 1. deploy-key-inbox.sh   - Inbox with Trash, swipe, no sliding pills, the current top bar, Instagram button, Inter name font.
 2. deploy-owner-pages.sh - Prospect CRM, Leads, Advertisers: current top bar, back/forward strip hidden, headers under the bar, Inter name font.
-3. deploy-kt-outreach.sh and deploy-key-room.sh - Outreach and DM room: same bar fixes.
+3. deploy-kt-outreach.sh, deploy-kt-crm.sh and deploy-key-room.sh - Outreach, the Prospect CRM and the DM room: same bar fixes, and kt-crm/kt-outreach also pick up the current Key Technologies DM wording (company-first, no feature list, 364 characters - this is the one Shane saw as the old "one big block" message with no phone number).
 4. deploy-dashboard-topbar.sh - the live CRM dashboard bar (marker KTBAR01).
-5. dashboard-ktdm-others.sh and dashboard-dmtext.sh - the DM wording and the other-brand DMs.
+5. dashboard-ktdm-others.sh and dashboard-dmtext.sh - the same current DM wording on the dashboard's blue "DM Key Technologies" button (Golf/Models/Influencers cards too), and the other-brand DMs.
 6. deploy-key-lb.sh - games leaderboard rules (key_lb, with the PIN account allowed to remove and block players), the test player, rollback on failure.
 
 After each: tell Claude what it printed. Never paste the owner email or password in chat (the rules and leaderboard scripts ask for them in Terminal).
