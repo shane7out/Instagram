@@ -46,7 +46,7 @@ function advOpenKtDM(num){
   if(advBadIGMap[num]){alert('Bad IG flagged - fix the handle first');return;}
   var handle=ig.replace(/^@/,'').trim();
   var name=advNameOverrideMap[num]||a.name;
-  var msg=(window._advDMTextFor?window._advDMTextFor('kt',name):('Hello '+name+',\\n\\nWe\\'re KeyTechnologies.si, a Las Vegas company. We use AI/SI tools and LLMs, software custom designed just for your business, to help it grow and become more profitable.\\n\\nWe would be glad to show you a few ideas that fit '+name+', right here in a message.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si\\n(702) 430-2150'));
+  var msg=(window._advDMTextFor?window._advDMTextFor('kt',name):('Hello '+name+',\\n\\nKeyTechnologies.si is a Las Vegas company. We use AI/SI tools and LLMs, with software custom designed for your business, to help it grow and become more profitable.\\n\\nWe would be glad to show you a few ideas, right here in this message. Would that be helpful?\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si\\n(702) 430-2150'));
   try{ navigator.clipboard.writeText(msg); }catch(e){}
   if(!advKtDmMap[num]||advKtDmMap[num]==='pending'){
     advKtDmMap[num]=new Date().toISOString();
