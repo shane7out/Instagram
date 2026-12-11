@@ -10,6 +10,7 @@ TO RUN, in this order:
 3. deploy-kt-outreach.sh, deploy-kt-crm.sh and deploy-key-room.sh - Outreach, the Prospect CRM and the DM room: same bar fixes, and kt-crm/kt-outreach also pick up the current Key Technologies DM wording (company-first, no feature list, 364 characters - this is the one Shane saw as the old "one big block" message with no phone number).
 4. deploy-dashboard-topbar.sh - the live CRM dashboard bar (marker KTBAR01).
 5. dashboard-ktdm-others.sh and dashboard-dmtext.sh - the same current DM wording on the dashboard's blue "DM Key Technologies" button (Golf/Models/Influencers cards too), and the other-brand DMs. (2026-12-11: dashboard-dmtext.sh must be re-run once: the Ads message left a literal {name} in the second sentence; fixed as ADSTXT19, with the longer, friendlier first hello.)
+6. dashboard-ktdm-list.sh (2026-12-11) - "Key Tech: need DM" and "Key Tech: DM'd" lists in the Ads tab, and smooth scrolling in the Ads list. Run AFTER dashboard-ktdm-others.sh and dashboard-dmtext.sh.
 6. deploy-key-lb.sh - games leaderboard rules (key_lb, with the PIN account allowed to remove and block players), the test player, rollback on failure.
 
 After each: tell Claude what it printed. Never paste the owner email or password in chat (the rules and leaderboard scripts ask for them in Terminal).
