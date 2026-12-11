@@ -46,7 +46,7 @@ function advOpenKtDM(num){
   if(advBadIGMap[num]){alert('Bad IG flagged - fix the handle first');return;}
   var handle=ig.replace(/^@/,'').trim();
   var name=advNameOverrideMap[num]||a.name;
-  var msg=(window._advDMTextFor?window._advDMTextFor('kt',name):('Hello '+name+',\\n\\nMy name is Shane Christensen, and I am reaching out from KeyTechnologies.si, a Las Vegas company that builds custom software for businesses.\\n\\nWe use AI/SI tools and LLMs to design software around the way your business already works, to help your team spend less time on routine tasks and more time on growth. These are tools, and a person always reviews what matters.\\n\\nEvery project begins with a conversation about what your business needs, and we shape the work from there.\\n\\nI am looking forward to talking with you.\\n\\nSincerely,\\nShane Christensen\\nKeyTechnologies.si\\n(702) 430-2150'));
+  var msg=(window._advDMTextFor?window._advDMTextFor('kt',name):('Hello '+name+',\\n\\nI am reaching out from KeyTechnologies.si, a Las Vegas company that builds custom software for businesses.\\n\\nWe use AI/SI tools and LLMs to design software around the way your business already works, to help your team spend less time on routine tasks and more time on growth. These are tools, and a person always reviews what matters.\\n\\nEvery project begins with a conversation about what your business needs, and we shape the work from there.\\n\\nI am looking forward to talking with you.\\n\\nSincerely,\\nShane Christensen\\n(702) 430-2150'));
   try{ navigator.clipboard.writeText(msg); }catch(e){}
   if(!advKtDmMap[num]||advKtDmMap[num]==='pending'){
     advKtDmMap[num]=new Date().toISOString();
