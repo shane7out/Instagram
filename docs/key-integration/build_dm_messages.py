@@ -18,9 +18,8 @@ def sq(t, email=True):                                                   # insid
     if t.endswith('\n{email}'):
         t = t[:-len('\n{email}')]
         if email: tail_email = "+_ktDmEmail()"
-    head, tail = t.split('{name}', 1)
     esc = lambda x: x.replace('\\', '\\\\').replace("'", "\\\\'").replace('\n', '\\\\n')
-    return "'" + esc(head) + "'+n+'" + esc(tail) + "'" + tail_email
+    return "'" + "'+n+'".join(esc(part) for part in t.split('{name}')) + "'" + tail_email   # EVERY {name}, not only the first
 changed = []
 def edit(path, fn):
     p = P(path); t = open(p, encoding='utf-8').read(); u = fn(t)
@@ -46,12 +45,12 @@ def ads2(t):
         if re.search(r"^\s*(first|follow):\{dm:function\(n\)\{return '(Hello|Hi) '\+n\+'", ln) and '_ktDmEmail()' in ln:
             k = 'first' if ln.strip().startswith('first') else 'follow'
             new = sq(FIRST if k == 'first' else FOLLOW)
-            lines[i] = re.sub(r"(\{dm:function\(n\)\{return )'(?:Hello|Hi) '\+n\+'(?:\\\\'|[^'])*'(?:\+_ktDmEmail\(\))?(\},)", lambda m: m.group(1) + new + m.group(2), ln, 1); hits[k] += 1
+            lines[i] = re.sub(r"(\{dm:function\(n\)\{return )'(?:Hello|Hi) '\+n\+'(?:\\\\'|'\+n\+'|[^'])*'(?:\+_ktDmEmail\(\))?(\},)", lambda m: m.group(1) + new + m.group(2), ln, 1); hits[k] += 1
     if hits['first'] != 1 or hits['follow'] != 1: sys.exit('ads patch: expected one first and one follow line, found %r' % hits)
-    return '\n'.join(lines).replace('ADSTXT15', 'ADSTXT16')
+    return '\n'.join(lines).replace('ADSTXT15', 'ADSTXT17').replace('ADSTXT16', 'ADSTXT17')
 edit('.github/db-task/mac/patch-dashboard-ads.js', ads2)
 def fb(t):
-    return sub1(r"(window\._advDMTextFor\?window\._advDMTextFor\('kt',name\):\()'(?:Hello|Hi) '\+name\+'(?:\\\\'|[^'])*'(\)\))", lambda m: m.group(1) + sq(FIRST, email=False).replace("'+n+'", "'+name+'") + m.group(2), t, 'dmkt fallback')
+    return sub1(r"(window\._advDMTextFor\?window\._advDMTextFor\('kt',name\):\()'(?:Hello|Hi) '\+name\+'(?:\\\\'|'\+name\+'|[^'])*'(\)\))", lambda m: m.group(1) + sq(FIRST, email=False).replace("'+n+'", "'+name+'") + m.group(2), t, 'dmkt fallback')
 edit('.github/db-task/mac/patch-dashboard-dmkt.js', fb)
 if '--check' in sys.argv:
     print('DM messages current' if not changed else 'DM MESSAGES OUT OF DATE in: ' + ', '.join(changed)); sys.exit(1 if changed else 0)
