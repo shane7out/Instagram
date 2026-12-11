@@ -34,7 +34,7 @@ STR = r'"(?:[^"\\]|\\.)*"'
 def room(t):  # DEF_KT open + follow + ask, and the saved-template version
     t = sub1(r'(var DEF_KT=\{\s*open:)' + STR + r'(,\s*follow:)' + STR + r'(,\s*ask:)' + STR,
              lambda m: m.group(1) + dq(FIRST) + m.group(2) + dq(FOLLOW) + m.group(3) + dq(ASK), t, 'DEF_KT')
-    return re.sub(r'b\.msgsV!==\d+\)\{b\.msgs=\{\};b\.msgsV=\d+\}', 'b.msgsV!==20){b.msgs={};b.msgsV=20}', t)
+    return re.sub(r'b\.msgsV!==\d+\)\{b\.msgs=\{\};b\.msgsV=\d+\}', 'b.msgsV!==21){b.msgs={};b.msgsV=21}', t)
 edit('sites/key-technologies/outreach.html', room)
 edit('.github/db-task/mac/kt-outreach.html', room)
 edit('.github/db-task/mac/kt-crm.html', lambda t: sub1(r'(var DM_FOLLOW = )' + STR, lambda m: m.group(1) + dq(FOLLOW), sub1(r'(var DM_FIRST = )' + STR, lambda m: m.group(1) + dq(FIRST), t, 'DM_FIRST'), 'DM_FOLLOW'))
@@ -47,7 +47,7 @@ def ads2(t):
             new = sq(FIRST if k == 'first' else FOLLOW)
             lines[i] = re.sub(r"(\{dm:function\(n\)\{return )'(?:Hello|Hi) '\+n\+'(?:\\\\'|'\+n\+'|[^'])*'(?:\+_ktDmEmail\(\))?(\},)", lambda m: m.group(1) + new + m.group(2), ln, 1); hits[k] += 1
     if hits['first'] != 1 or hits['follow'] != 1: sys.exit('ads patch: expected one first and one follow line, found %r' % hits)
-    return '\n'.join(lines).replace('ADSTXT15', 'ADSTXT24').replace('ADSTXT16', 'ADSTXT24').replace('ADSTXT17', 'ADSTXT20').replace('ADSTXT18', 'ADSTXT20').replace('ADSTXT19', 'ADSTXT21').replace('ADSTXT20', 'ADSTXT22').replace('ADSTXT21', 'ADSTXT23').replace('ADSTXT22', 'ADSTXT24').replace('ADSTXT23', 'ADSTXT24')
+    return '\n'.join(lines).replace('ADSTXT15', 'ADSTXT25').replace('ADSTXT16', 'ADSTXT25').replace('ADSTXT17', 'ADSTXT20').replace('ADSTXT18', 'ADSTXT20').replace('ADSTXT19', 'ADSTXT21').replace('ADSTXT20', 'ADSTXT22').replace('ADSTXT21', 'ADSTXT23').replace('ADSTXT22', 'ADSTXT24').replace('ADSTXT23', 'ADSTXT25').replace('ADSTXT24', 'ADSTXT25')
 edit('.github/db-task/mac/patch-dashboard-ads.js', ads2)
 def fb(t):
     return sub1(r"(window\._advDMTextFor\?window\._advDMTextFor\('kt',name\):\()'(?:Hello|Hi) '\+name\+'(?:\\\\'|'\+name\+'|[^'])*'(\)\))", lambda m: m.group(1) + sq(FIRST, email=False).replace("'+n+'", "'+name+'") + m.group(2), t, 'dmkt fallback')
