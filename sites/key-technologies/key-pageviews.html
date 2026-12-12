@@ -1199,7 +1199,7 @@ function mapPoints() {
   });
   return Object.keys(by).map(function (k) { var c = by[k]; c.lat /= c.n; c.lon /= c.n; c.np = Object.keys(c.people).length; return c; }).sort(function (a, b) { return b.n - a.n; });
 }
-function openMapPop() {
+function openMapPop(focus) {
   var pop = $("mapPop");
   if (!pop) {
     pop = document.createElement("div"); pop.id = "mapPop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "Map of where visitors are");
@@ -1214,7 +1214,14 @@ function openMapPop() {
   var ppl = 0, liveN = 0; pts.forEach(function (c) { ppl += c.np; if (c.live) liveN++; });
   $("mpSub").textContent = pts.length ? pts.length + " place" + (pts.length === 1 ? "" : "s") + " · " + ppl + " visitor" + (ppl === 1 ? "" : "s") + (liveN ? " · " + liveN + " on the site now" : "") : "No places yet";
   $("mpInfo").classList.remove("on"); $("mpHint").classList.remove("up"); $("mpHint").style.display = "";
-  mpFit(); mpMarkers(); mpRender();
+  mpFit();
+  // opened from one visitor's card (Shane 2026-12-12: "when I click on the map ... a pop-up that fits the phone, no scrolling, and I can zoom in"): centre this map on that visitor and zoom in close
+  if (focus && typeof focus.lat === "number" && typeof focus.lon === "number") {
+    var have = -1; MP.pts.forEach(function (c, i) { if (have < 0 && Math.abs(c.lat - focus.lat) < 0.02 && Math.abs(c.lon - focus.lon) < 0.02) have = i; });
+    if (have < 0) { MP.pts.push({ label: focus.label || "Visitor", lat: focus.lat, lon: focus.lon, n: 1, np: 1, live: !!focus.live, zone: false, last: 0, key: "", people: {} }); have = MP.pts.length - 1; }
+    MP.lat = focus.lat; MP.lon = focus.lon; MP.z = focus.z || 12;
+  }
+  mpMarkers(); mpRender();
 }
 function closeMapPop() { var pop = $("mapPop"); if (!pop) return; pop.classList.remove("on"); document.documentElement.style.overflow = ""; document.body.style.overflow = ""; if (MP) { MP.tiles = {}; $("mpTiles").textContent = ""; } MP = null; }
 function mpFit() {
@@ -1304,6 +1311,7 @@ document.addEventListener("pointerdown", function (e) { mpDown = [e.clientX, e.c
 document.addEventListener("click", function (e) {
   var t = e.target; if (!t.closest) return;
   if (t.closest("[data-mappop]")) { openMapPop(); return; }
+  var vbox = t.closest("#vcMap"); if (vbox && VC && VC.pt && !t.closest("button, a")) { openMapPop({ lat: VC.pt.lat, lon: VC.pt.lon, label: VC.label, live: VC.live, z: VC.pt.src === "addr" ? 16 : VC.pt.src === "ip" ? 12 : 6 }); return; }
   var box = t.closest("#worldMap, #zoom1, #zoom2"); if (!box || t.closest(".zdot, button, a") || (mpDown && Math.hypot(e.clientX - mpDown[0], e.clientY - mpDown[1]) > 8)) return;
   openMapPop();
 });
@@ -1360,7 +1368,7 @@ function openVisitor(k) {
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") pop.classList.remove("on"); }); }
   pop.innerHTML = "<div class='lp-box'><button type='button' class='lp-x' aria-label='Close'>&times;</button><div class='vc-h'><b>" + (kn ? esc(kn.name || "Someone") + (kn.ig ? " @" + esc(kn.ig) : "") + " · " : "") + esc(placeOf(det) || "Place not known") + "</b><span class='" + (live ? "zl-on" : "zl-off") + "'>" + (live ? "LIVE NOW" : esc(ago(v.t))) + "</span></div>" +
-    "<div id='vcMap'></div><div class='vc-z'><button type='button' class='pm' data-vz='-' aria-label='Zoom out'>&minus;</button><button type='button' class='pm' data-vz='+' aria-label='Zoom in'>+</button>" + zb + "</div><p class='note' id='vcNote' style='margin:4px 0 0'></p>" + (srcTxt ? "<p class='vc-src'>" + srcTxt + "</p>" : "") +
+    "<div id='vcMap' style='cursor:pointer'></div><div class='vc-z'><button type='button' class='pm' data-vz='-' aria-label='Zoom out'>&minus;</button><button type='button' class='pm' data-vz='+' aria-label='Zoom in'>+</button>" + zb + "</div><p class='note' id='vcNote' style='margin:4px 0 0'></p><p class='note' style='margin:2px 0 0;color:#7cc4ff;font-weight:700'>Tap the map to open it full screen and zoom with your fingers.</p>" + (srcTxt ? "<p class='vc-src'>" + srcTxt + "</p>" : "") +
     "<h3>Where from</h3>" + row("Place", esc(placeOf(det))) + row("City / region", esc([det.city, det.reg].filter(Boolean).join(", "))) + row("Country", det.cc ? esc(flag(det.cc) + " " + cname(det.cc)) : esc(country(det.tz))) + row("Network", esc(net)) + row("IP address", det.ip ? "<span class='ip'>" + esc(det.ip) + "</span>" : "") + row("Time zone", esc(det.tz || "")) + row("Address", kn && kn.addr ? esc(kn.addr) : "") +
     "<h3>Who</h3>" + row("Visitor", esc(nS <= 1 ? "New visitor, first time" : "Returning: " + nS + " visits, first seen " + new Date(vs[0].t).toLocaleDateString([], { month: "short", day: "numeric" }))) + row("Device", esc(deviceText(det))) + row("Language", esc(det.lang || "")) + row("Came from", esc(srcName(v) || "direct")) + (det.app ? row("Opened in", esc(det.app) + " app") : "") +
     "<h3>What they did</h3>" + (tr || "<div class='empty'>Nothing recorded.</div>") + (v.pid ? "<div class='zr'><span></span><button type='button' class='zout' data-me='" + esc(v.pid) + "'>This is me: hide my visits</button></div>" : "") + "</div>";
