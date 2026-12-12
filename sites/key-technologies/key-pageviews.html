@@ -566,6 +566,8 @@
   #mapPop .mp-hint{position:absolute;left:12px;right:auto;bottom:calc(8px + env(safe-area-inset-bottom));z-index:4;font-size:12.5px;color:#cfe3f0;background:rgba(7,17,26,.78);border-radius:8px;padding:5px 9px;pointer-events:none;max-width:calc(100% - 24px);}
   #mapPop .mp-hint.up{bottom:calc(150px + env(safe-area-inset-bottom));}
   .mpopen{margin-top:8px;}
+  /* iPhone Safari does not send a tap to a page-wide click listener when the thing tapped is a plain box or picture; a pointer cursor makes it count as tappable (Shane 2026-12-12: tapping the map did nothing) */
+  #worldMap,#zoom1,#zoom2,#vcMap,#worldMap *,#zoom1 *,#zoom2 *,#vcMap *{cursor:pointer;-webkit-tap-highlight-color:rgba(0,168,225,.25);}
   .xmap .ring{fill:rgba(0,168,225,.14);stroke:#4cc3f1;stroke-width:2;stroke-dasharray:7 6;vector-effect:non-scaling-stroke;pointer-events:none;}
   .lp-p[data-vk],.vrow[data-vk],.zb[data-vk]{cursor:pointer;}
   .lp-p[data-vk]:active,.vrow[data-vk]:active{background:rgba(0,168,225,.08);}
