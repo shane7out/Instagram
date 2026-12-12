@@ -21,6 +21,7 @@
   window.__ktPV = true;
   var DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com/key_pageviews';
   var nav = navigator, loc = location;
+  if (/[?&]kt_replay=1(?:&|$)/.test(loc.search)) return; // the owner's replay screen loads pages in a frame with this flag: never count or record that
 
   // owner opt-out switch (the only thing kept on the device: a flag that says "do not count me")
   try {
@@ -214,4 +215,12 @@
     else { shown = true; since = Date.now(); }
   });
   window.addEventListener('pagehide', function () { if (flushes < 3) { flush(); } });
+
+  // ---------- visit replay (2026-12-12): scroll, taps and button names for the owner's replay screen; see key-platform/replay.js for exactly what it keeps ----------
+  try {
+    if (window === window.top && !window.KT_NOT_FOUND) {
+      window.__ktReplayCfg = { db: DB, vid: vid, sid: sid };
+      var rs = document.createElement('script'); rs.src = '/key-platform/replay.js?v=20261212a'; rs.async = true; document.head.appendChild(rs);
+    }
+  } catch (e) {}
 })();

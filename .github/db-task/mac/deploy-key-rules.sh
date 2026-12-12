@@ -118,6 +118,12 @@ const status = async (url, opts) => { try { return (await fetch(url, opts)).stat
   const pr2 = await fetch(`${DB}/key_pageviews/hits/zz_probe.json`, { method: 'POST', headers: J, body: JSON.stringify({ t: Date.now() }) });
   probes.push(['the page counter still works', pr2.status, 200]);
   await status(`${DB}/key_pageviews/hits/zz_probe.json?auth=${A}`, { method: 'DELETE' });
+  // visit replays (2026-12-12): the website can still add a replay chunk, a stranger cannot read it, and you can (then you delete the test chunk)
+  const rp = await fetch(`${DB}/key_pageviews/replay/zzprobe01.json`, { method: 'POST', headers: J, body: JSON.stringify({ t: Date.now(), e: '[]', i: 0, w: 390 }) });
+  probes.push(['a visit replay chunk can still be added', rp.status, 200]);
+  probes.push(['a stranger cannot read the replays', await status(`${DB}/key_pageviews/replay.json?shallow=true`), 401]);
+  probes.push(['YOU can read the replays', await status(`${DB}/key_pageviews/replay.json?shallow=true&auth=${A}`), 200]);
+  await status(`${DB}/key_pageviews/replay/zzprobe01.json?auth=${A}`, { method: 'DELETE' });
   // approved ads and articles (key_content): anyone may read the approved list, only you may approve, and your approve works
   probes.push(['a visitor can read the approved news list', await status(`${DB}/key_content/approved.json?shallow=true`), 200]);
   probes.push(['a stranger cannot read the review notes', await status(`${DB}/key_content/notes.json?shallow=true`), 401]);

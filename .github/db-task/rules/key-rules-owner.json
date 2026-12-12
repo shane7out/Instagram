@@ -140,6 +140,42 @@
      ".validate": true
     }
    }
+  },
+  "replay": {
+   "$vid": {
+    ".validate": "$vid.matches(/^[a-z0-9]{6,24}$/)",
+    "$id": {
+     ".write": "!data.exists() && newData.exists()",
+     ".validate": "newData.hasChildren(['t','e']) && newData.child('t').isNumber() && newData.child('e').isString() && newData.child('e').val().length <= 7000 && (!newData.child('i').exists() || (newData.child('i').isNumber() && newData.child('i').val() >= 0 && newData.child('i').val() <= 80)) && (!newData.child('u').exists() || (newData.child('u').isString() && newData.child('u').val().length <= 160)) && (!newData.child('w').exists() || (newData.child('w').isNumber() && newData.child('w').val() >= 0 && newData.child('w').val() <= 20000)) && (!newData.child('h').exists() || (newData.child('h').isNumber() && newData.child('h').val() >= 0 && newData.child('h').val() <= 20000)) && (!newData.child('dh').exists() || (newData.child('dh').isNumber() && newData.child('dh').val() >= 0 && newData.child('dh').val() <= 200000)) && (!newData.child('s').exists() || (newData.child('s').isString() && newData.child('s').val().length <= 40))",
+     "$other": {
+      ".validate": false
+     },
+     "t": {
+      ".validate": true
+     },
+     "e": {
+      ".validate": true
+     },
+     "i": {
+      ".validate": true
+     },
+     "u": {
+      ".validate": true
+     },
+     "w": {
+      ".validate": true
+     },
+     "h": {
+      ".validate": true
+     },
+     "dh": {
+      ".validate": true
+     },
+     "s": {
+      ".validate": true
+     }
+    }
+   }
   }
  },
  "kt_crm": {

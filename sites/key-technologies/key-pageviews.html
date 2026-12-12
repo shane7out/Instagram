@@ -1011,12 +1011,14 @@ function loadData() {
     render();
     checkNew();
     loadKnown();
+    loadReplayIndex();
   }).catch(function (err) {
     $("status").textContent = "";
     if (err && err.denied) { showGate(""); return; }
     $("status").textContent = "Could not load the data. Try Refresh.";
   });
 }
+function loadReplayIndex() { fetch(PV_DB + "/replay.json?shallow=true").then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { if (window.KTReplay) KTReplay.setIndex(j && typeof j === "object" ? j : {}); }).catch(function () {}); }
 $("refreshBtn").addEventListener("click", loadData);
 // live: refresh by itself every 15 seconds while this page is showing (Shane 2026-12-07)
 setInterval(function () { if (!document.hidden && !auto && !alertTimer && RAW && RAW.views && RAW.views.length) loadData(); }, 15000);
@@ -1328,11 +1330,15 @@ function vcMap() {
   $("vcNote").textContent = z.n + " view, about " + miles(z.w, pt.lat).toLocaleString() + " mile" + (miles(z.w, pt.lat) === 1 ? "" : "s") + " across. The dashed ring is how far off the place could be." + (z.w < 0.1 && pt.src !== "addr" ? " Close in, this is still an area, not a house: it comes from their internet connection." : "");
   [].forEach.call(document.querySelectorAll("#visCard [data-vz]"), function (b) { var i = b.getAttribute("data-vz"); if (/^\d$/.test(i)) b.classList.toggle("on", +i === VC.z); });
 }
+var RPIDS = [];
+function rpBtn(w) { return window.KTReplay && KTReplay.has[w.v] ? "<button type='button' class='rp-go' data-rp='" + esc(w.v) + "'>&#9654; Watch</button>" : ""; }
+document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-rp]") : null; if (!b || !window.KTReplay) return; var id = b.getAttribute("data-rp"); KTReplay.open(RPIDS, Math.max(0, RPIDS.indexOf(id))); });
 function evLabel(e) { var n = String(e.n || ""); if (e.k === "l") return "Sent a form: " + n.replace(/^lead:/, ""); if (e.k === "n") return "Hit a page that was not found: " + n; if (/^video:/.test(n)) return "Video: " + n.replace(/^video:/, "").replace(/:/g, " · "); return n.replace(/^click:/, "Pressed: ").replace(/:/g, " · "); }
 function openVisitor(k) {
   var vs = visitorViews(k); if (!vs.length) return;
   var v = vs[vs.length - 1], now = Date.now(), kn = v.pid && KNOWN[v.pid], live = v.t >= now - 300000, pt = vcPoint(vs);
   var vids = {}; vs.forEach(function (w) { if (w.v) vids[w.v] = 1; });
+  RPIDS = vs.filter(function (w) { return window.KTReplay && KTReplay.has[w.v]; }).map(function (w) { return w.v; });
   var evs = RAW.events.filter(function (e) { return e.v && vids[e.v] && e.k !== "g"; });
   var geo = null; RAW.events.forEach(function (e) { if (e.k === "g" && e.v && vids[e.v] && (e.ip || e.isp) && (!geo || e.t > geo.t)) geo = e; });
   var det = Object.assign({}, geo || {}, v); if (geo) { ["ip", "isp", "city", "reg", "cc", "os", "osv", "br", "scr", "mdl", "dpr", "net"].forEach(function (f) { if (det[f] == null && geo[f] != null) det[f] = geo[f]; }); }
@@ -1340,7 +1346,7 @@ function openVisitor(k) {
   var row = function (a, b) { return b ? "<div class='zr'><span>" + a + "</span><b>" + b + "</b></div>" : ""; };
   var srcTxt = !pt ? "" : pt.src === "ip" ? "From their internet connection (accurate to about a mile; a phone on mobile data can show the carrier's city, a VPN shows the VPN's)." : pt.src === "addr" ? "From the address they typed into one of our forms." : "Only the time zone of their device (" + esc(pt.tz) + "), a wide area. " + (vs.some(function (w) { return w.t > 1796601600000 / 1; }) ? "No exact place was sent for this visit: it was on a page that did not run the place lookup yet (fixed 2026-12-08), or the visitor's browser blocked it." : "");
   VC = { z: pt ? (pt.src === "addr" ? 5 : pt.src === "tz" ? 0 : 3) : 0, pt: pt, live: live, label: placeOf(det) || "Visitor" };
-  var trail = vs.slice(-25).map(function (w) { return { t: w.t, h: "<b>" + esc(pageName(w.page)) + "</b>" + (w.dur != null ? "<em>" + esc(dur(w.dur)) + " on the page" + (w.sc != null ? " · scrolled " + w.sc + "%" : "") + "</em>" : "") }; })
+  var trail = vs.slice(-25).map(function (w) { return { t: w.t, h: "<b>" + esc(pageName(w.page)) + "</b>" + (w.dur != null ? "<em>" + esc(dur(w.dur)) + " on the page" + (w.sc != null ? " · scrolled " + w.sc + "%" : "") + "</em>" : "") + rpBtn(w) }; })
     .concat(evs.slice(-25).map(function (e) { return { t: e.t, h: "<b style='color:#7dffcf'>" + esc(evLabel(e)) + "</b>" }; })).sort(function (a, b) { return a.t - b.t; });
   var tr = trail.map(function (x) { var d = new Date(x.t); return "<div class='vc-tr'><span>" + (d.toLocaleDateString([], { month: "short", day: "numeric" }) + "<br>" + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" })) + "</span><div>" + x.h + "</div></div>"; }).join("");
   var zb = VZ.map(function (z, i) { return "<button type='button' data-vz='" + i + "'>" + z.n + "</button>"; }).join("");
@@ -1872,5 +1878,6 @@ try { if (localStorage.getItem("kt_alerts") === "1") setAlerts(true, false); } c
 setTimeout(ownerState, 0);
 </script>
 <div class="kt-built-by" role="contentinfo" style="text-align:center;font-size:12px;opacity:.65;padding:18px 12px 28px;">Built by <a href="https://keytechnologies.si" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">KeyTechnologies.si</a></div>
-<script>try{if(window.top===window.self)document.documentElement.classList.add('solo')}catch(e){}</script><script src="/key-platform/brandbar.js" defer></script></body>
+<script>try{if(window.top===window.self)document.documentElement.classList.add('solo')}catch(e){}</script><script src="/key-platform/brandbar.js" defer></script><script src="key-platform/replay-viewer.js?v=20261212a"></script>
+</body>
 </html>
