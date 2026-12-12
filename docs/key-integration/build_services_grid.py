@@ -3,7 +3,8 @@
 (sites/key-technologies/key-platform/demos/list.json, written by build_service_demos.py). Adding a service to that list adds its card here.
 The block between <!--SERVICES-GRID-START--> and <!--SERVICES-GRID-END--> in index.html is rewritten on every run.
 Run from the repo root after build_service_demos.py: python3 docs/key-integration/build_services_grid.py"""
-import json, re, html
+import json, re, html, sys
+sys.exit("RETIRED 2026-12-12: the home services section is now six hand-made groups (details). Running this would replace them with one long list and overwrite hand edits. Edit index.html by hand.")  # RETIRED
 SITE = 'sites/key-technologies/'
 lst = json.load(open(SITE + 'key-platform/demos/list.json', encoding='utf-8'))
 ORDER = ['Customers & Communication', 'Operations & Sales', 'Marketing & Content', 'AI Systems & Strategy', 'Websites & Security', 'Dashboards & Rewards', 'Training & Rewards']
