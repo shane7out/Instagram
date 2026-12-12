@@ -1371,3 +1371,4 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 
 906. (2026-12-11) Mercato Della Pescheria (@mercatodellapescheria, Italian and seafood, Miami and Las Vegas) added to the restaurant database as 60087 (db-task Action, verified, rule 10a); address, phone, email and owner blank (not on the profile). task.sh back to no-op.
 907. (2026-12-11) Alex Prime Steakhouse (@alexprimesteaklv, El Cortez, Historic Downtown Las Vegas) added to the restaurant database as 60088 (db-task Action, verified, rule 10a); address field holds the location named in the bio, phone/email/owner blank. task.sh back to no-op.
+908. (2026-12-12) La Madre Canyon Grill LV (@lamadrecanyongrilllv, Mexican, 4195 S Grand Canyon Dr Suite 101) added to the restaurant database as 60089 (db-task Action, verified, rule 10a); phone/email/owner blank (a Call button exists, no number visible). task.sh back to no-op.
