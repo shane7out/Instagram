@@ -1014,6 +1014,11 @@ function loadData() {
     checkNew();
     loadKnown();
     loadReplayIndex();
+    if (!FRAMED && !window.__hashDone && location.hash) {
+      window.__hashDone = true; var hh = location.hash;
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      setTimeout(function () { try { if (hh === "#map") openMapPop(); else if (hh === "#live") openLive(); else if (/^#v=/.test(hh)) openVisitor(decodeURIComponent(hh.slice(3))); } catch (e) {} }, 300);
+    }
   }).catch(function (err) {
     $("status").textContent = "";
     if (err && err.denied) { showGate(""); return; }
@@ -1160,7 +1165,12 @@ function xmapBase() {
 function xmapDot(x, y, live, r, tip) { x = x.toFixed(0); y = y.toFixed(0); r = r || 26;
   return (live ? "<circle class='rip' cx='" + x + "' cy='" + y + "' r='" + (r * 4) + "'/><circle class='rip r2' cx='" + x + "' cy='" + y + "' r='" + (r * 4) + "'/>" : "") + "<circle class='core" + (live ? "" : " old") + "' cx='" + x + "' cy='" + y + "' r='" + r + "'>" + (tip ? "<title>" + tip + "</title>" : "") + "</circle>"; }
 function spanText(ms) { var m = Math.max(0, Math.round(ms / 60000)); if (m < 1) return "less than a minute"; if (m < 60) return m + " min"; return Math.floor(m / 60) + " h " + (m % 60) + " min"; }
+// Shown inside the owner screen (key-owner.html) this report sits in a frame as tall as the whole report, so a full-screen pop-up opens far below what is on the phone and shows only a blank dark box
+// (Shane 2026-12-12: "I click on the map and nothing happens"). In a frame, every pop-up opens the full-screen report in the main window instead, which then opens it (#map, #live, #v=<visitor>).
+var FRAMED = (function () { try { return window.top !== window.self; } catch (e) { return true; } })();
+function goTop(h) { try { window.top.location.href = "key-pageviews.html" + h; } catch (e) { window.open("key-pageviews.html" + h, "_top"); } }
 function openLive() {
+  if (FRAMED) { goTop("#live"); return; }
   var now = Date.now(), live = RAW.views.filter(function (v) { return v.t >= now - 300000 && !v.rob; }).sort(function (a, b) { return b.t - a.t; }), by = {}, order = [];
   var hiddenBots = {}; RAW.views.forEach(function (v) { if (v.t >= now - 300000 && v.rob) hiddenBots[v.pid || v.v || v.s || v.id] = 1; }); hiddenBots = Object.keys(hiddenBots).length;
   live.forEach(function (v) { var k = v.pid || v.v || v.s || v.id; if (!by[k]) { by[k] = { v: v, n: 0 }; order.push(k); } by[k].n++; });
@@ -1202,6 +1212,7 @@ function mapPoints() {
   return Object.keys(by).map(function (k) { var c = by[k]; c.lat /= c.n; c.lon /= c.n; c.np = Object.keys(c.people).length; return c; }).sort(function (a, b) { return b.n - a.n; });
 }
 function openMapPop(focus) {
+  if (FRAMED) { goTop("#map"); return; }
   var pop = $("mapPop");
   if (!pop) {
     pop = document.createElement("div"); pop.id = "mapPop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "Map of where visitors are");
@@ -1345,6 +1356,7 @@ function rpBtn(w) { return window.KTReplay && KTReplay.has[w.v] ? "<button type=
 document.addEventListener("click", function (e) { var b = e.target && e.target.closest ? e.target.closest("[data-rp]") : null; if (!b || !window.KTReplay) return; var id = b.getAttribute("data-rp"); KTReplay.open(RPIDS, Math.max(0, RPIDS.indexOf(id))); });
 function evLabel(e) { var n = String(e.n || ""); if (e.k === "l") return "Sent a form: " + n.replace(/^lead:/, ""); if (e.k === "n") return "Hit a page that was not found: " + n; if (/^video:/.test(n)) return "Video: " + n.replace(/^video:/, "").replace(/:/g, " · "); return n.replace(/^click:/, "Pressed: ").replace(/:/g, " · "); }
 function openVisitor(k) {
+  if (FRAMED) { goTop("#v=" + encodeURIComponent(k)); return; }
   var vs = visitorViews(k); if (!vs.length) return;
   var v = vs[vs.length - 1], now = Date.now(), kn = v.pid && KNOWN[v.pid], live = v.t >= now - 300000, pt = vcPoint(vs);
   var vids = {}; vs.forEach(function (w) { if (w.v) vids[w.v] = 1; });
