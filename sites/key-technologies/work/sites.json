@@ -1,0 +1,20 @@
+[
+ {
+  "name": "Plexaderm Rapid Reduction Serum trial page",
+  "href": "work/plexaderm-trial/index.html",
+  "about": "Rebuild of the trial offer page: hero, transformations, clinical-study results, awards, offers and guarantee. Mobile first.",
+  "status": "In progress (private)"
+ },
+ {
+  "name": "Johnny Mac's demo",
+  "href": "johnny-macs-demo/index.html",
+  "about": "A rewards and ordering demo made for a restaurant brand, with its own look.",
+  "status": "Demo"
+ },
+ {
+  "name": "Thin Blue 702 demo",
+  "href": "thin-blue-702-demo/index.html",
+  "about": "A demo made for a local brand, with its own look.",
+  "status": "Demo"
+ }
+]
