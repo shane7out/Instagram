@@ -12,6 +12,8 @@ for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json'))) {
   try { const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8').split('__OWNER_UID__').join('X').split('__VIEWER_UID__').join('X').split('__TREASURER_UID__').join('X')); const r = j.rules || j; Object.keys(r).forEach(k => { if (!k.startsWith('.') && !k.startsWith('$')) names.add(k); }); } catch (e) {}
 }
 async function probe(p, q) {
+  for (let a = 0; a < 4; a++) { const r0 = await fetch(DB + p + '.json?shallow=true' + (q || ''), { signal: AbortSignal.timeout(20000) }).catch(() => null); if (r0 && r0.status !== 429) break; await new Promise(z => setTimeout(z, 6000)); }
+  await new Promise(z => setTimeout(z, 1200));
   try { const r = await fetch(DB + p + '.json?shallow=true' + (q || ''), { signal: AbortSignal.timeout(20000) }); let n = ''; if (r.ok) { const j = await r.json(); n = j && typeof j === 'object' ? ' keys=' + Object.keys(j).length : ' value=' + (j === null ? 'null(empty)' : typeof j); } return r.status + n; }
   catch (e) { return 'ERR ' + e.message; }
 }
