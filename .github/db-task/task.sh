@@ -1,29 +1,24 @@
 #!/bin/bash
-# READ-ONLY SECURITY PROBE (2026-12-13, Shane: "find any security holes"). Asks the live database, WITHOUT any sign-in (as a stranger would), whether each top-level
-# folder can be read (shallow listing only: keys, never values) and whether the whole database root can be listed. Prints status codes and key COUNTS only, no data.
-# Writes NOTHING. Folder names come from every rules file in the repo plus a fixed list.
+# READ-ONLY (2026-12-13): shape of the folders a stranger can list. Prints each child key MASKED (letters -> a, digits -> 9) and, one level down, how many keys it has
+# and the masked names of its fields; never a value. Writes NOTHING.
 set +e
-cat > /tmp/probe.js <<'NODE'
-const fs = require('fs'), path = require('path');
+cat > /tmp/shape.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
-const names = new Set(['ownerAuth','key_leads','key_pageviews','kt_crm','rr_ledger','key_giveaways','key_dine','key_visits','key_waitlist','key_ideas','key_settings','key_quest','key_content','key_lb','key_talent','key_audit','lvr_rewards','lvr_coupons','lvr_points','dashboard','dashboard_crec','dashboard_adv_crec','dashboard_deleted','dashboard_adv_deleted','dashboard_rest_stg_crec','dashboard_advertisers','dashboard_advertisers_shared','settings','round1','members','private','pets','pet_game','coupons','coupon_pages','outreach','kt_outreach','lvr_data','users','admin','backup','leads','test','zz_probe']);
-const dir = '.github/db-task/rules';
-for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json'))) {
-  try { const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8').split('__OWNER_UID__').join('X').split('__VIEWER_UID__').join('X').split('__TREASURER_UID__').join('X')); const r = j.rules || j; Object.keys(r).forEach(k => { if (!k.startsWith('.') && !k.startsWith('$')) names.add(k); }); } catch (e) {}
-}
-async function probe(p, q) {
-  for (let a = 0; a < 4; a++) { const r0 = await fetch(DB + p + '.json?shallow=true' + (q || ''), { signal: AbortSignal.timeout(20000) }).catch(() => null); if (r0 && r0.status !== 429) break; await new Promise(z => setTimeout(z, 6000)); }
-  await new Promise(z => setTimeout(z, 1200));
-  try { const r = await fetch(DB + p + '.json?shallow=true' + (q || ''), { signal: AbortSignal.timeout(20000) }); let n = ''; if (r.ok) { const j = await r.json(); n = j && typeof j === 'object' ? ' keys=' + Object.keys(j).length : ' value=' + (j === null ? 'null(empty)' : typeof j); } return r.status + n; }
-  catch (e) { return 'ERR ' + e.message; }
-}
+const mask = s => String(s).replace(/[A-Za-z]/g, 'a').replace(/[0-9]/g, '9').slice(0, 40);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function shallow(p) { for (let a = 0; a < 4; a++) { const r = await fetch(DB + p + '.json?shallow=true').catch(() => null); if (r && r.status === 429) { await sleep(6000); continue; } await sleep(900); if (!r || !r.ok) return { status: r ? r.status : 'ERR' }; const j = await r.json(); return { status: 200, j }; } return { status: 429 }; }
 (async () => {
-  console.log('ROOT listing as a stranger: ' + await probe(''));
-  const out = [];
-  for (const n of [...names].sort()) { const s = await probe('/' + n); out.push(n + ' -> ' + s); }
-  console.log('stranger GET (shallow):'); out.forEach(l => console.log('  ' + l));
-  const open = out.filter(l => /-> 200 keys=|-> 200 value=(?!null)/.test(l));
-  console.log('PUBLICLY LISTABLE (200 with data): ' + open.length); open.forEach(l => console.log('  OPEN ' + l));
+  for (const n of ['lvr_rewards', 'lvr_points', 'lvr_refcodes', 'lvr_instagram_index', 'dashboard']) {
+    const r = await shallow('/' + n);
+    if (r.status !== 200 || !r.j || typeof r.j !== 'object') { console.log(n + ': ' + r.status); continue; }
+    const ks = Object.keys(r.j);
+    console.log(n + ': ' + ks.length + ' keys: ' + ks.slice(0, 40).map(mask).join(' | '));
+    for (const k of ks.slice(0, 6)) {
+      const c = await shallow('/' + n + '/' + encodeURIComponent(k));
+      if (c.status === 200 && c.j && typeof c.j === 'object') { const ck = Object.keys(c.j); console.log('   ' + mask(k) + ' -> ' + ck.length + ' children, e.g. ' + ck.slice(0, 12).map(mask).join(' | ')); }
+      else console.log('   ' + mask(k) + ' -> ' + (c.status === 200 ? 'leaf value' : c.status));
+    }
+  }
 })();
 NODE
-node /tmp/probe.js
+node /tmp/shape.js
