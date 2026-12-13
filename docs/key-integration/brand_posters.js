@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const SRC = {
   'rewards-software-tour-poster-v3': 'RENDER:/home/user/Instagram/docs/key-integration/video-sources/rewards-software-poster.html',
-  'key-rewards-and-software-poster-v3': 'video/key-rewards-and-software-poster-v3.jpg',
+  'key-rewards-and-software-poster-v4': 'video/key-rewards-and-software-poster-v4.jpg',
   'guest-data-security-poster-v3': 'video/guest-data-security-poster-v3.jpg',
   'restaurant-guest-journey-poster-v10': 'video/restaurant-guest-journey-poster-v10.jpg',
   'sales-rep-howto-poster': 'video/sales-rep-howto-poster.jpg',
@@ -17,6 +17,7 @@ const PHONE_STRIP = `<div style="position:absolute;left:0;right:0;bottom:0;heigh
 (async () => {
   const b = await chromium.launch();
   for (const [name, src] of Object.entries(SRC)) {
+    if (process.argv[2] && name !== process.argv[2]) continue;   // optional: only this cover
     const p = await b.newPage({ viewport: { width: 720, height: 1280 } });
     let bg;
     if (src.startsWith('RENDER:')) {
