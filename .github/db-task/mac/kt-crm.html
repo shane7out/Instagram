@@ -868,9 +868,9 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
   function dmButtons(p) {
     if (!p.ig) return '';
     var out = '';
-    if (!p.dm1At) out += '<button class="copy-btn dm-btn" data-dm="1" data-num="' + p.num + '">Message on Instagram</button>';
-    else if (!p.dm2At) out += '<button class="copy-btn dm-btn" data-dm="2" data-num="' + p.num + '">Follow-up message</button>';
-    else out += '<button class="copy-btn dm-btn" data-dm="2" data-num="' + p.num + '">Send another follow-up</button>';
+    if (!p.dm1At) out += '<button class="copy-btn dm-btn" data-dm="1" data-num="' + String(p.num).replace(/[^0-9A-Za-z_-]/g,'') + '">Message on Instagram</button>';
+    else if (!p.dm2At) out += '<button class="copy-btn dm-btn" data-dm="2" data-num="' + String(p.num).replace(/[^0-9A-Za-z_-]/g,'') + '">Follow-up message</button>';
+    else out += '<button class="copy-btn dm-btn" data-dm="2" data-num="' + String(p.num).replace(/[^0-9A-Za-z_-]/g,'') + '">Send another follow-up</button>';
     return out;
   }
   function sendDm(p, which) {
@@ -919,7 +919,7 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
             '<div class="card-name">' + escapeHtml(p.name || '(no name)') + '</div>' +
             '<div class="card-vertical">' + escapeHtml(p.vertical || '') + '</div>' +
           '</div>' +
-          '<select class="status-select status-' + (p.status||'pending') + '" data-num="' + p.num + '">' +
+          '<select class="status-select status-' + String(p.status||'pending').replace(/[^a-z_-]/gi,'') + '" data-num="' + String(p.num).replace(/[^0-9A-Za-z_-]/g,'') + '">' +
             ['pending','contacted','responded','meeting','client','dead'].map(function(s){
               return '<option value="' + s + '"' + (p.status===s?' selected':'') + '>' + statusLabel(s) + '</option>';
             }).join('') +
@@ -936,7 +936,7 @@ div[style*="2147482500"] > form #oaNo{color:#ffffff!important;border-color:rgba(
         '<div class="card-actions">' +
           phoneAction + emailAction +
           dmButtons(p) +
-          '<button class="copy-btn" data-num="' + p.num + '">Copy outreach script</button>' +
+          '<button class="copy-btn" data-num="' + String(p.num).replace(/[^0-9A-Za-z_-]/g,'') + '">Copy outreach script</button>' +
           '<button class="edit-btn" data-num="' + p.num + '">Edit</button>' +
           '<button class="del-btn" data-num="' + p.num + '">Remove</button>' +
         '</div>' +

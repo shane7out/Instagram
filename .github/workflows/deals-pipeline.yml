@@ -10,13 +10,13 @@ on:
         required: true
         default: 'auth-test'
 permissions:
-  contents: write
+  contents: read
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: run pipeline
         env:
           FIREBASE_DEALS_SA: ${{ secrets.FIREBASE_DEALS_SA }}

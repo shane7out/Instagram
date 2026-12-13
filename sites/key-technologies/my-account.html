@@ -1609,7 +1609,7 @@
         var r = myReceipts[id];
         var biz = (directory[r.slug] && directory[r.slug].bizName) || r.slug;
         var st = r.status || 'pending';
-        var label = st === 'approved' ? ('+' + (r.pointsAwarded || 0) + ' rewards') : (st === 'rejected' ? 'Not approved' : 'Pending review');
+        var label = st === 'approved' ? ('+' + (Number(r.pointsAwarded) || 0) + ' rewards') : (st === 'rejected' ? 'Not approved' : 'Pending review');
         return '<div class="hist-row"><div class="hist-main"><div class="hist-item">' + escapeHtml(biz) + ' · $' + Number(r.amount || 0).toFixed(2) + '</div>' +
           '<div class="hist-sub">Receipt ' + escapeHtml(r.receiptNo || '') + (r.submittedAt ? ' · ' + new Date(r.submittedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '') + '</div></div>' +
           '<div class="rcpt-badge ' + st + '">' + label + '</div></div>';
@@ -2109,7 +2109,7 @@
       if ((r.decidedAt || 0) < weekAgo) { seen[id] = 1; changed = true; return; }
       var biz = (directory[r.slug] && directory[r.slug].bizName) || r.slug;
       out += r.status === 'approved'
-        ? '<div class="notice ok">🎉 Your $' + Number(r.amount || 0).toFixed(2) + ' receipt at ' + escapeHtml(biz) + ' was approved: +' + (r.pointsAwarded || 0) + ' rewards!' + (r.welcomeAwarded ? ' Plus ' + r.welcomeAwarded + ' welcome rewards 🎁' : '') + '</div>'
+        ? '<div class="notice ok">🎉 Your $' + Number(r.amount || 0).toFixed(2) + ' receipt at ' + escapeHtml(biz) + ' was approved: +' + (Number(r.pointsAwarded) || 0) + ' rewards!' + (r.welcomeAwarded ? ' Plus ' + r.welcomeAwarded + ' welcome rewards 🎁' : '') + '</div>'
         : '<div class="notice no">Your $' + Number(r.amount || 0).toFixed(2) + ' receipt at ' + escapeHtml(biz) + ' could not be approved.</div>';
       seen[id] = 1; changed = true;
     });

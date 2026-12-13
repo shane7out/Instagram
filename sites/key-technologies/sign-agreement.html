@@ -233,7 +233,7 @@ function pkOf(id){for(var i=0;i<cfg.pk.length;i++)if(cfg.pk[i][0]===id)return cf
 document.title='Service Agreement | '+cfg.short;
 $('parties').textContent='KeyTechnologies.si and '+cfg.client;
 $('offer').textContent=cfg.ends?'Offer valid until '+cfg.ends:'Offer valid for 10 days';
-if(cfg.logo){$('logo').src='/'+cfg.logo;$('logo').alt=cfg.client+' logo'}else $('logo').classList.add('hide');
+if(cfg.logo&&/^[A-Za-z0-9_\-][A-Za-z0-9_\-\/.]*\.(png|jpe?g|svg|webp)$/.test(cfg.logo)&&cfg.logo.indexOf('..')<0&&cfg.logo.indexOf('//')<0){$('logo').src='/'+cfg.logo;$('logo').alt=cfg.client+' logo'}else $('logo').classList.add('hide');
 $('nmB').value=cfg.signer||'Shane Christensen';
 
 /* ---------- the agreement text (used on screen and in the PDF) ---------- */

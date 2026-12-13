@@ -82,6 +82,7 @@
   function doc() { try { return $('rpFrame').contentDocument; } catch (e) { return null; } }
   function win() { try { return $('rpFrame').contentWindow; } catch (e) { return null; } }
   function ripple(x, y) {
+    x = Number(x) || 0; y = Number(y) || 0; // never trust the stored values as text
     var d = doc(); if (!d || !d.body) return;
     var el = d.createElement('div');
     el.style.cssText = 'position:absolute;left:' + x + 'px;top:' + y + 'px;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid #00a8e1;border-radius:50%;background:rgba(34,192,247,.35);pointer-events:none;z-index:2147483647;';
@@ -89,6 +90,7 @@
     try { var a = el.animate([{ transform: 'scale(.4)', opacity: 1 }, { transform: 'scale(1.5)', opacity: .15 }], { duration: 1100, fill: 'forwards' }); a.onfinish = function () { el.remove(); }; } catch (e) { setTimeout(function () { el.remove(); }, 1100); }
   }
   function pointer(x, y) {
+    x = Number(x) || 0; y = Number(y) || 0;
     var d = doc(); if (!d || !d.body) return;
     var el = d.getElementById('rp-ptr');
     if (!el) { el = d.createElement('div'); el.id = 'rp-ptr'; el.style.cssText = 'position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#00a8e1;border:2px solid #fff;pointer-events:none;z-index:2147483646;transition:left .25s linear,top .25s linear;'; d.documentElement.appendChild(el); }
