@@ -1401,3 +1401,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 931. 2026-12-13 Kyuramen (@kyuramen.official, national ramen chain, opened in Las Vegas Aug 3 2026) added to the LVR restaurant database as 60115 from Shane's screenshot (rule 10a; dedup first, verified, pending). Las Vegas street address not in the screenshot. task.sh no-op.
 
 932. 2026-12-14 Shane: the big visitor map now zooms in as far as possible (limit raised from zoom 18 to 23; street tiles go to 19, beyond that the picture is enlarged). key-pageviews.html.
+
+933. 2026-12-14 Shane: card text and buttons on the LVR dashboard are "too small or too big, I want everything smaller so it fits". Mac script mac/dashboard-fit.sh (fenced style block KTFIT, name 16 px, tag 11 px, buttons 11.5 px, tighter gaps; undo with UNDO=1; backup index.html.bak-fit). Tested on a stand-in card at 390 px, not on the live page. Shane runs it on the Mac.
