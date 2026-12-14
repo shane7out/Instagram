@@ -1197,7 +1197,7 @@ document.addEventListener("click", function (e) { if (e.target.closest && e.targ
 // ---------- the big pop-up map (Shane 2026-12-08: "give me a pop-up map of where everybody is coming from ... zoom in with my fingers ... a little X in the corner to close") ----------
 // Tap a map (or "Open the big map"): a full-screen street map with every place on it. Two fingers pinch to zoom (and move), one finger drags, a double tap zooms in, the + and - buttons and the mouse wheel work too.
 // Tap a dot for the place and its latest visitor. The X (top right) or Escape closes it. Map pictures: OpenStreetMap, the one approved map host; the tiles are darkened here with a filter.
-var MP = null;
+var MP = null, MP_MAXZ = 23; // Shane 2026-12-14: zoom in as far as possible. OpenStreetMap tiles stop at 19; beyond that the same picture is simply enlarged.
 function mapPoints() {
   var now = Date.now(), by = {};
   (LASTV || []).forEach(function (v) {
@@ -1254,7 +1254,7 @@ function mpMarkers() {
   });
 }
 function mpRender() {
-  if (!MP) return; var z = MP.z, S = 256 * Math.pow(2, z), c = mproj(MP.lat, MP.lon, S), W = MP.W, H = MP.H, zi = Math.max(1, Math.min(18, Math.round(z))), sc = Math.pow(2, z - zi), Si = 256 * Math.pow(2, zi), ci = mproj(MP.lat, MP.lon, Si), n = Math.pow(2, zi), layer = $("mpTiles");
+  if (!MP) return; var z = MP.z, S = 256 * Math.pow(2, z), c = mproj(MP.lat, MP.lon, S), W = MP.W, H = MP.H, zi = Math.max(1, Math.min(19, Math.round(z))), sc = Math.pow(2, z - zi), Si = 256 * Math.pow(2, zi), ci = mproj(MP.lat, MP.lon, Si), n = Math.pow(2, zi), layer = $("mpTiles");
   var hw = W / 2 / sc, hh = H / 2 / sc, need = {};
   for (var tx = Math.floor((ci[0] - hw) / 256); tx <= Math.floor((ci[0] + hw) / 256); tx++) for (var ty = Math.floor((ci[1] - hh) / 256); ty <= Math.floor((ci[1] + hh) / 256); ty++) {
     if (ty < 0 || ty >= n) continue; var key = zi + "/" + tx + "/" + ty; need[key] = 1;
@@ -1269,7 +1269,7 @@ function mpRender() {
   MP.pts.forEach(function (p, i) { var q = mproj(p.lat, p.lon, S), x = W / 2 + q[0] - c[0], y = H / 2 + q[1] - c[1]; p.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)"; p.el.style.display = (x < -60 || y < -60 || x > W + 60 || y > H + 60) ? "none" : ""; p.lbl.style.display = (i < 6 || p.n >= maxN * 0.3 || z >= 6 || i === MP.sel) ? "" : "none"; var flip = x > W - 190; p.lbl.style.left = flip ? "auto" : (Math.round(p.sz / 2 + 6) + "px"); p.lbl.style.right = flip ? (Math.round(p.sz / 2 + 6) + "px") : "auto"; p.el.classList.toggle("sel", i === MP.sel); });
 }
 function mpZoomAt(sx, sy, newZ) {
-  if (!MP) return; newZ = Math.max(1.2, Math.min(18, newZ)); var S0 = 256 * Math.pow(2, MP.z), c0 = mproj(MP.lat, MP.lon, S0), g = minv(c0[0] + sx - MP.W / 2, c0[1] + sy - MP.H / 2, S0);
+  if (!MP) return; newZ = Math.max(1.2, Math.min(MP_MAXZ, newZ)); var S0 = 256 * Math.pow(2, MP.z), c0 = mproj(MP.lat, MP.lon, S0), g = minv(c0[0] + sx - MP.W / 2, c0[1] + sy - MP.H / 2, S0);
   var S1 = 256 * Math.pow(2, newZ), pg = mproj(g[0], g[1], S1), nc = minv(pg[0] - (sx - MP.W / 2), pg[1] - (sy - MP.H / 2), S1);
   MP.z = newZ; MP.lat = Math.max(-80, Math.min(80, nc[0])); MP.lon = ((nc[1] + 540) % 360) - 180; mpRender();
 }

@@ -1399,3 +1399,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 930. 2026-12-13 Tacos El Viejón (@tacos_elviejonlv, (702) 610-2612, Las Vegas) added to the LVR restaurant database as 60114 from Shane's screenshot (standing rule 10a; dedup first, verified, status pending). task.sh back to no-op.
 
 931. 2026-12-13 Kyuramen (@kyuramen.official, national ramen chain, opened in Las Vegas Aug 3 2026) added to the LVR restaurant database as 60115 from Shane's screenshot (rule 10a; dedup first, verified, pending). Las Vegas street address not in the screenshot. task.sh no-op.
+
+932. 2026-12-14 Shane: the big visitor map now zooms in as far as possible (limit raised from zoom 18 to 23; street tiles go to 19, beyond that the picture is enlarged). key-pageviews.html.
