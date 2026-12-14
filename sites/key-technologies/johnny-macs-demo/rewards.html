@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style id="EARLYDARK">html,body{background:#0f171e!important}</style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Johnny Mac's Rewards Demo | KeyTechnologies.si</title>
+<meta name="description" content="A rewards program with Johnny Mac's own name and look. Sample people and sample numbers.">
+<meta name="theme-color" content="#0f171e">
+<link rel="stylesheet" href="/fonts/lato.css">
+<style>
+:root{--bg:#0f171e;--card:#16222f;--line:rgba(255,255,255,.22);--ink:#fff;--dim:rgba(255,255,255,.78);--key:#00a8e1;--key2:#00a8e1;--warn:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.45 Lato,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.demo{background:#0f171e;color:#ffffff;font-size:14px;line-height:1.35;text-align:center;padding:8px 14px;border-bottom:1px solid #00a8e1}.demo b{color:#fff}
+.col{max-width:480px;margin:0 auto;padding:0 16px 60px}
+header{display:flex;align-items:center;gap:12px;padding:14px 0 6px}header img{height:60px;width:auto}header b{font-size:20px;line-height:1.2;flex:1}
+.reset{background:none;border:1px solid rgba(255,255,255,.4);color:var(--dim);border-radius:10px;padding:8px 12px;font:700 14px Lato,system-ui,sans-serif;cursor:pointer}
+.guide{background:#16222f;border:1px solid var(--line);border-radius:16px;padding:6px 14px;margin:8px 0 12px}
+.guide summary{cursor:pointer;font-weight:900;padding:8px 0;font-size:17px}
+.guide ol{list-style:none;margin:0;padding:0 0 8px}.guide li{padding:7px 0 7px 34px;position:relative;color:var(--dim);font-size:16px;line-height:1.35}
+.guide li::before{content:"";position:absolute;left:2px;top:9px;width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.4)}
+.guide li.done{color:#fff}.guide li.done::before{background:var(--key);border-color:var(--key);content:"✓";color:#0f171e;font-weight:900;font-size:14px;text-align:center;line-height:16px}
+.guide li.now{color:#fff;font-weight:700}.guide li.now::before{border-color:var(--key2)}
+.next{background:rgba(0,168,225,.14);border:1px solid var(--key);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:17px;font-weight:700}
+.tabs{display:flex;gap:8px;margin:0 0 14px}.tabs button{flex:1;padding:12px 8px;border-radius:14px;border:2px solid rgba(255,255,255,.28);background:transparent;color:var(--dim);font:900 16px/1.2 Lato,system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--key);border-color:var(--key);color:#0f171e}
+.card{background:linear-gradient(135deg,#1a2a3b 0%,#16222f 60%,#0f171e 100%);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:14px 16px 12px;margin:0 0 12px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.ahead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.14)}.ahead b{font-size:17px;white-space:nowrap}.ahead span{font-size:13px;color:var(--dim)}
+.card small{display:block;color:var(--dim);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.stat{background:#16222f;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}.stat b{display:block;font-size:22px;color:#fff}.stat small{color:var(--dim);font-size:13px}
+h2{font-size:18px;margin:18px 0 8px;font-weight:900}
+.box{background:#16222f;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+label{display:block;color:var(--dim);font-size:15px;font-weight:700;margin:0 0 6px}
+input,select{width:100%;font:700 22px Lato,system-ui,sans-serif;padding:11px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.45);background:#0f171e;color:#fff}
+input::placeholder{color:rgba(255,255,255,.55);font-weight:400;font-size:17px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:4px solid var(--key2);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:stretch;margin-top:10px}.row input{flex:1.3;min-width:0;text-align:center}
+.btn{border:0;border-radius:14px;background:var(--key);color:#0f171e;font:900 20px Lato,system-ui,sans-serif;padding:12px 16px;cursor:pointer;min-height:56px}.btn:active{background:#00a8e1}
+.row .btn{flex:1}.btn.full{width:100%;margin-top:10px}
+.ghost{background:none;border:0;color:var(--key2);font:700 16px Lato,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:10px;display:block;margin:6px auto 0}
+.msg{min-height:22px;margin:8px 0 0;font-weight:700;font-size:16px;text-align:center;color:var(--key2)}.msg.err{color:#fff;background:rgba(0,168,225,.18);border-radius:8px;padding:6px 10px}
+.act{list-style:none;margin:0;padding:0;background:#16222f;border:1px solid var(--line);border-radius:16px;padding:2px 14px}
+.act li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:17px;line-height:1.3}.act li:last-child{border-bottom:0}
+.act small{display:block;color:rgba(255,255,255,.7);font-size:13px}.amt{font-weight:900;white-space:nowrap}.in{color:var(--key2)}.empty{color:rgba(255,255,255,.7);padding:14px 0;text-align:center;font-size:16px}
+.fine{font-size:14px;color:rgba(255,255,255,.8);margin-top:20px;line-height:1.45}
+.hide{display:none}
+
+.gc{position:relative;width:100%;aspect-ratio:1.4/1;border-radius:20px;padding:18px 20px 22px;color:#0f171e;text-align:left;border:0;overflow:hidden;display:flex;flex-direction:column;
+ background:linear-gradient(135deg,#f7dc8a 0%,#d9a93a 28%,#f3d37a 48%,#b9851f 72%,#e6bf5a 100%);
+ box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 6px rgba(80,50,0,.35)}
+.gc::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 42%,transparent 54%);pointer-events:none}
+.gc::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(255,255,255,.25);box-shadow:0 0 0 22px rgba(255,255,255,.07),0 0 0 44px rgba(255,255,255,.05);pointer-events:none}
+.gc>*{position:relative;z-index:1;flex-shrink:0}
+.gc .brand{font-weight:900;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#0f171e;text-shadow:-1px -1px 0 rgba(255,255,255,.75),1px 1px 0 rgba(60,35,0,.35),0 2px 3px rgba(60,35,0,.25)}
+.gc .nm{margin-top:6px;font-weight:900;font-size:21px;line-height:1.15;color:#0f171e;text-shadow:-1px -1px 0 rgba(255,255,255,.75),1px 1px 0 rgba(60,35,0,.35),0 2px 3px rgba(60,35,0,.25);padding-right:70px}
+.gc .chip{margin-top:10px;margin-bottom:14px;width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#e9d38a,#a97d1c);border:1px solid rgba(80,50,0,.45);box-shadow:inset 0 0 0 4px rgba(255,255,255,.18);position:relative}
+.gc .crow{display:flex;align-items:center;justify-content:space-between;margin-top:6px;margin-bottom:8px}.gc .crow .chip{margin:0}.gc .rrlock{display:flex;align-items:center}.gc .rrlock img{display:block;height:54px;width:auto}.gc.sm .rrlock img{height:32px}
+.gc .rrlock{display:flex;align-items:center;gap:8px}.gc .rrt{font-weight:900;font-size:9.5px;letter-spacing:.14em;line-height:1.25;text-transform:uppercase;text-align:right;color:#0f171e;text-shadow:0 1px 0 rgba(255,255,255,.6)}.gc .rrbadge{position:relative;width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 2px 5px rgba(60,35,0,.35)}.gc .rrbadge img{display:block;width:100%;height:100%}.gc.sm .rrbadge{width:32px;height:32px}.gc.sm .rrt{font-size:7.5px}
+.gc .rrmark{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;letter-spacing:-.04em;color:#0f171e;border:2px solid #0f171e;box-shadow:inset 0 0 0 3px rgba(255,255,255,.28),inset 0 0 0 4px rgba(15,23,30,.55),0 1px 0 rgba(255,255,255,.7);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%);text-shadow:0 1px 0 rgba(255,255,255,.6);padding-right:1px}.gc .bal b::after{content:'';font-size:.42em;font-weight:900;letter-spacing:.08em;margin-left:2px}
+.gc .chip::before,.gc .chip::after{content:"";position:absolute;background:rgba(80,50,0,.45)}.gc .chip::before{left:0;right:0;top:50%;height:1px}.gc .chip::after{top:0;bottom:0;left:50%;width:1px}
+.gc .num{margin-top:auto;padding-top:12px;font-weight:700;font-size:18px;letter-spacing:.16em;font-variant-numeric:tabular-nums;color:#0f171e;text-shadow:-1px -1px 0 rgba(255,255,255,.75),1px 1px 0 rgba(60,35,0,.35),0 2px 3px rgba(60,35,0,.25)}
+.gc .bal{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(90,55,0,.35);box-shadow:0 -1px 0 rgba(255,255,255,.6)}
+.gc .bal small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;padding-bottom:5px;color:#0f171e;text-shadow:-1px -1px 0 rgba(255,255,255,.75),1px 1px 0 rgba(60,35,0,.35),0 2px 3px rgba(60,35,0,.25)}
+.gc .bal b{font-size:32px;line-height:1;font-weight:900;letter-spacing:.01em;color:#0f171e;text-shadow:-1px -1px 0 rgba(255,255,255,.75),1px 1px 0 rgba(60,35,0,.35),0 2px 3px rgba(60,35,0,.25)}
+.gc .tb{position:absolute;right:18px;top:14px;font-weight:900;font-size:17px;display:none;z-index:2;color:#0f171e;text-shadow:-1px -1px 0 rgba(255,255,255,.75),1px 1px 0 rgba(60,35,0,.35),0 2px 3px rgba(60,35,0,.25)}
+.gc.sm{border-radius:16px;padding:13px 14px 11px}.gc.sm .brand{font-size:10px}.gc.sm .nm{font-size:15px;margin-top:4px;padding-right:0}.gc.sm .chip{margin-top:9px;margin-bottom:8px;width:34px;height:25px;border-radius:5px}.gc.sm .num{font-size:13px;letter-spacing:.1em;padding-top:10px}.gc.sm .bal{margin-top:6px;padding-top:6px}.gc.sm .bal small{font-size:9px;padding-bottom:3px}.gc.sm .bal b{font-size:22px;text-shadow:-1px -1px 0 rgba(255,255,255,.75),1px 1px 0 rgba(60,35,0,.35),0 2px 3px rgba(60,35,0,.25)}.gc.sm::after{display:none}
+.gc .lgs{position:absolute;right:12px;top:10px;display:flex;gap:5px;z-index:2}.gc .lgs img{height:30px;width:auto;max-width:56px;object-fit:contain;border-radius:5px;background:rgba(255,255,255,.35)}
+
+
+.pcard{position:relative;border-radius:20px;padding:18px 18px 16px;margin:0 0 12px;background:linear-gradient(135deg,#00a8e1 0%,#0b6f99 62%,#0f2a3d 100%);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pcard .who{font-size:15px;font-weight:700;opacity:.9}.pcard .pts{font-size:54px;font-weight:900;line-height:1.05;margin:4px 0 2px}.pcard .pl{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.bar{height:12px;border-radius:6px;background:rgba(255,255,255,.28);margin:14px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;border-radius:6px;transition:width .5s}
+.pcard .nx{font-size:16px;font-weight:700}
+.rw{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;background:#16222f;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 10px}
+.rw img{width:72px;height:72px;object-fit:cover;border-radius:12px}.rw b{display:block;font-size:18px;line-height:1.25}.rw small{color:var(--dim);font-size:14px}
+.rw .btn{font-size:16px;min-height:46px;padding:8px 14px}.rw .btn[disabled]{background:rgba(255,255,255,.14);color:rgba(255,255,255,.6);cursor:default}
+.code{background:#fff;color:#0f171e;border-radius:16px;padding:16px;margin:0 0 12px;text-align:center}.code b{display:block;font-size:44px;letter-spacing:.14em;line-height:1.1}.code span{font-size:16px;font-weight:700}
+.rules{display:grid;gap:8px}.rules div{display:flex;justify-content:space-between;gap:10px;font-size:17px;border-bottom:1px solid rgba(255,255,255,.14);padding:6px 0}.rules div:last-child{border:0}.rules b{text-align:right}
+</style>
+</head>
+<body>
+<div class="demo"><b>Working demo.</b> Sample people and sample numbers. Nothing is connected to a register or a bank. Johnny Mac's chooses every rule you see here.</div>
+<div class="col">
+<header><img src="img/logo.png" alt="" width="64" height="60"><b>Johnny Mac's Rewards</b><button class="reset" id="reset" type="button">Start over</button></header>
+<div class="next" id="next" role="status"></div>
+<div class="tabs" role="tablist" aria-label="Choose who you are">
+ <button type="button" role="tab" id="tabCust" aria-selected="true" data-v="cust">Maria<br><span style="font-weight:400;font-size:13px">customer's phone</span></button>
+ <button type="button" role="tab" id="tabRest" aria-selected="false" data-v="rest">Johnny Mac's<br><span style="font-weight:400;font-size:13px">your screen</span></button>
+</div>
+
+<section id="vCust" aria-labelledby="tabCust">
+ <div class="pcard"><div class="who" id="cWho"></div><div class="pts" id="cPts"></div><div class="pl">Johnny Mac's Rewards points</div>
+  <div class="bar"><i id="cBar" style="width:0"></i></div><div class="nx" id="cNext"></div></div>
+ <div class="code hide" id="cCode"><span>Show this at the counter</span><b id="cCodeNum"></b><span id="cCodeWhat"></span></div>
+ <h2>Pick a reward</h2>
+ <div id="cRewards"></div>
+ <h2>My activity</h2>
+ <ul class="act" id="cAct"></ul>
+</section>
+
+<section id="vRest" class="hide" aria-labelledby="tabRest">
+ <div class="two"><div class="stat"><b id="rMembers"></b><small>members</small></div><div class="stat"><b id="rGiven"></b><small>points given</small></div>
+  <div class="stat"><b id="rUsed"></b><small>rewards used</small></div><div class="stat"><b id="rBack"></b><small>came back this week</small></div></div>
+ <h2>A guest paid. Add the check.</h2>
+ <div class="box">
+  <label for="rWho">Which member?</label><select id="rWho"></select>
+  <label for="rAmt" style="margin-top:12px">Check total ($)</label><input id="rAmt" inputmode="decimal" value="63.01" autocomplete="off">
+  <div class="msg" id="rPreview"></div>
+  <button class="btn full" id="rAdd" type="button">Add the points</button>
+  <div class="msg" id="rMsg" role="status"></div>
+ </div>
+ <h2>Your rules</h2>
+ <div class="box"><div class="rules">
+  <div><span>Points earned</span><b>1 point per dollar, rounded up</b></div>
+  <div><span>Points last</span><b id="rExp"></b></div>
+  <div><span>Rewards</span><b>You pick them and the points they cost</b></div>
+ </div>
+ <label for="rExpSel" style="margin-top:12px">Should points expire?</label>
+ <select id="rExpSel"><option value="never">Never expire</option><option value="90">Expire after 90 days</option></select>
+ </div>
+ <h2>Recent activity</h2>
+ <ul class="act" id="rAct"></ul>
+</section>
+
+<p class="fine">Rewards are a perk with no cash value. Johnny Mac's decides the rewards, the points they cost, and whether points expire; customers always see which. This is a demo with made-up people and numbers. Nothing here is a promise of any result.</p>
+</div>
+<script>
+(function(){
+ var KEY='jm_rewards_demo_v1',$=function(i){return document.getElementById(i)};
+ var REW=[{id:'gb',n:'Garlic bread on the house',c:100,img:'img/garlicbread.jpg'},{id:'cn',n:'A cannoli for dessert',c:150,img:'img/cannoli.jpg'},{id:'rb',n:'Roast beef sandwich on us',c:300,img:'img/roastbeef.jpg'},{id:'pz',n:'A large pizza on us',c:500,img:'img/pizza.jpg'}];
+ function fresh(){return{who:'maria',exp:'never',used:0,given:0,coming:0,
+  m:{maria:{name:'Maria',pts:64},alex:{name:'Alex',pts:212},sam:{name:'Sam',pts:18}},
+  act:[{w:'maria',t:'Welcome points',p:64,d:'Joined at the table'},{w:'alex',t:'Check $212.00',p:212,d:'Earned'},{w:'sam',t:'Check $18.00',p:18,d:'Earned'}],code:null,step:0}}
+ var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||!S.m)S=fresh();
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+ function money(v){var n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(n)&&n>0&&n<10000?n:null}
+ function rup(n){return Math.ceil(n-1e-9)}
+ function view(v){$('vCust').classList.toggle('hide',v!=='cust');$('vRest').classList.toggle('hide',v!=='rest');
+  $('tabCust').setAttribute('aria-selected',v==='cust');$('tabRest').setAttribute('aria-selected',v==='rest');paint()}
+ function nextMsg(){var t;var M=S.m.maria;
+  if(S.step===0)t='Step 1: you are Maria. This is her points card. Tap "Johnny Mac\u2019s" to ring up a check.';
+  else if(S.step===1)t='Step 2: add the check. Maria earns points, rounded up to the next dollar.';
+  else if(S.step===2)t='Step 3: back on Maria\u2019s phone she can pick a reward.';
+  else t='Done. Johnny Mac\u2019s sees every point and every reward in its own screen. Tap Start over to try again.';
+  $('next').textContent=t}
+ function paint(){
+  var M=S.m.maria,next=null;REW.forEach(function(r){if(!next&&M.pts<r.c)next=r});
+  $('cWho').textContent='Maria \u00b7 (702) 555-0142';$('cPts').textContent=M.pts;
+  var top=next||REW[REW.length-1];$('cBar').style.width=Math.min(100,Math.round(M.pts/top.c*100))+'%';
+  $('cNext').textContent=next?(next.c-M.pts)+' more points to: '+next.n:'You can use any reward';
+  var box=$('cRewards');box.textContent='';
+  REW.forEach(function(r){var row=el('div','rw'),im=el('img');im.src=r.img;im.alt='';im.width=72;im.height=72;row.appendChild(im);
+   var tx=el('div');tx.appendChild(el('b',null,r.n));tx.appendChild(el('small',null,r.c+' points'));row.appendChild(tx);
+   var b=el('button','btn',M.pts>=r.c?'Use it':'Not yet');b.type='button';if(M.pts<r.c)b.disabled=true;b.addEventListener('click',function(){redeem(r)});row.appendChild(b);box.appendChild(row)});
+  var ul=$('cAct');ul.textContent='';var a=S.act.filter(function(x){return x.w==='maria'}).slice(-6).reverse();
+  if(!a.length)ul.appendChild(el('li','empty','No activity yet.'));
+  a.forEach(function(x){var li=el('li');var l=el('div');l.appendChild(document.createTextNode(x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+':'')+x.p));ul.appendChild(li)});
+  var c=S.code;$('cCode').classList.toggle('hide',!c);if(c){$('cCodeNum').textContent=c.n;$('cCodeWhat').textContent=c.w}
+  var tm=0,tp=0;Object.keys(S.m).forEach(function(k){tm++;});
+  $('rMembers').textContent=tm;$('rGiven').textContent=S.given;$('rUsed').textContent=S.used;$('rBack').textContent=S.coming;
+  var sel=$('rWho'),cur=sel.value||'maria';sel.textContent='';Object.keys(S.m).forEach(function(k){var o=el('option',null,S.m[k].name+' \u00b7 '+S.m[k].pts+' points');o.value=k;sel.appendChild(o)});sel.value=cur;
+  $('rExp').textContent=S.exp==='never'?'Never expire':'Expire after 90 days';$('rExpSel').value=S.exp;preview();
+  var ra=$('rAct');ra.textContent='';var all=S.act.slice(-6).reverse();
+  all.forEach(function(x){var li=el('li');var l=el('div');l.appendChild(document.createTextNode(S.m[x.w]?S.m[x.w].name+': '+x.t:x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+':'')+x.p));ra.appendChild(li)});
+  nextMsg()}
+ function preview(){var v=money($('rAmt').value);$('rPreview').textContent=v?('$'+v.toFixed(2)+' earns '+rup(v)+' points (rounded up)'):'Type the check total.'}
+ function redeem(r){var M=S.m.maria;if(M.pts<r.c)return;M.pts-=r.c;S.used++;
+  S.code={n:String(1000+Math.floor(Math.random()*9000)),w:r.n+' \u00b7 '+r.c+' points used'};
+  S.act.push({w:'maria',t:r.n,p:-r.c,d:'Used'});if(S.step<3)S.step=3;save();paint();$('cCode').scrollIntoView({behavior:'smooth',block:'center'})}
+ $('rAdd').addEventListener('click',function(){var v=money($('rAmt').value);if(!v){$('rMsg').textContent='Type the check total, like 63.01.';$('rMsg').className='msg err';return}
+  var k=$('rWho').value,p=rup(v);S.m[k].pts+=p;S.given+=p;if(k==='maria'){S.coming++}
+  S.act.push({w:k,t:'Check $'+v.toFixed(2),p:p,d:'Earned, rounded up'});
+  $('rMsg').className='msg';$('rMsg').textContent=S.m[k].name+' earned '+p+' points.';if(k==='maria'&&S.step<2)S.step=2;save();paint()});
+ $('rAmt').addEventListener('input',preview);
+ $('rAmt').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('rAdd').click()}});
+ $('rExpSel').addEventListener('change',function(){S.exp=this.value;save();paint()});
+ $('tabCust').addEventListener('click',function(){view('cust')});
+ $('tabRest').addEventListener('click',function(){if(S.step<1)S.step=1;save();view('rest')});
+ $('reset').addEventListener('click',function(){S=fresh();save();$('rMsg').textContent='';view('cust')});
+ view('cust');
+})();
+</script>
+<p class="ktcredit" style="text-align:center;margin:22px 16px 28px;font:700 12px/1.3 Lato,system-ui,sans-serif;letter-spacing:.08em;opacity:.78"><!--KTCREDIT-->Design by <a href="https://keytechnologies.si/" style="color:inherit;text-decoration:underline">KeyTechnologies.si</a></p>
+<script src="../key-platform/kp-sound.js?v=20261205aa" defer></script><script src="../key-platform/menu-hint.js?v=20261205aa" defer></script><script src="../key-platform/pull-refresh.js?v=20261205aa" defer></script><script src="../key-platform/owner-door.js?v=20261205aa" defer></script></body>
+</html>

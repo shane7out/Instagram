@@ -12,6 +12,12 @@
   "status": "Demo"
  },
  {
+  "name": "Johnny Mac's own rewards program",
+  "href": "johnny-macs-demo/rewards.html",
+  "about": "A points program with the restaurant's own name and look: the customer's card, rewards he picks, and his own screen to add checks (rounded up) and set expiry.",
+  "status": "Demo (private)"
+ },
+ {
   "name": "Thin Blue 702 demo",
   "href": "thin-blue-702-demo/index.html",
   "about": "A demo made for a local brand, with its own look.",
