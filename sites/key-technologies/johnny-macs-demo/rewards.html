@@ -1,7 +1,16 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style id="EARLYDARK">html,body{background:#0f171e!important}</style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
+<meta charset="utf-8"><style id="EARLYDARK">html,body{background:#0f171e!important}
+.lock{filter:blur(5px);pointer-events:none;user-select:none;opacity:.55}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,10,8,.78);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.md{width:100%;max-width:400px;background:#171917;border:1px solid #1d6b3a;border-radius:20px;padding:22px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center}
+.md img{display:block;margin:0 auto 6px;object-fit:contain}.md h1{font-size:25px;margin:4px 0 10px}
+.md form{text-align:left}.md .btn{margin-top:16px}
+.gift{background:#0b3d1f;border:1px solid #1d6b3a;border-radius:12px;padding:10px 12px;margin:0 0 16px;color:#e9f5ee;font-weight:700;font-size:16px}
+.sub{color:var(--mute);margin:-4px 0 10px;font-size:15px}
+.ph{width:84px;height:84px;border-radius:12px;background:#0b3d1f;display:flex;align-items:center;justify-content:center;font-size:38px}
+</style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Johnny Mac's Rewards | KeyTechnologies.si</title>
@@ -57,20 +66,30 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint
 <div class="demo"><b>Working demo.</b> Sample person and sample numbers. Nothing is connected to a register or a bank.</div>
 <div class="col">
 
-<!-- SCREEN 1: log in -->
-<section id="sLogin">
- <div class="hero"><div class="in"><img src="img/logo.png" alt="" width="76" height="72"><div><div class="eyebrow">Drinks &bull; Food &bull; Gaming</div><h1>Johnny Mac's Rewards</h1></div></div></div>
- <p class="lead">Eat here, earn points, and turn them into your favorites from the menu.</p>
- <form id="fLogin" autocomplete="off"><label for="phone">Your phone number</label><input id="phone" inputmode="tel" value="(702) 555-0142" aria-describedby="hint">
- <button class="btn" type="submit">Log in</button><div class="msg" id="lmsg" role="status"></div></form>
- <p class="note" id="hint">Demo: the number is already filled in. In the real program each guest has a private link from sign-up.</p>
-</section>
+<!-- Pop-up sign in: the page behind stays locked until the guest signs in -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
+ <div class="md">
+  <img src="img/logo.png" alt="" width="84" height="80">
+  <div class="eyebrow">Johnny Mac's Rewards</div>
+  <h1 id="ovh">Sign in to see your rewards</h1>
+  <p class="gift">Everyone who signs up gets a free slice of pizza or a free cheesecake.</p>
+  <form id="fLogin" autocomplete="off">
+   <label for="nm">First name</label><input id="nm" value="Maria" maxlength="30" autocomplete="given-name">
+   <label for="phone" style="margin-top:12px">Phone number</label><input id="phone" inputmode="tel" value="(702) 555-0142" autocomplete="tel">
+   <button class="btn" type="submit">Sign in</button><div class="msg" id="lmsg" role="status"></div>
+  </form>
+  <p class="note">Demo: the name and number are already filled in. New here? Signing in adds you. In the real program each guest also gets a private link.</p>
+ </div>
+</div>
 
 <!-- SCREEN 2: everything -->
-<section id="sMain" class="hide">
+<section id="sMain" class="lock">
  <div class="top"><img src="img/logo.png" alt="" width="52" height="50"><b>Johnny Mac's Rewards</b><button class="out" id="out" type="button">Log out</button></div>
- <div class="pc"><div class="hi">Hi Maria</div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
- <h2>Pick your reward</h2>
+ <div class="pc"><div class="hi" id="hi"></div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
+ <h2>Your welcome gift</h2>
+ <p class="sub">A thank-you for signing up. Pick one.</p>
+ <div id="gifts"></div>
+ <h2>Rewards you can earn</h2>
  <div id="rewards"></div>
  <h2>How it works</h2>
  <div class="rules"><div><span>Earn</span><b>1 point per dollar, rounded up</b></div><div><span>Your points</span><b>Never expire</b></div><div><span>Redeem</span><b>One tap, one time</b></div></div>
@@ -89,14 +108,17 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint
   {id:'bg',n:'Johnny Mac\u2019s Burger',d:'From the grill, with fries',c:250,img:'img/burger.jpg'},
   {id:'rb',n:'Famous Roast Beef on a Kimmelweck roll',d:'With au jus and horseradish',c:300,img:'img/roastbeef.jpg'},
   {id:'pz',n:'Large 1-topping Pizza',d:'New York style, fresh dough daily',c:500,img:'img/pizza.jpg'}];
- function fresh(){return{on:false,pts:212,done:{},act:[{t:'Joined at the table',d:'Welcome points',p:64},{t:'Check $148.00',d:'Earned, rounded up',p:148}]}}
+ function fresh(){return{on:false,name:'',pts:0,done:{},gift:null,act:[]}}
+ var GIFTS=[{id:'slice',n:'A slice of New York pizza',d:'Fresh dough daily',img:'img/pizza.jpg'},{id:'cake',n:'A slice of cheesecake',d:'Ask your server what is in season',em:'\ud83c\udf70'}];
  var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S.pts!=='number')S=fresh();
  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
  function clock(ms){var d=new Date(ms),h=d.getHours(),m=d.getMinutes();return (h%12||12)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')}
  var busy=false;
  function paint(){
-  $('sLogin').classList.toggle('hide',S.on);$('sMain').classList.toggle('hide',!S.on);if(!S.on)return;
+  $('ov').classList.toggle('hide',S.on);$('sMain').classList.toggle('lock',!S.on);if(!S.on){$('pts').textContent='0';$('hi').textContent='';return}
+  $('hi').textContent='Hi '+S.name;
+  var gb=$('gifts');gb.textContent='';GIFTS.forEach(function(g){var used=S.gift&&S.gift.id===g.id,locked=S.gift&&!used,row=el('div','rw'+(used?' done':''));var r1=el('div','r1');if(g.img){var im=el('img');im.src=g.img;im.alt='';im.width=84;im.height=84;r1.appendChild(im)}else r1.appendChild(el('div','ph',g.em));var tx=el('div');tx.appendChild(el('b',null,g.n));tx.appendChild(el('small',null,g.d));tx.appendChild(el('small',null,'Free for signing up'));r1.appendChild(tx);row.appendChild(r1);if(used){var tk=el('div','tk');tk.appendChild(el('span',null,'Show this at the counter'));tk.appendChild(el('b',null,S.gift.code));tk.appendChild(el('span',null,'Redeemed at '+clock(S.gift.at)));row.appendChild(tk)}var a=el('div','act'),b=el('button','btn',used?'Redeemed':(locked?'Gift already used':'Redeem'));b.type='button';if(used||locked)b.disabled=true;else b.addEventListener('click',function(){takeGift(g,b)});a.appendChild(b);row.appendChild(a);gb.appendChild(row)});
   $('pts').textContent=S.pts;var nxt=null;REW.forEach(function(r){if(!nxt&&!S.done[r.id]&&S.pts<r.c)nxt=r});
   var tgt=nxt||REW[REW.length-1];$('bar').style.width=Math.min(100,Math.round(S.pts/tgt.c*100))+'%';
   $('nx').textContent=nxt?(nxt.c-S.pts)+' more points to '+nxt.n:'You have enough for any reward you have not used yet';
@@ -108,10 +130,13 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint
    var a=el('div','act'),b=el('button','btn',done?'Redeemed':(S.pts>=r.c?'Redeem':'Need '+(r.c-S.pts)+' more points'));b.type='button';
    if(done||S.pts<r.c)b.disabled=true;else b.addEventListener('click',function(){redeem(r,b)});a.appendChild(b);row.appendChild(a);box.appendChild(row)});
   var ul=$('act');ul.textContent='';S.act.slice(-6).reverse().forEach(function(x){var li=el('li'),l=el('div');l.appendChild(document.createTextNode(x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+':'')+x.p));ul.appendChild(li)})}
+ function takeGift(g,b){ if(busy||S.gift)return; busy=true; b.disabled=true; S.gift={id:g.id,code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:g.n,d:'Welcome gift',p:0});save();paint();busy=false}
  function redeem(r,b){ if(busy||S.done[r.id]||S.pts<r.c)return; busy=true; b.disabled=true; // redeems on the first tap and can never be tapped again
   S.pts-=r.c;S.done[r.id]={code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:r.n,d:'Redeemed',p:-r.c});save();paint();busy=false}
- $('fLogin').addEventListener('submit',function(e){e.preventDefault();var d=$('phone').value.replace(/\D/g,'');
-  if(d.length<10){$('lmsg').textContent='Please type your 10-digit phone number.';return}S.on=true;save();paint();window.scrollTo(0,0)});
+ $('fLogin').addEventListener('submit',function(e){e.preventDefault();var d=$('phone').value.replace(/\D/g,''),n=$('nm').value.trim().slice(0,30);
+  if(!n){$('lmsg').textContent='Please type your first name.';return}
+  if(d.length<10){$('lmsg').textContent='Please type your 10-digit phone number.';return}
+  var first=!S.name; S.on=true;S.name=n;if(first){S.pts=64;S.act=[{t:'Your first check $63.01',d:'Earned, rounded up',p:64},{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome',p:0}]}save();paint();window.scrollTo(0,0)});
  $('out').addEventListener('click',function(){S.on=false;save();paint();window.scrollTo(0,0)});
  $('reset').addEventListener('click',function(){S=fresh();save();paint();window.scrollTo(0,0)});
  paint();
