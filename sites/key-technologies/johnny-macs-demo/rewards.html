@@ -72,7 +72,7 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint
   <img src="img/logo.png" alt="" width="84" height="80">
   <div class="eyebrow">Johnny Mac's Rewards</div>
   <h1 id="ovh">Sign in to see your rewards</h1>
-  <p class="gift">Everyone who signs up gets a free slice of pizza or a free cheesecake.</p>
+  <p class="gift">Everyone who signs up gets 20 points and a free slice of pizza or a free cheesecake.</p>
   <form id="fLogin" autocomplete="off">
    <label for="nm">First name</label><input id="nm" value="Maria" maxlength="30" autocomplete="given-name">
    <label for="phone" style="margin-top:12px">Phone number</label><input id="phone" inputmode="tel" value="(702) 555-0142" autocomplete="tel">
@@ -136,7 +136,7 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint
  $('fLogin').addEventListener('submit',function(e){e.preventDefault();var d=$('phone').value.replace(/\D/g,''),n=$('nm').value.trim().slice(0,30);
   if(!n){$('lmsg').textContent='Please type your first name.';return}
   if(d.length<10){$('lmsg').textContent='Please type your 10-digit phone number.';return}
-  var first=!S.name; S.on=true;S.name=n;if(first){S.pts=64;S.act=[{t:'Your first check $63.01',d:'Earned, rounded up',p:64},{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome',p:0}]}save();paint();window.scrollTo(0,0)});
+  var first=!S.name; S.on=true;S.name=n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome points for signing up',p:20}]}save();paint();window.scrollTo(0,0)});
  $('out').addEventListener('click',function(){S.on=false;save();paint();window.scrollTo(0,0)});
  $('reset').addEventListener('click',function(){S=fresh();save();paint();window.scrollTo(0,0)});
  paint();
