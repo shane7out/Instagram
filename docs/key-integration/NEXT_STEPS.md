@@ -1403,3 +1403,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 932. 2026-12-14 Shane: the big visitor map now zooms in as far as possible (limit raised from zoom 18 to 23; street tiles go to 19, beyond that the picture is enlarged). key-pageviews.html.
 
 933. 2026-12-14 Shane: card text and buttons on the LVR dashboard are "too small or too big, I want everything smaller so it fits". Mac script mac/dashboard-fit.sh (fenced style block KTFIT, name 16 px, tag 11 px, buttons 11.5 px, tighter gaps; undo with UNDO=1; backup index.html.bak-fit). Tested on a stand-in card at 390 px, not on the live page. Shane runs it on the Mac.
+
+934. 2026-12-14 Shane: "make everything a little smaller on everything, so I do not scroll as much." dashboard-fit.sh now also zooms the whole LVR dashboard to 90% (body zoom) plus smaller card text; kt-crm.html body zoom .9 (needs deploy-kt-crm.sh); key-pageviews.html and key-inbox.html (website copies) text size 90% on iPhone (live on push). Zoom NOT used on the visitor map page (pinch maths). Public website pages unchanged: ask Shane if he wants them smaller too.

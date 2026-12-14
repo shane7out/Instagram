@@ -1,6 +1,6 @@
 #!/bin/bash
-# Shane 2026-12-14: "The words are too small or too big. I want everything smaller so it fits." Makes the text and buttons on every restaurant / advertiser card on the live
-# dashboard smaller and even (name 16 px, tag 11 px, buttons about 11.5 px, tighter gaps). ONE style block fenced by KTFIT-START / KTFIT-END, added just before </head>
+# Shane 2026-12-14: "The words are too small or too big. I want everything smaller so it fits." and "Just make everything a little smaller on everything, so I do not scroll as much."
+# Makes the whole live dashboard about 10% smaller (body zoom .9) and the text and buttons on every restaurant / advertiser card smaller and even. ONE style block fenced by KTFIT-START / KTFIT-END, added just before </head>
 # (re-running replaces it). Nothing else changes: no data, no PIN, no rule. The old page is kept as index.html.bak-fit in the dashboard folder.
 # To undo: run this script with UNDO=1 (it removes the block). Takes the live page, checks every script still parses, bumps the version so phones reload, uploads index.html.
 set +e
@@ -18,14 +18,14 @@ const fs=require('fs'),cp=require('child_process');let s=fs.readFileSync(process
 s=s.replace(/<!--KTFIT-START-->[\s\S]*?<!--KTFIT-END-->\n?/,'');
 if(!process.env.UNDO){
   const css=`<!--KTFIT-START--><style id="ktfit">
-/* Shane 2026-12-14: everything on the cards a little smaller and even, so it fits the phone */
+/* Shane 2026-12-14: everything a little smaller so there is less scrolling */
+body{zoom:.9}
 .card{padding:10px 11px!important}
 .card .card-top{gap:5px!important;margin-bottom:7px!important}
-.card .card-num{font-size:11px!important;min-width:22px!important}
-.card .ctag{font-size:11px!important;padding:3px 9px!important;margin-bottom:4px!important}
-.card .rname{font-size:16px!important;line-height:1.25!important;margin-bottom:4px!important}
-.card .info,.card .info *:not(button){font-size:12px!important;line-height:1.35!important}
-.card .btn,.card button.btn,.card .copy-btn{font-size:11.5px!important;padding:6px 9px!important;border-radius:9px!important;gap:3px!important;line-height:1.2!important}
+.card .card-num{font-size:12px!important;min-width:22px!important}
+.card .ctag{font-size:12px!important;padding:3px 9px!important;margin-bottom:4px!important}
+.card .rname{font-size:17px!important;line-height:1.25!important;margin-bottom:4px!important}
+.card .btn,.card button.btn,.card .copy-btn{font-size:12px!important;padding:6px 9px!important;border-radius:9px!important;gap:3px!important;line-height:1.2!important}
 .card .btn-interested,.card .btn-ghosted{font-size:13px!important;padding:5px 9px!important}
 </style><!--KTFIT-END-->
 `;
