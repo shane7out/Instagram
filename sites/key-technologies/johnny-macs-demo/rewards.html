@@ -350,7 +350,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   <div class="ban" role="img" aria-label="Johnny Mac's Sports Bar and Grill, since 1983"></div>
   <div class="in">
    <h1 id="ovh">Join Johnny Mac's Rewards</h1>
-   <p class="gift" id="ovgift">Everyone who signs up gets 20 points and a free dessert: cannolis or cheesecake.</p>
+   <p class="gift" id="ovgift">Everyone who signs up gets 20 points and a free appetizer: garlic bread or mozzarella sticks.</p>
    <form id="fLogin" autocomplete="off">
     <div class="jonly"><label for="nm">First name</label><input id="nm" value="Maria" maxlength="30" autocomplete="given-name"></div>
     <label for="em" style="margin-top:12px">Email</label><input id="em" type="email" inputmode="email" value="maria@example.com" autocomplete="email">
@@ -415,8 +415,8 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 <div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><div><a href="tel:+17025642121" style="color:inherit;text-decoration:none"><b>702-564-2121</b></a><span>Three locations: two in Henderson, Nevada &bull; one in Cedar City, Utah</span></div></div>
 <script>
 (function(){
- var DEMO_FRESH=true,KEY='jm_rewards_demo_v5',$=function(i){return document.getElementById(i)};
- var GIFTS=[{id:'cannoli',n:'Cannolis',d:'Made fresh',img:'img/cannoli.jpg'},{id:'cake',n:'Cheesecake',d:'Ask your server what is in season'}];
+ var DEMO_FRESH=true,KEY='jm_rewards_demo_v6',$=function(i){return document.getElementById(i)};
+ var GIFTS=[{id:'garlic',n:'Garlic Bread',d:'4 pieces, fresh from the oven',img:'img/garlicbread.jpg'},{id:'mozz',n:'Mozzarella Sticks',d:'Hot and crispy'}];
  var REW=[{id:'gb',n:'Garlic Bread',d:'4 pieces, fresh from the oven',c:10,img:'img/garlicbread.jpg'},
   {id:'cn',n:'Cannolis',d:'Made fresh',c:15,img:'img/cannoli.jpg'},
   {id:'bg',n:'Classic Burger',d:'Juicy, grilled to order',c:25,img:'img/real-burger.jpg'},
@@ -559,8 +559,8 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   $('hn').textContent=S.name;$('pts').textContent=S.pts;
   var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');drawLocs();drawDays();renderMenu();updateCart();
   var gb=$('gifts');gb.textContent='';
-  (function(){var c=el('div','panel rw gift2'),im=el('img','gp');im.src='img/cannoli.jpg';im.alt='Fresh cannolis with a chocolate drizzle';im.width=640;im.height=360;c.appendChild(im);
-   var tx=el('div','gt');tx.appendChild(el('b',null,'A free dessert, on us'));tx.appendChild(el('small',null,'Cannolis or a slice of cheesecake for signing up. Pick one.'));c.appendChild(tx);
+  (function(){var c=el('div','panel rw gift2'),im=el('img','gp');im.src='img/garlicbread.jpg';im.alt='Garlic bread with melted cheese and tomato, with marinara';im.width=640;im.height=360;c.appendChild(im);
+   var tx=el('div','gt');tx.appendChild(el('b',null,'A free appetizer, on us'));tx.appendChild(el('small',null,'Garlic bread or mozzarella sticks for signing up. Pick one.'));c.appendChild(tx);
    if(S.gift){var g0=GIFTS.filter(function(g){return g.id===S.gift.id})[0],tk=el('div','tk');tk.appendChild(el('span',null,'Show this at the counter'));tk.appendChild(el('b',null,S.gift.code));tk.appendChild(el('span',null,g0.n+' \u00b7 redeemed at '+clock(S.gift.at)));c.appendChild(tk)}
    var row=el('div','gb');GIFTS.forEach(function(g){var used=S.gift&&S.gift.id===g.id,locked=S.gift&&!used,bt=el('button','btn',used?'Redeemed':(locked?'Gift used':g.n));bt.type='button';if(used||locked)bt.disabled=true;else bt.addEventListener('click',function(){takeGift(g,bt)});row.appendChild(bt)});
    c.appendChild(row);gb.appendChild(c)})();

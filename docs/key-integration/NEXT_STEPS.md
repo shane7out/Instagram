@@ -1517,3 +1517,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 988. Wrote docs/key-integration/smartlead-setup-steps.md (12 steps for the Johnny Mac's neighbor email: sending domain, mailboxes, DNS, warm-up, list, campaign, test, launch small, opt-outs). Not started; new outside service needs Shane's OK.
 
 989. Neighbor email: Shane changed the offer from a free cheesecake to a free appetizer. Johnny Mac's must OK the change and name which appetizer(s). Draft updated, end date January 31, 2027 and no purchase needed kept.
+
+990. Johnny Mac's app: the welcome gift is a free appetizer only (garlic bread or mozzarella sticks), no dessert (Shane). Storage key v6. Johnny Mac's must confirm which appetizers. Older screenshot sets still show the dessert gift (screens 01, 02, 03, 26, 27, 37, 42 and short-set 01 and 10): retake if needed.

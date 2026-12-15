@@ -106,5 +106,5 @@ Water Street phone: 702-234-0907 (from Toast, chosen by Shane 2026-12-15; their 
 
 ## UPDATE 2026-12-15 (later): sign-up and welcome gift
 - Join screen (default): first name, email, birthday (month and day, optional), anniversary (month and day, optional). "Already a member? Sign in" switches to an email-only sign-in. Dates show on My Rewards under "Your special days".
-- Welcome gift is now a free dessert (cannolis or cheesecake), not a pizza slice.
+- Welcome gift is now a free appetizer (garlic bread or mozzarella sticks), not a dessert or a pizza slice (Shane 2026-12-15; Johnny Mac's still to confirm which appetizers).
 - Email sign-in link: built on Firebase Auth, off until the console step (docs/key-integration/johnny-macs-email-signin.md).
