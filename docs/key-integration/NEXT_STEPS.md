@@ -1485,3 +1485,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 973. Johnny Mac's app: the 43 years yellow band now runs edge to edge like the picture (it was inset and left-aligned on wide screens); Tuesday Corned Beef and Cabbage added to Specials and deals (info row, no price: it is not on the Toast menu and the specials graphic shows none).
 
 974. Johnny Mac's app: big yellow years banner removed (Shane); small gold badge in the top-left corner of the header picture shows the years since 1983 (43 now, 44 from 2027, computed).
+
+975. Johnny Mac's app: removed the 43 years badge and the years line in the sign-in pop-up (Shane doesn't like it), removed the green/white checkered trims at the top bar and above the footer (the piano-key look), top bar now reads JOHNNY MAC'S with REWARDS under it.
