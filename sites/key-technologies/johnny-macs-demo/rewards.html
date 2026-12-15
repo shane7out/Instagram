@@ -142,10 +142,18 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
 .rgrid .rw .btn{min-height:40px;font-size:14px;padding:7px 6px}
 .btn{min-height:46px;font-size:17px}
 .add{min-height:36px;padding:6px 16px;font-size:14px}.stp button{height:36px;width:40px}
+
+/* Shane 2026-12-15: the top of the page is too tall, make it compact */
+.demo{font-size:11.5px;padding:5px 12px;line-height:1.3}
+.top{padding:6px 12px;gap:9px;margin:0 -14px}.top img{width:36px;height:34px}.top b{font-size:15px;line-height:1.15}.top b span{font-size:10.5px;letter-spacing:.12em;margin-top:1px}
+.out{padding:5px 10px;font-size:12px;border-width:1.5px;border-radius:8px}
+.hero{aspect-ratio:900/330;background-position:center 30%}
+.hello{margin:12px 0 10px}.hello span{font-size:19px;padding:5px 14px;border-width:2px}
+.pc{padding:12px 14px 10px}.pc .pts{font-size:52px}
 </style>
 </head>
 <body>
-<div class="demo"><b>Working demo.</b> Sample person and sample numbers. Nothing is connected to a register or a bank.</div>
+<div class="demo"><b>Working demo.</b> Sample person and numbers. Nothing is connected to a register or a bank.</div>
 <div class="mv hide" id="mv" role="dialog" aria-modal="true" aria-label="Johnny Mac's menu"><div class="bar2"><b>The menu</b><button type="button" id="mz">Zoom in</button><button type="button" id="mx">Close</button></div><div class="sc"><img src="img/menu.jpg" alt="Johnny Mac's menu: appetizers, chicken fingers, house specialty pizzas, daily deals, salads and sides" width="1100" height="1420"></div></div>
 <div class="os hide" id="os" role="dialog" aria-modal="true" aria-label="Order"><div class="bar2"><b id="osT">Order</b><a href="tel:+17025642121" id="osCall">Call</a><button type="button" id="osX">Close</button></div><div class="body" id="osB"></div><div class="foot2" id="osF"></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
@@ -167,7 +175,7 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
 </div>
 <div class="col">
 <section id="sMain" class="lock">
- <div class="top"><img src="img/logo.png" alt="" width="46" height="44"><b>Johnny Mac's Rewards<span>Since 1983 &bull; Originally from Buffalo, New York</span></b><button class="out" id="out" type="button">Log out</button></div>
+ <div class="top"><img src="img/logo.png" alt="" width="46" height="44"><b>Johnny Mac's Rewards<span>Since 1983</span></b><button class="out" id="out" type="button">Log out</button></div>
  <div class="hero" role="img" aria-label="The Johnny Mac's Sports Bar and Grill storefront, Las Vegas"></div>
  <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
  <div class="panel pc"><div class="hi">Your points</div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
