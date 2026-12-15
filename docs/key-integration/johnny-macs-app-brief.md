@@ -101,5 +101,5 @@ Real wing prices, pizza sizes, the correct Cedar City address and phone, whether
 
 ## UPDATE 2026-12-15: real prices from their online ordering menu (Toast)
 Shane sent screenshots of the Toast online menu. The app's menu, prices and categories now follow it (Specials and deals, Famous wings, Pizzas, Ciabatta bread, Pasta dinners, Sandwiches and subs, Chicken fingers and ribs, Appetizers, Salads, Kids menu, Desserts and shakes, Sides and dips, Wing sauce on the side, Dressing sides).
-Henderson Special 16" is $59.95 (5 lb wings plus a large pizza); small 12" is $48.95; Family Night Special $65.95. Still missing from the screenshots: Burgers, Wings (only 1 lb, $18.00, known), the rest of Appetizers, the first Chicken Finger item (assumed 5 Finger Basket, $15.95).
+Henderson Special 16" is $59.95 (5 lb wings plus a large pizza); small 12" is $48.95; Family Night Special $65.95. Wings, Burgers and Appetizers added 2026-12-15 (second set of screenshots).
 Note: Toast shows Water Street at (702) 234-0907; their website shows 725-214-7317. Ask the restaurant which is right.
