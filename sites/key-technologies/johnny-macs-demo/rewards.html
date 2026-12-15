@@ -415,7 +415,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 <div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><div><a href="tel:+17025642121" style="color:inherit;text-decoration:none"><b>702-564-2121</b></a><span>Three locations: two in Henderson, Nevada &bull; one in Cedar City, Utah</span></div></div>
 <script>
 (function(){
- var KEY='jm_rewards_demo_v5',$=function(i){return document.getElementById(i)};
+ var DEMO_FRESH=true,KEY='jm_rewards_demo_v5',$=function(i){return document.getElementById(i)};
  var GIFTS=[{id:'cannoli',n:'Cannolis',d:'Made fresh',img:'img/cannoli.jpg'},{id:'cake',n:'Cheesecake',d:'Ask your server what is in season'}];
  var REW=[{id:'gb',n:'Garlic Bread',d:'4 pieces, fresh from the oven',c:10,img:'img/garlicbread.jpg'},
   {id:'cn',n:'Cannolis',d:'Made fresh',c:15,img:'img/cannoli.jpg'},
@@ -424,7 +424,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   {id:'rb',n:'Roast Beef on Weck',d:'On a Kimmelweck roll, with au jus',c:35,img:'img/roastbeef.jpg'},
   {id:'pz',n:'16" NY Cheese Pizza',d:'Traditional New York style',c:50,img:'img/real-pizza-slice.jpg'}];
  function fresh(){return{on:false,name:'',pts:0,done:{},gift:null,act:[],cart:{},free:[],orderNo:1040,last:null}}
- var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S.pts!=='number')S=fresh();if(!S.cart)S.cart={};if(!S.free)S.free=[];if(!('bd' in S))S.bd=null;if(!('an' in S))S.an=null;
+ var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S.pts!=='number')S=fresh();if(DEMO_FRESH&&!/[?&](live|oobCode)=/.test(location.search)){S=fresh();try{localStorage.removeItem(KEY)}catch(e){}}if(!S.cart)S.cart={};if(!S.free)S.free=[];if(!('bd' in S))S.bd=null;if(!('an' in S))S.an=null;
  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
  function setText(e,x){if(typeof x!=='string'){e.textContent=x;return}x=x.replace(/\u00a0/g,' ');var w=x.split(' ');if(w.length<2){e.textContent=x;return}
   e.textContent=w.length<=3?x.replace(/ /g,'\u00a0'):w.slice(0,-3).join(' ')+' '+w.slice(-3).join('\u00a0')}
