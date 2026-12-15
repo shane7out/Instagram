@@ -250,6 +250,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .top{padding:8px 24px;margin:0 -24px}
  #gifts.rgrid{grid-template-columns:repeat(2,1fr);max-width:calc(66.66% - 5px)}
 }
+.nw{white-space:nowrap}
+.rgrid>*,.pcard,.pcard>*{min-width:0}
+.rw .r1>*,.pcard .pt{min-width:0}.rw b,.pcard b,.rw small{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -310,7 +313,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  <div class="rib">Your activity</div>
  <ul class="panel list" id="act"></ul>
   <button class="reset" id="reset" type="button">Start the demo over</button>
- <p class="fine">Rewards are a perk with no cash value. Johnny Mac's decides the rewards, what they cost in points, and whether points expire; guests always see which. This is a demo with a made-up person and made-up numbers.</p>
+ <p class="fine">Rewards are a perk with no cash value. Johnny Mac's decides the rewards, what they cost in points, and whether points expire; guests always see which. This is a demo with a made up person and made up numbers.</p>
 </section>
 </div>
 <button class="cartbar hide" id="cartBar" type="button"></button>
@@ -319,17 +322,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script>
 (function(){
  var KEY='jm_rewards_demo_v3',$=function(i){return document.getElementById(i)};
- var GIFTS=[{id:'slice',n:'A slice of New York pizza',d:'Traditional NY cheese',img:'img/menu-pizza.jpg'},{id:'cake',n:'A slice of cheesecake',d:'Ask your server what is in season',tile:1}];
- var REW=[{id:'gb',n:'Homemade Garlic Bread',d:'Fresh from the oven',c:100,img:'img/garlicbread.jpg'},
+ var GIFTS=[{id:'slice',n:'NY pizza slice',d:'Traditional NY cheese',img:'img/menu-pizza.jpg'},{id:'cake',n:'Cheesecake slice',d:'Ask your server what is in season',tile:1}];
+ var REW=[{id:'gb',n:'Garlic Bread',d:'Fresh from the oven',c:100,img:'img/garlicbread.jpg'},
   {id:'cn',n:'Signature Cannolis',d:'Two, made fresh daily',c:150,img:'img/cannoli.jpg'},
-  {id:'bg',n:'Henderson Special burger',d:'Cheeseburger with fries',c:250,img:'img/burger.jpg'},
-  {id:'wg',n:'Famous Buffalo Wings',d:'Your choice of signature sauce',c:300,img:'img/menu-wings.jpg'},
-  {id:'rb',n:'Buffalo\u2019s Famous Roast Beef',d:'On a Kimmelweck roll, with au jus',c:350,img:'img/roastbeef.jpg'},
-  {id:'pz',n:'Johnny Mac Special pizza',d:'Pepperoni, sausage, mushrooms, onions and more',c:500,img:'img/menu-pizza.jpg'}];
+  {id:'bg',n:'Henderson Burger',d:'Cheeseburger with fries',c:250,img:'img/burger.jpg'},
+  {id:'wg',n:'Buffalo Wings',d:'Your choice of signature sauce',c:300,img:'img/menu-wings.jpg'},
+  {id:'rb',n:'Roast Beef',d:'On a Kimmelweck roll, with au jus',c:350,img:'img/roastbeef.jpg'},
+  {id:'pz',n:'Mac Special Pizza',d:'Pepperoni, sausage, mushrooms, onions and more',c:500,img:'img/menu-pizza.jpg'}];
  function fresh(){return{on:false,name:'',pts:0,done:{},gift:null,act:[],cart:{},free:[],orderNo:1040,last:null}}
  var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S.pts!=='number')S=fresh();if(!S.cart)S.cart={};if(!S.free)S.free=[];
  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
- function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+ function setText(e,x){if(typeof x!=='string'){e.textContent=x;return}x=x.replace(/\u00a0/g,' ');var w=x.split(' ');if(w.length<2){e.textContent=x;return}
+  e.textContent=w.length<=3?x.replace(/ /g,'\u00a0'):w.slice(0,-3).join(' ')+' '+w.slice(-3).join('\u00a0')}
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null){if(t==='button'||(t==='span'&&c==='dot'))e.textContent=x;else setText(e,String(x))}return e}
+ function fixAll(){[].forEach.call(document.querySelectorAll('p,h1,.nx,.sub,.note,.fine,.gift,label,small,address,.today span,.chip2>span,summary,.dayr b,.mcard2 b'),function(n){if(n.children.length)return;var t=n.textContent.trim();if(t&&t.indexOf(' ')>0)setText(n,t)})}
  function clock(ms){var d=new Date(ms),h=d.getHours(),m=d.getMinutes();return (h%12||12)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')}
  var busy=false,pending=null;
  function pic(g){if(g.tile){var d=el('div','ph tile'),l=el('img');l.src='img/logo.png';l.alt='';l.width=64;l.height=60;d.appendChild(l);return d}if(g.img){var im=el('img');im.src=g.img;im.alt='';im.width=84;im.height=84;im.loading='lazy';return im}return el('div','ph',g.em)}
@@ -457,7 +463,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   $('nx').textContent=nxt?(nxt.c-S.pts)+' more points to '+nxt.n:'You have enough for any reward you have not used yet';
   var box=$('rewards');box.textContent='';
   REW.forEach(function(r){var d=S.done[r.id];box.appendChild(card(r,r.c+' points',!!d,d&&d.code,d&&d.at,d?'Redeemed':(S.pts>=r.c?'Redeem':'Need '+(r.c-S.pts)+' more'),!!d||S.pts<r.c,function(b){redeem(r,b)}))});
-  var ul=$('act');ul.textContent='';S.act.slice(-6).reverse().forEach(function(x){var li=el('li'),l=el('div');l.appendChild(document.createTextNode(x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+':'')+x.p));ul.appendChild(li)})}
+  var ul=$('act');ul.textContent='';S.act.slice(-6).reverse().forEach(function(x){var li=el('li'),l=el('div');l.appendChild(document.createTextNode(x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+':'')+x.p));ul.appendChild(li)});fixAll()}
  function takeGift(g,b){if(busy||S.gift)return;busy=true;b.disabled=true;S.gift={id:g.id,code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:g.n,d:'Welcome gift',p:0});S.free.push({n:g.n});save();paint();toast('Added to your order: '+g.n);busy=false}
  function redeem(r,b){if(busy||S.done[r.id]||S.pts<r.c)return;busy=true;b.disabled=true;S.pts-=r.c;S.done[r.id]={code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:r.n,d:'Redeemed',p:-r.c});S.free.push({n:r.n});save();paint();toast('Added to your order: '+r.n);busy=false}
  $('fLogin').addEventListener('submit',function(e){e.preventDefault();var em=$('em').value.trim(),n=$('nm').value.trim().slice(0,30);
@@ -474,6 +480,7 @@ $('osX').addEventListener('click',closeSheet);$('cartBar').addEventListener('cli
  $('out').addEventListener('click',function(){S.on=false;save();paint();window.scrollTo(0,0)});
  $('reset').addEventListener('click',function(){S=fresh();save();paint();window.scrollTo(0,0)});
  paint();
+ fixAll();
 })();
 </script>
 <p class="ktcredit" style="text-align:center;margin:0;padding:14px 16px 22px;background:#0b3d1f;font:700 14px/1.3 Lato,system-ui,sans-serif;letter-spacing:.06em;color:#cfe3d3"><!--KTCREDIT-->Built by <a href="https://keytechnologies.si/" style="color:inherit;text-decoration:underline">KeyTechnologies.si</a></p>
