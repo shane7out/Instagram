@@ -1491,3 +1491,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 976. Johnny Mac's app: demo notice shortened to one line (Working demo • sample data only).
 
 977. Johnny Mac's app: demo notice at the top removed completely (Shane).
+
+978. Johnny Mac's app: the Log out button in the top right is now an X in a square the same size as the phone button (34 px); it still logs out (label Log out for screen readers).
