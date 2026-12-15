@@ -62,10 +62,23 @@ input{width:100%;font:700 22px Lato,system-ui,sans-serif;padding:11px 14px;borde
 input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .md .btn{margin-top:14px}.msg{min-height:22px;margin:8px 0 0;font-weight:700;color:#9a1b12;text-align:center}
 .note{color:var(--mute);font-size:13px;margin:10px 0 0;text-align:center}
+
+.mbtn{display:block;width:100%;text-align:center;background:none;border:0;color:var(--green);font:900 16px Lato,system-ui,sans-serif;text-decoration:underline;padding:12px 0 2px;cursor:pointer}
+.mcard{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px;align-items:center}.mcard img{width:96px;height:120px;object-fit:cover;object-position:top;border-radius:10px;border:2px solid var(--edge)}
+.mcard b{display:block;font-size:19px;font-weight:900;line-height:1.2}.mcard small{display:block;color:var(--mute);font-size:14px;margin:2px 0 8px}
+.mcard .btn{margin:0;min-height:46px;font-size:17px;padding:9px 14px}
+.mv{position:fixed;inset:0;z-index:80;background:#140a06;display:flex;flex-direction:column}
+.mv .bar2{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--deep);border-bottom:3px solid var(--edge);color:var(--cream)}
+.mv .bar2 b{flex:1;font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.mv .bar2 button{background:none;border:2px solid var(--edge);color:var(--cream);border-radius:10px;padding:7px 12px;font:900 14px Lato,system-ui,sans-serif;cursor:pointer}
+.mv .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.mv img{display:block;width:100%;height:auto}.mv.z img{width:230%;max-width:none}
+.sent{background:#fff9e6;border:2px dashed var(--green);border-radius:12px;padding:12px 14px;margin:0 0 12px;text-align:center}.sent b{display:block;font-size:19px;color:var(--green)}.sent span{font-size:15px;color:var(--mute)}
 </style>
 </head>
 <body>
 <div class="demo"><b>Working demo.</b> Sample person and sample numbers. Nothing is connected to a register or a bank.</div>
+<div class="mv hide" id="mv" role="dialog" aria-modal="true" aria-label="Johnny Mac's menu"><div class="bar2"><b>The menu</b><button type="button" id="mz">Zoom in</button><button type="button" id="mx">Close</button></div><div class="sc"><img src="img/menu.jpg" alt="Johnny Mac's menu: appetizers, chicken fingers, house specialty pizzas, daily deals, salads and sides" width="1100" height="1420"></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
  <div class="md">
   <div class="ban" role="img" aria-label="Johnny Mac's Sports Bar and Grill, since 1983"></div>
@@ -74,10 +87,12 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
    <p class="gift">Everyone who signs up gets 20 points and a free slice of pizza or a free cheesecake.</p>
    <form id="fLogin" autocomplete="off">
     <label for="nm">First name</label><input id="nm" value="Maria" maxlength="30" autocomplete="given-name">
-    <label for="phone" style="margin-top:12px">Phone number</label><input id="phone" inputmode="tel" value="(702) 555-0142" autocomplete="tel">
-    <button class="btn" type="submit">Sign in</button><div class="msg" id="lmsg" role="status"></div>
+    <label for="em" style="margin-top:12px">Email</label><input id="em" type="email" inputmode="email" value="maria@example.com" autocomplete="email">
+    <button class="btn" type="submit">Email me my sign-in link</button><div class="msg" id="lmsg" role="status"></div>
    </form>
-   <p class="note">Demo: the name and number are already filled in. New here? Signing in adds you.</p>
+   <div id="sentBox" class="hide"><div class="sent"><b>Check your email</b><span id="sentTo"></span><br><span>Tap the link in the message, on this phone. No password needed.</span></div><button class="btn" id="openLink" type="button">Demo: open the link</button></div>
+   <button class="mbtn" type="button" data-menu>See the menu first</button>
+   <p class="note">Demo: the name and email are filled in. No password and no phone number. New here? The same link signs you up.</p>
   </div>
  </div>
 </div>
@@ -87,6 +102,8 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
  <div class="hero" role="img" aria-label="Johnny Mac's Sports Bar and Grill, Las Vegas and Nevada's best wings"></div>
  <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
  <div class="panel pc"><div class="hi">Your points</div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
+ <div class="rib">The menu</div>
+ <div class="panel mcard"><img src="img/menu.jpg" alt="" width="96" height="120"><div><b>See what is cooking</b><small>Pizza, wings, pasta, burgers and daily deals.</small><button class="btn" type="button" data-menu>Open the menu</button></div></div>
  <div class="rib">Your welcome gift</div>
  <p class="sub">A thank-you for signing up. Pick one.</p>
  <div id="gifts"></div>
@@ -116,7 +133,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
  function clock(ms){var d=new Date(ms),h=d.getHours(),m=d.getMinutes();return (h%12||12)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')}
- var busy=false;
+ var busy=false,pending=null;
  function pic(g){if(g.img){var im=el('img');im.src=g.img;im.alt='';im.width=84;im.height=84;im.loading='lazy';return im}return el('div','ph',g.em)}
  function card(g,sub,done,code,at,label,disabled,onTap){
   var row=el('div','panel rw'+(done?' done':'')),r1=el('div','r1');r1.appendChild(pic(g));var tx=el('div');tx.appendChild(el('b',null,g.n));tx.appendChild(el('small',null,g.d));tx.appendChild(el('small',null,sub));r1.appendChild(tx);row.appendChild(r1);
@@ -137,10 +154,15 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
   var ul=$('act');ul.textContent='';S.act.slice(-6).reverse().forEach(function(x){var li=el('li'),l=el('div');l.appendChild(document.createTextNode(x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+':'')+x.p));ul.appendChild(li)})}
  function takeGift(g,b){if(busy||S.gift)return;busy=true;b.disabled=true;S.gift={id:g.id,code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:g.n,d:'Welcome gift',p:0});save();paint();busy=false}
  function redeem(r,b){if(busy||S.done[r.id]||S.pts<r.c)return;busy=true;b.disabled=true;S.pts-=r.c;S.done[r.id]={code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:r.n,d:'Redeemed',p:-r.c});save();paint();busy=false}
- $('fLogin').addEventListener('submit',function(e){e.preventDefault();var d=$('phone').value.replace(/\D/g,''),n=$('nm').value.trim().slice(0,30);
+ $('fLogin').addEventListener('submit',function(e){e.preventDefault();var em=$('em').value.trim(),n=$('nm').value.trim().slice(0,30);
   if(!n){$('lmsg').textContent='Please type your first name.';return}
-  if(d.length<10){$('lmsg').textContent='Please type your 10-digit phone number.';return}
-  var first=!S.name;S.on=true;S.name=n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome points for signing up',p:20}]}save();paint();window.scrollTo(0,0)});
+  if(!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(em)){$('lmsg').textContent='Please type a real email address.';return}
+  pending={n:n,em:em};var at=em.indexOf('@');$('sentTo').textContent='We sent a link to '+em.charAt(0)+'***'+em.slice(at)+'.';$('fLogin').classList.add('hide');$('sentBox').classList.remove('hide')});
+ $('openLink').addEventListener('click',function(){if(!pending)return;var first=!S.name;S.on=true;S.name=pending.n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome points for signing up',p:20}]}pending=null;$('sentBox').classList.add('hide');$('fLogin').classList.remove('hide');save();paint();window.scrollTo(0,0)});
+ [].forEach.call(document.querySelectorAll('[data-menu]'),function(b){b.addEventListener('click',function(){$('mv').classList.remove('hide','z');$('mz').textContent='Zoom in';document.body.style.overflow='hidden'})});
+ $('mx').addEventListener('click',function(){$('mv').classList.add('hide');document.body.style.overflow=''});
+ $('mz').addEventListener('click',function(){var z=$('mv').classList.toggle('z');this.textContent=z?'Zoom out':'Zoom in'});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')$('mx').click()});
  $('out').addEventListener('click',function(){S.on=false;save();paint();window.scrollTo(0,0)});
  $('reset').addEventListener('click',function(){S=fresh();save();paint();window.scrollTo(0,0)});
  paint();
