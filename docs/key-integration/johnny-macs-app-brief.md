@@ -19,7 +19,7 @@ A guest signs in with an email link (no password), looks at the menu and special
    - Text: "Everyone who signs up gets 20 points and a free slice of pizza or a free cheesecake."
    - A "See the menu first" link opens the printed menu picture full screen (zoom in / close).
 2. **Menu and order**
-   - Under a banner photo of the storefront and a header with a call button and Log out.
+   - Under a banner photo of the front of the original Boulder Highway restaurant, a gold band "44 Years of tradition, since 1983" and a header with a call button and Log out.
    - Two tabs: Menu & Order | My Rewards.
    - Strip: "You have N points", buttons "Printed menu" and "Specials by day", and a strip "Today: <special>".
    - "Popular" photo grid (6 items with real photos), then the full menu in collapsible categories (name and price on one line, description and Add button on the next; plus/minus counter after adding).
@@ -31,10 +31,10 @@ A guest signs in with an email link (no password), looks at the menu and special
    - Redeeming a reward or the gift adds the item to the cart as free and shows a one-time counter code with the time.
 
 ## Rewards rules (sample numbers, the restaurant decides the real ones)
-- 20 points for signing up. 1 point per dollar spent, **rounded up** ($63.01 earns 64).
+- 20 points for signing up. **1 point for every $10 spent, rounded up** (an order of $69.65 earns 7 points). Sample numbers, the restaurant decides.
 - Points never expire (the restaurant can choose to expire them; the guest always sees which).
 - Redeeming is one tap, one time: the button locks and cannot be pressed again (also after a reload).
-- Rewards sample list: Garlic Bread 100, Signature Cannolis 150, Henderson Burger 250, Buffalo Wings 300, Roast Beef 350, Mac Special Pizza 500.
+- Rewards sample list (points): Garlic Bread 10, Signature Cannolis 15, Henderson Burger 25, Buffalo Wings 30, Roast Beef 35, Cheese Pizza 50.
 - Rewards have no cash value and are a perk, never money.
 
 ## Brand and look
@@ -62,7 +62,7 @@ A guest signs in with an email link (no password), looks at the menu and special
 |---|---|---|---|
 | Boulder Highway, Henderson, the original | 842 S Boulder Hwy, Henderson, NV 89015 | 702-564-2121 | Mon to Thu 11 AM to 10 PM, Fri 11 AM to 11 PM, Sat 11 AM to 10 PM, Sun 11 AM to 9 PM. Happy hour Mon to Fri 3 to 6 PM. |
 | Water Street Tavern, Henderson | 117 S Water Street, Henderson, NV 89015 | 725-214-7317 | Mon to Thu 10 AM to 10 PM, Fri and Sat 9 AM to 12 AM, Sun 9 AM to 10 PM. Live band Fri and Sat 8 PM to 12 AM. |
-| Cedar City, Utah (newest) | 2605 N Main St #130, Cedar City, UT 84721 (a guide lists 2506, confirm) | 435-708-0220 | Same as Boulder Highway. Confirms orders by phone. |
+| Cedar City, Utah (newest) | 2605 N Main St #130, Cedar City, UT 84721 (confirmed on the restaurant's own website) | 435-708-0220 | Same as Boulder Highway. Call to order for pickup or delivery; delivery 11 AM to 8 PM daily. |
 
 Each location card shows address, a tap-to-call button, a Directions link (Google Maps link only), an "Open now / Closed now" badge computed in that location's time zone (Pacific for Nevada, Mountain for Utah), and hours that fold open.
 Say "Henderson" for the two Nevada locations. The photos still say Las Vegas because that is in the restaurant's own artwork.

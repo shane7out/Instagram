@@ -22,7 +22,7 @@ body{margin:0;color:var(--ink);font:400 18px/1.45 Lato,system-ui,-apple-system,"
 .top{position:sticky;top:0;z-index:5;margin:0 -14px;padding:8px 14px;display:flex;align-items:center;gap:10px;background:var(--deep);border-bottom:3px solid var(--edge)}
 .top img{width:46px;height:44px;object-fit:contain}.top b{flex:1;font-size:17px;line-height:1.1;color:var(--cream);font-weight:900;letter-spacing:.02em;text-transform:uppercase}.top b span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:#bcd9c3}
 .out{background:none;border:2px solid var(--edge);color:var(--cream);border-radius:10px;padding:6px 11px;font:900 13px Lato,system-ui,sans-serif;cursor:pointer}
-.hero{margin:0 -14px;background:#2a1b12 url(img/store-hero.jpg) center top/cover no-repeat;aspect-ratio:900/446;position:relative}
+.hero{margin:0 -14px;background:#2a1b12 url(img/loc-boulder.jpg) center top/cover no-repeat;aspect-ratio:900/446;position:relative}
 .hello{margin:16px 0 12px;position:relative;text-align:center}
 .hello span{display:inline-block;background:var(--green);color:var(--cream);border:3px solid var(--edge);border-radius:12px;padding:8px 18px;font-size:22px;line-height:1.15}
 .panel{background:var(--cream);border:3px solid var(--edge);border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
@@ -54,7 +54,7 @@ body{margin:0;color:var(--ink);font:400 18px/1.45 Lato,system-ui,-apple-system,"
 .ktcredit{color:#f3e8cb}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(30,12,6,.8);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
 .md{width:100%;max-width:400px;background:var(--cream);border:3px solid var(--edge);border-radius:18px;padding:0 0 16px;box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center;overflow:hidden}
-.md .ban{aspect-ratio:900/446;background:#2a1b12 url(img/store-hero.jpg) center top/cover}
+.md .ban{aspect-ratio:900/446;background:#2a1b12 url(img/loc-boulder.jpg) center top/cover}
 .md .in{padding:14px 18px 0}.md h1{font-size:25px;margin:0 0 10px;line-height:1.1;font-weight:900;color:var(--green)}
 .gift{background:var(--green);color:var(--cream);border:2px solid var(--edge);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:700;font-size:16px}
 .md form{text-align:left}label{display:block;color:var(--mute);font-size:15px;font-weight:700;margin:0 0 6px}
@@ -147,7 +147,7 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
 .demo{font-size:11.5px;padding:5px 12px;line-height:1.3}
 .top{padding:6px 12px;gap:9px;margin:0 -14px}.top img{width:36px;height:34px}.top b{font-size:15px;line-height:1.15}.top b span{font-size:10.5px;letter-spacing:.12em;margin-top:1px}
 .out{padding:5px 10px;font-size:12px;border-width:1.5px;border-radius:8px}
-.hero{aspect-ratio:900/446;background-position:center top}
+.hero{aspect-ratio:1166/652;background-position:center}
 .hello{margin:12px 0 10px}.hello span{font-size:19px;padding:5px 14px;border-width:2px}
 .pc{padding:12px 14px 10px}.pc .pts{font-size:52px}
 
@@ -235,7 +235,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* sign-in pop-up always fits the screen */
 .md{max-width:380px}
-.md .ban{aspect-ratio:auto;height:clamp(70px,16vh,130px);background-position:center 24%}
+.md .ban{aspect-ratio:auto;height:clamp(70px,17vh,140px);background-position:center 55%}
 .md .in{padding:10px 16px 0}.md h1{font-size:21px;margin:0 0 8px}
 .gift{padding:7px 10px;margin:0 0 10px;font-size:14.5px;line-height:1.3}
 .md label{font-size:13.5px;margin:0 0 3px}.md input{font-size:18px;padding:8px 12px}
@@ -327,6 +327,14 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 /* their website green */
 :root{--green:#078339}
 .today span,.today b{}
+
+/* ===== Shane 2026-12-15: front-of-restaurant header, 44 years band, 1 point per $10 ===== */
+.years{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--gold);color:#12301c;padding:7px 14px;border-bottom:3px solid #e0cf98}
+.years b{font:900 40px/1 Lato,system-ui,sans-serif;letter-spacing:-.02em}
+.years span{font:900 17px/1.05 Lato,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:left}
+.years small{display:block;font:700 11.5px/1.2 Lato,system-ui,sans-serif;letter-spacing:.1em;margin-top:2px;color:#2d4a1f}
+.yrs2{margin:0 0 6px;font:900 12px Lato,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green);text-align:center}
+.hero{border-bottom:3px solid #e0cf98}
 </style>
 </head>
 <body>
@@ -337,6 +345,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
  <div class="md">
   <div class="ban" role="img" aria-label="Johnny Mac's Sports Bar and Grill, since 1983"></div>
   <div class="in">
+   <p class="yrs2">44 years of tradition &bull; since 1983</p>
    <h1 id="ovh">Sign in to see your rewards</h1>
    <p class="gift">Everyone who signs up gets 20 points and a free slice of pizza or a free cheesecake.</p>
    <form id="fLogin" autocomplete="off">
@@ -353,7 +362,8 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 <div class="col">
 <section id="sMain" class="lock">
  <div class="top"><img src="img/logo.png" alt="" width="36" height="34"><b>Johnny Mac's Rewards<span>Since 1983</span></b><a class="callb" href="tel:+17025642121" aria-label="Call Johnny Mac's"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button class="out" id="out" type="button">Log out</button></div>
- <div class="hero" role="img" aria-label="The Johnny Mac's Sports Bar and Grill storefront"></div>
+ <div class="years" role="note"><b>44</b><span>Years of tradition<small>Since 1983 &bull; Henderson, Nevada</small></span></div>
+ <div class="hero" role="img" aria-label="The front of Johnny Mac's Sports Bar and Grill on Boulder Highway, Henderson"></div>
  <p class="tagl">Pizza &bull; Wings &bull; Pasta &bull; Gaming</p>
  <div class="tabs2" role="tablist" aria-label="Screens"><button type="button" role="tab" id="tabMenu" aria-selected="true">Menu &amp; Order</button><button type="button" role="tab" id="tabRw" aria-selected="false">My Rewards</button></div>
 
@@ -383,7 +393,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
  <div class="rib tgt" id="locsSec">Our locations</div>
  <div id="locList"></div>
  <div class="rib">How it works</div>
- <div class="panel rules"><div><span>Earn</span><b>1 point per dollar, rounded up</b></div><div><span>Your points</span><b>Never expire</b></div><div><span>Redeem</span><b>One tap, one time</b></div></div>
+ <div class="panel rules"><div><span>Earn</span><b>1 point for every $10</b></div><div><span>Your points</span><b>Never expire</b></div><div><span>Redeem</span><b>One tap, one time</b></div></div>
  <div class="rib">Your activity</div>
  <ul class="panel list" id="act"></ul>
   <button class="reset" id="reset" type="button">Start the demo over</button>
@@ -397,12 +407,12 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 (function(){
  var KEY='jm_rewards_demo_v3',$=function(i){return document.getElementById(i)};
  var GIFTS=[{id:'slice',n:'Pizza slice',d:'Traditional NY cheese',img:'img/real-pizza-slice.jpg'},{id:'cake',n:'Cheesecake',d:'Ask your server what is in season'}];
- var REW=[{id:'gb',n:'Garlic Bread',d:'Fresh from the oven',c:100,img:'img/garlicbread.jpg'},
-  {id:'cn',n:'Signature Cannolis',d:'Two, made fresh daily',c:150,img:'img/cannoli.jpg'},
-  {id:'bg',n:'Henderson Burger',d:'Cheeseburger with fries',c:250,img:'img/real-burger.jpg'},
-  {id:'wg',n:'Buffalo Wings',d:'Your choice of signature sauce',c:300,img:'img/real-wings-orange.jpg'},
-  {id:'rb',n:'Roast Beef',d:'On a Kimmelweck roll, with au jus',c:350,img:'img/roastbeef.jpg'},
-  {id:'pz',n:'Cheese Pizza',d:'Traditional New York style, large',c:500,img:'img/real-pizza-slice.jpg'}];
+ var REW=[{id:'gb',n:'Garlic Bread',d:'Fresh from the oven',c:10,img:'img/garlicbread.jpg'},
+  {id:'cn',n:'Signature Cannolis',d:'Two, made fresh daily',c:15,img:'img/cannoli.jpg'},
+  {id:'bg',n:'Henderson Burger',d:'Cheeseburger with fries',c:25,img:'img/real-burger.jpg'},
+  {id:'wg',n:'Buffalo Wings',d:'Your choice of signature sauce',c:30,img:'img/real-wings-orange.jpg'},
+  {id:'rb',n:'Roast Beef',d:'On a Kimmelweck roll, with au jus',c:35,img:'img/roastbeef.jpg'},
+  {id:'pz',n:'Cheese Pizza',d:'Traditional New York style, large',c:50,img:'img/real-pizza-slice.jpg'}];
  function fresh(){return{on:false,name:'',pts:0,done:{},gift:null,act:[],cart:{},free:[],orderNo:1040,last:null}}
  var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S.pts!=='number')S=fresh();if(!S.cart)S.cart={};if(!S.free)S.free=[];
  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -433,7 +443,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
    h:[[11,21],[11,22],[11,22],[11,22],[11,22],[11,23],[11,22]],ht:[['Mon \u2013 Thu','11:00 AM \u2013 10:00 PM'],['Friday','11:00 AM \u2013 11:00 PM'],['Saturday','11:00 AM \u2013 10:00 PM'],['Sunday','11:00 AM \u2013 9:00 PM']]},
   {id:'water',img:'img/loc-water.jpg',n:'Water Street Tavern',tag:'Henderson',a1:'117 S Water Street',a2:'Henderson, NV 89015',ph:'725-214-7317',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Live band every Friday and Saturday, 8 PM \u2013 12 AM. Bar open until 2 AM.',
    h:[[9,22],[10,22],[10,22],[10,22],[10,22],[9,24],[9,24]],ht:[['Mon \u2013 Thu','10:00 AM \u2013 10:00 PM'],['Fri and Sat','9:00 AM \u2013 12:00 AM'],['Sunday','9:00 AM \u2013 10:00 PM']]},
-  {id:'cedar',img:'img/loc-cedar.jpg',n:'Cedar City',tag:'Utah \u00b7 Our newest',a1:'2605 N Main St #130',a2:'Cedar City, UT 84721',ph:'435-708-0220',tz:'America/Denver',order:false,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Our newest location. Call to order.',
+  {id:'cedar',img:'img/loc-cedar.jpg',n:'Cedar City',tag:'Utah \u00b7 Our newest',a1:'2605 N Main St #130',a2:'Cedar City, UT 84721',ph:'435-708-0220',tz:'America/Denver',order:false,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Our newest location. Call to order for pickup or delivery. Delivery 11 AM to 8 PM daily.',
    h:[[11,21],[11,22],[11,22],[11,22],[11,22],[11,23],[11,22]],ht:[['Mon \u2013 Thu','11:00 AM \u2013 10:00 PM'],['Friday','11:00 AM \u2013 11:00 PM'],['Saturday','11:00 AM \u2013 10:00 PM'],['Sunday','11:00 AM \u2013 9:00 PM']]}];
  function locById(id){for(var i=0;i<LOCS.length;i++)if(LOCS[i].id===id)return LOCS[i];return LOCS[0]}
  function tel(p){return 'tel:+1'+p.replace(/\D/g,'')}
@@ -484,14 +494,14 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
    var curL=S.loc||'boulder';LOCS.forEach(function(L){var on=L.id===curL,bt=el('button','pk');bt.type='button';bt.setAttribute('role','radio');bt.setAttribute('aria-checked',on?'true':'false');
     var bb=el('b',null,L.n);bb.appendChild(el('span','dot'));bt.appendChild(bb);bt.appendChild(el('small',null,L.a1+', '+L.a2.split(',')[0]+(L.tag?' \u00b7 '+L.tag:'')));var stt=openNow(L);if(stt.t)bt.appendChild(el('small',null,stt.t));
     bt.addEventListener('click',function(){S.loc=L.id;save();sheet()});pg.appendChild(bt)});B.appendChild(pg);
-   B.appendChild(el('p','note2','For pickup under the name '+S.name+'. Tax is added at the register. Pay when you pick up. You earn '+Math.ceil(cartTotal()/100)+' points on this order (1 per dollar, rounded up).'));
+   B.appendChild(el('p','note2','For pickup under the name '+S.name+'. Tax is added at the register. Pay when you pick up. You earn '+Math.ceil(cartTotal()/1000)+' point'+(Math.ceil(cartTotal()/1000)===1?'':'s')+' on this order (1 point for every $10, rounded up).'));
    var go=el('button','btn','Place my order');go.type='button';if(!cartCount())go.disabled=true;go.addEventListener('click',place);F.appendChild(go);
    var bk=el('button','mbtn','Back to the menu');bk.type='button';bk.style.color='#cfe3d3';bk.addEventListener('click',closeSheet);F.appendChild(bk)}
   else{$('osT').textContent='Order placed';var o=S.last,ok=el('div','ok');ok.appendChild(el('div','big','#'+o.no));ok.appendChild(el('h3',null,'Thank you, '+S.name+'!'));
-   var LL=locById(o.loc);ok.appendChild(el('p',null,'Your order will be ready in about 20 minutes. Pay when you pick up.'));ok.appendChild(el('p',null,'Pick up at '+LL.n+', '+LL.a1+', '+LL.a2+'.'));if(!LL.order)ok.appendChild(el('p',null,'This location confirms orders by phone. Please call to confirm.'));ok.appendChild(el('p',null,o.items+' item'+(o.items===1?'':'s')+' \u00b7 '+usd(o.total)+(o.pts?' \u00b7 +'+o.pts+' points earned':'')));
+   var LL=locById(o.loc);ok.appendChild(el('p',null,'Your order will be ready in about 20 minutes. Pay when you pick up.'));ok.appendChild(el('p',null,'Pick up at '+LL.n+', '+LL.a1+', '+LL.a2+'.'));if(!LL.order)ok.appendChild(el('p',null,'This location takes orders by phone. Please call to confirm your order.'));ok.appendChild(el('p',null,o.items+' item'+(o.items===1?'':'s')+' \u00b7 '+usd(o.total)+(o.pts?' \u00b7 +'+o.pts+' points earned':'')));
    var c=el('a','call','Call '+LL.ph);c.href=tel(LL.ph);ok.appendChild(c);B.appendChild(ok);
    var dn=el('button','btn','Done');dn.type='button';dn.addEventListener('click',closeSheet);F.appendChild(dn)}}
- function place(){if(!cartCount())return;var tot=cartTotal(),pts=Math.ceil(tot/100);S.orderNo=(S.orderNo||1040)+1;
+ function place(){if(!cartCount())return;var tot=cartTotal(),pts=Math.ceil(tot/1000);S.orderNo=(S.orderNo||1040)+1;
   S.last={no:S.orderNo,items:cartCount(),total:tot,pts:pts,loc:S.loc||'boulder'};S.pts+=pts;if(pts)S.act.push({t:'Order #'+S.orderNo+' \u00b7 '+usd(tot),d:'Earned, rounded up',p:pts});
   S.cart={};S.free=[];save();step='done';sheet()}
 
