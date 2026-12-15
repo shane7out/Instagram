@@ -150,6 +150,28 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
 .hero{aspect-ratio:900/446;background-position:center top}
 .hello{margin:12px 0 10px}.hello span{font-size:19px;padding:5px 14px;border-width:2px}
 .pc{padding:12px 14px 10px}.pc .pts{font-size:52px}
+
+.callb{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1.5px solid var(--edge);border-radius:8px;background:none}.callb svg{width:18px;height:18px;stroke:var(--cream);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 0 10px;border:3px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--cream);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.tabs2 button{border:0;background:var(--cream);color:var(--green);font:900 15px Lato,system-ui,sans-serif;padding:11px 6px;cursor:pointer;letter-spacing:.02em}
+.tabs2 button[aria-selected="true"]{background:var(--green);color:var(--cream)}
+.chip2{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--cream);border:2px solid var(--edge);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink)}.chip2 b{color:var(--green);font-size:18px}.chip2 button{border:0;background:none;color:var(--green);font:900 14px Lato,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
+.menubox details{background:#fffdf4;border:2px solid var(--edge);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.menubox summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:17px;font-weight:900;font-style:italic;text-transform:uppercase;color:var(--cream);background:var(--green);display:flex;justify-content:space-between;align-items:center}
+.menubox summary::-webkit-details-marker{display:none}.menubox summary:after{content:"+";font-style:normal;font-size:22px;line-height:1}.menubox details[open] summary:after{content:"\2212"}
+.cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:436px;margin:0 auto;border:3px solid var(--edge);border-radius:14px;background:var(--green);color:var(--cream);font:900 17px Lato,system-ui,sans-serif;padding:13px 16px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cartbar:active{transform:scale(.985)}
+body.hascart{padding-bottom:78px}
+.toast2{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;background:var(--deep);color:var(--cream);border:2px solid var(--edge);border-radius:12px;padding:10px 16px;font:700 15px Lato,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.top .out{margin-left:0}
+.top b{flex:1}
+
+/* menu rows: name | price | button on one line */
+.it{grid-template-columns:1fr auto auto;gap:4px 10px;padding:8px 12px;align-items:center}
+.it>div:first-child{grid-row:auto}.it .pr{grid-column:2;grid-row:1}.it .ac{grid-column:3;grid-row:1}
+.it b{font-size:16px}.it small{font-size:12.5px}
+.add{min-width:64px;padding:6px 12px}.stp button{width:34px;height:34px;font-size:20px}.stp span{min-width:30px}
+.it b{line-height:1.2}.it small{line-height:1.25}
 </style>
 </head>
 <body>
@@ -175,35 +197,39 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
 </div>
 <div class="col">
 <section id="sMain" class="lock">
- <div class="top"><img src="img/logo.png" alt="" width="46" height="44"><b>Johnny Mac's Rewards<span>Since 1983</span></b><button class="out" id="out" type="button">Log out</button></div>
- <div class="hero" role="img" aria-label="The Johnny Mac's Sports Bar and Grill storefront, Las Vegas"></div>
- <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
- <div class="panel pc"><div class="hi">Your points</div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
- <div class="qa" role="group" aria-label="Quick actions">
-  <button type="button" id="openOrder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="ordLbl">Order</span></button>
-  <a href="#rwSec" id="goRw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></svg><span>Rewards</span></a>
-  <a href="#locsSec" id="goLoc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Locations</span></a>
-  <a href="tel:+17025642121"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
- </div>
- <div id="mine" class="mine hide"></div>
- <button class="menul" type="button" data-menu>See the printed menu</button>
- <div class="rib tgt" id="rwSec">Your welcome gift</div>
- <p class="sub">A thank-you for signing up. Pick one.</p>
- <div id="gifts" class="rgrid"></div>
- <div class="rib">Rewards to earn</div>
- <div id="rewards" class="rgrid"></div>
+ <div class="top"><img src="img/logo.png" alt="" width="36" height="34"><b>Johnny Mac's Rewards<span>Since 1983</span></b><a class="callb" href="tel:+17025642121" aria-label="Call Johnny Mac's"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button class="out" id="out" type="button">Log out</button></div>
+ <div class="hero" role="img" aria-label="The Johnny Mac's Sports Bar and Grill storefront"></div>
+ <div class="tabs2" role="tablist" aria-label="Screens"><button type="button" role="tab" id="tabMenu" aria-selected="true">Menu &amp; Order</button><button type="button" role="tab" id="tabRw" aria-selected="false">My Rewards</button></div>
+
+ <div id="vMenu">
+  <div class="chip2" id="chip"></div>
+  <div id="mine" class="mine hide"></div>
+  <div id="menuBox" class="menubox"></div>
+  <button class="menul" type="button" data-menu>See the printed menu</button>
  <div class="rib">This week's specials</div>
  <div class="panel spec"><img src="img/specials-1.jpg" alt="Weekly specials: Tuesday corned beef and cabbage dinner, Wednesday half price pizza, Thursday two for one spaghetti" width="900" height="614" loading="lazy"><a class="call" href="tel:+17025642121">Call 702-564-2121</a><p>Follow us on Instagram <a href="https://www.instagram.com/johnnymacssportsbar/" target="_blank" rel="noopener noreferrer">@johnnymacssportsbar</a></p></div>
+ </div>
+
+ <div id="vRw" class="hide">
+  <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
+  <div class="panel pc"><div class="hi">Your points</div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
+  <div class="rib tgt" id="rwSec">Your welcome gift</div>
+  <p class="sub">A thank-you for signing up. Pick one.</p>
+  <div id="gifts" class="rgrid"></div>
+  <div class="rib">Rewards to earn</div>
+  <div id="rewards" class="rgrid"></div>
  <div class="rib tgt" id="locsSec">Our locations</div>
  <div id="locList"></div>
  <div class="rib">How it works</div>
  <div class="panel rules"><div><span>Earn</span><b>1 point per dollar, rounded up</b></div><div><span>Your points</span><b>Never expire</b></div><div><span>Redeem</span><b>One tap, one time</b></div></div>
  <div class="rib">Your activity</div>
  <ul class="panel list" id="act"></ul>
- <button class="reset" id="reset" type="button">Start the demo over</button>
+  <button class="reset" id="reset" type="button">Start the demo over</button>
  <p class="fine">Rewards are a perk with no cash value. Johnny Mac's decides the rewards, what they cost in points, and whether points expire; guests always see which. This is a demo with a made-up person and made-up numbers.</p>
 </section>
 </div>
+<button class="cartbar hide" id="cartBar" type="button"></button>
+<div class="toast2 hide" id="toast2" role="status"></div>
 <div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><div><a href="tel:+17025642121" style="color:inherit;text-decoration:none"><b>702-564-2121</b></a><span>Three locations: two in Henderson, Nevada &bull; one in Cedar City, Utah</span></div></div>
 <script>
 (function(){
@@ -265,22 +291,11 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
  function cartCount(){var n=0;Object.keys(S.cart).forEach(function(k){n+=S.cart[k]});return n+S.free.length}
  function cartTotal(){var t=0;Object.keys(S.cart).forEach(function(k){t+=PRICE[k]*S.cart[k]});return t}
  var step='menu';
- function openSheet(st){step=st||'menu';$('os').classList.remove('hide');document.body.style.overflow='hidden';sheet()}
- function closeSheet(){$('os').classList.add('hide');document.body.style.overflow='';paint()}
+ function openSheet(st){step=st||'review';$('os').classList.remove('hide');document.body.style.overflow='hidden';updateCart();sheet()}
+ function closeSheet(){$('os').classList.add('hide');document.body.style.overflow='';paint();updateCart()}
  function sheet(){var B=$('osB'),F=$('osF');B.textContent='';F.textContent='';
   var cur=locById(S.loc||'boulder');$('osCall').href=tel(cur.ph);
-  if(step==='locs'){$('osT').textContent='Locations';LOCS.forEach(function(L){B.appendChild(locCard(L))});var cl=el('button','btn','Close');cl.type='button';cl.addEventListener('click',closeSheet);F.appendChild(cl)}
-  else if(step==='menu'){$('osT').textContent='Order';
-   MENU.forEach(function(g,gi){var d=el('details');if(gi===0)d.open=true;d.appendChild(el('summary',null,g.c));
-    g.i.forEach(function(x){var q=S.cart[x[0]]||0,row=el('div','it'),t=el('div');t.appendChild(el('b',null,x[1]));if(x[2])t.appendChild(el('small',null,x[2]));row.appendChild(t);row.appendChild(el('div','pr',usd(x[3])));
-     var ac=el('div','ac');
-     if(!q){var ab=el('button','add','Add');ab.type='button';ab.addEventListener('click',function(){S.cart[x[0]]=1;save();sheet()});ac.appendChild(ab)}
-     else{var st=el('div','stp'),mn=el('button',null,'\u2212'),pl=el('button',null,'+');mn.type='button';pl.type='button';mn.setAttribute('aria-label','One less');pl.setAttribute('aria-label','One more');
-      mn.addEventListener('click',function(){if(S.cart[x[0]]>1)S.cart[x[0]]--;else delete S.cart[x[0]];save();sheet()});pl.addEventListener('click',function(){S.cart[x[0]]++;save();sheet()});
-      st.appendChild(mn);st.appendChild(el('span',null,q));st.appendChild(pl);ac.appendChild(st)}
-     row.appendChild(ac);d.appendChild(row)});B.appendChild(d)});
-   var n=cartCount(),b=el('button','btn',n?('View my order ('+n+') \u00b7 '+usd(cartTotal())):'Add something to start');b.type='button';if(!n)b.disabled=true;b.addEventListener('click',function(){step='review';sheet()});F.appendChild(b)}
-  else if(step==='review'){$('osT').textContent='My order';var sm=el('div','sum');
+  if(step==='review'){$('osT').textContent='My order';var sm=el('div','sum');
    S.free.forEach(function(f){var r=el('div','row');r.appendChild(el('span',null,f.n+' (reward)'));r.appendChild(el('span','free','Free'));sm.appendChild(r)});
    Object.keys(S.cart).forEach(function(k){var r=el('div','row');r.appendChild(el('span',null,S.cart[k]+' \u00d7 '+NAME[k]));r.appendChild(el('span',null,usd(PRICE[k]*S.cart[k])));sm.appendChild(r)});
    if(!cartCount()){sm.appendChild(el('div','row','Your order is empty.'))}
@@ -288,7 +303,7 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
    var lb=el('label',null,'Pickup location');lb.setAttribute('for','pickLoc');lb.style.color='var(--mute)';B.appendChild(lb);var sl=el('select');sl.id='pickLoc';LOCS.filter(function(L){return L.order}).forEach(function(L){var o=el('option',null,L.n);o.value=L.id;sl.appendChild(o)});sl.value=locById(S.loc||'boulder').order?(S.loc||'boulder'):'boulder';sl.addEventListener('change',function(){S.loc=sl.value;save();sheet()});B.appendChild(sl);
    B.appendChild(el('p','note2','For pickup under the name '+S.name+'. Tax is added at the register. Pay when you pick up. You earn '+Math.ceil(cartTotal()/100)+' points on this order (1 per dollar, rounded up).'));
    var go=el('button','btn','Place my order');go.type='button';if(!cartCount())go.disabled=true;go.addEventListener('click',place);F.appendChild(go);
-   var bk=el('button','mbtn','Back to the menu');bk.type='button';bk.style.color='#cfe3d3';bk.addEventListener('click',function(){step='menu';sheet()});F.appendChild(bk)}
+   var bk=el('button','mbtn','Back to the menu');bk.type='button';bk.style.color='#cfe3d3';bk.addEventListener('click',closeSheet);F.appendChild(bk)}
   else{$('osT').textContent='Order placed';var o=S.last,ok=el('div','ok');ok.appendChild(el('div','big','#'+o.no));ok.appendChild(el('h3',null,'Thank you, '+S.name+'!'));
    var LL=locById(o.loc);ok.appendChild(el('p',null,'Your order will be ready in about 20 minutes. Pay when you pick up.'));ok.appendChild(el('p',null,'Pick up at '+LL.n+', '+LL.a1+', '+LL.a2+'.'));ok.appendChild(el('p',null,o.items+' item'+(o.items===1?'':'s')+' \u00b7 '+usd(o.total)+(o.pts?' \u00b7 +'+o.pts+' points earned':'')));
    var c=el('a','call','Call '+LL.ph);c.href=tel(LL.ph);ok.appendChild(c);B.appendChild(ok);
@@ -296,11 +311,28 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
  function place(){if(!cartCount())return;var tot=cartTotal(),pts=Math.ceil(tot/100);S.orderNo=(S.orderNo||1040)+1;
   S.last={no:S.orderNo,items:cartCount(),total:tot,pts:pts,loc:S.loc||'boulder'};S.pts+=pts;if(pts)S.act.push({t:'Order #'+S.orderNo+' \u00b7 '+usd(tot),d:'Earned, rounded up',p:pts});
   S.cart={};S.free=[];save();step='done';sheet()}
+
+ var tab='menu',openCats={0:true},toastT=0;
+ function showTab(t){tab=t;$('vMenu').classList.toggle('hide',t!=='menu');$('vRw').classList.toggle('hide',t!=='rw');$('tabMenu').setAttribute('aria-selected',t==='menu');$('tabRw').setAttribute('aria-selected',t==='rw');updateCart();window.scrollTo(0,0)}
+ function toast(m){var t=$('toast2');t.textContent=m;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.add('hide')},2200)}
+ function updateCart(){var n=cartCount(),b=$('cartBar'),show=S.on&&tab==='menu'&&n>0&&$('os').classList.contains('hide')&&$('mv').classList.contains('hide');
+  b.classList.toggle('hide',!show);document.body.classList.toggle('hascart',show);
+  if(show){b.textContent='';b.appendChild(el('span',null,'View cart ('+n+')'));b.appendChild(el('span',null,usd(cartTotal())))}
+  var c=$('chip');c.textContent='';c.appendChild(el('span',null,'You have '));var bb=el('b',null,S.pts+' points');c.lastChild.appendChild(bb);var go=el('button',null,'My rewards');go.type='button';go.addEventListener('click',function(){showTab('rw')});c.appendChild(go)}
+ function renderMenu(){var B=$('menuBox');B.textContent='';
+  MENU.forEach(function(g,gi){var d=el('details');if(openCats[gi])d.open=true;d.addEventListener('toggle',function(){openCats[gi]=d.open});d.appendChild(el('summary',null,g.c));
+   g.i.forEach(function(x){var q=S.cart[x[0]]||0,row=el('div','it'),t=el('div');t.appendChild(el('b',null,x[1]));if(x[2])t.appendChild(el('small',null,x[2]));row.appendChild(t);row.appendChild(el('div','pr',usd(x[3])));
+    var ac=el('div','ac');
+    if(!q){var ab=el('button','add','Add');ab.type='button';ab.addEventListener('click',function(){S.cart[x[0]]=1;save();renderMenu();updateCart()});ac.appendChild(ab)}
+    else{var st=el('div','stp'),mn=el('button',null,'\u2212'),pl=el('button',null,'+');mn.type='button';pl.type='button';mn.setAttribute('aria-label','One less');pl.setAttribute('aria-label','One more');
+     mn.addEventListener('click',function(){if(S.cart[x[0]]>1)S.cart[x[0]]--;else delete S.cart[x[0]];save();renderMenu();updateCart()});pl.addEventListener('click',function(){S.cart[x[0]]++;save();renderMenu();updateCart()});
+     st.appendChild(mn);st.appendChild(el('span',null,q));st.appendChild(pl);ac.appendChild(st)}
+    row.appendChild(ac);d.appendChild(row)});B.appendChild(d)})}
  function paint(){
   $('ov').classList.toggle('hide',S.on);$('sMain').classList.toggle('lock',!S.on);
-  if(!S.on){$('pts').textContent='0';$('hn').textContent='';return}
+  if(!S.on){$('pts').textContent='0';$('hn').textContent='';updateCart();return}
   $('hn').textContent=S.name;$('pts').textContent=S.pts;
-  var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');$('ordLbl').textContent=cartCount()?'Order ('+cartCount()+')':'Order';drawLocs();
+  var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');drawLocs();renderMenu();updateCart();
   var gb=$('gifts');gb.textContent='';
   GIFTS.forEach(function(g){var used=S.gift&&S.gift.id===g.id,locked=S.gift&&!used;
    gb.appendChild(card(g,'Free for signing up',used,used&&S.gift.code,used&&S.gift.at,used?'Redeemed':(locked?'Gift already used':'Redeem'),used||locked,function(b){takeGift(g,b)}))});
@@ -310,16 +342,16 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
   var box=$('rewards');box.textContent='';
   REW.forEach(function(r){var d=S.done[r.id];box.appendChild(card(r,r.c+' points',!!d,d&&d.code,d&&d.at,d?'Redeemed':(S.pts>=r.c?'Redeem':'Need '+(r.c-S.pts)+' more'),!!d||S.pts<r.c,function(b){redeem(r,b)}))});
   var ul=$('act');ul.textContent='';S.act.slice(-6).reverse().forEach(function(x){var li=el('li'),l=el('div');l.appendChild(document.createTextNode(x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+':'')+x.p));ul.appendChild(li)})}
- function takeGift(g,b){if(busy||S.gift)return;busy=true;b.disabled=true;S.gift={id:g.id,code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:g.n,d:'Welcome gift',p:0});S.free.push({n:g.n});save();paint();busy=false}
- function redeem(r,b){if(busy||S.done[r.id]||S.pts<r.c)return;busy=true;b.disabled=true;S.pts-=r.c;S.done[r.id]={code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:r.n,d:'Redeemed',p:-r.c});S.free.push({n:r.n});save();paint();busy=false}
+ function takeGift(g,b){if(busy||S.gift)return;busy=true;b.disabled=true;S.gift={id:g.id,code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:g.n,d:'Welcome gift',p:0});S.free.push({n:g.n});save();paint();toast('Added to your order: '+g.n);busy=false}
+ function redeem(r,b){if(busy||S.done[r.id]||S.pts<r.c)return;busy=true;b.disabled=true;S.pts-=r.c;S.done[r.id]={code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:r.n,d:'Redeemed',p:-r.c});S.free.push({n:r.n});save();paint();toast('Added to your order: '+r.n);busy=false}
  $('fLogin').addEventListener('submit',function(e){e.preventDefault();var em=$('em').value.trim(),n=$('nm').value.trim().slice(0,30);
   if(!n){$('lmsg').textContent='Please type your first name.';return}
   if(!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(em)){$('lmsg').textContent='Please type a real email address.';return}
   pending={n:n,em:em};var at=em.indexOf('@');$('sentTo').textContent='We sent a link to '+em.charAt(0)+'***'+em.slice(at)+'.';$('fLogin').classList.add('hide');$('sentBox').classList.remove('hide')});
- $('openLink').addEventListener('click',function(){if(!pending)return;var first=!S.name;S.on=true;S.name=pending.n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome points for signing up',p:20}]}pending=null;$('sentBox').classList.add('hide');$('fLogin').classList.remove('hide');save();paint();window.scrollTo(0,0)});
+ $('openLink').addEventListener('click',function(){if(!pending)return;var first=!S.name;S.on=true;S.name=pending.n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome points for signing up',p:20}]}pending=null;$('sentBox').classList.add('hide');$('fLogin').classList.remove('hide');save();paint();showTab('menu')});
  [].forEach.call(document.querySelectorAll('[data-menu]'),function(b){b.addEventListener('click',function(){$('mv').classList.remove('hide','z');$('mz').textContent='Zoom in';document.body.style.overflow='hidden'})});
- $('openOrder').addEventListener('click',function(){openSheet(cartCount()&&false?'review':'menu')});$('osX').addEventListener('click',closeSheet);
- [].forEach.call(document.querySelectorAll('#goRw,#goLoc'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+$('osX').addEventListener('click',closeSheet);$('cartBar').addEventListener('click',function(){openSheet('review')});$('tabMenu').addEventListener('click',function(){showTab('menu')});$('tabRw').addEventListener('click',function(){showTab('rw')});
+
  $('mx').addEventListener('click',function(){$('mv').classList.add('hide');document.body.style.overflow=''});
  $('mz').addEventListener('click',function(){var z=$('mv').classList.toggle('z');this.textContent=z?'Zoom out':'Zoom in'});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('mv').classList.contains('hide'))$('mx').click();else if(!$('os').classList.contains('hide'))closeSheet()}});
