@@ -320,6 +320,13 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 .top{padding-bottom:14px}
 .foot{border-top:0;position:relative;padding-top:24px}
 .foot:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:conic-gradient(#f3e8cb 25%,#0f5d34 0 50%,#f3e8cb 0 75%,#0f5d34 0) 0 0/16px 16px;border-bottom:2px solid #e0cf98}
+
+.tagl{margin:12px 0 -2px;text-align:center;color:#f3e8cb;font:900 13px Lato,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+
+.lbanner{display:block;width:calc(100% + 24px);margin:-10px -12px 8px;aspect-ratio:5/2;object-fit:cover;object-position:center 42%;border-radius:11px 11px 0 0;filter:saturate(1.08)}
+/* their website green */
+:root{--green:#078339}
+.today span,.today b{}
 </style>
 </head>
 <body>
@@ -347,6 +354,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 <section id="sMain" class="lock">
  <div class="top"><img src="img/logo.png" alt="" width="36" height="34"><b>Johnny Mac's Rewards<span>Since 1983</span></b><a class="callb" href="tel:+17025642121" aria-label="Call Johnny Mac's"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button class="out" id="out" type="button">Log out</button></div>
  <div class="hero" role="img" aria-label="The Johnny Mac's Sports Bar and Grill storefront"></div>
+ <p class="tagl">Pizza &bull; Wings &bull; Pasta &bull; Gaming</p>
  <div class="tabs2" role="tablist" aria-label="Screens"><button type="button" role="tab" id="tabMenu" aria-selected="true">Menu &amp; Order</button><button type="button" role="tab" id="tabRw" aria-selected="false">My Rewards</button></div>
 
  <div id="vMenu">
@@ -421,11 +429,11 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
  var PRICE={},NAME={};MENU.forEach(function(g){g.i.forEach(function(x){PRICE[x[0]]=x[3];NAME[x[0]]=x[1]})});
 
  var LOCS=[
-  {id:'boulder',n:'Boulder Highway',tag:'Henderson \u00b7 original',a1:'842 S Boulder Hwy',a2:'Henderson, NV 89015',ph:'702-564-2121',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Pickup and delivery: order here or call the restaurant.',
+  {id:'boulder',img:'img/loc-boulder.jpg',n:'Boulder Highway',tag:'Henderson \u00b7 original',a1:'842 S Boulder Hwy',a2:'Henderson, NV 89015',ph:'702-564-2121',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Pickup and delivery: order here or call the restaurant.',
    h:[[11,21],[11,22],[11,22],[11,22],[11,22],[11,23],[11,22]],ht:[['Mon \u2013 Thu','11:00 AM \u2013 10:00 PM'],['Friday','11:00 AM \u2013 11:00 PM'],['Saturday','11:00 AM \u2013 10:00 PM'],['Sunday','11:00 AM \u2013 9:00 PM']]},
-  {id:'water',n:'Water Street Tavern',tag:'Henderson',a1:'117 S Water Street',a2:'Henderson, NV 89015',ph:'725-214-7317',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Live band every Friday and Saturday, 8 PM \u2013 12 AM. Bar open until 2 AM.',
+  {id:'water',img:'img/loc-water.jpg',n:'Water Street Tavern',tag:'Henderson',a1:'117 S Water Street',a2:'Henderson, NV 89015',ph:'725-214-7317',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Live band every Friday and Saturday, 8 PM \u2013 12 AM. Bar open until 2 AM.',
    h:[[9,22],[10,22],[10,22],[10,22],[10,22],[9,24],[9,24]],ht:[['Mon \u2013 Thu','10:00 AM \u2013 10:00 PM'],['Fri and Sat','9:00 AM \u2013 12:00 AM'],['Sunday','9:00 AM \u2013 10:00 PM']]},
-  {id:'cedar',n:'Cedar City',tag:'Utah \u00b7 Our newest',a1:'2605 N Main St #130',a2:'Cedar City, UT 84721',ph:'435-708-0220',tz:'America/Denver',order:false,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Our newest location. Call to order.',
+  {id:'cedar',img:'img/loc-cedar.jpg',n:'Cedar City',tag:'Utah \u00b7 Our newest',a1:'2605 N Main St #130',a2:'Cedar City, UT 84721',ph:'435-708-0220',tz:'America/Denver',order:false,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Our newest location. Call to order.',
    h:[[11,21],[11,22],[11,22],[11,22],[11,22],[11,23],[11,22]],ht:[['Mon \u2013 Thu','11:00 AM \u2013 10:00 PM'],['Friday','11:00 AM \u2013 11:00 PM'],['Saturday','11:00 AM \u2013 10:00 PM'],['Sunday','11:00 AM \u2013 9:00 PM']]}];
  function locById(id){for(var i=0;i<LOCS.length;i++)if(LOCS[i].id===id)return LOCS[i];return LOCS[0]}
  function tel(p){return 'tel:+1'+p.replace(/\D/g,'')}
@@ -439,7 +447,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   var row=el('div','two'),a=el('a','btn','Call '+L.ph);a.href=tel(L.ph);a.style.textDecoration='none';a.style.display='flex';a.style.alignItems='center';a.style.justifyContent='center';a.style.fontSize='15px';a.style.padding='10px 8px';
   var d=el('a','call','Directions');d.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L.a1+', '+L.a2);d.target='_blank';d.rel='noopener noreferrer';row.appendChild(a);row.appendChild(d);c.appendChild(row);return c}
 
- function locInline(L){var c=el('div','panel lcard'),hd=el('div','hd'),l=el('div');var h=el('h3',null,L.n);h.appendChild(el('span','sub2',L.tag));l.appendChild(h);hd.appendChild(l);var st=openNow(L);if(st.t)hd.appendChild(el('span','st'+(st.on?' on':''),st.t));c.appendChild(hd);
+ function locInline(L){var c=el('div','panel lcard');if(L.img){var bi=el('img','lbanner');bi.src=L.img;bi.alt=L.n+' storefront';bi.width=480;bi.height=192;bi.loading='lazy';c.appendChild(bi)}var hd=el('div','hd'),l=el('div');var h=el('h3',null,L.n);h.appendChild(el('span','sub2',L.tag));l.appendChild(h);hd.appendChild(l);var st=openNow(L);if(st.t)hd.appendChild(el('span','st'+(st.on?' on':''),st.t));c.appendChild(hd);
   c.appendChild(el('address',null,L.a1+', '+L.a2));
   var row=el('div','two'),a=el('a','btn','Call '+L.ph);a.href=tel(L.ph);var d=el('a','call','Directions');d.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L.a1+', '+L.a2);d.target='_blank';d.rel='noopener noreferrer';row.appendChild(a);row.appendChild(d);c.appendChild(row);
   var dt=el('details');dt.appendChild(el('summary',null,'Hours'));var tb=el('table');L.ht.forEach(function(r){var tr=el('tr');tr.appendChild(el('td',null,r[0]));tr.appendChild(el('td',null,r[1]));tb.appendChild(tr)});dt.appendChild(tb);dt.appendChild(el('p',null,L.hh));dt.appendChild(el('p',null,L.note));c.appendChild(dt);return c}
