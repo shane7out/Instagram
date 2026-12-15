@@ -76,11 +76,34 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
 .sent{background:#fff9e6;border:2px dashed var(--green);border-radius:12px;padding:12px 14px;margin:0 0 12px;text-align:center}.sent b{display:block;font-size:19px;color:var(--green)}.sent span{font-size:15px;color:var(--mute)}
 
 .spec{padding:10px}.spec img{display:block;width:100%;height:auto;border-radius:10px;border:2px solid var(--edge)}.spec p{margin:10px 2px 2px;font-size:15px;color:var(--mute);text-align:center}.spec a{color:var(--green);font-weight:900}
+
+.call{display:block;text-align:center;text-decoration:none;color:var(--green);font:900 17px Lato,system-ui,sans-serif;border:2px solid var(--green);border-radius:12px;padding:11px 14px;margin-top:10px;background:#fffdf4}
+.ordp{padding:14px}.ordp b{display:block;font-size:20px;font-weight:900}.ordp small{display:block;color:var(--mute);font-size:14px;margin:2px 0 6px}.ordp .btn{margin-top:10px}
+.mine{background:#fff9e6;border:2px dashed var(--green);border-radius:12px;padding:8px 12px;margin:10px 0 0;font-size:15px;color:var(--ink)}.mine b{display:inline;font-size:15px;color:var(--green)}
+.os{position:fixed;inset:0;z-index:70;background:var(--cream);display:flex;flex-direction:column}
+.os .bar2{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--deep);border-bottom:3px solid var(--edge);color:var(--cream)}
+.os .bar2 b{flex:1;font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.os .bar2 a,.os .bar2 button{background:none;border:2px solid var(--edge);color:var(--cream);border-radius:10px;padding:7px 11px;font:900 14px Lato,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.os .body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 20px}
+.os details{background:#fffdf4;border:2px solid var(--edge);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.os summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:19px;font-weight:900;font-style:italic;text-transform:uppercase;color:var(--cream);background:var(--green);display:flex;justify-content:space-between;align-items:center}
+.os summary::-webkit-details-marker{display:none}.os summary:after{content:"+";font-style:normal;font-size:24px;line-height:1}.os details[open] summary:after{content:"\2212"}
+.it{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:11px 14px;border-bottom:1px dotted #b9a86b;align-items:center}.it:last-child{border:0}
+.it b{font-size:17px;line-height:1.25;font-weight:900}.it small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px}.it .pr{font-weight:900;font-size:16px;white-space:nowrap;text-align:right}
+.it>div:first-child{grid-row:1/3}.it .ac{grid-column:2;grid-row:2;display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.add{border:2px solid var(--deep);background:var(--green);color:var(--cream);border-radius:10px;font:900 15px Lato,system-ui,sans-serif;padding:8px 18px;cursor:pointer;min-height:42px}
+.stp{display:flex;align-items:center;gap:0;border:2px solid var(--deep);border-radius:10px;overflow:hidden;background:#fff}.stp button{width:44px;height:42px;border:0;background:var(--green);color:var(--cream);font:900 22px Lato,system-ui,sans-serif;cursor:pointer}.stp span{min-width:38px;text-align:center;font-weight:900;font-size:17px}
+.os .foot2{padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--deep);border-top:3px solid var(--edge)}.os .foot2 .btn{margin:0;background:var(--cream);color:var(--deep);border-color:var(--edge)}.os .foot2 .btn[disabled]{background:#9db4a4;color:#44574b}
+.sum{background:#fffdf4;border:2px solid var(--edge);border-radius:14px;padding:4px 14px;margin:0 0 12px}.sum .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dotted #b9a86b;font-size:16px;align-items:center}.sum .row:last-child{border:0}.sum .free{color:var(--green);font-weight:900}
+.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:900;padding:12px 2px}
+.note2{color:var(--mute);font-size:14px;margin:0 0 12px;line-height:1.4}
+.ok{text-align:center;padding:12px 6px}.ok .big{font-size:46px;font-weight:900;letter-spacing:.06em;color:var(--green);line-height:1.1}.ok h3{margin:6px 0 4px;font-size:24px}.ok p{margin:6px 0;color:var(--mute)}
 </style>
 </head>
 <body>
 <div class="demo"><b>Working demo.</b> Sample person and sample numbers. Nothing is connected to a register or a bank.</div>
 <div class="mv hide" id="mv" role="dialog" aria-modal="true" aria-label="Johnny Mac's menu"><div class="bar2"><b>The menu</b><button type="button" id="mz">Zoom in</button><button type="button" id="mx">Close</button></div><div class="sc"><img src="img/menu.jpg" alt="Johnny Mac's menu: appetizers, chicken fingers, house specialty pizzas, daily deals, salads and sides" width="1100" height="1420"></div></div>
+<div class="os hide" id="os" role="dialog" aria-modal="true" aria-label="Order"><div class="bar2"><b id="osT">Order</b><a href="tel:+17025642121">Call</a><button type="button" id="osX">Close</button></div><div class="body" id="osB"></div><div class="foot2" id="osF"></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
  <div class="md">
   <div class="ban" role="img" aria-label="Johnny Mac's Sports Bar and Grill, since 1983"></div>
@@ -104,10 +127,14 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
  <div class="hero" role="img" aria-label="The Johnny Mac's Sports Bar and Grill storefront, Las Vegas"></div>
  <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
  <div class="panel pc"><div class="hi">Your points</div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
- <div class="rib">The menu</div>
- <div class="panel mcard"><img src="img/menu.jpg" alt="" width="96" height="120"><div><b>See what is cooking</b><small>Pizza, wings, pasta, burgers and daily deals.</small><button class="btn" type="button" data-menu>Open the menu</button></div></div>
+ <div class="rib">Order</div>
+ <div class="panel ordp"><b>Order here, pick up fresh</b><small>Your rewards and your order in one place. Pay when you pick up.</small>
+  <div id="mine" class="mine hide"></div>
+  <button class="btn" type="button" id="openOrder">Start your order</button>
+  <a class="call" href="tel:+17025642121">Call 702-564-2121</a>
+  <button class="mbtn" type="button" data-menu>See the printed menu</button></div>
  <div class="rib">This week's specials</div>
- <div class="panel spec"><img src="img/specials-1.jpg" alt="Weekly specials: Tuesday corned beef and cabbage dinner, Wednesday half price pizza, Thursday two for one spaghetti" width="900" height="614" loading="lazy"><p>Follow us on Instagram <a href="https://www.instagram.com/johnnymacssportsbar/" target="_blank" rel="noopener noreferrer">@johnnymacssportsbar</a></p></div>
+ <div class="panel spec"><img src="img/specials-1.jpg" alt="Weekly specials: Tuesday corned beef and cabbage dinner, Wednesday half price pizza, Thursday two for one spaghetti" width="900" height="614" loading="lazy"><a class="call" href="tel:+17025642121">Call 702-564-2121</a><p>Follow us on Instagram <a href="https://www.instagram.com/johnnymacssportsbar/" target="_blank" rel="noopener noreferrer">@johnnymacssportsbar</a></p></div>
  <div class="rib">Your welcome gift</div>
  <p class="sub">A thank-you for signing up. Pick one.</p>
  <div id="gifts"></div>
@@ -121,7 +148,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
  <p class="fine">Rewards are a perk with no cash value. Johnny Mac's decides the rewards, what they cost in points, and whether points expire; guests always see which. This is a demo with a made-up person and made-up numbers.</p>
 </section>
 </div>
-<div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><div><b>702-564-2121</b><span>Three locations: Las Vegas &bull; Henderson &bull; Summerlin</span></div></div>
+<div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><div><a href="tel:+17025642121" style="color:inherit;text-decoration:none"><b>702-564-2121</b></a><span>Three locations: Las Vegas &bull; Henderson &bull; Summerlin</span></div></div>
 <script>
 (function(){
  var KEY='jm_rewards_demo_v3',$=function(i){return document.getElementById(i)};
@@ -132,8 +159,8 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
   {id:'wg',n:'Famous Buffalo Wings',d:'Your choice of signature sauce',c:300,img:'img/menu-wings.jpg'},
   {id:'rb',n:'Buffalo\u2019s Famous Roast Beef',d:'On a Kimmelweck roll, with au jus',c:350,img:'img/roastbeef.jpg'},
   {id:'pz',n:'Johnny Mac Special pizza',d:'Pepperoni, sausage, mushrooms, onions and more',c:500,img:'img/menu-pizza.jpg'}];
- function fresh(){return{on:false,name:'',pts:0,done:{},gift:null,act:[]}}
- var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S.pts!=='number')S=fresh();
+ function fresh(){return{on:false,name:'',pts:0,done:{},gift:null,act:[],cart:{},free:[],orderNo:1040,last:null}}
+ var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S.pts!=='number')S=fresh();if(!S.cart)S.cart={};if(!S.free)S.free=[];
  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
  function clock(ms){var d=new Date(ms),h=d.getHours(),m=d.getMinutes();return (h%12||12)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')}
@@ -143,10 +170,53 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
   var row=el('div','panel rw'+(done?' done':'')),r1=el('div','r1');r1.appendChild(pic(g));var tx=el('div');tx.appendChild(el('b',null,g.n));tx.appendChild(el('small',null,g.d));tx.appendChild(el('small',null,sub));r1.appendChild(tx);row.appendChild(r1);
   if(done){var tk=el('div','tk');tk.appendChild(el('span',null,'Show this at the counter'));tk.appendChild(el('b',null,code));tk.appendChild(el('span',null,'Redeemed at '+clock(at)));row.appendChild(tk)}
   var a=el('div','act'),b=el('button','btn',label);b.type='button';if(disabled)b.disabled=true;else b.addEventListener('click',function(){onTap(b)});a.appendChild(b);row.appendChild(a);return row}
+
+ var MENU=[
+ {c:'Daily deals',i:[['hs','Henderson Special','8 oz. cheeseburger, fries and a drink',995],['shs','Small Henderson Special','2 slices of pizza, fries and a drink',895],['fns','Family Night Special','Six 16" pizzas (1 topping), house salad and a pitcher of soda',4995],['rr','Johnny Mac\u2019s Famous Ribs Rack','Half rack of ribs with fries',2695],['bw','Boneless Wings on Wednesdays','Your choice of sauce',1295]]},
+ {c:'Famous wings',i:[['w2','Buffalo Wings, 2 lb','Your choice of signature sauce. Sample price, to confirm.',2295],['w5','Buffalo Wings, 5 lb','Your choice of signature sauce. Sample price, to confirm.',4995]]},
+ {c:'Appetizers',i:[['ms','Homemade Mozzarella Sticks','',995],['pm','Panko Breaded Mushrooms','',995],['pc','Panko Breaded Caps','',995],['pz','Panko Breaded Zucchini Sticks','',995],['pp','Panko Breaded Pickle Spears','',895],['gb','Homemade Garlic Bread','',895],['rbf','Open Faced Roast Beef','With garlic butter, toasted slices and mozzarella',895]]},
+ {c:'Chicken fingers',i:[['cf5','(5) Finger Basket','Plain or tossed in a signature sauce',1595],['cf10','(10) Fingers','Plain or tossed in a signature sauce',2195]]},
+ {c:'House specialty pizzas',i:[['ny1','Traditional NY Cheese, small','',1495],['ny2','Traditional NY Cheese, large','',1795],['pe1','Classic Pepperoni, small','',1695],['pe2','Classic Pepperoni, large','',1995],['jms','Johnny Mac Special','Pepperoni, sausage, mushrooms, onions, sliced green peppers, extra cheese',1795],['ml','Meat Lovers Pizza','Sausage, pepperoni, bacon, ground beef',1795],['hw','Hawaiian Pizza','Ham, pineapple, extra cheese',1695],['cw','California White Pizza','Ricotta, garlic, fresh basil, tomatoes',1795],['tb','Tomato, Basil, Garlic Pizza','',1695],['3c','3 Cheese Pizza','Mozzarella, ricotta, Parmesan',1695],['mm','Meatball Marinara Pizza','',1795],['vg','Vegetarian Pizza','Mushrooms, onions, green peppers, black olives, tomatoes',1795],['byo','Build Your Own','Each additional topping $1.50',1695]]},
+ {c:'Salads',i:[['hsl','Johnny Mac\u2019s House Salad','Iceberg, mixed greens, carrots, green onions, cucumbers, pepperoncini and homemade croutons',1095],['cs','Caesar Salad','Romaine, Parmesan, croutons, Caesar dressing',1295],['as','Antipasto Salad','Ham, salami, provolone, mixed greens, pepperoncini, olives, French, 1000 Island',1395]]},
+ {c:'Sides',i:[['g6','Garlic Bread (6)','',895],['or','Basket of Onion Rings','',995],['ff','Basket of French Fries','',495],['cl','Homemade Creamy Coleslaw','',595],['kc','Kettle Cooked Bag of Chips','',195],['bs','Bread Sticks with Marinara','',895],['rn','Ranch or Bleu Cheese','',70]]}];
+ var PRICE={},NAME={};MENU.forEach(function(g){g.i.forEach(function(x){PRICE[x[0]]=x[3];NAME[x[0]]=x[1]})});
+ function usd(c){return '$'+(c/100).toFixed(2)}
+ function cartCount(){var n=0;Object.keys(S.cart).forEach(function(k){n+=S.cart[k]});return n+S.free.length}
+ function cartTotal(){var t=0;Object.keys(S.cart).forEach(function(k){t+=PRICE[k]*S.cart[k]});return t}
+ var step='menu';
+ function openSheet(st){step=st||'menu';$('os').classList.remove('hide');document.body.style.overflow='hidden';sheet()}
+ function closeSheet(){$('os').classList.add('hide');document.body.style.overflow='';paint()}
+ function sheet(){var B=$('osB'),F=$('osF');B.textContent='';F.textContent='';
+  if(step==='menu'){$('osT').textContent='Order';
+   MENU.forEach(function(g,gi){var d=el('details');if(gi===0)d.open=true;d.appendChild(el('summary',null,g.c));
+    g.i.forEach(function(x){var q=S.cart[x[0]]||0,row=el('div','it'),t=el('div');t.appendChild(el('b',null,x[1]));if(x[2])t.appendChild(el('small',null,x[2]));row.appendChild(t);row.appendChild(el('div','pr',usd(x[3])));
+     var ac=el('div','ac');
+     if(!q){var ab=el('button','add','Add');ab.type='button';ab.addEventListener('click',function(){S.cart[x[0]]=1;save();sheet()});ac.appendChild(ab)}
+     else{var st=el('div','stp'),mn=el('button',null,'\u2212'),pl=el('button',null,'+');mn.type='button';pl.type='button';mn.setAttribute('aria-label','One less');pl.setAttribute('aria-label','One more');
+      mn.addEventListener('click',function(){if(S.cart[x[0]]>1)S.cart[x[0]]--;else delete S.cart[x[0]];save();sheet()});pl.addEventListener('click',function(){S.cart[x[0]]++;save();sheet()});
+      st.appendChild(mn);st.appendChild(el('span',null,q));st.appendChild(pl);ac.appendChild(st)}
+     row.appendChild(ac);d.appendChild(row)});B.appendChild(d)});
+   var n=cartCount(),b=el('button','btn',n?('View my order ('+n+') \u00b7 '+usd(cartTotal())):'Add something to start');b.type='button';if(!n)b.disabled=true;b.addEventListener('click',function(){step='review';sheet()});F.appendChild(b)}
+  else if(step==='review'){$('osT').textContent='My order';var sm=el('div','sum');
+   S.free.forEach(function(f){var r=el('div','row');r.appendChild(el('span',null,f.n+' (reward)'));r.appendChild(el('span','free','Free'));sm.appendChild(r)});
+   Object.keys(S.cart).forEach(function(k){var r=el('div','row');r.appendChild(el('span',null,S.cart[k]+' \u00d7 '+NAME[k]));r.appendChild(el('span',null,usd(PRICE[k]*S.cart[k])));sm.appendChild(r)});
+   if(!cartCount()){sm.appendChild(el('div','row','Your order is empty.'))}
+   B.appendChild(sm);var t=el('div','tot');t.appendChild(el('span',null,'Total'));t.appendChild(el('span',null,usd(cartTotal())));B.appendChild(t);
+   B.appendChild(el('p','note2','For pickup under the name '+S.name+'. Tax is added at the register. Pay when you pick up. You earn '+Math.ceil(cartTotal()/100)+' points on this order (1 per dollar, rounded up).'));
+   var go=el('button','btn','Place my order');go.type='button';if(!cartCount())go.disabled=true;go.addEventListener('click',place);F.appendChild(go);
+   var bk=el('button','mbtn','Back to the menu');bk.type='button';bk.style.color='#cfe3d3';bk.addEventListener('click',function(){step='menu';sheet()});F.appendChild(bk)}
+  else{$('osT').textContent='Order placed';var o=S.last,ok=el('div','ok');ok.appendChild(el('div','big','#'+o.no));ok.appendChild(el('h3',null,'Thank you, '+S.name+'!'));
+   ok.appendChild(el('p',null,'Your order will be ready in about 20 minutes. Pay when you pick up.'));ok.appendChild(el('p',null,o.items+' item'+(o.items===1?'':'s')+' \u00b7 '+usd(o.total)+(o.pts?' \u00b7 +'+o.pts+' points earned':'')));
+   var c=el('a','call','Call 702-564-2121');c.href='tel:+17025642121';ok.appendChild(c);B.appendChild(ok);
+   var dn=el('button','btn','Done');dn.type='button';dn.addEventListener('click',closeSheet);F.appendChild(dn)}}
+ function place(){if(!cartCount())return;var tot=cartTotal(),pts=Math.ceil(tot/100);S.orderNo=(S.orderNo||1040)+1;
+  S.last={no:S.orderNo,items:cartCount(),total:tot,pts:pts};S.pts+=pts;if(pts)S.act.push({t:'Order #'+S.orderNo+' \u00b7 '+usd(tot),d:'Earned, rounded up',p:pts});
+  S.cart={};S.free=[];save();step='done';sheet()}
  function paint(){
   $('ov').classList.toggle('hide',S.on);$('sMain').classList.toggle('lock',!S.on);
   if(!S.on){$('pts').textContent='0';$('hn').textContent='';return}
   $('hn').textContent=S.name;$('pts').textContent=S.pts;
+  var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');$('openOrder').textContent=cartCount()?'Continue my order ('+cartCount()+')':'Start your order';
   var gb=$('gifts');gb.textContent='';
   GIFTS.forEach(function(g){var used=S.gift&&S.gift.id===g.id,locked=S.gift&&!used;
    gb.appendChild(card(g,'Free for signing up',used,used&&S.gift.code,used&&S.gift.at,used?'Redeemed':(locked?'Gift already used':'Redeem'),used||locked,function(b){takeGift(g,b)}))});
@@ -156,17 +226,18 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
   var box=$('rewards');box.textContent='';
   REW.forEach(function(r){var d=S.done[r.id];box.appendChild(card(r,r.c+' points',!!d,d&&d.code,d&&d.at,d?'Redeemed':(S.pts>=r.c?'Redeem':'Need '+(r.c-S.pts)+' more points'),!!d||S.pts<r.c,function(b){redeem(r,b)}))});
   var ul=$('act');ul.textContent='';S.act.slice(-6).reverse().forEach(function(x){var li=el('li'),l=el('div');l.appendChild(document.createTextNode(x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+':'')+x.p));ul.appendChild(li)})}
- function takeGift(g,b){if(busy||S.gift)return;busy=true;b.disabled=true;S.gift={id:g.id,code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:g.n,d:'Welcome gift',p:0});save();paint();busy=false}
- function redeem(r,b){if(busy||S.done[r.id]||S.pts<r.c)return;busy=true;b.disabled=true;S.pts-=r.c;S.done[r.id]={code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:r.n,d:'Redeemed',p:-r.c});save();paint();busy=false}
+ function takeGift(g,b){if(busy||S.gift)return;busy=true;b.disabled=true;S.gift={id:g.id,code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:g.n,d:'Welcome gift',p:0});S.free.push({n:g.n});save();paint();busy=false}
+ function redeem(r,b){if(busy||S.done[r.id]||S.pts<r.c)return;busy=true;b.disabled=true;S.pts-=r.c;S.done[r.id]={code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:r.n,d:'Redeemed',p:-r.c});S.free.push({n:r.n});save();paint();busy=false}
  $('fLogin').addEventListener('submit',function(e){e.preventDefault();var em=$('em').value.trim(),n=$('nm').value.trim().slice(0,30);
   if(!n){$('lmsg').textContent='Please type your first name.';return}
   if(!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(em)){$('lmsg').textContent='Please type a real email address.';return}
   pending={n:n,em:em};var at=em.indexOf('@');$('sentTo').textContent='We sent a link to '+em.charAt(0)+'***'+em.slice(at)+'.';$('fLogin').classList.add('hide');$('sentBox').classList.remove('hide')});
  $('openLink').addEventListener('click',function(){if(!pending)return;var first=!S.name;S.on=true;S.name=pending.n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome points for signing up',p:20}]}pending=null;$('sentBox').classList.add('hide');$('fLogin').classList.remove('hide');save();paint();window.scrollTo(0,0)});
  [].forEach.call(document.querySelectorAll('[data-menu]'),function(b){b.addEventListener('click',function(){$('mv').classList.remove('hide','z');$('mz').textContent='Zoom in';document.body.style.overflow='hidden'})});
+ $('openOrder').addEventListener('click',function(){openSheet(cartCount()&&false?'review':'menu')});$('osX').addEventListener('click',closeSheet);
  $('mx').addEventListener('click',function(){$('mv').classList.add('hide');document.body.style.overflow=''});
  $('mz').addEventListener('click',function(){var z=$('mv').classList.toggle('z');this.textContent=z?'Zoom out':'Zoom in'});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')$('mx').click()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('mv').classList.contains('hide'))$('mx').click();else if(!$('os').classList.contains('hide'))closeSheet()}});
  $('out').addEventListener('click',function(){S.on=false;save();paint();window.scrollTo(0,0)});
  $('reset').addEventListener('click',function(){S=fresh();save();paint();window.scrollTo(0,0)});
  paint();
