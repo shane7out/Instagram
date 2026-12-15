@@ -1477,3 +1477,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 969. Johnny Mac's app polish: Popular card title no longer breaks (Henderson Special), pickup location lines no longer repeat Henderson. Checks pass.
 
 970. Johnny Mac's app: header and sign-in picture back to the AI storefront image Shane supplied (img/store-hero.jpg), shown whole (flags, sign, EST 1983, no crop). Sign-in picture hides below 720 px screen height. The sign in the picture says LAS VEGAS (the restaurants are in Henderson): flagged to Shane.
+
+971. Johnny Mac's app: header now shows Shane's full AI storefront picture (img/store-full.jpg, cropped above the iPhone scan icon in his screenshot), whole door and windows; sign-in pop-up keeps the wide sign crop. Wide screens cap the picture at 560 px.
