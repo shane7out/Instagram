@@ -22,7 +22,7 @@ body{margin:0;color:var(--ink);font:400 18px/1.45 Lato,system-ui,-apple-system,"
 .top{position:sticky;top:0;z-index:5;margin:0 -14px;padding:8px 14px;display:flex;align-items:center;gap:10px;background:var(--deep);border-bottom:3px solid var(--edge)}
 .top img{width:46px;height:44px;object-fit:contain}.top b{flex:1;font-size:17px;line-height:1.1;color:var(--cream);font-weight:900;letter-spacing:.02em;text-transform:uppercase}.top b span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:#bcd9c3}
 .out{background:none;border:2px solid var(--edge);color:var(--cream);border-radius:10px;padding:6px 11px;font:900 13px Lato,system-ui,sans-serif;cursor:pointer}
-.hero{margin:0 -14px;background:#2a1b12 url(img/menu-hero.jpg) center top/cover no-repeat;aspect-ratio:900/446;position:relative}
+.hero{margin:0 -14px;background:#2a1b12 url(img/store-hero.jpg) center top/cover no-repeat;aspect-ratio:900/446;position:relative}
 .hello{margin:16px 0 12px;position:relative;text-align:center}
 .hello span{display:inline-block;background:var(--green);color:var(--cream);border:3px solid var(--edge);border-radius:12px;padding:8px 18px;font-size:22px;line-height:1.15}
 .panel{background:var(--cream);border:3px solid var(--edge);border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
@@ -54,7 +54,7 @@ body{margin:0;color:var(--ink);font:400 18px/1.45 Lato,system-ui,-apple-system,"
 .ktcredit{color:#f3e8cb}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(30,12,6,.8);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
 .md{width:100%;max-width:400px;background:var(--cream);border:3px solid var(--edge);border-radius:18px;padding:0 0 16px;box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center;overflow:hidden}
-.md .ban{aspect-ratio:900/446;background:#2a1b12 url(img/menu-hero.jpg) center top/cover}
+.md .ban{aspect-ratio:900/446;background:#2a1b12 url(img/store-hero.jpg) center top/cover}
 .md .in{padding:14px 18px 0}.md h1{font-size:25px;margin:0 0 10px;line-height:1.1;font-weight:900;color:var(--green)}
 .gift{background:var(--green);color:var(--cream);border:2px solid var(--edge);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:700;font-size:16px}
 .md form{text-align:left}label{display:block;color:var(--mute);font-size:15px;font-weight:700;margin:0 0 6px}
@@ -74,6 +74,8 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
 .mv .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
 .mv img{display:block;width:100%;height:auto}.mv.z img{width:230%;max-width:none}
 .sent{background:#fff9e6;border:2px dashed var(--green);border-radius:12px;padding:12px 14px;margin:0 0 12px;text-align:center}.sent b{display:block;font-size:19px;color:var(--green)}.sent span{font-size:15px;color:var(--mute)}
+
+.spec{padding:10px}.spec img{display:block;width:100%;height:auto;border-radius:10px;border:2px solid var(--edge)}.spec p{margin:10px 2px 2px;font-size:15px;color:var(--mute);text-align:center}.spec a{color:var(--green);font-weight:900}
 </style>
 </head>
 <body>
@@ -99,11 +101,13 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
 <div class="col">
 <section id="sMain" class="lock">
  <div class="top"><img src="img/logo.png" alt="" width="46" height="44"><b>Johnny Mac's Rewards<span>Since 1983 &bull; Originally from Buffalo, New York</span></b><button class="out" id="out" type="button">Log out</button></div>
- <div class="hero" role="img" aria-label="Johnny Mac's Sports Bar and Grill, Las Vegas and Nevada's best wings"></div>
+ <div class="hero" role="img" aria-label="The Johnny Mac's Sports Bar and Grill storefront, Las Vegas"></div>
  <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
  <div class="panel pc"><div class="hi">Your points</div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
  <div class="rib">The menu</div>
  <div class="panel mcard"><img src="img/menu.jpg" alt="" width="96" height="120"><div><b>See what is cooking</b><small>Pizza, wings, pasta, burgers and daily deals.</small><button class="btn" type="button" data-menu>Open the menu</button></div></div>
+ <div class="rib">This week's specials</div>
+ <div class="panel spec"><img src="img/specials-1.jpg" alt="Weekly specials: Tuesday corned beef and cabbage dinner, Wednesday half price pizza, Thursday two for one spaghetti" width="900" height="614" loading="lazy"><p>Follow us on Instagram <a href="https://www.instagram.com/johnnymacssportsbar/" target="_blank" rel="noopener noreferrer">@johnnymacssportsbar</a></p></div>
  <div class="rib">Your welcome gift</div>
  <p class="sub">A thank-you for signing up. Pick one.</p>
  <div id="gifts"></div>
