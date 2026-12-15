@@ -105,6 +105,29 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
 .lc address{font-style:normal;color:var(--ink);margin:6px 0 4px;font-size:17px}.lc table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}.lc td{padding:3px 0;color:var(--mute)}.lc td:last-child{text-align:right;color:var(--ink);font-weight:700}
 .lc p{margin:6px 0 0;font-size:14px;color:var(--mute)}.lc .two{margin-top:12px}.lc .call{margin:0;padding:10px 8px;font-size:15px}
 select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;border-radius:10px;border:2px solid var(--edge);background:#fffdf4;color:var(--ink);margin:0 0 12px}
+
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+.qa a,.qa button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--cream);border:3px solid var(--edge);border-radius:14px;padding:11px 2px 9px;color:var(--green);font:900 12.5px Lato,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.3);min-height:74px}
+.qa svg{width:28px;height:28px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qa a:active,.qa button:active{transform:scale(.97)}
+.menul{display:block;margin:10px auto 0;background:none;border:0;color:#f3e8cb;text-decoration:underline;font:700 14px Lato,system-ui,sans-serif;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.mine{margin-top:12px}
+.tgt{scroll-margin-top:96px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.rgrid .rw{margin:0}.rgrid .rw .r1{grid-template-columns:1fr;gap:8px;padding:8px 8px 4px}
+.rgrid .rw img,.rgrid .ph{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.rgrid .ph{font-size:44px}
+.rgrid .rw b{font-size:16px}.rgrid .rw small{font-size:13px}
+.rgrid .rw .act{padding:4px 8px 8px}.rgrid .rw .btn{font-size:15px;padding:9px 6px;min-height:46px}
+.rgrid .tk{margin:0 8px 6px;padding:8px}.rgrid .tk b{font-size:30px;letter-spacing:.1em}.rgrid .tk span{font-size:12px}
+.lcard{padding:14px;margin:0 0 12px}.lcard .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.lcard h3{margin:0;font-size:21px;font-weight:900;line-height:1.15}
+.tag{display:inline-block;background:var(--green);color:var(--cream);font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:7px;margin:0 0 6px}
+.lcard .st{font-size:12px;font-weight:900;padding:3px 8px;border-radius:7px;background:#e7d9aa;color:var(--mute);white-space:nowrap}.lcard .st.on{background:var(--green);color:var(--cream)}
+.lcard address{font-style:normal;font-size:18px;line-height:1.3;margin:4px 0 10px}
+.lcard .two{margin-top:0}.lcard .btn{margin:0;min-height:46px;font-size:16px;padding:9px 6px;display:flex;align-items:center;justify-content:center;text-decoration:none}.lcard .call{margin:0;font-size:16px;padding:9px 6px;display:flex;align-items:center;justify-content:center}
+.lcard details{margin-top:10px;border-top:1px dotted #b9a86b;padding-top:8px}.lcard summary{cursor:pointer;font-weight:900;color:var(--green);font-size:15px}
+.lcard table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}.lcard td{padding:3px 0;color:var(--mute)}.lcard td:last-child{text-align:right;color:var(--ink);font-weight:700}
+.lcard p{margin:6px 0 0;font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -134,19 +157,23 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
  <div class="hero" role="img" aria-label="The Johnny Mac's Sports Bar and Grill storefront, Las Vegas"></div>
  <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
  <div class="panel pc"><div class="hi">Your points</div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
- <div class="rib">Order</div>
- <div class="panel ordp"><b>Order here, pick up fresh</b><small>Your rewards and your order in one place. Pay when you pick up.</small>
-  <div id="mine" class="mine hide"></div>
-  <button class="btn" type="button" id="openOrder">Start your order</button>
-  <div class="two"><a class="call" href="tel:+17025642121">Call us</a><button class="call" type="button" id="openLocs">Locations</button></div>
-  <button class="mbtn" type="button" data-menu>See the printed menu</button></div>
+ <div class="qa" role="group" aria-label="Quick actions">
+  <button type="button" id="openOrder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="ordLbl">Order</span></button>
+  <a href="#rwSec" id="goRw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></svg><span>Rewards</span></a>
+  <a href="#locsSec" id="goLoc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Locations</span></a>
+  <a href="tel:+17025642121"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
+ </div>
+ <div id="mine" class="mine hide"></div>
+ <button class="menul" type="button" data-menu>See the printed menu</button>
+ <div class="rib tgt" id="rwSec">Your welcome gift</div>
+ <p class="sub">A thank-you for signing up. Pick one.</p>
+ <div id="gifts" class="rgrid"></div>
+ <div class="rib">Rewards to earn</div>
+ <div id="rewards" class="rgrid"></div>
  <div class="rib">This week's specials</div>
  <div class="panel spec"><img src="img/specials-1.jpg" alt="Weekly specials: Tuesday corned beef and cabbage dinner, Wednesday half price pizza, Thursday two for one spaghetti" width="900" height="614" loading="lazy"><a class="call" href="tel:+17025642121">Call 702-564-2121</a><p>Follow us on Instagram <a href="https://www.instagram.com/johnnymacssportsbar/" target="_blank" rel="noopener noreferrer">@johnnymacssportsbar</a></p></div>
- <div class="rib">Your welcome gift</div>
- <p class="sub">A thank-you for signing up. Pick one.</p>
- <div id="gifts"></div>
- <div class="rib">Rewards to earn</div>
- <div id="rewards"></div>
+ <div class="rib tgt" id="locsSec">Our locations</div>
+ <div id="locList"></div>
  <div class="rib">How it works</div>
  <div class="panel rules"><div><span>Earn</span><b>1 point per dollar, rounded up</b></div><div><span>Your points</span><b>Never expire</b></div><div><span>Redeem</span><b>One tap, one time</b></div></div>
  <div class="rib">Your activity</div>
@@ -189,11 +216,11 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
  var PRICE={},NAME={};MENU.forEach(function(g){g.i.forEach(function(x){PRICE[x[0]]=x[3];NAME[x[0]]=x[1]})});
 
  var LOCS=[
-  {id:'boulder',n:'Henderson \u00b7 Boulder Highway',a1:'842 S Boulder Hwy',a2:'Henderson, NV 89015',ph:'702-564-2121',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Pickup and delivery: order here or call the restaurant.',
+  {id:'boulder',n:'Boulder Highway',tag:'Henderson \u00b7 The original',a1:'842 S Boulder Hwy',a2:'Henderson, NV 89015',ph:'702-564-2121',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Pickup and delivery: order here or call the restaurant.',
    h:[[11,21],[11,22],[11,22],[11,22],[11,22],[11,23],[11,22]],ht:[['Mon \u2013 Thu','11:00 AM \u2013 10:00 PM'],['Friday','11:00 AM \u2013 11:00 PM'],['Saturday','11:00 AM \u2013 10:00 PM'],['Sunday','11:00 AM \u2013 9:00 PM']]},
-  {id:'water',n:'Henderson \u00b7 Water Street Tavern',a1:'117 S Water Street',a2:'Henderson, NV 89015',ph:'725-214-7317',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Live band every Friday and Saturday, 8 PM \u2013 12 AM. Bar open until 2 AM.',
+  {id:'water',n:'Water Street Tavern',tag:'Henderson',a1:'117 S Water Street',a2:'Henderson, NV 89015',ph:'725-214-7317',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Live band every Friday and Saturday, 8 PM \u2013 12 AM. Bar open until 2 AM.',
    h:[[9,22],[10,22],[10,22],[10,22],[10,22],[9,24],[9,24]],ht:[['Mon \u2013 Thu','10:00 AM \u2013 10:00 PM'],['Fri and Sat','9:00 AM \u2013 12:00 AM'],['Sunday','9:00 AM \u2013 10:00 PM']]},
-  {id:'cedar',n:'Cedar City, Utah',a1:'2605 N Main St #130',a2:'Cedar City, UT 84721',ph:'435-708-0220',tz:'America/Denver',order:false,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Our newest location. Call to order.',
+  {id:'cedar',n:'Cedar City',tag:'Utah \u00b7 Our newest',a1:'2605 N Main St #130',a2:'Cedar City, UT 84721',ph:'435-708-0220',tz:'America/Denver',order:false,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Our newest location. Call to order.',
    h:[[11,21],[11,22],[11,22],[11,22],[11,22],[11,23],[11,22]],ht:[['Mon \u2013 Thu','11:00 AM \u2013 10:00 PM'],['Friday','11:00 AM \u2013 11:00 PM'],['Saturday','11:00 AM \u2013 10:00 PM'],['Sunday','11:00 AM \u2013 9:00 PM']]}];
  function locById(id){for(var i=0;i<LOCS.length;i++)if(LOCS[i].id===id)return LOCS[i];return LOCS[0]}
  function tel(p){return 'tel:+1'+p.replace(/\D/g,'')}
@@ -206,6 +233,12 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
   c.appendChild(el('p',null,L.hh));c.appendChild(el('p',null,L.note));
   var row=el('div','two'),a=el('a','btn','Call '+L.ph);a.href=tel(L.ph);a.style.textDecoration='none';a.style.display='flex';a.style.alignItems='center';a.style.justifyContent='center';a.style.fontSize='15px';a.style.padding='10px 8px';
   var d=el('a','call','Directions');d.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L.a1+', '+L.a2);d.target='_blank';d.rel='noopener noreferrer';row.appendChild(a);row.appendChild(d);c.appendChild(row);return c}
+
+ function locInline(L){var c=el('div','panel lcard'),hd=el('div','hd'),l=el('div');l.appendChild(el('span','tag',L.tag));l.appendChild(el('h3',null,L.n));hd.appendChild(l);var st=openNow(L);if(st.t)hd.appendChild(el('span','st'+(st.on?' on':''),st.t));c.appendChild(hd);
+  var ad=el('address');ad.appendChild(document.createTextNode(L.a1));ad.appendChild(document.createElement('br'));ad.appendChild(document.createTextNode(L.a2));c.appendChild(ad);
+  var row=el('div','two'),a=el('a','btn','Call '+L.ph);a.href=tel(L.ph);var d=el('a','call','Directions');d.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L.a1+', '+L.a2);d.target='_blank';d.rel='noopener noreferrer';row.appendChild(a);row.appendChild(d);c.appendChild(row);
+  var dt=el('details');dt.appendChild(el('summary',null,'Hours'));var tb=el('table');L.ht.forEach(function(r){var tr=el('tr');tr.appendChild(el('td',null,r[0]));tr.appendChild(el('td',null,r[1]));tb.appendChild(tr)});dt.appendChild(tb);dt.appendChild(el('p',null,L.hh));dt.appendChild(el('p',null,L.note));c.appendChild(dt);return c}
+ function drawLocs(){var b=$('locList');if(!b)return;b.textContent='';LOCS.forEach(function(L){b.appendChild(locInline(L))})}
  function usd(c){return '$'+(c/100).toFixed(2)}
  function cartCount(){var n=0;Object.keys(S.cart).forEach(function(k){n+=S.cart[k]});return n+S.free.length}
  function cartTotal(){var t=0;Object.keys(S.cart).forEach(function(k){t+=PRICE[k]*S.cart[k]});return t}
@@ -245,7 +278,7 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
   $('ov').classList.toggle('hide',S.on);$('sMain').classList.toggle('lock',!S.on);
   if(!S.on){$('pts').textContent='0';$('hn').textContent='';return}
   $('hn').textContent=S.name;$('pts').textContent=S.pts;
-  var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');$('openOrder').textContent=cartCount()?'Continue my order ('+cartCount()+')':'Start your order';
+  var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');$('ordLbl').textContent=cartCount()?'Order ('+cartCount()+')':'Order';drawLocs();
   var gb=$('gifts');gb.textContent='';
   GIFTS.forEach(function(g){var used=S.gift&&S.gift.id===g.id,locked=S.gift&&!used;
    gb.appendChild(card(g,'Free for signing up',used,used&&S.gift.code,used&&S.gift.at,used?'Redeemed':(locked?'Gift already used':'Redeem'),used||locked,function(b){takeGift(g,b)}))});
@@ -253,7 +286,7 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
   $('bar').style.width=Math.min(100,Math.round(S.pts/tgt.c*100))+'%';
   $('nx').textContent=nxt?(nxt.c-S.pts)+' more points to '+nxt.n:'You have enough for any reward you have not used yet';
   var box=$('rewards');box.textContent='';
-  REW.forEach(function(r){var d=S.done[r.id];box.appendChild(card(r,r.c+' points',!!d,d&&d.code,d&&d.at,d?'Redeemed':(S.pts>=r.c?'Redeem':'Need '+(r.c-S.pts)+' more points'),!!d||S.pts<r.c,function(b){redeem(r,b)}))});
+  REW.forEach(function(r){var d=S.done[r.id];box.appendChild(card(r,r.c+' points',!!d,d&&d.code,d&&d.at,d?'Redeemed':(S.pts>=r.c?'Redeem':'Need '+(r.c-S.pts)+' more'),!!d||S.pts<r.c,function(b){redeem(r,b)}))});
   var ul=$('act');ul.textContent='';S.act.slice(-6).reverse().forEach(function(x){var li=el('li'),l=el('div');l.appendChild(document.createTextNode(x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+':'')+x.p));ul.appendChild(li)})}
  function takeGift(g,b){if(busy||S.gift)return;busy=true;b.disabled=true;S.gift={id:g.id,code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:g.n,d:'Welcome gift',p:0});S.free.push({n:g.n});save();paint();busy=false}
  function redeem(r,b){if(busy||S.done[r.id]||S.pts<r.c)return;busy=true;b.disabled=true;S.pts-=r.c;S.done[r.id]={code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:r.n,d:'Redeemed',p:-r.c});S.free.push({n:r.n});save();paint();busy=false}
@@ -263,7 +296,8 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
   pending={n:n,em:em};var at=em.indexOf('@');$('sentTo').textContent='We sent a link to '+em.charAt(0)+'***'+em.slice(at)+'.';$('fLogin').classList.add('hide');$('sentBox').classList.remove('hide')});
  $('openLink').addEventListener('click',function(){if(!pending)return;var first=!S.name;S.on=true;S.name=pending.n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome points for signing up',p:20}]}pending=null;$('sentBox').classList.add('hide');$('fLogin').classList.remove('hide');save();paint();window.scrollTo(0,0)});
  [].forEach.call(document.querySelectorAll('[data-menu]'),function(b){b.addEventListener('click',function(){$('mv').classList.remove('hide','z');$('mz').textContent='Zoom in';document.body.style.overflow='hidden'})});
- $('openOrder').addEventListener('click',function(){openSheet(cartCount()&&false?'review':'menu')});$('osX').addEventListener('click',closeSheet);$('openLocs').addEventListener('click',function(){openSheet('locs')});
+ $('openOrder').addEventListener('click',function(){openSheet(cartCount()&&false?'review':'menu')});$('osX').addEventListener('click',closeSheet);
+ [].forEach.call(document.querySelectorAll('#goRw,#goLoc'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
  $('mx').addEventListener('click',function(){$('mv').classList.add('hide');document.body.style.overflow=''});
  $('mz').addEventListener('click',function(){var z=$('mv').classList.toggle('z');this.textContent=z?'Zoom out':'Zoom in'});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('mv').classList.contains('hide'))$('mx').click();else if(!$('os').classList.contains('hide'))closeSheet()}});
