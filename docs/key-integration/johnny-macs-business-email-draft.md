@@ -1,12 +1,14 @@
-# Johnny Mac's: neighbor email with a free cheesecake (draft 2026-12-15)
+# Johnny Mac's: neighbor email with a free appetizer (draft 2026-12-15)
 
-Send only after: (1) Johnny Mac's agrees to the offer and the end date (agreed 2026-12-15, ends January 31, 2027), (2) the list comes from a source that allows email marketing, (3) the footer below is filled in. Do NOT send the cheesecake offer to government or hospital staff until the attorney has checked the gift rules (send them a plain hello without the offer).
+CHANGE 2026-12-15 (Shane): the offer is now a free appetizer instead of the cheesecake. Johnny Mac's agreed to the cheesecake, the end date (January 31, 2027) and no purchase needed, so they must OK the appetizer change and say WHICH appetizer(s) before this goes out.
 
-Subject: A free slice of cheesecake from Johnny Mac's on Boulder Highway
+Send only after: (1) Johnny Mac's agrees to the offer and the end date (agreed 2026-12-15, ends January 31, 2027), (2) the list comes from a source that allows email marketing, (3) the footer below is filled in. Do NOT send the free appetizer offer to government or hospital staff until the attorney has checked the gift rules (send them a plain hello without the offer).
+
+Subject: A free appetizer from Johnny Mac's on Boulder Highway
 
 Hi [First name or "team at Business name"],
 
-We're Johnny Mac's Sports Bar & Grill, serving Henderson since 1983. We'd like to say hello to our neighbors, so a slice of cheesecake is on us.
+We're Johnny Mac's Sports Bar & Grill, serving Henderson since 1983. We'd like to say hello to our neighbors, so an appetizer is on us: [which appetizer, e.g. your choice of mozzarella sticks, garlic bread or fried pickle spears].
 
 How to get it: show this email at the counter at Johnny Mac's on Boulder Highway or at Water Street Tavern by January 31, 2027. One per person. No purchase needed. Dine-in or pickup.
 
