@@ -345,7 +345,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
  <div class="md">
   <div class="ban" role="img" aria-label="Johnny Mac's Sports Bar and Grill, since 1983"></div>
   <div class="in">
-   <p class="yrs2">44 years of tradition &bull; since 1983</p>
+   <p class="yrs2"><span class="yn">43</span> years of tradition &bull; since 1983</p>
    <h1 id="ovh">Sign in to see your rewards</h1>
    <p class="gift">Everyone who signs up gets 20 points and a free slice of pizza or a free cheesecake.</p>
    <form id="fLogin" autocomplete="off">
@@ -362,7 +362,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 <div class="col">
 <section id="sMain" class="lock">
  <div class="top"><img src="img/logo.png" alt="" width="36" height="34"><b>Johnny Mac's Rewards<span>Since 1983</span></b><a class="callb" href="tel:+17025642121" aria-label="Call Johnny Mac's"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button class="out" id="out" type="button">Log out</button></div>
- <div class="years" role="note"><b>44</b><span>Years of tradition<small>Since 1983 &bull; Henderson, Nevada</small></span></div>
+ <div class="years" role="note"><b class="yn">43</b><span>Years of tradition<small>Since 1983 &bull; Henderson, Nevada</small></span></div>
  <div class="hero" role="img" aria-label="The front of Johnny Mac's Sports Bar and Grill on Boulder Highway, Henderson"></div>
  <p class="tagl">Pizza &bull; Wings &bull; Pasta &bull; Gaming</p>
  <div class="tabs2" role="tablist" aria-label="Screens"><button type="button" role="tab" id="tabMenu" aria-selected="true">Menu &amp; Order</button><button type="button" role="tab" id="tabRw" aria-selected="false">My Rewards</button></div>
@@ -566,6 +566,7 @@ $('osX').addEventListener('click',closeSheet);$('cartBar').addEventListener('cli
  $('out').addEventListener('click',function(){S.on=false;save();paint();window.scrollTo(0,0)});
  $('reset').addEventListener('click',function(){S=fresh();save();paint();window.scrollTo(0,0)});
  paint();
+ [].forEach.call(document.querySelectorAll('.yn'),function(n){n.textContent=String(new Date().getFullYear()-1983)});
  fixAll();
 })();
 </script>
