@@ -32,3 +32,22 @@ Notes (not part of the request)
 - A request for the work email list may be answered with a link to the city's online directory. That is fine: copy it into a sheet or send the pages to Claude to turn into a clean spreadsheet.
 - Using the list for marketing: every message needs a clear opt-out and your business address (CAN-SPAM), and offering free food or discounts to public employees can run into Nevada's rules on gifts to public officers. Ask your attorney first.
 - Keep the finished list in a private place, never in the public repo or on the website.
+
+---
+
+# Follow-up (send on business day 6 if there is no answer)
+
+Subject: Follow-up: public records request of [date you sent it]
+
+To the City Clerk:
+
+On [date], I sent a public records request under NRS Chapter 239 for the City of Henderson staff directory (name, job title, department, official work email, and work location if available). I have not received a response.
+
+Under NRS 239.0107, the city must respond within 5 business days: provide the records, say when they will be available, or state that they cannot be provided and why. Could you please tell me the status of my request?
+
+If the records are already published online, please send me the link. I can use a published directory in place of a new file.
+
+Thank you,
+[Your name]
+Key Technologies, Las Vegas, Nevada
+[Phone] · [Email]
