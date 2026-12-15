@@ -1503,3 +1503,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 981b. Johnny Mac's app: every fresh open of the demo starts at the Join (sign-up) screen with a clean state (DEMO_FRESH=true in rewards.html); set it to false when real sign-in goes live so members stay signed in.
 
 982. Public records request to the City of Henderson now also asks for the business license list (name, address, licence type, any contact held), limited to 5 miles of 842 S Boulder Hwy if possible. Hospitals: approach through their community relations or employee engagement offices, gift rules apply.
+
+983. Wrote docs/key-integration/business-list-spec.md: one-page spec for a business-data company (radius 5 miles of 842 S Boulder Hwy, fields, filters, questions to ask, sending rules).
