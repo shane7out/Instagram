@@ -1513,3 +1513,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 986. Neighbor email: cheesecake needs no purchase (Johnny Mac's, via Shane).
 
 987. Neighbor email: cheesecake is dine-in or pickup (Johnny Mac's, via Shane). Draft complete except the list, the sending service and the unsubscribe link.
+
+988. Wrote docs/key-integration/smartlead-setup-steps.md (12 steps for the Johnny Mac's neighbor email: sending domain, mailboxes, DNS, warm-up, list, campaign, test, launch small, opt-outs). Not started; new outside service needs Shane's OK.
