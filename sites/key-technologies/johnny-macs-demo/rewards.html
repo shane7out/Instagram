@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style id="EARLYDARK">html,body{background:#6e2a1d}</style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
+<meta charset="utf-8"><style id="EARLYDARK">html,body{background:#0c3a20}</style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Johnny Mac's Rewards | KeyTechnologies.si</title>
@@ -252,7 +252,35 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 .nw{white-space:nowrap}
 .rgrid>*,.pcard,.pcard>*{min-width:0}
-.rw .r1>*,.pcard .pt{min-width:0}.rw b,.pcard b,.rw small{overflow-wrap:anywhere}
+.rw .r1>*,.pcard .pt{min-width:0}.rw b,.pcard b,.rw small{overflow-wrap:break-word}
+
+/* ===== Shane 2026-12-15: green background instead of red brick; appetizing; real pictures only ===== */
+html,body{background:#0c3a20}
+body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.07),rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.38)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='%23f3e8cb' fill-opacity='.055'%3E%3Ccircle cx='18' cy='13' r='5'/%3E%3Ccircle cx='12' cy='20' r='5'/%3E%3Ccircle cx='24' cy='20' r='5'/%3E%3Crect x='17' y='22' width='2' height='9'/%3E%3Ccircle cx='54' cy='49' r='5'/%3E%3Ccircle cx='48' cy='56' r='5'/%3E%3Ccircle cx='60' cy='56' r='5'/%3E%3Crect x='53' y='58' width='2' height='9'/%3E%3C/g%3E%3C/svg%3E")}
+.top,.demo,.foot{background:#06240f}
+.rib{background:var(--cream);color:var(--green);border-color:#e0cf98;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.hello span{background:var(--cream);color:var(--green)}
+.cartbar{background:var(--gold);color:#12301c;border-color:#fff3b0;box-shadow:0 8px 26px rgba(0,0,0,.55)}
+.tabs2{border-color:#e0cf98}
+.toast2{background:#06240f}
+.sub,.fine,.menul,.reset{color:#e8f1e5;text-shadow:none}
+.panel,.pcard,.rw,.lcard,.days,.rules,.list,.spec,.mcard2,.chip2{box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.pcard img,.rw img,.dayr img{filter:saturate(1.1) contrast(1.04)}
+.pcard img{aspect-ratio:3/2}
+.today{background:#e9f5ee;color:#12301c;border-color:#e0cf98}.today b{color:var(--green)}.today span{color:#12301c}
+.todayX{}
+/* menu rows: name and price on one line, description and button on the next */
+.it{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm pr" "ds ac";gap:2px 12px;align-items:center;padding:10px 12px}
+.it>.nmb{grid-area:nm;font-size:16.5px;line-height:1.2;font-weight:900}
+.it>.pr{grid-area:pr;grid-column:auto;grid-row:auto;align-self:start}
+.it>.dsc{grid-area:ds;font-size:12.5px;line-height:1.3;color:var(--mute);align-self:start;min-height:1px}
+.it>.ac{grid-area:ac;grid-column:auto;grid-row:auto;justify-content:flex-end}
+/* welcome gift: one real photo, two choices */
+.gift2 .gp{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gift2 .gt{padding:10px 12px 4px}.gift2 .gt b{display:block;font-size:19px;font-weight:900;line-height:1.2}.gift2 .gt small{display:block;color:var(--mute);font-size:14px;margin-top:3px;line-height:1.3}
+.gift2 .gb{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px 12px}.gift2 .gb .btn{margin:0;min-height:42px;font-size:15px;padding:6px 4px}
+.gift2 .tk{margin:6px 12px 0}
+.gift2{overflow:hidden;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -302,8 +330,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
   <div class="panel pc"><div class="hi">Your points</div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
   <div class="rib tgt" id="rwSec">Your welcome gift</div>
-  <p class="sub">A thank-you for signing up. Pick one.</p>
-  <div id="gifts" class="rgrid"></div>
+  <div id="gifts"></div>
   <div class="rib">Rewards to earn</div>
   <div id="rewards" class="rgrid"></div>
  <div class="rib tgt" id="locsSec">Our locations</div>
@@ -322,7 +349,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script>
 (function(){
  var KEY='jm_rewards_demo_v3',$=function(i){return document.getElementById(i)};
- var GIFTS=[{id:'slice',n:'NY pizza slice',d:'Traditional NY cheese',img:'img/menu-pizza.jpg'},{id:'cake',n:'Cheesecake slice',d:'Ask your server what is in season',tile:1}];
+ var GIFTS=[{id:'slice',n:'Pizza slice',d:'Traditional NY cheese',img:'img/menu-pizza.jpg'},{id:'cake',n:'Cheesecake',d:'Ask your server what is in season'}];
  var REW=[{id:'gb',n:'Garlic Bread',d:'Fresh from the oven',c:100,img:'img/garlicbread.jpg'},
   {id:'cn',n:'Signature Cannolis',d:'Two, made fresh daily',c:150,img:'img/cannoli.jpg'},
   {id:'bg',n:'Henderson Burger',d:'Cheeseburger with fries',c:250,img:'img/burger.jpg'},
@@ -430,11 +457,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   if(show){b.textContent='';b.appendChild(el('span',null,'View cart ('+n+')'));b.appendChild(el('span',null,usd(cartTotal())))}
   var c=$('chip');c.textContent='';c.appendChild(el('span',null,'You have '));var bb=el('b',null,S.pts+' points');c.lastChild.appendChild(bb);var go=el('button',null,'My rewards');go.type='button';go.addEventListener('click',function(){showTab('rw')});c.appendChild(go)}
 
- var POP=[['hs','img/burger.jpg'],['w2','img/menu-wings.jpg'],['gb','img/garlicbread.jpg'],['rbf','img/roastbeef.jpg'],['pe2','img/menu-pizza.jpg'],['jms','img/food-pizza.jpg']];
+ var POP=[['hs','img/burger.jpg','Henderson Special','Cheeseburger, fries and a drink'],['w2','img/menu-wings.jpg','Buffalo Wings, 2 lb','Your choice of sauce'],['gb','img/garlicbread.jpg','Garlic Bread','With garlic butter and mozzarella'],['rbf','img/roastbeef.jpg','Roast Beef','Open faced, with garlic butter'],['pe2','img/menu-pizza.jpg','Pepperoni Pizza','Classic, large'],['jms','img/food-pizza.jpg','Johnny Mac Special','Pepperoni, sausage, mushrooms and onions']];
  var DESC={};MENU.forEach(function(g){g.i.forEach(function(x){DESC[x[0]]=x[2]})});
  function renderPop(){var B=$('popBox');if(!B)return;B.textContent='';
-  POP.forEach(function(p){var id=p[0],q=S.cart[id]||0,c=el('div','panel pcard');var im=el('img');im.src=p[1];im.alt=NAME[id];im.width=300;im.height=225;im.loading='lazy';c.appendChild(im);
-   var tx=el('div','pt');tx.appendChild(el('b',null,NAME[id]));if(DESC[id])tx.appendChild(el('small',null,DESC[id]));tx.appendChild(el('span','pp',usd(PRICE[id])));c.appendChild(tx);
+  POP.forEach(function(p){var id=p[0],q=S.cart[id]||0,c=el('div','panel pcard');var im=el('img');im.src=p[1];im.alt=p[2];im.width=300;im.height=225;im.loading='lazy';c.appendChild(im);
+   var tx=el('div','pt');tx.appendChild(el('b',null,p[2]));if(p[3])tx.appendChild(el('small',null,p[3]));tx.appendChild(el('span','pp',usd(PRICE[id])));c.appendChild(tx);
    var ac=el('div','act');
    if(!q){var ab=el('button','btn','Add');ab.type='button';ab.addEventListener('click',function(){S.cart[id]=1;save();renderMenu();updateCart()});ac.appendChild(ab)}
    else{var st=el('div','stp full'),mn=el('button',null,'\u2212'),pl=el('button',null,'+');mn.type='button';pl.type='button';mn.setAttribute('aria-label','One less');pl.setAttribute('aria-label','One more');
@@ -443,7 +470,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
    c.appendChild(ac);B.appendChild(c)})}
  function renderMenu(){renderPop();var B=$('menuBox');B.textContent='';
   MENU.forEach(function(g,gi){var d=el('details');if(openCats[gi])d.open=true;d.addEventListener('toggle',function(){openCats[gi]=d.open});d.appendChild(el('summary',null,g.c));
-   g.i.forEach(function(x){var q=S.cart[x[0]]||0,row=el('div','it'),t=el('div'),tin=el('div');tin.appendChild(el('b',null,x[1]));if(x[2])tin.appendChild(el('small',null,x[2]));t.appendChild(tin);row.appendChild(t);row.appendChild(el('div','pr',usd(x[3])));
+   g.i.forEach(function(x){var q=S.cart[x[0]]||0,row=el('div','it');row.appendChild(el('b','nmb',x[1]));row.appendChild(el('small','dsc',x[2]||' '));row.appendChild(el('div','pr',usd(x[3])));
     var ac=el('div','ac');
     if(!q){var ab=el('button','add','Add');ab.type='button';ab.addEventListener('click',function(){S.cart[x[0]]=1;save();renderMenu();updateCart()});ac.appendChild(ab)}
     else{var st=el('div','stp'),mn=el('button',null,'\u2212'),pl=el('button',null,'+');mn.type='button';pl.type='button';mn.setAttribute('aria-label','One less');pl.setAttribute('aria-label','One more');
@@ -456,8 +483,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   $('hn').textContent=S.name;$('pts').textContent=S.pts;
   var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');drawLocs();drawDays();renderMenu();updateCart();
   var gb=$('gifts');gb.textContent='';
-  GIFTS.forEach(function(g){var used=S.gift&&S.gift.id===g.id,locked=S.gift&&!used;
-   gb.appendChild(card(g,'Free for signing up',used,used&&S.gift.code,used&&S.gift.at,used?'Redeemed':(locked?'Gift already used':'Redeem'),used||locked,function(b){takeGift(g,b)}))});
+  (function(){var c=el('div','panel rw gift2'),im=el('img','gp');im.src='img/menu-pizza.jpg';im.alt='A slice of New York style pizza';im.width=640;im.height=360;c.appendChild(im);
+   var tx=el('div','gt');tx.appendChild(el('b',null,'A free slice, on us'));tx.appendChild(el('small',null,'A slice of New York pizza or a slice of cheesecake for signing up. Pick one.'));c.appendChild(tx);
+   if(S.gift){var g0=GIFTS.filter(function(g){return g.id===S.gift.id})[0],tk=el('div','tk');tk.appendChild(el('span',null,'Show this at the counter'));tk.appendChild(el('b',null,S.gift.code));tk.appendChild(el('span',null,g0.n+' \u00b7 redeemed at '+clock(S.gift.at)));c.appendChild(tk)}
+   var row=el('div','gb');GIFTS.forEach(function(g){var used=S.gift&&S.gift.id===g.id,locked=S.gift&&!used,bt=el('button','btn',used?'Redeemed':(locked?'Gift used':g.n));bt.type='button';if(used||locked)bt.disabled=true;else bt.addEventListener('click',function(){takeGift(g,bt)});row.appendChild(bt)});
+   c.appendChild(row);gb.appendChild(c)})();
   var nxt=null;REW.forEach(function(r){if(!nxt&&!S.done[r.id]&&S.pts<r.c)nxt=r});var tgt=nxt||REW[REW.length-1];
   $('bar').style.width=Math.min(100,Math.round(S.pts/tgt.c*100))+'%';
   $('nx').textContent=nxt?(nxt.c-S.pts)+' more points to '+nxt.n:'You have enough for any reward you have not used yet';
