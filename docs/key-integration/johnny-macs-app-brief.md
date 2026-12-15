@@ -88,7 +88,8 @@ Say "Henderson" for the two Nevada locations. The photos still say Las Vegas bec
 The top of the menu screen shows today's special (Las Vegas time).
 
 ## Photos that exist today
-Storefront with flags (banner), printed menu picture, weekly specials graphic, and food photos: burger with fries, garlic bread, cannolis, roast beef sandwich, pepperoni pizza (two photos), buffalo wings, corned beef and cabbage, spaghetti and meatballs. No photo of cheesecake and no photos of most menu items. More real photos from the restaurant's Instagram (@johnnymacssportsbar) are coming.
+Real photos from the restaurant's own Instagram (@johnnymacssportsbar, sent by the owner of the project as screenshots, so they are small, about 430 px wide; originals wanted): cheeseburger in paper, buffalo wings with celery and dip, lemon pepper wings, wings in orange sauce, cheese pizza slice with a cheese pull, white pizza with jalapenos. Also from the restaurant's own website and print artwork: storefront with flags (banner), printed menu picture, weekly specials graphic, garlic bread, cannolis, roast beef sandwich, corned beef and cabbage, spaghetti and meatballs.
+No photo of cheesecake and none for most menu items. More real photos are coming; every item should end up with its own real photo.
 
 ## Technical notes
 - State (cart, points, signed-in flag) is kept in the browser's `localStorage` in the demo only. Real version: server accounts, emailed one-time links, staff screen to confirm orders and redeem codes, payment service. None of that exists yet.
