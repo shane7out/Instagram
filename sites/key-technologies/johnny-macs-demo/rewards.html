@@ -376,7 +376,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   <div id="popBox" class="rgrid pop"></div>
   <div class="rib">Full menu</div>
   <div id="menuBox" class="menubox"></div>
-  <div class="panel mcard2"><img src="img/menu.jpg" alt="" width="96" height="120"><div><b>The printed menu</b><small>Every item and price, just like in the restaurant.</small><button class="btn" type="button" data-menu>Open the menu</button></div></div>
+  <div class="panel mcard2"><img src="img/menu.jpg" alt="" width="96" height="120"><div><b>The printed menu</b><small>The menu as printed in the restaurant.</small><button class="btn" type="button" data-menu>Open the menu</button></div></div>
   <div class="rib tgt" id="specSec">Specials by day</div>
   <div class="panel days" id="dayList"></div>
  <div class="rib">This week's specials</div>
@@ -405,14 +405,14 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 <div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><div><a href="tel:+17025642121" style="color:inherit;text-decoration:none"><b>702-564-2121</b></a><span>Three locations: two in Henderson, Nevada &bull; one in Cedar City, Utah</span></div></div>
 <script>
 (function(){
- var KEY='jm_rewards_demo_v3',$=function(i){return document.getElementById(i)};
+ var KEY='jm_rewards_demo_v4',$=function(i){return document.getElementById(i)};
  var GIFTS=[{id:'slice',n:'Pizza slice',d:'Traditional NY cheese',img:'img/real-pizza-slice.jpg'},{id:'cake',n:'Cheesecake',d:'Ask your server what is in season'}];
- var REW=[{id:'gb',n:'Garlic Bread',d:'Fresh from the oven',c:10,img:'img/garlicbread.jpg'},
-  {id:'cn',n:'Signature Cannolis',d:'Two, made fresh daily',c:15,img:'img/cannoli.jpg'},
-  {id:'bg',n:'Henderson Burger',d:'Cheeseburger with fries',c:25,img:'img/real-burger.jpg'},
-  {id:'wg',n:'Buffalo Wings',d:'Your choice of signature sauce',c:30,img:'img/real-wings-orange.jpg'},
-  {id:'rb',n:'Roast Beef',d:'On a Kimmelweck roll, with au jus',c:35,img:'img/roastbeef.jpg'},
-  {id:'pz',n:'Cheese Pizza',d:'Traditional New York style, large',c:50,img:'img/real-pizza-slice.jpg'}];
+ var REW=[{id:'gb',n:'Garlic Bread',d:'4 pieces, fresh from the oven',c:10,img:'img/garlicbread.jpg'},
+  {id:'cn',n:'Cannolis',d:'Made fresh',c:15,img:'img/cannoli.jpg'},
+  {id:'bg',n:'2 Slice Pizza',d:'Two slices, fresh from the oven',c:25,img:'img/real-pizza-jalapeno.jpg'},
+  {id:'wg',n:'Buffalo Wings, 1 lb',d:'Your choice of signature sauce',c:30,img:'img/real-wings-orange.jpg'},
+  {id:'rb',n:'Roast Beef on Weck',d:'On a Kimmelweck roll, with au jus',c:35,img:'img/roastbeef.jpg'},
+  {id:'pz',n:'16" NY Cheese Pizza',d:'Traditional New York style',c:50,img:'img/real-pizza-slice.jpg'}];
  function fresh(){return{on:false,name:'',pts:0,done:{},gift:null,act:[],cart:{},free:[],orderNo:1040,last:null}}
  var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S.pts!=='number')S=fresh();if(!S.cart)S.cart={};if(!S.free)S.free=[];
  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -429,13 +429,20 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   var a=el('div','act'),b=el('button','btn',label);b.type='button';if(disabled)b.disabled=true;else b.addEventListener('click',function(){onTap(b)});a.appendChild(b);row.appendChild(a);return row}
 
  var MENU=[
- {c:'Daily deals',i:[['hs','Henderson Special','8 oz. cheeseburger, fries and a drink',995],['shs','Small Henderson Special','2 slices of pizza, fries and a drink',895],['fns','Family Night Special','Six 16" pizzas (1 topping), house salad and a pitcher of soda',4995],['rr','Johnny Mac\u2019s Famous Ribs Rack','Half rack of ribs with fries',2695],['bw','Boneless Wings on Wednesdays','Your choice of sauce',1295]]},
- {c:'Famous wings',i:[['w2','Buffalo Wings, 2 lb','Your choice of signature sauce.',2295],['w5','Buffalo Wings, 5 lb','Your choice of signature sauce.',4995]]},
- {c:'Appetizers',i:[['ms','Homemade Mozzarella Sticks','',995],['pm','Panko Breaded Mushrooms','',995],['pc','Panko Breaded Caps','',995],['pz','Panko Breaded Zucchini Sticks','',995],['pp','Panko Breaded Pickle Spears','',895],['gb','Homemade Garlic Bread','',895],['rbf','Open Faced Roast Beef','With garlic butter, toasted slices and mozzarella',895]]},
- {c:'Chicken fingers',i:[['cf5','(5) Finger Basket','Plain or tossed in a signature sauce',1595],['cf10','(10) Fingers','Plain or tossed in a signature sauce',2195]]},
- {c:'House specialty pizzas',i:[['ny1','Traditional NY Cheese, small','',1495],['ny2','Traditional NY Cheese, large','',1795],['pe1','Classic Pepperoni, small','',1695],['pe2','Classic Pepperoni, large','',1995],['jms','Johnny Mac Special','Pepperoni, sausage, mushrooms, onions, sliced green peppers, extra cheese',1795],['ml','Meat Lovers Pizza','Sausage, pepperoni, bacon, ground beef',1795],['hw','Hawaiian Pizza','Ham, pineapple, extra cheese',1695],['cw','California White Pizza','Ricotta, garlic, fresh basil, tomatoes',1795],['tb','Tomato, Basil, Garlic Pizza','',1695],['3c','3 Cheese Pizza','Mozzarella, ricotta, Parmesan',1695],['mm','Meatball Marinara Pizza','',1795],['vg','Vegetarian Pizza','Mushrooms, onions, green peppers, black olives, tomatoes',1795],['byo','Build Your Own','Each additional topping $1.50',1695]]},
- {c:'Salads',i:[['hsl','Johnny Mac\u2019s House Salad','Iceberg, mixed greens, carrots, green onions, cucumbers, pepperoncini and homemade croutons',1095],['cs','Caesar Salad','Romaine, Parmesan, croutons, Caesar dressing',1295],['as','Antipasto Salad','Ham, salami, provolone, mixed greens, pepperoncini, olives, French, 1000 Island',1395]]},
- {c:'Sides',i:[['g6','Garlic Bread (6)','',895],['or','Basket of Onion Rings','',995],['ff','Basket of French Fries','',495],['cl','Homemade Creamy Coleslaw','',595],['kc','Kettle Cooked Bag of Chips','',195],['bs','Bread Sticks with Marinara','',895],['rn','Ranch or Bleu Cheese','',70]]}];
+ {c:"Specials and deals",i:[["hs","Henderson Special, 16\"","5 lb of wings plus a large pizza with one topping",5995],["shs","Small Henderson Special, 12\"","2 lb of wings plus a small pizza with one topping",4895],["fns","Family Night Special","5 lb of wings, a large pizza and a large salad",6595],["rbw","Roast Beef on Weck","On a Kimmelweck roll, with au jus",1995],["p65","6\" Pizza and 5 Wings","",1745],["p62","6\" Pizza and 2 Fingers","",1695],["sl2","2 Slice Pizza","",1099]]},
+ {c:"Famous wings",i:[["w1","Buffalo Wings, 1 lb","Your choice of signature sauce",1800]]},
+ {c:"Pizzas",i:[["ny16","16\" Traditional NY Cheese Pizza","",2195],["ml","12\" Meat Lovers Pizza","Sausage, pepperoni, bacon, ground beef",2695],["hw","12\" Hawaiian Pizza","Ham, pineapple, extra cheese",2295],["cw","12\" California White Pizza","Ricotta, garlic, fresh basil, tomatoes",2595],["tb","12\" Tomato, Basil, Garlic Pizza","",2595],["3c","12\" 3 Cheese Pizza","Mozzarella, ricotta, Parmesan",2295],["mm","12\" Meatball Marinara Pizza","",2595],["vg","12\" Vegetarian Pizza","Mushrooms, onions, green peppers, black olives, tomatoes",2395],["bb","12\" BBQ Chicken Pizza","",2595],["ch6","6\" Cheese Pizza","",895],["cf","Cauliflower Pizza","",1095]]},
+ {c:"Ciabatta bread",i:[["mc","Margarita Ciabatta Bread","",1395],["bc","BBQ Chicken Ciabatta Bread","",1795],["jc","Johnny’s Special Ciabatta","",1845],["ic","Italiano Ciabatta","",1845],["hc","House Favorite Ciabatta","",1845]]},
+ {c:"Pasta dinners",i:[["sp","Spaghetti and Meatballs","",1895],["fa","Fettuccine Alfredo","",1795],["rt","Ravioli with Fresh Tomato Sauce","",1795],["rv","Ravioli with Vodka Pink Sauce","",1795],["ra","Ravioli with Alfredo","",1795]]},
+ {c:"Sandwiches and subs",i:[["jmc","Johnny Mac Chicken","",1595],["club","Club Sub","",1595],["ib","Italian Bomber Sub","",1695],["veg","Veggie Sub","",1595],["blt","BLT","",1595],["mp","Meatball Parmesan Sub","",1695],["cp","Chicken Parmesan Sub","",1595],["bv","The Big Vin","",1695],["cs","Cheesesteak","",1695],["pa","Pastrami","",1695]]},
+ {c:"Chicken fingers and ribs",i:[["f5","5 Finger Basket","Plain or tossed in a signature sauce",1595],["f10","10 Finger Basket","Plain or tossed in a signature sauce",2495],["f20","20 Finger Basket","Plain or tossed in a signature sauce",3795],["rh","Half Rack Ribs","",2295],["rf","Full Rack Ribs","",3095]]},
+ {c:"Appetizers",i:[["am","Appetizer Meatballs","",895],["gb","Garlic Bread, 4 pieces","",275]]},
+ {c:"Salads",i:[["sh","Bowl House Salad","",1595],["sc","Bowl Caesar Salad","",2295],["sa","Bowl Antipasto Salad","",2495],["sg","Bowl Greek Salad","",2695]]},
+ {c:"Kids menu",i:[["k1","6\" Cheese Pizza","",895],["k2","6\" Pepperoni Pizza","",935],["k3","Kid’s Cheese Pizza Sub with Fries","",695],["k4","Kid’s Pepperoni Pizza Sub with Fries","",795],["k5","Kid’s Grilled Cheese with Fries","",595],["k6","Kid’s Turkey Sub with Fries","",695],["k7","Kid’s Ham Sub with Fries","",695],["k8","Kid’s Fingers with Fries","",795],["k9","Kid’s Cheese Ravioli","",895],["ka","Kid’s Fettuccine Alfredo","",895],["kb","Kid’s Spaghetti with Meatballs","",795],["kc","Kid’s Plain Noodles","",495],["kd","Buttered Noodles","",595],["ke","Kids Mac and Cheese","",895]]},
+ {c:"Desserts and shakes",i:[["d1","Apple Pie","",695],["d2","Butter Toffee Cake","",895],["cn","Cannolis","",995],["d3","Banana Pudding","",995],["d4","Chocolate Fudge Layer Cake","",995],["d5","Chocolate Milkshake","",700],["d6","Cookies and Cream Shake","",700],["d7","Dessert Cup","",999],["d8","Brownie a la Mode","",895],["d9","Flourless Chocolate Cake","",895],["da","Lemon Drop Cheesecake","",1095],["db","Mac Cookie","",995]]},
+ {c:"Sides and dips",i:[["cs1","Coleslaw, small","",150],["cs2","Coleslaw, large","",300],["r16","Ranch, 16 oz","",400],["r32","Ranch, 32 oz","",800],["b16","Blue Cheese, 16 oz","",700],["b32","Blue Cheese, 32 oz","",1000],["chs","Cheese Sauce","",75],["mar","Marinara","",50]]},
+ {c:"Wing sauce on the side",i:[["s1","Mild","",50],["s2","Medium","",50],["s3","Hot","",50],["s4","Suicide","",50],["s5","BBQ","",50],["s6","Teriyaki","",50],["s7","Lemon Pepper (dry)","",50],["s8","Wet Lemon Pepper","",50],["s9","Mango Habanero","",50],["sa1","Garlic Parm","",50],["sa2","Hot Honey","",60],["sa3","Honey Mustard","",60],["sa4","Cajun Ranch","",60]]},
+ {c:"Dressing sides",i:[["x1","Ranch","",60],["x2","Blue Cheese","",70],["x3","Old World Italian","",60],["x4","Creamy Italian","",60],["x5","Honey Mustard","",60],["x6","Greek Dressing","",60],["x7","Balsamic Dressing","",60],["x8","1000 Island Dressing","",60],["x9","Oil and Vinegar","",60]]}];
  var PRICE={},NAME={};MENU.forEach(function(g){g.i.forEach(function(x){PRICE[x[0]]=x[3];NAME[x[0]]=x[1]})});
 
  var LOCS=[
@@ -513,7 +520,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   if(show){b.textContent='';b.appendChild(el('span',null,'View cart ('+n+')'));b.appendChild(el('span',null,usd(cartTotal())))}
   var c=$('chip');c.textContent='';c.appendChild(el('span',null,'You have '));var bb=el('b',null,S.pts+' points');c.lastChild.appendChild(bb);var go=el('button',null,'My rewards');go.type='button';go.addEventListener('click',function(){showTab('rw')});c.appendChild(go)}
 
- var POP=[['hs','img/real-burger.jpg','Henderson Special','Cheeseburger, fries and a drink'],['w2','img/real-wings-celery.jpg','Buffalo Wings, 2 lb','Your choice of sauce'],['w5','img/real-wings-lemon.jpg','Buffalo Wings, 5 lb','Your choice of sauce'],['gb','img/garlicbread.jpg','Garlic Bread','With garlic butter and mozzarella'],['rbf','img/roastbeef.jpg','Roast Beef','Open faced, with garlic butter'],['ny2','img/real-pizza-slice.jpg','NY Cheese Pizza','Traditional, large']];
+ var POP=[['hs','img/real-pizza-jalapeno.jpg','Henderson Special, 16"','5 lb of wings and a large pizza'],['w1','img/real-wings-celery.jpg','Buffalo Wings, 1 lb','Your choice of sauce'],['ny16','img/real-pizza-slice.jpg','16" NY Cheese Pizza','Traditional New York style'],['gb','img/garlicbread.jpg','Garlic Bread','4 pieces'],['rbw','img/roastbeef.jpg','Roast Beef on Weck','On a Kimmelweck roll'],['cn','img/cannoli.jpg','Cannolis','Made fresh']];
  var DESC={};MENU.forEach(function(g){g.i.forEach(function(x){DESC[x[0]]=x[2]})});
  function renderPop(){var B=$('popBox');if(!B)return;B.textContent='';
   POP.forEach(function(p){var id=p[0],q=S.cart[id]||0,c=el('div','panel pcard');var im=el('img');im.src=p[1];im.alt=p[2];im.width=300;im.height=225;im.loading='lazy';c.appendChild(im);
