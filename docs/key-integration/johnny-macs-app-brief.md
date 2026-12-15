@@ -61,7 +61,7 @@ A guest signs in with an email link (no password), looks at the menu and special
 | Name | Address | Phone | Hours |
 |---|---|---|---|
 | Boulder Highway, Henderson, the original | 842 S Boulder Hwy, Henderson, NV 89015 | 702-564-2121 | Mon to Thu 11 AM to 10 PM, Fri 11 AM to 11 PM, Sat 11 AM to 10 PM, Sun 11 AM to 9 PM. Happy hour Mon to Fri 3 to 6 PM. |
-| Water Street Tavern, Henderson | 117 S Water Street, Henderson, NV 89015 | 725-214-7317 | Mon to Thu 10 AM to 10 PM, Fri and Sat 9 AM to 12 AM, Sun 9 AM to 10 PM. Live band Fri and Sat 8 PM to 12 AM. |
+| Water Street Tavern, Henderson | 117 S Water Street, Henderson, NV 89015 | 702-234-0907 | Mon to Thu 10 AM to 10 PM, Fri and Sat 9 AM to 12 AM, Sun 9 AM to 10 PM. Live band Fri and Sat 8 PM to 12 AM. |
 | Cedar City, Utah (newest) | 2605 N Main St #130, Cedar City, UT 84721 (confirmed on the restaurant's own website) | 435-708-0220 | Same as Boulder Highway. Call to order for pickup or delivery; delivery 11 AM to 8 PM daily. |
 
 Each location card shows address, a tap-to-call button, a Directions link (Google Maps link only), an "Open now / Closed now" badge computed in that location's time zone (Pacific for Nevada, Mountain for Utah), and hours that fold open.
@@ -102,4 +102,4 @@ Real wing prices, pizza sizes, the correct Cedar City address and phone, whether
 ## UPDATE 2026-12-15: real prices from their online ordering menu (Toast)
 Shane sent screenshots of the Toast online menu. The app's menu, prices and categories now follow it (Specials and deals, Famous wings, Pizzas, Ciabatta bread, Pasta dinners, Sandwiches and subs, Chicken fingers and ribs, Appetizers, Salads, Kids menu, Desserts and shakes, Sides and dips, Wing sauce on the side, Dressing sides).
 Henderson Special 16" is $59.95 (5 lb wings plus a large pizza); small 12" is $48.95; Family Night Special $65.95. Wings, Burgers and Appetizers added 2026-12-15 (second set of screenshots).
-Note: Toast shows Water Street at (702) 234-0907; their website shows 725-214-7317. Ask the restaurant which is right.
+Water Street phone: 702-234-0907 (from Toast, chosen by Shane 2026-12-15; their website shows 725-214-7317).

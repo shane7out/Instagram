@@ -1471,3 +1471,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 966. Johnny Mac's rewards app: menu and prices replaced with the real Toast online menu (Shane's screenshots, 2026-12-15): 14 categories, Henderson Special is now 5 lb wings plus a large pizza ($59.95), popular picks and sample rewards use Toast items, storage key bumped to v4, old printed-price version kept as johnny-macs-demo/rewards-printed-prices-backup.html. Missing: Burgers, Wings (1 lb only), rest of Appetizers. Water Street phone differs between Toast and their website. Checks: order flow, lonely words 320-1280, overlap audit, static HARD 0.
 
 967. Johnny Mac's app: added the rest of the Toast menu from Shane's second set of screenshots: Wings 1/2/3/5 lb ($18/$33/$38/$47), 12 Burgers, full Appetizers, Fries and rings, all Salad sizes, more Desserts. Classic Burger is a sample reward again. Checks pass (order flow, lonely words, overlaps, static HARD 0). Still unknown: Burgers/Appetizers descriptions, Water Street phone.
+
+968. Johnny Mac's app: Water Street phone set to 702-234-0907 (the number on Toast), per Shane.
