@@ -1511,3 +1511,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 985. Neighbor email: Johnny Mac's agreed to the free cheesecake offer; ends January 31, 2027 (draft updated).
 
 986. Neighbor email: cheesecake needs no purchase (Johnny Mac's, via Shane).
+
+987. Neighbor email: cheesecake is dine-in or pickup (Johnny Mac's, via Shane). Draft complete except the list, the sending service and the unsubscribe link.

@@ -8,7 +8,7 @@ Hi [First name or "team at Business name"],
 
 We're Johnny Mac's Sports Bar & Grill, serving Henderson since 1983. We'd like to say hello to our neighbors, so a slice of cheesecake is on us.
 
-How to get it: show this email at the counter at Johnny Mac's on Boulder Highway or at Water Street Tavern by January 31, 2027. One per person. No purchase needed. [Add if needed: dine-in or pickup.]
+How to get it: show this email at the counter at Johnny Mac's on Boulder Highway or at Water Street Tavern by January 31, 2027. One per person. No purchase needed. Dine-in or pickup.
 
 Planning a team lunch? We have pizza, wings, pasta and subs, and we can help with a larger order. Call 702-564-2121.
 
