@@ -281,6 +281,29 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 .gift2 .gb{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px 12px}.gift2 .gb .btn{margin:0;min-height:42px;font-size:15px;padding:6px 4px}
 .gift2 .tk{margin:6px 12px 0}
 .gift2{overflow:hidden;margin:0 0 10px}
+
+/* ===== Shane 2026-12-15: nothing off to the left, everything centered ===== */
+.rib,.rib.tgt{display:block;width:fit-content;max-width:calc(100% - 8px);margin:24px auto 12px;padding:7px 24px;border:3px solid #e0cf98;border-radius:12px;text-align:center;font-size:17px}
+.rib{margin-left:auto!important}
+.sub,.fine,.hello,.menul,.reset,.today,.nx,.chip2 span{text-align:center}
+.chip2{justify-content:center;gap:14px}
+.today{text-align:center}
+.pcard .pt,.rgrid .rw .r1,.rgrid .rw b,.rgrid .rw small,.gift2 .gt,.mcard2,.mcard2>div{text-align:center}
+.pcard .pt small,.gift2 .gt small{margin-left:auto;margin-right:auto}
+.rgrid .rw .tk{text-align:center}
+.mcard2{grid-template-columns:1fr;justify-items:center}.mcard2 img{width:120px;height:150px}
+.lcard .hd{flex-direction:column;align-items:center;text-align:center;gap:6px}
+.lcard address{text-align:center}.lcard details summary{text-align:center}
+.lcard h3 .sub2{display:block}
+.spec p,.spec{text-align:center}
+.hello{margin:16px auto 12px}
+@media (min-width:900px){.rib{margin-left:auto!important}}
+
+/* equal-height photo cards, buttons lined up at the bottom */
+.rgrid{align-items:stretch}
+.rgrid .rw{display:flex;flex-direction:column}.rgrid .rw .r1{flex:1;align-content:start}
+.pcard .pt{flex:1}
+.pcard .act,.rgrid .rw .act{margin-top:auto}
 </style>
 </head>
 <body>
