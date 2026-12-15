@@ -304,6 +304,15 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 .rgrid .rw{display:flex;flex-direction:column}.rgrid .rw .r1{flex:1;align-content:start}
 .pcard .pt{flex:1}
 .pcard .act,.rgrid .rw .act{margin-top:auto}
+
+/* ===== Shane 2026-12-15: all tabs / ribbons always the same size ===== */
+.rib,.rib.tgt{width:min(100%,340px);max-width:none;box-sizing:border-box;min-height:44px;display:flex;align-items:center;justify-content:center;padding:6px 14px;margin:24px auto 12px!important;font-size:17px;line-height:1.1;text-align:center}
+.tabs2{width:min(100%,340px);margin-left:auto;margin-right:auto}
+.tabs2 button{min-height:44px}
+.two2{width:min(100%,340px);margin-left:auto;margin-right:auto}
+.sbtn{height:44px}
+@media (min-width:900px){.tabs2,.two2,.rib{width:340px}}
+.menubox summary{min-height:44px;padding-top:0;padding-bottom:0}
 </style>
 </head>
 <body>
