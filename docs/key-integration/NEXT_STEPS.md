@@ -1519,3 +1519,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 989. Neighbor email: Shane changed the offer from a free cheesecake to a free appetizer. Johnny Mac's must OK the change and name which appetizer(s). Draft updated, end date January 31, 2027 and no purchase needed kept.
 
 990. Johnny Mac's app: the welcome gift is a free appetizer only (garlic bread or mozzarella sticks), no dessert (Shane). Storage key v6. Johnny Mac's must confirm which appetizers. Older screenshot sets still show the dessert gift (screens 01, 02, 03, 26, 27, 37, 42 and short-set 01 and 10): retake if needed.
+
+991. Johnny Mac's app: the free appetizer is now a pick from the whole Toast appetizer list (17 items, GIFTS in rewards.html); neighbor email says pick any one from the list Johnny Mac's keeps. Shane and Johnny Mac's choose which to keep. Storage key v7.
