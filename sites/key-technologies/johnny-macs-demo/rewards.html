@@ -448,11 +448,11 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
  var PRICE={},NAME={};MENU.forEach(function(g){g.i.forEach(function(x){PRICE[x[0]]=x[3];NAME[x[0]]=x[1]})});
 
  var LOCS=[
-  {id:'boulder',img:'img/loc-boulder.jpg',n:'Boulder Highway',tag:'Henderson \u00b7 original',a1:'842 S Boulder Hwy',a2:'Henderson, NV 89015',ph:'702-564-2121',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Pickup and delivery: order here or call the restaurant.',
+  {id:'boulder',img:'img/loc-boulder.jpg',n:'Boulder Highway',tag:'Henderson \u00b7 the original',a1:'842 S Boulder Hwy',a2:'Henderson, NV 89015',ph:'702-564-2121',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Pickup and delivery: order here or call the restaurant.',
    h:[[11,21],[11,22],[11,22],[11,22],[11,22],[11,23],[11,22]],ht:[['Mon \u2013 Thu','11:00 AM \u2013 10:00 PM'],['Friday','11:00 AM \u2013 11:00 PM'],['Saturday','11:00 AM \u2013 10:00 PM'],['Sunday','11:00 AM \u2013 9:00 PM']]},
   {id:'water',img:'img/loc-water.jpg',n:'Water Street Tavern',tag:'Henderson',a1:'117 S Water Street',a2:'Henderson, NV 89015',ph:'702-234-0907',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Live band every Friday and Saturday, 8 PM \u2013 12 AM. Bar open until 2 AM.',
    h:[[9,22],[10,22],[10,22],[10,22],[10,22],[9,24],[9,24]],ht:[['Mon \u2013 Thu','10:00 AM \u2013 10:00 PM'],['Fri and Sat','9:00 AM \u2013 12:00 AM'],['Sunday','9:00 AM \u2013 10:00 PM']]},
-  {id:'cedar',img:'img/loc-cedar.jpg',n:'Cedar City',tag:'Utah \u00b7 Our newest',a1:'2605 N Main St #130',a2:'Cedar City, UT 84721',ph:'435-708-0220',tz:'America/Denver',order:false,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Our newest location. Call to order for pickup or delivery. Delivery 11 AM to 8 PM daily.',
+  {id:'cedar',img:'img/loc-cedar.jpg',n:'Cedar City',tag:'Utah \u00b7 our newest',a1:'2605 N Main St #130',a2:'Cedar City, UT 84721',ph:'435-708-0220',tz:'America/Denver',order:false,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Our newest location. Call to order for pickup or delivery. Delivery 11 AM to 8 PM daily.',
    h:[[11,21],[11,22],[11,22],[11,22],[11,22],[11,23],[11,22]],ht:[['Mon \u2013 Thu','11:00 AM \u2013 10:00 PM'],['Friday','11:00 AM \u2013 11:00 PM'],['Saturday','11:00 AM \u2013 10:00 PM'],['Sunday','11:00 AM \u2013 9:00 PM']]}];
  function locById(id){for(var i=0;i<LOCS.length;i++)if(LOCS[i].id===id)return LOCS[i];return LOCS[0]}
  function tel(p){return 'tel:+1'+p.replace(/\D/g,'')}
@@ -501,7 +501,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
    B.appendChild(sm);var t=el('div','tot');t.appendChild(el('span',null,'Total'));t.appendChild(el('span',null,usd(cartTotal())));B.appendChild(t);
    var lb=el('div',null,'Pickup location');lb.style.cssText='color:var(--mute);font-weight:700;font-size:15px;margin:0 0 6px';B.appendChild(lb);var pg=el('div','pkg');pg.setAttribute('role','radiogroup');pg.setAttribute('aria-label','Pickup location');
    var curL=S.loc||'boulder';LOCS.forEach(function(L){var on=L.id===curL,bt=el('button','pk');bt.type='button';bt.setAttribute('role','radio');bt.setAttribute('aria-checked',on?'true':'false');
-    var bb=el('b',null,L.n);bb.appendChild(el('span','dot'));bt.appendChild(bb);bt.appendChild(el('small',null,L.a1+', '+L.a2.split(',')[0]+(L.tag?' \u00b7 '+L.tag:'')));var stt=openNow(L);if(stt.t)bt.appendChild(el('small',null,stt.t));
+    var bb=el('b',null,L.n);bb.appendChild(el('span','dot'));bt.appendChild(bb);bt.appendChild(el('small',null,L.a1+(L.tag?' \u00b7 '+L.tag:'')));var stt=openNow(L);if(stt.t)bt.appendChild(el('small',null,stt.t));
     bt.addEventListener('click',function(){S.loc=L.id;save();sheet()});pg.appendChild(bt)});B.appendChild(pg);
    B.appendChild(el('p','note2','For pickup under the name '+S.name+'. Tax is added at the register. Pay when you pick up. You earn '+Math.ceil(cartTotal()/1000)+' point'+(Math.ceil(cartTotal()/1000)===1?'':'s')+' on this order (1 point for every $10, rounded up).'));
    var go=el('button','btn','Place my order');go.type='button';if(!cartCount())go.disabled=true;go.addEventListener('click',place);F.appendChild(go);
@@ -522,7 +522,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   if(show){b.textContent='';b.appendChild(el('span',null,'View cart ('+n+')'));b.appendChild(el('span',null,usd(cartTotal())))}
   var c=$('chip');c.textContent='';c.appendChild(el('span',null,'You have '));var bb=el('b',null,S.pts+' points');c.lastChild.appendChild(bb);var go=el('button',null,'My rewards');go.type='button';go.addEventListener('click',function(){showTab('rw')});c.appendChild(go)}
 
- var POP=[['hs','img/real-pizza-jalapeno.jpg','Henderson Special, 16"','5 lb of wings and a large pizza'],['w2','img/real-wings-celery.jpg','Buffalo Wings, 2 lb','Your choice of sauce'],['ny16','img/real-pizza-slice.jpg','16" NY Cheese Pizza','Traditional New York style'],['gb','img/garlicbread.jpg','Garlic Bread','4 pieces'],['rbw','img/roastbeef.jpg','Roast Beef on Weck','On a Kimmelweck roll'],['cn','img/cannoli.jpg','Cannolis','Made fresh']];
+ var POP=[['hs','img/real-pizza-jalapeno.jpg','Henderson Special','5 lb of wings and a 16" pizza'],['w2','img/real-wings-celery.jpg','Buffalo Wings, 2 lb','Your choice of sauce'],['ny16','img/real-pizza-slice.jpg','16" NY Cheese Pizza','Traditional New York style'],['gb','img/garlicbread.jpg','Garlic Bread','4 pieces'],['rbw','img/roastbeef.jpg','Roast Beef on Weck','On a Kimmelweck roll'],['cn','img/cannoli.jpg','Cannolis','Made fresh']];
  var DESC={};MENU.forEach(function(g){g.i.forEach(function(x){DESC[x[0]]=x[2]})});
  function renderPop(){var B=$('popBox');if(!B)return;B.textContent='';
   POP.forEach(function(p){var id=p[0],q=S.cart[id]||0,c=el('div','panel pcard');var im=el('img');im.src=p[1];im.alt=p[2];im.width=300;im.height=225;im.loading='lazy';c.appendChild(im);

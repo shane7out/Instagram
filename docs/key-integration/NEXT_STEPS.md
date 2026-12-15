@@ -1473,3 +1473,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 967. Johnny Mac's app: added the rest of the Toast menu from Shane's second set of screenshots: Wings 1/2/3/5 lb ($18/$33/$38/$47), 12 Burgers, full Appetizers, Fries and rings, all Salad sizes, more Desserts. Classic Burger is a sample reward again. Checks pass (order flow, lonely words, overlaps, static HARD 0). Still unknown: Burgers/Appetizers descriptions, Water Street phone.
 
 968. Johnny Mac's app: Water Street phone set to 702-234-0907 (the number on Toast), per Shane.
+
+969. Johnny Mac's app polish: Popular card title no longer breaks (Henderson Special), pickup location lines no longer repeat Henderson. Checks pass.
