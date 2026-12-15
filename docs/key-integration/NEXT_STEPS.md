@@ -1479,3 +1479,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 970. Johnny Mac's app: header and sign-in picture back to the AI storefront image Shane supplied (img/store-hero.jpg), shown whole (flags, sign, EST 1983, no crop). Sign-in picture hides below 720 px screen height. The sign in the picture says LAS VEGAS (the restaurants are in Henderson): flagged to Shane.
 
 971. Johnny Mac's app: header now shows Shane's full AI storefront picture (img/store-full.jpg, cropped above the iPhone scan icon in his screenshot), whole door and windows; sign-in pop-up keeps the wide sign crop. Wide screens cap the picture at 560 px.
+
+972. Johnny Mac's app: Shane's group photo added on the Rewards screen under Inside Johnny Mac's (img/crew.jpg), photographer watermark kept plus 'Photo by Mikeli Photography & Design' line; a third party's name, phone and email on the LED sign in the photo are covered with a dark panel. No names or family labels (not identified from faces); caption waits for Shane. Photographer and people's OK is Shane's to confirm before this goes beyond the private demo.
