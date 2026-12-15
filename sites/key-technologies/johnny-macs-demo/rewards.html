@@ -98,12 +98,19 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
 .tot{display:flex;justify-content:space-between;font-size:22px;font-weight:900;padding:12px 2px}
 .note2{color:var(--mute);font-size:14px;margin:0 0 12px;line-height:1.4}
 .ok{text-align:center;padding:12px 6px}.ok .big{font-size:46px;font-weight:900;letter-spacing:.06em;color:var(--green);line-height:1.1}.ok h3{margin:6px 0 4px;font-size:24px}.ok p{margin:6px 0;color:var(--mute)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.two .call,.two .btn{margin:0}
+.lc{background:#fffdf4;border:2px solid var(--edge);border-radius:14px;padding:14px;margin:0 0 12px}.lc h3{margin:0;font-size:21px;font-weight:900;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.lc .st{font-size:13px;font-weight:900;letter-spacing:.04em;padding:3px 9px;border-radius:8px;background:#e7d9aa;color:var(--mute)}.lc .st.on{background:var(--green);color:var(--cream)}
+.lc address{font-style:normal;color:var(--ink);margin:6px 0 4px;font-size:17px}.lc table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}.lc td{padding:3px 0;color:var(--mute)}.lc td:last-child{text-align:right;color:var(--ink);font-weight:700}
+.lc p{margin:6px 0 0;font-size:14px;color:var(--mute)}.lc .two{margin-top:12px}.lc .call{margin:0;padding:10px 8px;font-size:15px}
+select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;border-radius:10px;border:2px solid var(--edge);background:#fffdf4;color:var(--ink);margin:0 0 12px}
 </style>
 </head>
 <body>
 <div class="demo"><b>Working demo.</b> Sample person and sample numbers. Nothing is connected to a register or a bank.</div>
 <div class="mv hide" id="mv" role="dialog" aria-modal="true" aria-label="Johnny Mac's menu"><div class="bar2"><b>The menu</b><button type="button" id="mz">Zoom in</button><button type="button" id="mx">Close</button></div><div class="sc"><img src="img/menu.jpg" alt="Johnny Mac's menu: appetizers, chicken fingers, house specialty pizzas, daily deals, salads and sides" width="1100" height="1420"></div></div>
-<div class="os hide" id="os" role="dialog" aria-modal="true" aria-label="Order"><div class="bar2"><b id="osT">Order</b><a href="tel:+17025642121">Call</a><button type="button" id="osX">Close</button></div><div class="body" id="osB"></div><div class="foot2" id="osF"></div></div>
+<div class="os hide" id="os" role="dialog" aria-modal="true" aria-label="Order"><div class="bar2"><b id="osT">Order</b><a href="tel:+17025642121" id="osCall">Call</a><button type="button" id="osX">Close</button></div><div class="body" id="osB"></div><div class="foot2" id="osF"></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
  <div class="md">
   <div class="ban" role="img" aria-label="Johnny Mac's Sports Bar and Grill, since 1983"></div>
@@ -131,7 +138,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
  <div class="panel ordp"><b>Order here, pick up fresh</b><small>Your rewards and your order in one place. Pay when you pick up.</small>
   <div id="mine" class="mine hide"></div>
   <button class="btn" type="button" id="openOrder">Start your order</button>
-  <a class="call" href="tel:+17025642121">Call 702-564-2121</a>
+  <div class="two"><a class="call" href="tel:+17025642121">Call us</a><button class="call" type="button" id="openLocs">Locations</button></div>
   <button class="mbtn" type="button" data-menu>See the printed menu</button></div>
  <div class="rib">This week's specials</div>
  <div class="panel spec"><img src="img/specials-1.jpg" alt="Weekly specials: Tuesday corned beef and cabbage dinner, Wednesday half price pizza, Thursday two for one spaghetti" width="900" height="614" loading="lazy"><a class="call" href="tel:+17025642121">Call 702-564-2121</a><p>Follow us on Instagram <a href="https://www.instagram.com/johnnymacssportsbar/" target="_blank" rel="noopener noreferrer">@johnnymacssportsbar</a></p></div>
@@ -148,7 +155,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
  <p class="fine">Rewards are a perk with no cash value. Johnny Mac's decides the rewards, what they cost in points, and whether points expire; guests always see which. This is a demo with a made-up person and made-up numbers.</p>
 </section>
 </div>
-<div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><div><a href="tel:+17025642121" style="color:inherit;text-decoration:none"><b>702-564-2121</b></a><span>Three locations: Las Vegas &bull; Henderson &bull; Summerlin</span></div></div>
+<div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><div><a href="tel:+17025642121" style="color:inherit;text-decoration:none"><b>702-564-2121</b></a><span>Three locations: Boulder Highway &bull; Water Street &bull; Cedar City, Utah</span></div></div>
 <script>
 (function(){
  var KEY='jm_rewards_demo_v3',$=function(i){return document.getElementById(i)};
@@ -180,6 +187,25 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
  {c:'Salads',i:[['hsl','Johnny Mac\u2019s House Salad','Iceberg, mixed greens, carrots, green onions, cucumbers, pepperoncini and homemade croutons',1095],['cs','Caesar Salad','Romaine, Parmesan, croutons, Caesar dressing',1295],['as','Antipasto Salad','Ham, salami, provolone, mixed greens, pepperoncini, olives, French, 1000 Island',1395]]},
  {c:'Sides',i:[['g6','Garlic Bread (6)','',895],['or','Basket of Onion Rings','',995],['ff','Basket of French Fries','',495],['cl','Homemade Creamy Coleslaw','',595],['kc','Kettle Cooked Bag of Chips','',195],['bs','Bread Sticks with Marinara','',895],['rn','Ranch or Bleu Cheese','',70]]}];
  var PRICE={},NAME={};MENU.forEach(function(g){g.i.forEach(function(x){PRICE[x[0]]=x[3];NAME[x[0]]=x[1]})});
+
+ var LOCS=[
+  {id:'boulder',n:'Boulder Highway',a1:'842 S Boulder Hwy',a2:'Henderson, NV 89015',ph:'702-564-2121',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Pickup and delivery: order here or call the restaurant.',
+   h:[[11,21],[11,22],[11,22],[11,22],[11,22],[11,23],[11,22]],ht:[['Mon \u2013 Thu','11:00 AM \u2013 10:00 PM'],['Friday','11:00 AM \u2013 11:00 PM'],['Saturday','11:00 AM \u2013 10:00 PM'],['Sunday','11:00 AM \u2013 9:00 PM']]},
+  {id:'water',n:'Water Street Tavern',a1:'117 S Water Street',a2:'Henderson, NV 89015',ph:'725-214-7317',tz:'America/Los_Angeles',order:true,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Live band every Friday and Saturday, 8 PM \u2013 12 AM. Bar open until 2 AM.',
+   h:[[9,22],[10,22],[10,22],[10,22],[10,22],[9,24],[9,24]],ht:[['Mon \u2013 Thu','10:00 AM \u2013 10:00 PM'],['Fri and Sat','9:00 AM \u2013 12:00 AM'],['Sunday','9:00 AM \u2013 10:00 PM']]},
+  {id:'cedar',n:'Cedar City, Utah',a1:'2605 N Main St #130',a2:'Cedar City, UT 84721',ph:'435-708-0220',tz:'America/Denver',order:false,hh:'Happy hour Mon \u2013 Fri, 3 \u2013 6 PM',note:'Our newest location. Call to order.',
+   h:[[11,21],[11,22],[11,22],[11,22],[11,22],[11,23],[11,22]],ht:[['Mon \u2013 Thu','11:00 AM \u2013 10:00 PM'],['Friday','11:00 AM \u2013 11:00 PM'],['Saturday','11:00 AM \u2013 10:00 PM'],['Sunday','11:00 AM \u2013 9:00 PM']]}];
+ function locById(id){for(var i=0;i<LOCS.length;i++)if(LOCS[i].id===id)return LOCS[i];return LOCS[0]}
+ function tel(p){return 'tel:+1'+p.replace(/\D/g,'')}
+ function hr12(h){h=h%24;return (h%12||12)+(h<12?' AM':' PM')}
+ function openNow(L){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:L.tz,weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),w='',h=0,m=0;f.forEach(function(x){if(x.type==='weekday')w=x.value;if(x.type==='hour')h=(+x.value)%24;if(x.type==='minute')m=+x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(w),t=h+m/60,o=L.h[d];if(t>=o[0]&&t<o[1])return {on:true,t:'Open now \u00b7 until '+hr12(o[1])};return {on:false,t:'Closed now'}}catch(e){return {on:false,t:''}}}
+ function locCard(L){var c=el('div','lc'),h=el('h3',null,L.n),st=openNow(L);if(st.t){var b=el('span','st'+(st.on?' on':''),st.t);h.appendChild(b)}c.appendChild(h);
+  var ad=el('address');ad.appendChild(document.createTextNode(L.a1));ad.appendChild(document.createElement('br'));ad.appendChild(document.createTextNode(L.a2));c.appendChild(ad);
+  var tb=el('table');L.ht.forEach(function(r){var tr=el('tr');tr.appendChild(el('td',null,r[0]));tr.appendChild(el('td',null,r[1]));tb.appendChild(tr)});c.appendChild(tb);
+  c.appendChild(el('p',null,L.hh));c.appendChild(el('p',null,L.note));
+  var row=el('div','two'),a=el('a','btn','Call '+L.ph);a.href=tel(L.ph);a.style.textDecoration='none';a.style.display='flex';a.style.alignItems='center';a.style.justifyContent='center';a.style.fontSize='15px';a.style.padding='10px 8px';
+  var d=el('a','call','Directions');d.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L.a1+', '+L.a2);d.target='_blank';d.rel='noopener noreferrer';row.appendChild(a);row.appendChild(d);c.appendChild(row);return c}
  function usd(c){return '$'+(c/100).toFixed(2)}
  function cartCount(){var n=0;Object.keys(S.cart).forEach(function(k){n+=S.cart[k]});return n+S.free.length}
  function cartTotal(){var t=0;Object.keys(S.cart).forEach(function(k){t+=PRICE[k]*S.cart[k]});return t}
@@ -187,7 +213,9 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
  function openSheet(st){step=st||'menu';$('os').classList.remove('hide');document.body.style.overflow='hidden';sheet()}
  function closeSheet(){$('os').classList.add('hide');document.body.style.overflow='';paint()}
  function sheet(){var B=$('osB'),F=$('osF');B.textContent='';F.textContent='';
-  if(step==='menu'){$('osT').textContent='Order';
+  var cur=locById(S.loc||'boulder');$('osCall').href=tel(cur.ph);
+  if(step==='locs'){$('osT').textContent='Locations';LOCS.forEach(function(L){B.appendChild(locCard(L))});var cl=el('button','btn','Close');cl.type='button';cl.addEventListener('click',closeSheet);F.appendChild(cl)}
+  else if(step==='menu'){$('osT').textContent='Order';
    MENU.forEach(function(g,gi){var d=el('details');if(gi===0)d.open=true;d.appendChild(el('summary',null,g.c));
     g.i.forEach(function(x){var q=S.cart[x[0]]||0,row=el('div','it'),t=el('div');t.appendChild(el('b',null,x[1]));if(x[2])t.appendChild(el('small',null,x[2]));row.appendChild(t);row.appendChild(el('div','pr',usd(x[3])));
      var ac=el('div','ac');
@@ -202,15 +230,16 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
    Object.keys(S.cart).forEach(function(k){var r=el('div','row');r.appendChild(el('span',null,S.cart[k]+' \u00d7 '+NAME[k]));r.appendChild(el('span',null,usd(PRICE[k]*S.cart[k])));sm.appendChild(r)});
    if(!cartCount()){sm.appendChild(el('div','row','Your order is empty.'))}
    B.appendChild(sm);var t=el('div','tot');t.appendChild(el('span',null,'Total'));t.appendChild(el('span',null,usd(cartTotal())));B.appendChild(t);
+   var lb=el('label',null,'Pickup location');lb.setAttribute('for','pickLoc');lb.style.color='var(--mute)';B.appendChild(lb);var sl=el('select');sl.id='pickLoc';LOCS.filter(function(L){return L.order}).forEach(function(L){var o=el('option',null,L.n);o.value=L.id;sl.appendChild(o)});sl.value=locById(S.loc||'boulder').order?(S.loc||'boulder'):'boulder';sl.addEventListener('change',function(){S.loc=sl.value;save();sheet()});B.appendChild(sl);
    B.appendChild(el('p','note2','For pickup under the name '+S.name+'. Tax is added at the register. Pay when you pick up. You earn '+Math.ceil(cartTotal()/100)+' points on this order (1 per dollar, rounded up).'));
    var go=el('button','btn','Place my order');go.type='button';if(!cartCount())go.disabled=true;go.addEventListener('click',place);F.appendChild(go);
    var bk=el('button','mbtn','Back to the menu');bk.type='button';bk.style.color='#cfe3d3';bk.addEventListener('click',function(){step='menu';sheet()});F.appendChild(bk)}
   else{$('osT').textContent='Order placed';var o=S.last,ok=el('div','ok');ok.appendChild(el('div','big','#'+o.no));ok.appendChild(el('h3',null,'Thank you, '+S.name+'!'));
-   ok.appendChild(el('p',null,'Your order will be ready in about 20 minutes. Pay when you pick up.'));ok.appendChild(el('p',null,o.items+' item'+(o.items===1?'':'s')+' \u00b7 '+usd(o.total)+(o.pts?' \u00b7 +'+o.pts+' points earned':'')));
-   var c=el('a','call','Call 702-564-2121');c.href='tel:+17025642121';ok.appendChild(c);B.appendChild(ok);
+   var LL=locById(o.loc);ok.appendChild(el('p',null,'Your order will be ready in about 20 minutes. Pay when you pick up.'));ok.appendChild(el('p',null,'Pick up at '+LL.n+', '+LL.a1+', '+LL.a2+'.'));ok.appendChild(el('p',null,o.items+' item'+(o.items===1?'':'s')+' \u00b7 '+usd(o.total)+(o.pts?' \u00b7 +'+o.pts+' points earned':'')));
+   var c=el('a','call','Call '+LL.ph);c.href=tel(LL.ph);ok.appendChild(c);B.appendChild(ok);
    var dn=el('button','btn','Done');dn.type='button';dn.addEventListener('click',closeSheet);F.appendChild(dn)}}
  function place(){if(!cartCount())return;var tot=cartTotal(),pts=Math.ceil(tot/100);S.orderNo=(S.orderNo||1040)+1;
-  S.last={no:S.orderNo,items:cartCount(),total:tot,pts:pts};S.pts+=pts;if(pts)S.act.push({t:'Order #'+S.orderNo+' \u00b7 '+usd(tot),d:'Earned, rounded up',p:pts});
+  S.last={no:S.orderNo,items:cartCount(),total:tot,pts:pts,loc:S.loc||'boulder'};S.pts+=pts;if(pts)S.act.push({t:'Order #'+S.orderNo+' \u00b7 '+usd(tot),d:'Earned, rounded up',p:pts});
   S.cart={};S.free=[];save();step='done';sheet()}
  function paint(){
   $('ov').classList.toggle('hide',S.on);$('sMain').classList.toggle('lock',!S.on);
@@ -234,7 +263,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
   pending={n:n,em:em};var at=em.indexOf('@');$('sentTo').textContent='We sent a link to '+em.charAt(0)+'***'+em.slice(at)+'.';$('fLogin').classList.add('hide');$('sentBox').classList.remove('hide')});
  $('openLink').addEventListener('click',function(){if(!pending)return;var first=!S.name;S.on=true;S.name=pending.n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome points for signing up',p:20}]}pending=null;$('sentBox').classList.add('hide');$('fLogin').classList.remove('hide');save();paint();window.scrollTo(0,0)});
  [].forEach.call(document.querySelectorAll('[data-menu]'),function(b){b.addEventListener('click',function(){$('mv').classList.remove('hide','z');$('mz').textContent='Zoom in';document.body.style.overflow='hidden'})});
- $('openOrder').addEventListener('click',function(){openSheet(cartCount()&&false?'review':'menu')});$('osX').addEventListener('click',closeSheet);
+ $('openOrder').addEventListener('click',function(){openSheet(cartCount()&&false?'review':'menu')});$('osX').addEventListener('click',closeSheet);$('openLocs').addEventListener('click',function(){openSheet('locs')});
  $('mx').addEventListener('click',function(){$('mv').classList.add('hide');document.body.style.overflow=''});
  $('mz').addEventListener('click',function(){var z=$('mv').classList.toggle('z');this.textContent=z?'Zoom out':'Zoom in'});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('mv').classList.contains('hide'))$('mx').click();else if(!$('os').classList.contains('hide'))closeSheet()}});
