@@ -1489,3 +1489,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 975. Johnny Mac's app: removed the 43 years badge and the years line in the sign-in pop-up (Shane doesn't like it), removed the green/white checkered trims at the top bar and above the footer (the piano-key look), top bar now reads JOHNNY MAC'S with REWARDS under it.
 
 976. Johnny Mac's app: demo notice shortened to one line (Working demo • sample data only).
+
+977. Johnny Mac's app: demo notice at the top removed completely (Shane).
