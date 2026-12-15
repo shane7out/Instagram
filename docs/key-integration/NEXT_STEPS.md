@@ -1493,3 +1493,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 977. Johnny Mac's app: demo notice at the top removed completely (Shane).
 
 978. Johnny Mac's app: the Log out button in the top right is now an X in a square the same size as the phone button (34 px); it still logs out (label Log out for screen readers).
+
+979. Johnny Mac's app: real email sign-in link built on Firebase Auth (approved hosts only, no new vendor, no key in the repo). OFF by default (JM_LIVE=false); ?live=1 tries it. Needs Shane's one-time console step, see docs/key-integration/johnny-macs-email-signin.md. Tested with simulated Firebase answers: send, return on same phone, return on another device, send fails, expired link, demo unchanged.

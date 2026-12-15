@@ -564,10 +564,23 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   var ul=$('act');ul.textContent='';S.act.slice(-6).reverse().forEach(function(x){var li=el('li'),l=el('div');l.appendChild(document.createTextNode(x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+':'')+x.p));ul.appendChild(li)});fixAll()}
  function takeGift(g,b){if(busy||S.gift)return;busy=true;b.disabled=true;S.gift={id:g.id,code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:g.n,d:'Welcome gift',p:0});S.free.push({n:g.n});save();paint();toast('Added to your order: '+g.n);busy=false}
  function redeem(r,b){if(busy||S.done[r.id]||S.pts<r.c)return;busy=true;b.disabled=true;S.pts-=r.c;S.done[r.id]={code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:r.n,d:'Redeemed',p:-r.c});S.free.push({n:r.n});save();paint();toast('Added to your order: '+r.n);busy=false}
+ /* Email sign-in link through Firebase Auth (hosts already approved: the database for the public key, identitytoolkit for the email). OFF until Shane flips JM_LIVE or opens ?live=1 after the one-time console step. */
+ var JM_LIVE=false,DBU='https://lvr-data-a60c1-default-rtdb.firebaseio.com',ITK='https://identitytoolkit.googleapis.com/v1/accounts:',QS=new URLSearchParams(location.search),CODE=QS.get('oobCode'),LIVE=JM_LIVE||QS.get('live')==='1'||!!CODE,PKEY='jm_pending_v1';
+ function apiKey(){return fetch(DBU+'/ownerAuth/apiKey.json').then(function(r){return r.json()}).then(function(k){if(typeof k!=='string'||k.length<20)throw new Error('nokey');return k})}
+ function itk(method,body){return apiKey().then(function(k){return fetch(ITK+method+'?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d&&d.error&&d.error.message||'failed');return d})})}
+ function getPend(){try{var p=JSON.parse(localStorage.getItem(PKEY)||'null');return p&&p.em?p:null}catch(e){return null}}
+ function setPend(p){try{if(p)localStorage.setItem(PKEY,JSON.stringify(p));else localStorage.removeItem(PKEY)}catch(e){}}
+ function enter(n){var first=!S.name;S.on=true;S.name=n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac’s Rewards',d:'Welcome points for signing up',p:20}]}save();paint();showTab('menu')}
+ function finish(em,n,code){$('lmsg').textContent='Signing you in...';return itk('signInWithEmailLink',{email:em,oobCode:code}).then(function(){setPend(null);CODE=null;try{history.replaceState(null,'',location.pathname)}catch(e){}$('lmsg').textContent='';enter(n)}).catch(function(){CODE=null;$('lmsg').textContent='That link has expired or was already used. Please ask for a new one.'})}
  $('fLogin').addEventListener('submit',function(e){e.preventDefault();var em=$('em').value.trim(),n=$('nm').value.trim().slice(0,30);
   if(!n){$('lmsg').textContent='Please type your first name.';return}
   if(!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(em)){$('lmsg').textContent='Please type a real email address.';return}
-  pending={n:n,em:em};var at=em.indexOf('@');$('sentTo').textContent='We sent a link to '+em.charAt(0)+'***'+em.slice(at)+'.';$('fLogin').classList.add('hide');$('sentBox').classList.remove('hide')});
+  if(CODE){finish(em,n,CODE);return}
+  var at=em.indexOf('@'),mask=em.charAt(0)+'***'+em.slice(at);
+  if(!LIVE){pending={n:n,em:em};$('sentTo').textContent='We sent a link to '+mask+'.';$('fLogin').classList.add('hide');$('sentBox').classList.remove('hide');return}
+  var sb=$('fLogin').querySelector('button[type=submit]');sb.disabled=true;$('lmsg').textContent='Sending...';
+  itk('sendOobCode',{requestType:'EMAIL_SIGNIN',email:em,continueUrl:location.origin+location.pathname,canHandleCodeInApp:true}).then(function(){setPend({n:n,em:em});$('lmsg').textContent='';$('sentTo').textContent='We sent a link to '+mask+'.';$('openLink').classList.add('hide');$('fLogin').classList.add('hide');$('sentBox').classList.remove('hide')}).catch(function(){$('lmsg').textContent='We could not send the link right now. Please try again in a moment.'}).then(function(){sb.disabled=false})});
+ function handleReturn(){if(!CODE)return;var p=getPend();if(p){finish(p.em,p.n,CODE)}else{$('lmsg').textContent='Type your first name and the same email to finish signing in.'}}
  $('openLink').addEventListener('click',function(){if(!pending)return;var first=!S.name;S.on=true;S.name=pending.n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome points for signing up',p:20}]}pending=null;$('sentBox').classList.add('hide');$('fLogin').classList.remove('hide');save();paint();showTab('menu')});
  [].forEach.call(document.querySelectorAll('[data-menu]'),function(b){b.addEventListener('click',function(){$('mv').classList.remove('hide','z');$('mz').textContent='Zoom in';document.body.style.overflow='hidden'})});
 $('osX').addEventListener('click',closeSheet);$('cartBar').addEventListener('click',function(){openSheet('review')});$('goSpec').addEventListener('click',function(e){e.preventDefault();var t=$('specSec');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});$('tabMenu').addEventListener('click',function(){showTab('menu')});$('tabRw').addEventListener('click',function(){showTab('rw')});
@@ -579,6 +592,7 @@ $('osX').addEventListener('click',closeSheet);$('cartBar').addEventListener('cli
  $('reset').addEventListener('click',function(){S=fresh();save();paint();window.scrollTo(0,0)});
  paint();
  [].forEach.call(document.querySelectorAll('.yn'),function(n){n.textContent=String(new Date().getFullYear()-1983)});
+ handleReturn();
  fixAll();
 })();
 </script>
