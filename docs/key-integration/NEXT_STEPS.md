@@ -1521,3 +1521,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 990. Johnny Mac's app: the welcome gift is a free appetizer only (garlic bread or mozzarella sticks), no dessert (Shane). Storage key v6. Johnny Mac's must confirm which appetizers. Older screenshot sets still show the dessert gift (screens 01, 02, 03, 26, 27, 37, 42 and short-set 01 and 10): retake if needed.
 
 991. Johnny Mac's app: the free appetizer is now a pick from the whole Toast appetizer list (17 items, GIFTS in rewards.html); neighbor email says pick any one from the list Johnny Mac's keeps. Shane and Johnny Mac's choose which to keep. Storage key v7.
+
+992. Johnny Mac's: appetizer list page (johnny-macs-demo/appetizers.html, private, noindex): 17 cards, real photos for garlic bread (2), onion rings and fries (cropped from the restaurant's own website gallery, johnnymacswings.com/uploads/gallery), 'Photo coming' tiles for the other 13. Prompts for an AI image tool in docs/key-integration/johnny-macs-appetizer-photo-prompts.md. Cowboy Bites: ask Johnny Mac's what it is. I cannot make photoreal pictures myself.
