@@ -1,6 +1,6 @@
 # Johnny Mac's appetizer pictures: prompts for an AI image tool (2026-12-15)
 
-We have real photos (from the restaurant's own website gallery) for garlic bread, onion rings and fries. The other appetizers need a picture. The best source is a real photo taken at the restaurant (a phone photo of each plate on their metal tray or teal plate takes about 15 minutes). If you use an AI image tool (like the one that made the storefront picture), paste the style line, then one dish line at a time. Say clearly in the app or to Johnny Mac's that these are illustrative pictures, not photos of their kitchen, unless they approve them.
+We have a real photo (from the restaurant's own website gallery) only for garlic bread. The onion rings and fries in that gallery sit next to a burger or a sandwich and look soft when cropped, so they are not used. Every other appetizer needs a picture. The best source is a real photo taken at the restaurant (a phone photo of each plate on their metal tray or teal plate takes about 15 minutes). If you use an AI image tool (like the one that made the storefront picture), paste the style line, then one dish line at a time. Say clearly in the app or to Johnny Mac's that these are illustrative pictures, not photos of their kitchen, unless they approve them.
 
 Style line (use for every image):
 "Photorealistic food photograph, a pub appetizer served on a metal tray lined with newspaper-style paper (or a teal ceramic plate) on a rustic dark wood table, warm moody pub lighting, shallow depth of field, appetizing and fresh, no text, no logos, no people, landscape 16:10."
@@ -14,11 +14,13 @@ Dish lines (one per image):
 6. Cowboy Bites: ASK Johnny Mac's what is in them before making this picture (do not guess).
 7. Southwest Eggrolls: crispy fried eggrolls cut in half showing a filling of chicken, black beans, corn and melted cheese, with a dipping sauce.
 8. Pretzel: a large soft baked pretzel with coarse salt and a cup of warm cheese dip.
-9. Cajun Fries: french fries dusted with red cajun seasoning in a paper-lined basket.
+9. French Fries: a paper-lined basket of golden french fries.
+9b. Onion Rings: a stack of golden battered onion rings in a paper-lined metal tray.
+9c. Cajun Fries: french fries dusted with red cajun seasoning in a paper-lined basket.
 10. Garlic Parm Fries: french fries topped with grated parmesan and chopped parsley.
 11. Cheese Fries: french fries covered in melted cheese sauce.
 12. Veggie Tray: a tray of carrots, celery, broccoli, cucumber and cherry tomatoes with a cup of ranch.
 13. Bag of Chips: a single-serve bag of potato chips next to a pub basket.
 
 Send the pictures back (or drop them in a folder) and Claude will put them in the app and on the appetizer list page.
-Real photos we already use: garlic bread (2 items), onion rings, french fries. The fries picture is a plain basket of fries, so Cajun, Garlic Parm and Cheese Fries still need their own.
+Real photo we already use: garlic bread (2 items). Cajun, Garlic Parm and Cheese Fries each need their own picture.
