@@ -8,7 +8,7 @@ Hi [First name or "team at Business name"],
 
 We're Johnny Mac's Sports Bar & Grill, serving Henderson since 1983. We'd like to say hello to our neighbors, so a slice of cheesecake is on us.
 
-How to get it: show this email at the counter at Johnny Mac's on Boulder Highway or at Water Street Tavern by January 31, 2027. One per person. [Add terms: no purchase needed / dine-in or pickup.]
+How to get it: show this email at the counter at Johnny Mac's on Boulder Highway or at Water Street Tavern by January 31, 2027. One per person. No purchase needed. [Add if needed: dine-in or pickup.]
 
 Planning a team lunch? We have pizza, wings, pasta and subs, and we can help with a larger order. Call 702-564-2121.
 
@@ -23,5 +23,5 @@ Checklist
 - Sender name and "from" address must be Johnny Mac's (or the business that is really sending), not a personal address. Reply-to must work.
 - Opt-out must work within 10 days and be kept on a list so nobody is emailed again.
 - The mailing address above (or a P.O. box) must be in every message.
-- End date is set: January 31, 2027 (Johnny Mac's agreed, 2026-12-15). Say what "one per person" and "no purchase needed" mean, and tell the staff at both locations how to honor it.
+- End date is set: January 31, 2027 (Johnny Mac's agreed, 2026-12-15). No purchase needed (Johnny Mac's, 2026-12-15). Say what "one per person" means, and tell the staff at both locations how to honor it.
 - Send in small batches (about 50 to 100 a day) from a proper email service. An email service is a new outside host: Shane's OK first.

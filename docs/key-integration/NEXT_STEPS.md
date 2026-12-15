@@ -1509,3 +1509,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 984. Draft neighbor email for Johnny Mac's with a free cheesecake: docs/key-integration/johnny-macs-business-email-draft.md (needs the restaurant's OK, an end date, the opt-out footer, and a compliant list; no offer to government or hospital staff until the attorney checks the gift rules).
 
 985. Neighbor email: Johnny Mac's agreed to the free cheesecake offer; ends January 31, 2027 (draft updated).
+
+986. Neighbor email: cheesecake needs no purchase (Johnny Mac's, via Shane).
