@@ -103,3 +103,8 @@ Real wing prices, pizza sizes, the correct Cedar City address and phone, whether
 Shane sent screenshots of the Toast online menu. The app's menu, prices and categories now follow it (Specials and deals, Famous wings, Pizzas, Ciabatta bread, Pasta dinners, Sandwiches and subs, Chicken fingers and ribs, Appetizers, Salads, Kids menu, Desserts and shakes, Sides and dips, Wing sauce on the side, Dressing sides).
 Henderson Special 16" is $59.95 (5 lb wings plus a large pizza); small 12" is $48.95; Family Night Special $65.95. Wings, Burgers and Appetizers added 2026-12-15 (second set of screenshots).
 Water Street phone: 702-234-0907 (from Toast, chosen by Shane 2026-12-15; their website shows 725-214-7317).
+
+## UPDATE 2026-12-15 (later): sign-up and welcome gift
+- Join screen (default): first name, email, birthday (month and day, optional), anniversary (month and day, optional). "Already a member? Sign in" switches to an email-only sign-in. Dates show on My Rewards under "Your special days".
+- Welcome gift is now a free dessert (cannolis or cheesecake), not a pizza slice.
+- Email sign-in link: built on Firebase Auth, off until the console step (docs/key-integration/johnny-macs-email-signin.md).
