@@ -1,159 +1,151 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style id="EARLYDARK">html,body{background:#0f171e!important}
-.lock{filter:blur(5px);pointer-events:none;user-select:none;opacity:.55}
-.ov{position:fixed;inset:0;z-index:50;background:rgba(8,10,8,.78);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-.md{width:100%;max-width:400px;background:#171917;border:1px solid #1d6b3a;border-radius:20px;padding:22px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center}
-.md img{display:block;margin:0 auto 6px;object-fit:contain}.md h1{font-size:25px;margin:4px 0 10px}
-.md form{text-align:left}.md .btn{margin-top:16px}
-.gift{background:#0b3d1f;border:1px solid #1d6b3a;border-radius:12px;padding:10px 12px;margin:0 0 16px;color:#e9f5ee;font-weight:700;font-size:16px}
-.sub{color:var(--mute);margin:-4px 0 10px;font-size:15px}
-.ph{width:84px;height:84px;border-radius:12px;background:#0b3d1f;display:flex;align-items:center;justify-content:center;font-size:38px}
-</style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
+<meta charset="utf-8"><style id="EARLYDARK">html,body{background:#6e2a1d}</style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Johnny Mac's Rewards | KeyTechnologies.si</title>
-<meta name="description" content="Johnny Mac's own rewards program: log in, pick a reward, redeem it once. Sample person and sample numbers.">
-<meta name="theme-color" content="#0e0f0e">
+<meta name="description" content="Johnny Mac's own rewards program: sign in, pick a reward, redeem it once. Sample person and sample numbers.">
+<meta name="theme-color" content="#0b3d1f">
 <link rel="stylesheet" href="/fonts/lato.css">
 <style>
-:root{--bg:#0e0f0e;--card:#171917;--ink:#f4f1e8;--mute:#b9b6a8;--green:#078439;--deep:#0b3d1f;--mint:#87edaf;--gold:#ffd400;--line:#2a2d2a}
+:root{--brick:#8a3a2b;--green:#0f5d34;--deep:#0b3d1f;--cream:#f3e8cb;--edge:#d6c48c;--ink:#1d1a12;--mute:#6b6246;--gold:#ffd400}
 *{box-sizing:border-box}
-html,body{background:#0e0f0e}
-body{margin:0;color:var(--ink);font:400 18px/1.45 Lato,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.demo{background:#171917;color:var(--mute);font-size:13px;line-height:1.35;text-align:center;padding:8px 14px;border-bottom:1px solid var(--line)}.demo b{color:var(--ink)}
-.col{max-width:460px;margin:0 auto;padding:0 16px 40px}
+html,body{background:#6e2a1d}
+body{margin:0;color:var(--ink);font:400 18px/1.45 Lato,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+ background-color:#86382a;background-image:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.34)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='32'%3E%3Cpath d='M0 1H68M0 17H68M1 0V16M35 16V32' stroke='%23eed8ba' stroke-opacity='.22' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+.demo{background:var(--deep);color:#d9ead9;font-size:13px;line-height:1.35;text-align:center;padding:8px 14px}.demo b{color:#fff}
+.col{max-width:460px;margin:0 auto;padding:0 14px 0}
 .hide{display:none!important}
-/* login */
-.hero{position:relative;margin:0 -16px;height:250px;background:#0e0f0e url(img/pizza.jpg) center/cover;display:flex;align-items:flex-end}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,14,.25),#0e0f0e 96%)}
-.hero .in{position:relative;z-index:1;padding:0 16px 6px;display:flex;align-items:center;gap:14px}.hero img{width:76px;height:72px;object-fit:contain}
-.eyebrow{color:var(--gold);font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-h1{font-size:30px;line-height:1.1;margin:2px 0 0;font-weight:900}
-.lead{color:var(--mute);margin:14px 0 18px;font-size:18px}
-label{display:block;color:var(--mute);font-size:15px;font-weight:700;margin:0 0 6px}
-input{width:100%;font:700 24px Lato,system-ui,sans-serif;padding:13px 14px;border-radius:12px;border:2px solid #3a3d3a;background:#171917;color:var(--ink)}
-input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn{width:100%;border:0;border-radius:12px;background:var(--gold);color:#171917;font:900 20px Lato,system-ui,sans-serif;padding:14px 16px;min-height:56px;cursor:pointer;margin-top:12px}
-.btn:active{transform:scale(.985)}
-.note{color:var(--mute);font-size:14px;margin:12px 0 0;text-align:center}
-.msg{min-height:22px;margin:8px 0 0;font-weight:700;color:var(--mint);text-align:center}
-/* main */
-.top{display:flex;align-items:center;gap:12px;padding:14px 0 10px}.top img{width:52px;height:50px;object-fit:contain}.top b{flex:1;font-size:19px;line-height:1.15}
-.out{background:none;border:1px solid #3a3d3a;color:var(--mute);border-radius:10px;padding:8px 12px;font:700 14px Lato,system-ui,sans-serif;cursor:pointer}
-.pc{position:relative;border-radius:18px;padding:18px 18px 16px;margin:2px 0 8px;background:linear-gradient(135deg,#0f5d34 0%,#0b3d1f 70%);border:1px solid #1d6b3a;box-shadow:0 10px 26px rgba(0,0,0,.45)}
-.pc .hi{color:var(--mint);font-weight:700;font-size:16px}.pc .pts{font-size:58px;font-weight:900;line-height:1;margin:6px 0 2px;color:var(--gold)}.pc .pl{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#cfe9d8}
-.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.18);margin:14px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:5px;transition:width .5s}
-.nx{font-size:15px;font-weight:700;color:#e9f5ee}
-h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin:22px 0 10px;font-weight:900}
-.rw{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:hidden}
-.rw .r1{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px;align-items:center}.rw img{width:84px;height:84px;object-fit:cover;border-radius:12px}
-.rw b{display:block;font-size:18px;line-height:1.25}.rw small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
-.rw .act{padding:0 10px 10px}.rw .btn{margin:0;font-size:18px;min-height:50px}
-.rw .btn[disabled]{background:#262926;color:#8c8a7e;cursor:default}
-.rw.done{border-color:#1d6b3a}.rw.done .btn[disabled]{background:#0f5d34;color:#bff3d2}
-.tk{margin:0 10px 10px;background:var(--ink);color:#171917;border-radius:12px;padding:12px;text-align:center}.tk b{display:block;font-size:38px;letter-spacing:.16em;line-height:1.1}.tk span{font-size:14px;font-weight:700}
-.list{list-style:none;margin:0;padding:2px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
-.list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.3}.list li:last-child{border:0}
-.list small{display:block;color:var(--mute);font-size:13px}.amt{font-weight:900;white-space:nowrap;color:var(--mute)}.amt.in{color:var(--mint)}
-.rules{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px}.rules div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}.rules div:last-child{border:0}.rules span{color:var(--mute)}.rules b{text-align:right}
-.fine{font-size:13px;color:var(--mute);margin-top:20px;line-height:1.45}
-.reset{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;font:700 14px Lato,system-ui,sans-serif;cursor:pointer}
-
-.top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px;background:#0e0f0e;border-bottom:1px solid #2a2d2a}
-.hero2{position:relative;margin:0 -16px 14px;padding:44px 16px 18px;background:#0e0f0e url(img/pizza.jpg) center/cover}
-.hero2:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,14,.55),#0e0f0e 96%)}
-.hero2>*{position:relative}.hero2 .eyebrow{margin-bottom:4px}
-.hh{font-size:31px;line-height:1.08;font-weight:900;margin:0 0 6px}.hh em{font-style:normal;color:var(--mint)}
-.hero2 p{margin:0;color:var(--mute);font-size:16px}
-.md{overflow:hidden}.md .ban{height:104px;margin:-22px -20px 0;background:#0e0f0e url(img/pizza.jpg) center/cover;position:relative}
-.md .ban:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,25,23,.15),#171917 98%)}
-.md .ban+img{position:relative;margin-top:-44px}
-.rw{border-radius:14px}.pc{margin-top:0}
+.lock{filter:blur(5px);pointer-events:none;user-select:none;opacity:.6}
+.script{font-family:"Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script",cursive;font-style:italic}
+.top{position:sticky;top:0;z-index:5;margin:0 -14px;padding:8px 14px;display:flex;align-items:center;gap:10px;background:var(--deep);border-bottom:3px solid var(--edge)}
+.top img{width:46px;height:44px;object-fit:contain}.top b{flex:1;font-size:17px;line-height:1.1;color:var(--cream);font-weight:900;letter-spacing:.02em;text-transform:uppercase}.top b span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:#bcd9c3}
+.out{background:none;border:2px solid var(--edge);color:var(--cream);border-radius:10px;padding:6px 11px;font:900 13px Lato,system-ui,sans-serif;cursor:pointer}
+.hero{margin:0 -14px;background:#2a1b12 url(img/menu-hero.jpg) center top/cover no-repeat;aspect-ratio:900/446;position:relative}
+.hello{margin:16px 0 12px;position:relative;text-align:center}
+.hello span{display:inline-block;background:var(--green);color:var(--cream);border:3px solid var(--edge);border-radius:12px;padding:8px 18px;font-size:22px;line-height:1.15}
+.panel{background:var(--cream);border:3px solid var(--edge);border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.pc{padding:16px 16px 14px;margin:0 0 6px;text-align:center}
+.pc .hi{font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.pc .pts{font-size:68px;font-weight:900;line-height:1;margin:2px 0 0;color:var(--green)}.pc .pl{font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.bar{height:12px;border-radius:6px;background:#d9cba3;margin:12px 0 8px;overflow:hidden;border:1px solid var(--edge)}.bar i{display:block;height:100%;background:var(--green);border-radius:6px;transition:width .5s}
+.nx{font-size:15px;font-weight:700;color:var(--ink)}
+.rib{display:inline-block;margin:24px 0 12px -14px;padding:7px 20px 7px 18px;background:var(--green);color:var(--cream);font-size:20px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.02em;border:3px solid var(--edge);border-left:0;border-radius:0 14px 14px 0;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.sub{color:#f3e8cb;margin:-6px 0 10px;font-size:15px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.rw{margin:0 0 12px;overflow:hidden}
+.rw .r1{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px;align-items:center}.rw img,.ph{width:84px;height:84px;border-radius:10px;object-fit:cover;border:2px solid var(--edge)}
+.ph{background:#e7d9aa;display:flex;align-items:center;justify-content:center;font-size:38px}
+.rw b{display:block;font-size:19px;line-height:1.2;font-weight:900}.rw small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+.rw .act{padding:0 10px 10px}
+.btn{width:100%;border:2px solid var(--deep);border-radius:12px;background:var(--green);color:var(--cream);font:900 19px Lato,system-ui,sans-serif;padding:12px 16px;min-height:52px;cursor:pointer;margin-top:12px;letter-spacing:.02em;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.btn:active{transform:scale(.985);background:var(--deep)}
+.rw .btn{margin:0}.rw .btn[disabled]{background:#ddd0a6;color:#8c8467;border-color:var(--edge);box-shadow:none;cursor:default}
+.rw.done .btn[disabled]{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.tk{margin:0 10px 10px;background:#fff9e6;border:2px dashed var(--green);border-radius:12px;padding:12px;text-align:center}.tk b{display:block;font-size:40px;letter-spacing:.16em;line-height:1.1;color:var(--green)}.tk span{font-size:14px;font-weight:700;color:var(--mute)}
+.list{list-style:none;margin:0;padding:2px 14px}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dotted #b9a86b;font-size:16px;line-height:1.3}.list li:last-child{border:0}
+.list small{display:block;color:var(--mute);font-size:13px}.amt{font-weight:900;white-space:nowrap;color:var(--mute)}.amt.in{color:var(--green)}
+.rules{padding:6px 14px}.rules div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dotted #b9a86b;font-size:16px}.rules div:last-child{border:0}.rules span{color:var(--mute)}.rules b{text-align:right}
+.fine{font-size:13px;color:#f3e8cb;margin:22px 0 0;line-height:1.45;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.reset{display:block;margin:16px auto 0;background:none;border:0;color:#f3e8cb;text-decoration:underline;font:700 14px Lato,system-ui,sans-serif;cursor:pointer}
+.foot{margin:26px 0 0;background:var(--deep);border-top:4px solid var(--edge);padding:14px 16px 16px;display:flex;align-items:center;gap:14px;color:var(--cream)}
+.foot img{width:58px;height:54px;object-fit:contain}.foot b{display:block;font-size:30px;line-height:1;font-weight:900;letter-spacing:.01em}.foot span{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:5px;color:#cfe3d3}
+.ktcredit{color:#f3e8cb}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(30,12,6,.8);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.md{width:100%;max-width:400px;background:var(--cream);border:3px solid var(--edge);border-radius:18px;padding:0 0 16px;box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center;overflow:hidden}
+.md .ban{aspect-ratio:900/446;background:#2a1b12 url(img/menu-hero.jpg) center top/cover}
+.md .in{padding:14px 18px 0}.md h1{font-size:25px;margin:0 0 10px;line-height:1.1;font-weight:900;color:var(--green)}
+.gift{background:var(--green);color:var(--cream);border:2px solid var(--edge);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:700;font-size:16px}
+.md form{text-align:left}label{display:block;color:var(--mute);font-size:15px;font-weight:700;margin:0 0 6px}
+input{width:100%;font:700 22px Lato,system-ui,sans-serif;padding:11px 14px;border-radius:10px;border:2px solid var(--edge);background:#fffdf4;color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.md .btn{margin-top:14px}.msg{min-height:22px;margin:8px 0 0;font-weight:700;color:#9a1b12;text-align:center}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0;text-align:center}
 </style>
 </head>
 <body>
 <div class="demo"><b>Working demo.</b> Sample person and sample numbers. Nothing is connected to a register or a bank.</div>
-<div class="col">
-
-<!-- Pop-up sign in: the page behind stays locked until the guest signs in -->
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
  <div class="md">
-  <div class="ban" aria-hidden="true"></div><img src="img/logo.png" alt="" width="84" height="80">
-  <div class="eyebrow">Johnny Mac's Rewards</div>
-  <h1 id="ovh">Sign in to see your rewards</h1>
-  <p class="gift">Everyone who signs up gets 20 points and a free slice of pizza or a free cheesecake.</p>
-  <form id="fLogin" autocomplete="off">
-   <label for="nm">First name</label><input id="nm" value="Maria" maxlength="30" autocomplete="given-name">
-   <label for="phone" style="margin-top:12px">Phone number</label><input id="phone" inputmode="tel" value="(702) 555-0142" autocomplete="tel">
-   <button class="btn" type="submit">Sign in</button><div class="msg" id="lmsg" role="status"></div>
-  </form>
-  <p class="note">Demo: the name and number are already filled in. New here? Signing in adds you. In the real program each guest also gets a private link.</p>
+  <div class="ban" role="img" aria-label="Johnny Mac's Sports Bar and Grill, since 1983"></div>
+  <div class="in">
+   <h1 id="ovh">Sign in to see your rewards</h1>
+   <p class="gift">Everyone who signs up gets 20 points and a free slice of pizza or a free cheesecake.</p>
+   <form id="fLogin" autocomplete="off">
+    <label for="nm">First name</label><input id="nm" value="Maria" maxlength="30" autocomplete="given-name">
+    <label for="phone" style="margin-top:12px">Phone number</label><input id="phone" inputmode="tel" value="(702) 555-0142" autocomplete="tel">
+    <button class="btn" type="submit">Sign in</button><div class="msg" id="lmsg" role="status"></div>
+   </form>
+   <p class="note">Demo: the name and number are already filled in. New here? Signing in adds you.</p>
+  </div>
  </div>
 </div>
-
-<!-- SCREEN 2: everything -->
+<div class="col">
 <section id="sMain" class="lock">
- <div class="top"><img src="img/logo.png" alt="" width="52" height="50"><b>Johnny Mac's Rewards</b><button class="out" id="out" type="button">Log out</button></div>
- <div class="hero2"><div class="eyebrow">Drinks &bull; Food &bull; Gaming</div><div class="hh">Welcome back, <em id="hn"></em></div><p>Famous for New York style pizza and Buffalo wings.</p></div>
- <div class="pc"><div class="hi" id="hi"></div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
- <h2>Your welcome gift</h2>
+ <div class="top"><img src="img/logo.png" alt="" width="46" height="44"><b>Johnny Mac's Rewards<span>Since 1983 &bull; Originally from Buffalo, New York</span></b><button class="out" id="out" type="button">Log out</button></div>
+ <div class="hero" role="img" aria-label="Johnny Mac's Sports Bar and Grill, Las Vegas and Nevada's best wings"></div>
+ <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
+ <div class="panel pc"><div class="hi">Your points</div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
+ <div class="rib">Your welcome gift</div>
  <p class="sub">A thank-you for signing up. Pick one.</p>
  <div id="gifts"></div>
- <h2>Rewards you can earn</h2>
+ <div class="rib">Rewards to earn</div>
  <div id="rewards"></div>
- <h2>How it works</h2>
- <div class="rules"><div><span>Earn</span><b>1 point per dollar, rounded up</b></div><div><span>Your points</span><b>Never expire</b></div><div><span>Redeem</span><b>One tap, one time</b></div></div>
- <h2>Your activity</h2>
- <ul class="list" id="act"></ul>
+ <div class="rib">How it works</div>
+ <div class="panel rules"><div><span>Earn</span><b>1 point per dollar, rounded up</b></div><div><span>Your points</span><b>Never expire</b></div><div><span>Redeem</span><b>One tap, one time</b></div></div>
+ <div class="rib">Your activity</div>
+ <ul class="panel list" id="act"></ul>
  <button class="reset" id="reset" type="button">Start the demo over</button>
+ <p class="fine">Rewards are a perk with no cash value. Johnny Mac's decides the rewards, what they cost in points, and whether points expire; guests always see which. This is a demo with a made-up person and made-up numbers.</p>
 </section>
-
-<p class="fine">Rewards are a perk with no cash value. Johnny Mac's decides the rewards, what they cost in points, and whether points expire; guests always see which. This is a demo with a made-up person and made-up numbers.</p>
 </div>
+<div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><div><b>702-564-2121</b><span>Three locations: Las Vegas &bull; Henderson &bull; Summerlin</span></div></div>
 <script>
 (function(){
- var KEY='jm_rewards_demo_v2',$=function(i){return document.getElementById(i)};
- var REW=[{id:'fb',n:'French Bread with garlic butter',d:'Melted mozzarella and tomato slices',c:100,img:'img/garlicbread.jpg'},
+ var KEY='jm_rewards_demo_v3',$=function(i){return document.getElementById(i)};
+ var GIFTS=[{id:'slice',n:'A slice of New York pizza',d:'Traditional NY cheese',img:'img/menu-pizza.jpg'},{id:'cake',n:'A slice of cheesecake',d:'Ask your server what is in season',em:'\ud83c\udf70'}];
+ var REW=[{id:'gb',n:'Homemade Garlic Bread',d:'Fresh from the oven',c:100,img:'img/garlicbread.jpg'},
   {id:'cn',n:'Signature Cannolis',d:'Two, made fresh daily',c:150,img:'img/cannoli.jpg'},
-  {id:'bg',n:'Johnny Mac\u2019s Burger',d:'From the grill, with fries',c:250,img:'img/burger.jpg'},
-  {id:'rb',n:'Famous Roast Beef on a Kimmelweck roll',d:'With au jus and horseradish',c:300,img:'img/roastbeef.jpg'},
-  {id:'pz',n:'Large 1-topping Pizza',d:'New York style, fresh dough daily',c:500,img:'img/pizza.jpg'}];
+  {id:'bg',n:'Henderson Special burger',d:'Cheeseburger with fries',c:250,img:'img/burger.jpg'},
+  {id:'wg',n:'Famous Buffalo Wings',d:'Your choice of signature sauce',c:300,img:'img/menu-wings.jpg'},
+  {id:'rb',n:'Buffalo\u2019s Famous Roast Beef',d:'On a Kimmelweck roll, with au jus',c:350,img:'img/roastbeef.jpg'},
+  {id:'pz',n:'Johnny Mac Special pizza',d:'Pepperoni, sausage, mushrooms, onions and more',c:500,img:'img/menu-pizza.jpg'}];
  function fresh(){return{on:false,name:'',pts:0,done:{},gift:null,act:[]}}
- var GIFTS=[{id:'slice',n:'A slice of New York pizza',d:'Fresh dough daily',img:'img/pizza.jpg'},{id:'cake',n:'A slice of cheesecake',d:'Ask your server what is in season',em:'\ud83c\udf70'}];
  var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S.pts!=='number')S=fresh();
  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
  function clock(ms){var d=new Date(ms),h=d.getHours(),m=d.getMinutes();return (h%12||12)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')}
  var busy=false;
+ function pic(g){if(g.img){var im=el('img');im.src=g.img;im.alt='';im.width=84;im.height=84;im.loading='lazy';return im}return el('div','ph',g.em)}
+ function card(g,sub,done,code,at,label,disabled,onTap){
+  var row=el('div','panel rw'+(done?' done':'')),r1=el('div','r1');r1.appendChild(pic(g));var tx=el('div');tx.appendChild(el('b',null,g.n));tx.appendChild(el('small',null,g.d));tx.appendChild(el('small',null,sub));r1.appendChild(tx);row.appendChild(r1);
+  if(done){var tk=el('div','tk');tk.appendChild(el('span',null,'Show this at the counter'));tk.appendChild(el('b',null,code));tk.appendChild(el('span',null,'Redeemed at '+clock(at)));row.appendChild(tk)}
+  var a=el('div','act'),b=el('button','btn',label);b.type='button';if(disabled)b.disabled=true;else b.addEventListener('click',function(){onTap(b)});a.appendChild(b);row.appendChild(a);return row}
  function paint(){
-  $('ov').classList.toggle('hide',S.on);$('sMain').classList.toggle('lock',!S.on);if(!S.on){$('pts').textContent='0';$('hi').textContent='';$('hn').textContent='';return}
-  $('hi').textContent='Your points';$('hn').textContent=S.name;
-  var gb=$('gifts');gb.textContent='';GIFTS.forEach(function(g){var used=S.gift&&S.gift.id===g.id,locked=S.gift&&!used,row=el('div','rw'+(used?' done':''));var r1=el('div','r1');if(g.img){var im=el('img');im.src=g.img;im.alt='';im.width=84;im.height=84;r1.appendChild(im)}else r1.appendChild(el('div','ph',g.em));var tx=el('div');tx.appendChild(el('b',null,g.n));tx.appendChild(el('small',null,g.d));tx.appendChild(el('small',null,'Free for signing up'));r1.appendChild(tx);row.appendChild(r1);if(used){var tk=el('div','tk');tk.appendChild(el('span',null,'Show this at the counter'));tk.appendChild(el('b',null,S.gift.code));tk.appendChild(el('span',null,'Redeemed at '+clock(S.gift.at)));row.appendChild(tk)}var a=el('div','act'),b=el('button','btn',used?'Redeemed':(locked?'Gift already used':'Redeem'));b.type='button';if(used||locked)b.disabled=true;else b.addEventListener('click',function(){takeGift(g,b)});a.appendChild(b);row.appendChild(a);gb.appendChild(row)});
-  $('pts').textContent=S.pts;var nxt=null;REW.forEach(function(r){if(!nxt&&!S.done[r.id]&&S.pts<r.c)nxt=r});
-  var tgt=nxt||REW[REW.length-1];$('bar').style.width=Math.min(100,Math.round(S.pts/tgt.c*100))+'%';
+  $('ov').classList.toggle('hide',S.on);$('sMain').classList.toggle('lock',!S.on);
+  if(!S.on){$('pts').textContent='0';$('hn').textContent='';return}
+  $('hn').textContent=S.name;$('pts').textContent=S.pts;
+  var gb=$('gifts');gb.textContent='';
+  GIFTS.forEach(function(g){var used=S.gift&&S.gift.id===g.id,locked=S.gift&&!used;
+   gb.appendChild(card(g,'Free for signing up',used,used&&S.gift.code,used&&S.gift.at,used?'Redeemed':(locked?'Gift already used':'Redeem'),used||locked,function(b){takeGift(g,b)}))});
+  var nxt=null;REW.forEach(function(r){if(!nxt&&!S.done[r.id]&&S.pts<r.c)nxt=r});var tgt=nxt||REW[REW.length-1];
+  $('bar').style.width=Math.min(100,Math.round(S.pts/tgt.c*100))+'%';
   $('nx').textContent=nxt?(nxt.c-S.pts)+' more points to '+nxt.n:'You have enough for any reward you have not used yet';
   var box=$('rewards');box.textContent='';
-  REW.forEach(function(r){var done=S.done[r.id],row=el('div','rw'+(done?' done':''));
-   var r1=el('div','r1'),im=el('img');im.src=r.img;im.alt='';im.width=84;im.height=84;r1.appendChild(im);
-   var tx=el('div');tx.appendChild(el('b',null,r.n));tx.appendChild(el('small',null,r.d));tx.appendChild(el('small',null,r.c+' points'));r1.appendChild(tx);row.appendChild(r1);
-   if(done){var tk=el('div','tk');tk.appendChild(el('span',null,'Show this at the counter'));tk.appendChild(el('b',null,done.code));tk.appendChild(el('span',null,'Redeemed at '+clock(done.at)));row.appendChild(tk)}
-   var a=el('div','act'),b=el('button','btn',done?'Redeemed':(S.pts>=r.c?'Redeem':'Need '+(r.c-S.pts)+' more points'));b.type='button';
-   if(done||S.pts<r.c)b.disabled=true;else b.addEventListener('click',function(){redeem(r,b)});a.appendChild(b);row.appendChild(a);box.appendChild(row)});
+  REW.forEach(function(r){var d=S.done[r.id];box.appendChild(card(r,r.c+' points',!!d,d&&d.code,d&&d.at,d?'Redeemed':(S.pts>=r.c?'Redeem':'Need '+(r.c-S.pts)+' more points'),!!d||S.pts<r.c,function(b){redeem(r,b)}))});
   var ul=$('act');ul.textContent='';S.act.slice(-6).reverse().forEach(function(x){var li=el('li'),l=el('div');l.appendChild(document.createTextNode(x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+':'')+x.p));ul.appendChild(li)})}
- function takeGift(g,b){ if(busy||S.gift)return; busy=true; b.disabled=true; S.gift={id:g.id,code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:g.n,d:'Welcome gift',p:0});save();paint();busy=false}
- function redeem(r,b){ if(busy||S.done[r.id]||S.pts<r.c)return; busy=true; b.disabled=true; // redeems on the first tap and can never be tapped again
-  S.pts-=r.c;S.done[r.id]={code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:r.n,d:'Redeemed',p:-r.c});save();paint();busy=false}
+ function takeGift(g,b){if(busy||S.gift)return;busy=true;b.disabled=true;S.gift={id:g.id,code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:g.n,d:'Welcome gift',p:0});save();paint();busy=false}
+ function redeem(r,b){if(busy||S.done[r.id]||S.pts<r.c)return;busy=true;b.disabled=true;S.pts-=r.c;S.done[r.id]={code:String(1000+Math.floor(Math.random()*9000)),at:Date.now()};S.act.push({t:r.n,d:'Redeemed',p:-r.c});save();paint();busy=false}
  $('fLogin').addEventListener('submit',function(e){e.preventDefault();var d=$('phone').value.replace(/\D/g,''),n=$('nm').value.trim().slice(0,30);
   if(!n){$('lmsg').textContent='Please type your first name.';return}
   if(d.length<10){$('lmsg').textContent='Please type your 10-digit phone number.';return}
-  var first=!S.name; S.on=true;S.name=n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome points for signing up',p:20}]}save();paint();window.scrollTo(0,0)});
+  var first=!S.name;S.on=true;S.name=n;if(first){S.pts=20;S.act=[{t:'Joined Johnny Mac\u2019s Rewards',d:'Welcome points for signing up',p:20}]}save();paint();window.scrollTo(0,0)});
  $('out').addEventListener('click',function(){S.on=false;save();paint();window.scrollTo(0,0)});
  $('reset').addEventListener('click',function(){S=fresh();save();paint();window.scrollTo(0,0)});
  paint();
 })();
 </script>
-<p class="ktcredit" style="text-align:center;margin:22px 16px 28px;font:700 12px/1.3 Lato,system-ui,sans-serif;letter-spacing:.08em;opacity:.78"><!--KTCREDIT-->Design by <a href="https://keytechnologies.si/" style="color:inherit;text-decoration:underline">KeyTechnologies.si</a></p>
-<script src="../key-platform/kp-sound.js?v=20261205aa" defer></script><script src="../key-platform/menu-hint.js?v=20261205aa" defer></script><script src="../key-platform/pull-refresh.js?v=20261205aa" defer></script><script src="../key-platform/owner-door.js?v=20261205aa" defer></script></body>
+<p class="ktcredit" style="text-align:center;margin:0;padding:14px 16px 22px;background:#0b3d1f;font:700 12px/1.3 Lato,system-ui,sans-serif;letter-spacing:.08em;color:#cfe3d3"><!--KTCREDIT-->Design by <a href="https://keytechnologies.si/" style="color:inherit;text-decoration:underline">KeyTechnologies.si</a></p>
+</body>
 </html>
