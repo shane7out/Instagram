@@ -60,6 +60,17 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint
 .rules{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px}.rules div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}.rules div:last-child{border:0}.rules span{color:var(--mute)}.rules b{text-align:right}
 .fine{font-size:13px;color:var(--mute);margin-top:20px;line-height:1.45}
 .reset{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;font:700 14px Lato,system-ui,sans-serif;cursor:pointer}
+
+.top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px;background:#0e0f0e;border-bottom:1px solid #2a2d2a}
+.hero2{position:relative;margin:0 -16px 14px;padding:44px 16px 18px;background:#0e0f0e url(img/pizza.jpg) center/cover}
+.hero2:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,14,.55),#0e0f0e 96%)}
+.hero2>*{position:relative}.hero2 .eyebrow{margin-bottom:4px}
+.hh{font-size:31px;line-height:1.08;font-weight:900;margin:0 0 6px}.hh em{font-style:normal;color:var(--mint)}
+.hero2 p{margin:0;color:var(--mute);font-size:16px}
+.md{overflow:hidden}.md .ban{height:104px;margin:-22px -20px 0;background:#0e0f0e url(img/pizza.jpg) center/cover;position:relative}
+.md .ban:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,25,23,.15),#171917 98%)}
+.md .ban+img{position:relative;margin-top:-44px}
+.rw{border-radius:14px}.pc{margin-top:0}
 </style>
 </head>
 <body>
@@ -69,7 +80,7 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint
 <!-- Pop-up sign in: the page behind stays locked until the guest signs in -->
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
  <div class="md">
-  <img src="img/logo.png" alt="" width="84" height="80">
+  <div class="ban" aria-hidden="true"></div><img src="img/logo.png" alt="" width="84" height="80">
   <div class="eyebrow">Johnny Mac's Rewards</div>
   <h1 id="ovh">Sign in to see your rewards</h1>
   <p class="gift">Everyone who signs up gets 20 points and a free slice of pizza or a free cheesecake.</p>
@@ -85,6 +96,7 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint
 <!-- SCREEN 2: everything -->
 <section id="sMain" class="lock">
  <div class="top"><img src="img/logo.png" alt="" width="52" height="50"><b>Johnny Mac's Rewards</b><button class="out" id="out" type="button">Log out</button></div>
+ <div class="hero2"><div class="eyebrow">Drinks &bull; Food &bull; Gaming</div><div class="hh">Welcome back, <em id="hn"></em></div><p>Famous for New York style pizza and Buffalo wings.</p></div>
  <div class="pc"><div class="hi" id="hi"></div><div class="pts" id="pts"></div><div class="pl">points</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
  <h2>Your welcome gift</h2>
  <p class="sub">A thank-you for signing up. Pick one.</p>
@@ -116,8 +128,8 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint
  function clock(ms){var d=new Date(ms),h=d.getHours(),m=d.getMinutes();return (h%12||12)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')}
  var busy=false;
  function paint(){
-  $('ov').classList.toggle('hide',S.on);$('sMain').classList.toggle('lock',!S.on);if(!S.on){$('pts').textContent='0';$('hi').textContent='';return}
-  $('hi').textContent='Hi '+S.name;
+  $('ov').classList.toggle('hide',S.on);$('sMain').classList.toggle('lock',!S.on);if(!S.on){$('pts').textContent='0';$('hi').textContent='';$('hn').textContent='';return}
+  $('hi').textContent='Your points';$('hn').textContent=S.name;
   var gb=$('gifts');gb.textContent='';GIFTS.forEach(function(g){var used=S.gift&&S.gift.id===g.id,locked=S.gift&&!used,row=el('div','rw'+(used?' done':''));var r1=el('div','r1');if(g.img){var im=el('img');im.src=g.img;im.alt='';im.width=84;im.height=84;r1.appendChild(im)}else r1.appendChild(el('div','ph',g.em));var tx=el('div');tx.appendChild(el('b',null,g.n));tx.appendChild(el('small',null,g.d));tx.appendChild(el('small',null,'Free for signing up'));r1.appendChild(tx);row.appendChild(r1);if(used){var tk=el('div','tk');tk.appendChild(el('span',null,'Show this at the counter'));tk.appendChild(el('b',null,S.gift.code));tk.appendChild(el('span',null,'Redeemed at '+clock(S.gift.at)));row.appendChild(tk)}var a=el('div','act'),b=el('button','btn',used?'Redeemed':(locked?'Gift already used':'Redeem'));b.type='button';if(used||locked)b.disabled=true;else b.addEventListener('click',function(){takeGift(g,b)});a.appendChild(b);row.appendChild(a);gb.appendChild(row)});
   $('pts').textContent=S.pts;var nxt=null;REW.forEach(function(r){if(!nxt&&!S.done[r.id]&&S.pts<r.c)nxt=r});
   var tgt=nxt||REW[REW.length-1];$('bar').style.width=Math.min(100,Math.round(S.pts/tgt.c*100))+'%';
