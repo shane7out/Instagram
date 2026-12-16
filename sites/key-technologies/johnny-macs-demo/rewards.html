@@ -22,7 +22,7 @@ body{margin:0;color:var(--ink);font:400 18px/1.45 Lato,system-ui,-apple-system,"
 .top{position:sticky;top:0;z-index:5;margin:0 -14px;padding:8px 14px;display:flex;align-items:center;gap:10px;background:var(--deep);border-bottom:3px solid var(--edge)}
 .top img{width:46px;height:44px;object-fit:contain}.top b{flex:1;font-size:17px;line-height:1.1;color:var(--cream);font-weight:900;letter-spacing:.02em;text-transform:uppercase}.top b span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:#bcd9c3}
 .out{background:none;border:2px solid var(--edge);color:var(--cream);border-radius:10px;padding:6px 11px;font:900 13px Lato,system-ui,sans-serif;cursor:pointer}
-.hero{margin:0 -14px;background:#0f3a6b url(img/store-full.jpg) center/cover no-repeat;aspect-ratio:1100/1044;position:relative}
+.hero{margin:0 -14px;background:#0f3a6b url(img/store-full.jpg) center 14%/cover no-repeat;aspect-ratio:1100/760;position:relative}
 .hello{margin:16px 0 12px;position:relative;text-align:center}
 .hello span{display:inline-block;background:var(--green);color:var(--cream);border:3px solid var(--edge);border-radius:12px;padding:8px 18px;font-size:22px;line-height:1.15}
 .panel{background:var(--cream);border:3px solid var(--edge);border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
@@ -147,7 +147,7 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
 .demo{font-size:11.5px;padding:5px 12px;line-height:1.3}
 .top{padding:6px 12px;gap:9px;margin:0 -14px}.top img{width:36px;height:34px}.top b{font-size:15px;line-height:1.15}.top b span{font-size:10.5px;letter-spacing:.12em;margin-top:1px}
 .out{padding:5px 10px;font-size:12px;border-width:1.5px;border-radius:8px}
-.hero{aspect-ratio:1100/1044;background-position:center}
+.hero{aspect-ratio:1100/760;background-position:center 14%}
 .hello{margin:12px 0 10px}.hello span{font-size:19px;padding:5px 14px;border-width:2px}
 .pc{padding:12px 14px 10px}.pc .pts{font-size:52px}
 
@@ -354,6 +354,13 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(to bottom,rgba(14,68,38,0),#0e4426);pointer-events:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.vin{animation:none}.btn,.add,.sbtn,.tabs2 button,.t,.panel,.promo,.pcard{transition:none}}
+.tabs2{position:sticky;top:calc(var(--topH,58px) + 8px);z-index:4}
+.tkbig{border:3px solid var(--gold)!important;background:linear-gradient(#fbfdfb,#e8f6f2)!important;padding:14px 12px 14px!important;animation:vin .4s ease both}
+.tkbig .tkl{display:block;color:var(--green);font:900 13px Lato,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.tkbig .tkn{display:block;margin:4px 0 2px;font:900 22px/1.15 Lato,system-ui,sans-serif;font-style:normal;color:#12301c}
+.tkbig b{margin:2px 0 4px}
+.tkbig .tkh{display:block;font-weight:800;color:#12301c;font-size:15px}
+.tkbig .tkf{display:block;margin-top:3px;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
@@ -579,7 +586,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   var gb=$('gifts');gb.textContent='';
   (function(){var c=el('div','panel rw gift2'),im=el('img','gp');im.src='img/garlicbread.jpg';im.alt='Garlic bread with melted cheese and tomato, with marinara';im.width=640;im.height=360;c.appendChild(im);
    var tx=el('div','gt');tx.appendChild(el('b',null,'A free appetizer, on us'));tx.appendChild(el('small',null,'Pick any one appetizer from the list, on us, for signing up.'));c.appendChild(tx);
-   if(S.gift){var g0=GIFTS.filter(function(g){return g.id===S.gift.id})[0],tk=el('div','tk');tk.appendChild(el('span',null,'Show this at the counter'));tk.appendChild(el('b',null,S.gift.code));tk.appendChild(el('span',null,g0.n+' \u00b7 redeemed at '+clock(S.gift.at)));c.appendChild(tk)}
+   if(S.gift){var g0=GIFTS.filter(function(g){return g.id===S.gift.id})[0],tk=el('div','tk tkbig');tk.appendChild(el('span','tkl','Free appetizer'));tk.appendChild(el('em','tkn',g0.n));tk.appendChild(el('b',null,S.gift.code));tk.appendChild(el('span','tkh','Show this to your server at the counter'));tk.appendChild(el('span','tkf','One per guest \u00b7 redeemed at '+clock(S.gift.at)));c.appendChild(tk)}
    if(!S.gift){var gp='';GIFTS.forEach(function(g){if(g.g!==gp){gp=g.g;var lb=el('div','gl',gp);c.appendChild(lb);var row=el('div','gb');row.dataset.grp=gp;c.appendChild(row)}var bt=el('button','btn',g.n);bt.type='button';bt.addEventListener('click',function(){takeGift(g,bt)});c.lastChild.appendChild(bt)})}
    gb.appendChild(c)})();
   var sd=$('sdays');sd.textContent='';var sp=el('div','panel rules');[['Birthday',S.bd],['Anniversary',S.an]].forEach(function(r){var row=el('div'),lb=el('span',null,r[0]),vb=el('b',null,r[1]?MON[r[1].m-1]+' '+r[1].d:'Not added');row.appendChild(lb);row.appendChild(vb);sp.appendChild(row)});sp.appendChild(el('small','sdn','A treat from Johnny Mac\u2019s around these days.'));sd.appendChild(sp);
@@ -628,6 +635,7 @@ $('osX').addEventListener('click',closeSheet);$('cartBar').addEventListener('cli
  $('reset').addEventListener('click',function(){S=fresh();save();paint();window.scrollTo(0,0)});
  paint();
  [].forEach.call(document.querySelectorAll('.yn'),function(n){n.textContent=String(new Date().getFullYear()-1983)});
+ function setTopH(){var t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--topH',t.offsetHeight+'px')}setTopH();window.addEventListener('resize',setTopH);
  handleReturn();
  fixAll();
 })();
