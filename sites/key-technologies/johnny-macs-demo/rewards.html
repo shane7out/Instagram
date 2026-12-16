@@ -67,7 +67,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
 .mcard{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px;align-items:center}.mcard img{width:96px;height:120px;object-fit:cover;object-position:top;border-radius:10px;border:2px solid var(--edge)}
 .mcard b{display:block;font-size:19px;font-weight:900;line-height:1.2}.mcard small{display:block;color:var(--mute);font-size:14px;margin:2px 0 8px}
 .mcard .btn{margin:0;min-height:46px;font-size:17px;padding:9px 14px}
-.mv{position:fixed;inset:0;z-index:80;background:#140a06;display:flex;flex-direction:column}
+.mv{position:fixed;inset:0;z-index:80;background:#0b3d1f;display:flex;flex-direction:column}
 .mv .bar2{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--deep);border-bottom:3px solid var(--edge);color:var(--cream)}
 .mv .bar2 b{flex:1;font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
 .mv .bar2 button{background:none;border:2px solid var(--edge);color:var(--cream);border-radius:10px;padding:7px 12px;font:900 14px Lato,system-ui,sans-serif;cursor:pointer}
@@ -386,6 +386,9 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 .menubox details,.os details,#menuBox details{margin:0 0 12px!important}
 #menuBox details:last-child{margin-bottom:0!important}
 #locList>*{margin-bottom:12px}#locList>*:last-child{margin-bottom:0}
+.mv .sc{display:flex;flex-direction:column;align-items:center}.mv:not(.z) .sc img{max-width:760px}
+.mv .bar2{padding:9px 14px}
+.tabs2.stuck{box-shadow:0 0 0 9px #0e4426,0 10px 16px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -660,6 +663,7 @@ $('osX').addEventListener('click',closeSheet);$('cartBar').addEventListener('cli
  $('reset').addEventListener('click',function(){S=fresh();save();paint();window.scrollTo(0,0)});
  paint();
  [].forEach.call(document.querySelectorAll('.yn'),function(n){n.textContent=String(new Date().getFullYear()-1983)});
+ (function(){var tb=document.querySelector('.tabs2');if(!tb)return;function chk(){var th=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topH'))||58;tb.classList.toggle('stuck',tb.getBoundingClientRect().top<=th+9)}window.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);chk()})();
  function setTopH(){var t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--topH',t.offsetHeight+'px')}setTopH();window.addEventListener('resize',setTopH);
  handleReturn();
  fixAll();
