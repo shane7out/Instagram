@@ -1,0 +1,39 @@
+{
+ "id": "post-ai-agent-identity-2026-12-16",
+ "type": "post",
+ "auto": true,
+ "topic": "ai",
+ "title": "AI agents are getting their own identities and controls",
+ "summary": "Early-December launches focused on managing and limiting AI agents at work. What was reported, and four steps for a small business.",
+ "blocks": [
+  {
+   "p": "AI agents are tools that take actions for you, such as sorting email or booking things. Recent product news focuses on keeping them under control."
+  },
+  {
+   "h": "What was reported"
+  },
+  {
+   "li": [
+    "Reports from AWS re:Invent (November 30 to December 4) describe identity controls that give each AI agent its own identity, so what it can reach can be limited.",
+    "Trackers also report that Google introduced a Gemini agent that can manage schedules, sort email, draft replies and call businesses.",
+    "Sources disagree about whether a new flagship model was released on December 11, so we left model news out."
+   ]
+  },
+  {
+   "h": "What a small business can do"
+  },
+  {
+   "li": [
+    "List every AI tool or agent your team uses and who set it up.",
+    "Give each one only the access it needs.",
+    "Keep a person in charge of anything that sends messages to customers or moves money.",
+    "Review what an agent actually did, not only what it said."
+   ]
+  },
+  {
+   "note": "AI/SI are tools, and this is a plain summary of reports, not advice. It is a short plain summary of public reports, not a security audit and not advice for your situation, and no system is perfectly secure. These details come from news trackers seen through search summaries, and the pages could not be opened from our system; confirm with each company's own announcement."
+  }
+ ],
+ "sources": "AI Agent Store: AI agent news this week (December 15, 2026) | https://aiagentstore.ai/ai-agent-news/this-week\nArrow AI: AI news today, December 14, 2026 | https://arrow-ai.us/blog/ai-news-december-2026",
+ "approvedAt": 1797459665072
+}

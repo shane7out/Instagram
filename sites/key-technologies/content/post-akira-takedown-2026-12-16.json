@@ -1,0 +1,40 @@
+{
+ "id": "post-akira-takedown-2026-12-16",
+ "type": "post",
+ "auto": true,
+ "topic": "security",
+ "title": "Police disrupt the Akira ransomware network, and why one expert says to stay careful",
+ "summary": "The FBI and partners reportedly disrupted systems used by a large ransomware group. A takedown helps, but it does not remove the need for basic protection.",
+ "blocks": [
+  {
+   "p": "Ransomware locks a business's files until a payment is made. A report from TechTarget says law enforcement has disrupted infrastructure used by Akira, one of the larger ransomware operations."
+  },
+  {
+   "h": "What was reported"
+  },
+  {
+   "li": [
+    "TechTarget reports that the FBI and 12 international law enforcement partners, working with Europol and Eurojust, disrupted infrastructure used by the Akira group.",
+    "The report's headline refers to about $400 million in U.S. payments to the group.",
+    "An analyst quoted in coverage compared a takedown to seizing a company's offices while its leaders remain free, meaning groups can return under new names.",
+    "CISA and partners have also published guidance on Akira, which mainly targets small and medium businesses."
+   ]
+  },
+  {
+   "h": "What a small business can do"
+  },
+  {
+   "li": [
+    "Keep software, firewalls and remote-access tools up to date.",
+    "Use a second sign-in step on remote access and email.",
+    "Keep offline backups and test them.",
+    "Decide with your attorney and insurer, before an incident, who you would call first."
+   ]
+  },
+  {
+   "note": "AI/SI are tools that can help watch for warning signs, but a person decides what to do. It is a short plain summary of public reports, not a security audit and not advice for your situation, and no system is perfectly secure. The TechTarget page could not be opened from our system, so details come from search summaries; please read the original."
+  }
+ ],
+ "sources": "TechTarget: Akira ransomware network disrupted after $400M in U.S. payments | https://www.techtarget.com/news/akira-ransomware-network-disrupted-after-400m-in-us-payments/877314/\nCISA: CISA, FBI and partners unveil critical guidance to protect against Akira ransomware threat | https://www.cisa.gov/news-events/news/cisa-fbi-and-partners-unveil-critical-guidance-protect-against-akira-ransomware-threat",
+ "approvedAt": 1797459545072
+}

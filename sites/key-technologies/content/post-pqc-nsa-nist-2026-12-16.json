@@ -1,0 +1,39 @@
+{
+ "id": "post-pqc-nsa-nist-2026-12-16",
+ "type": "post",
+ "auto": true,
+ "topic": "post-quantum",
+ "title": "Post-quantum encryption: the NSA says move faster, NIST says a tighter schedule is coming",
+ "summary": "Early-December reports describe a push to move to new encryption standards sooner. What was reported, and what a small business can ask its providers.",
+ "blocks": [
+  {
+   "p": "Post-quantum encryption is new encryption designed to hold up against future quantum computers. Early-December reports say U.S. agencies and large companies are pushing to move sooner."
+  },
+  {
+   "h": "What was reported"
+  },
+  {
+   "li": [
+    "Trackers report that the NSA told owners, operators and vendors of national security systems to speed up their move to post-quantum encryption, and that eight large companies backed the call on December 2.",
+    "NIST reportedly said on December 3 that it plans to publish a tighter schedule for phasing out older encryption, while reaffirming its current standards. No new dates were reported yet.",
+    "Reports also say AI-lab findings do not affect NIST's standards, and that an FBI cyber official said recent advances are not an immediate, widespread threat to current encryption."
+   ]
+  },
+  {
+   "h": "What a small business can do"
+  },
+  {
+   "li": [
+    "Ask your website, email, payment and software providers whether they have a post-quantum plan.",
+    "Keep your systems and apps updated, since providers add new encryption through updates.",
+    "Keep a simple list of where you store sensitive data and how long you keep it.",
+    "Do not rush to buy anything because of headlines."
+   ]
+  },
+  {
+   "note": "AI/SI are tools, and this is a plain summary of reports, not advice. It is a short plain summary of public reports, not a security audit and not advice for your situation, and no system is perfectly secure. These facts come from tracking sites seen through search summaries; we could not open NIST or NSA pages, so check nist.gov for the current schedule."
+  }
+ ],
+ "sources": "Quantashield: Post-Quantum Cryptography News, December 2026 | https://quantashield.org/pqc/december-2026-announcements/\nShattered: Post-Quantum Cryptography deadlines, NIST vs NSA vs BSI | https://shattered.io/post-quantum-cryptography-deadlines-nist-vs-nsa-vs-bsi-dec-10/\nNIST (check for the current schedule) | https://www.nist.gov/",
+ "approvedAt": 1797459605072
+}

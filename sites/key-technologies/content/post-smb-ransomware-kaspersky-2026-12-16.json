@@ -1,0 +1,39 @@
+{
+ "id": "post-smb-ransomware-kaspersky-2026-12-16",
+ "type": "post",
+ "auto": true,
+ "topic": "security",
+ "title": "Kaspersky warns that small firms with tight budgets face more ransomware risk in 2027",
+ "summary": "A security company says limited cybersecurity budgets could leave small businesses more exposed next year. What it said, and four basic steps.",
+ "blocks": [
+  {
+   "p": "A new warning from security company Kaspersky says small and medium businesses with limited cybersecurity budgets could be more exposed to ransomware in 2027. It is a vendor warning, based on businesses in the Philippines, not a government advisory."
+  },
+  {
+   "h": "What was reported"
+  },
+  {
+   "li": [
+    "Kaspersky said tight budgets could leave small and medium businesses more open to ransomware attacks in 2027.",
+    "It urged businesses to strengthen their safeguards, keep secure offline backups, invest in threat detection and train employees.",
+    "The report was published by the Daily Tribune (Philippines) on December 16, 2026."
+   ]
+  },
+  {
+   "h": "What a small business can do"
+  },
+  {
+   "li": [
+    "Keep a recent backup copy that is not connected to your main systems, and try restoring from it once.",
+    "Turn on a second sign-in step for email, banking and any remote access.",
+    "Show staff how to spot a suspicious message and who to tell right away.",
+    "Keep a short list of who can reach what, and remove people who left."
+   ]
+  },
+  {
+   "note": "AI/SI tools can help with checks like these, but they are tools, and a person should stay in charge. It is a short plain summary of public reports, not a security audit and not advice for your situation, and no system is perfectly secure. Sources were read through search summaries; the original page could not be opened from our system, so please read it yourself before relying on details."
+  }
+ ],
+ "sources": "Daily Tribune (Philippines): Cash-strapped SMEs face bigger cyber risks in 2027 | https://tribune.net.ph/2026/12/16/cash-strapped-smes-face-bigger-cyber-risks-in-2027\nCISA: Small and Medium Businesses | https://www.cisa.gov/audiences/small-and-medium-businesses",
+ "approvedAt": 1797459485072
+}
