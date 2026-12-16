@@ -1537,3 +1537,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 998. Johnny Mac's appetizer page: the intro line left 'all.' alone on its last line (Shane's screenshot); now two balanced lines at every width (checked 320 to 768).
 
 999. Johnny Mac's appetizers regrouped into 4 groups (Fried favorites, Fries and rings, Bread and hot plates, Fresh and snacks) with small tap tiles, on the preview page (appetizers.html, tap one, bottom bar shows the pick) and on the app's welcome gift card. Real photos only (garlic bread); the printed menu has photos of pizza and wings only and the website gallery has none of the other appetizers, so the other tiles show the logo until real photos arrive.
+
+1000. Johnny Mac's printed menu picture (img/menu.jpg): the buffalo in the bottom right corner (and the phone's scan icon sitting on it) removed; the one at the top stays (Shane: not twice). Original kept in docs/key-integration/backup-johnny-macs-menu/. Shane again asked for a picture of every appetizer: still no real photos exist on their menu or website for the others.
