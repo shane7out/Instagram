@@ -1527,3 +1527,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 993. LVR database: added BuggyBelles Bakery (@buggybellesbakery, Las Vegas, home bakery) as num 60116 from Shane's Instagram screenshot (standing rule 10a). 2,274 live records scanned, no duplicate; record, status pending and attempts verified (script in commit a6b4ee0a). task.sh back to no-op.
 
 994. Spaghetti Western (@spaghettywesternlv1, 10690 Southern Highlands Pkwy) from Shane's screenshot: already in the LVR database as num 60067 (found by the dedup check, 2,275 records scanned); nothing written. task.sh back to no-op.
+
+995. Camacho's Restaurant (@camachosrestaurant, E Charleston Blvd, Las Vegas) from Shane's screenshot: already in the LVR database as num 1300 (dedup check, 2,275 records scanned); nothing written. task.sh back to no-op.
