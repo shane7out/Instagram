@@ -1561,3 +1561,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 1010. Johnny Mac's app: the shorter top picture was cropping the tops of the flagpoles again; picture now anchored to the top (background-position center top) so the flags show whole.
 
 1011. Johnny Mac's app (Shane): the flags must never touch the top of the picture, and more clouds up there. Added ~160 px (full) and 150 px (sign-up banner) of real cloud sky above the storefront pictures (built from clean sky patches of the same photo, mirrored so the joins are continuous; generator docs/key-integration/johnny-macs-add-sky.js). Header picture is anchored to the top, taller (1100/820). Standing rule: any new header or banner crop keeps open sky above the flag tops.
+
+1012. Johnny Mac's app: every block on Menu & Order and My Rewards now has the same width (tabs, Printed menu / Specials by day, points chip, Today box, ribbons, promo, map, tiles); the two buttons were narrower than the boxes around them. Desktop keeps one centered 520 px column for the small blocks.
