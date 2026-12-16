@@ -60,7 +60,7 @@ body{margin:0;color:var(--ink);font:400 18px/1.45 Lato,system-ui,-apple-system,"
 .md form{text-align:left}label{display:block;color:var(--mute);font-size:15px;font-weight:700;margin:0 0 6px}
 input{width:100%;font:700 22px Lato,system-ui,sans-serif;padding:11px 14px;border-radius:10px;border:2px solid var(--edge);background:#fbfdfb;color:var(--ink)}
 input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-.md .btn{margin-top:14px}.msg{min-height:22px;margin:8px 0 0;font-weight:700;color:#9a1b12;text-align:center}
+.md .btn{margin-top:14px}.msg{min-height:22px;margin:8px 0 0;font-weight:700;color:#0b3d1f;text-align:center}.msg:empty{min-height:0;margin:0}
 .note{color:var(--mute);font-size:13px;margin:10px 0 0;text-align:center}
 
 .mbtn{display:block;width:100%;text-align:center;background:none;border:0;color:var(--green);font:900 16px Lato,system-ui,sans-serif;text-decoration:underline;padding:12px 0 2px;cursor:pointer}
@@ -338,7 +338,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 .yb{position:absolute;top:10px;left:12px;display:flex;flex-direction:column;align-items:center;min-width:54px;padding:5px 9px 6px;background:var(--gold);color:#12301c;border:2px solid #fbfdfb;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.4);line-height:1}.yb b{font:900 26px/1 Lato,system-ui,sans-serif}.yb span{margin-top:2px;font:900 10px/1 Lato,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .top b{font-size:19px}.top b span{font-size:14px;font-weight:800;letter-spacing:.2em;margin-top:2px;color:#d9ecd9}
 .top .callb.out{padding:0;width:34px;height:34px;border:1.5px solid var(--edge);border-radius:8px;background:none;cursor:pointer}@media (max-width:359px){.top .callb.out{width:30px;height:30px}}
-.md select{width:100%;min-width:0;font:700 18px Lato,system-ui,sans-serif;padding:9px 10px;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:#1d1d1d}.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}.md label i{font-weight:600;font-style:normal;color:var(--mute)}.fine2{margin:8px 0 0;font-size:13px;color:var(--mute);text-align:center}.sdn{display:block;margin-top:10px;text-align:center;color:#4f6a5a}@media (max-height:720px){.fine2{display:none}}
+.md select{width:100%;min-width:0;font:700 18px Lato,system-ui,sans-serif;padding:9px 10px;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:#1d1d1d}.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:1.5fr .85fr 1.05fr;gap:8px}.row3 select{font-size:16px;padding-left:8px;padding-right:4px}.gift small{display:block;margin-top:4px;font-size:13px;font-weight:600;opacity:.95}.md label i{font-weight:600;font-style:normal;color:var(--mute)}.fine2{margin:8px 0 0;font-size:13px;color:var(--mute);text-align:center}.sdn{display:block;margin-top:10px;text-align:center;color:#4f6a5a}@media (max-height:720px){.fine2{display:none}}
 .md .ban{aspect-ratio:auto;height:clamp(0px,calc(100dvh - 700px),120px);background-position:center top}@media (max-height:640px){.md .gift{display:none}.md .btn{margin-top:8px}.md input,.md select{padding:6px 10px;font-size:16px}.md label{margin-top:6px!important}.md .mbtn{padding-top:4px}.md h1{font-size:19px;margin-bottom:6px}}
 .gift2 .gl{margin:10px 12px 0;text-align:center;color:var(--green);font:900 13px Lato,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .proud{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px 12px;text-align:left}.proud img{flex:0 0 64px;width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid var(--edge)}.proud b{font-size:17px;line-height:1.25;font-weight:900;color:var(--green)}
@@ -399,13 +399,13 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   <div class="ban" role="img" aria-label="Johnny Mac's Sports Bar and Grill, since 1983"></div>
   <div class="in">
    <h1 id="ovh">Join Johnny Mac's Rewards</h1>
-   <p class="gift" id="ovgift">Join today and get a free appetizer of your choice, plus 20 points.</p>
+   <p class="gift" id="ovgift">Join today and get a free appetizer of your choice, plus 20 points.<small>Plus a treat on your birthday and anniversary, and first word on new specials.</small></p>
    <form id="fLogin" autocomplete="off">
     <div class="jonly"><label for="nm">First name</label><input id="nm" value="Maria" maxlength="30" autocomplete="given-name"></div>
     <label for="em" style="margin-top:12px">Email</label><input id="em" type="email" inputmode="email" value="maria@example.com" autocomplete="email">
-    <div class="jonly"><label style="margin-top:12px">Birthday <i>(optional)</i></label><div class="row2"><select id="bm" aria-label="Birthday month"></select><select id="bdd" aria-label="Birthday day"></select></div>
-    <label style="margin-top:12px">Anniversary <i>(optional)</i></label><div class="row2"><select id="am" aria-label="Anniversary month"></select><select id="ad" aria-label="Anniversary day"></select></div>
-    <p class="fine2">So we can send you a treat on your special days.</p></div>
+    <div class="jonly"><label style="margin-top:12px">Birthday <i>(month, day and year)</i></label><div class="row3"><select id="bm" aria-label="Birthday month"></select><select id="bdd" aria-label="Birthday day"></select><select id="by" aria-label="Birth year"></select></div>
+    <label style="margin-top:12px">Anniversary <i>(optional)</i></label><div class="row3"><select id="am" aria-label="Anniversary month"></select><select id="ad" aria-label="Anniversary day"></select></div>
+    <p class="fine2">So we can send you a treat on your special days. Your birth year stays private. You must be 13 or older.</p></div>
     <button class="btn" type="submit" id="goBtn">Join and email me my link</button><div class="msg" id="lmsg" role="status"></div>
    </form>
    <div id="sentBox" class="hide"><div class="sent"><b>Check your email</b><span id="sentTo"></span><br><span>Tap the link in the message, on this phone. No password needed.</span></div><button class="btn" id="openLink" type="button">Demo: open the link</button></div>
@@ -634,8 +634,9 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
  function setPend(p){try{if(p)localStorage.setItem(PKEY,JSON.stringify(p));else localStorage.removeItem(PKEY)}catch(e){}}
  var MON=['January','February','March','April','May','June','July','August','September','October','November','December'],DIM=[31,29,31,30,31,30,31,31,30,31,30,31],mode='join';
  function opt(v,t){var o=document.createElement('option');o.value=String(v);o.textContent=t;return o}
- ['bm','am'].forEach(function(id,k){var sl=$(id);sl.appendChild(opt('','Month'));MON.forEach(function(m,i){sl.appendChild(opt(i+1,m))});sl.value=k?'9':'6'});
+ ['bm','am'].forEach(function(id,k){var sl=$(id);sl.appendChild(opt('','Month'));MON.forEach(function(m,i){sl.appendChild(opt(i+1,m.length>5?m.slice(0,3):m))});sl.value=k?'9':'6'});
  ['bdd','ad'].forEach(function(id,k){var sl=$(id);sl.appendChild(opt('','Day'));for(var i=1;i<=31;i++)sl.appendChild(opt(i,i));sl.value=k?'3':'12'});
+ var BY=$('by'),NY=new Date().getFullYear();BY.appendChild(opt('','Year'));for(var yy=NY-13;yy>=NY-100;yy--)BY.appendChild(opt(yy,yy));BY.value=String(NY-36);
  function readDate(mi,di){var m=$(mi).value,d=$(di).value;if(!m&&!d)return{ok:true,v:null};if(!m||!d||+d>DIM[+m-1])return{ok:false};return{ok:true,v:{m:+m,d:+d}}}
  function setMode(m){mode=m;[].forEach.call(document.querySelectorAll('.jonly'),function(e){e.classList.toggle('hide',m!=='join')});$('ovh').textContent=m==='join'?'Join Johnny Mac’s Rewards':'Sign in to see your rewards';$('ovgift').classList.toggle('hide',m!=='join');$('goBtn').textContent=m==='join'?'Join and email me my link':'Email me my sign-in link';$('swMode').textContent=m==='join'?'Already a member? Sign in':'New here? Join and get 20 points';$('lmsg').textContent='';$('sentBox').classList.add('hide');$('fLogin').classList.remove('hide')}
  $('promo').addEventListener('click',function(e){e.preventDefault();showTab('rw');setTimeout(function(){var t=$('rwSec');if(t)window.scrollTo(0,Math.max(0,t.getBoundingClientRect().top+window.scrollY-120))},60)});
@@ -645,7 +646,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
  $('fLogin').addEventListener('submit',function(e){e.preventDefault();var em=$('em').value.trim(),j=mode==='join',n=j?$('nm').value.trim().slice(0,30):(S.name||'Friend'),x=null;
   if(j&&!n){$('lmsg').textContent='Please type your first name.';return}
   if(!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(em)){$('lmsg').textContent='Please type a real email address.';return}
-  if(j){var bb=readDate('bm','bdd'),aa=readDate('am','ad');if(!bb.ok||!aa.ok){$('lmsg').textContent='Please pick a month and a day that exist, or leave that date empty.';return}x={join:true,bd:bb.v,an:aa.v}}
+  if(j){var bb=readDate('bm','bdd'),aa=readDate('am','ad');if(!bb.ok||!bb.v||!$('by').value){$('lmsg').textContent='Please pick your birthday: month, day and year.';return}if(!aa.ok){$('lmsg').textContent='Please pick an anniversary month and day that exist, or leave it empty.';return}bb.v.y=+$('by').value;x={join:true,bd:bb.v,an:aa.v}}
   if(CODE){finish(em,n,CODE,x);return}
   var at=em.indexOf('@'),mask=em.charAt(0)+'***'+em.slice(at);
   if(!LIVE){pending={n:n,em:em,x:x};$('sentTo').textContent='We sent a link to '+mask+'.';$('fLogin').classList.add('hide');$('swMode').classList.add('hide');$('sentBox').classList.remove('hide');return}
