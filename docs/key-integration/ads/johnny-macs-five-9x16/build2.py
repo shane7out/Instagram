@@ -38,7 +38,7 @@ b4=f'''<rect width="{W}" height="{H}" fill="#f3e8cb"/>
 <image href="{G026}" x="0" y="0" width="1080" height="720" preserveAspectRatio="xMidYMid slice" style="filter:saturate(1.25) contrast(1.08)"/>
 <rect y="0" width="{W}" height="300" fill="url(#top4)"/>
 <rect y="716" width="{W}" height="12" fill="#e7c14a"/>
-{bills(110,262)}{logo(540,336,92)}
+{bills(110,272)}{logo(540,336,92)}
 <g {LATO} text-anchor="middle"><text x="540" y="842" font-size="27" fill="#b3261e" letter-spacing="4">ESTABLISHED 1983  ·  BUFFALO WINGS SINCE 1983</text></g>
 {head3(940,1022,1160,66,132,'#0f5d34','#c8321a',LATO,2)}
 <g {LATO} text-anchor="middle"><rect x="90" y="1226" width="900" height="68" rx="12" fill="#0f5d34"/><text x="540" y="1272" font-size="32" fill="#f3e8cb" letter-spacing="1.5">OVER 43 YEARS OF GREAT FOOD &amp; WINGS</text></g>

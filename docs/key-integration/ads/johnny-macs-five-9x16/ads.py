@@ -15,9 +15,11 @@ def svg(body,defs=''):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>{defs}<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".55"/></filter><filter id="tsh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".6"/></filter><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset=".5" stop-color="#f6c52a"/><stop offset="1" stop-color="#c98f0a"/></linearGradient></defs>{body}</svg>'
 def logo(cx,cy,r):
     return f'<g filter="url(#sh)"><image href="{LOGO}" x="{cx-r}" y="{cy-r*0.968}" width="{2*r}" height="{2*r*0.968}"/></g>'
-def bills(x,y,w=196,h=92,dark=True):
-    c='#f3e8cb' if dark else '#12301c'
-    return f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="none" stroke="{c}" stroke-width="3" stroke-dasharray="9 7" opacity=".9"/><text x="{x+w/2}" y="{y+h/2-4}" text-anchor="middle" {LATO} font-size="18" fill="{c}" letter-spacing="1">BUFFALO BILLS</text><text x="{x+w/2}" y="{y+h/2+20}" text-anchor="middle" {LATO} font-size="13" fill="{c}" letter-spacing=".5" opacity=".9">LOGO PLACEHOLDER</text></g>'
+BILLS=b64(SRC+'bills-cutout.png','image/png'); BILLS_RATIO=163/111
+def bills(x,y,w=190,h=None,dark=True):
+    # real Bills logo from Johnny Mac's own printed menu artwork; height is ALWAYS width / native ratio (never stretched)
+    hh=round(w/BILLS_RATIO,1)
+    return f'<g filter="url(#sh)"><image href="{BILLS}" x="{x}" y="{y}" width="{w}" height="{hh}" preserveAspectRatio="xMidYMid meet"/></g>'
 def locs_block(y,fill='#f3e8cb',acc='#ffd54a',bg=None,mode='rows'):
     s=''
     if mode=='rows':
