@@ -20,6 +20,7 @@ body{margin:0;background:#0e4426;color:var(--ink);font:400 17px/1.4 Lato,system-
 .ph{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 .soon{aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#0b3d1f;color:#bcd9c3;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
 .soon img{width:64px;height:60px;object-fit:contain;opacity:.8}
+.pw{position:relative}.ill{position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:8px;background:rgba(11,61,31,.85);color:#d9ecd9;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .nm{padding:12px 14px 14px;text-align:center}.nm b{display:block;font-size:21px;line-height:1.15;font-weight:900;color:var(--ink)}
 .nm small{display:block;margin-top:4px;color:var(--mute);font-size:14px}
 .n{display:inline-block;margin-bottom:6px;color:var(--green);font-weight:900;font-size:13px;letter-spacing:.12em}
@@ -34,13 +35,13 @@ body{margin:0;background:#0e4426;color:var(--ink);font:400 17px/1.4 Lato,system-
 <script>
 (function(){
  var A=[
-  ['Appetizer Meatballs',''],['Mozzarella Sticks',''],['Zucchini Sticks',''],['Mushroom Caps',''],['Fried Pickle Spears',''],
-  ['Homemade Garlic Bread','img/garlicbread.jpg'],['Garlic Bread (4)','img/garlicbread.jpg'],['Cowboy Bites',''],['Southwest Eggrolls',''],['Pretzel',''],
-  ['Onion Rings',''],['French Fries',''],['Cajun Fries',''],['Garlic Parm Fries',''],['Cheese Fries',''],['Veggie Tray',''],['Bag of Chips','']];
+  ['Appetizer Meatballs','img/app-appetizer-meatballs.jpg',1],['Mozzarella Sticks','img/app-mozzarella-sticks.jpg',1],['Zucchini Sticks','img/app-zucchini-sticks.jpg',1],['Mushroom Caps','img/app-mushroom-caps.jpg',1],['Fried Pickle Spears','img/app-fried-pickle-spears.jpg',1],
+  ['Homemade Garlic Bread','img/garlicbread.jpg',0],['Garlic Bread (4)','img/garlicbread.jpg',0],['Cowboy Bites','img/app-cowboy-bites.jpg',1],['Southwest Eggrolls','img/app-southwest-eggrolls.jpg',1],['Pretzel','img/app-pretzel.jpg',1],
+  ['Onion Rings','img/app-onion-rings.jpg',1],['French Fries','img/app-french-fries.jpg',1],['Cajun Fries','img/app-cajun-fries.jpg',1],['Garlic Parm Fries','img/app-garlic-parm-fries.jpg',1],['Cheese Fries','img/app-cheese-fries.jpg',1],['Veggie Tray','img/app-veggie-tray.jpg',1],['Bag of Chips','img/app-bag-of-chips.jpg',1]];
  var L=document.getElementById('list');
  A.forEach(function(a,i){
   var c=document.createElement('div');c.className='card';
-  if(a[1]){var im=document.createElement('img');im.className='ph';im.src=a[1];im.alt=a[0];im.width=640;im.height=400;im.loading='lazy';c.appendChild(im)}
+  if(a[1]){var wr=document.createElement('div');wr.className='pw';var im=document.createElement('img');im.className='ph';im.src=a[1];im.alt=(a[2]?'Illustration of ':'')+a[0];im.width=640;im.height=400;im.loading='lazy';wr.appendChild(im);if(a[2]){var tg=document.createElement('span');tg.className='ill';tg.textContent='Illustration';wr.appendChild(tg)}c.appendChild(wr)}
   else{var s=document.createElement('div');s.className='soon';var lg=document.createElement('img');lg.src='img/logo.png';lg.alt='';lg.width=64;lg.height=60;s.appendChild(lg);s.appendChild(document.createTextNode('Photo coming'));c.appendChild(s)}
   var t=document.createElement('div');t.className='nm';var n=document.createElement('span');n.className='n';n.textContent=(i+1)+' of '+A.length;t.appendChild(n);
   var b=document.createElement('b');b.textContent=a[0];t.appendChild(b);c.appendChild(t);L.appendChild(c)});
