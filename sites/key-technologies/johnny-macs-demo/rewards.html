@@ -340,6 +340,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 .top .callb.out{padding:0;width:34px;height:34px;border:1.5px solid var(--edge);border-radius:8px;background:none;cursor:pointer}@media (max-width:359px){.top .callb.out{width:30px;height:30px}}
 .md select{width:100%;min-width:0;font:700 18px Lato,system-ui,sans-serif;padding:9px 10px;border:2px solid var(--edge);border-radius:10px;background:#fffdf5;color:#1d1d1d}.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}.md label i{font-weight:600;font-style:normal;color:var(--mute)}.fine2{margin:8px 0 0;font-size:13px;color:var(--mute);text-align:center}.sdn{display:block;margin-top:10px;text-align:center;color:#6b5a2e}@media (max-height:720px){.fine2{display:none}}
 .md .ban{aspect-ratio:auto;height:clamp(0px,calc(100dvh - 700px),179px);background-position:center 40%}@media (max-height:640px){.md .gift{display:none}.md .btn{margin-top:8px}.md input,.md select{padding:6px 10px;font-size:16px}.md label{margin-top:6px!important}.md .mbtn{padding-top:4px}.md h1{font-size:19px;margin-bottom:6px}}
+.gift2 .gl{margin:10px 12px 0;text-align:center;color:var(--green);font:900 13px Lato,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -415,9 +416,9 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 <div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><div><a href="tel:+17025642121" style="color:inherit;text-decoration:none"><b>702-564-2121</b></a><span>Three locations: two in Henderson, Nevada &bull; one in Cedar City, Utah</span></div></div>
 <script>
 (function(){
- var DEMO_FRESH=true,KEY='jm_rewards_demo_v7',$=function(i){return document.getElementById(i)};
+ var DEMO_FRESH=true,KEY='jm_rewards_demo_v8',$=function(i){return document.getElementById(i)};
  /* Free appetizer: guests pick ONE from this list (Toast appetizers). Shane/Johnny Mac's choose which ones to keep. */
- var GIFTS=[{id:'g0',n:'Appetizer Meatballs'},{id:'g1',n:'Mozzarella Sticks'},{id:'g2',n:'Zucchini Sticks'},{id:'g3',n:'Mushroom Caps'},{id:'g4',n:'Fried Pickle Spears'},{id:'g5',n:'Homemade Garlic Bread'},{id:'g6',n:'Garlic Bread (4)'},{id:'g7',n:'Cowboy Bites'},{id:'g8',n:'Southwest Eggrolls'},{id:'g9',n:'Pretzel'},{id:'g10',n:'Onion Rings'},{id:'g11',n:'French Fries'},{id:'g12',n:'Cajun Fries'},{id:'g13',n:'Garlic Parm Fries'},{id:'g14',n:'Cheese Fries'},{id:'g15',n:'Veggie Tray'},{id:'g16',n:'Bag of Chips'}];
+ var GIFTS=[{id:'g0',g:'Fried favorites',n:'Mozzarella Sticks'},{id:'g1',g:'Fried favorites',n:'Zucchini Sticks'},{id:'g2',g:'Fried favorites',n:'Mushroom Caps'},{id:'g3',g:'Fried favorites',n:'Fried Pickle Spears'},{id:'g4',g:'Fried favorites',n:'Cowboy Bites'},{id:'g5',g:'Fried favorites',n:'Southwest Eggrolls'},{id:'g6',g:'Fries and rings',n:'French Fries'},{id:'g7',g:'Fries and rings',n:'Cajun Fries'},{id:'g8',g:'Fries and rings',n:'Garlic Parm Fries'},{id:'g9',g:'Fries and rings',n:'Cheese Fries'},{id:'g10',g:'Fries and rings',n:'Onion Rings'},{id:'g11',g:'Bread and hot plates',n:'Homemade Garlic Bread'},{id:'g12',g:'Bread and hot plates',n:'Garlic Bread (4)'},{id:'g13',g:'Bread and hot plates',n:'Appetizer Meatballs'},{id:'g14',g:'Bread and hot plates',n:'Pretzel'},{id:'g15',g:'Fresh and snacks',n:'Veggie Tray'},{id:'g16',g:'Fresh and snacks',n:'Bag of Chips'}];
  var REW=[{id:'gb',n:'Garlic Bread',d:'4 pieces, fresh from the oven',c:10,img:'img/garlicbread.jpg'},
   {id:'cn',n:'Cannolis',d:'Made fresh',c:15,img:'img/cannoli.jpg'},
   {id:'bg',n:'Classic Burger',d:'Juicy, grilled to order',c:25,img:'img/real-burger.jpg'},
@@ -563,7 +564,7 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
   (function(){var c=el('div','panel rw gift2'),im=el('img','gp');im.src='img/garlicbread.jpg';im.alt='Garlic bread with melted cheese and tomato, with marinara';im.width=640;im.height=360;c.appendChild(im);
    var tx=el('div','gt');tx.appendChild(el('b',null,'A free appetizer, on us'));tx.appendChild(el('small',null,'Pick any one appetizer from the list, on us, for signing up.'));c.appendChild(tx);
    if(S.gift){var g0=GIFTS.filter(function(g){return g.id===S.gift.id})[0],tk=el('div','tk');tk.appendChild(el('span',null,'Show this at the counter'));tk.appendChild(el('b',null,S.gift.code));tk.appendChild(el('span',null,g0.n+' \u00b7 redeemed at '+clock(S.gift.at)));c.appendChild(tk)}
-   if(!S.gift){var row=el('div','gb');GIFTS.forEach(function(g){var bt=el('button','btn',g.n);bt.type='button';bt.addEventListener('click',function(){takeGift(g,bt)});row.appendChild(bt)});c.appendChild(row)}
+   if(!S.gift){var gp='';GIFTS.forEach(function(g){if(g.g!==gp){gp=g.g;var lb=el('div','gl',gp);c.appendChild(lb);var row=el('div','gb');row.dataset.grp=gp;c.appendChild(row)}var bt=el('button','btn',g.n);bt.type='button';bt.addEventListener('click',function(){takeGift(g,bt)});c.lastChild.appendChild(bt)})}
    gb.appendChild(c)})();
   var sd=$('sdays');sd.textContent='';var sp=el('div','panel rules');[['Birthday',S.bd],['Anniversary',S.an]].forEach(function(r){var row=el('div'),lb=el('span',null,r[0]),vb=el('b',null,r[1]?MON[r[1].m-1]+' '+r[1].d:'Not added');row.appendChild(lb);row.appendChild(vb);sp.appendChild(row)});sp.appendChild(el('small','sdn','A treat from Johnny Mac\u2019s around these days.'));sd.appendChild(sp);
   var nxt=null;REW.forEach(function(r){if(!nxt&&!S.done[r.id]&&S.pts<r.c)nxt=r});var tgt=nxt||REW[REW.length-1];

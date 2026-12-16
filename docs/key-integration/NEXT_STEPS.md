@@ -1535,3 +1535,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 997. Shane: REAL PHOTOS ONLY, never cartoon or drawn pictures (applies to Johnny Mac's and everything). The 15 drawn appetizer illustrations (entry 996) were removed; the appetizer page is back to Photo coming tiles except garlic bread. Their website gallery (74 photos, johnnymacswings.com) has no photos of the other appetizers. Need real photos from the restaurant or Instagram screenshots.
 
 998. Johnny Mac's appetizer page: the intro line left 'all.' alone on its last line (Shane's screenshot); now two balanced lines at every width (checked 320 to 768).
+
+999. Johnny Mac's appetizers regrouped into 4 groups (Fried favorites, Fries and rings, Bread and hot plates, Fresh and snacks) with small tap tiles, on the preview page (appetizers.html, tap one, bottom bar shows the pick) and on the app's welcome gift card. Real photos only (garlic bread); the printed menu has photos of pizza and wings only and the website gallery has none of the other appetizers, so the other tiles show the logo until real photos arrive.
