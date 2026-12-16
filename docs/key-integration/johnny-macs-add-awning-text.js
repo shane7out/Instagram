@@ -5,7 +5,7 @@ const data='data:image/jpeg;base64,'+fs.readFileSync('store-full.pre-awning.jpg'
 const out=await p.evaluate(async(data)=>{
  const img=new Image();img.src=data;await img.decode();const c=document.getElementById('c');c.width=img.width;c.height=img.height;const g=c.getContext('2d');g.drawImage(img,0,0);
  const TXT='FAMOUS WINGS';
- const cx=862,cy=809,capH=29;
+ const cx=862,cy=713,capH=29;
  let fs=capH/0.66;g.font='700 '+fs+'px "Liberation Serif"';
  g.textAlign='center';g.textBaseline='alphabetic';
  let w=g.measureText(TXT).width;const maxW=285;if(w>maxW){fs*=maxW/w;g.font='700 '+fs+'px "Liberation Serif"';w=g.measureText(TXT).width}
