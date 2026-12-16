@@ -1531,3 +1531,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 995. Camacho's Restaurant (@camachosrestaurant, E Charleston Blvd, Las Vegas) from Shane's screenshot: already in the LVR database as num 1300 (dedup check, 2,275 records scanned); nothing written. task.sh back to no-op.
 
 996. Johnny Mac's appetizer list page: 15 made-up illustrations (SVG rendered to JPG, img/app-*.jpg) replace the Photo coming tiles, each tagged Illustration; garlic bread keeps the real photo. Cowboy Bites is a generic picture (dish unknown). Instagram could not be reached from the cloud session. Garlic bread IS on the Toast menu (Garlic Bread (4) 3.95, Homemade Garlic Bread 8.95).
+
+997. Shane: REAL PHOTOS ONLY, never cartoon or drawn pictures (applies to Johnny Mac's and everything). The 15 drawn appetizer illustrations (entry 996) were removed; the appetizer page is back to Photo coming tiles except garlic bread. Their website gallery (74 photos, johnnymacswings.com) has no photos of the other appetizers. Need real photos from the restaurant or Instagram screenshots.

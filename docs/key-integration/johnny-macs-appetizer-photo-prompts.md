@@ -1,4 +1,4 @@
-NOTE 2026-12-16 (Shane): the appetizer list page now shows made-up ILLUSTRATIONS (clean drawn pictures, tagged 'Illustration') for 15 of the 17 appetizers until real photos arrive. Garlic bread (2 items) uses the restaurant's real photo. Cowboy Bites is a generic golden-bites picture because we do not know the dish: ask Johnny Mac's. Replace any illustration by dropping a real photo over img/app-<name>.jpg and setting its flag to 0 in appetizers.html.
+NOTE 2026-12-16 (Shane): REAL PHOTOS ONLY, never cartoon or drawn pictures. The drawn illustrations made today were removed. The appetizer list page shows 'Photo coming' tiles until real photos of the real plates arrive (restaurant's own photos or Instagram screenshots). Garlic bread (2 items) uses the restaurant's real photo. The AI prompts below are only for photo-style pictures Shane himself approves.
 
 # Johnny Mac's appetizer pictures: prompts for an AI image tool (2026-12-15)
 
