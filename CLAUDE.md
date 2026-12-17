@@ -277,3 +277,9 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 - 2026-12-08 (Shane): EVERY video starts by itself as soon as it scrolls into view (about half on screen), with sound where the browser allows it (iPhone: muted until the first tap). No data-wait-tap and no "tap to play" gate. Every video bar has a clock (current / length) and a round knob that sits at the very end when the video is finished, and people can drag it to jump anywhere. This replaces the "click to play" opening for new videos (the blue play button still shows if the browser refuses to start it).
 - 2026-12-08 (Shane): never ONE or TWO words alone on a line, anywhere: pages, video scenes, captions, cards, posters. At least three words on every line. (Pages: kp-sound.js joins the last three words. Videos: balance the scene text and join the last three words with non-breaking spaces.)
+
+
+## Standing rule: compliance watch for Johnny Mac's and every guest-facing page (decided 2026-12-17)
+- Shane: "Make it completely compliant so nobody can sue him... always be watching for new things that could potentially get him in trouble."
+  Keep docs/key-integration/johnny-macs-compliance-register.md current. Every time a guest-facing page changes: does it collect new data or make a claim or an offer? Is it covered in terms.html / privacy.html / accessibility.html (in johnny-macs-demo)? Update the effective date when those pages change. Tell Shane in the reply, in one line, about any new risk found.
+  Never write that the site is "fully compliant" or that nobody can sue: say it is drafted by AI/SI and an attorney must review before launch. Comparative claims (like "more wings than anyone west of the Mississippi") need proof; flag them. Texting needs recorded consent; email needs unsubscribe and a postal address; no alcohol or gaming inducements; members are 18+.
