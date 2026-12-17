@@ -39,6 +39,8 @@ HONEST LIMIT: no website can make a business "impossible to sue". This register 
 17. VIDEOS / THE SHOW (added 2026-12-17): written permission from everyone who appears (owner videos: Shane handles); no music or clips we lack rights to (FTC/copyright); no minors filmed without a parent's written OK; no alcohol served to or shown to minors; claims in videos (wings, 'best', prices, specials) need the same proof as the app. Guests cannot upload or comment (avoids moderating guest content). Employee clips are team-only until a manager approves; a takedown route (phone) is in the Terms. Video uploads by employees are stored on one device in the demo; live storage needs a retention rule.
 18. QUICK SIGN-IN PINs (added 2026-12-17): 6-digit PIN is stored as a salted hash on the phone; the live version must verify on the server with rate limits. Face stays optional and on-phone (item 14). Email sign-in stays as the backup for accessibility. Do not call it 'secure' or 'unhackable'.
 
+19. SOCIAL MEDIA HANDLE (added 2026-12-17): optional field. Do not tag, repost, message or follow guests from it without their say-so; no scraping their profiles; keep it only as long as the account exists; delete it on request. Do not use it to build ads or custom audiences without separate consent and an attorney check. Terms say what it is for.
+
 ## WATCH LIST (check each time a page is touched, and monthly)
 - Texting: TCPA and FCC consent rules (they change; one-to-one consent rule was in court in 2025). CTIA messaging guidelines.
 - Email: CAN-SPAM. Inbox-provider sender rules (Gmail/Yahoo bulk sender rules).

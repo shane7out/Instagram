@@ -1674,3 +1674,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 
 
 1067. Sign-up form (Shane sent a screenshot of the empty address boxes, 2026-12-17): the empty fields had no hint, so the street, city, state and ZIP boxes looked blank. Every sign-up box now shows a soft hint (First name, name@example.com, Mobile number, Street address, City, State, ZIP, Year) while staying empty. Month and Day already show hints.
+
+1068. SIGN-UP FORM, required marks (Shane 2026-12-17): a green asterisk now marks every must-fill box: first name, LAST NAME (new), email, mobile phone, home address (street, city, state, ZIP), birthday, and the Terms box. A new optional box asks for an Instagram or other social media handle (no asterisk; letters, numbers, dots, dashes, underscores; the @ is stripped). Saved with the member (ln, sm), shown on the owner Guests list and added to the guest CSV (last_name, social_handle). Privacy Policy updated (last name; optional handle, used only to reach or thank them on that app if asked, no posting or tagging without asking). Register: item 19. 108 checks pass.
