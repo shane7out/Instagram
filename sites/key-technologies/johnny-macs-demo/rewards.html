@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Johnny Mac's Rewards | KeyTechnologies.si</title>
 <meta name="description" content="Johnny Mac's own rewards program: sign in, pick a reward, redeem it once. Sample person and sample numbers.">
-<meta name="theme-color" content="#0b3d1f">
+<meta name="theme-color" content="#0b3d1f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Johnny Mac's"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="/fonts/lato.css">
 <style>
 :root{--brick:#8a3a2b;--green:#0f5d34;--deep:#0b3d1f;--cream:#e2f0e6;--edge:#8fbfa0;--ink:#1d1a12;--mute:#4f6a5a;--gold:#1fb5a6}
@@ -405,7 +405,8 @@ body{background-color:#0e4426;background-image:radial-gradient(120% 70% at 50% 0
 body:not(.hascart){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .gh{margin:18px 0 8px;text-align:center;color:#e2f0e6;font:900 14px Lato,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}#gal .gh:first-child{margin-top:0}.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gp{display:block;padding:0;margin:0;border:2px solid #8fbfa0;border-radius:12px;overflow:hidden;background:#0b3d1f;cursor:pointer;aspect-ratio:4/3;box-shadow:0 4px 12px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}.gp img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}.gg.odd .gp:last-child{grid-column:1/-1;aspect-ratio:16/9}.gp:active{transform:scale(.98)}
 .lb{position:fixed;inset:0;z-index:55;background:rgba(5,18,10,.97);display:flex;flex-direction:column}.lbb{display:flex;align-items:center;gap:8px;padding:10px 12px}.lbb span{flex:1;color:#cfe3d3;font:800 15px Lato,system-ui,sans-serif}.lbb button{padding:9px 14px;border:2px solid #8fbfa0;border-radius:10px;background:transparent;color:#e2f0e6;font:800 15px Lato,system-ui,sans-serif;cursor:pointer}#lbI{flex:1;min-height:0;width:100%;object-fit:contain;display:block}#lbC{margin:0;padding:10px 14px calc(14px + env(safe-area-inset-bottom));text-align:center;color:#e2f0e6;font:700 15px/1.35 Lato,system-ui,sans-serif}
-@media (min-width:900px){#gal{width:520px;margin-left:auto;margin-right:auto}}
+@media (min-width:900px){#gal,.apcard{width:520px;margin-left:auto;margin-right:auto;box-sizing:border-box}}
+.apcard{padding:14px 14px 16px;text-align:center}.apt{margin:0 0 10px;font-weight:800;color:var(--green)}.aps{list-style:none;margin:0;padding:0;display:grid;gap:9px;text-align:left}.aps li{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-wrap:balance;padding:10px 12px;border:2px solid var(--edge);border-radius:10px;background:#f4faf6;font:700 15.5px/1.35 Lato,system-ui,sans-serif;color:var(--ink)}.aps b{color:var(--green);font-weight:900;margin:0;font-size:14px;letter-spacing:.12em;text-transform:uppercase}.aps span{display:block}
 </style>
 </head>
 <body>
@@ -478,6 +479,8 @@ body:not(.hascart){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
  <div id="gal"></div>
  <div class="rib">How it works</div>
  <div class="panel rules"><div><span>Earn</span><b>10% back, only in this app</b></div><div><span>Receipt photo</span><b>Rewards are added</b></div><div><span>Your rewards</span><b>Never expire</b></div><div><span>Spend</span><b>One tap, one time</b></div></div>
+ <div class="rib">Put it on your phone</div>
+ <div class="panel apcard"><p class="apt">Open Johnny Mac's like an app. No username and no password.</p><ol class="aps"><li><b>iPhone</b><span>Tap the Share button, then Add to Home Screen.</span></li><li><b>Android</b><span>Tap the menu (three dots), then Install app or Add to Home screen.</span></li></ol></div>
  <div class="rib">Your activity</div>
  <ul class="panel list" id="act"></ul>
   <button class="reset" id="reset" type="button">Start the demo over</button>
@@ -677,6 +680,7 @@ body:not(.hascart){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
  function botHours(L){var r=L.n+': ';r+=L.ht.map(function(x){return x[0]+' '+x[1]}).join('; ')+'. '+L.hh+'.';return r}
  function botMenu(t){var stop={'the':1,'what':1,'whats':1,'how':1,'much':1,'does':1,'cost':1,'price':1,'prices':1,'you':1,'have':1,'any':1,'with':1,'for':1,'and':1,'are':1,'got':1,'can':1,'get':1,'menu':1,'food':1,'eat':1,'want':1,'something':1,'there':1,'your':1,'about':1,'show':1,'tell':1,'me':1,'is':1,'a':1,'an':1,'do':1};var tk=t.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>2&&!stop[w]});if(!tk.length)return null;var hits=[];MENU.forEach(function(g){g.i.forEach(function(x){var hay=(x[1]+' '+g.c+' '+x[2]).toLowerCase();var ok=tk.every(function(w){var w2=w.replace(/s$/,'');return hay.indexOf(w2)>-1});if(ok&&x[3]!==undefined)hits.push(x)})});if(!hits.length)return null;hits.sort(function(a,b){function sc(x){var n=x[1].toLowerCase();return tk.every(function(w){return n.indexOf(w.replace(/s$/,''))>-1})?0:1}return sc(a)-sc(b)});var out=hits.slice(0,6).map(function(x){return x[1]+(x[3]?' '+usd(x[3]):' (ask for the price)')});return 'Here is what I found: '+out.join(', ')+(hits.length>6?', and more on the Menu & Order tab.':'. You can add it on the Menu & Order tab.')}
  function botAnswer(q){var t=' '+q.toLowerCase().replace(/[^a-z0-9%$ ]/g,' ')+' ';function has(){for(var i=0;i<arguments.length;i++)if(t.indexOf(arguments[i])>-1)return true;return false}
+  if(has(' app ','download','install','home screen','add to home','username','password','log in','login','sign in'))return{t:'You can put Johnny Mac\u2019s on your phone like an app: on iPhone tap Share, then Add to Home Screen; on Android tap the menu, then Install app. There is no username and no password: you sign in with your email.',go:'rw',btn:'See the steps'};
   if(has(' cater','party',' event','large group','big group','banquet','private room'))return{t:'Catering and big groups: please call us and ask. A person will tell you what is possible and what it costs.',call:BOT_PH};
   if(has(' hello ',' hi ',' hey ','good morning','good evening'))return{t:"Hi! I'm Johnny. What can I answer for you?"};
   if(has('thank'))return{t:"You're welcome! Anything else I can answer?"};
