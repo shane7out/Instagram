@@ -40,18 +40,9 @@
   "minSharp": 60
  },
  "hero": {
-  "img": "img/store-full6.jpg",
+  "img": "img/store-full7.jpg",
   "ratio": "1100/1068",
-  "landscape": "img/store-hero.jpg",
-  "plaque": {
-   "html": "EST. 1983",
-   "left": "46.6%",
-   "top": "51.1%",
-   "width": "14%",
-   "height": "7.2%",
-   "dir": "row",
-   "font": "2.1cqw"
-  }
+  "landscape": "img/store-hero.jpg"
  },
  "claim": {
   "alt": "We serve more wings than anyone else west of the Mississippi River",
@@ -162,5 +153,8 @@
  },
  "analytics": true,
  "crm": {},
- "locationMaps": true
+ "locationMaps": true,
+ "grid": {
+  "cols": 4
+ }
 }

@@ -228,6 +228,19 @@ def derive(b):
     d = b['data']
     for k in ['gifts', 'rewards', 'menu', 'locations', 'daypics', 'days', 'popular', 'gallery']:
         c['d_' + k] = d.get(k, [] if k != 'daypics' else {})
+    gr = {'cols': 2, 'gap': 10, 'title': 15, 'price': 16}
+    gr.update(b.get('grid') or {})
+    if gr['cols'] >= 4:
+        gr.setdefault('tight', True)
+        gr['gap'] = (b.get('grid') or {}).get('gap', 5)
+        gr['title'] = (b.get('grid') or {}).get('title', 11.5)
+        gr['price'] = (b.get('grid') or {}).get('price', 12.5)
+    elif gr['cols'] == 3:
+        gr['gap'] = (b.get('grid') or {}).get('gap', 7)
+        gr['title'] = (b.get('grid') or {}).get('title', 13)
+        gr['price'] = (b.get('grid') or {}).get('price', 14)
+    c['grid'] = gr
+    c['grid_compact'] = gr['cols'] >= 3
     c['has_gifts'] = bool(d.get('gifts'))
     no_photo = [g for g in d.get('gifts', []) if not g.get('img') and not g.get('hasPhoto')]
     c['photo_dishes'] = [[g['n'], g.get('photoNote', '')] for g in no_photo]

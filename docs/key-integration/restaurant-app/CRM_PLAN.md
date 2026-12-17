@@ -13,3 +13,8 @@ A private owner-only screen in the restaurant app (and the template for every re
 
 ## Build order when approved
 list and filters, add and edit a business, statuses and notes, message templates (with the restaurant's name and coupons), copy-and-open buttons, "sent" log, CSV import (the LVR export), do-not-contact list, then the live database step.
+
+## What can and cannot go in the list (decided 2026-12-17, after Shane asked for "personal people, schools, colleges, businesses, hundreds")
+- Businesses, schools and colleges within 5 miles: yes, from public map data, once Shane approves the data source. Hundreds are realistic.
+- Private individuals: NO scraping and no cold messages to people found by scraping. It breaks privacy and anti-spam rules and Instagram's rules, and gets the Johnny Mac's account limited or banned. People are reached by opt-in: rewards sign-ups, followers who message first, QR codes at the table, and giveaways with clear entry rules.
+- Sending is manual and slow on purpose (a few dozen a day from the real account). The tool copies the words and opens the profile.
