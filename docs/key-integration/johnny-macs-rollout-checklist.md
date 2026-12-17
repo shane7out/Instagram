@@ -8,7 +8,7 @@ The app is the website (installable on the home screen). No store app for now. N
 3. The wings claim: "We serve more wings than anyone else west of the Mississippi River" (keep the Toast report on file).
 4. Free appetizer for the city people, ends January 31, 2027.
 5. Still open only because Shane has not said it yet: does Johnny Mac's do catering? (Johnny says "call us and ask" until Shane says yes.)
-6. To get: real appetizer photos (15 of 17 missing) and any photo credits.
+6. To get: real appetizer photos (15 of 17 missing; the shot list is johnny-macs-demo/photo-list.html, wiring script docs/key-integration/wire_appetizer_photos.py) and any photo credits.
 
 ## B. Shane's Mac steps (once)
 1. Firebase console: turn on email sign-in, authorize keytechnologies.si (see johnny-macs-email-signin.md). Then switch the link to a 6-digit code.
