@@ -59,7 +59,7 @@ def head(mood='calm',scale=1,tilt=0):
     s+='<ellipse cx="44" cy="62" rx="5" ry="2" fill="#fff" opacity=".12"/>'
     s+=f'<ellipse cx="45" cy="67" rx="2" ry="2.7" fill="#0c0604" transform="rotate(12 45 67)"/><ellipse cx="55" cy="67" rx="2" ry="2.7" fill="#0c0604" transform="rotate(-12 55 67)"/>'
     if mood=='smile':
-        s+=f'<path d="M41 75 Q50 83 59 75" fill="none" stroke="#0c0604" stroke-width="1.7" stroke-linecap="round"/>'
+        s+=f'<path d="M41 76 Q50 86 59 76 Q50 79 41 76 Z" fill="#3a0f10" stroke="#0c0604" stroke-width="1.5" stroke-linejoin="round"/><path d="M46.5 81 Q50 84.5 53.5 81 Q50 79.5 46.5 81 Z" fill="#d9707a"/><path d="M38.5 73 Q40 75 41 76 M61.5 73 Q60 75 59 76" fill="none" stroke="#0c0604" stroke-width="1.4" stroke-linecap="round"/>'
     elif mood=='brow':
         s+=f'<path d="M42 76 Q50 80 60 74" fill="none" stroke="#0c0604" stroke-width="1.7" stroke-linecap="round"/>'
     else:
@@ -100,3 +100,21 @@ if __name__=='__main__':
     wr('c3.svg',head('brow'))
     wr('c4.svg',side_body(),vb='-6 -6 112 112')
     wr('c6.svg',front_body('smile'));
+def hand(x,y,rot):
+    return f'<g transform="translate({x},{y}) rotate({rot})"><path d="{smooth([(-4,2),(-5,-3),(-3,-6),(-1,-4),(0,-8),(2,-5),(4,-7),(5,-3),(5,2),(2,5),(-2,5)])}" fill="#3a2417" stroke="{INK}" stroke-width="1"/></g>'
+def standing(wave=True):
+    s=''
+    # legs
+    s+=leg(34,76,96,10)+leg(52,76,96,10)
+    # hanging arm (viewer left)
+    s+=f'<path d="{smooth([(33,56),(27,62),(24,72),(26,80),(32,80),(33,70),(37,62)])}" fill="url(#body)" stroke="{INK}" stroke-width="1.2"/>'+hand(29,80,180)
+    # torso
+    s+=f'<path d="{smooth([(30,58),(36,52),(50,50),(64,52),(70,58),(72,70),(68,80),(58,84),(50,82),(42,84),(32,80),(28,70)])}" fill="url(#body)" stroke="{INK}" stroke-width="1.4"/>'
+    s+=f'<path d="{smooth([(42,58),(50,56),(58,58),(58,70),(50,76),(42,70)])}" fill="#4a3322" opacity=".55"/>'
+    # waving arm (viewer right), raised
+    s+=f'<path d="{smooth([(66,58),(74,56),(82,48),(85,38),(80,36),(76,44),(70,50)])}" fill="url(#body)" stroke="{INK}" stroke-width="1.2"/>'+hand(82.5,34,12)
+    s+='<path d="M90 28 q4 6 0 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/><path d="M94 25 q6 9 0 18" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>'
+    s+='<g transform="translate(17,-2) scale(.66)">'+head('smile')+'</g>'
+    return s
+if __name__=='__main__':
+    open('s1.svg','w').write(wrap(standing(),vb='-6 -6 112 112'))
