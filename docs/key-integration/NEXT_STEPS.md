@@ -1685,3 +1685,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 
 
 1072. Bottom bar colour (Shane 2026-12-17: "I do not like that light green on the bottom, make it the darker green like the top"). The View cart bar and the Done / action button area at the bottom of every sheet (gift cards, coupons, play, waitlist, reservations, order) were the light teal-green; they are now the same dark green as the top bar (#06240f bar, #0f5d34 buttons, pale edge). The bull helper button is still teal (not changed; ask if that is the one he meant).
+
+1073. WHEEL AND WORDING (Shane 2026-12-17): (a) The wheel now turns slowly by itself (about one turn every 3 seconds) after Spin, and the player presses STOP; it slows down smoothly and settles. HONEST RULE: the result is drawn by chance the moment Stop is pressed, not by timing (stated in How the wheel works); auto-stops after 20 seconds; reduced-motion phones get the result at once; closing while it turns cancels the spin (no spin used). (b) "Cash in" is now "Redeem" everywhere (buttons, owner screen, terms). 140 checks pass.
