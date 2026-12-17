@@ -23,6 +23,7 @@ def tag(x,y,text,fs=22,anchor='middle'):
     return f'<text x="{x:.0f}" y="{y:.0f}" {F} font-size="{fs}" fill="#ffffff" stroke="#0b3d1f" stroke-width="{fs*.28:.1f}" paint-order="stroke" stroke-linejoin="round" text-anchor="{anchor}" letter-spacing="1">{text}</text>'
 '''
 rep("# --- magnifier lens:",NEWFUNCS+"# --- magnifier lens:")
+rep("PL=lambda lo,la:(LCX+79*(lo+115.0),LCY+100*(36.6-la))","PL=lambda lo,la:(LCX+120*(lo+115.0),LCY+152*(36.2-la))")
 # 2) lens contents: bigger Nevada glow + outline, labels, real pins
 rep("""<path d="{plp(HI_NV,True)}" fill="#ffe566" fill-opacity=".55"/>'""","""<path d="{plp(HI_NV,True)}" fill="#ffe566" fill-opacity=".8"/>'""")
 rep("""nx_,ny_=LCX,LCY-70
@@ -32,10 +33,10 @@ lens+=f'<path d="{plp(HI_NV,True)}" fill="none" stroke="#ffffff" stroke-width="6
 lens+=f'<text x="{nx_:.0f}" y="{ny_:.0f}" {F} font-size="38" fill="#06201c" text-anchor="middle" letter-spacing="2">NEVADA</text></g>'""")
 rep("""lens+=f'<circle cx="{tx:.0f}" cy="{ty:.0f}" r="7" fill="#ffffff" stroke="#0b3d1f" stroke-width="3"/>'
 lens+=disc(LCX-52,LCY+98,30,1,True,(tx,ty))+disc(LCX+52,LCY+98,30,2,False,(tx,ty))""",
-"""PR=30
+"""PR=28
 lens+=f'<text x="{LCX}" y="{LCY-50}" {F} font-size="27" fill="#ffffff" stroke="#0b3d1f" stroke-width="7" paint-order="stroke" stroke-linejoin="round" text-anchor="middle" letter-spacing="3">HENDERSON</text>'
-lens+=pinv(LCX-52,LCY+68,PR,1,True,V)+pinv(LCX+52,LCY+68,PR,2,False,V)
-lens+=tag(LCX-52,LCY+92,'BOULDER',17)+tag(LCX-52,LCY+109,'HIGHWAY',17)+tag(LCX+52,LCY+92,'WATER',17)+tag(LCX+52,LCY+109,'STREET',17)""")
+lens+=pinv(LCX-66,LCY+64,PR,1,True,V)+pinv(LCX-2,LCY+64,PR,2,False,V)
+lens+=tag(LCX-34,LCY+93,'★ BOULDER HIGHWAY',17)+tag(LCX-34,LCY+114,'2  WATER STREET',17)""")
 # 3) ring on the big map without the white dot, and the real Cedar City pin
 rep("""<circle cx="{ringx:.0f}" cy="{ringy:.0f}" r="5" fill="#ffffff"/>'""","""<circle cx="{ringx:.0f}" cy="{ringy:.0f}" r="6" fill="#ffe566" stroke="#0b3d1f" stroke-width="3"/>'""")
 rep("pins=cone+lens+disc(306,562,32,3,False,(cx,cy))","pins=cone+lens+pinv(cx,cy,24,3,False,V)+tag(cx+22,cy+12,'CEDAR CITY',20,'start')")
@@ -49,4 +50,14 @@ rep("layer+=''.join(f'<path d=\"{pth(l)}\" fill=\"none\" stroke=\"#0b3d1f\" stro
 rep("('UT',-111.5,41.2,40)","('UT',-110.3,38.8,34)")
 rep("('AZ',-110.8,35.4,34)","('AZ',-111.7,34.3,34)")
 rep("('CA',-119.9,37.0,40)","('CA',-119.9,36.4,40)")
+
+def rep2(a,b):
+    global s
+    assert a in s,a[:60]; s=s.replace(a,b,1)
+rep2("LCX,LCY,LR=270,915,150","LCX,LCY,LR=275,925,170")
+rep2("PL=lambda lo,la:(LCX+120*(lo+115.0),LCY+152*(36.2-la))","PL=lambda lo,la:(LCX+144*(lo+115.0),LCY+182*(36.2-la))")
+rep2("nx_,ny_=LCX,LCY-92","nx_,ny_=LCX,LCY-104")
+rep2("y=\"{LCY-50}\" {F} font-size=\"27\"","y=\"{LCY-58}\" {F} font-size=\"28\"")
+rep2("lens+=pinv(LCX-66,LCY+64,PR,1,True,V)+pinv(LCX-2,LCY+64,PR,2,False,V)","lens+=pinv(LCX-84,LCY+66,PR,1,True,V)+pinv(LCX+0,LCY+66,PR,2,False,V)")
+rep2("lens+=tag(LCX-34,LCY+93,'★ BOULDER HIGHWAY',17)+tag(LCX-34,LCY+114,'2  WATER STREET',17)","lens+=tag(LCX-84,LCY+92,'BOULDER',16)+tag(LCX-84,LCY+110,'HIGHWAY',16)+tag(LCX+0,LCY+92,'WATER',16)+tag(LCX+0,LCY+110,'STREET',16)")
 open('three_v.py','w').write(s)
