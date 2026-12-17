@@ -67,6 +67,12 @@ On by default (`"faceLogin": false` in `brand.json` turns it off). After joining
 
 `brand.json` -> `"team": {}` (or leave it out for no team app) builds `team.html` and an owner **Team** tab. The owner adds an employee (name and role) and gets a one-time 6-digit code; the employee opens **Team sign-in** (small link at the bottom of the guest app), enters the code, reads the employer notice, and chooses a PIN (stored as a salted hash; 5 wrong tries lock it for 5 minutes; 30 minutes idle locks the screen). Face sign-in can be turned on afterwards (same phone check as the guest app; PIN stays as the backup). Inside: Home (next shift, announcement), Chat (channels by role, managers can pin announcements and delete), Schedule (own and team week), Time clock (in, out, break, late flag, weekly hours, no pay worked out), Swaps (cover requests, trades, manager approval), Ideas (named or anonymous, likes, manager replies), Points (on-time, pickup, idea used, kudos, rewards the owner defines, never pay) and Manage (managers: approvals, add shifts, give points, fix time records). Defaults for roles, channels, point values, rewards and the notice live in `TEAM_DEFAULTS` in `build.py`; any key can be overridden inside `"team": {...}`. It works on ONE device (shared browser storage). A real internal network (chat across phones, server-checked sign-in) needs the live database step; notifications need a messaging service (a new outside host, so Shane's OK first). See register item 15.
 
+## Gift cards, the Show and quick sign-in (demo)
+
+- `"giftCards": {"prefix":"JM","amounts":[25,50,100],"min":10,"max":250,"staffBonusPct":0}` adds Gift cards (buy for me or someone else, redeem a code, print or save, owner list). Credit goes into the rewards balance. No payment is taken in the demo; the real thing needs a payment page (outside host, Shane's OK) and server-side checks.
+- `"show": {"title":"The Johnny Mac Show"}` adds the video feed (menu item, button, sign-in pop-up link) and a Videos tab on the Team page where employees upload clips (Team only until a manager shows them to guests). The restaurant's own videos: `python3 tools/make_show_videos.py <slug> file1.mov file2.mp4`, then edit `data/show.json` and rebuild. The owner screen shows a reminder while there are none.
+- Quick sign-in: face (optional, phone's own check) and/or a 6-digit PIN (optional), saved on the phone; email sign-in always works. The Team PIN is 6 digits too.
+
 ## Honest limits
 
 - It is a website app (add to Home Screen), not an App Store app.

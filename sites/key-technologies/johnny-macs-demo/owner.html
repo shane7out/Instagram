@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><style>html,body{background:#0c3a20}.dh{margin:16px 0 6px;font:900 16px/1.2 Lato,sans-serif;color:var(--cream)}.res .rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.res .rh b{font:900 24px/1.1 Lato,sans-serif;color:var(--green)}.res .rh span{font:800 16px Lato,sans-serif;color:var(--ink)}.res .rn{margin:4px 0 0;font:900 19px/1.2 Lato,sans-serif;color:var(--ink)}.res .rp{display:inline-block;margin:2px 0 4px;font:800 16px Lato,sans-serif;color:var(--green)}.res .note2{margin:4px 0;font:italic 700 15px/1.3 Lato,sans-serif;color:var(--ink)}.res.off{opacity:.72}.res.rdy{border-color:var(--green);box-shadow:0 0 0 3px var(--green) inset}.wi{display:grid;gap:8px;margin:0 0 10px}.wi input,.wi select{width:100%}
 </style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Johnny Mac's Owner | KeyTechnologies.si</title>
@@ -36,6 +36,78 @@ input[type=number],select{font:800 18px Lato,sans-serif;padding:8px 10px;border:
 <div class="lb hide" id="lb"><div class="bar"><button class="btn alt" id="lbx" type="button">Close</button></div><img id="lbi" alt="Receipt photo"></div>
 <script>
 (function(){
+/* ---- GIFT CARDS (demo). Cards live in the shared owner store on this device. A live restaurant needs a payment page (a new outside host, Shane's OK first) and server-side checks of every code. No card number is ever typed into our pages. */
+var GCC={"amounts":[25,50,100],"min":10,"max":250,"staffBonusPct":10,"expiryLine":"This card does not expire.","noteLine":"A gift card is credit toward a bill here. It has no cash value, cannot be replaced if lost, and is used for food and drinks. Questions? Please phone us.","prefix":"JM"};
+var GC=(function(){
+ var K='jm_owner_demo_v1',AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789',LK=K+'_gclock';
+ function ld(){try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.receipts)return o}catch(e){}return{members:{},receipts:[],settings:{auto:false}}}
+ function sv(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+ function usd(c){return '$'+(c/100).toFixed(2)}
+ function code(){var a=new Uint8Array(8),s='';crypto.getRandomValues(a);for(var i=0;i<8;i++)s+=AL.charAt(a[i]%AL.length);return GCC.prefix+'-'+s.slice(0,4)+'-'+s.slice(4)}
+ function norm(c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');var p=GCC.prefix;if(c.indexOf(p)===0)c=c.slice(p.length);return c.length===8?p+'-'+c.slice(0,4)+'-'+c.slice(4):''}
+ function all(){var o=ld();return (o.giftcards||[]).slice()}
+ function make(dollars,opt){opt=opt||{};var o=ld();o.giftcards=o.giftcards||[];var paid=Math.round(dollars*100),bonus=opt.bonusPct?Math.round(paid*opt.bonusPct/100):0,c=code();while(o.giftcards.some(function(x){return x.code===c}))c=code();
+  var card={code:c,paid:paid,bonus:bonus,cents:paid+bonus,by:opt.by||'',byName:opt.byName||'',src:opt.src||'guest',forName:opt.forName||'',at:Date.now(),status:opt.used?'used':'active'};if(opt.used){card.usedAt=card.at;card.usedBy=opt.by||''}o.giftcards.push(card);sv(o);return card}
+ function lock(){try{return +localStorage.getItem(LK)||0}catch(e){return 0}}
+ function redeem(raw,who){var now=Date.now();if(lock()>now)return{ok:false,why:'locked'};var c=norm(raw),o=ld(),card=null;(o.giftcards||[]).forEach(function(x){if(x.code===c)card=x});
+  if(!card){try{var n=(+localStorage.getItem(LK+'n')||0)+1;if(n>=5){localStorage.setItem(LK,String(now+5*60000));n=0}localStorage.setItem(LK+'n',String(n))}catch(e){}return{ok:false,why:'bad'}}
+  if(card.status==='used')return{ok:false,why:'used'};if(card.status==='void')return{ok:false,why:'void'};
+  card.status='used';card.usedAt=now;card.usedBy=who||'';sv(o);try{localStorage.setItem(LK+'n','0')}catch(e){}return{ok:true,cents:card.cents,card:card}}
+ function setStatus(c,st){var o=ld();(o.giftcards||[]).forEach(function(x){if(x.code===c&&x.status!=='used')x.status=st});sv(o)}
+ function css(){if(document.getElementById('gcPrintCss'))return;var s=document.createElement('style');s.id='gcPrintCss';s.textContent='#gcPrint{display:none}@media print{body>*:not(#gcPrint){display:none!important}#gcPrint{display:block!important;position:static;padding:24px;background:#fff}#gcPrint .gcard{box-shadow:none}}.gcard{max-width:420px;margin:0 auto;padding:20px 18px;border:4px solid #0b3d1f;border-radius:16px;background:linear-gradient(135deg,#0f5d34,#0b3d1f);color:#e2f0e6;text-align:center;font-family:Lato,system-ui,sans-serif}.gcard small{display:block;font:800 12px/1.2 Lato,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9be3da}.gcard b{display:block;margin:6px 0;font:900 22px/1.2 Lato,system-ui,sans-serif}.gcard .gv{font:900 46px/1.1 Lato,system-ui,sans-serif}.gcard .gk{margin:10px 0 4px;padding:10px 6px;border:2px dashed #8fbfa0;border-radius:10px;font:900 24px/1.2 Lato,system-ui,sans-serif;letter-spacing:.08em;word-break:break-all}.gcard p{margin:6px 0 0;font:700 13px/1.35 Lato,system-ui,sans-serif;color:#cfe3d3}';document.head.appendChild(s)}
+ function cardEl(card){var d=document.createElement('div');d.className='gcard';function a(t,c,x){var e=document.createElement(t);if(c)e.className=c;e.textContent=x;d.appendChild(e);return e}a('small','', "Johnny Mac's"+' gift card');a('div','gv',usd(card.cents));a('div','gk',card.code);a('p','',card.forName?'For '+card.forName:'Credit toward your bill.');a('p','','No cash value. '+GCC.expiryLine+' Lost cards cannot be replaced.');return d}
+ function print(card){css();var w=document.getElementById('gcPrint');if(!w){w=document.createElement('div');w.id='gcPrint';document.body.appendChild(w)}w.textContent='';w.appendChild(cardEl(card));try{window.print()}catch(e){}}
+ css();
+ return{all:all,make:make,redeem:redeem,setStatus:setStatus,norm:norm,usd:usd,cardEl:cardEl,print:print,locked:function(){return lock()>Date.now()}}
+})();
+
+/* ---- THE SHOW (demo). Videos from the restaurant (files in the show folder, listed in data/show.json) plus clips the team uploads. Team uploads are stored on this device only (IndexedDB) until the live setup step; a manager chooses which ones guests may see. */
+var SHC={"maxSeconds":90,"maxMB":80,"intro":"Videos from Johnny Mac's and the crew. Turn your sound on!","emptyGuest":"Videos are coming soon. Please check back.","tab":"Videos","teamIntro":"Share a short clip from work: a special, a good moment, a shout-out to a teammate.","title":"The Johnny Mac Show","button":"Watch the Johnny Mac Show","brandName":"Johnny Mac's"},SHD=[];
+var SHW=(function(){
+ var K='jm_owner_demo_v1',DB='jm_owner_demo_v1_show',cur=null,io=null;
+ function ld(){try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.receipts)return o}catch(e){}return{members:{},receipts:[],settings:{auto:false}}}
+ function sv(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+ function idb(cb){try{var r=indexedDB.open(DB,1);r.onupgradeneeded=function(){r.result.createObjectStore('v')};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
+ function put(id,blob,cb){idb(function(d){if(!d){cb(false);return}var t=d.transaction('v','readwrite');t.objectStore('v').put(blob,id);t.oncomplete=function(){d.close();cb(true)};t.onerror=function(){d.close();cb(false)}})}
+ function get(id,cb){idb(function(d){if(!d){cb(null);return}var q=d.transaction('v').objectStore('v').get(id);q.onsuccess=function(){d.close();cb(q.result||null)};q.onerror=function(){d.close();cb(null)}})}
+ function del(id){idb(function(d){if(!d)return;var t=d.transaction('v','readwrite');t.objectStore('v').delete(id);t.oncomplete=function(){d.close()}})}
+ function uploads(){return (ld().show||[]).slice()}
+ function items(scope){var out=SHD.map(function(x){return{id:x.id,title:x.title,caption:x.caption||'',by:x.by||SHC.brandName,at:x.at||0,src:x.src,poster:x.poster||'',kind:'brand',status:'public'}});
+  uploads().forEach(function(u){if(u.status==='removed')return;if(scope==='guest'&&u.status!=='public')return;out.push({id:u.id,title:u.title,caption:u.caption||'',by:u.by,empId:u.empId,at:u.at,poster:u.poster||'',kind:'team',status:u.status})});
+  out.sort(function(a,b){return (b.at||0)-(a.at||0)});return out}
+ function setStatus(id,st){var o=ld();(o.show||[]).forEach(function(u){if(u.id===id)u.status=st});sv(o);if(st==='removed')del(id)}
+ function css(){if(document.getElementById('shCss'))return;var s=document.createElement('style');s.id='shCss';s.textContent='.shc{margin:0 0 16px;border:2px solid #8fbfa0;border-radius:14px;background:#fbfdfb;overflow:hidden;color:#1d1a12}.shc .vw{position:relative;background:#06240f;aspect-ratio:9/12;max-height:68vh;width:100%}.shc video,.shc .vw img{width:100%;height:100%;object-fit:contain;display:block;background:#06240f}.shc .pl{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;border:0;background:#0f5d34;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}.shc .pl svg{width:30px;height:30px;fill:#fff}.shc .mu{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 12px;border:2px solid #8fbfa0;border-radius:10px;background:rgba(6,36,15,.85);color:#e2f0e6;font:900 14px Lato,system-ui,sans-serif;cursor:pointer}.shc .tx{padding:10px 12px 12px}.shc .tx b{display:block;font:900 19px/1.25 Lato,system-ui,sans-serif;color:#0b3d1f}.shc .tx p{margin:4px 0 0;font:700 16px/1.35 Lato,system-ui,sans-serif}.shc .tx small{display:block;margin-top:6px;font:700 14px/1.3 Lato,system-ui,sans-serif;color:#4f6a5a}.shc .tg{display:inline-block;margin:6px 6px 0 0;padding:3px 8px;border:2px solid #8fbfa0;border-radius:8px;background:#f4faf6;color:#0f5d34;font:800 13px Lato,system-ui,sans-serif}';document.head.appendChild(s)}
+ function dlabel(ms){if(!ms)return '';var d=new Date(ms);return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()}
+ function stopOthers(v){if(cur&&cur!==v){try{cur.pause()}catch(e){}}cur=v}
+ function card(it,extra){css();var c=document.createElement('article');c.className='shc';c.dataset.id=it.id;var vw=document.createElement('div');vw.className='vw';var v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='none';v.muted=true;v.loop=true;v.setAttribute('aria-label',it.title);if(it.poster)v.poster=it.poster;vw.appendChild(v);
+  var pl=document.createElement('button');pl.type='button';pl.className='pl';pl.setAttribute('aria-label','Play '+it.title);pl.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';vw.appendChild(pl);
+  var mu=document.createElement('button');mu.type='button';mu.className='mu hide';mu.style.display='none';mu.textContent='Sound on';vw.appendChild(mu);c.appendChild(vw);
+  var tx=document.createElement('div');tx.className='tx';var b=document.createElement('b');b.textContent=it.title;tx.appendChild(b);if(it.caption){var p=document.createElement('p');p.textContent=it.caption;tx.appendChild(p)}var sm=document.createElement('small');sm.textContent=(it.by?'By '+it.by:'')+(it.at?' \u00b7 '+dlabel(it.at):'');tx.appendChild(sm);if(extra)extra(tx,it);c.appendChild(tx);
+  var ready=false;function load(cb){if(ready){cb();return}if(it.kind==='brand'){v.src=it.src;ready=true;cb()}else get(it.id,function(bl){if(!bl){pl.style.display='none';return}v.src=URL.createObjectURL(bl);ready=true;cb()})}
+  function play(){load(function(){stopOthers(v);var pr=v.play();if(pr&&pr.then)pr.then(function(){pl.style.display='none';mu.style.display=v.muted?'':'none'}).catch(function(){pl.style.display='flex'})})}
+  pl.addEventListener('click',function(){v.muted=false;play()});
+  mu.addEventListener('click',function(){v.muted=false;mu.style.display='none'});
+  v.addEventListener('click',function(){if(v.paused){play()}else{v.pause();pl.style.display='flex'}});
+  c._play=play;c._pause=function(){try{v.pause()}catch(e){}};return c}
+ function feed(box,scope,extra,emptyMsg){css();box.textContent='';var its=items(scope);if(io){try{io.disconnect()}catch(e){}io=null}
+  if(!its.length){var e=document.createElement('p');e.className='shempty';e.textContent=emptyMsg||'Videos are coming soon.';e.style.cssText='font:700 17px/1.4 Lato,system-ui,sans-serif;text-align:center;margin:20px 8px';box.appendChild(e);return}
+  its.forEach(function(it){box.appendChild(card(it,extra))});
+  var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  if(!reduce&&'IntersectionObserver' in window){io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>=.6&&en.target._play)en.target._play()})},{threshold:[.6]});[].forEach.call(box.querySelectorAll('.shc'),function(c){io.observe(c)})}}
+ function stop(){[].forEach.call(document.querySelectorAll('.shc'),function(c){if(c._pause)c._pause()});if(io){try{io.disconnect()}catch(e){}io=null}cur=null}
+ /* upload: checks the file, makes a still picture, stores it on this device */
+ function add(file,meta,cb){var max=(SHC.maxMB||80)*1048576;if(!file||!/^video\//.test(file.type||'')){cb({ok:false,msg:'Please choose a video file.'});return}if(file.size>max){cb({ok:false,msg:'That video is too big. The limit is '+SHC.maxMB+' MB. Try a shorter clip.'});return}
+  var url=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.preload='metadata';v.playsInline=true;var done=false;
+  function fail(m){if(done)return;done=true;URL.revokeObjectURL(url);cb({ok:false,msg:m})}
+  v.onerror=function(){fail('This phone could not read that video. Try another one.')};
+  v.onloadedmetadata=function(){if(v.duration>SHC.maxSeconds+0.5){fail('Please keep clips to '+SHC.maxSeconds+' seconds or less.');return}try{v.currentTime=Math.min(1,(v.duration||1)/2)}catch(e){}};
+  v.onseeked=function(){if(done)return;var poster='';try{var cv=document.createElement('canvas'),w=Math.min(360,v.videoWidth||360),h=Math.round(w*(v.videoHeight||480)/(v.videoWidth||360));cv.width=w;cv.height=h;cv.getContext('2d').drawImage(v,0,0,w,h);poster=cv.toDataURL('image/jpeg',.6)}catch(e){}
+   var id='V'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);done=true;URL.revokeObjectURL(url);
+   put(id,file,function(okp){if(!okp){cb({ok:false,msg:'This browser could not save the video.'});return}var o=ld();o.show=o.show||[];o.show.push({id:id,title:String(meta.title||'').slice(0,60),caption:String(meta.caption||'').slice(0,160),by:meta.by,empId:meta.empId,at:Date.now(),status:'team',poster:poster,dur:Math.round(v.duration||0)});sv(o);cb({ok:true,id:id})})};
+  v.src=url}
+ return{items:items,feed:feed,stop:stop,add:add,setStatus:setStatus,uploads:uploads,card:card}
+})();
+
 var OKEY='jm_owner_demo_v1',$=function(i){return document.getElementById(i)};
 function usd(c){return '$'+(c/100).toFixed(2)}
 function ost(){try{var o=JSON.parse(localStorage.getItem(OKEY)||'null');if(o&&o.receipts)return o}catch(e){}return{members:{},receipts:[],settings:{auto:false}}}
@@ -71,6 +143,7 @@ function drawSettings(){var V=$('v4');V.textContent='';var o=ost(),c=el('div','c
  var d=el('div','card');d.appendChild(el('h3',null,'Rewards'));d.appendChild(el('p','muted','10% back on what the guest pays, to the penny, rounded up. 5% off the first bill. Rewards never expire and have no cash value. These are the settings Johnny Mac\u2019s approved.'));V.appendChild(d);
  var rc=el('div','card');rc.appendChild(el('h3',null,'Tables'));rc.appendChild(el('p','muted','Guests book a table in the app, from '+RES.minParty+' to '+RES.maxParty+' people, in '+RES.slotMinutes+'-minute steps while you are open. The last table is '+RES.lastSeatingMin+' minutes before closing. A guest cannot book in the next '+RES.leadMinutes+' minutes or more than '+RES.daysAhead+' days ahead. Up to '+RES.seatsPerSlot+' seats can be booked for the same time. We hold a table '+RES.holdMinutes+' minutes. Larger groups phone you. No deposit and no fee is charged.'));V.appendChild(rc);
  var wc=el('div','card');wc.appendChild(el('h3',null,'Waitlist'));wc.appendChild(el('p','muted','Walk-in guests can join the waitlist in the app while you are open (not in the last '+WL.closeCutoffMin+' minutes before closing), from 1 to '+WL.maxParty+' people, up to '+WL.maxWaiting+' parties at a time. The wait shown is a guess: '+WL.baseMinutes+' minutes plus '+WL.minutesPerParty+' for each party ahead, and it is never promised. Press Table ready when you have a table: the guest sees it on their screen, and we hold it '+WL.holdMinutes+' minutes. Staff can add walk-ins too. Texting guests when their table is ready needs a texting service and is off in this demo. No charge.'));V.appendChild(wc);
+ drawMedia(V);
  var s=el('div','card');s.appendChild(el('h3',null,'Sample data'));s.appendChild(el('p','muted','Fill this screen with sample guests and sample receipts to see how it looks. Sample only.'));var b1=el('button','btn alt','Add sample guests and receipts');b1.type='button';b1.addEventListener('click',seed);var b2=el('button','btn alt','Clear everything on this device');b2.type='button';b2.style.marginLeft='8px';b2.addEventListener('click',function(){if(window.confirm('Clear all demo data on this device?')){try{localStorage.removeItem(OKEY)}catch(e){}draw()}});var r=el('div','row');r.appendChild(b1);r.appendChild(b2);s.appendChild(r);V.appendChild(s)}
 function fakeReceipt(total,n){var c=document.createElement('canvas');c.width=240;c.height=320;var g=c.getContext('2d');g.fillStyle='#f6f1e4';g.fillRect(0,0,240,320);g.fillStyle='#222';g.font='bold 18px monospace';g.fillText("JOHNNY MAC'S",30,34);g.font='13px monospace';var y=60;["Wings, 2 lb      33.00","Garlic Bread      3.95","Soda              2.75"].forEach(function(l){g.fillText(l,16,y);y+=22});g.font='bold 16px monospace';g.fillText('TOTAL  $'+total.toFixed(2),30,y+20);g.font='11px monospace';g.fillText('Sample receipt #'+n,30,y+50);return c.toDataURL('image/jpeg',0.7)}
 function seed(){var o=ost(),now=Date.now(),S=[['Dana',"dana@example.com",'5550100111',{s:'45 Example Ave',c:"Henderson",st:"NV",z:"89015"},{m:3,d:9,y:1988},false,true,1240],['Chris','chris@example.com','5550100122',{s:'9 Sample Rd',c:"Henderson",st:"NV",z:"89012"},{m:11,d:21,y:1975},true,false,860],['Pat','pat@example.com','5550100133',{s:'200 Demo Blvd',c:"Las Vegas",st:"NV",z:"89101"},{m:7,d:2,y:1999},true,true,0]];
@@ -153,6 +226,19 @@ function drawTeam(){var V=$('v6');if(!V)return;V.textContent='';var o=ost(),t=tm
   var tg=el('button','btn alt',e.status==='inactive'?'Turn back on':'Turn off');tg.type='button';tg.addEventListener('click',function(){var o2=ost(),t2=tmT(o2);t2.emps.forEach(function(x){if(x.id===e.id){if(x.status==='inactive'){x.status='invited';x.invite=tmCode(t2)}else{x.status='inactive';x.invite=null;x.pin=null}}});osv(o2);drawTeam()});row.appendChild(tg);d.appendChild(row);l.appendChild(d)});V.appendChild(l);
  var s=el('div','card');s.appendChild(el('h3',null,'Team rules in this demo'));s.appendChild(el('p','muted','Points: '+TMC.points.onTime+' for an on-time start, '+TMC.points.pickup+' for picking up a shift, '+TMC.points.idea+' when an idea is used, '+TMC.points.kudos+' per kudos. Points are a thank-you, not pay, and have no cash value. You choose what they can be spent on. Late if more than '+TMC.clock.lateGraceMin+' minutes after the start. The time clock records hours; it does not work out pay.'));
  var sb=el('button','btn alt','Add a sample team');sb.type='button';sb.id='tmSample';sb.addEventListener('click',tmSample);if(t.emps.length)sb.disabled=true;s.appendChild(sb);V.appendChild(s)}
+
+/* ---- Owner: gift card list and the Show (videos) */
+function drawMedia(V){
+ if(typeof GC!=='undefined'){var all=GC.all().sort(function(a,b){return b.at-a.at}),out=all.filter(function(c){return c.status==='active'}).reduce(function(a,c){return a+c.cents},0),c=el('div','card');c.appendChild(el('h3',null,'Gift cards'));
+  c.appendChild(el('p','muted',all.length+' made in this demo. Credit not used yet: '+GC.usd(out)+'. That is money guests can still spend, so ask your accountant and attorney how to treat it (gift card, refund and unclaimed property rules). No card is ever charged in the demo.'));
+  all.slice(0,8).forEach(function(x){var d=el('div','mem');d.style.cssText='padding:8px 0;border-top:1px solid rgba(11,61,31,.18)';d.appendChild(el('b',null,GC.usd(x.cents)+' \u00b7 '+(x.src==='staff'?'staff: '+(x.byName||''):'guest')));var k=el('div','k');k.appendChild(el('span',null,x.code));k.appendChild(el('span',null,x.status==='used'?'Used':x.status==='void'?'Cancelled':'Not used'));d.appendChild(k);
+   if(x.status==='active'){var vb=el('button','btn alt','Cancel this card');vb.type='button';vb.style.marginTop='6px';vb.addEventListener('click',function(){GC.setStatus(x.code,'void');draw()});d.appendChild(vb)}c.appendChild(d)});V.appendChild(c)}
+ if(typeof SHW!=='undefined'){var v=el('div','card');v.appendChild(el('h3',null,SHC.title));var brand=SHD.length;
+  v.appendChild(el('p','muted',brand+' video'+(brand===1?'':'s')+' from the restaurant. '+SHW.uploads().filter(function(u){return u.status!=='removed'}).length+' clip(s) from the team (this device).'));
+  if(!brand){var rm=el('div','note','REMINDER: the restaurant\u2019s own videos are not added yet. Send them to Key Technologies so guests can watch the owner and the crew. This is what makes people fall in love with the place.');rm.id='shReminder';rm.style.cssText='margin:8px 0;color:#0b3d1f;border-color:#0f5d34;text-align:left';v.appendChild(rm)}
+  var box=el('div');box.id='shOwnerFeed';v.appendChild(box);V.appendChild(v);
+  SHW.feed(box,'team',function(tx,it){if(it.kind!=='team')return;tx.appendChild(el('span','tg',it.status==='public'?'Guests can see this':'Team only'));var row=el('div','row');row.style.marginTop='6px';var tg=el('button','btn alt',it.status==='public'?'Hide from guests':'Show to guests');tg.type='button';tg.addEventListener('click',function(){SHW.setStatus(it.id,it.status==='public'?'team':'public');draw()});var rb=el('button','btn alt','Remove');rb.type='button';rb.addEventListener('click',function(){SHW.setStatus(it.id,'removed');draw()});row.appendChild(tg);row.appendChild(rb);tx.appendChild(row)},'No team clips yet.')}
+}
 
 function draw(){drawTables();drawTeam();drawReceipts();drawGuests();drawToday();drawSettings()}
 window.addEventListener('storage',function(e){if(e.key===OKEY)draw()});window.addEventListener('focus',draw);draw();

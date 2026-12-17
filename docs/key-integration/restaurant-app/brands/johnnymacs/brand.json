@@ -144,5 +144,13 @@
   "closeCutoffMin": 45,
   "holdMinutes": 10
  },
- "team": {}
+ "team": {},
+ "giftCards": {
+  "prefix": "JM",
+  "staffBonusPct": 10
+ },
+ "show": {
+  "title": "The Johnny Mac Show",
+  "intro": "Videos from Johnny Mac's and the crew. Turn your sound on!"
+ }
 }

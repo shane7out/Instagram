@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><style>html,body{background:#0c3a20}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>{{name}} Team | KeyTechnologies.si</title>
@@ -37,7 +37,9 @@ label{display:block;margin:10px 0 4px;font:800 15px Lato,sans-serif;color:var(--
 <main id="app"></main>
 <script>
 (function(){
-var OKEY='{{storage.owner}}',TM={{json:team}},BRAND={{json:name}},TZ={{json:timezone}},LOCS={{json:loc_names}},FKEY=OKEY+'_teamdev',SKEY=OKEY+'_teamsess',$=function(i){return document.getElementById(i)};
+<!--IF giftCards--><!--INCLUDE gc_lib.js-->
+<!--/IF giftCards--><!--IF show--><!--INCLUDE show_lib.js-->
+<!--/IF show-->var OKEY='{{storage.owner}}',TM={{json:team}},BRAND={{json:name}},TZ={{json:timezone}},LOCS={{json:loc_names}},FKEY=OKEY+'_teamdev',SKEY=OKEY+'_teamsess',$=function(i){return document.getElementById(i)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined&&x!==null)e.textContent=x;return e}
 function p2(n){return (n<10?'0':'')+n}
 function ost(){try{var o=JSON.parse(localStorage.getItem(OKEY)||'null');if(o&&o.receipts)return o}catch(e){}return{members:{},receipts:[],settings:{auto:false}}}
@@ -86,9 +88,9 @@ function gmsg(t){var m=$('gmsg');if(m)m.textContent=t}
 function codeIn(code){var o=ost(),t=T(o),e=null;t.emps.forEach(function(x){if(x.invite&&x.invite===code&&x.status!=='inactive')e=x});if(!e){gmsg('That code is not right, or it was already used. Ask your manager for a new one.');return}setup(e)}
 function setup(e){var A=$('app');A.textContent='';var c=el('div','card');c.appendChild(el('h2',null,'Hi '+e.name.split(' ')[0]+', set up your sign-in'));c.appendChild(el('p','muted','You are signed up as '+roleLabel(e.role)+'.'));
  var n=el('div','item');n.appendChild(el('b',null,'Please read once'));var ul=el('ul');ul.style.margin='6px 0 0';ul.style.paddingLeft='20px';TM.notice.forEach(function(x){var li=el('li',null,x);li.style.margin='0 0 6px';ul.appendChild(li)});n.appendChild(ul);c.appendChild(n);
- c.appendChild(el('label',null,'Choose a PIN (4 to 6 numbers)'));var p1=el('input','pin');p1.type='password';p1.inputMode='numeric';p1.maxLength=6;p1.id='pin1';c.appendChild(p1);c.appendChild(el('label',null,'Type it again'));var p2i=el('input','pin');p2i.type='password';p2i.inputMode='numeric';p2i.maxLength=6;p2i.id='pin2';c.appendChild(p2i);
+ c.appendChild(el('label',null,'Choose a 6-digit PIN'));var p1=el('input','pin');p1.type='password';p1.inputMode='numeric';p1.maxLength=6;p1.id='pin1';c.appendChild(p1);c.appendChild(el('label',null,'Type it again'));var p2i=el('input','pin');p2i.type='password';p2i.inputMode='numeric';p2i.maxLength=6;p2i.id='pin2';c.appendChild(p2i);
  var ck=el('label');ck.style.display='flex';ck.style.gap='10px';ck.style.alignItems='flex-start';var ci=document.createElement('input');ci.type='checkbox';ci.id='ack';ci.style.width='26px';ci.style.height='26px';ci.style.flex='none';ck.appendChild(ci);ck.appendChild(document.createTextNode('I have read this.'));c.appendChild(ck);
- var go=el('button','btn','Start');go.type='button';go.id='setGo';go.style.marginTop='10px';go.addEventListener('click',function(){var a=p1.value,b=p2i.value;if(!/^\d{4,6}$/.test(a)){gmsg('The PIN must be 4 to 6 numbers.');return}if(a!==b){gmsg('The two PINs are not the same.');return}if(!ci.checked){gmsg('Please tick the box when you have read the notice.');return}
+ var go=el('button','btn','Start');go.type='button';go.id='setGo';go.style.marginTop='10px';go.addEventListener('click',function(){var a=p1.value,b=p2i.value;if(!/^\d{6}$/.test(a)){gmsg('The PIN must be 6 numbers.');return}if(a!==b){gmsg('The two PINs are not the same.');return}if(!ci.checked){gmsg('Please tick the box when you have read the notice.');return}
   var salt=Array.prototype.map.call(rnd(8),hex2).join('');shaHex(salt+a).then(function(h){var o=ost(),t=T(o);t.emps.forEach(function(x){if(x.id===e.id){x.salt=salt;x.pin=h;x.invite=null;x.status='active';x.ackAt=Date.now();x.fails=0;x.lockUntil=0}});osv(o);setDev({emp:e.id,at:Date.now()});enter(e.id)})});c.appendChild(go);
  var m=el('p','msg');m.id='gmsg';m.setAttribute('role','alert');c.appendChild(m);A.appendChild(c)}
 function pinIn(e,pin){var o=ost(),t=T(o),x=t.emps.filter(function(y){return y.id===e.id})[0];if(!x){gate();return}if(x.lockUntil&&x.lockUntil>Date.now()){gmsg('Too many tries. Please wait a few minutes, or ask your manager.');return}
@@ -102,14 +104,14 @@ document.addEventListener('click',touch);document.addEventListener('keydown',tou
 $('lockBtn').addEventListener('click',function(){gate()});
 /* ---------- shell */
 var TABS=[['home','Home'],['chat','Chat'],['sched','Schedule'],['clock','Time clock'],['swaps','Swaps'],['ideas','Ideas'],['pts','Points']];
-function render(keep){if(!me)return;me=emp(me.id)||me;if(me.status==='inactive'){gate('Your account is not active. Please ask your manager.');return}var A=$('app'),sc=window.scrollY;A.textContent='';var o=ost(),t=T(o);
- var tb=el('div','tabs');tb.setAttribute('role','tablist');var tabs=TABS.slice();if(isMgr(me))tabs.push(['mgr','Manage']);
+function render(keep){if(!me)return;if(typeof SHW!=='undefined')SHW.stop();me=emp(me.id)||me;if(me.status==='inactive'){gate('Your account is not active. Please ask your manager.');return}var A=$('app'),sc=window.scrollY;A.textContent='';var o=ost(),t=T(o);
+ var tb=el('div','tabs');tb.setAttribute('role','tablist');var tabs=TABS.slice();if(typeof GC!=='undefined')tabs.push(['gifts','Gift cards']);if(typeof SHW!=='undefined')tabs.push(['show',SHC.tab]);if(isMgr(me))tabs.push(['mgr','Manage']);
  var unread=chat(t).filter(function(m){return m.at>(t.seen[me.id+'|'+m.ch]||0)&&m.emp!==me.id}).length,pend=pending(t);
  tabs.forEach(function(x){var b=el('button',null,x[1]);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',tab===x[0]?'true':'false');b.dataset.tab=x[0];if(x[0]==='chat'&&unread){b.appendChild(el('i',null,String(unread)))}if(x[0]==='mgr'&&pend){b.appendChild(el('i',null,String(pend)))}b.addEventListener('click',function(){tab=x[0];render()});tb.appendChild(b)});A.appendChild(tb);
- var V=el('div');V.id='view';A.appendChild(V);({home:vHome,chat:vChat,sched:vSched,clock:vClock,swaps:vSwaps,ideas:vIdeas,pts:vPts,mgr:vMgr})[tab](V,t,o);if(keep)window.scrollTo(0,sc)}
+ var V=el('div');V.id='view';A.appendChild(V);({home:vHome,chat:vChat,sched:vSched,clock:vClock,swaps:vSwaps,ideas:vIdeas,pts:vPts,mgr:vMgr,gifts:vGifts,show:vShow})[tab](V,t,o);if(keep)window.scrollTo(0,sc)}
 function chans(){return TM.channels.filter(function(c){return c.roles==='*'||c.roles.indexOf(me.role)>-1})}
 function chat(t){var ok={};chans().forEach(function(c){ok[c.id]=1});return t.chat.filter(function(m){return ok[m.ch]})}
-function pending(t){return t.swaps.filter(function(s){return s.status==='claimed'||s.status==='accepted'}).length+t.redeems.filter(function(r){return r.status==='asked'}).length+t.ideas.filter(function(i){return i.status==='new'}).length}
+function pending(t){return t.swaps.filter(function(s){return s.status==='claimed'||s.status==='accepted'}).length+t.redeems.filter(function(r){return r.status==='asked'}).length+t.ideas.filter(function(i){return i.status==='new'}).length+(typeof SHW!=='undefined'&&isMgr(me)?SHW.uploads().filter(function(u){return u.status==='team'}).length:0)}
 /* ---------- home */
 function vHome(V,t){var c=el('div','card');c.appendChild(el('h2',null,'Hi '+me.name.split(' ')[0]));c.appendChild(el('p','muted',roleLabel(me.role)));
  var td=ymdTZ(),mine=t.shifts.filter(function(s){return s.emp===me.id&&s.date>=td}).sort(function(a,b){return (a.date+a.start)<(b.date+b.start)?-1:1});
@@ -181,6 +183,29 @@ function vPts(V,t){var bal=balance(t,me.id),c=el('div','card');c.appendChild(el(
  g.addEventListener('click',function(){var o=ost(),tt=T(o);award(tt,sel.value,TM.points.kudos,'Kudos from '+me.name+(nt.value.trim()?': '+nt.value.trim():''),me.id);osv(o);render()});k.appendChild(sel);k.appendChild(nt);k.appendChild(g);V.appendChild(k);
  var r=el('div','card');r.appendChild(el('h2',null,'Spend points'));TM.rewards.forEach(function(x){var i=el('div','item');i.appendChild(el('b',null,x.label+' \u00b7 '+x.cost+' points'));if(x.desc)i.appendChild(el('small',null,x.desc));var b=el('button','btn sm','Ask for this');b.type='button';b.className='btn sm redeem';b.style.marginTop='6px';if(bal<x.cost)b.disabled=true;b.addEventListener('click',function(){var o=ost(),tt=T(o);if(balance(tt,me.id)<x.cost)return;tt.redeems.push({id:uid('R'),emp:me.id,reward:x.id,label:x.label,cost:x.cost,status:'asked',at:Date.now()});award(tt,me.id,-x.cost,'Held for: '+x.label,'');osv(o);render()});i.appendChild(b);r.appendChild(i)});V.appendChild(r);
  var h=el('div','card');h.appendChild(el('h2',null,'History'));var L=t.ledger.filter(function(l){return l.emp===me.id}).sort(function(a,b){return b.at-a.at}).slice(0,15);if(!L.length)h.appendChild(el('p','muted','Nothing yet.'));L.forEach(function(l){var i=el('div','item');i.appendChild(el('b',null,(l.pts>0?'+':'')+l.pts+' \u00b7 '+l.why.replace(/^On time: .*/,'Started a shift on time')));i.appendChild(el('small',null,dlabel(ymdTZ(l.at))));h.appendChild(i)});V.appendChild(h)}
+/* ---------- gift cards */
+function vGifts(V,t){var bonus=GCC.staffBonusPct||0,c=el('div','card');c.appendChild(el('h2',null,'Gift cards'));c.appendChild(el('p','muted','Buy a gift card for yourself, a friend or family. It is credit toward a bill here.'+(bonus?' Staff special: '+bonus+'% extra credit on every card you buy.':'')));
+ var st={amt:GCC.amounts[1]||GCC.amounts[0]};var sel=el('select');sel.id='gcAmt';GCC.amounts.forEach(function(n){var op=el('option',null,'$'+n+(bonus?' (you get $'+(n+Math.round(n*bonus/100))+')':''));op.value=String(n);if(n===st.amt)op.selected=true;sel.appendChild(op)});c.appendChild(sel);
+ var nm=el('input');nm.id='gcFor';nm.placeholder='Who is it for? (optional)';nm.maxLength=40;nm.style.marginTop='8px';c.appendChild(nm);
+ c.appendChild(el('p','muted','Demo: no payment is taken. When payments are set up you pay on a secure payment page, never on this screen.'));
+ var go=el('button','btn','Buy (demo)');go.type='button';go.id='gcGo';go.addEventListener('click',function(){var n=+sel.value,card=GC.make(n,{by:me.id,byName:me.name,src:'staff',bonusPct:bonus,forName:nm.value.trim()});last=card.code;render()});c.appendChild(go);V.appendChild(c);
+ var mine=GC.all().filter(function(x){return x.by===me.id&&x.src==='staff'}).sort(function(a,b){return b.at-a.at}),m=el('div','card');m.appendChild(el('h2',null,'My gift cards'));if(!mine.length)m.appendChild(el('p','muted','None yet.'));
+ mine.forEach(function(x){var i=el('div','item');i.appendChild(el('b',null,GC.usd(x.cents)+(x.forName?' for '+x.forName:'')));i.appendChild(el('small',null,x.code+' \u00b7 '+(x.status==='used'?'Used':x.status==='void'?'Cancelled':'Not used yet')+(x.bonus?' \u00b7 includes '+GC.usd(x.bonus)+' staff special':'')));if(x.code===last){i.style.background='#f4faf6'}
+  var pr=el('button','btn alt sm','Print or save');pr.type='button';pr.style.marginTop='6px';pr.addEventListener('click',function(){GC.print(x)});i.appendChild(pr);m.appendChild(i)});V.appendChild(m);
+ V.appendChild(el('p','muted','Open the guest app, tap Gift cards, then Redeem a code to add a card to your rewards.'))}
+var last='';
+/* ---------- the show */
+function vShow(V,t){var c=el('div','card');c.appendChild(el('h2',null,'Share a clip'));c.appendChild(el('p','muted',SHC.teamIntro));
+ var f=el('input');f.type='file';f.accept='video/*';f.id='shFile';f.setAttribute('aria-label','Choose a video');c.appendChild(f);
+ var ti=el('input');ti.id='shTitle';ti.placeholder='Title';ti.maxLength=60;ti.style.marginTop='8px';c.appendChild(ti);var ca=el('input');ca.id='shCap';ca.placeholder='A line about it (optional)';ca.maxLength=160;ca.style.marginTop='8px';c.appendChild(ca);
+ var l=el('label');l.style.cssText='display:flex;gap:10px;align-items:flex-start;color:#1d1a12;font-weight:700';var ck=document.createElement('input');ck.type='checkbox';ck.id='shOk';ck.style.cssText='width:26px;height:26px;flex:none';l.appendChild(ck);l.appendChild(document.createTextNode('Everyone in this clip knows about it and is fine with it. There is no music or video I do not have the right to share. It shows no children, and no drinks being poured for anyone under 21.'));c.appendChild(l);
+ c.appendChild(el('p','muted','Clips up to '+SHC.maxSeconds+' seconds. Everyone on the team can watch it. A manager decides if guests can see it too.'));
+ var go=el('button','btn','Add my clip');go.type='button';go.id='shGo';go.addEventListener('click',function(){var m=$('shMsg');if(!f.files[0]){m.textContent='Please choose a video first.';return}if(!ti.value.trim()){m.textContent='Please add a title.';return}if(!ck.checked){m.textContent='Please tick the box to confirm.';return}m.textContent='Adding...';go.disabled=true;
+  SHW.add(f.files[0],{title:ti.value.trim(),caption:ca.value.trim(),by:me.name,empId:me.id},function(r){go.disabled=false;if(r.ok){render()}else{m.textContent=r.msg}})});c.appendChild(go);var ms=el('p','msg');ms.id='shMsg';ms.setAttribute('role','alert');c.appendChild(ms);V.appendChild(c);
+ var fc=el('div');fc.id='shFeed';V.appendChild(fc);
+ SHW.feed(fc,'team',function(tx,it){if(it.kind!=='team')return;var tag=el('span','chip',it.status==='public'?'Guests can see this':'Team only');tx.appendChild(tag);var row=el('div','row');
+  if(isMgr(me)){var tg=el('button','btn alt sm',it.status==='public'?'Hide from guests':'Show to guests');tg.type='button';tg.className='btn alt sm shtog';tg.addEventListener('click',function(){SHW.setStatus(it.id,it.status==='public'?'team':'public');render(true)});row.appendChild(tg)}
+  if(isMgr(me)||it.empId===me.id){var rm=el('button','btn alt sm','Remove');rm.type='button';rm.className='btn alt sm shrm';rm.addEventListener('click',function(){SHW.setStatus(it.id,'removed');render(true)});row.appendChild(rm)}tx.appendChild(row)},'No clips yet. Be the first to share one.')}
 /* ---------- manager */
 function vMgr(V,t){if(!isMgr(me))return;var c=el('div','card');c.appendChild(el('h2',null,'Needs you'));var any=false;
  t.swaps.filter(function(w){return w.status==='claimed'||w.status==='accepted'}).forEach(function(w){any=true;var s=t.shifts.filter(function(x){return x.id===w.shift})[0],f=emp(w.from),to=emp(w.type==='trade'?w.to:w.by),i=el('div','item');i.appendChild(el('b',null,(w.type==='trade'?'Trade: ':'Cover: ')+(f?f.name:'')+' and '+(to?to.name:'')));i.appendChild(el('small',null,s?shiftTxt(s):''));

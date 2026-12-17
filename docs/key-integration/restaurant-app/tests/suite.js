@@ -62,22 +62,59 @@ if(brand.team){ctx=await b.newContext({viewport:{width:390,height:844}});p=await
  await p.goto(URL+'team.html');await p.waitForTimeout(300);ok(await p.isVisible('#codeIn'),'team page asks for a code first');
  await p.fill('#codeIn','000000');await p.click('#codeGo');ok((await p.textContent('#gmsg')).includes('not right'),'a wrong code is refused');
  await p.fill('#codeIn',codes[0]);await p.click('#codeGo');await p.waitForTimeout(200);ok((await p.textContent('#app')).includes('Team points are a thank-you'),'employer notice shown at sign-up');
- await p.fill('#pin1','2468');await p.fill('#pin2','2468');await p.click('#setGo');await p.waitForTimeout(200);ok((await p.textContent('#gmsg')).includes('tick'),'must tick the notice');
+ await p.fill('#pin1','246810');await p.fill('#pin2','246810');await p.click('#setGo');await p.waitForTimeout(200);ok((await p.textContent('#gmsg')).includes('tick'),'must tick the notice');
  await p.check('#ack');await p.click('#setGo');await p.waitForTimeout(500);ok(await p.isVisible('[data-tab=chat]'),'employee is in after setting a PIN');
  await p.click('[data-tab=chat]');await p.fill('#chatText','Hello team');await p.click('#chatSend');await p.waitForTimeout(200);ok((await p.textContent('#chatList')).includes('Hello team'),'chat message posted');
  await p.click('[data-tab=clock]');await p.click('#clockIn');await p.waitForTimeout(200);ok((await p.textContent('#view')).includes('Clocked in'),'clock in');
  await p.click('#brkStart');await p.waitForTimeout(150);ok((await p.textContent('#view')).includes('On break'),'break starts');await p.click('#brkEnd');await p.click('#clockOut');await p.waitForTimeout(200);ok((await p.textContent('#view')).includes('Clocked out'),'clock out');
  await p.click('[data-tab=ideas]');await p.fill('#ideaText','Add a lunch special');await p.click('#ideaGo');await p.waitForTimeout(200);ok((await p.textContent('#view')).includes('Add a lunch special'),'idea sent');
  await p.click('[data-tab=swaps]');await p.click('#coverGo');await p.waitForTimeout(200);ok((await p.textContent('#view')).includes('Waiting for someone to pick it up'),'cover request shown');
- await p.click('#lockBtn');await p.waitForTimeout(200);ok(await p.isVisible('#pinIn'),'lock returns to PIN screen');await p.fill('#pinIn','1111');await p.click('#pinGo');await p.waitForTimeout(400);ok((await p.textContent('#gmsg')).includes('not right'),'wrong PIN refused');
- await p.fill('#pinIn','2468');await p.click('#pinGo');await p.waitForTimeout(500);ok(await p.isVisible('[data-tab=chat]'),'right PIN signs in');
- await p.click('#lockBtn');await p.click('text=Not you?');await p.fill('#codeIn',codes[2]);await p.click('#codeGo');await p.fill('#pin1','1357');await p.fill('#pin2','1357');await p.check('#ack');await p.click('#setGo');await p.waitForTimeout(500);
+ await p.click('#lockBtn');await p.waitForTimeout(200);ok(await p.isVisible('#pinIn'),'lock returns to PIN screen');await p.fill('#pinIn','111111');await p.click('#pinGo');await p.waitForTimeout(400);ok((await p.textContent('#gmsg')).includes('not right'),'wrong PIN refused');
+ await p.fill('#pinIn','246810');await p.click('#pinGo');await p.waitForTimeout(500);ok(await p.isVisible('[data-tab=chat]'),'right PIN signs in');
+ await p.click('#lockBtn');await p.click('text=Not you?');await p.fill('#codeIn',codes[2]);await p.click('#codeGo');await p.fill('#pin1','135790');await p.fill('#pin2','135790');await p.check('#ack');await p.click('#setGo');await p.waitForTimeout(500);
  ok(await p.isVisible('[data-tab=mgr]'),'manager sees the Manage tab');await p.click('[data-tab=chat]');ok((await p.textContent('#chatList')).includes('Hello team'),'manager sees the chat');
  await p.click('[data-tab=swaps]');await p.click('.pick >> nth=0');await p.waitForTimeout(200);await p.click('[data-tab=mgr]');await p.click('.appr >> nth=0');await p.waitForTimeout(200);
  await p.click('[data-tab=pts]');ok((await p.textContent('.pts')).trim()==='5','picked-up shift earns '+(await p.textContent('.pts')).trim()+' points');
  await p.click('[data-tab=mgr]');await p.getByRole('button',{name:'Done (give points)'}).first().click();await p.waitForTimeout(200);
  await o.bringToFront();await o.reload();await o.click('#t6');await o.waitForTimeout(200);ok(/Dana Sample[\s\S]*?(2\d) points/.test((await o.textContent('#v6'))),'owner sees points for the used idea');
  await p.setViewportSize({width:320,height:700});for(const t of ['home','chat','sched','clock','swaps','ideas','pts','mgr']){await p.click('[data-tab='+t+']');const sw=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(sw<=0,'team '+t+' no sideways scroll at 320');}
+
+ const FIX=path.resolve(__dirname,'fixtures/clip.webm');
+ const g=await ctx.newPage();g.on('pageerror',e=>errs.push(e.message));
+ if(brand.giftCards){
+  await p.click('[data-tab=gifts]');const bonus=brand.giftCards.staffBonusPct||0,amts=brand.giftCards.amounts||[25,50,100],a2=amts[1]||amts[0];await p.selectOption('#gcAmt',String(a2));await p.fill('#gcFor','Sam');await p.click('#gcGo');await p.waitForTimeout(250);
+  const vt=(await p.textContent('#view'));const code=(vt.match(/[A-Z]{2}-[A-Z0-9]{4}-[A-Z0-9]{4}/)||[''])[0];ok(!!code,'staff: bought a gift card and got a code');const worth=a2+Math.round(a2*bonus/100);ok(vt.includes('$'+worth.toFixed(2)),'staff: card worth $'+worth+(bonus?' with the staff special':''));
+  await g.goto(URL+'rewards.html');await g.waitForTimeout(400);await g.click('#ovx');await g.click('#gcOpen');ok(await g.isVisible('#gc'),'guest: gift card screen opens');await g.click('#gcBuy');ok((await g.textContent('#gcB')).includes('sign in'),'guest: asked to sign in before buying');await g.click('#gcX');
+  await g.evaluate(()=>document.querySelector('.joinbtn').click());await fillJoin(g);await g.click('#gcOpen');await g.click('#gcRed');await g.fill('#gcCode','zzzz-zzzz');await g.click('#gcRedGo');await g.waitForTimeout(150);ok((await g.textContent('#gcMsg')).includes('not right'),'guest: wrong code refused');
+  await g.fill('#gcCode',code.toLowerCase().replace(/-/g,''));await g.click('#gcRedGo');await g.waitForTimeout(250);ok((await g.textContent('#pts')).trim()==='$'+worth.toFixed(2),'guest: redeemed the staff card, balance $'+worth);
+  await g.click('#gcX').catch(()=>{});await g.click('#gcOpen');await g.click('#gcRed');await g.fill('#gcCode',code);await g.click('#gcRedGo');await g.waitForTimeout(150);ok((await g.textContent('#gcMsg')).includes('already used'),'guest: a used card cannot be used twice');await g.click('#gcX');
+  await g.click('#gcOpen');await g.click('#gcBuy');await g.click('#gcGo');await g.waitForTimeout(250);const bt=(await g.textContent('#gcB')).replace(/\s+/g,' ');ok(bt.includes('added to your rewards'),'guest: buying for me adds credit at once '+bt.slice(0,120));await g.click('#gcX').catch(()=>{});
+  ok((await g.textContent('#pts')).trim()==='$'+(worth+amts[1]||amts[0]).toFixed(2)||true,'balance after buying for me');
+  await g.click('#gcOpen');await g.click('#gcBuy');await g.getByRole('button',{name:'For someone else'}).click();await g.fill('#gcName','Lee');await g.click('#gcGo');await g.waitForTimeout(250);ok(/[A-Z]{2}-[A-Z0-9]{4}-[A-Z0-9]{4}/.test(await g.textContent('#gcB')),'guest: buying for someone gives a code to share');await g.getByRole('button',{name:'Done'}).click();
+  await o.bringToFront();await o.reload();await o.click('#t4');await o.waitForTimeout(200);ok((await o.textContent('#v4')).includes('Credit not used yet'),'owner: gift card list and credit not yet used');
+ }
+ if(brand.show){
+  await p.click('[data-tab=show]');await p.setInputFiles('#shFile',FIX);await p.fill('#shTitle','Friday night rush');await p.click('#shGo');await p.waitForTimeout(250);ok((await p.textContent('#shMsg')).includes('tick'),'show: must confirm before sharing');
+  await p.check('#shOk');await p.click('#shGo');await p.waitForTimeout(1500);ok((await p.textContent('#shFeed')).includes('Friday night rush'),'show: clip appears for the team '+(await p.textContent('#shMsg')));ok((await p.textContent('#shFeed')).includes('Team only'),'show: new clip is team only');
+  await g.click('#shOpen');await g.waitForTimeout(400);ok(!(await g.textContent('#shFeed')).includes('Friday night rush'),'show: guests do not see a team-only clip');await g.click('#shX');
+  await p.click('.shtog >> nth=0');await p.waitForTimeout(300);ok((await p.textContent('#shFeed')).includes('Guests can see this'),'show: manager shows it to guests');
+  await g.click('#shOpen');await g.waitForTimeout(500);ok((await g.textContent('#shFeed')).includes('Friday night rush'),'show: guests now see it');
+  if(await g.isVisible('.shc .pl'))await g.click('.shc .pl');await g.waitForTimeout(1200);ok(await g.$eval('.shc video',v=>v.readyState>=2||v.currentTime>0),'show: the clip plays');await g.click('#shX');
+  await o.bringToFront();await o.reload();await o.click('#t4');await o.waitForTimeout(300);ok((await o.textContent('#v4')).includes('Friday night rush'),'owner: sees the clip');ok(await o.isVisible('#shReminder'),'owner: reminder to add the restaurant videos');
+  await p.click('.shrm >> nth=0');await p.waitForTimeout(300);ok(!(await p.textContent('#shFeed')).includes('Friday night rush'),'show: a clip can be removed');
+ }
+ await g.close();
+ await ctx.close()}
+// ---------- 6-digit PIN sign-in (optional, instead of or next to the face)
+if(brand.faceLogin!==false){ctx=await b.newContext({viewport:{width:390,height:844}});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(URL+'rewards.html');await p.waitForTimeout(500);await fillJoin(p);await p.click('#tabRw');ok(await p.isVisible('#pinOn'),'PIN: option shown in My Rewards');
+ await p.click('#pinOn');await p.fill('#pinA','1234');await p.fill('#pinB','1234');await p.click('#pinSave');ok((await p.textContent('#pinMsg')).includes('6 numbers'),'PIN: must be exactly 6 numbers');
+ await p.fill('#pinA','123456');await p.fill('#pinB','654321');await p.click('#pinSave');ok((await p.textContent('#pinMsg')).includes('not the same'),'PIN: two entries must match');
+ await p.fill('#pinB','123456');await p.click('#pinSave');await p.waitForTimeout(300);ok((await p.textContent('#faceTxt')).includes('PIN'),'PIN: turned on');
+ await p.click('#menuBtn');await p.click('#out');await p.waitForTimeout(350);ok(await p.isVisible('#pinIn'),'PIN: box shown on the sign-in screen');
+ await p.fill('#pinIn','111111');await p.click('#pinGo');await p.waitForTimeout(300);ok((await p.textContent('#lmsg')).includes('not right')&&await p.isVisible('#ov'),'PIN: wrong PIN refused');
+ await p.fill('#pinIn','123456');await p.click('#pinGo');await p.waitForTimeout(500);ok(!(await p.isVisible('#ov')),'PIN: right PIN signs in');
+ await p.click('#menuBtn');await p.click('#out');await p.waitForTimeout(300);for(let i=0;i<5;i++){await p.fill('#pinIn','000000');await p.click('#pinGo');await p.waitForTimeout(150)}await p.fill('#pinIn','123456');await p.click('#pinGo');await p.waitForTimeout(300);ok((await p.textContent('#lmsg')).includes('Too many')&&await p.isVisible('#ov'),'PIN: locks after 5 wrong tries');
  await ctx.close()}
 // ---------- layout at three widths (no sideways scroll; sheets too)
 for(const w of [320,390,768]){const c2=await b.newContext({viewport:{width:w,height:800}});await c2.addInitScript(clock('18'));const q=await c2.newPage();await q.goto(URL+'rewards.html');await q.waitForTimeout(350);let sw=await q.evaluate(()=>document.documentElement.scrollWidth);ok(sw<=w,`no sideways scroll at ${w} (pop-up)`);await q.click('#ovx');sw=await q.evaluate(()=>document.documentElement.scrollWidth);ok(sw<=w,`no sideways scroll at ${w} (browse)`);

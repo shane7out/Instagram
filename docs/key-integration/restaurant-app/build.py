@@ -187,6 +187,15 @@ TEAM_DEFAULTS = {
 }
 
 
+GIFT_DEFAULTS = {'amounts': [25, 50, 100], 'min': 10, 'max': 250, 'staffBonusPct': 0,
+                 'expiryLine': 'This card does not expire.',
+                 'noteLine': 'A gift card is credit toward a bill here. It has no cash value, cannot be replaced if lost, and is used for food and drinks. Questions? Please phone us.'}
+SHOW_DEFAULTS = {'maxSeconds': 90, 'maxMB': 80,
+                 'intro': 'Videos from the restaurant and the team.',
+                 'emptyGuest': 'Videos are coming soon. Please check back.',
+                 'tab': 'Videos', 'teamIntro': 'Share a short clip from work: a special, a good moment, a shout-out to a teammate.'}
+
+
 def derive(b):
     """All the small variants of the brand name, phone, etc. the templates ask for."""
     c = copy.deepcopy({k: v for k, v in b.items() if not k.startswith('_')})
@@ -217,6 +226,26 @@ def derive(b):
     c.setdefault('waitlist', None)
     c['faceLogin'] = bool(b.get('faceLogin', True))
     c['tables_ui'] = bool(c['reservations'] or c['waitlist'])
+    c['giftCards'] = None
+    if b.get('giftCards') is not None:
+        g = dict(GIFT_DEFAULTS)
+        g.update(b['giftCards'] or {})
+        if not g.get('prefix'):
+            g['prefix'] = (re.sub(r'[^A-Za-z]', '', b['name']).upper() + 'XX')[:2]
+        c['giftCards'] = g
+    c['show'] = None
+    if b.get('show') is not None:
+        s = dict(SHOW_DEFAULTS)
+        s.update(b['show'] or {})
+        s.setdefault('title', 'The ' + b['name'] + ' Show')
+        s.setdefault('button', 'Watch ' + re.sub(r'^The ', 'the ', s['title']))
+        s['brandName'] = b['name']
+        c['show'] = s
+    c['d_show'] = b.get('data', {}).get('show', [])
+    c['extras_row'] = bool(c['giftCards'] or c['show'])
+    c['extras_row_class'] = 'two2' if (c['giftCards'] and c['show']) else 'two2 one'
+    c['num_gc'] = 16 + (1 if b.get('reservations') else 0) + (1 if b.get('waitlist') else 0)
+    c['num_show'] = c['num_gc'] + (1 if c['giftCards'] else 0)
     if b.get('team') is not None:
         t = copy.deepcopy(TEAM_DEFAULTS)
         for k, v in (b['team'] or {}).items():
@@ -230,7 +259,7 @@ def derive(b):
     c['table_row_class'] = 'two2' if (c['reservations'] and c['waitlist']) else 'two2 one'
     c['num_res'] = 16
     c['num_wl'] = 16 + (1 if c['reservations'] else 0)
-    c['num_contact'] = 16 + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0)
+    c['num_contact'] = 16 + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0) + (1 if c['giftCards'] else 0) + (1 if c['show'] else 0)
     c['owner_tab_cols'] = 3 if (c['tables_ui'] or c['team']) else 4
     c['owner_first_receipts'] = 'false' if c['tables_ui'] else 'true'
     c['owner_v1_hide'] = ' class="hide"' if c['tables_ui'] else ''
@@ -301,6 +330,9 @@ def build(slug):
     src_img = os.path.join(b['_dir'], 'img')
     if os.path.isdir(src_img):
         shutil.copytree(src_img, os.path.join(out, 'img'), dirs_exist_ok=True)
+    src_show = os.path.join(b['_dir'], 'show')
+    if os.path.isdir(src_show):
+        shutil.copytree(src_show, os.path.join(out, 'show'), dirs_exist_ok=True)
     os.makedirs(os.path.join(out, 'img', 'app'), exist_ok=True)
     pj = os.path.join(out, 'img', 'app', 'photos.js')
     if not os.path.exists(pj):

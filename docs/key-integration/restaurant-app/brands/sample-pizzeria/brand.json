@@ -128,5 +128,7 @@
   "closeCutoffMin": 45,
   "holdMinutes": 10
  },
- "team": {}
+ "team": {},
+ "giftCards": {},
+ "show": {}
 }
