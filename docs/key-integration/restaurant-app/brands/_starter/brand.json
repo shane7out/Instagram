@@ -84,5 +84,16 @@
   "county": "Clark County, Nevada",
   "alcohol": false,
   "stateRightsHtml": "<li><b>Your state:</b> a lawyer must write this line for the state where the restaurant is (privacy rights, opt-outs). Until then do not launch.</li>"
+ },
+ "reservations": {
+  "minParty": 1,
+  "maxParty": 8,
+  "slotMinutes": 30,
+  "leadMinutes": 60,
+  "daysAhead": 30,
+  "seatsPerSlot": 24,
+  "holdMinutes": 15,
+  "lastSeatingMin": 60,
+  "botLine": "You can reserve a table right here. For a group larger than 8, please phone us."
  }
 }

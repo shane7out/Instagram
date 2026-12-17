@@ -124,5 +124,16 @@
   "h": 533,
   "alt": "Free appetizer. Your pick of 17, on us."
  },
- "legalName": "Johnny Mac's Sports Bar & Grill"
+ "legalName": "Johnny Mac's Sports Bar & Grill",
+ "reservations": {
+  "minParty": 1,
+  "maxParty": 8,
+  "slotMinutes": 30,
+  "leadMinutes": 60,
+  "daysAhead": 30,
+  "seatsPerSlot": 40,
+  "holdMinutes": 15,
+  "lastSeatingMin": 60,
+  "botLine": "You can reserve a table right here: pick the day, how many people and the time. For a group larger than 8, please phone us."
+ }
 }

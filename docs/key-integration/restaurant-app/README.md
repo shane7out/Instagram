@@ -11,6 +11,7 @@ One engine, one folder per restaurant. Johnny Mac's was the first. The hard part
 | Phone icon always in the bar, call and text buttons, live-person card | Phone numbers, locations, hours, pictures |
 | Terms, Privacy, Accessibility pages | Operator name and address, state, county, effective date, the state privacy line |
 | Home-screen install card, owner screen, guest CSV | Menu, popular items, reward items, daily specials, gallery |
+| Reserve a table (guest sheet, owner Tables tab, helper answers, Terms and Privacy text) | `reservations` block in `brand.json` (party sizes, step, lead time, seats per time, hold minutes), `reserve:false` on a location; remove the block to switch reservations off |
 | Optional blocks: claim banner, map card, weekly-specials picture, printed-menu picture, daily feature, free-starter campaign pages | Turn each on or off with one line in `brand.json` |
 
 ## Add a restaurant (about an hour once you have the facts)
@@ -44,6 +45,10 @@ Run the contrast check after changing colors (the a11y script in the notes), and
 3. **The live database and the receipt-reading service.** The engine runs as a demo that saves on the guest's own device. Going live is the same one-time Mac step as Johnny Mac's (see `johnny-macs-live-data-plan.md`). Nothing is live until Shane runs it.
 4. **A texting number that can receive texts** and a person who answers; a texting service later (a new outside host needs Shane's OK).
 5. **The facts**: menu and prices from the restaurant's own system, hours, addresses, what the owner approves (percentages, expiry, the first-bill offer).
+
+## Reservations (demo)
+
+`brand.json` -> `"reservations": {...}` turns on "Reserve a table" (a button on the menu screen, an item in the drop-down, the helper). Times come from each location's opening hours; the last table is `lastSeatingMin` before closing. The owner screen gets a Tables tab (today, tomorrow, coming up; Seated / No show / Cancel). No deposit, no fee, nothing is sent: it is saved on the device like the receipts. Live use needs the real database and a way to confirm by message (a texting or email service is a new outside host: Shane's OK first). Ask each restaurant whether it takes reservations before launch; the switch is one block.
 
 ## Honest limits
 

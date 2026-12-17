@@ -434,12 +434,14 @@ body:not(.hascart){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .joinc{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 16px;padding:16px;text-align:center;background:var(--cream);color:#0b3d1f;border:3px solid var(--edge);border-radius:14px}.joinc b{font:900 21px/1.15 Lato,system-ui,sans-serif;color:var(--green)}.joinc span{font:700 16px/1.3 Lato,system-ui,sans-serif;max-width:300px;text-wrap:balance}.joinc .btn{margin-top:4px;width:100%;max-width:320px}
 body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.guest .monly{display:none!important}body.guest #vRw>*:not(.guestok){display:none!important}body.guest #cartBar{display:none!important}
 .md .ban{padding-left:54px!important;padding-right:54px!important}.md .ban .bn2 .hn{font-size:clamp(24px,7.4vw,38px)}@media (max-width:359px){#ovh{font-size:{{ovh_small}}px!important;letter-spacing:-.01em}.md .ban{padding-left:50px!important;padding-right:50px!important}}
-</style>
+<!--IF reservations--><!--INCLUDE res.css-->
+<!--/IF reservations--></style>
 <script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#0c3a20}</style><meta name="theme-color" content="#0c3a20"></head>
 <body>
 <div class="mv hide" id="mv" role="dialog" aria-modal="true" aria-label="{{name_poss}} menu"><div class="bar2"><b>The menu</b><button type="button" id="mz">Zoom in</button><button type="button" id="mx">Close</button></div><div class="sc"><!--IF printedMenu--><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}"><!--/IF printedMenu--></div></div>
 <div class="os hide" id="os" role="dialog" aria-modal="true" aria-label="Order"><div class="bar2"><b id="osT">Order</b><a href="tel:{{phone_tel}}" id="osCall">Call</a><button type="button" id="osX">Close</button></div><div class="body" id="osB"></div><div class="foot2" id="osF"></div></div>
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
+<!--IF reservations--><!--INCLUDE res.html-->
+<!--/IF reservations--><div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
  <div class="md"><button type="button" class="ovx" id="ovx" aria-label="Close this and look around first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="ban" role="img" aria-label="{{name}} {{kind_and}}, {{city}}, since {{since}}"><span class="bn1">{{name}}</span><span class="bn2"><i></i><span class="hn">{{city}}</span><i></i></span><span class="bn3">{{raw:kind_h}} &middot; Est. {{since}}</span></div>
   <div class="in">
@@ -462,7 +464,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 </div>
 <div class="col">
 <section id="sMain" class="lock">
- <div class="top"><img src="img/logo.png" alt="" width="36" height="34"><b>{{name}}<span>Rewards</span></b><a class="callb" id="phoneBtn" href="tel:{{phone_tel}}" aria-label="Phone {{name}}, {{phone}}" title="{{phone}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button class="callb" id="homeBtn" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.8V20h4.5v-5.5h3V20H18V9.8"/></svg></button><button class="callb out" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="dd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="dd hide" id="dd" aria-label="Menu"><button type="button" data-go="home">Home</button><button type="button" data-go="join" class="gonly">Sign up or sign in</button><button type="button" data-go="menu">Menu &amp; Order</button><button type="button" data-go="rw">My Rewards</button><a class="ddi" href="sms:{{phone_tel}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Text us</span></a><a class="ddi" href="tel:{{phone_tel}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>{{phone}}</span></a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><button type="button" id="out" class="monly">Log out</button></nav></div>
+ <div class="top"><img src="img/logo.png" alt="" width="36" height="34"><b>{{name}}<span>Rewards</span></b><a class="callb" id="phoneBtn" href="tel:{{phone_tel}}" aria-label="Phone {{name}}, {{phone}}" title="{{phone}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button class="callb" id="homeBtn" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.8V20h4.5v-5.5h3V20H18V9.8"/></svg></button><button class="callb out" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="dd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="dd hide" id="dd" aria-label="Menu"><button type="button" data-go="home">Home</button><button type="button" data-go="join" class="gonly">Sign up or sign in</button><button type="button" data-go="menu">Menu &amp; Order</button><!--IF reservations--><button type="button" data-go="reserve">Reserve a table</button><!--/IF reservations--><button type="button" data-go="rw">My Rewards</button><a class="ddi" href="sms:{{phone_tel}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Text us</span></a><a class="ddi" href="tel:{{phone_tel}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>{{phone}}</span></a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><button type="button" id="out" class="monly">Log out</button></nav></div>
  <div class="hero" role="img" aria-label="The front of {{name}} {{kind_and}}, {{city}}"><!--IF hero.plaque--><span class="plq plq2" aria-hidden="true">{{raw:hero.plaque.html}}</span><!--/IF hero.plaque--></div><div class="hstrip"><span class="bn2"><i></i><span class="hn">{{city}}</span><i></i></span></div>
  <!--IF claim--><div class="award" role="img" aria-label="{{claim.alt}}"><i class="tl t1"></i><i class="tl t2"></i><span class="seal"><img src="img/logo.png" alt="" width="64" height="60"></span><div class="bn"><small>{{raw:claim.small}}</small><em>{{claim.em}}</em><b>{{claim.b}}</b></div></div>
 <!--/IF claim--><p class="tagl">{{raw:tagline}}</p>
@@ -473,7 +475,8 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <section id="promo" class="promo hide" aria-label="Your welcome offer: {{rewards.firstBillPct}}% off your first bill"><small>Your welcome offer</small><h2>{{rewards.firstBillPct}}% off</h2><p>your first bill</p><p class="pnote">Show this code to your server, or order here and it is taken off for you.</p><div class="pcode">Code <b id="promoCode"></b></div></section>
 <!--IF map-->  <img class="wmap" src="{{map.img}}" alt="{{map.alt}}" width="{{map.w}}" height="{{map.h}}">
 <!--/IF map-->  <div class="chip2" id="chip"></div>
-  <div class="two2"><!--IF printedMenu--><button type="button" class="sbtn" data-menu>Printed menu</button><!--/IF printedMenu--><a class="sbtn" href="#specSec" id="goSpec">Specials by day</a></div>
+  <!--IF reservations--><div class="two2 one"><button type="button" class="sbtn" id="rsOpen">Reserve a table</button></div><div id="rsMine" class="hide"></div>
+  <!--/IF reservations--><div class="two2"><!--IF printedMenu--><button type="button" class="sbtn" data-menu>Printed menu</button><!--/IF printedMenu--><a class="sbtn" href="#specSec" id="goSpec">Specials by day</a></div>
   <div class="two2 one"><button type="button" class="sbtn" id="rcGo">Send receipt, earn rewards</button></div>
   <div id="today" class="today hide"></div>
   <div id="mine" class="mine hide"></div>
@@ -530,7 +533,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><a class="callnum" href="tel:{{phone_tel}}" aria-label="Call {{name}} at {{phone}}"><small>Tap to call</small><b>{{phone}}</b></a><a class="textbtn" href="sms:{{phone_tel}}" aria-label="Text {{name}} at {{phone}}">Or text us<small>We text back as soon as we can.</small></a><span class="locs">{{raw:loc_summary}}</span></div>
 <script>
 (function(){
- var DEMO_FRESH=true,KEY='{{storage.app}}',$=function(i){return document.getElementById(i)};
+ var DEMO_FRESH=true,RES={{json:reservations}},RESOPEN=null,RESPAINT=null,RESBOT=null,KEY='{{storage.app}}',$=function(i){return document.getElementById(i)};
  /* Free appetizer: guests pick ONE from this list (Toast appetizers). Shane/{{name}} choose which ones to keep. */
  var GIFTS={{json:d_gifts}};
  var REW={{json:d_rewards}};
@@ -644,7 +647,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
     row.appendChild(ac);d.appendChild(row)});B.appendChild(d)})}
  var BROWSE=false;function showJoin(){BROWSE=false;paint();var f=$('nm');window.scrollTo(0,0)}
  function paint(){
-  document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);
+  if(RESPAINT)RESPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);
   if(!S.on){var bt0=$('bot');if(bt0){if(BROWSE)bt0.classList.remove('hide');else bt0.classList.add('hide')}$('pts').textContent='$0.00';$('hn').textContent='';if(BROWSE){drawLocs();drawDays();renderMenu()}updateCart();return}
   $('hn').textContent=S.name;$('pts').textContent=usd(S.pts);
   var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');drawLocs();drawDays();renderMenu();updateCart();
@@ -712,6 +715,8 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  function botMenu(t){var stop={'the':1,'what':1,'whats':1,'how':1,'much':1,'does':1,'cost':1,'price':1,'prices':1,'you':1,'have':1,'any':1,'with':1,'for':1,'and':1,'are':1,'got':1,'can':1,'get':1,'menu':1,'food':1,'eat':1,'want':1,'something':1,'there':1,'your':1,'about':1,'show':1,'tell':1,'me':1,'is':1,'a':1,'an':1,'do':1};var tk=t.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>2&&!stop[w]});if(!tk.length)return null;var hits=[];MENU.forEach(function(g){g.i.forEach(function(x){var hay=(x[1]+' '+g.c+' '+x[2]).toLowerCase();var ok=tk.every(function(w){var w2=w.replace(/s$/,'');return hay.indexOf(w2)>-1});if(ok&&x[3]!==undefined)hits.push(x)})});if(!hits.length)return null;hits.sort(function(a,b){function sc(x){var n=x[1].toLowerCase();return tk.every(function(w){return n.indexOf(w.replace(/s$/,''))>-1})?0:1}return sc(a)-sc(b)});var out=hits.slice(0,6).map(function(x){return x[1]+(x[3]?' '+usd(x[3]):' (ask for the price)')});return 'Here is what I found: '+out.join(', ')+(hits.length>6?', and more on the Menu & Order tab.':'. You can add it on the Menu & Order tab.')}
  function botAnswer(q){var t=' '+q.toLowerCase().replace(/[^a-z0-9%$ ]/g,' ')+' ';function has(){for(var i=0;i<arguments.length;i++)if(t.indexOf(arguments[i])>-1)return true;return false}
   if(has('terms','privacy','my data','my information','delete my','unsubscribe',' stop ','opt out','opt-out','personal information'))return{t:'You can read the Terms and the Privacy Policy at the bottom of the app. To stop texts, reply STOP to any text. To unsubscribe from email, use the link in any email. To see, fix or delete your information, call us.',call:BOT_PH};
+  if(RESBOT){var rbr=RESBOT(has);if(rbr)return rbr}
+  if(!RES&&has('reservation','reserve','book a table','table for'))return{t:'{{js:bot.reserveLine}}',call:BOT_PH};
   if(has(' app ','download','install','home screen','add to home','username','password','log in','login','sign in'))return{t:'You can put {{name_u}} on your phone like an app: on iPhone tap Share, then Add to Home Screen; on Android tap the menu, then Install app. There is no username and no password: you sign in with your email.',go:'rw',btn:'See the steps'};
   if(has(' cater','party',' event','large group','big group','banquet','private room'))return{t:'{{js:bot.cateringLine}}',call:BOT_PH};
   if(has(' hello ',' hi ',' hey ','good morning','good evening'))return{t:"Hi! I'm {{helper.name}}. What can I answer for you?"};
@@ -729,7 +734,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   var m=botMenu(t);if(m)return{t:m};
   if(has.apply(null,{{raw:bot_food_words}}))return{t:'Open the Menu & Order tab for the full menu and prices. Tell me a dish, {{js:bot.dishExamples}}, and I will look it up.',go:'menu',btn:'Open the menu'};
   return{t:"I'm not sure about that one. Please call us and a person will help.",call:BOT_PH}}
- function botAsk(q){q=q.trim().slice(0,120);if(!q)return;botSay('u',q);var a=botAnswer(q);setTimeout(function(){botSay('b',a.t);if(a.call)botCall(a.call);if(a.text)botText(a.text);if(a.go){var b=document.createElement('button');b.type='button';b.className='bcall';b.style.border='0';b.textContent=a.btn;b.addEventListener('click',function(){botOpen(false);if(a.go==='menu')showTab('menu');else if(a.go==='rc'){$('rcGo').click()}else showTab('rw')});$('botM').appendChild(b);$('botM').scrollTop=$('botM').scrollHeight}},250)}
+ function botAsk(q){q=q.trim().slice(0,120);if(!q)return;botSay('u',q);var a=botAnswer(q);setTimeout(function(){botSay('b',a.t);if(a.call)botCall(a.call);if(a.text)botText(a.text);if(a.go){var b=document.createElement('button');b.type='button';b.className='bcall';b.style.border='0';b.textContent=a.btn;b.addEventListener('click',function(){botOpen(false);if(a.go==='menu')showTab('menu');else if(a.go==='rc'){$('rcGo').click()}else if(a.go==='res'){if(RESOPEN)RESOPEN()}else showTab('rw')});$('botM').appendChild(b);$('botM').scrollTop=$('botM').scrollHeight}},250)}
  function botOpen(on){var P=$('botP'),B=$('botBtn');P.classList.toggle('hide',!on);B.classList.toggle('hide',on);B.setAttribute('aria-expanded',on?'true':'false');if(on){if(!$('botM').childNodes.length){botSay('b',"I'm {{helper.name}}. What can I answer for you?");botSay('b','Ask me about the menu, hours, specials, your rewards, or catering.')}setTimeout(function(){$('botI').focus()},60)}else{try{B.focus()}catch(e){}}}
  $('botBtn').addEventListener('click',function(){botOpen(true)});$('botX').addEventListener('click',function(){botOpen(false)});
  $('botF').addEventListener('submit',function(e){e.preventDefault();var i=$('botI');botAsk(i.value);i.value=''});
@@ -786,7 +791,7 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  mb.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.contains('hide');dd.classList.toggle('hide',!o);mb.setAttribute('aria-expanded',o?'true':'false')});
  function goHome(){showTab('menu');window.scrollTo(0,0)}
  $('homeBtn').addEventListener('click',function(){close();goHome()});
- dd.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){var g=b.getAttribute('data-go');close();if(g==='join')showJoin();else if(g==='home')goHome();else{showTab(g);window.scrollTo(0,0)}}else if(e.target.closest('a'))close()});
+ dd.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){var g=b.getAttribute('data-go');close();if(g==='join')showJoin();else if(g==='home')goHome();else if(g==='reserve'){if(RESOPEN)RESOPEN()}else{showTab(g);window.scrollTo(0,0)}}else if(e.target.closest('a'))close()});
  document.addEventListener('click',function(e){if(!dd.classList.contains('hide')&&!dd.contains(e.target))close()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  $('out').addEventListener('click',close)})();
@@ -797,7 +802,9 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  function setTopH(){var t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--topH',t.offsetHeight+'px')}setTopH();window.addEventListener('resize',setTopH);
  handleReturn();
  fixAll();
-})();
+ /* Johnny's wave is a slow animation; people who ask their phone for less motion get him standing still. */
+ try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)[].forEach.call(document.querySelectorAll('#bison animateTransform'),function(a){a.parentNode.removeChild(a)})}catch(e){}
+<!--IF reservations--><!--INCLUDE res.js--><!--/IF reservations-->})();
 </script>
 <p class="legal" style="text-align:center;margin:0;padding:14px 16px 4px;background:#0b3d1f;font:800 14px/1.3 Lato,system-ui,sans-serif"><a href="terms.html" style="color:#cfe3d3">Terms</a> &middot; <a href="privacy.html" style="color:#cfe3d3">Privacy</a> &middot; <a href="accessibility.html" style="color:#cfe3d3">Accessibility</a></p>
 <p class="ktcredit" style="text-align:center;margin:0;padding:14px 16px 22px;background:#0b3d1f;font:700 14px/1.3 Lato,system-ui,sans-serif;letter-spacing:.06em;color:#cfe3d3"><!--KTCREDIT-->Built by <a href="https://keytechnologies.si/" style="color:inherit;text-decoration:underline">KeyTechnologies.si</a></p>

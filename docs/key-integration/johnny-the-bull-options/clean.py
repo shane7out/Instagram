@@ -118,3 +118,39 @@ def standing(wave=True):
     return s
 if __name__=='__main__':
     open('s1.svg','w').write(wrap(standing(),vb='-6 -6 112 112'))
+
+HOOF='#9a8878'
+def hoof(x,y,rot,sc=1):
+    # cloven hoof "hand": rounded, split line, light tan-grey so it shows on the dark fur
+    return f'<g transform="translate({x},{y}) rotate({rot}) scale({sc})"><path d="M-5 4 C-7 -2 -5 -8 -1 -9 L0 -2 L1 -9 C5 -8 7 -2 5 4 C3 7 -3 7 -5 4 Z" fill="{HOOF}" stroke="{INK}" stroke-width="1.1" stroke-linejoin="round"/><path d="M0 -2 L0 5" stroke="{INK}" stroke-width="1"/><path d="M-3.5 -4 Q-4 -1 -3 1" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".55"/></g>'
+def leg2(x,y0,y1,w=11):
+    return f'<path d="M{x} {y0} C{x-1} {(y0+y1)/2} {x} {y1-6} {x} {y1-4} L{x+w} {y1-4} C{x+w} {y1-6} {x+w+1} {(y0+y1)/2} {x+w} {y0} Z" fill="#2a1a10" stroke="{INK}" stroke-width="1.2" stroke-linejoin="round"/><path d="M{x-1} {y1-5} C{x-1} {y1+1} {x+w+1} {y1+1} {x+w+1} {y1-5} Z" fill="{HOOF}" stroke="{INK}" stroke-width="1.1"/><path d="M{x+w/2} {y1-5} L{x+w/2} {y1+.5}" stroke="{INK}" stroke-width="1"/>'
+def head_laugh():
+    import re
+    h=head('smile')
+    h=re.sub(r'<ellipse cx="(40|60)" cy="52"[^>]*/><circle[^>]*/><circle[^>]*/>','',h)
+    h=re.sub(r'<path d="M33 46 Q40 43 47 46"[^>]*/><path d="M67 46 Q60 43 53 46"[^>]*/>','',h)
+    def eye(cx,d):
+        return f'<ellipse cx="{cx}" cy="51.5" rx="5.6" ry="5.2" fill="#fffaf0" stroke="{INK}" stroke-width="1.2"/><circle cx="{cx+d}" cy="52.5" r="3.4" fill="#140a05"/><circle cx="{cx+d+1.3}" cy="51" r="1.3" fill="#fff"/><circle cx="{cx+d-1}" cy="54" r=".6" fill="#fff"/>'
+    h+=eye(39.5,.9)+eye(60.5,-.9)
+    h+=f'<path d="M32 44 Q39 38 47 43" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M68 44 Q61 38 53 43" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>'
+    h+='<ellipse cx="33" cy="62" rx="3.4" ry="2" fill="#d9707a" opacity=".45"/><ellipse cx="67" cy="62" rx="3.4" ry="2" fill="#d9707a" opacity=".45"/>'
+    return h
+def standing2(animate=False):
+    s=''
+    s+=leg2(33,84,100,12)+leg2(55,84,100,12)
+    # hanging arm + hoof (viewer left)
+    s+=f'<path d="{smooth([(28,72),(20,78),(17,88),(21,93),(27,92),(29,84),(33,78)])}" fill="url(#body)" stroke="{INK}" stroke-width="1.2"/>'+hoof(21,92,180,.9)
+    # torso
+    s+=f'<path d="{smooth([(28,74),(36,68),(50,66),(64,68),(72,74),(74,86),(68,94),(50,92),(32,94),(26,86)])}" fill="url(#body)" stroke="{INK}" stroke-width="1.4"/>'
+    # waving arm (viewer right): a slow wave, two swings every 3.6 seconds, pivoting at the shoulder
+    arm=f'<path d="{smooth([(68,74),(78,72),(88,62),(91,52),(85,50),(81,60),(72,66)])}" fill="url(#body)" stroke="{INK}" stroke-width="1.2"/>'+hoof(88.5,49,10,1.15)
+    arm+='<path d="M96 42 q4 6 0 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/><path d="M99.5 39 q6 9 0 18" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>'
+    if animate:
+        s+='<g>'+arm+'<animateTransform attributeName="transform" type="rotate" values="0 70 72;-17 70 72;4 70 72;-17 70 72;0 70 72" keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="3.6s" repeatCount="indefinite"/></g>'
+    else:
+        s+=arm
+    s+='<g transform="translate(6,-8) scale(.88)">'+head_laugh()+'</g>'
+    return s
+if __name__=='__main__':
+    open('s2.svg','w').write(wrap(standing2(),vb='-6 -6 112 112'))

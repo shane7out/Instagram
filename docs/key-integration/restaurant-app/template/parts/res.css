@@ -1,0 +1,15 @@
+.rsb{display:block;width:100%;min-height:50px;padding:8px 6px;margin:0;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:var(--ink);font:900 16px/1.15 Lato,system-ui,sans-serif;text-align:center;cursor:pointer}
+.rsb small{display:block;margin-top:2px;font:700 12px/1.1 Lato,system-ui,sans-serif;color:var(--mute)}
+.rsb[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}.rsb[aria-pressed="true"] small{color:#e2f0e6}
+.rsb[disabled]{opacity:.45;cursor:default;background:#e9f5ee}
+.rsg{display:grid;gap:8px;margin:0 0 14px}.rsg.c3{grid-template-columns:repeat(3,1fr)}.rsg.c4{grid-template-columns:repeat(4,1fr)}
+.rsh{margin:16px 0 8px;font:900 18px/1.2 Lato,system-ui,sans-serif;color:var(--deep)}.rsh:first-child{margin-top:2px}
+.rsl{display:block;margin:12px 0 4px;font:800 15px/1.2 Lato,system-ui,sans-serif;color:var(--mute)}
+#rsB input,#rsB textarea,#rsB select{width:100%;box-sizing:border-box;padding:12px;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:var(--ink);font:700 17px Lato,system-ui,sans-serif}
+#rsB textarea{min-height:64px;resize:vertical}
+.rsmsg{min-height:1.3em;margin:8px 0 0;font:800 15px/1.3 Lato,system-ui,sans-serif;color:var(--deep)}
+.rsok{text-align:center;padding:6px 0}.rsok .big{font:900 46px/1 Lato,system-ui,sans-serif;letter-spacing:.08em;color:var(--green)}.rsok h3{margin:8px 0 4px;font:900 22px/1.2 Lato,system-ui,sans-serif;color:var(--deep)}.rsok p{margin:6px 0;font:700 17px/1.35 Lato,system-ui,sans-serif;color:var(--ink)}
+.rsmy{margin:0 0 12px;padding:10px 12px;border:2px solid var(--edge);border-radius:12px;background:#f4faf6}.rsmy b{display:block;font:900 17px/1.25 Lato,system-ui,sans-serif;color:var(--deep)}.rsmy small{display:block;margin:2px 0 8px;font:700 14px/1.3 Lato,system-ui,sans-serif;color:var(--mute)}
+.rsmy button{padding:8px 12px;border:2px solid var(--edge);border-radius:10px;background:#fff;color:var(--deep);font:900 14px Lato,system-ui,sans-serif;cursor:pointer}
+#rsMine{margin:0 0 12px;padding:10px 12px;border:2px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.08);color:var(--cream);font:700 16px/1.3 Lato,system-ui,sans-serif;text-align:center}#rsMine b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9be3da;margin-bottom:2px}
+@media (max-width:359px){.rsg.c4{grid-template-columns:repeat(3,1fr)}.rsb{font-size:15px}}

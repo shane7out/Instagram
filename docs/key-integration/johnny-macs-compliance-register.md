@@ -27,6 +27,8 @@ HONEST LIMIT: no website can make a business "impossible to sue". This register 
 
 11. TEXTING US (added 2026-12-17): replies to a guest who texted first are allowed, but keep them to the question asked; no marketing in the reply unless they ticked the text consent; honour STOP at once; confirm the number can receive texts; a person must answer or the button promises too much (wording says 'as soon as we can', no speed promised). Keep the text threads private and delete when no longer needed.
 
+12. RESERVATIONS (added 2026-12-17, demo only): confirm Johnny Mac's actually takes reservations before the screen goes live (Shane: unsure). Wording says no deposit and no fee; if a no-show fee or deposit is ever added it needs a lawyer (consumer and payment rules) and clear notice at booking. Confirmation texts or emails about a reservation are service messages but still need the guest's number handling in the Privacy Policy; marketing stays separate and opt-in. Notes field must never collect allergy, health or payment details (the screen says so). Seating requests are not promised. Keep reservation records only as long as needed. ADA: be ready to seat guests who need accessible seating; tell them to phone.
+
 ## WATCH LIST (check each time a page is touched, and monthly)
 - Texting: TCPA and FCC consent rules (they change; one-to-one consent rule was in court in 2025). CTIA messaging guidelines.
 - Email: CAN-SPAM. Inbox-provider sender rules (Gmail/Yahoo bulk sender rules).

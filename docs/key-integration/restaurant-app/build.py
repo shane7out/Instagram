@@ -193,6 +193,12 @@ def derive(b):
     c['photo_count'] = len(no_photo)
     c['gifts_count'] = len(d.get('gifts', []))
     c['name_upper'] = name.upper()
+    c.setdefault('reservations', None)
+    c['owner_tab_cols'] = 3 if b.get('reservations') else 4
+    c['owner_first_receipts'] = 'false' if b.get('reservations') else 'true'
+    c['owner_v1_hide'] = ' class="hide"' if b.get('reservations') else ''
+    c['loc_names'] = {l['id']: l['n'] for l in d.get('locations', [])}
+    c.setdefault('bot', {}).setdefault('reserveLine', 'For a table, please call us and a person will help.')
     c['ovh_small'] = min(18.5, round(250 / ((len(name) + 13) * 0.54), 1))
     lg = c.setdefault('legal', {})
     lg['operator_h'] = _esc(b['legalName'] + ', ' + b['legal']['address'] + ', telephone ' + b['phone'])
@@ -234,9 +240,10 @@ def build(slug):
             continue
         if tf in ('appetizers.html', 'photo-list.html') and not ctx['has_gifts']:
             continue
-        text = open(os.path.join(tdir, tf), encoding='utf-8').read()
-        if tf.endswith('.py'):
+        if os.path.isdir(os.path.join(tdir, tf)):
             continue
+        text = open(os.path.join(tdir, tf), encoding='utf-8').read()
+        text = re.sub(r'<!--INCLUDE ([\w.]+)-->', lambda m: open(os.path.join(tdir, 'parts', m.group(1)), encoding='utf-8').read(), text)
         text = render(text, ctx, slug + '/' + tf)
         text = apply_theme(text, b['theme'])
         if tf.endswith('.html'):

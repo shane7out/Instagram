@@ -434,11 +434,29 @@ body:not(.hascart){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .joinc{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 16px;padding:16px;text-align:center;background:var(--cream);color:#133524;border:3px solid var(--edge);border-radius:14px}.joinc b{font:900 21px/1.15 Lato,system-ui,sans-serif;color:var(--green)}.joinc span{font:700 16px/1.3 Lato,system-ui,sans-serif;max-width:300px;text-wrap:balance}.joinc .btn{margin-top:4px;width:100%;max-width:320px}
 body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.guest .monly{display:none!important}body.guest #vRw>*:not(.guestok){display:none!important}body.guest #cartBar{display:none!important}
 .md .ban{padding-left:54px!important;padding-right:54px!important}.md .ban .bn2 .hn{font-size:clamp(24px,7.4vw,38px)}@media (max-width:359px){#ovh{font-size:16.5px!important;letter-spacing:-.01em}.md .ban{padding-left:50px!important;padding-right:50px!important}}
+.rsb{display:block;width:100%;min-height:50px;padding:8px 6px;margin:0;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:var(--ink);font:900 16px/1.15 Lato,system-ui,sans-serif;text-align:center;cursor:pointer}
+.rsb small{display:block;margin-top:2px;font:700 12px/1.1 Lato,system-ui,sans-serif;color:var(--mute)}
+.rsb[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}.rsb[aria-pressed="true"] small{color:#e4eee8}
+.rsb[disabled]{opacity:.45;cursor:default;background:#ebf3ef}
+.rsg{display:grid;gap:8px;margin:0 0 14px}.rsg.c3{grid-template-columns:repeat(3,1fr)}.rsg.c4{grid-template-columns:repeat(4,1fr)}
+.rsh{margin:16px 0 8px;font:900 18px/1.2 Lato,system-ui,sans-serif;color:var(--deep)}.rsh:first-child{margin-top:2px}
+.rsl{display:block;margin:12px 0 4px;font:800 15px/1.2 Lato,system-ui,sans-serif;color:var(--mute)}
+#rsB input,#rsB textarea,#rsB select{width:100%;box-sizing:border-box;padding:12px;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:var(--ink);font:700 17px Lato,system-ui,sans-serif}
+#rsB textarea{min-height:64px;resize:vertical}
+.rsmsg{min-height:1.3em;margin:8px 0 0;font:800 15px/1.3 Lato,system-ui,sans-serif;color:var(--deep)}
+.rsok{text-align:center;padding:6px 0}.rsok .big{font:900 46px/1 Lato,system-ui,sans-serif;letter-spacing:.08em;color:var(--green)}.rsok h3{margin:8px 0 4px;font:900 22px/1.2 Lato,system-ui,sans-serif;color:var(--deep)}.rsok p{margin:6px 0;font:700 17px/1.35 Lato,system-ui,sans-serif;color:var(--ink)}
+.rsmy{margin:0 0 12px;padding:10px 12px;border:2px solid var(--edge);border-radius:12px;background:#f5f9f7}.rsmy b{display:block;font:900 17px/1.25 Lato,system-ui,sans-serif;color:var(--deep)}.rsmy small{display:block;margin:2px 0 8px;font:700 14px/1.3 Lato,system-ui,sans-serif;color:var(--mute)}
+.rsmy button{padding:8px 12px;border:2px solid var(--edge);border-radius:10px;background:#fff;color:var(--deep);font:900 14px Lato,system-ui,sans-serif;cursor:pointer}
+#rsMine{margin:0 0 12px;padding:10px 12px;border:2px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.08);color:var(--cream);font:700 16px/1.3 Lato,system-ui,sans-serif;text-align:center}#rsMine b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a2dca5;margin-bottom:2px}
+@media (max-width:359px){.rsg.c4{grid-template-columns:repeat(3,1fr)}.rsb{font-size:15px}}
+
 </style>
 <script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#143224}</style><meta name="theme-color" content="#143224"></head>
 <body>
 <div class="mv hide" id="mv" role="dialog" aria-modal="true" aria-label="Sample Pizzeria's menu"><div class="bar2"><b>The menu</b><button type="button" id="mz">Zoom in</button><button type="button" id="mx">Close</button></div><div class="sc"></div></div>
 <div class="os hide" id="os" role="dialog" aria-modal="true" aria-label="Order"><div class="bar2"><b id="osT">Order</b><a href="tel:+15550100123" id="osCall">Call</a><button type="button" id="osX">Close</button></div><div class="body" id="osB"></div><div class="foot2" id="osF"></div></div>
+<div class="os hide" id="rs" role="dialog" aria-modal="true" aria-label="Reserve a table"><div class="bar2"><b id="rsT">Reserve a table</b><a href="tel:+15550100123" id="rsCall" aria-label="Phone Sample Pizzeria, 555-010-0123" title="555-010-0123"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button type="button" id="rsX">Close</button></div><div class="body" id="rsB"></div><div class="foot2" id="rsF"></div></div>
+
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
  <div class="md"><button type="button" class="ovx" id="ovx" aria-label="Close this and look around first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="ban" role="img" aria-label="Sample Pizzeria Pizza and Pasta, Sampleton, since 1998"><span class="bn1">Sample Pizzeria</span><span class="bn2"><i></i><span class="hn">Sampleton</span><i></i></span><span class="bn3">Pizza &amp; Pasta &middot; Est. 1998</span></div>
@@ -462,7 +480,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 </div>
 <div class="col">
 <section id="sMain" class="lock">
- <div class="top"><img src="img/logo.png" alt="" width="36" height="34"><b>Sample Pizzeria<span>Rewards</span></b><a class="callb" id="phoneBtn" href="tel:+15550100123" aria-label="Phone Sample Pizzeria, 555-010-0123" title="555-010-0123"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button class="callb" id="homeBtn" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.8V20h4.5v-5.5h3V20H18V9.8"/></svg></button><button class="callb out" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="dd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="dd hide" id="dd" aria-label="Menu"><button type="button" data-go="home">Home</button><button type="button" data-go="join" class="gonly">Sign up or sign in</button><button type="button" data-go="menu">Menu &amp; Order</button><button type="button" data-go="rw">My Rewards</button><a class="ddi" href="sms:+15550100123"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Text us</span></a><a class="ddi" href="tel:+15550100123"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>555-010-0123</span></a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><button type="button" id="out" class="monly">Log out</button></nav></div>
+ <div class="top"><img src="img/logo.png" alt="" width="36" height="34"><b>Sample Pizzeria<span>Rewards</span></b><a class="callb" id="phoneBtn" href="tel:+15550100123" aria-label="Phone Sample Pizzeria, 555-010-0123" title="555-010-0123"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button class="callb" id="homeBtn" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.8V20h4.5v-5.5h3V20H18V9.8"/></svg></button><button class="callb out" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="dd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="dd hide" id="dd" aria-label="Menu"><button type="button" data-go="home">Home</button><button type="button" data-go="join" class="gonly">Sign up or sign in</button><button type="button" data-go="menu">Menu &amp; Order</button><button type="button" data-go="reserve">Reserve a table</button><button type="button" data-go="rw">My Rewards</button><a class="ddi" href="sms:+15550100123"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Text us</span></a><a class="ddi" href="tel:+15550100123"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>555-010-0123</span></a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><button type="button" id="out" class="monly">Log out</button></nav></div>
  <div class="hero" role="img" aria-label="The front of Sample Pizzeria Pizza and Pasta, Sampleton"><span class="plq plq2" aria-hidden="true">Est.<br>1998</span></div><div class="hstrip"><span class="bn2"><i></i><span class="hn">Sampleton</span><i></i></span></div>
  <div class="award" role="img" aria-label="Hand tossed since 1998"><i class="tl t1"></i><i class="tl t2"></i><span class="seal"><img src="img/logo.png" alt="" width="64" height="60"></span><div class="bn"><small>&#9733; Hand tossed &#9733;</small><em>fresh dough every morning,</em><b>since 1998</b></div></div>
 <p class="tagl">Pizza &bull; Pasta &bull; Salads</p>
@@ -472,6 +490,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <section class="joinc guestok" aria-label="Join Sample Pizzeria Rewards"><b>Join Sample Pizzeria Rewards</b><span>10% off your first bill, and 8% back in rewards on every bill.</span><button type="button" class="btn joinbtn">Sign up or sign in</button></section>
   <section id="promo" class="promo hide" aria-label="Your welcome offer: 10% off your first bill"><small>Your welcome offer</small><h2>10% off</h2><p>your first bill</p><p class="pnote">Show this code to your server, or order here and it is taken off for you.</p><div class="pcode">Code <b id="promoCode"></b></div></section>
   <div class="chip2" id="chip"></div>
+  <div class="two2 one"><button type="button" class="sbtn" id="rsOpen">Reserve a table</button></div><div id="rsMine" class="hide"></div>
   <div class="two2"><a class="sbtn" href="#specSec" id="goSpec">Specials by day</a></div>
   <div class="two2 one"><button type="button" class="sbtn" id="rcGo">Send receipt, earn rewards</button></div>
   <div id="today" class="today hide"></div>
@@ -524,7 +543,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><a class="callnum" href="tel:+15550100123" aria-label="Call Sample Pizzeria at 555-010-0123"><small>Tap to call</small><b>555-010-0123</b></a><a class="textbtn" href="sms:+15550100123" aria-label="Text Sample Pizzeria at 555-010-0123">Or text us<small>We text back as soon as we can.</small></a><span class="locs">Two locations in Sampleton</span></div>
 <script>
 (function(){
- var DEMO_FRESH=true,KEY='sp_rewards_demo_v1',$=function(i){return document.getElementById(i)};
+ var DEMO_FRESH=true,RES={"minParty":1,"maxParty":8,"slotMinutes":30,"leadMinutes":60,"daysAhead":30,"seatsPerSlot":24,"holdMinutes":15,"lastSeatingMin":60,"botLine":"You can reserve a table right here. For a group larger than 8, please phone us."},RESOPEN=null,RESPAINT=null,RESBOT=null,KEY='sp_rewards_demo_v1',$=function(i){return document.getElementById(i)};
  /* Free appetizer: guests pick ONE from this list (Toast appetizers). Shane/Sample Pizzeria choose which ones to keep. */
  var GIFTS=[{"id":"g0","g":"Starters","n":"Garlic Knots","img":"img/dish.jpg"},{"id":"g1","g":"Starters","n":"Mozzarella Sticks"},{"id":"g2","g":"Starters","n":"Side Salad"}];
  var REW=[{"id":"r1","n":"Garlic Knots","d":"Six, fresh from the oven","c":600,"img":"img/dish.jpg"},{"id":"r2","n":"Cheese Pizza","d":"Medium, classic","c":1500,"img":"img/dish.jpg"},{"id":"r3","n":"Tiramisu","d":"House made","c":800,"img":"img/dish.jpg"}];
@@ -638,7 +657,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
     row.appendChild(ac);d.appendChild(row)});B.appendChild(d)})}
  var BROWSE=false;function showJoin(){BROWSE=false;paint();var f=$('nm');window.scrollTo(0,0)}
  function paint(){
-  document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);
+  if(RESPAINT)RESPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);
   if(!S.on){var bt0=$('bot');if(bt0){if(BROWSE)bt0.classList.remove('hide');else bt0.classList.add('hide')}$('pts').textContent='$0.00';$('hn').textContent='';if(BROWSE){drawLocs();drawDays();renderMenu()}updateCart();return}
   $('hn').textContent=S.name;$('pts').textContent=usd(S.pts);
   var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');drawLocs();drawDays();renderMenu();updateCart();
@@ -706,6 +725,8 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  function botMenu(t){var stop={'the':1,'what':1,'whats':1,'how':1,'much':1,'does':1,'cost':1,'price':1,'prices':1,'you':1,'have':1,'any':1,'with':1,'for':1,'and':1,'are':1,'got':1,'can':1,'get':1,'menu':1,'food':1,'eat':1,'want':1,'something':1,'there':1,'your':1,'about':1,'show':1,'tell':1,'me':1,'is':1,'a':1,'an':1,'do':1};var tk=t.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>2&&!stop[w]});if(!tk.length)return null;var hits=[];MENU.forEach(function(g){g.i.forEach(function(x){var hay=(x[1]+' '+g.c+' '+x[2]).toLowerCase();var ok=tk.every(function(w){var w2=w.replace(/s$/,'');return hay.indexOf(w2)>-1});if(ok&&x[3]!==undefined)hits.push(x)})});if(!hits.length)return null;hits.sort(function(a,b){function sc(x){var n=x[1].toLowerCase();return tk.every(function(w){return n.indexOf(w.replace(/s$/,''))>-1})?0:1}return sc(a)-sc(b)});var out=hits.slice(0,6).map(function(x){return x[1]+(x[3]?' '+usd(x[3]):' (ask for the price)')});return 'Here is what I found: '+out.join(', ')+(hits.length>6?', and more on the Menu & Order tab.':'. You can add it on the Menu & Order tab.')}
  function botAnswer(q){var t=' '+q.toLowerCase().replace(/[^a-z0-9%$ ]/g,' ')+' ';function has(){for(var i=0;i<arguments.length;i++)if(t.indexOf(arguments[i])>-1)return true;return false}
   if(has('terms','privacy','my data','my information','delete my','unsubscribe',' stop ','opt out','opt-out','personal information'))return{t:'You can read the Terms and the Privacy Policy at the bottom of the app. To stop texts, reply STOP to any text. To unsubscribe from email, use the link in any email. To see, fix or delete your information, call us.',call:BOT_PH};
+  if(RESBOT){var rbr=RESBOT(has);if(rbr)return rbr}
+  if(!RES&&has('reservation','reserve','book a table','table for'))return{t:'For a table, please call us and a person will help.',call:BOT_PH};
   if(has(' app ','download','install','home screen','add to home','username','password','log in','login','sign in'))return{t:'You can put Sample Pizzeria on your phone like an app: on iPhone tap Share, then Add to Home Screen; on Android tap the menu, then Install app. There is no username and no password: you sign in with your email.',go:'rw',btn:'See the steps'};
   if(has(' cater','party',' event','large group','big group','banquet','private room'))return{t:'For parties and catering please call us and ask.',call:BOT_PH};
   if(has(' hello ',' hi ',' hey ','good morning','good evening'))return{t:"Hi! I'm Luigi. What can I answer for you?"};
@@ -723,7 +744,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   var m=botMenu(t);if(m)return{t:m};
   if(has.apply(null,["menu", "food", "eat", "hungry", "pizza", "pasta", "calzone"]))return{t:'Open the Menu & Order tab for the full menu and prices. Tell me a dish, like "pizza" or "calzone", and I will look it up.',go:'menu',btn:'Open the menu'};
   return{t:"I'm not sure about that one. Please call us and a person will help.",call:BOT_PH}}
- function botAsk(q){q=q.trim().slice(0,120);if(!q)return;botSay('u',q);var a=botAnswer(q);setTimeout(function(){botSay('b',a.t);if(a.call)botCall(a.call);if(a.text)botText(a.text);if(a.go){var b=document.createElement('button');b.type='button';b.className='bcall';b.style.border='0';b.textContent=a.btn;b.addEventListener('click',function(){botOpen(false);if(a.go==='menu')showTab('menu');else if(a.go==='rc'){$('rcGo').click()}else showTab('rw')});$('botM').appendChild(b);$('botM').scrollTop=$('botM').scrollHeight}},250)}
+ function botAsk(q){q=q.trim().slice(0,120);if(!q)return;botSay('u',q);var a=botAnswer(q);setTimeout(function(){botSay('b',a.t);if(a.call)botCall(a.call);if(a.text)botText(a.text);if(a.go){var b=document.createElement('button');b.type='button';b.className='bcall';b.style.border='0';b.textContent=a.btn;b.addEventListener('click',function(){botOpen(false);if(a.go==='menu')showTab('menu');else if(a.go==='rc'){$('rcGo').click()}else if(a.go==='res'){if(RESOPEN)RESOPEN()}else showTab('rw')});$('botM').appendChild(b);$('botM').scrollTop=$('botM').scrollHeight}},250)}
  function botOpen(on){var P=$('botP'),B=$('botBtn');P.classList.toggle('hide',!on);B.classList.toggle('hide',on);B.setAttribute('aria-expanded',on?'true':'false');if(on){if(!$('botM').childNodes.length){botSay('b',"I'm Luigi. What can I answer for you?");botSay('b','Ask me about the menu, hours, specials, your rewards, or catering.')}setTimeout(function(){$('botI').focus()},60)}else{try{B.focus()}catch(e){}}}
  $('botBtn').addEventListener('click',function(){botOpen(true)});$('botX').addEventListener('click',function(){botOpen(false)});
  $('botF').addEventListener('submit',function(e){e.preventDefault();var i=$('botI');botAsk(i.value);i.value=''});
@@ -780,7 +801,7 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  mb.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.contains('hide');dd.classList.toggle('hide',!o);mb.setAttribute('aria-expanded',o?'true':'false')});
  function goHome(){showTab('menu');window.scrollTo(0,0)}
  $('homeBtn').addEventListener('click',function(){close();goHome()});
- dd.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){var g=b.getAttribute('data-go');close();if(g==='join')showJoin();else if(g==='home')goHome();else{showTab(g);window.scrollTo(0,0)}}else if(e.target.closest('a'))close()});
+ dd.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){var g=b.getAttribute('data-go');close();if(g==='join')showJoin();else if(g==='home')goHome();else if(g==='reserve'){if(RESOPEN)RESOPEN()}else{showTab(g);window.scrollTo(0,0)}}else if(e.target.closest('a'))close()});
  document.addEventListener('click',function(e){if(!dd.classList.contains('hide')&&!dd.contains(e.target))close()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  $('out').addEventListener('click',close)})();
@@ -791,6 +812,73 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  function setTopH(){var t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--topH',t.offsetHeight+'px')}setTopH();window.addEventListener('resize',setTopH);
  handleReturn();
  fixAll();
+ /* Johnny's wave is a slow animation; people who ask their phone for less motion get him standing still. */
+ try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)[].forEach.call(document.querySelectorAll('#bison animateTransform'),function(a){a.parentNode.removeChild(a)})}catch(e){}
+ /* RESERVATIONS (demo). A table is booked here and shows on the owner screen on this device. A live restaurant needs the real database and a way to confirm by message (see README). Nothing is sent anywhere. */
+ (function(){
+  var C=RES,DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],R=null,mineOpen=false;
+  function pad(n){return (n<10?'0':'')+n}
+  function nowIn(tz){var o={};new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});return{y:+o.year,m:+o.month,d:+o.day,h:(+o.hour)%24,mi:+o.minute}}
+  function ymd(y,m,d){return y+'-'+pad(m)+'-'+pad(d)}
+  function addDays(s,n){var p=s.split('-'),t=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n));return ymd(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate())}
+  function dow(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()}
+  function today(L){var n=nowIn(L.tz);return ymd(n.y,n.m,n.d)}
+  function nowMin(L){var n=nowIn(L.tz);return n.h*60+n.mi}
+  function dlabel(s,t0){if(s===t0)return['Today',MN[+s.slice(5,7)-1]+' '+(+s.slice(8))];if(s===addDays(t0,1))return['Tomorrow',MN[+s.slice(5,7)-1]+' '+(+s.slice(8))];return[DN[dow(s)],MN[+s.slice(5,7)-1]+' '+(+s.slice(8))]}
+  function t12(hm){var p=hm.split(':'),h=(+p[0])%24,m=+p[1];return (h%12||12)+':'+pad(m)+' '+(h<12?'AM':'PM')}
+  function longDate(s){var p=s.split('-');return DN[dow(s)]+', '+MN[+p[1]-1]+' '+(+p[2])}
+  function spots(){return LOCS.filter(function(L){return L.reserve!==false})}
+  function slots(L,s){var h=L.h[dow(s)];if(!h)return[];var out=[],last=h[1]*60-C.lastSeatingMin;for(var t=h[0]*60;t<=last;t+=C.slotMinutes)out.push(pad(Math.floor(t/60)%24)+':'+pad(t%60));return out}
+  function active(r){return r.status==='booked'||r.status==='seated'}
+  function used(loc,date,time){var o=ostore();return (o.reservations||[]).reduce(function(a,r){return a+(r.loc===loc&&r.date===date&&r.time===time&&active(r)?r.party:0)},0)}
+  function mineList(){var o=ostore(),ids=S.myRes||[];return (o.reservations||[]).filter(function(r){return ids.indexOf(r.id)>-1&&r.status==='booked'}).filter(function(r){var L=locById(r.loc);return r.date>today(L)||(r.date===today(L)&&r.time>=pad(Math.floor(nowMin(L)/60))+':'+pad(nowMin(L)%60))}).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1})}
+  function paintMine(){var b=$('rsMine');if(!b)return;var l=mineList();b.classList.toggle('hide',!l.length);b.textContent='';if(!l.length)return;var r=l[0],L=locById(r.loc);b.appendChild(el('b',null,'Your table'));b.appendChild(document.createTextNode(longDate(r.date)+' \u00b7 '+t12(r.time)+' \u00b7 '+r.party+(r.party===1?' person':' people')+(spots().length>1?' \u00b7 '+L.n:'')))}
+  function open(){var sp=spots();if(!sp.length)return;R={loc:sp.some(function(x){return x.id===S.loc})?S.loc:sp[0].id,date:null,party:null,time:null,name:S.name||'',ph:S.ph||'',note:'',done:null};$('rs').classList.remove('hide');document.body.style.overflow='hidden';draw()}
+  function close(){$('rs').classList.add('hide');document.body.style.overflow='';R=null;paintMine()}
+  function btn(label,sub,on,dis,fn){var b=el('button','rsb');b.type='button';b.setAttribute('aria-pressed',on?'true':'false');b.appendChild(document.createTextNode(label));if(sub){var s=document.createElement('small');s.textContent=sub;b.appendChild(s)}if(dis)b.disabled=true;else b.addEventListener('click',fn);return b}
+  function draw(){var B=$('rsB'),F=$('rsF');B.textContent='';F.textContent='';
+   if(R.done){return drawDone(B,F)}
+   var L=locById(R.loc),t0=today(L),sp=spots();
+   var my=mineList();if(my.length){var mm=el('div','rsmy');my.forEach(function(r){var LL=locById(r.loc),d=el('div');d.appendChild(el('b',null,longDate(r.date)+' \u00b7 '+t12(r.time)));d.appendChild(el('small',null,r.party+(r.party===1?' person':' people')+' \u00b7 '+LL.n+' \u00b7 code '+r.code));var cb=el('button',null,'Cancel this table');cb.type='button';cb.addEventListener('click',function(){if(cb.getAttribute('data-sure')!=='1'){cb.setAttribute('data-sure','1');cb.textContent='Tap again to cancel';return}cancel(r.id);draw()});d.appendChild(cb);mm.appendChild(d)});B.appendChild(el('div','rsh','Your tables'));B.appendChild(mm)}
+   if(sp.length>1){B.appendChild(el('div','rsh','Where'));var pg=el('div','pkg');pg.setAttribute('role','radiogroup');pg.setAttribute('aria-label','Restaurant location');sp.forEach(function(x){var on=x.id===R.loc,b=el('button','pk');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',on?'true':'false');var t=el('b');t.appendChild(document.createTextNode(x.n));t.appendChild(el('span','dot'));b.appendChild(t);b.appendChild(el('small',null,x.a1+', '+x.a2));b.addEventListener('click',function(){R.loc=x.id;R.date=null;R.time=null;draw()});pg.appendChild(b)});B.appendChild(pg)}
+   B.appendChild(el('div','rsh','Which day'));var dg=el('div','rsg c3');for(var i=0;i<12;i++){(function(s){var h=L.h[dow(s)],lab=dlabel(s,t0);dg.appendChild(btn(lab[0],lab[1]+(h?'':' \u00b7 closed'),R.date===s,!h,function(){R.date=s;R.time=null;draw()}))})(addDays(t0,i))}B.appendChild(dg);
+   var dl=el('label','rsl','Another day'),di=el('input');di.type='date';di.min=t0;di.max=addDays(t0,C.daysAhead);di.setAttribute('aria-label','Pick another day');if(R.date&&R.date>addDays(t0,11))di.value=R.date;di.addEventListener('change',function(){if(di.value&&di.value>=t0&&di.value<=addDays(t0,C.daysAhead)){R.date=di.value;R.time=null;draw()}});B.appendChild(dl);B.appendChild(di);
+   B.appendChild(el('div','rsh','How many people'));var pgd=el('div','rsg c4');for(var n=C.minParty;n<=C.maxParty;n++){(function(n){pgd.appendChild(btn(String(n),'',R.party===n,false,function(){R.party=n;R.time=null;draw()}))})(n)}B.appendChild(pgd);
+   var big=el('a','call','Larger group? Phone '+L.ph);big.href=tel(L.ph);big.style.display='block';big.style.textAlign='center';big.style.margin='0 0 6px';B.appendChild(big);
+   B.appendChild(el('div','rsh','What time'));
+   if(!R.date||!R.party){B.appendChild(el('p','rsl','Pick a day and how many people to see the times.'))}
+   else{var ss=slots(L,R.date),now=nowMin(L),tg=el('div','rsg c3'),any=false;ss.forEach(function(t){var p=t.split(':'),m=(+p[0])*60+(+p[1]),past=R.date===t0&&m<now+C.leadMinutes,full=!past&&used(R.loc,R.date,t)+R.party>C.seatsPerSlot;if(!past&&!full)any=true;tg.appendChild(btn(t12(t),full?'Full':'',R.time===t,past||full,function(){R.time=t;draw()}))});B.appendChild(tg);if(!ss.length)B.appendChild(el('p','rsl','Closed that day. Please pick another day.'));else if(!any)B.appendChild(el('p','rsl','No tables left that day. Please pick another day, or phone us.'))}
+   B.appendChild(el('div','rsh','Who is coming'));
+   var l1=el('label','rsl','Name'),n1=el('input');n1.id='rsName';n1.maxLength=40;n1.value=R.name;n1.autocomplete='name';n1.addEventListener('input',function(){R.name=n1.value;foot()});l1.setAttribute('for','rsName');
+   var l2=el('label','rsl','Mobile phone'),n2=el('input');n2.id='rsPh';n2.type='tel';n2.inputMode='tel';n2.maxLength=20;n2.value=R.ph;n2.autocomplete='tel';n2.addEventListener('input',function(){R.ph=n2.value;foot()});l2.setAttribute('for','rsPh');
+   var l3=el('label','rsl','Anything we should know? (optional)'),n3=el('textarea');n3.id='rsNote';n3.maxLength=140;n3.value=R.note;n3.addEventListener('input',function(){R.note=n3.value});l3.setAttribute('for','rsNote');
+   [l1,n1,l2,n2,l3,n3].forEach(function(x){B.appendChild(x)});
+   B.appendChild(el('p','rsl','We keep your table for '+C.holdMinutes+' minutes after your time. We use your name and phone only for this table. We cannot promise a seating request.'));
+   var msg=el('p','rsmsg');msg.id='rsMsg';msg.setAttribute('role','alert');B.appendChild(msg);
+   var go=el('button','btn','Reserve this table');go.type='button';go.id='rsGo';go.addEventListener('click',submit);F.appendChild(go);
+   var bk=el('button','mbtn','Back to the menu');bk.type='button';bk.style.color='#d2e0d6';bk.addEventListener('click',close);F.appendChild(bk);foot()}
+  function foot(){var g=$('rsGo');if(!g||!R)return;var ok=R.loc&&R.date&&R.party&&R.time&&R.name.trim().length>0&&R.ph.replace(/\D/g,'').length>=10;g.disabled=!ok;g.textContent=ok?'Reserve '+t12(R.time)+' for '+R.party:'Reserve this table'}
+  function submit(){var m=$('rsMsg'),o=ostore();o.reservations=o.reservations||[];var digits=R.ph.replace(/\D/g,'').slice(-10);
+   var L=locById(R.loc),t0=today(L);if(R.date===t0&&(+R.time.slice(0,2))*60+(+R.time.slice(3))<nowMin(L)+C.leadMinutes){m.textContent='That time has passed. Please pick a later time.';return}
+   if(used(R.loc,R.date,R.time)+R.party>C.seatsPerSlot){m.textContent='Sorry, that time just filled up. Please pick another.';draw();return}
+   var mine=o.reservations.filter(function(r){return r.status==='booked'&&r.ph.replace(/\D/g,'').slice(-10)===digits});
+   if(mine.some(function(r){return r.date===R.date&&r.time===R.time})){m.textContent='You already have a table at that time.';return}
+   if(mine.length>=3){m.textContent='You have 3 tables booked. Please cancel one first, or phone us.';return}
+   var id='R'+Date.now().toString(36),rec={id:id,code:String(1000+Math.floor(Math.random()*9000)),loc:R.loc,date:R.date,time:R.time,party:R.party,name:R.name.trim().slice(0,40),ph:R.ph.trim().slice(0,20),note:R.note.trim().slice(0,140),status:'booked',by:'guest',at:Date.now()};
+   o.reservations.push(rec);osave(o);if(!S.myRes)S.myRes=[];S.myRes.push(id);save();R.done=rec;draw()}
+  function cancel(id){var o=ostore();(o.reservations||[]).forEach(function(r){if(r.id===id&&r.status==='booked'){r.status='cancelled';r.by='guest';r.decidedAt=Date.now()}});osave(o)}
+  function ics(r){var L=locById(r.loc),d=r.date.replace(/-/g,''),t=r.time.replace(':','')+'00',e=(function(){var h=(+r.time.slice(0,2))*60+(+r.time.slice(3))+90;return pad(Math.floor(h/60)%24)+pad(h%60)+'00'})();
+   var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sample Pizzeria//Reservations//EN','BEGIN:VEVENT','UID:'+r.id+'@reservation','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+d+'T'+t,'DTEND:'+d+'T'+e,'SUMMARY:Table for '+r.party+' at Sample Pizzeria','LOCATION:'+L.a1+', '+L.a2,'DESCRIPTION:Reservation code '+r.code+'. We keep the table for '+C.holdMinutes+' minutes. Phone '+L.ph+'.','END:VEVENT','END:VCALENDAR'];return lines.join('\r\n')}
+  function drawDone(B,F){var r=R.done,L=locById(r.loc);$('rsT').textContent='Table reserved';var ok=el('div','rsok');ok.appendChild(el('div','big',r.code));ok.appendChild(el('h3',null,'Table for '+r.party+(r.party===1?' person':' people')));ok.appendChild(el('p',null,longDate(r.date)+' at '+t12(r.time)));ok.appendChild(el('p',null,L.n+', '+L.a1+', '+L.a2));ok.appendChild(el('p',null,'Say your name or code '+r.code+' when you arrive. We keep your table for '+C.holdMinutes+' minutes.'));
+   var cal=el('button','mbtn','Add to my calendar');cal.type='button';cal.style.color='var(--deep)';cal.addEventListener('click',function(){var bl=new Blob([ics(r)],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='table-reservation.ics';document.body.appendChild(a);a.click();a.remove()});ok.appendChild(cal);
+   var ph=el('a','call','Phone '+L.ph+' to change it');ph.href=tel(L.ph);ph.style.display='block';ph.style.margin='10px 0 0';ok.appendChild(ph);B.appendChild(ok);
+   var dn=el('button','btn','Done');dn.type='button';dn.addEventListener('click',function(){$('rsT').textContent='Reserve a table';close()});F.appendChild(dn)}
+  $('rsOpen').addEventListener('click',open);$('rsX').addEventListener('click',function(){$('rsT').textContent='Reserve a table';close()});
+  RESOPEN=open;RESPAINT=paintMine;
+  RESBOT=function(has){if(!has('reserv','book a table','a table','table for','reserve'))return null;var L=spots();var t=C.botLine;return{t:t,go:'res',btn:'Reserve a table'}};
+  window.addEventListener('storage',function(e){if(e.key===OKEY){paintMine();if(R&&!R.done)draw()}});
+  paintMine();
+ })();
 })();
 </script>
 <p class="legal" style="text-align:center;margin:0;padding:14px 16px 4px;background:#133524;font:800 14px/1.3 Lato,system-ui,sans-serif"><a href="terms.html" style="color:#d2e0d6">Terms</a> &middot; <a href="privacy.html" style="color:#d2e0d6">Privacy</a> &middot; <a href="accessibility.html" style="color:#d2e0d6">Accessibility</a></p>

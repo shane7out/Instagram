@@ -108,5 +108,16 @@
   "county": "Dallas County, Texas",
   "alcohol": true,
   "stateRightsHtml": "<li><b>Texas residents:</b> SAMPLE TEXT ONLY. A Texas attorney must write the real privacy-rights line before this restaurant launches.</li>"
+ },
+ "reservations": {
+  "minParty": 1,
+  "maxParty": 8,
+  "slotMinutes": 30,
+  "leadMinutes": 60,
+  "daysAhead": 30,
+  "seatsPerSlot": 24,
+  "holdMinutes": 15,
+  "lastSeatingMin": 60,
+  "botLine": "You can reserve a table right here. For a group larger than 8, please phone us."
  }
 }
