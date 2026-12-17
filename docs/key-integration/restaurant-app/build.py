@@ -195,6 +195,7 @@ def derive(b):
     c['name_upper'] = name.upper()
     c.setdefault('reservations', None)
     c.setdefault('waitlist', None)
+    c['faceLogin'] = bool(b.get('faceLogin', True))
     c['tables_ui'] = bool(c['reservations'] or c['waitlist'])
     c['table_row_class'] = 'two2' if (c['reservations'] and c['waitlist']) else 'two2 one'
     c['num_res'] = 16

@@ -31,6 +31,8 @@ HONEST LIMIT: no website can make a business "impossible to sue". This register 
 
 13. WAITLIST (added 2026-12-17, demo only): the optional 'text me when my table is ready' tick is separate from marketing consent, unticked by default, one message only, with rates and STOP wording; before real texting, record the consent (number, wording version, time) and honour STOP at once (TCPA). Wait times are labelled a guess, never a promise (deceptive-claim risk if they are shown as exact). No fees or deposits. Keep names and phone numbers only as long as needed; remove entries after the night. Confirm Johnny Mac's wants a waitlist before launch.
 
+14. FACE SIGN-IN (added 2026-12-17): built so the face never leaves the phone (passkey with user verification; the app only gets yes or no). That keeps us outside most biometric-privacy duties, but state laws differ (Illinois BIPA, Texas, Washington and others cover a business that collects or stores face or fingerprint data): never add our own face matching, face photos or camera-based recognition without a lawyer. Terms and Privacy say plainly that we do not receive or keep face data. Keep email as a second way in (accessibility and phones without it). Do not say 'secure' or 'cannot be hacked'. The live version must check the signature on the server. Say 'your face' or 'face unlock'; Face ID and Touch ID are Apple names, used only to describe the phone's feature.
+
 ## WATCH LIST (check each time a page is touched, and monthly)
 - Texting: TCPA and FCC consent rules (they change; one-to-one consent rule was in court in 2025). CTIA messaging guidelines.
 - Email: CAN-SPAM. Inbox-provider sender rules (Gmail/Yahoo bulk sender rules).

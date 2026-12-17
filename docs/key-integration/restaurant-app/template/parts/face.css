@@ -1,0 +1,2 @@
+.facebox{margin:0 0 14px;text-align:center}.facebtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}.facebtn svg{width:26px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.facec{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;padding:14px 16px;text-align:center}.facec b{font:900 19px/1.2 Lato,system-ui,sans-serif;color:var(--deep)}.facec span{font:700 16px/1.35 Lato,system-ui,sans-serif;color:var(--ink)}.facec .btn{margin-top:4px}

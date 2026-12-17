@@ -46,9 +46,14 @@ Run the contrast check after changing colors (the a11y script in the notes), and
 4. **A texting number that can receive texts** and a person who answers; a texting service later (a new outside host needs Shane's OK).
 5. **The facts**: menu and prices from the restaurant's own system, hours, addresses, what the owner approves (percentages, expiry, the first-bill offer).
 
+## Face sign-in
+
+On by default (`"faceLogin": false` in `brand.json` turns it off). After joining, a member is offered "Turn on face sign-in"; from then on the sign-in pop-up shows "Sign in with your face". It uses the phone's own face check through the browser's passkey feature (WebAuthn with user verification required): Face ID on iPhone (iOS 16 or newer), face or fingerprint unlock on Android. The app and Key Technologies never receive a picture or scan of a face; the phone only answers yes or no. Email sign-in stays as the fallback. The sign-in button only appears on phones that can do it.
+**Demo vs live:** in the demo the phone's yes restores the saved member on that phone. A live restaurant keeps the passkey's public key on the server and checks the signature there (the same one-time Mac step as the live database), which is what makes it a real login rather than a phone unlock. A passkey belongs to the web address it was made on: if a restaurant later moves to its own domain, members turn it on again.
+
 ## Check everything with one command
 
-`python3 docs/key-integration/restaurant-app/run_tests.py` builds every brand, serves the site on a spare port and runs 39 checks per restaurant: sign-up form starts empty, the X, guest browsing, same-size bar buttons, order math from the brand's own percentages, clear and blurry receipts, helper answers, reservations, the owner Tables tab, the waitlist (open and closed), no sideways scroll at 320, 390 and 768 px, Escape closes the sheets, legal pages load, no script errors. Run it after any change to the template. (Needs Playwright, already installed in the sessions.)
+`python3 docs/key-integration/restaurant-app/run_tests.py` builds every brand, serves the site on a spare port and runs 45 checks per restaurant: sign-up form starts empty, the X, guest browsing, same-size bar buttons, order math from the brand's own percentages, clear and blurry receipts, helper answers, reservations, the owner Tables tab, the waitlist (open and closed), no sideways scroll at 320, 390 and 768 px, Escape closes the sheets, legal pages load, no script errors. Run it after any change to the template. (Needs Playwright, already installed in the sessions.)
 
 ## Reservations (demo)
 

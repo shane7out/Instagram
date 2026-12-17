@@ -434,6 +434,9 @@ body:not(.hascart){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .joinc{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 16px;padding:16px;text-align:center;background:var(--cream);color:#0b3d1f;border:3px solid var(--edge);border-radius:14px}.joinc b{font:900 21px/1.15 Lato,system-ui,sans-serif;color:var(--green)}.joinc span{font:700 16px/1.3 Lato,system-ui,sans-serif;max-width:300px;text-wrap:balance}.joinc .btn{margin-top:4px;width:100%;max-width:320px}
 body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.guest .monly{display:none!important}body.guest #vRw>*:not(.guestok){display:none!important}body.guest #cartBar{display:none!important}
 .md .ban{padding-left:54px!important;padding-right:54px!important}.md .ban .bn2 .hn{font-size:clamp(24px,7.4vw,38px)}@media (max-width:359px){#ovh{font-size:18.5px!important;letter-spacing:-.01em}.md .ban{padding-left:50px!important;padding-right:50px!important}}
+.facebox{margin:0 0 14px;text-align:center}.facebtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}.facebtn svg{width:26px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.facec{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;padding:14px 16px;text-align:center}.facec b{font:900 19px/1.2 Lato,system-ui,sans-serif;color:var(--deep)}.facec span{font:700 16px/1.35 Lato,system-ui,sans-serif;color:var(--ink)}.facec .btn{margin-top:4px}
+
 .rsb{display:block;width:100%;min-height:50px;padding:8px 6px;margin:0;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:var(--ink);font:900 16px/1.15 Lato,system-ui,sans-serif;text-align:center;cursor:pointer}
 .rsb small{display:block;margin-top:2px;font:700 12px/1.1 Lato,system-ui,sans-serif;color:var(--mute)}
 .rsb[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}.rsb[aria-pressed="true"] small{color:#e2f0e6}
@@ -469,6 +472,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  <div class="md"><button type="button" class="ovx" id="ovx" aria-label="Close this and look around first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="ban" role="img" aria-label="Johnny Mac's Sports Bar and Grill, Henderson, since 1983"><span class="bn1">Johnny Mac's</span><span class="bn2"><i></i><span class="hn">Henderson</span><i></i></span><span class="bn3">Sports Bar &amp; Grill &middot; Est. 1983</span></div>
   <div class="in">
+   <div id="faceBox" class="facebox hide"><button type="button" class="btn facebtn" id="faceBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10v1.5M15 10v1.5M12 10v4h-1.2M9 16.5c1.8 1.4 4.2 1.4 6 0"/></svg>Sign in with your face</button><p class="fine2" id="faceNote">Your phone checks your face. We never see it.</p></div>
    <h1 id="ovh">Join Johnny Mac's Rewards</h1>
    <div class="gift" id="ovgift"><b>Join today and get:</b><ul><li>5% off your first bill</li><li>10% back in rewards,&nbsp;app&nbsp;only</li><li>A treat on your birthday</li><li>A treat on your anniversary</li><li>First word on new specials</li></ul></div>
    <form id="fLogin" autocomplete="off">
@@ -495,6 +499,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  <div class="tabs2" role="tablist" aria-label="Screens"><button type="button" role="tab" id="tabMenu" aria-selected="true">Menu &amp; Order</button><button type="button" role="tab" id="tabRw" aria-selected="false">My Rewards</button></div>
 
  <div id="vMenu">
+  <div id="faceNudge" class="facec monly hide"><b>Sign in with just a look</b><span>Your phone checks your face. We never see it.</span><button type="button" class="btn" id="faceNudgeOn">Turn on face sign-in</button><button type="button" class="mbtn" id="faceNudgeNo" style="color:var(--deep)">Not now</button></div>
   <section class="joinc guestok" aria-label="Join Johnny Mac's Rewards"><b>Join Johnny Mac's Rewards</b><span>5% off your first bill, and 10% back in rewards on every bill.</span><button type="button" class="btn joinbtn">Sign up or sign in</button></section>
   <section id="promo" class="promo hide" aria-label="Your welcome offer: 5% off your first bill"><small>Your welcome offer</small><h2>5% off</h2><p>your first bill</p><p class="pnote">Show this code to your server, or order here and it is taken off for you.</p><div class="pcode">Code <b id="promoCode"></b></div></section>
   <img class="wmap" src="img/mississippi-wings-lens.jpg" alt="We serve more wings than anyone else west of the Mississippi River. A map of the United States with the Mississippi River, and a magnifying glass over Nevada showing Johnny Mac's two Henderson locations, Boulder Highway and Water Street, plus Cedar City, Utah." width="1080" height="1290">
@@ -519,6 +524,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <div class="guestok joinwrap2"><section class="joinc guestok" aria-label="Join Johnny Mac's Rewards"><b>Join Johnny Mac's Rewards</b><span>5% off your first bill, and 10% back in rewards on every bill.</span><button type="button" class="btn joinbtn">Sign up or sign in</button></section></div>
   <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
   <a class="callrow guestok" href="tel:+17025642121" aria-label="Talk to a person at Johnny Mac's, 702-564-2121"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><b>Prefer to talk to&nbsp;a&nbsp;person?</b><small>702-564-2121</small></span></a>
+  <div id="faceCard" class="panel facec monly hide"><b>Sign in with your face</b><span id="faceTxt"></span><button type="button" class="btn" id="faceOn">Turn on face sign-in</button></div>
   <div class="panel pc"><div class="hi">Your rewards</div><div class="pts" id="pts"></div><div class="pl">to spend</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
   <div class="rib tgt" id="rcSec">Rewards from receipts</div>
   <div id="receipt" class="panel rcp"><ol class="rcs"><li><b>1</b><span>Take a photo of your receipt</span></li><li><b>2</b><span>It is checked and your rewards are added at once</span></li></ol><p class="rcr">You earn 10% back, to the penny, on every receipt.</p><p class="rcn">Rewards come only through this app: order here, or send a photo of your receipt.</p><div class="rcex"><div><span>Spend $5.35</span><b>Earn $0.54</b></div><div><span>Spend $42.80</span><b>Earn $4.28</b></div></div>
@@ -564,14 +570,14 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><a class="callnum" href="tel:+17025642121" aria-label="Call Johnny Mac's at 702-564-2121"><small>Tap to call</small><b>702-564-2121</b></a><a class="textbtn" href="sms:+17025642121" aria-label="Text Johnny Mac's at 702-564-2121">Or text us<small>We text back as soon as we can.</small></a><span class="locs">Three locations: two in Henderson, Nevada &bull; one in Cedar City, Utah</span></div>
 <script>
 (function(){
- var DEMO_FRESH=true,RES={"minParty":1,"maxParty":8,"slotMinutes":30,"leadMinutes":60,"daysAhead":30,"seatsPerSlot":40,"holdMinutes":15,"lastSeatingMin":60,"botLine":"You can reserve a table right here: pick the day, how many people and the time. For a group larger than 8, please phone us."},RESOPEN=null,RESPAINT=null,RESBOT=null,WL={"maxParty":8,"baseMinutes":10,"minutesPerParty":6,"maxWaiting":25,"closeCutoffMin":45,"holdMinutes":10},WLOPEN=null,WLPAINT=null,WLBOT=null,KEY='jm_rewards_demo_v8',$=function(i){return document.getElementById(i)};
+ var DEMO_FRESH=true,RES={"minParty":1,"maxParty":8,"slotMinutes":30,"leadMinutes":60,"daysAhead":30,"seatsPerSlot":40,"holdMinutes":15,"lastSeatingMin":60,"botLine":"You can reserve a table right here: pick the day, how many people and the time. For a group larger than 8, please phone us."},RESOPEN=null,RESPAINT=null,RESBOT=null,WL={"maxParty":8,"baseMinutes":10,"minutesPerParty":6,"maxWaiting":25,"closeCutoffMin":45,"holdMinutes":10},WLOPEN=null,WLPAINT=null,WLBOT=null,FACESNAP=null,FACEPAINT=null,KEY='jm_rewards_demo_v8',$=function(i){return document.getElementById(i)};
  /* Free appetizer: guests pick ONE from this list (Toast appetizers). Shane/Johnny Mac's choose which ones to keep. */
  var GIFTS=[{"id":"g0","g":"Fried favorites","n":"Mozzarella Sticks","photoNote":"Pull one apart so the cheese stretches."},{"id":"g1","g":"Fried favorites","n":"Zucchini Sticks"},{"id":"g2","g":"Fried favorites","n":"Mushroom Caps"},{"id":"g3","g":"Fried favorites","n":"Fried Pickle Spears"},{"id":"g4","g":"Fried favorites","n":"Cowboy Bites","photoNote":"Tell us what is in them."},{"id":"g5","g":"Fried favorites","n":"Southwest Eggrolls","photoNote":"Cut one in half to show the filling."},{"id":"g6","g":"Fries and rings","n":"French Fries"},{"id":"g7","g":"Fries and rings","n":"Cajun Fries"},{"id":"g8","g":"Fries and rings","n":"Garlic Parm Fries"},{"id":"g9","g":"Fries and rings","n":"Cheese Fries"},{"id":"g10","g":"Fries and rings","n":"Onion Rings"},{"id":"g11","g":"Bread and hot plates","n":"Homemade Garlic Bread","img":"img/garlicbread.jpg"},{"id":"g12","g":"Bread and hot plates","n":"Garlic Bread (4)","hasPhoto":true},{"id":"g13","g":"Bread and hot plates","n":"Appetizer Meatballs"},{"id":"g14","g":"Bread and hot plates","n":"Pretzel"},{"id":"g15","g":"Fresh and snacks","n":"Veggie Tray"},{"id":"g16","g":"Fresh and snacks","n":"Bag of Chips"}];
  var REW=[{"id":"gb","n":"Garlic Bread","d":"4 pieces, fresh from the oven","c":395,"img":"img/garlicbread.jpg"},{"id":"cn","n":"Cannolis","d":"Made fresh","c":995,"img":"img/cannoli.jpg"},{"id":"bg","n":"Classic Burger","d":"Juicy, grilled to order","c":1395,"img":"img/real-burger.jpg"},{"id":"wg","n":"Wings, 1 lb","d":"Your choice of signature sauce","c":1800,"img":"img/real-wings-orange.jpg"},{"id":"rb","n":"Roast Beef on Weck","d":"On a Kimmelweck roll, with au jus","c":1995,"img":"img/roastbeef.jpg"},{"id":"pz","n":"16\" NY Cheese Pizza","d":"Traditional New York style","c":2195,"img":"img/real-pizza-slice.jpg"}];
  function fresh(){return{on:false,name:'',pts:0,done:{},gift:null,act:[],cart:{},free:[],orderNo:1040,last:null,first:null,useRw:false}}
  var OKEY='jm_owner_demo_v1';
  var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S.pts!=='number')S=fresh();if(DEMO_FRESH&&!/[?&](live|oobCode)=/.test(location.search)){S=fresh();try{localStorage.removeItem(KEY)}catch(e){}}if(!S.cart)S.cart={};if(!S.free)S.free=[];if(!('bd' in S))S.bd=null;if(!('an' in S))S.an=null;if(!('c' in S))S.c=null;if(!('first' in S))S.first=null;if(!('useRw' in S))S.useRw=false;if(!('ph' in S))S.ph='';if(!('ad' in S))S.ad=null;
- function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{osyncMember()}catch(e){}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{osyncMember()}catch(e){}try{if(FACESNAP)FACESNAP()}catch(e){}}
  function setText(e,x){if(typeof x!=='string'){e.textContent=x;return}x=x.replace(/\u00a0/g,' ');var w=x.split(' ');if(w.length<2){e.textContent=x;return}
   e.textContent=w.length<=3?x.replace(/ /g,'\u00a0'):w.slice(0,-3).join(' ')+' '+w.slice(-3).join('\u00a0')}
  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null){if(t==='button'||(t==='span'&&c==='dot'))e.textContent=x;else setText(e,String(x))}return e}
@@ -678,7 +684,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
     row.appendChild(ac);d.appendChild(row)});B.appendChild(d)})}
  var BROWSE=false;function showJoin(){BROWSE=false;paint();var f=$('nm');window.scrollTo(0,0)}
  function paint(){
-  if(RESPAINT)RESPAINT();if(WLPAINT)WLPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);
+  if(FACEPAINT)FACEPAINT();if(RESPAINT)RESPAINT();if(WLPAINT)WLPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);
   if(!S.on){var bt0=$('bot');if(bt0){if(BROWSE)bt0.classList.remove('hide');else bt0.classList.add('hide')}$('pts').textContent='$0.00';$('hn').textContent='';if(BROWSE){drawLocs();drawDays();renderMenu()}updateCart();return}
   $('hn').textContent=S.name;$('pts').textContent=usd(S.pts);
   var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');drawLocs();drawDays();renderMenu();updateCart();
@@ -957,6 +963,32 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
   WLBOT=function(has){if(!has('waitlist','wait list','how long is the wait','walk in','walk-in','name on the list','put my name down','wait for a table'))return null;var sp=spots(),L=locById(S.loc&&sp.some(function(x){return x.id===S.loc})?S.loc:(sp[0]||LOCS[0])),st=stat(L);if(!st.open)return{t:st.msg+' For anything else please phone us.',call:BOT_PH};var n=list(L.id).length;return{t:(n?n+(n===1?' party is':' parties are')+' waiting right now at '+L.n+', about '+estimate(L.id,n)+'.':'No one is waiting right now at '+L.n+', about '+estimate(L.id,0)+'.')+' The time is a guess, not a promise. You can put your name on the list here.',go:'wl',btn:'Join the waitlist'}};
   window.addEventListener('storage',function(e){if(e.key===OKEY){paintMine();if(Q&&mine())draw()}});
   paintMine();
+ })();
+ /* FACE SIGN-IN. The phone checks the face with its own feature (a passkey with "user verification": Face ID on iPhone, face or fingerprint unlock on Android). The app never receives an image or scan of a face: it only receives "yes, it is the person who set this up" from the phone. Demo: the saved member is restored on this phone. A live restaurant also keeps the passkey's public key on the server and checks the signature there (see README). */
+ (function(){
+  var FKEY=KEY+'_face',NKEY=KEY+'_facenudge',ok=false,btn=$('faceBtn'),card=$('faceCard');
+  function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a}
+  function b64(buf){var s='',a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function unb64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a.buffer}
+  function load(){try{return JSON.parse(localStorage.getItem(FKEY)||'null')}catch(e){return null}}
+  function put(o){try{if(o)localStorage.setItem(FKEY,JSON.stringify(o));else localStorage.removeItem(FKEY)}catch(e){}}
+  function msg(t){var m=$('lmsg');if(m)m.textContent=t}
+  FACESNAP=function(){var f=load();if(f&&S.on){f.snap=JSON.parse(JSON.stringify(S));put(f)}};
+  FACEPAINT=function(){var f=load(),nd=$('faceNudge'),dis=false;try{dis=localStorage.getItem(NKEY)==='1'}catch(e){}if(nd)nd.classList.toggle('hide',!(ok&&S.on&&!f&&!dis));if(btn&&$('faceBox'))$('faceBox').classList.toggle('hide',!(ok&&f&&!S.on));if(card){card.classList.toggle('hide',!(ok&&S.on));var on=!!f;$('faceTxt').textContent=on?'Face sign-in is on for this phone. You can turn it off any time.':'Open the app with a look, instead of waiting for an email link. Your phone checks your face. We never see it.';$('faceOn').textContent=on?'Turn off face sign-in':'Turn on face sign-in'}};
+  function enable(){if(!ok||!S.on)return;var uid=rnd(16);
+   navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"Johnny Mac's",id:location.hostname},user:{id:uid,name:(S.em||S.ph||S.name||'member'),displayName:S.name||'Member'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000,attestation:'none'}}).then(function(c){
+    var pk=null;try{pk=c.response.getPublicKey?b64(c.response.getPublicKey()):null}catch(e){}
+    put({id:b64(c.rawId),pk:pk,at:Date.now(),snap:JSON.parse(JSON.stringify(S))});FACEPAINT();toast('Face sign-in is on')}).catch(function(){toast('Face sign-in was not turned on')})}
+  function disable(){put(null);FACEPAINT();toast('Face sign-in is off')}
+  function signIn(){var f=load();if(!ok||!f)return;msg('');
+   navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb64(f.id),transports:['internal']}],userVerification:'required',timeout:60000,rpId:location.hostname}}).then(function(){
+    var snap=f.snap;if(!snap||typeof snap.pts!=='number'){msg('Please sign in with your email this one time.');return}
+    S=fresh();for(var k in snap)S[k]=snap[k];S.on=true;save();paint();showTab('menu');window.scrollTo(0,0)}).catch(function(){msg('The face check did not work. You can try again, or sign in with your email.')})}
+  if(btn)btn.addEventListener('click',signIn);
+  if($('faceNudgeOn'))$('faceNudgeOn').addEventListener('click',enable);if($('faceNudgeNo'))$('faceNudgeNo').addEventListener('click',function(){try{localStorage.setItem(NKEY,'1')}catch(e){}FACEPAINT()});
+  if(card)$('faceOn').addEventListener('click',function(){if(load())disable();else enable()});
+  try{if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(v){ok=!!v;FACEPAINT()}).catch(function(){})}catch(e){}
+  FACEPAINT();
  })();
 })();
 </script>

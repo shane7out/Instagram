@@ -434,7 +434,8 @@ body:not(.hascart){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .joinc{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 16px;padding:16px;text-align:center;background:var(--cream);color:#0b3d1f;border:3px solid var(--edge);border-radius:14px}.joinc b{font:900 21px/1.15 Lato,system-ui,sans-serif;color:var(--green)}.joinc span{font:700 16px/1.3 Lato,system-ui,sans-serif;max-width:300px;text-wrap:balance}.joinc .btn{margin-top:4px;width:100%;max-width:320px}
 body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.guest .monly{display:none!important}body.guest #vRw>*:not(.guestok){display:none!important}body.guest #cartBar{display:none!important}
 .md .ban{padding-left:54px!important;padding-right:54px!important}.md .ban .bn2 .hn{font-size:clamp(24px,7.4vw,38px)}@media (max-width:359px){#ovh{font-size:{{ovh_small}}px!important;letter-spacing:-.01em}.md .ban{padding-left:50px!important;padding-right:50px!important}}
-<!--IF tables_ui--><!--INCLUDE res.css-->
+<!--IF faceLogin--><!--INCLUDE face.css-->
+<!--/IF faceLogin--><!--IF tables_ui--><!--INCLUDE res.css-->
 <!--/IF tables_ui--><!--IF waitlist--><!--INCLUDE wl.css-->
 <!--/IF waitlist--></style>
 <script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#0c3a20}</style><meta name="theme-color" content="#0c3a20"></head>
@@ -447,6 +448,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  <div class="md"><button type="button" class="ovx" id="ovx" aria-label="Close this and look around first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="ban" role="img" aria-label="{{name}} {{kind_and}}, {{city}}, since {{since}}"><span class="bn1">{{name}}</span><span class="bn2"><i></i><span class="hn">{{city}}</span><i></i></span><span class="bn3">{{raw:kind_h}} &middot; Est. {{since}}</span></div>
   <div class="in">
+   <!--IF faceLogin--><div id="faceBox" class="facebox hide"><button type="button" class="btn facebtn" id="faceBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10v1.5M15 10v1.5M12 10v4h-1.2M9 16.5c1.8 1.4 4.2 1.4 6 0"/></svg>Sign in with your face</button><p class="fine2" id="faceNote">Your phone checks your face. We never see it.</p></div><!--/IF faceLogin-->
    <h1 id="ovh">Join {{name}} Rewards</h1>
    <div class="gift" id="ovgift"><b>Join today and get:</b><ul><li>{{rewards.firstBillPct}}% off your first bill</li><li>{{rewards.backPct}}% back in rewards,&nbsp;app&nbsp;only</li><li>A treat on your birthday</li><li>A treat on your anniversary</li><li>First word on new specials</li></ul></div>
    <form id="fLogin" autocomplete="off">
@@ -473,6 +475,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  <div class="tabs2" role="tablist" aria-label="Screens"><button type="button" role="tab" id="tabMenu" aria-selected="true">Menu &amp; Order</button><button type="button" role="tab" id="tabRw" aria-selected="false">My Rewards</button></div>
 
  <div id="vMenu">
+  <!--IF faceLogin--><div id="faceNudge" class="facec monly hide"><b>Sign in with just a look</b><span>Your phone checks your face. We never see it.</span><button type="button" class="btn" id="faceNudgeOn">Turn on face sign-in</button><button type="button" class="mbtn" id="faceNudgeNo" style="color:var(--deep)">Not now</button></div><!--/IF faceLogin-->
   <section class="joinc guestok" aria-label="Join {{name}} Rewards"><b>Join {{name}} Rewards</b><span>{{rewards.firstBillPct}}% off your first bill, and {{rewards.backPct}}% back in rewards on every bill.</span><button type="button" class="btn joinbtn">Sign up or sign in</button></section>
   <section id="promo" class="promo hide" aria-label="Your welcome offer: {{rewards.firstBillPct}}% off your first bill"><small>Your welcome offer</small><h2>{{rewards.firstBillPct}}% off</h2><p>your first bill</p><p class="pnote">Show this code to your server, or order here and it is taken off for you.</p><div class="pcode">Code <b id="promoCode"></b></div></section>
 <!--IF map-->  <img class="wmap" src="{{map.img}}" alt="{{map.alt}}" width="{{map.w}}" height="{{map.h}}">
@@ -497,6 +500,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <div class="guestok joinwrap2"><section class="joinc guestok" aria-label="Join {{name}} Rewards"><b>Join {{name}} Rewards</b><span>{{rewards.firstBillPct}}% off your first bill, and {{rewards.backPct}}% back in rewards on every bill.</span><button type="button" class="btn joinbtn">Sign up or sign in</button></section></div>
   <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
   <a class="callrow guestok" href="tel:{{phone_tel}}" aria-label="Talk to a person at {{name}}, {{phone}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><b>Prefer to talk to&nbsp;a&nbsp;person?</b><small>{{phone}}</small></span></a>
+  <!--IF faceLogin--><div id="faceCard" class="panel facec monly hide"><b>Sign in with your face</b><span id="faceTxt"></span><button type="button" class="btn" id="faceOn">Turn on face sign-in</button></div><!--/IF faceLogin-->
   <div class="panel pc"><div class="hi">Your rewards</div><div class="pts" id="pts"></div><div class="pl">to spend</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
   <div class="rib tgt" id="rcSec">Rewards from receipts</div>
   <div id="receipt" class="panel rcp"><ol class="rcs"><li><b>1</b><span>Take a photo of your receipt</span></li><li><b>2</b><span>It is checked and your rewards are added at once</span></li></ol><p class="rcr">You earn {{rewards.backPct}}% back, to the penny, on every receipt.</p><p class="rcn">Rewards come only through this app: order here, or send a photo of your receipt.</p><div class="rcex"><div><span>Spend $5.35</span><b>Earn $0.54</b></div><div><span>Spend $42.80</span><b>Earn $4.28</b></div></div>
@@ -535,14 +539,14 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><a class="callnum" href="tel:{{phone_tel}}" aria-label="Call {{name}} at {{phone}}"><small>Tap to call</small><b>{{phone}}</b></a><a class="textbtn" href="sms:{{phone_tel}}" aria-label="Text {{name}} at {{phone}}">Or text us<small>We text back as soon as we can.</small></a><span class="locs">{{raw:loc_summary}}</span></div>
 <script>
 (function(){
- var DEMO_FRESH=true,RES={{json:reservations}},RESOPEN=null,RESPAINT=null,RESBOT=null,WL={{json:waitlist}},WLOPEN=null,WLPAINT=null,WLBOT=null,KEY='{{storage.app}}',$=function(i){return document.getElementById(i)};
+ var DEMO_FRESH=true,RES={{json:reservations}},RESOPEN=null,RESPAINT=null,RESBOT=null,WL={{json:waitlist}},WLOPEN=null,WLPAINT=null,WLBOT=null,FACESNAP=null,FACEPAINT=null,KEY='{{storage.app}}',$=function(i){return document.getElementById(i)};
  /* Free appetizer: guests pick ONE from this list (Toast appetizers). Shane/{{name}} choose which ones to keep. */
  var GIFTS={{json:d_gifts}};
  var REW={{json:d_rewards}};
  function fresh(){return{on:false,name:'',pts:0,done:{},gift:null,act:[],cart:{},free:[],orderNo:1040,last:null,first:null,useRw:false}}
  var OKEY='{{storage.owner}}';
  var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||typeof S.pts!=='number')S=fresh();if(DEMO_FRESH&&!/[?&](live|oobCode)=/.test(location.search)){S=fresh();try{localStorage.removeItem(KEY)}catch(e){}}if(!S.cart)S.cart={};if(!S.free)S.free=[];if(!('bd' in S))S.bd=null;if(!('an' in S))S.an=null;if(!('c' in S))S.c=null;if(!('first' in S))S.first=null;if(!('useRw' in S))S.useRw=false;if(!('ph' in S))S.ph='';if(!('ad' in S))S.ad=null;
- function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{osyncMember()}catch(e){}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{osyncMember()}catch(e){}try{if(FACESNAP)FACESNAP()}catch(e){}}
  function setText(e,x){if(typeof x!=='string'){e.textContent=x;return}x=x.replace(/\u00a0/g,' ');var w=x.split(' ');if(w.length<2){e.textContent=x;return}
   e.textContent=w.length<=3?x.replace(/ /g,'\u00a0'):w.slice(0,-3).join(' ')+' '+w.slice(-3).join('\u00a0')}
  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null){if(t==='button'||(t==='span'&&c==='dot'))e.textContent=x;else setText(e,String(x))}return e}
@@ -649,7 +653,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
     row.appendChild(ac);d.appendChild(row)});B.appendChild(d)})}
  var BROWSE=false;function showJoin(){BROWSE=false;paint();var f=$('nm');window.scrollTo(0,0)}
  function paint(){
-  if(RESPAINT)RESPAINT();if(WLPAINT)WLPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);
+  if(FACEPAINT)FACEPAINT();if(RESPAINT)RESPAINT();if(WLPAINT)WLPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);
   if(!S.on){var bt0=$('bot');if(bt0){if(BROWSE)bt0.classList.remove('hide');else bt0.classList.add('hide')}$('pts').textContent='$0.00';$('hn').textContent='';if(BROWSE){drawLocs();drawDays();renderMenu()}updateCart();return}
   $('hn').textContent=S.name;$('pts').textContent=usd(S.pts);
   var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');drawLocs();drawDays();renderMenu();updateCart();
@@ -807,7 +811,7 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  fixAll();
  /* Johnny's wave is a slow animation; people who ask their phone for less motion get him standing still. */
  try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)[].forEach.call(document.querySelectorAll('#bison animateTransform'),function(a){a.parentNode.removeChild(a)})}catch(e){}
-<!--IF reservations--><!--INCLUDE res.js--><!--/IF reservations--><!--IF waitlist--><!--INCLUDE wl.js--><!--/IF waitlist-->})();
+<!--IF reservations--><!--INCLUDE res.js--><!--/IF reservations--><!--IF waitlist--><!--INCLUDE wl.js--><!--/IF waitlist--><!--IF faceLogin--><!--INCLUDE face.js--><!--/IF faceLogin-->})();
 </script>
 <p class="legal" style="text-align:center;margin:0;padding:14px 16px 4px;background:#0b3d1f;font:800 14px/1.3 Lato,system-ui,sans-serif"><a href="terms.html" style="color:#cfe3d3">Terms</a> &middot; <a href="privacy.html" style="color:#cfe3d3">Privacy</a> &middot; <a href="accessibility.html" style="color:#cfe3d3">Accessibility</a></p>
 <p class="ktcredit" style="text-align:center;margin:0;padding:14px 16px 22px;background:#0b3d1f;font:700 14px/1.3 Lato,system-ui,sans-serif;letter-spacing:.06em;color:#cfe3d3"><!--KTCREDIT-->Built by <a href="https://keytechnologies.si/" style="color:inherit;text-decoration:underline">KeyTechnologies.si</a></p>
