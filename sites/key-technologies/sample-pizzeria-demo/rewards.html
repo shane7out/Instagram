@@ -130,8 +130,19 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
 .mine{margin-top:12px}
 .tgt{scroll-margin-top:96px}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-@media (max-width:599px){.rgrid.pop{grid-template-columns:repeat(2,1fr);gap:10px}}
-
+.rgrid.pop .pcard{display:flex;flex-direction:column}.pimg img{display:block;width:100%}
+.pimg{cursor:pointer;-webkit-tap-highlight-color:transparent}.pimg:active img{opacity:.85}
+.pst{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:92px;background:var(--green);border-radius:8px;color:#fff;overflow:hidden;flex:none}.pst button{width:28px;height:26px;padding:0;border:0;background:none;color:#fff;font:900 17px/1 Lato,system-ui,sans-serif;cursor:pointer}.pst button:disabled{opacity:.4;cursor:default}.pst span{flex:1;text-align:center;font:900 13px/1 Lato,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.rgrid.pop .pcard{border-radius:18px;padding:8px 8px 4px;border-width:2px}.rgrid.pop .pcard .pimg img{aspect-ratio:1/1;border-radius:14px;object-fit:cover}
+.rgrid.pop.g2 .pt small{display:none}.rgrid.pop.g2 .pt{padding:8px 4px 8px}.rgrid.pop.g2 .pt b{font-size:16px}.rgrid.pop.g2 .pp{font-size:17px}
+.rgrid.pop .pt{display:flex;flex-direction:column;flex:1}.rgrid.pop .pt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
+.rgrid.pop .prow{margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}.rgrid.pop .prow .pp{margin:0}
+.rgrid.pop .pcard .act{display:none}.rgrid.pop .pcard .pt{padding:8px 10px 10px}
+.rgrid.pop.g3 .pcard .pt,.rgrid.pop.g4 .pcard .pt,.rgrid.pop.g5 .pcard .pt,.rgrid.pop.g6 .pcard .pt{padding:6px 4px 8px}.rgrid.pop.g3 .pt small,.rgrid.pop.g4 .pt small,.rgrid.pop.g5 .pt small,.rgrid.pop.g6 .pt small{display:none}
+.rgrid.pop.g3 .pt b{font-size:13.5px;line-height:1.15}.rgrid.pop.g4 .pt b,.rgrid.pop.g5 .pt b,.rgrid.pop.g6 .pt b{font-size:11.5px;line-height:1.15;letter-spacing:-.01em}
+.rgrid.pop.g3 .pp{font-size:14.5px}.rgrid.pop.g4 .pp,.rgrid.pop.g5 .pp,.rgrid.pop.g6 .pp{font-size:12.5px}
+.rgrid.pop.g3 .pcard,.rgrid.pop.g4 .pcard,.rgrid.pop.g5 .pcard,.rgrid.pop.g6 .pcard{border-radius:10px;border-width:2px}.rgrid.pop.g3 .pcard img,.rgrid.pop.g4 .pcard img,.rgrid.pop.g5 .pcard img,.rgrid.pop.g6 .pcard img{aspect-ratio:1/1}
+.rgrid.pop .prow{flex-direction:column;justify-content:center;gap:5px;padding-top:2px}.rgrid.pop .prow .pp{font-size:13.5px;font-weight:900;line-height:1}
 .rgrid .rw{margin:0}.rgrid .rw .r1{grid-template-columns:1fr;gap:8px;padding:8px 8px 4px}
 .rgrid .rw img,.rgrid .ph{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.rgrid .ph{font-size:44px}
 .rgrid .rw b{font-size:16px}.rgrid .rw small{font-size:13px}
@@ -174,6 +185,7 @@ select{width:100%;font:700 18px Lato,system-ui,sans-serif;padding:11px 12px;bord
 .tabs2 button{border:0;background:var(--cream);color:var(--green);font:900 15px Lato,system-ui,sans-serif;padding:11px 6px;cursor:pointer;letter-spacing:.02em}
 .tabs2 button[aria-selected="true"]{background:var(--green);color:var(--cream)}
 .chip2{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--cream);border:2px solid var(--edge);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink)}.chip2 b{color:var(--green);font-size:18px}.chip2 button{border:0;background:none;color:var(--green);font:900 14px Lato,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
+.faq p{margin:0;padding:12px 14px 14px;font:700 16px/1.45 Lato,system-ui,sans-serif;color:var(--ink)}.faq a{color:var(--green)}
 .menubox details{background:#fbfdfb;border:2px solid var(--edge);border-radius:14px;margin:0 0 10px;overflow:hidden}
 .menubox summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:17px;font-weight:900;font-style:italic;text-transform:uppercase;color:var(--cream);background:var(--green);display:flex;justify-content:space-between;align-items:center}
 .menubox summary::-webkit-details-marker{display:none}.menubox summary:after{content:"+";font-style:normal;font-size:22px;line-height:1}.menubox details[open] summary:after{content:"\2212"}
@@ -227,7 +239,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .os,.mv,.ov{height:100vh;height:100dvh}
 .os .body{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 @media (max-width:359px){.top b{font-size:13.5px}.callb{width:30px;height:30px}.tabs2 button{font-size:13.5px}.pcard .pt b{font-size:14.5px}.rgrid .rw b{font-size:14.5px}.qa{gap:5px}}
-@media (min-width:600px){.col{max-width:640px}.rgrid.pop{grid-template-columns:1fr 1fr 1fr}.os .body,.os .foot2{max-width:640px;margin:0 auto;width:100%}.os .foot2{background:transparent}}
+@media (min-width:600px){.col{max-width:640px}.os .body,.os .foot2{max-width:640px;margin:0 auto;width:100%}.os .foot2{background:transparent}}
 @media (min-width:900px){
  .col{max-width:1040px;padding:0 24px}
  .top{padding-left:max(28px,calc((100vw - 1040px)/2 + 24px));padding-right:max(28px,calc((100vw - 1040px)/2 + 24px));margin:0}
@@ -235,7 +247,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .tabs2{max-width:520px;margin:16px auto 14px}
  .chip2,.today,.two2{max-width:520px;margin-left:auto;margin-right:auto}
  .two2{grid-template-columns:1fr 1fr}
- .rgrid.pop{grid-template-columns:repeat(3,1fr);gap:14px}
+ .rgrid.pop{gap:14px}
  #vRw .rgrid{grid-template-columns:repeat(3,1fr);gap:14px}
  .menubox{columns:2;column-gap:14px}.menubox details{break-inside:avoid;margin-bottom:14px}
  #locList{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}.lcard{margin:0}
@@ -422,6 +434,13 @@ body{background-color:#173b2b;background-image:radial-gradient(120% 70% at 50% 0
 .ktcredit{padding-bottom:92px!important}
 .sinceln{margin:2px 8px 14px;text-align:center;color:#fff;font:800 19px/1.35 Lato,system-ui,sans-serif}.sinceln b{font-weight:900;color:#a2dca5}
 .bot{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:35}body.hascart .bot{bottom:calc(86px + env(safe-area-inset-bottom))}.botbtn{display:block;width:66px;height:66px;padding:0;border:0;border-radius:50%;background:transparent;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));box-shadow:0 8px 22px rgba(0,0,0,.5);cursor:pointer;-webkit-tap-highlight-color:transparent}.botbtn svg{display:block;width:100%;height:100%;overflow:visible}.botbtn:active{transform:scale(.95)}
+.bothi{position:absolute;right:76px;bottom:12px;width:max-content;max-width:min(206px,calc(100vw - 118px));padding:10px 30px 10px 12px;background:#fff;color:var(--deep);border:2px solid var(--edge);border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.4);font:800 14px/1.25 Lato,system-ui,sans-serif;text-align:left;cursor:pointer;opacity:0;visibility:hidden;transform:translateX(8px) scale(.96);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.bothi.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+.bothi b{display:block;font-weight:900;font-size:15px}.bothi span{display:block;margin-top:2px;font-weight:700}
+.bothi::after{content:"";position:absolute;right:-9px;bottom:20px;width:14px;height:14px;background:#fff;border-right:2px solid var(--edge);border-top:2px solid var(--edge);transform:rotate(45deg)}
+.bothi .hx{position:absolute;top:2px;right:2px;width:28px;height:28px;padding:0;border:0;background:none;color:var(--deep);font:900 20px/1 Lato,system-ui,sans-serif;cursor:pointer;border-radius:8px}
+.bot.opened .bothi{display:none}
+@media (prefers-reduced-motion:reduce){.bothi{transition:none;transform:none}}
 .botp{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:min(372px,calc(100vw - 28px));max-height:min(620px,calc(100dvh - 28px));display:flex;flex-direction:column;background:#e4eee8;border:3px solid #97b7a6;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.6);overflow:hidden}body.hascart .botp{bottom:calc(14px + env(safe-area-inset-bottom))}
 .bh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#133524;color:#e4eee8}.bh svg{flex:0 0 48px;width:48px;height:48px;overflow:visible}.bh div{flex:1;min-width:0}.bh b{display:block;font:900 18px/1.1 Lato,system-ui,sans-serif}.bh small{display:block;font:700 12.5px/1.2 Lato,system-ui,sans-serif;color:#a2dca5;margin-top:2px}.bh button{flex:0 0 36px;width:36px;height:36px;border:2px solid #97b7a6;border-radius:10px;background:transparent;color:#e4eee8;font:700 24px/1 Lato,system-ui,sans-serif;cursor:pointer}
 .bm{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:140px}.bm p{margin:0;max-width:86%;padding:9px 12px;border-radius:12px;font:700 15.5px/1.35 Lato,system-ui,sans-serif;text-align:left;word-wrap:break-word}.bm .bb{align-self:flex-start;background:#fbfdfb;border:2px solid #97b7a6;color:#1d1a12}.bm .bu{align-self:flex-end;background:#2ea637;color:#091d09}.bm .bcall{align-self:flex-start;display:inline-block;padding:10px 16px;border-radius:10px;background:#18603b;color:#fff;font:900 15px Lato,system-ui,sans-serif;text-decoration:none}
@@ -574,6 +593,21 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <div id="menuBox" class="menubox"></div>
   <div class="rib tgt" id="specSec">Specials by day</div>
   <div class="panel days" id="dayList"></div>
+
+ <div class="rib tgt" id="faqSec">Good to know</div>
+ <div class="menubox faq" id="faq">
+  <details><summary>How do I earn rewards?</summary><p>You earn 8% back in rewards on what you pay through this app, to the penny. Order here, or send a photo of your receipt. Rewards expire 12 months after you earn them and have no cash value.</p></details>
+  <details><summary>What is the welcome offer?</summary><p>10% off your first bill when you join. It is taken off when you order here, or you can show the code to your server.</p></details>
+  <details><summary>How does the receipt photo work?</summary><p>Take a clear photo of the whole receipt within 20 minutes, type the total, and your rewards are added when the checks pass. Up to two receipts a day, and totals up to $300.</p></details>
+  <details><summary>Can I order ahead?</summary><p>Yes. Pick a location, order on the Menu &amp; Order tab, and pay when you pick up. For delivery, please call the restaurant.</p></details>
+  <details><summary>Can I reserve a table?</summary><p>Yes, for 1 to 8 people. Tap Reserve a table. For a larger group, please call us.</p></details>
+  <details><summary>Is there a waitlist for walk-ins?</summary><p>Yes. Join it in the app while we are open. The wait you see is our best guess, not a promise.</p></details>
+  <details><summary>How do gift cards work?</summary><p>Buy a card for yourself or for someone else, or redeem a code you were given. A gift card is credit toward a bill here. It has no cash value.</p></details>
+  <details><summary>How do the coupon specials work?</summary><p>Each coupon is good on certain days and hours, and a countdown shows when it ends. Open it when you are ready to use it and show the screen to your server. One use per guest per day.</p></details>
+  <details><summary>How does the weekly spin work?</summary><p>Every member gets one free spin each week. It pays Points, which you can save up and redeem for perks. The chances for each slice are listed under How the wheel works.</p></details>
+  <details><summary>How do I reach a person?</summary><p>Tap the phone button at the top, or call 555-010-0123. You can also text us from the menu.</p></details>
+  <details><summary>What do you do with my information?</summary><p>We use it to run your account and rewards. Please read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p></details>
+ </div>
  </div>
 
  <div id="vRw" class="hide">
@@ -608,7 +642,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 </section>
 </div>
 <button class="cartbar hide" id="cartBar" type="button"></button>
-<div id="bot" class="bot hide"><button type="button" id="botBtn" class="botbtn" aria-label="Ask Luigi a question" aria-expanded="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bison"/></svg></button>
+<div id="bot" class="bot hide"><div id="botHi" class="bothi" role="status"><button type="button" class="hx" id="botHx" aria-label="Chat with Luigi">&times;</button><b>Hi, I'm Luigi!</b><span>Ask me anything. Chat with me.</span></div><button type="button" id="botBtn" class="botbtn" aria-label="Ask Luigi a question" aria-expanded="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bison"/></svg></button>
  <div id="botP" class="botp hide" role="dialog" aria-label="Luigi, the AI helper"><div class="bh"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bison"/></svg><div><b>Luigi</b><small>AI helper for Sample Pizzeria</small></div><button type="button" id="botX" aria-label="Close the helper">&times;</button></div>
   <div id="botM" class="bm" aria-live="polite"></div><div id="botC" class="bc"></div>
   <form id="botF" class="bf" autocomplete="off"><input id="botI" type="text" maxlength="120" placeholder="Type a question" aria-label="Type your question"><button type="submit" aria-label="Send">Ask</button></form>
@@ -712,14 +746,18 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  var POP=[["p2","img/dish.jpg","Pepperoni Pizza","Medium, classic"],["s1","img/dish.jpg","Meatball Spaghetti","House meatballs"]];
  var DESC={};MENU.forEach(function(g){g.i.forEach(function(x){DESC[x[0]]=x[2]})});
  function renderPop(){var B=$('popBox');if(!B)return;B.textContent='';
-  POP.forEach(function(p){var id=p[0],q=S.cart[id]||0,c=el('div','panel pcard');var im=el('img');im.src=p[1];im.alt=p[2];im.width=300;im.height=225;im.loading='lazy';c.appendChild(im);
-   var tx=el('div','pt');tx.appendChild(el('b',null,p[2]));if(p[3])tx.appendChild(el('small',null,p[3]));tx.appendChild(el('span','pp',usd(PRICE[id])));c.appendChild(tx);
-   var ac=el('div','act');
-   if(!q){var ab=el('button','btn','Add');ab.type='button';ab.addEventListener('click',function(){S.cart[id]=1;save();renderMenu();updateCart()});ac.appendChild(ab)}
-   else{var st=el('div','stp full'),mn=el('button',null,'\u2212'),pl=el('button',null,'+');mn.type='button';pl.type='button';mn.setAttribute('aria-label','One less');pl.setAttribute('aria-label','One more');
-    mn.addEventListener('click',function(){if(S.cart[id]>1)S.cart[id]--;else delete S.cart[id];save();renderMenu();updateCart()});pl.addEventListener('click',function(){S.cart[id]++;save();renderMenu();updateCart()});
-    st.appendChild(mn);st.appendChild(el('span',null,q));st.appendChild(pl);ac.appendChild(st)}
-   c.appendChild(ac);B.appendChild(c)})}
+  POP.forEach(function(p){var id=p[0],q=S.cart[id]||0,c=el('div','panel pcard'),w=el('div','pimg');var im=el('img');im.src=p[1];im.alt=p[2];im.width=300;im.height=225;im.loading='lazy';w.appendChild(im);
+   function ch(d){if(!S.on){showJoin();return}var n=(S.cart[id]||0)+d;if(n>0)S.cart[id]=n;else delete S.cart[id];save();renderMenu();updateCart()}
+   var st=el('div','pst'),mn=document.createElement('button'),pl=document.createElement('button'),ct=document.createElement('span');mn.type='button';pl.type='button';mn.textContent='\u2212';pl.textContent='+';ct.textContent=String(q);mn.disabled=!q;mn.setAttribute('aria-label','One less '+p[2]);pl.setAttribute('aria-label','One more '+p[2]);mn.addEventListener('click',function(){ch(-1)});pl.addEventListener('click',function(){ch(1)});st.appendChild(mn);st.appendChild(ct);st.appendChild(pl);var ctl=st;
+   w.setAttribute('role','button');w.tabIndex=0;w.setAttribute('aria-label','Add '+p[2]+' to my order');w.addEventListener('click',function(){ch(1)});w.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();ch(1)}});
+   c.appendChild(w);var tx=el('div','pt');var nb=document.createElement('b');nb.textContent=p[2];tx.appendChild(nb);if(p[3])tx.appendChild(el('small',null,p[3]));var row=el('div','prow');row.appendChild(el('span','pp',usd(PRICE[id])));row.appendChild(ctl);tx.appendChild(row);c.appendChild(tx);B.appendChild(c)});fitGrid(B,GRIDMAX)}
+ /* every picture row fills up evenly: the page picks the number across that divides the items with none left over (4, 3, 2...); if none does, the last picture stretches across the empty spots */
+ var GRIDMAX=4;
+ function fitGrid(B,max){var items=[].slice.call(B.children),n=items.length;if(!n)return;var W=window.innerWidth,pref=max>2?(W<600?max:(W<1000?5:6)):max,c=0,k;
+  for(k=Math.min(pref,n);k>=2;k--){if(n%k===0){c=k;break}}
+  if(!c){var bs=-1;for(k=Math.min(pref,n);k>=2;k--){var sc=(n%k)/k;if(sc>bs+1e-9){bs=sc;c=k}}}
+  if(!c)c=1;B.className=B.className.replace(/\bg\d\b/g,'').replace(/\s+/g,' ').trim()+' g'+c;B.style.gridTemplateColumns='repeat('+c+',1fr)';items.forEach(function(e){e.style.gridColumn=''});var r=n%c;if(r&&n>c){items[n-1].style.gridColumn='span '+(c-r+1)}}
+ window.addEventListener('resize',function(){var B=$('popBox');if(B)fitGrid(B,GRIDMAX);var R=$('rewards');if(R)fitGrid(R,2)});
  function renderMenu(){renderPop();var B=$('menuBox');B.textContent='';
   MENU.forEach(function(g,gi){var d=el('details');if(openCats[gi])d.open=true;d.addEventListener('toggle',function(){openCats[gi]=d.open});d.appendChild(el('summary',null,g.c));
    g.i.forEach(function(x){var q=S.cart[x[0]]||0,row=el('div','it');row.appendChild(el('b','nmb',x[1]));row.appendChild(el('small','dsc',x[2]||' '));row.appendChild(el('div','pr',x[3]==null?'Tuesdays':usd(x[3])));
@@ -746,7 +784,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   $('bar').style.width=Math.min(100,Math.round(S.pts/tgt.c*100))+'%';
   $('nx').textContent=nxt?usd(nxt.c-S.pts)+' more to spend on '+nxt.n:'You can spend your rewards on any item below';
   var box=$('rewards');box.textContent='';
-  REW.forEach(function(r){var d=S.done[r.id];box.appendChild(card(r,usd(r.c)+' in rewards',!!d,d&&d.code,d&&d.at,d?'Spent':(S.pts>=r.c?'Spend '+usd(r.c):'Need '+usd(r.c-S.pts)+' more'),!!d||S.pts<r.c,function(b){redeem(r,b)}))});
+  REW.forEach(function(r){var d=S.done[r.id];box.appendChild(card(r,usd(r.c)+' in rewards',!!d,d&&d.code,d&&d.at,d?'Spent':(S.pts>=r.c?'Spend '+usd(r.c):'Need '+usd(r.c-S.pts)+' more'),!!d||S.pts<r.c,function(b){redeem(r,b)}))});fitGrid(box,2);
   var ul=$('act');ul.textContent='';S.act.slice(-6).reverse().forEach(function(x){var li=el('li'),l=el('div');l.appendChild(document.createTextNode(x.t));l.appendChild(el('small',null,x.d));li.appendChild(l);li.appendChild(el('span','amt'+(x.p>0?' in':''),(x.p>0?'+'+usd(x.p):(x.p<0?'\u2212'+usd(-x.p):''))));ul.appendChild(li)});fixAll()}
 
  var RC={url:null};
@@ -825,7 +863,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   if(has.apply(null,["menu", "food", "eat", "hungry", "pizza", "pasta", "calzone"]))return{t:'Open the Menu & Order tab for the full menu and prices. Tell me a dish, like "pizza" or "calzone", and I will look it up.',go:'menu',btn:'Open the menu'};
   return{t:"I'm not sure about that one. Please call us and a person will help.",call:BOT_PH}}
  function botAsk(q){q=q.trim().slice(0,120);if(!q)return;botSay('u',q);var a=botAnswer(q);setTimeout(function(){botSay('b',a.t);if(a.call)botCall(a.call);if(a.text)botText(a.text);if(a.go){var b=document.createElement('button');b.type='button';b.className='bcall';b.style.border='0';b.textContent=a.btn;b.addEventListener('click',function(){botOpen(false);if(a.go==='menu')showTab('menu');else if(a.go==='rc'){$('rcGo').click()}else if(a.go==='res'){if(RESOPEN)RESOPEN()}else if(a.go==='wl'){if(WLOPEN)WLOPEN()}else if(a.go==='play'){if(SPOPEN)SPOPEN()}else if(a.go==='gift'){if(GCOPEN)GCOPEN()}else if(a.go==='show'){if(SHOPEN)SHOPEN()}else showTab('rw')});$('botM').appendChild(b);$('botM').scrollTop=$('botM').scrollHeight}},250)}
- function botOpen(on){var P=$('botP'),B=$('botBtn');P.classList.toggle('hide',!on);B.classList.toggle('hide',on);B.setAttribute('aria-expanded',on?'true':'false');if(on){if(!$('botM').childNodes.length){botSay('b',"I'm Luigi. What can I answer for you?");botSay('b','Ask me about the menu, hours, specials, your rewards, or catering.')}setTimeout(function(){$('botI').focus()},60)}else{try{B.focus()}catch(e){}}}
+ function botOpen(on){var P=$('botP'),B=$('botBtn');if(on){$('bot').classList.add('opened')}P.classList.toggle('hide',!on);B.classList.toggle('hide',on);B.setAttribute('aria-expanded',on?'true':'false');if(on){if(!$('botM').childNodes.length){botSay('b',"I'm Luigi. What can I answer for you?");botSay('b','Ask me about the menu, hours, specials, your rewards, or catering.')}setTimeout(function(){$('botI').focus()},60)}else{try{B.focus()}catch(e){}}}
  $('botBtn').addEventListener('click',function(){botOpen(true)});$('botX').addEventListener('click',function(){botOpen(false)});
  $('botF').addEventListener('submit',function(e){e.preventDefault();var i=$('botI');botAsk(i.value);i.value=''});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('botP').classList.contains('hide'))botOpen(false)});
@@ -890,6 +928,14 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  paint();
  [].forEach.call(document.querySelectorAll('.yn'),function(n){n.textContent=String(new Date().getFullYear()-1998)});
  (function(){var tb=document.querySelector('.tabs2');if(!tb)return;function chk(){var th=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topH'))||58;tb.classList.toggle('stuck',tb.getBoundingClientRect().top<=th+9)}window.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);chk()})();
+  /* Johnny's bubble pops up a moment after the page opens, again when the page first scrolls, and then once a minute, for 5 seconds each time (at most 5 times). The X and the bubble both open the chat; once the chat has been opened the bubble stays away. */
+  (function(){var hi=$('botHi'),box=$('bot'),shown=0,t=null,done=false;
+   function bye(){hi.classList.remove('show');clearTimeout(t)}
+   function pop(){if(done||shown>=5||document.hidden||box.classList.contains('hide')||box.classList.contains('opened'))return;if(document.querySelector('.os:not(.hide),.ov:not(.hide),.mv:not(.hide)'))return;shown++;hi.classList.add('show');clearTimeout(t);t=setTimeout(bye,5000)}
+   function openChat(e){if(e)e.stopPropagation();done=true;bye();botOpen(true)}
+   hi.addEventListener('click',openChat);$('botHx').addEventListener('click',openChat);
+   setTimeout(pop,1800);var sc=false;window.addEventListener('scroll',function(){if(!sc){sc=true;setTimeout(pop,400)}},{passive:true});
+   setInterval(pop,60000)})();
  function setTopH(){var t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--topH',t.offsetHeight+'px')}setTopH();window.addEventListener('resize',setTopH);
  handleReturn();
  fixAll();
