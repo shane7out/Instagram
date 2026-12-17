@@ -50,6 +50,10 @@ Run the contrast check after changing colors (the a11y script in the notes), and
 
 `brand.json` -> `"reservations": {...}` turns on "Reserve a table" (a button on the menu screen, an item in the drop-down, the helper). Times come from each location's opening hours; the last table is `lastSeatingMin` before closing. The owner screen gets a Tables tab (today, tomorrow, coming up; Seated / No show / Cancel). No deposit, no fee, nothing is sent: it is saved on the device like the receipts. Live use needs the real database and a way to confirm by message (a texting or email service is a new outside host: Shane's OK first). Ask each restaurant whether it takes reservations before launch; the switch is one block.
 
+## Waitlist for walk-ins (demo)
+
+`brand.json` -> `"waitlist": {...}` adds "Join the waitlist": the guest picks the party size, name and phone (and may tick a one-time "text me when my table is ready" box), sees their place in line and a guessed wait (base minutes plus minutes per party ahead, always "a guess, not a promise"), and sees "Your table is ready" when staff press Table ready. Only open while the location is open and not in the last `closeCutoffMin` minutes. The owner Tables tab shows the list in order with Table ready, Seated, No show, Remove, and lets staff add walk-ins at the host stand. Nothing is sent in the demo; the ready text needs a texting service (new outside host, Shane's OK) and the ticked consent is already saved on each entry. Reservations and the waitlist are separate switches.
+
 ## Honest limits
 
 - It is a website app (add to Home Screen), not an App Store app.

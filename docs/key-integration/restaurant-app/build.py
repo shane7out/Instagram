@@ -194,9 +194,15 @@ def derive(b):
     c['gifts_count'] = len(d.get('gifts', []))
     c['name_upper'] = name.upper()
     c.setdefault('reservations', None)
-    c['owner_tab_cols'] = 3 if b.get('reservations') else 4
-    c['owner_first_receipts'] = 'false' if b.get('reservations') else 'true'
-    c['owner_v1_hide'] = ' class="hide"' if b.get('reservations') else ''
+    c.setdefault('waitlist', None)
+    c['tables_ui'] = bool(c['reservations'] or c['waitlist'])
+    c['table_row_class'] = 'two2' if (c['reservations'] and c['waitlist']) else 'two2 one'
+    c['num_res'] = 16
+    c['num_wl'] = 16 + (1 if c['reservations'] else 0)
+    c['num_contact'] = 16 + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0)
+    c['owner_tab_cols'] = 3 if c['tables_ui'] else 4
+    c['owner_first_receipts'] = 'false' if c['tables_ui'] else 'true'
+    c['owner_v1_hide'] = ' class="hide"' if c['tables_ui'] else ''
     c['loc_names'] = {l['id']: l['n'] for l in d.get('locations', [])}
     c.setdefault('bot', {}).setdefault('reserveLine', 'For a table, please call us and a person will help.')
     c['ovh_small'] = min(18.5, round(250 / ((len(name) + 13) * 0.54), 1))

@@ -29,6 +29,8 @@ HONEST LIMIT: no website can make a business "impossible to sue". This register 
 
 12. RESERVATIONS (added 2026-12-17, demo only): confirm Johnny Mac's actually takes reservations before the screen goes live (Shane: unsure). Wording says no deposit and no fee; if a no-show fee or deposit is ever added it needs a lawyer (consumer and payment rules) and clear notice at booking. Confirmation texts or emails about a reservation are service messages but still need the guest's number handling in the Privacy Policy; marketing stays separate and opt-in. Notes field must never collect allergy, health or payment details (the screen says so). Seating requests are not promised. Keep reservation records only as long as needed. ADA: be ready to seat guests who need accessible seating; tell them to phone.
 
+13. WAITLIST (added 2026-12-17, demo only): the optional 'text me when my table is ready' tick is separate from marketing consent, unticked by default, one message only, with rates and STOP wording; before real texting, record the consent (number, wording version, time) and honour STOP at once (TCPA). Wait times are labelled a guess, never a promise (deceptive-claim risk if they are shown as exact). No fees or deposits. Keep names and phone numbers only as long as needed; remove entries after the night. Confirm Johnny Mac's wants a waitlist before launch.
+
 ## WATCH LIST (check each time a page is touched, and monthly)
 - Texting: TCPA and FCC consent rules (they change; one-to-one consent rule was in court in 2025). CTIA messaging guidelines.
 - Email: CAN-SPAM. Inbox-provider sender rules (Gmail/Yahoo bulk sender rules).

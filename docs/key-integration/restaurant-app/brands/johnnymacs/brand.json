@@ -135,5 +135,13 @@
   "holdMinutes": 15,
   "lastSeatingMin": 60,
   "botLine": "You can reserve a table right here: pick the day, how many people and the time. For a group larger than 8, please phone us."
+ },
+ "waitlist": {
+  "maxParty": 8,
+  "baseMinutes": 10,
+  "minutesPerParty": 6,
+  "maxWaiting": 25,
+  "closeCutoffMin": 45,
+  "holdMinutes": 10
  }
 }
