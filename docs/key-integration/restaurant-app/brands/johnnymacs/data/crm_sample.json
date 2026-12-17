@@ -1,0 +1,190 @@
+[
+ {
+  "num": 20156,
+  "name": "Sample Bank Branch",
+  "type": "Bank Branch",
+  "loc": "boulder",
+  "miles": 0.5,
+  "addr": "396 Sample St, Henderson, NV",
+  "ph": "(702) 555-0204",
+  "ig": "sample_bank",
+  "status": "dm"
+ },
+ {
+  "num": 20121,
+  "name": "Sample Gym",
+  "type": "Gym",
+  "loc": "water",
+  "miles": 0.6,
+  "addr": "211 Sample St, Henderson, NV",
+  "ph": "(702) 555-0139",
+  "ig": "sample_gym",
+  "status": "replied",
+  "note": "Sample note: owner said stop by Friday."
+ },
+ {
+  "num": 20142,
+  "name": "Sample Hotel",
+  "type": "Hotel",
+  "loc": "boulder",
+  "miles": 0.6,
+  "addr": "322 Sample St, Henderson, NV",
+  "ph": "(702) 555-0178",
+  "ig": "sample_hotel",
+  "status": "dm"
+ },
+ {
+  "num": 20170,
+  "name": "Sample Print Shop",
+  "type": "Print Shop",
+  "loc": "boulder",
+  "miles": 0.6,
+  "addr": "470 Sample St, Henderson, NV",
+  "ph": "(702) 555-0230",
+  "ig": "sample_print",
+  "status": "interested"
+ },
+ {
+  "num": 20177,
+  "name": "Sample Tire Shop",
+  "type": "Tire Shop",
+  "loc": "water",
+  "miles": 0.7,
+  "addr": "507 Sample St, Henderson, NV",
+  "ph": "(702) 555-0243",
+  "ig": "sample_tires"
+ },
+ {
+  "num": 20198,
+  "name": "Sample Church Office",
+  "type": "Church Office",
+  "loc": "boulder",
+  "miles": 0.9,
+  "addr": "618 Sample St, Henderson, NV",
+  "ph": "(702) 555-0282",
+  "ig": "sample_church",
+  "status": "followup"
+ },
+ {
+  "num": 20107,
+  "name": "Sample Hair Salon",
+  "type": "Hair Salon",
+  "loc": "water",
+  "miles": 1.0,
+  "addr": "137 Sample St, Henderson, NV",
+  "ph": "(702) 555-0113",
+  "ig": "sample_hairsalon"
+ },
+ {
+  "num": 20205,
+  "name": "Sample Dance Studio",
+  "type": "Dance Studio",
+  "loc": "water",
+  "miles": 1.3,
+  "addr": "655 Sample St, Henderson, NV",
+  "ph": "(702) 555-0295",
+  "ig": "sample_dance",
+  "status": "dm"
+ },
+ {
+  "num": 20100,
+  "name": "Sample Auto Repair",
+  "type": "Auto Repair",
+  "loc": "boulder",
+  "miles": 1.8,
+  "addr": "100 Sample St, Henderson, NV",
+  "ph": "(702) 555-0100",
+  "ig": "sample_autorepair"
+ },
+ {
+  "num": 20135,
+  "name": "Sample Real Estate Office",
+  "type": "Real Estate Office",
+  "loc": "water",
+  "miles": 2.0,
+  "addr": "285 Sample St, Henderson, NV",
+  "ph": "(702) 555-0165",
+  "ig": "sample_realestate",
+  "status": "notint"
+ },
+ {
+  "num": 20163,
+  "name": "Sample Law Office",
+  "type": "Law Office",
+  "loc": "water",
+  "miles": 2.3,
+  "addr": "433 Sample St, Henderson, NV",
+  "ph": "(702) 555-0217",
+  "ig": "sample_law"
+ },
+ {
+  "num": 20184,
+  "name": "Sample Accounting Office",
+  "type": "Accounting Office",
+  "loc": "boulder",
+  "miles": 2.3,
+  "addr": "544 Sample St, Henderson, NV",
+  "ph": "(702) 555-0256",
+  "ig": "sample_accounting"
+ },
+ {
+  "num": 20149,
+  "name": "Sample Car Wash",
+  "type": "Car Wash",
+  "loc": "water",
+  "miles": 2.6,
+  "addr": "359 Sample St, Henderson, NV",
+  "ph": "(702) 555-0191",
+  "ig": "sample_carwash"
+ },
+ {
+  "num": 20128,
+  "name": "Sample Insurance Agency",
+  "type": "Insurance Agency",
+  "loc": "boulder",
+  "miles": 2.8,
+  "addr": "248 Sample St, Henderson, NV",
+  "ph": "(702) 555-0152",
+  "ig": "sample_insurance"
+ },
+ {
+  "num": 20212,
+  "name": "Sample Electric Supply",
+  "type": "Electric Supply",
+  "loc": "boulder",
+  "miles": 3.2,
+  "addr": "692 Sample St, Henderson, NV",
+  "ph": "(702) 555-0308",
+  "ig": "sample_electric"
+ },
+ {
+  "num": 20114,
+  "name": "Sample Dental Office",
+  "type": "Dental Office",
+  "loc": "boulder",
+  "miles": 3.3,
+  "addr": "174 Sample St, Henderson, NV",
+  "ph": "(702) 555-0126",
+  "ig": "sample_dental"
+ },
+ {
+  "num": 20191,
+  "name": "Sample Pharmacy",
+  "type": "Pharmacy",
+  "loc": "water",
+  "miles": 4.1,
+  "addr": "581 Sample St, Henderson, NV",
+  "ph": "(702) 555-0269",
+  "ig": "sample_pharmacy"
+ },
+ {
+  "num": 20219,
+  "name": "Sample Warehouse",
+  "type": "Warehouse",
+  "loc": "water",
+  "miles": 4.7,
+  "addr": "729 Sample St, Henderson, NV",
+  "ph": "(702) 555-0321",
+  "ig": "sample_warehouse"
+ }
+]

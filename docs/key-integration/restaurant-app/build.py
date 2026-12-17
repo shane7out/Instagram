@@ -257,6 +257,16 @@ def derive(b):
     if c.get('hero', {}).get('plaque'):
         c['hero']['plaque'].setdefault('dir', 'column')
         c['hero']['plaque'].setdefault('font', '2.5cqw')
+    c['d_crm_sample'] = b.get('data', {}).get('crm_sample', [])
+    if b.get('crm') is not None and c['d_crm_sample']:
+        cr = {'templates': [
+            {'name': 'Say hello', 'text': "Hi {business}! We are {restaurant}, a {location} neighbor about {miles} miles from you in {city}. We would love to meet your team. Stop by for lunch or a game day, or call us at {phone}."},
+            {'name': 'Team lunch', 'text': "Hi {business}, this is {restaurant} in {city}. If your team ever needs a quick lunch or a place to get together, we are about {miles} miles away. Call us at {phone} and we will take care of you."},
+            {'name': 'Following up', 'text': "Hi {business}, following up from {restaurant}. We would still love to have your team in. Call us at {phone} any time."}]}
+        cr.update(b['crm'] or {})
+        c['crm'] = cr
+    else:
+        c['crm'] = None
     c['d_wheel'] = b.get('data', {}).get('wheel', [])
     c['d_perks'] = b.get('data', {}).get('perks', [])
     c['play'] = None
@@ -338,6 +348,8 @@ def build(slug):
         if tf in ('appetizers.html', 'photo-list.html') and not ctx['has_gifts']:
             continue
         if tf == 'team.html' and not ctx['team']:
+            continue
+        if tf == 'crm.html' and not ctx['crm']:
             continue
         if os.path.isdir(os.path.join(tdir, tf)):
             continue

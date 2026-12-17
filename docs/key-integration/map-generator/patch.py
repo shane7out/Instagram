@@ -60,4 +60,13 @@ rep2("nx_,ny_=LCX,LCY-92","nx_,ny_=LCX,LCY-104")
 rep2("y=\"{LCY-50}\" {F} font-size=\"27\"","y=\"{LCY-58}\" {F} font-size=\"28\"")
 rep2("lens+=pinv(LCX-66,LCY+64,PR,1,True,V)+pinv(LCX-2,LCY+64,PR,2,False,V)","lens+=pinv(LCX-84,LCY+66,PR,1,True,V)+pinv(LCX+0,LCY+66,PR,2,False,V)")
 rep2("lens+=tag(LCX-34,LCY+93,'★ BOULDER HIGHWAY',17)+tag(LCX-34,LCY+114,'2  WATER STREET',17)","lens+=tag(LCX-84,LCY+92,'BOULDER',16)+tag(LCX-84,LCY+110,'HIGHWAY',16)+tag(LCX+0,LCY+92,'WATER',16)+tag(LCX+0,LCY+110,'STREET',16)")
+
+# Henderson on the big map: a small pin whose tip is on the true spot and whose head sits in the wide part of Nevada, so it never looks outside the state
+rep2("""<circle cx="{ringx:.0f}" cy="{ringy:.0f}" r="15" fill="none" stroke="#ffe566" stroke-width="6"/><circle cx="{ringx:.0f}" cy="{ringy:.0f}" r="6" fill="#ffe566" stroke="#0b3d1f" stroke-width="3"/>'""","""'""")
+rep2("pins=cone+lens+","pins=cone+lens+pinh(ringx,ringy,11,V)+")
+rep2("def tag(x,y,text","""def pinh(x,y,r,v=1):
+    hc=y-2.15*r
+    body=f'M{x:.1f},{y:.1f} C{x-.5*r:.1f},{y-.9*r:.1f} {x-r:.1f},{y-1.3*r:.1f} {x-r:.1f},{hc:.1f} A{r},{r} 0 1 1 {x+r:.1f},{hc:.1f} C{x+r:.1f},{y-1.3*r:.1f} {x+.5*r:.1f},{y-.9*r:.1f} {x:.1f},{y:.1f} Z'
+    return f'<g filter="url(#sh)"><path d="{body}" fill="{"#ffffff" if v!=1 else "#ffe566"}" stroke="#0b3d1f" stroke-width="3" stroke-linejoin="round"/><circle cx="{x:.1f}" cy="{hc:.1f}" r="{r*.42:.1f}" fill="#0b3d1f"/></g>'
+def tag(x,y,text""")
 open('three_v.py','w').write(s)
