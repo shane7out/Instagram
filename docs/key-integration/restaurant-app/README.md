@@ -46,6 +46,10 @@ Run the contrast check after changing colors (the a11y script in the notes), and
 4. **A texting number that can receive texts** and a person who answers; a texting service later (a new outside host needs Shane's OK).
 5. **The facts**: menu and prices from the restaurant's own system, hours, addresses, what the owner approves (percentages, expiry, the first-bill offer).
 
+## Check everything with one command
+
+`python3 docs/key-integration/restaurant-app/run_tests.py` builds every brand, serves the site on a spare port and runs 39 checks per restaurant: sign-up form starts empty, the X, guest browsing, same-size bar buttons, order math from the brand's own percentages, clear and blurry receipts, helper answers, reservations, the owner Tables tab, the waitlist (open and closed), no sideways scroll at 320, 390 and 768 px, Escape closes the sheets, legal pages load, no script errors. Run it after any change to the template. (Needs Playwright, already installed in the sessions.)
+
 ## Reservations (demo)
 
 `brand.json` -> `"reservations": {...}` turns on "Reserve a table" (a button on the menu screen, an item in the drop-down, the helper). Times come from each location's opening hours; the last table is `lastSeatingMin` before closing. The owner screen gets a Tables tab (today, tomorrow, coming up; Seated / No show / Cancel). No deposit, no fee, nothing is sent: it is saved on the device like the receipts. Live use needs the real database and a way to confirm by message (a texting or email service is a new outside host: Shane's OK first). Ask each restaurant whether it takes reservations before launch; the switch is one block.

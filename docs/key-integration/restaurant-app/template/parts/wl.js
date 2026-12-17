@@ -11,8 +11,9 @@
   function estimate(loc,ahead){var e=W.baseMinutes+ahead*W.minutesPerParty,lo=Math.max(5,Math.round((e-5)/5)*5),hi=Math.max(lo+5,Math.round((e+5)/5)*5);return lo+' to '+hi+' minutes'}
   function posOf(r){var l=list(r.loc);for(var i=0;i<l.length;i++)if(l[i].id===r.id)return i+1;return 0}
   function paintMine(){var b=$('wlMine');if(!b)return;var r=mine();b.classList.toggle('hide',!r);b.textContent='';if(!r)return;b.appendChild(el('b',null,'Waitlist'));b.appendChild(document.createTextNode(r.status==='ready'?'Your table is ready. Please see the host.':'You are number '+posOf(r)+' on the list, about '+estimate(r.loc,posOf(r)-1)+'.'))}
-  function open(){var sp=spots();if(!sp.length)return;Q={loc:sp.some(function(x){return x.id===S.loc})?S.loc:sp[0].id,party:null,name:S.name||'',ph:S.ph||'',text:false};$('wl').classList.remove('hide');document.body.style.overflow='hidden';draw();clearInterval(timer);timer=setInterval(function(){if(Q&&document.activeElement&&/INPUT/.test(document.activeElement.tagName))return;draw()},4000)}
-  function close(){clearInterval(timer);$('wl').classList.add('hide');document.body.style.overflow='';Q=null;paintMine()}
+  var opener=null;
+  function open(){var sp=spots();if(!sp.length)return;opener=document.activeElement;Q={loc:sp.some(function(x){return x.id===S.loc})?S.loc:sp[0].id,party:null,name:S.name||'',ph:S.ph||'',text:false};$('wl').classList.remove('hide');document.body.style.overflow='hidden';draw();var t=$('wlT');t.setAttribute('tabindex','-1');t.focus();clearInterval(timer);timer=setInterval(function(){if(Q&&document.activeElement&&/INPUT/.test(document.activeElement.tagName))return;draw()},4000)}
+  function close(){clearInterval(timer);$('wl').classList.add('hide');document.body.style.overflow='';Q=null;paintMine();if(opener&&opener.focus){try{opener.focus()}catch(e){}}}
   function btn(label,on,fn){var b=el('button','rsb');b.type='button';b.setAttribute('aria-pressed',on?'true':'false');b.appendChild(document.createTextNode(label));b.addEventListener('click',fn);return b}
   function draw(){if(!Q)return;var B=$('wlB'),F=$('wlF'),sc=B.scrollTop;B.textContent='';F.textContent='';var r=mine();
    if(r){drawMine(B,F,r);B.scrollTop=sc;return}
@@ -46,6 +47,7 @@
    var lv=el('button','mbtn',ready?'I am not coming':'Leave the waitlist');lv.type='button';lv.style.color='var(--deep)';lv.addEventListener('click',function(){if(lv.getAttribute('data-sure')!=='1'){lv.setAttribute('data-sure','1');lv.textContent='Tap again to leave the list';return}leave(r);draw()});B.appendChild(lv);
    var dn=el('button','btn','Done');dn.type='button';dn.addEventListener('click',close);F.appendChild(dn)}
   $('wlOpen').addEventListener('click',open);$('wlX').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('wl').classList.contains('hide'))close()});
   WLOPEN=open;WLPAINT=paintMine;
   WLBOT=function(has){if(!has('waitlist','wait list','how long is the wait','walk in','walk-in','name on the list','put my name down','wait for a table'))return null;var sp=spots(),L=locById(S.loc&&sp.some(function(x){return x.id===S.loc})?S.loc:(sp[0]||LOCS[0])),st=stat(L);if(!st.open)return{t:st.msg+' For anything else please phone us.',call:BOT_PH};var n=list(L.id).length;return{t:(n?n+(n===1?' party is':' parties are')+' waiting right now at '+L.n+', about '+estimate(L.id,n)+'.':'No one is waiting right now at '+L.n+', about '+estimate(L.id,0)+'.')+' The time is a guess, not a promise. You can put your name on the list here.',go:'wl',btn:'Join the waitlist'}};
   window.addEventListener('storage',function(e){if(e.key===OKEY){paintMine();if(Q&&mine())draw()}});

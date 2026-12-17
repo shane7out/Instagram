@@ -17,8 +17,9 @@
   function used(loc,date,time){var o=ostore();return (o.reservations||[]).reduce(function(a,r){return a+(r.loc===loc&&r.date===date&&r.time===time&&active(r)?r.party:0)},0)}
   function mineList(){var o=ostore(),ids=S.myRes||[];return (o.reservations||[]).filter(function(r){return ids.indexOf(r.id)>-1&&r.status==='booked'}).filter(function(r){var L=locById(r.loc);return r.date>today(L)||(r.date===today(L)&&r.time>=pad(Math.floor(nowMin(L)/60))+':'+pad(nowMin(L)%60))}).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1})}
   function paintMine(){var b=$('rsMine');if(!b)return;var l=mineList();b.classList.toggle('hide',!l.length);b.textContent='';if(!l.length)return;var r=l[0],L=locById(r.loc);b.appendChild(el('b',null,'Your table'));b.appendChild(document.createTextNode(longDate(r.date)+' \u00b7 '+t12(r.time)+' \u00b7 '+r.party+(r.party===1?' person':' people')+(spots().length>1?' \u00b7 '+L.n:'')))}
-  function open(){var sp=spots();if(!sp.length)return;R={loc:sp.some(function(x){return x.id===S.loc})?S.loc:sp[0].id,date:null,party:null,time:null,name:S.name||'',ph:S.ph||'',note:'',done:null};$('rs').classList.remove('hide');document.body.style.overflow='hidden';draw()}
-  function close(){$('rs').classList.add('hide');document.body.style.overflow='';R=null;paintMine()}
+  var opener=null;
+  function open(){var sp=spots();if(!sp.length)return;opener=document.activeElement;R={loc:sp.some(function(x){return x.id===S.loc})?S.loc:sp[0].id,date:null,party:null,time:null,name:S.name||'',ph:S.ph||'',note:'',done:null};$('rs').classList.remove('hide');document.body.style.overflow='hidden';draw();var t=$('rsT');t.setAttribute('tabindex','-1');t.focus()}
+  function close(){$('rs').classList.add('hide');document.body.style.overflow='';R=null;paintMine();if(opener&&opener.focus){try{opener.focus()}catch(e){}}}
   function btn(label,sub,on,dis,fn){var b=el('button','rsb');b.type='button';b.setAttribute('aria-pressed',on?'true':'false');b.appendChild(document.createTextNode(label));if(sub){var s=document.createElement('small');s.textContent=sub;b.appendChild(s)}if(dis)b.disabled=true;else b.addEventListener('click',fn);return b}
   function draw(){var B=$('rsB'),F=$('rsF');B.textContent='';F.textContent='';
    if(R.done){return drawDone(B,F)}
@@ -58,6 +59,7 @@
    var ph=el('a','call','Phone '+L.ph+' to change it');ph.href=tel(L.ph);ph.style.display='block';ph.style.margin='10px 0 0';ok.appendChild(ph);B.appendChild(ok);
    var dn=el('button','btn','Done');dn.type='button';dn.addEventListener('click',function(){$('rsT').textContent='Reserve a table';close()});F.appendChild(dn)}
   $('rsOpen').addEventListener('click',open);$('rsX').addEventListener('click',function(){$('rsT').textContent='Reserve a table';close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('rs').classList.contains('hide')){$('rsT').textContent='Reserve a table';close()}});
   RESOPEN=open;RESPAINT=paintMine;
   RESBOT=function(has){if(!has('reserv','book a table','a table','table for','reserve'))return null;var L=spots();var t=C.botLine;return{t:t,go:'res',btn:'Reserve a table'}};
   window.addEventListener('storage',function(e){if(e.key===OKEY){paintMine();if(R&&!R.done)draw()}});
