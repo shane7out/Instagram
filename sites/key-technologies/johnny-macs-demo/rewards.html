@@ -1078,8 +1078,8 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  })();
  /* REVIEWS, guest side. Everyone can leave a review. A review with the top rating is offered to share on Google (and Yelp if its link is set). Anything lower goes to the manager first and the guest can still post it publicly. We never pay or reward anyone for a review. DEMO: reviews are kept on this phone; the live version sends the manager an alert. */
  (function(){
-  var RV={"publicMin":5,"links":{}},opener=null,st={loc:0,stars:0,text:'',name:'',contact:''},step='form',RID=null;
-  function links(i){var L=LOCS[i]||LOCS[0],k=(RV.links&&RV.links[L.id])||{},q=encodeURIComponent('Johnny Mac\'s '+L.a1+' '+L.a2);return{google:k.google||('https://www.google.com/maps/search/?api=1&query='+q),yelp:k.yelp||''}}
+  var RV={"publicMin":5,"links":{"default":{"google":"https://share.google/vxo4zT5jkWWvDcony"}}},opener=null,st={loc:0,stars:0,text:'',name:'',contact:''},step='form',RID=null;
+  function links(i){var L=LOCS[i]||LOCS[0],k=(RV.links&&(RV.links[L.id]||RV.links['default']))||{},q=encodeURIComponent('Johnny Mac\'s '+L.a1+' '+L.a2);return{google:k.google||('https://www.google.com/maps/search/?api=1&query='+q),yelp:k.yelp||''}}
   function open(){opener=document.activeElement;step='form';RID=null;st={loc:0,stars:0,text:'',name:S.name||'',contact:S.em||S.ph||''};$('rv').classList.remove('hide');document.body.style.overflow='hidden';draw();var t=$('rvT');t.setAttribute('tabindex','-1');t.focus()}
   function close(){$('rv').classList.add('hide');document.body.style.overflow='';if(opener&&opener.focus){try{opener.focus()}catch(e){}}}
   function stars(n){var s='';for(var i=1;i<=5;i++)s+=i<=n?'\u2605':'\u2606';return s}
