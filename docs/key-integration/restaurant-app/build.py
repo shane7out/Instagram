@@ -252,6 +252,9 @@ def derive(b):
         s['brandName'] = b['name']
         c['show'] = s
     c['d_show'] = b.get('data', {}).get('show', [])
+    if c.get('hero', {}).get('plaque'):
+        c['hero']['plaque'].setdefault('dir', 'column')
+        c['hero']['plaque'].setdefault('font', '2.5cqw')
     c['d_wheel'] = b.get('data', {}).get('wheel', [])
     c['d_perks'] = b.get('data', {}).get('perks', [])
     c['play'] = None

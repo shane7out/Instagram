@@ -41,14 +41,16 @@
  },
  "hero": {
   "img": "img/store-full6.jpg",
-  "ratio": "1100/796",
+  "ratio": "1100/1068",
   "landscape": "img/store-hero.jpg",
   "plaque": {
-   "html": "Est.<br>1983",
+   "html": "EST. 1983",
    "left": "46.6%",
-   "top": "68.6%",
+   "top": "51.1%",
    "width": "14%",
-   "height": "9.6%"
+   "height": "7.2%",
+   "dir": "row",
+   "font": "2.1cqw"
   }
  },
  "claim": {
@@ -58,7 +60,7 @@
   "b": "the Mississippi River"
  },
  "map": {
-  "img": "img/mississippi-wings-lens2.jpg",
+  "img": "img/mississippi-wings-lens3.jpg",
   "w": 1080,
   "h": 1290,
   "alt": "We serve more wings than anyone else west of the Mississippi River. A map of the United States with the Mississippi River, and a magnifying glass over Nevada showing Johnny Mac's two Henderson locations, Boulder Highway and Water Street, plus Cedar City, Utah."

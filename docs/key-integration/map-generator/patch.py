@@ -1,0 +1,52 @@
+import sys,re
+V=int(sys.argv[1])
+s=open('three.py').read()
+def rep(a,b,cnt=1):
+    global s
+    assert a in s,a[:80]; s=s.replace(a,b,cnt)
+# 1) new pin shapes
+NEWFUNCS=r'''
+def pinv(x,y,r,num,star=False,v=1):
+    """A real map pin: the tip is exactly on (x,y)."""
+    hc=y-2.15*r
+    if v==3:
+        g=f'<g filter="url(#sh)"><path d="M{x:.1f},{y:.1f} L{x:.1f},{hc+r:.1f}" stroke="#0b3d1f" stroke-width="7" stroke-linecap="round"/><path d="M{x:.1f},{y:.1f} L{x:.1f},{hc+r:.1f}" stroke="#ffe566" stroke-width="3" stroke-linecap="round"/>'
+        g+=f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{r*.62:.1f}" ry="{r*.24:.1f}" fill="none" stroke="#ffe566" stroke-width="3.5"/><ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{r*1.05:.1f}" ry="{r*.4:.1f}" fill="none" stroke="#ffe566" stroke-opacity=".6" stroke-width="3"/><circle cx="{x:.1f}" cy="{y:.1f}" r="{r*.14:.1f}" fill="#ffffff"/>'
+        g+=f'<circle cx="{x:.1f}" cy="{hc:.1f}" r="{r}" fill="#0b3d1f" stroke="#ffe566" stroke-width="{max(4,r*.18):.1f}"/><image href="{LOGO}" x="{x-r*.82:.1f}" y="{hc-r*.82:.1f}" width="{r*1.64:.1f}" height="{r*1.64:.1f}"/>'
+    else:
+        body=f'M{x:.1f},{y:.1f} C{x-.5*r:.1f},{y-.9*r:.1f} {x-r:.1f},{y-1.3*r:.1f} {x-r:.1f},{hc:.1f} A{r},{r} 0 1 1 {x+r:.1f},{hc:.1f} C{x+r:.1f},{y-1.3*r:.1f} {x+.5*r:.1f},{y-.9*r:.1f} {x:.1f},{y:.1f} Z'
+        fillc='#ffe566' if v==1 else '#ffffff'
+        g=f'<g filter="url(#sh)"><path d="{body}" fill="{fillc}" stroke="#0b3d1f" stroke-width="{max(4,r*.16):.1f}" stroke-linejoin="round"/><circle cx="{x:.1f}" cy="{hc:.1f}" r="{r*.8:.1f}" fill="#0b3d1f"/><image href="{LOGO}" x="{x-r*.7:.1f}" y="{hc-r*.7:.1f}" width="{r*1.4:.1f}" height="{r*1.4:.1f}"/>'
+    g+=f'<circle cx="{x+r*.86:.1f}" cy="{hc-r*.86:.1f}" r="{r*.42:.1f}" fill="#ffe566" stroke="#0b3d1f" stroke-width="3"/><text x="{x+r*.86:.1f}" y="{hc-r*.86+r*.16:.1f}" {F} font-size="{r*.52:.0f}" fill="#0b3d1f" text-anchor="middle">{"★" if star else num}</text></g>'
+    return g
+def tag(x,y,text,fs=22,anchor='middle'):
+    return f'<text x="{x:.0f}" y="{y:.0f}" {F} font-size="{fs}" fill="#ffffff" stroke="#0b3d1f" stroke-width="{fs*.28:.1f}" paint-order="stroke" stroke-linejoin="round" text-anchor="{anchor}" letter-spacing="1">{text}</text>'
+'''
+rep("# --- magnifier lens:",NEWFUNCS+"# --- magnifier lens:")
+# 2) lens contents: bigger Nevada glow + outline, labels, real pins
+rep("""<path d="{plp(HI_NV,True)}" fill="#ffe566" fill-opacity=".55"/>'""","""<path d="{plp(HI_NV,True)}" fill="#ffe566" fill-opacity=".8"/>'""")
+rep("""nx_,ny_=LCX,LCY-70
+lens+=f'<text x="{nx_:.0f}" y="{ny_:.0f}" {F} font-size="40" fill="#06201c" text-anchor="middle" letter-spacing="2">NEVADA</text></g>'""",
+"""nx_,ny_=LCX,LCY-92
+lens+=f'<path d="{plp(HI_NV,True)}" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>'
+lens+=f'<text x="{nx_:.0f}" y="{ny_:.0f}" {F} font-size="38" fill="#06201c" text-anchor="middle" letter-spacing="2">NEVADA</text></g>'""")
+rep("""lens+=f'<circle cx="{tx:.0f}" cy="{ty:.0f}" r="7" fill="#ffffff" stroke="#0b3d1f" stroke-width="3"/>'
+lens+=disc(LCX-52,LCY+98,30,1,True,(tx,ty))+disc(LCX+52,LCY+98,30,2,False,(tx,ty))""",
+"""PR=30
+lens+=f'<text x="{LCX}" y="{LCY-50}" {F} font-size="27" fill="#ffffff" stroke="#0b3d1f" stroke-width="7" paint-order="stroke" stroke-linejoin="round" text-anchor="middle" letter-spacing="3">HENDERSON</text>'
+lens+=pinv(LCX-52,LCY+68,PR,1,True,V)+pinv(LCX+52,LCY+68,PR,2,False,V)
+lens+=tag(LCX-52,LCY+92,'BOULDER',17)+tag(LCX-52,LCY+109,'HIGHWAY',17)+tag(LCX+52,LCY+92,'WATER',17)+tag(LCX+52,LCY+109,'STREET',17)""")
+# 3) ring on the big map without the white dot, and the real Cedar City pin
+rep("""<circle cx="{ringx:.0f}" cy="{ringy:.0f}" r="5" fill="#ffffff"/>'""","""<circle cx="{ringx:.0f}" cy="{ringy:.0f}" r="6" fill="#ffe566" stroke="#0b3d1f" stroke-width="3"/>'""")
+rep("pins=cone+lens+disc(306,562,32,3,False,(cx,cy))","pins=cone+lens+pinv(cx,cy,24,3,False,V)+tag(cx+22,cy+12,'CEDAR CITY',20,'start')")
+rep("V=1\n","V=1\n") if False else None
+s="V=%d\n"%V+s
+# 4) legend with the same pins
+rep("return disc(498,y-14,32,n,star)+","return pinv(498,y+12,23,n,star,V)+")
+# 5) main map: Nevada and Utah stand out, labels moved
+rep("""<path d="{pth(HI_NV,True)}" fill="#ffe566" fill-opacity=".55"/><path d="{pth(HI_UT,True)}" fill="#ffe566" fill-opacity=".55"/>'""","""<path d="{pth(HI_NV,True)}" fill="#ffe566" fill-opacity=".8"/><path d="{pth(HI_UT,True)}" fill="#ffe566" fill-opacity=".8"/>'""")
+rep("layer+=''.join(f'<path d=\"{pth(l)}\" fill=\"none\" stroke=\"#0b3d1f\" stroke-opacity=\".8\" stroke-width=\"2.8\"","layer+=f'<path d=\"{pth(HI_NV,True)}\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"{pth(HI_UT,True)}\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>'\nlayer+=''.join(f'<path d=\"{pth(l)}\" fill=\"none\" stroke=\"#0b3d1f\" stroke-opacity=\".8\" stroke-width=\"2.8\"")
+rep("('UT',-111.5,41.2,40)","('UT',-110.3,38.8,34)")
+rep("('AZ',-110.8,35.4,34)","('AZ',-111.7,34.3,34)")
+rep("('CA',-119.9,37.0,40)","('CA',-119.9,36.4,40)")
+open('three_v.py','w').write(s)
