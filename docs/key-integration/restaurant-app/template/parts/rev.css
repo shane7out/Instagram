@@ -1,0 +1,6 @@
+/* REVIEWS: guest pop-up */
+.rvcard{text-align:center}.rvcard b{display:block;font-size:20px;font-weight:900}.rvcard span.rvs{display:block;margin:4px 0 10px;font-size:15px;color:var(--mute)}
+.rvst{display:flex;justify-content:center;gap:6px;margin:8px 0 14px}.rvst button{width:52px;height:52px;padding:0;border:2px solid var(--edge);border-radius:12px;background:#fbfdfb;color:#b9c9bf;font:900 30px/1 Lato,system-ui,sans-serif;cursor:pointer}.rvst button.on{color:#e0a800;background:#fff7dc;border-color:#e0a800}
+.rvf label{display:block;margin:10px 0 4px;font:900 15px Lato,system-ui,sans-serif;color:var(--deep);text-align:left}.rvf textarea,.rvf input,.rvf select{width:100%;box-sizing:border-box;padding:11px 12px;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:#1d1d1d;font:700 17px Lato,system-ui,sans-serif}.rvf textarea{min-height:104px;resize:vertical}
+.rvfine{margin:12px 2px 0;font-size:13.5px;line-height:1.4;color:var(--mute);text-align:left}
+.rvdone{text-align:center}.rvdone .big{font:900 26px/1.2 Lato,system-ui,sans-serif;color:var(--green);margin:10px 0}.rvdone p{font:700 17px/1.4 Lato,system-ui,sans-serif;margin:8px 0}.rvdone .btn{margin:8px 0}.rvdone a.small{display:inline-block;margin-top:10px;padding:10px 6px;color:var(--green);font:800 15px Lato,system-ui,sans-serif}

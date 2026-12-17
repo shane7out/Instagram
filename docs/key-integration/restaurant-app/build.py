@@ -197,13 +197,22 @@ SHOW_DEFAULTS = {'maxSeconds': 90, 'maxMB': 80,
 
 
 PLAY_DEFAULTS = {'title': 'Play and Win', 'unit': 'Points', 'perDollar': 1, 'gameTitle': 'Catch Game', 'gameText': 'Catch as many as you can in 20 seconds.', 'gameSeconds': 20,
-                 'rules': ['The wheel is free. Every member gets one free spin each week (Monday to Sunday, in our local time). No purchase is needed to spin.',
+                 'cooldownHours': 168,
+                 'rules': ['The wheel is free. Every member gets one free spin {every}. After each spin the app shows a countdown to the next one. No purchase is needed for your first spin. To keep spinning after that, send a receipt or place an order in the app between spins.',
                            'You must be signed in and old enough to be a member. Spins cannot be saved up, shared or traded.',
                            'Press Spin to turn the wheel slowly, then press Stop. Where it lands is decided by chance when you press Stop, not by your timing.',
                            'The wheel pays points, not money. Points have no cash value, cannot be bought or traded for money, and can only be used for the perks listed. Points do not expire unless we tell you first.',
                            'You also earn 1 point for every whole dollar you pay through this app. The game is just for fun and pays nothing.',
                            'A meet and greet depends on our schedule. We phone you to pick a day. The photo is for you; we ask first before using it anywhere.',
                            'We may change or end the wheel, the points or the perks at any time. This is a demo: spins and points are kept on this phone.']}
+
+
+REVIEWS_DEFAULTS = {'publicMin': 5, 'links': {}}
+
+# Texting windows (Shane 2026-12-17): marketing texts go out only in these local-time windows. days: 0 = Sunday ... 6 = Saturday; from/to are hours (24 h).
+TEXTING_DEFAULTS = {'windows': [{'days': [1, 2, 3, 4, 5], 'from': 12, 'to': 17}, {'days': [0, 6], 'from': 12, 'to': 14}],
+                    'windowsText': 'between 12 PM and 5 PM Monday to Friday, and between 12 PM and 2 PM on Saturday and Sunday'}
+TZ_NAMES = {'America/Los_Angeles': 'Pacific time', 'America/Denver': 'Mountain time', 'America/Chicago': 'Central time', 'America/New_York': 'Eastern time'}
 
 
 def derive(b):
@@ -272,10 +281,27 @@ def derive(b):
         c['crm'] = None
     c['d_wheel'] = b.get('data', {}).get('wheel', [])
     c['d_perks'] = b.get('data', {}).get('perks', [])
+    c['texting'] = None
+    if b.get('texting') is not None:
+        tx = copy.deepcopy(TEXTING_DEFAULTS)
+        tx.update(b['texting'] or {})
+        tx['tzName'] = TZ_NAMES.get(b['timezone'], 'local time')
+        c['texting'] = tx
+    c['has_texting'] = bool(c['texting'])
+    c['reviews'] = None
+    if b.get('reviews') is not None:
+        rv = copy.deepcopy(REVIEWS_DEFAULTS)
+        rv.update(b['reviews'] or {})
+        c['reviews'] = rv
+    c['has_reviews'] = bool(c['reviews'])
     c['play'] = None
     if b.get('play') is not None and c['d_wheel'] and c['d_perks']:
         pl = copy.deepcopy(PLAY_DEFAULTS)
         pl.update(b['play'] or {})
+        hrs = int(pl.get('cooldownHours') or 168)
+        pl['cooldownHours'] = hrs
+        pl['every'] = 'each time the countdown in the app ends'
+        pl['rules'] = [r.replace('{every}', pl['every']) for r in pl['rules']]
         c['play'] = pl
     c['has_play'] = bool(c['play'])
     c['d_coupons'] = b.get('data', {}).get('coupons', [])
@@ -304,7 +330,8 @@ def derive(b):
     c['table_row_class'] = 'two2' if (c['reservations'] and c['waitlist']) else 'two2 one'
     c['num_res'] = 16
     c['num_wl'] = 16 + (1 if c['reservations'] else 0)
-    c['num_contact'] = 16 + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0) + (1 if c['giftCards'] else 0) + (1 if c['show'] else 0) + (1 if c['has_coupons'] else 0) + (1 if c['has_play'] else 0)
+    c['num_rev'] = c['num_play'] + (1 if c['has_play'] else 0)
+    c['num_contact'] = 16 + (1 if c['has_reviews'] else 0) + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0) + (1 if c['giftCards'] else 0) + (1 if c['show'] else 0) + (1 if c['has_coupons'] else 0) + (1 if c['has_play'] else 0)
     c['owner_tab_cols'] = 3 if (c['tables_ui'] or c['team']) else 4
     c['owner_first_receipts'] = 'false' if c['tables_ui'] else 'true'
     c['owner_v1_hide'] = ' class="hide"' if c['tables_ui'] else ''

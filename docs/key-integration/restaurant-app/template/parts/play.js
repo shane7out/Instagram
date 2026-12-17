@@ -7,45 +7,61 @@
   function rnd(n){var c=window.crypto,a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{c.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
   function jp(){return S.jp||0}
   function add(n,why){if(!n)return;S.jp=jp()+n;S.jlog=S.jlog||[];S.jlog.push({t:why,p:n,at:Date.now()});S.jlog=S.jlog.slice(-10);save()}
-  JPADD=function(n,why){if(S.on)add(n,why)};
-  function canSpin(){var w=nowTz().wk;return !(S.spin&&S.spin.wk===w)}
+  JPADD=function(n,why){if(S.on){S.spendAt=Date.now();if(n)add(n,why);else save()}};
+  function nextAt(){return S.spin&&S.spin.at?S.spin.at+PL.cooldownHours*3600000:0}
+  function unlocked(){return !S.spin||(S.spendAt||0)>S.spin.at}
+  function st3(){if(Date.now()<nextAt())return 'wait';return unlocked()?'ready':'need'}
+  function canSpin(){return st3()==='ready'}
+  function parts(){var t=Math.max(0,Math.ceil((nextAt()-Date.now())/1000));return{d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:t%60}}
+  function cdShort(){var q=parts();return q.d+'d '+pad(q.h)+'h '+pad(q.m)+'m '+pad(q.s)+'s'}
+  function cdWords(){var q=parts();function w(n,a){return n+' '+a+(n===1?'':'s')}return w(q.d,'day')+' '+w(q.h,'hour')+' '+w(q.m,'minute')+' '+w(q.s,'second')}
+  function noteText(){var k=st3();if(k==='wait')return 'Your next free spin opens in '+cdWords()+'.'+(unlocked()?'':' To keep spinning, also send a receipt or place an order in the app before then.');if(k==='need')return 'Your countdown is over. To unlock your next spin, send a receipt or place an order in the app. Receipts also earn you rewards.';return ''}
+  function goText(){var k=st3();return k==='wait'?'Next free spin in '+cdShort():(k==='need'?'Send a receipt to unlock your spin':'Spin the wheel')}
+  /* soft wheel sounds, made in the browser (no files): a tick each time a slice passes the pointer, and a little chime when it stops */
+  var AC=null,SND=true,lastK=null;try{SND=localStorage.getItem('kt_wheel_snd')!=='off'}catch(e){}
+  function ac(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==='suspended')AC.resume()}catch(e){}return AC}
+  function tone(f,t0,dur,vol,type){var a=AC;if(!a)return;var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,a.currentTime+t0);g.gain.setValueAtTime(0.0001,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol,a.currentTime+t0+0.006);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+dur);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+dur+0.02)}
+  function tickSnd(){if(!SND||!ac())return;tone(1250,0,0.05,0.05,'triangle');tone(620,0,0.07,0.03,'sine')}
+  function chimeSnd(){if(!SND||!ac())return;[523.25,659.25,783.99,1046.5].forEach(function(f,i){tone(f,i*0.13,0.55,0.06,'sine')})}
+  function sliceK(){return Math.floor(-rot/(360/WH.length))}
+  var cdT=0;function cdTick(){clearInterval(cdT);cdT=setInterval(function(){if($('sp').classList.contains('hide')||phase!=='idle')return;var g=$('spGo'),n=$('spNx');if(!g)return;if(st3()==='ready'||(g.dataset.k&&g.dataset.k!==st3())){clearInterval(cdT);draw();return}if(st3()==='wait')g.textContent=goText();if(n)n.textContent=noteText()},1000)}
   function wheelSvg(){var N=WH.length,R=150,c=150,col=['#0f5d34','#e2f0e6','#1fb5a6','#8fbfa0'],s='<svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="149" fill="#0b3d1f"/>';
    for(var i=0;i<N;i++){var a0=(i*360/N-90)*Math.PI/180,a1=((i+1)*360/N-90)*Math.PI/180,x0=c+R*Math.cos(a0),y0=c+R*Math.sin(a0),x1=c+R*Math.cos(a1),y1=c+R*Math.sin(a1),fill=col[i%2===0?(i%4===0?0:2):(i%4===1?1:3)],mid=((i+.5)*360/N-90),dark=(fill==='#0f5d34'||fill==='#1fb5a6');
     s+='<path d="M150 150L'+x0.toFixed(1)+' '+y0.toFixed(1)+'A140 140 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+'Z" transform="translate(0 0)" fill="'+fill+'" stroke="#0b3d1f" stroke-width="2"/>';
-    s+='<text x="150" y="42" text-anchor="middle" font-family="Lato,system-ui,sans-serif" font-weight="900" font-size="'+(WH[i]>=100?18:22)+'" fill="'+(dark?'#ffffff':'#0b3d1f')+'" transform="rotate('+(mid+90)+' 150 150)">'+WH[i]+'</text>'}
+    s+='<text x="150" y="42" text-anchor="middle" font-family="Lato,system-ui,sans-serif" font-weight="900" font-size="'+(N>14?(WH[i]>=100?13:16):(WH[i]>=100?18:22))+'" fill="'+(dark?'#ffffff':'#0b3d1f')+'" transform="rotate('+(mid+90)+' 150 150)">'+WH[i]+'</text>'}
    return s+'<circle cx="150" cy="150" r="16" fill="#0b3d1f" stroke="#8fbfa0" stroke-width="3"/></svg>'}
   function ptr(){return '<svg class="wp" viewBox="0 0 28 34" aria-hidden="true"><path d="M14 34L2 8a14 14 0 0 1 24 0z" fill="#fbfdfb" stroke="#0b3d1f" stroke-width="3"/></svg>'}
   function open(){opener=document.activeElement;view='main';armed=null;$('sp').classList.remove('hide');document.body.style.overflow='hidden';draw();var t=$('spT');t.setAttribute('tabindex','-1');t.focus()}
   function close(){if(phase==='stopping')return;if(phase==='free'){cancelAnimationFrame(raf);phase='idle';spinning=false}GAMESTOP();$('sp').classList.add('hide');document.body.style.overflow='';if(opener&&opener.focus){try{opener.focus()}catch(e){}}}
   function need(B,F,msg){B.appendChild(el('div','pn',msg));var b=el('button','btn','Sign up or sign in');b.type='button';b.addEventListener('click',function(){close();showJoin()});F.appendChild(b)}
-  function oddsText(){var m={};WH.forEach(function(v){m[v]=(m[v]||0)+1});return Object.keys(m).map(Number).sort(function(a,b){return a-b}).map(function(v){return m[v]+' of '+WH.length+' slices pay '+v+' points'}).join('; ')}
+  function oddsText(){var m={};WH.forEach(function(v){m[v]=(m[v]||0)+1});return Object.keys(m).map(Number).sort(function(a,b){return a-b}).map(function(v){return m[v]+' of '+WH.length+' slices pay '+v+' points (1 in '+(WH.length/m[v]).toFixed(m[v]*10%WH.length?1:0).replace(/\.0$/,'')+')'}).join('; ')}
   function draw(){var B=$('spB'),F=$('spF');B.textContent='';F.textContent='';
    if(view==='rules'){$('spT').textContent='How the wheel works';B.style.textAlign='left';var ul=el('ul');ul.style.cssText='margin:6px 0;padding-left:20px;font:700 16px/1.4 Lato,system-ui,sans-serif';PL.rules.concat(['Each of the '+WH.length+' slices has the same chance, 1 in '+WH.length+' per spin: '+oddsText()+'.']).forEach(function(t){var li=el('li',null,t);li.style.margin='0 0 8px';ul.appendChild(li)});B.appendChild(ul);var bk=el('button','btn','Back');bk.type='button';bk.addEventListener('click',function(){view='main';draw()});F.appendChild(bk);return}
    if(view==='game'){$('spT').textContent=PL.gameTitle;B.style.textAlign='center';gameUI(B,F);return}
    B.style.textAlign='center';$('spT').textContent='{{js:play.title}}';
-   if(!S.on){B.appendChild(el('div','pn','Members get a free spin every week.'));B.appendChild(wheelBox(false));need(B,F,'Please sign in first to spin and keep your points.');return}
+   if(!S.on){B.appendChild(el('div','pn','Members get a free spin {{js:play.every}}, with a countdown in between.'));B.appendChild(wheelBox(false));need(B,F,'Please sign in first to spin and keep your points.');return}
    var pn=el('div','pn');pn.appendChild(document.createTextNode('Your {{js:play.unit}}: '));pn.appendChild(el('b',null,String(jp())));pn.id='spPts';B.appendChild(pn);
    B.appendChild(wheelBox(true));var res=el('div','sres');res.id='spRes';res.setAttribute('role','status');res.setAttribute('aria-live','polite');B.appendChild(res);
-   var cs=canSpin(),go=el('button','btn',phase==='free'?'Stop':(cs?'Spin the wheel':'Next free spin: Monday'));go.type='button';go.id='spGo';go.disabled=!cs&&phase!=='free';go.addEventListener('click',spin);B.appendChild(go);
-   if(!cs){res.textContent=S.spin&&S.spin.won?'This week you won '+S.spin.won+' {{js:play.unit}}.':'';var nx=el('p',null,'You get one free spin every week. Your next one opens on Monday.');nx.style.cssText='font:700 16px/1.35 Lato,system-ui,sans-serif;margin:8px 0';B.appendChild(nx)}
-   var rl=el('button','plink','How the wheel works, and the odds');rl.type='button';rl.addEventListener('click',function(){view='rules';draw()});B.appendChild(rl);
+   var kk=st3(),cs=kk==='ready',go=el('button','btn',phase==='free'?'Stop':goText());go.type='button';go.id='spGo';go.dataset.k=kk;go.disabled=kk==='wait'&&phase!=='free';go.addEventListener('click',spin);B.appendChild(go);
+   if(!cs){res.textContent=S.spin&&S.spin.won?'Your last spin won '+S.spin.won+' {{js:play.unit}}.':'';var nx=el('p',null,noteText());nx.id='spNx';cdTick();nx.style.cssText='font:700 16px/1.35 Lato,system-ui,sans-serif;margin:8px 0';B.appendChild(nx)}
+   var rl=el('button','plink','How the wheel works, and the odds');rl.type='button';rl.addEventListener('click',function(){view='rules';draw()});B.appendChild(rl);var sb=el('button','plink',SND?'Wheel sound: on':'Wheel sound: off');sb.type='button';sb.id='spSnd';sb.addEventListener('click',function(){SND=!SND;try{localStorage.setItem('kt_wheel_snd',SND?'on':'off')}catch(e){}if(SND){ac();tickSnd()}sb.textContent=SND?'Wheel sound: on':'Wheel sound: off'});B.appendChild(sb);
    B.appendChild(el('div','rib','What you can get'));perks(B);
    B.appendChild(el('div','rib','Just for fun'));var g=el('div','pk');g.appendChild(el('b',null,PL.gameTitle));g.appendChild(el('p',null,PL.gameText));var gb=el('button','btn','Play');gb.type='button';gb.id='gmGo';gb.addEventListener('click',function(){view='game';draw()});g.appendChild(gb);B.appendChild(g);
    var cl=el('button','btn','Done');cl.type='button';cl.addEventListener('click',close);F.appendChild(cl)}
   function wheelBox(live){var w=el('div','wh');w.innerHTML='<div class="wr" id="wr" style="transform:rotate('+rot+'deg)">'+wheelSvg()+'</div>'+ptr();return w}
   var phase='idle',raf=0,speed=110,freeT=0;
-  function setRot(){var wr=$('wr');if(wr)wr.style.transform='rotate('+rot+'deg)'}
+  function setRot(){var wr=$('wr');if(wr)wr.style.transform='rotate('+rot+'deg)';var k=sliceK();if(lastK===null)lastK=k;if(k!==lastK){lastK=k;if(phase==='free'||phase==='stopping')tickSnd()}}
   function reduce(){try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
   /* Press Spin: the wheel turns slowly. Press Stop: it slows down and settles. Where it lands is drawn by chance when you press Stop, not by your timing. */
-  function spin(){if(!S.on||!canSpin()||phase==='stopping')return;if(phase==='free'){stopIt();return}
-   if(reduce()){stopIt();return}
-   phase='free';spinning=true;var go=$('spGo');go.textContent='Stop';var res=$('spRes');if(res)res.textContent='';var last=performance.now();freeT=last;
+  function spin(){if(!S.on||phase==='stopping')return;if(st3()==='need'&&phase!=='free'){close();var rg=$('rcGo');if(rg)rg.click();return}if(!canSpin()&&phase!=='free')return;if(phase==='free'){stopIt();return}
+   ac();if(reduce()){stopIt();return}
+   lastK=sliceK();phase='free';spinning=true;var go=$('spGo');go.textContent='Stop';var res=$('spRes');if(res)res.textContent='';var last=performance.now();freeT=last;
    function tick(now){if(phase!=='free')return;var dt=Math.min(60,now-last)/1000;last=now;rot+=speed*dt;setRot();if(now-freeT>20000){stopIt();return}raf=requestAnimationFrame(tick)}
    raf=requestAnimationFrame(tick)}
   function stopIt(){if(phase==='stopping')return;cancelAnimationFrame(raf);var go=$('spGo');if(go)go.disabled=true;phase='stopping';spinning=true;
    var i=rnd(WH.length),won=WH[i],N=WH.length,sl=360/N,jit=(rnd(61)-30)/100*sl,target=-(i+.5)*sl+jit,m=(((target-rot)%360)+360)%360,D=m<180?m+360:m,v0=reduce()?0:speed,T=v0?2*D/v0:0,cur=rot,t0=performance.now(),done=false;
-   S.spin={wk:nowTz().wk,at:Date.now(),won:won,idx:i};add(won,'Weekly wheel spin');var o=ostore();o.spins=o.spins||[];o.spins.push({name:S.name,wk:S.spin.wk,won:won,at:Date.now()});osave(o);
-   function fin(){if(done)return;done=true;rot=cur+D;setRot();phase='idle';spinning=false;var r=$('spRes');if(r){r.textContent='You won '+won+' {{js:play.unit}}!'}var p=$('spPts');if(p)p.lastChild.textContent=String(jp());paint();if(view==='main')draw2()}
+   S.spin={wk:nowTz().wk,at:Date.now(),won:won,idx:i};add(won,'Wheel spin');var o=ostore();o.spins=o.spins||[];o.spins.push({name:S.name,wk:S.spin.wk,won:won,at:Date.now()});osave(o);
+   function fin(){if(done)return;done=true;rot=cur+D;setRot();phase='idle';spinning=false;var r=$('spRes');if(r){r.textContent='You won '+won+' {{js:play.unit}}!'}chimeSnd();var p=$('spPts');if(p)p.lastChild.textContent=String(jp());paint();if(view==='main')draw2()}
    if(!T){fin();return}
    function step(now){if(done)return;var t=Math.min(T,(now-t0)/1000);rot=cur+v0*t-(v0/(2*T))*t*t;setRot();if(t>=T){fin();return}requestAnimationFrame(step)}
    requestAnimationFrame(step)}
@@ -68,5 +84,5 @@
     if(el2>=PL.gameSeconds){GM=null;st.disabled=false;st.textContent='Play again';cv.onpointerdown=null;if(score>(S.gbest||0)){S.gbest=score;save()}sc.textContent='You caught '+score+'. Best: '+(S.gbest||0);return}requestAnimationFrame(tick)}
    requestAnimationFrame(tick)}
   $('spOpen').addEventListener('click',open);$('spX').addEventListener('click',close);if($('spOpen2'))$('spOpen2').addEventListener('click',open);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sp').classList.contains('hide'))close()});SPOPEN=open;
-  SPBOT=function(has){if(!has('spin','wheel','game','play','points','meet','johnny mac meet','autograph'))return null;return{t:'Members get one free spin of the wheel every week, and you can cash points in for perks, including a meet and greet with Johnny. Open Play and win from the menu.',go:'play',btn:'Play and win'}};
+  SPBOT=function(has){if(!has('spin','wheel','game','play','points','meet','johnny mac meet','autograph'))return null;return{t:'Members get one free spin of the wheel {{js:play.every}}, and you can cash points in for perks, including a meet and greet with Johnny. Open Play and win from the menu.',go:'play',btn:'Play and win'}};
  })();

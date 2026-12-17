@@ -63,7 +63,7 @@ var GC=(function(){
 })();
 
 /* ---- THE SHOW (demo). Videos from the restaurant (files in the show folder, listed in data/show.json) plus clips the team uploads. Team uploads are stored on this device only (IndexedDB) until the live setup step; a manager chooses which ones guests may see. */
-var SHC={"maxSeconds":90,"maxMB":80,"intro":"Videos from Johnny Mac's and the crew. Turn your sound on!","emptyGuest":"Videos are coming soon. Please check back.","tab":"Videos","teamIntro":"Share a short clip from work: a special, a good moment, a shout-out to a teammate.","title":"The Johnny Mac Show","button":"Watch the Johnny Mac Show","brandName":"Johnny Mac's"},SHD=[];
+var SHC={"maxSeconds":90,"maxMB":80,"intro":"Videos from Johnny Mac's and the crew. Turn your sound on!","emptyGuest":"Videos are coming soon. Please check back.","tab":"Videos","teamIntro":"Share a short clip from work: a special, a good moment, a shout-out to a teammate.","title":"The Johnny Mac Show","button":"The Johnny Mac Show","brandName":"Johnny Mac's"},SHD=[];
 var SHW=(function(){
  var K='jm_owner_demo_v1',DB='jm_owner_demo_v1_show',cur=null,io=null;
  function ld(){try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.receipts)return o}catch(e){}return{members:{},receipts:[],settings:{auto:false}}}
