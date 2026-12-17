@@ -94,7 +94,7 @@ function darkCanvas(){
   var col=clear(bg(b))?'#0f171e':bg(b);
   if(clear(bg(de))||bg(de)==='rgb(255, 255, 255)'){de.style.backgroundColor=col}
   if(clear(bg(b))){b.style.backgroundColor=col}
-  de.style.colorScheme='dark';
+  de.style.colorScheme='dark';de.style.overscrollBehaviorY='none';b.style.overscrollBehaviorY='none';
  }catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',darkCanvas);else darkCanvas();
