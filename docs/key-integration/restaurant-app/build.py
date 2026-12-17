@@ -278,6 +278,7 @@ def derive(b):
     c['d_coupons'] = b.get('data', {}).get('coupons', [])
     c['has_coupons'] = bool(c['d_coupons'])
     c['analytics'] = bool(b.get('analytics'))
+    c['locationMaps'] = bool(b.get('locationMaps'))
     cf = {'hours': 72, 'fine': 'Dine in only. One coupon use per guest per day. Cannot be combined with other offers. Not valid on tax or tip.'}
     cf.update(b.get('coupons') or {})
     c['coupons'] = cf

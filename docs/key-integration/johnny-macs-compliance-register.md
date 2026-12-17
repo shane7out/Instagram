@@ -46,6 +46,8 @@ HONEST LIMIT: no website can make a business "impossible to sue". This register 
 
 22. VISITOR TRACKING (added 2026-12-17): the app loads the Key Technologies counter (page, time, device, rough city from ipwho.is which sees the IP address). Disclosed in the Privacy Policy (Visits); respects Do Not Track and Global Privacy Control; no ad networks; only the owner reads it. Attorney to confirm: Nevada and other state privacy notices, that Key Technologies is a service provider for Johnny Mac's, how long to keep records, and any opt-out wording. Never add ad pixels without a lawyer. COUPON COUNTDOWNS (also 2026-12-17): the timer must always show the real end time; never reset it to create false urgency (FTC).
 
+23. LOCATION MAPS (added 2026-12-17): Google Maps embed loads Google code and cookies in the guest's browser; disclosed in the Privacy Policy (Maps). Attorney to confirm cookie and consent wording for Nevada and Utah, and Google's embed terms. Do not add other map or ad widgets without a lawyer.
+
 ## WATCH LIST (check each time a page is touched, and monthly)
 - Texting: TCPA and FCC consent rules (they change; one-to-one consent rule was in court in 2025). CTIA messaging guidelines.
 - Email: CAN-SPAM. Inbox-provider sender rules (Gmail/Yahoo bulk sender rules).
