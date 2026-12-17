@@ -33,11 +33,11 @@ for t,lo,la,fs in LAB:
     hl=t in ('CA','NV','UT')
     layer+=f'<text x="{x:.0f}" y="{y+fs*.35:.0f}" font-family="Lato,system-ui,sans-serif" font-weight="900" font-size="{fs}" fill="{"#06201c" if hl else "#0b3d1f"}" fill-opacity="{1 if hl else .78}" text-anchor="middle" letter-spacing="1">{t}</text>'
 # river label box on the east side with a bold arrow pointing at the river
-bx,by=768,548
-layer+=f'<rect x="{bx}" y="{by}" width="236" height="84" rx="12" fill="#0b3d1f" stroke="#1fa65a" stroke-width="5"/>'
+bx,by=742,548
+layer+=f'<rect x="{bx}" y="{by}" width="236" height="84" rx="12" fill="#0b3d1f" stroke="#e2f0e6" stroke-width="3"/>'
 ay=by+42
-layer+=f'<text x="{bx+118}" y="{by+36}" font-family="Lato,system-ui,sans-serif" font-weight="900" font-size="32" fill="#e2f0e6" text-anchor="middle" letter-spacing="2">MISSISSIPPI</text><text x="{bx+118}" y="{by+70}" font-family="Lato,system-ui,sans-serif" font-weight="900" font-size="32" fill="#7ee0a0" text-anchor="middle" letter-spacing="4">RIVER</text>'
-layer+=f'<path d="M{bx} {ay} L{bx-62} {ay}" stroke="#0f8a43" stroke-width="16" stroke-linecap="butt"/><path d="M{bx-58} {ay-36} L{bx-118} {ay} L{bx-58} {ay+36} Z" fill="#0f8a43" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>'
+layer+=f'<text x="{bx+118}" y="{by+36}" font-family="Lato,system-ui,sans-serif" font-weight="900" font-size="32" fill="#e2f0e6" text-anchor="middle" letter-spacing="2">MISSISSIPPI</text><text x="{bx+118}" y="{by+70}" font-family="Lato,system-ui,sans-serif" font-weight="900" font-size="32" fill="#8fd0ff" text-anchor="middle" letter-spacing="4">RIVER</text>'
+layer+=f'<path d="M{bx} {ay} L{bx-46} {ay}" stroke="#0b3d1f" stroke-width="14"/><path d="M{bx-44} {ay-30} L{bx-92} {ay} L{bx-44} {ay+30} Z" fill="#0b3d1f" stroke="#0b3d1f" stroke-width="4" stroke-linejoin="round"/>'
 k2=s.index('<path d="M',s.index('filter="url(#glow)"')-700)
 # find the glow river path start: last '<path d="M' before the glow filter use
 gi=s.index('filter="url(#glow)"'); ps=s.rfind('<path d="M',0,gi)
@@ -47,7 +47,7 @@ base=s[:ps]+layer+s[ps:i]
 d=base+pins+leg+wings+s[j:]
 import re
 d=re.sub(r'<text[^>]*font-size="26"[^>]*>(MISSISSIPPI|RIVER)</text>','',d)
-d=d.replace('#4b4430','#e2f0e6').replace('stroke="#7fd0ff"','stroke="#ffffff"').replace('stroke="#2f9be0"','stroke="#bfeaff"')
+d=d.replace('#4b4430','#e2f0e6').replace('stroke="#7fd0ff"','stroke="#6fc0ff"').replace('stroke="#2f9be0"','stroke="#1668d8"')
 d=d.replace('BUFFALO WINGS SINCE 1983','WINGS SINCE 1983')
 d=d.replace('viewBox="0 0 1080 1000" width="1080" height="1000"','viewBox="0 0 1080 1340" width="1080" height="1340"').replace('<rect width="1080" height="1000"','<rect width="1080" height="1340"').replace('<text x="540" y="966"','<text x="540" y="1306"')
 d=d.replace('r="34" fill="#9cdca8"','r="0" fill="#9cdca8"')
