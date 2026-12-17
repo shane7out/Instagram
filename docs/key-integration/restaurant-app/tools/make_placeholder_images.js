@@ -2,7 +2,7 @@
 // the real logo and photos are collected. Usage: NODE_PATH=$(npm root -g) node make_placeholder_images.js <outDir> "<Name>" "#primary" "#accent"
 // Nothing is downloaded. Real pictures replace these by dropping files with the same names into the brand's img folder.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
-const [out,name,primary,accent]=[process.argv[2],process.argv[3]||'Sample Restaurant',process.argv[4]||'#b3261e',process.argv[5]||'#ffb347'];
+const [out,name,primary,accent]=[process.argv[2],process.argv[3]||'Sample Restaurant',process.argv[4]||'#1f7a4d',process.argv[5]||'#8fd694'];
 (async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({args:['--no-sandbox']});const p=await b.newPage();
 const make=async(w,h,draw,type)=>p.evaluate(([w,h,src,type])=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');(new Function('g','w','h',src))(g,w,h);return c.toDataURL(type,0.92)},[w,h,draw,type||'image/png']);
 const initials=name.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();

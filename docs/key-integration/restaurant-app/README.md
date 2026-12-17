@@ -15,7 +15,7 @@ One engine, one folder per restaurant. Johnny Mac's was the first. The hard part
 
 ## Add a restaurant (about an hour once you have the facts)
 
-1. `python3 docs/key-integration/restaurant-app/new_restaurant.py marios-pizza "Mario's Pizza" --primary "#1d5fa8" --accent "#f2b705"`
+1. `python3 docs/key-integration/restaurant-app/new_restaurant.py marios-pizza "Mario's Pizza" --primary "#1f7a4d" --accent "#8fd694"`
    (makes `brands/marios-pizza/`, draws placeholder pictures, builds `sites/key-technologies/marios-pizza-demo/rewards.html`).
 2. Open `brands/marios-pizza/brand.json` and fill it in: name, city, phone, locations summary, percentages, legal block.
 3. Fill `brands/marios-pizza/data/`: `menu.json` (categories and items, prices in cents), `locations.json` (addresses, hours), `rewards.json`, `popular.json`, `days.json` (specials by day).

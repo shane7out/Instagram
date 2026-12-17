@@ -18,9 +18,9 @@
   "about": "the helper"
  },
  "theme": {
-  "primary": "#b3261e",
-  "accent": "#ffb347",
-  "primaryDark": "#7a1913",
+  "primary": "#1f7a4d",
+  "accent": "#8fd694",
+  "primaryDark": "#0b3d1f",
   "overrides": {}
  },
  "storage": {

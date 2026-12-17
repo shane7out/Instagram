@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Start a new restaurant from the starter brand.
 
-    python3 docs/key-integration/restaurant-app/new_restaurant.py <slug> "Restaurant Name" [--primary "#b3261e"] [--accent "#ffb347"]
+    python3 docs/key-integration/restaurant-app/new_restaurant.py <slug> "Restaurant Name" [--primary "#1f7a4d"] [--accent "#8fd694"]
 
 Makes brands/<slug>/ (brand.json, data/*.json, placeholder pictures), then builds sites/key-technologies/<slug>-demo/ so you can look at it
 straight away. Then edit brand.json and data/*.json, drop the real logo and photos into brands/<slug>/img/ (same file names as the placeholders),
