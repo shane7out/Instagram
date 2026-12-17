@@ -22,7 +22,7 @@ HONEST LIMIT: no website can make a business "impossible to sue". This register 
 6. "REAL DOLLARS" LANGUAGE: keep it as "rewards" with no cash value; do not call them cash or gift cards. The 5% first-bill code: how it is rung in and recorded.
 7. ALCOHOL AND GAMING IMAGES: drinks photos and the "Bar and Gaming" sign are shown to 18+ members; alcohol and gaming advertising have their own rules (21+ audience, no inducements to gamble, no rewards tied to gambling). No gaming promotion in the app. Check before adding the gaming videos Shane will send.
 8. PHOTOS AND MUSIC: photos came from Johnny Mac's own website; the crew photo has a credit (Mikeli Photography & Design); the other photographers/credits are unknown. Videos and music Shane sends need permission (music especially). Faces of guests in photos: a release if used for promotion.
-9. TRADEMARKS: no Buffalo Bills logo or any team logo anywhere (the storefront photo shows flags, which is a photo of the real building). The mascot is an original drawing. Bar sports/team names only as plain text if needed.
+9. TRADEMARKS: FOUND 2026-12-17: the storefront picture (img/store-full.jpg, the top of the app) looks AI-made and shows the Buffalo Bills logo on a flag and in the window. Team logos are trademarks: use a real photo or a picture without team logos (needs Shane's decision). Also check that picture is a fair look at the real building. The mascot is an original drawing. Bar sports/team names only as plain text if needed.
 10. ALLERGENS: menu says to ask; Johnny never promises allergen-free.
 
 ## WATCH LIST (check each time a page is touched, and monthly)
