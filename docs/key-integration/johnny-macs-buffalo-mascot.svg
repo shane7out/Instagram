@@ -1,15 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">
 <rect width="100" height="100" fill="#cfe3d5"/>
-<path d="M27 42 C8 44 2 26 10 8 C13 22 22 28 34 30 Z" fill="#f3ead0" stroke="#0b3d1f" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M73 42 C92 44 98 26 90 8 C87 22 78 28 66 30 Z" fill="#f3ead0" stroke="#0b3d1f" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M50 10 C56 8 60 14 66 13 C72 12 76 18 78 24 C86 24 90 32 88 40 C94 46 93 56 88 62 C90 70 84 78 76 80 C72 90 62 96 50 96 C38 96 28 90 24 80 C16 78 10 70 12 62 C7 56 6 46 12 40 C10 32 14 24 22 24 C24 18 28 12 34 13 C40 14 44 8 50 10 Z" fill="#0f5d34" stroke="#0b3d1f" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M36 30 C34 24 40 16 46 22 C48 14 54 14 54 22 C60 16 66 24 64 30 C58 27 42 27 36 30 Z" fill="#0b3d1f"/>
-<path d="M50 32 C62 32 68 44 67 56 C66 70 60 80 50 82 C40 80 34 70 33 56 C32 44 38 32 50 32 Z" fill="#2f8a5a" stroke="#0b3d1f" stroke-width="2"/>
-<path d="M33 46 Q40 42 46 46" fill="none" stroke="#0b3d1f" stroke-width="2.4" stroke-linecap="round"/><path d="M67 46 Q60 42 54 46" fill="none" stroke="#0b3d1f" stroke-width="2.4" stroke-linecap="round"/>
-<circle cx="41" cy="51" r="4.6" fill="#f3ead0"/><circle cx="59" cy="51" r="4.6" fill="#f3ead0"/>
-<circle cx="42" cy="52" r="2.4" fill="#06201c"/><circle cx="58" cy="52" r="2.4" fill="#06201c"/>
-<path d="M36 68 C36 62 43 60 50 60 C57 60 64 62 64 68 C64 78 58 84 50 84 C42 84 36 78 36 68 Z" fill="#9be3da" stroke="#0b3d1f" stroke-width="2"/>
-<path d="M43 69 Q45 71 47 69" fill="none" stroke="#06201c" stroke-width="2" stroke-linecap="round"/><path d="M53 69 Q55 71 57 69" fill="none" stroke="#06201c" stroke-width="2" stroke-linecap="round"/>
-<path d="M44 77 Q50 80 56 77" fill="none" stroke="#0b3d1f" stroke-width="2" stroke-linecap="round"/>
-<path d="M38 86 C42 94 46 98 50 98 C54 98 58 94 62 86 C56 90 44 90 38 86 Z" fill="#0b3d1f"/>
+<path d="M27 42 C8 44 2 26 10 8 C13 22 22 28 34 30 Z" fill="#efe6cf" stroke="#1d120a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M11 12 C10 8 10 8 10 8 C8 14 9 20 12 25 C11 20 11 16 11 12 Z" fill="#1d120a"/>
+<path d="M73 42 C92 44 98 26 90 8 C87 22 78 28 66 30 Z" fill="#efe6cf" stroke="#1d120a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M89 12 C90 8 90 8 90 8 C92 14 91 20 88 25 C89 20 89 16 89 12 Z" fill="#1d120a"/>
+<path d="M50 8 C56 6 60 12 66 11 C72 10 77 16 79 22 C88 22 92 31 90 39 C96 45 95 56 90 62 C92 70 86 78 78 80 C74 90 63 96 50 96 C37 96 26 90 22 80 C14 78 8 70 10 62 C5 56 4 45 10 39 C8 31 12 22 21 22 C23 16 28 10 34 11 C40 12 44 6 50 8 Z" fill="#3b2417" stroke="#1d120a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M30 20 C34 14 40 14 42 20 C44 12 52 12 54 20 C57 13 64 14 66 20 C62 18 36 18 30 20 Z" fill="#2a190e"/>
+<path d="M50 30 C63 30 69 43 68 56 C67 70 61 80 50 82 C39 80 33 70 32 56 C31 43 37 30 50 30 Z" fill="#6b4a2e" stroke="#1d120a" stroke-width="2"/>
+<path d="M33 45 Q39 40 46 44" fill="none" stroke="#1d120a" stroke-width="2.6" stroke-linecap="round"/><path d="M67 45 Q61 40 54 44" fill="none" stroke="#1d120a" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="41" cy="51" r="4.6" fill="#fff8e8"/><circle cx="59" cy="51" r="4.6" fill="#fff8e8"/>
+<circle cx="42" cy="52" r="2.7" fill="#1d120a"/><circle cx="58" cy="52" r="2.7" fill="#1d120a"/><circle cx="43" cy="51" r="0.9" fill="#fff"/><circle cx="59" cy="51" r="0.9" fill="#fff"/>
+<ellipse cx="50" cy="69" rx="15" ry="11" fill="#8a6440" stroke="#1d120a" stroke-width="2"/>
+<ellipse cx="45" cy="65" rx="2" ry="2.6" fill="#1d120a"/><ellipse cx="55" cy="65" rx="2" ry="2.6" fill="#1d120a"/>
+<path d="M40 71 Q50 80 60 71" fill="#fff8e8" stroke="#1d120a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M36 70 Q37 73 39 72" fill="none" stroke="#1d120a" stroke-width="1.8" stroke-linecap="round"/><path d="M64 70 Q63 73 61 72" fill="none" stroke="#1d120a" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M37 86 C41 94 46 98 50 98 C54 98 59 94 63 86 C57 90 43 90 37 86 Z" fill="#2a190e"/>
 </svg>
