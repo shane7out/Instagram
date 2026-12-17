@@ -74,7 +74,7 @@ body{margin:0;background:#0e4426;color:var(--ink);font:400 17px/1.4 Lato,system-
   var gr=document.createElement('div');gr.className='grid';
   g[1].forEach(function(a){
    var t=document.createElement('button');t.type='button';t.className='t';t.setAttribute('aria-pressed','false');
-   var asrc=a[1]||(window.APP_PHOTOS||{})[a[0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')];if(asrc){var im=document.createElement('img');im.className='ph';im.src=asrc;im.alt=a[0];im.width=400;im.height=300;im.loading='lazy';t.appendChild(im)}
+   var ak=a[0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),asrc=a[1]||(window.APP_PHOTOS||{})[ak]||(window.APP_PHOTOS_TEMP||{})[ak];if(asrc){var im=document.createElement('img');im.className='ph';im.src=asrc;im.alt=a[0];im.width=400;im.height=300;im.loading='lazy';t.appendChild(im)}
    else{var s=document.createElement('div');s.className='soon';var lg=document.createElement('img');lg.src='img/logo.png';lg.alt='';lg.width=44;lg.height=41;s.appendChild(lg);t.appendChild(s)}
    var fr=document.createElement('span');fr.className='fr';fr.textContent='FREE';t.appendChild(fr);
    var b=document.createElement('b');b.textContent=a[0];t.appendChild(b);
