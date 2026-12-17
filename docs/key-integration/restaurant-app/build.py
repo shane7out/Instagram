@@ -167,6 +167,26 @@ def load_brand(slug):
     return b
 
 
+TEAM_DEFAULTS = {
+    'roles': [{'id': 'server', 'label': 'Server'}, {'id': 'bartender', 'label': 'Bartender'}, {'id': 'cook', 'label': 'Kitchen'},
+              {'id': 'host', 'label': 'Host'}, {'id': 'manager', 'label': 'Manager'}],
+    'channels': [{'id': 'all', 'name': 'Everyone', 'roles': '*'}, {'id': 'foh', 'name': 'Front of house', 'roles': ['server', 'bartender', 'host', 'manager']},
+                 {'id': 'boh', 'name': 'Kitchen', 'roles': ['cook', 'manager']}, {'id': 'mgr', 'name': 'Managers', 'roles': ['manager']}],
+    'cross': ['server>host', 'host>server', 'server>bartender', 'bartender>server'],
+    'points': {'onTime': 1, 'pickup': 5, 'idea': 20, 'kudos': 2, 'kudosPerDay': 3},
+    'rewards': [{'id': 'drink', 'label': 'Free staff drink', 'cost': 15, 'desc': 'On your next shift.'},
+                {'id': 'meal', 'label': 'Staff meal', 'cost': 30, 'desc': 'One meal from the staff menu.'},
+                {'id': 'pick', 'label': 'Pick your next shift', 'cost': 50, 'desc': 'A manager works with you on one shift of your choice.'}],
+    'clock': {'lateGraceMin': 10},
+    'ideaCategories': ['Food and menu', 'Service', 'Cleanliness and safety', 'Schedule and work', 'Guests and rewards', 'Something else'],
+    'notice': ['Your manager and the owner can read team chat, schedules, swaps, ideas and your time records. Please keep it about work.',
+               'Do not put pay, health, bank or card details in this app.',
+               'Team points are a thank-you. They are not pay, they do not change your wages and they have no cash value.',
+               'You may send an idea without your name. Talking with coworkers about pay or working conditions is your right, and nobody is punished for it here.',
+               'This is a demo: it works on one device only.'],
+}
+
+
 def derive(b):
     """All the small variants of the brand name, phone, etc. the templates ask for."""
     c = copy.deepcopy({k: v for k, v in b.items() if not k.startswith('_')})
@@ -197,11 +217,21 @@ def derive(b):
     c.setdefault('waitlist', None)
     c['faceLogin'] = bool(b.get('faceLogin', True))
     c['tables_ui'] = bool(c['reservations'] or c['waitlist'])
+    if b.get('team') is not None:
+        t = copy.deepcopy(TEAM_DEFAULTS)
+        for k, v in (b['team'] or {}).items():
+            if isinstance(v, dict) and isinstance(t.get(k), dict):
+                t[k].update(v)
+            else:
+                t[k] = v
+        c['team'] = t
+    else:
+        c['team'] = None
     c['table_row_class'] = 'two2' if (c['reservations'] and c['waitlist']) else 'two2 one'
     c['num_res'] = 16
     c['num_wl'] = 16 + (1 if c['reservations'] else 0)
     c['num_contact'] = 16 + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0)
-    c['owner_tab_cols'] = 3 if c['tables_ui'] else 4
+    c['owner_tab_cols'] = 3 if (c['tables_ui'] or c['team']) else 4
     c['owner_first_receipts'] = 'false' if c['tables_ui'] else 'true'
     c['owner_v1_hide'] = ' class="hide"' if c['tables_ui'] else ''
     c['loc_names'] = {l['id']: l['n'] for l in d.get('locations', [])}
@@ -246,6 +276,8 @@ def build(slug):
         if tf.startswith('.'):
             continue
         if tf in ('appetizers.html', 'photo-list.html') and not ctx['has_gifts']:
+            continue
+        if tf == 'team.html' and not ctx['team']:
             continue
         if os.path.isdir(os.path.join(tdir, tf)):
             continue

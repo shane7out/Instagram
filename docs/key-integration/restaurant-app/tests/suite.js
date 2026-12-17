@@ -55,11 +55,35 @@ if(brand.faceLogin!==false){ctx=await b.newContext({viewport:{width:390,height:8
  await p.click('#tabRw');ok((await p.textContent('#faceOn')).includes('Turn off'),'face sign-in turned on');await p.click('#menuBtn');await p.click('#out');await p.waitForTimeout(350);ok(await p.isVisible('#faceBtn'),'face button shows on the sign-in pop-up');
  await p.click('#faceBtn');await p.waitForTimeout(700);ok(!(await p.isVisible('#ov')),'the right face signs in');
  await p.click('#menuBtn');await p.click('#out');await p.waitForTimeout(300);await cdp.send('WebAuthn.setUserVerified',{authenticatorId,isUserVerified:false});await p.click('#faceBtn');await p.waitForTimeout(800);ok(await p.isVisible('#ov'),'the wrong face does not sign in');await ctx.close()}
+// ---------- team app (employees)
+if(brand.team){ctx=await b.newContext({viewport:{width:390,height:844}});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
+ const o=await ctx.newPage();await o.goto(URL+'owner.html');await o.waitForTimeout(300);await o.click('#t6');await o.click('#tmSample');await o.waitForTimeout(200);
+ const codes=await o.$$eval('.tmcode',a=>a.map(e=>e.textContent.replace('Code: ','').trim()));ok(codes.length===3&&codes.every(c=>/^\d{6}$/.test(c)),'owner: sample team has three 6-digit codes');
+ await p.goto(URL+'team.html');await p.waitForTimeout(300);ok(await p.isVisible('#codeIn'),'team page asks for a code first');
+ await p.fill('#codeIn','000000');await p.click('#codeGo');ok((await p.textContent('#gmsg')).includes('not right'),'a wrong code is refused');
+ await p.fill('#codeIn',codes[0]);await p.click('#codeGo');await p.waitForTimeout(200);ok((await p.textContent('#app')).includes('Team points are a thank-you'),'employer notice shown at sign-up');
+ await p.fill('#pin1','2468');await p.fill('#pin2','2468');await p.click('#setGo');await p.waitForTimeout(200);ok((await p.textContent('#gmsg')).includes('tick'),'must tick the notice');
+ await p.check('#ack');await p.click('#setGo');await p.waitForTimeout(500);ok(await p.isVisible('[data-tab=chat]'),'employee is in after setting a PIN');
+ await p.click('[data-tab=chat]');await p.fill('#chatText','Hello team');await p.click('#chatSend');await p.waitForTimeout(200);ok((await p.textContent('#chatList')).includes('Hello team'),'chat message posted');
+ await p.click('[data-tab=clock]');await p.click('#clockIn');await p.waitForTimeout(200);ok((await p.textContent('#view')).includes('Clocked in'),'clock in');
+ await p.click('#brkStart');await p.waitForTimeout(150);ok((await p.textContent('#view')).includes('On break'),'break starts');await p.click('#brkEnd');await p.click('#clockOut');await p.waitForTimeout(200);ok((await p.textContent('#view')).includes('Clocked out'),'clock out');
+ await p.click('[data-tab=ideas]');await p.fill('#ideaText','Add a lunch special');await p.click('#ideaGo');await p.waitForTimeout(200);ok((await p.textContent('#view')).includes('Add a lunch special'),'idea sent');
+ await p.click('[data-tab=swaps]');await p.click('#coverGo');await p.waitForTimeout(200);ok((await p.textContent('#view')).includes('Waiting for someone to pick it up'),'cover request shown');
+ await p.click('#lockBtn');await p.waitForTimeout(200);ok(await p.isVisible('#pinIn'),'lock returns to PIN screen');await p.fill('#pinIn','1111');await p.click('#pinGo');await p.waitForTimeout(400);ok((await p.textContent('#gmsg')).includes('not right'),'wrong PIN refused');
+ await p.fill('#pinIn','2468');await p.click('#pinGo');await p.waitForTimeout(500);ok(await p.isVisible('[data-tab=chat]'),'right PIN signs in');
+ await p.click('#lockBtn');await p.click('text=Not you?');await p.fill('#codeIn',codes[2]);await p.click('#codeGo');await p.fill('#pin1','1357');await p.fill('#pin2','1357');await p.check('#ack');await p.click('#setGo');await p.waitForTimeout(500);
+ ok(await p.isVisible('[data-tab=mgr]'),'manager sees the Manage tab');await p.click('[data-tab=chat]');ok((await p.textContent('#chatList')).includes('Hello team'),'manager sees the chat');
+ await p.click('[data-tab=swaps]');await p.click('.pick >> nth=0');await p.waitForTimeout(200);await p.click('[data-tab=mgr]');await p.click('.appr >> nth=0');await p.waitForTimeout(200);
+ await p.click('[data-tab=pts]');ok((await p.textContent('.pts')).trim()==='5','picked-up shift earns '+(await p.textContent('.pts')).trim()+' points');
+ await p.click('[data-tab=mgr]');await p.getByRole('button',{name:'Done (give points)'}).first().click();await p.waitForTimeout(200);
+ await o.bringToFront();await o.reload();await o.click('#t6');await o.waitForTimeout(200);ok(/Dana Sample[\s\S]*?(2\d) points/.test((await o.textContent('#v6'))),'owner sees points for the used idea');
+ await p.setViewportSize({width:320,height:700});for(const t of ['home','chat','sched','clock','swaps','ideas','pts','mgr']){await p.click('[data-tab='+t+']');const sw=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(sw<=0,'team '+t+' no sideways scroll at 320');}
+ await ctx.close()}
 // ---------- layout at three widths (no sideways scroll; sheets too)
 for(const w of [320,390,768]){const c2=await b.newContext({viewport:{width:w,height:800}});await c2.addInitScript(clock('18'));const q=await c2.newPage();await q.goto(URL+'rewards.html');await q.waitForTimeout(350);let sw=await q.evaluate(()=>document.documentElement.scrollWidth);ok(sw<=w,`no sideways scroll at ${w} (pop-up)`);await q.click('#ovx');sw=await q.evaluate(()=>document.documentElement.scrollWidth);ok(sw<=w,`no sideways scroll at ${w} (browse)`);
  for(const [btn,sh] of [['#rsOpen','#rsB'],['#wlOpen','#wlB']]){if(await q.$(btn)){await q.click(btn);await q.waitForTimeout(150);const r=await q.evaluate(s=>{const e=document.querySelector(s);return e.scrollWidth<=e.clientWidth+1},sh);ok(r,`${btn} sheet fits at ${w}`);await q.keyboard.press('Escape');await q.waitForTimeout(100);if(await q.isVisible(sh)){await q.click(btn==='#rsOpen'?'#rsX':'#wlX')}}}
  await c2.close()}
-const lp=await b.newPage();for(const f of ['terms','privacy','accessibility']){const r=await lp.goto(URL+f+'.html');ok(r.status()===200,f+' page loads')}
+const lp=await b.newPage();for(const f of ['terms','privacy','accessibility'].concat(brand.team?['team']:[])){const r=await lp.goto(URL+f+'.html');ok(r.status()===200,f+' page loads')}
 ok(errs.length===0,'no script errors '+errs.slice(0,2));
 await b.close();
 console.log(`${SLUG}: ${passes.length} passed, ${fails.length} failed`);fails.forEach(f=>console.log('  FAIL',f));process.exit(fails.length?1:0)})();
