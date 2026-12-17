@@ -5,7 +5,7 @@ One engine, one folder per restaurant. Johnny Mac's was the first. The hard part
 | Built once (in `template/`) | Different for each restaurant (in `brands/<slug>/`) |
 |---|---|
 | Sign up and sign in without a password, look-around-first (X on the pop-up), 18+ box, email and text consent | Name, city, phone, Instagram, tagline |
-| Rewards math (percent back, rounded up to the next cent), first-bill discount, spend rewards, order ahead, pickup location | The percentages, minimum age, receipt limits, "how rewards expire" sentence |
+| Rewards math (percent back, to the penny), first-bill discount, spend rewards, order ahead, pickup location | The percentages, minimum age, receipt limits, "how rewards expire" sentence |
 | Receipt photo checks (fresh, sharp, no repeats, daily limit, size limit) and take-it-back owner screen | Colors (one primary, one accent) |
 | Johnny-style helper chat (hours, places, menu, rewards, text us, call us) | Helper name and mascot picture (or the logo) |
 | Phone icon always in the bar, call and text buttons, live-person card | Phone numbers, locations, hours, pictures |

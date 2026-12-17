@@ -23,17 +23,18 @@ await fillJoin(p);ok(!(await p.evaluate(()=>document.body.classList.contains('gu
 const menu=data('menu'),first=menu.flatMap(c=>c.i).find(i=>i[3]);const price=first[3];
 await p.evaluate(id=>{[...document.querySelectorAll('.it')].find(e=>e.textContent.replace(/\u00a0/g,' ').includes(id)).querySelector('.add').click()},first[1]);await p.waitForTimeout(150);
 await p.click('#cartBar');await p.waitForTimeout(250);const sheet=(await p.textContent('#osB')).replace(/\s+/g,' ');
-const d1=Math.round(price*brand.rewards.firstBillPct/100),due=price-d1,earn=Math.ceil(due*brand.rewards.backPct/100);
+const d1=Math.round(price*brand.rewards.firstBillPct/100),due=price-d1,earn=Math.round(due*brand.rewards.backPct/100);
 ok(sheet.includes('$'+(due/100).toFixed(2)),`order total $${(due/100).toFixed(2)} (first-bill ${brand.rewards.firstBillPct}% off)`);
-await p.click('#osF .btn');await p.waitForTimeout(250);ok((await p.textContent('#osB')).includes('+$'+(earn/100).toFixed(2)),`order earns $${(earn/100).toFixed(2)} (${brand.rewards.backPct}% back, rounded up)`);await p.click('#osF .btn');
+await p.click('#osF .btn');await p.waitForTimeout(250);ok((await p.textContent('#osB')).includes('+$'+(earn/100).toFixed(2)),`order earns $${(earn/100).toFixed(2)} (${brand.rewards.backPct}% back, to the penny)`);await p.click('#osF .btn');
 await p.click('#tabRw');await p.waitForTimeout(200);ok((await p.textContent('#pts')).trim()==='$'+(earn/100).toFixed(2),'balance equals the earned rewards');
 // ---------- receipts (generated pictures)
 const png=async(blur)=>p.evaluate(async blur=>{const c=document.createElement('canvas');c.width=900;c.height=1200;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,900,1200);g.fillStyle='#111';g.font='bold 40px monospace';for(let i=0;i<24;i++)g.fillText('ITEM '+i+'  '+(Math.random()*30).toFixed(2)+' '+Math.random().toString(36).slice(2,9),30,60+i*46);if(blur){g.filter='blur(14px)';g.drawImage(c,0,0);}return c.toDataURL('image/png').split(',')[1]},blur);
 await p.click('#rcGo').catch(()=>{});await p.waitForTimeout(200);
 const sharp=Buffer.from(await png(false),'base64'),blurry=Buffer.from(await png(true),'base64');
 await p.setInputFiles('#rcFile',{name:'blur.png',mimeType:'image/png',buffer:blurry});await p.fill('#rcTot','42.80');await p.click('#rcAdd');await p.waitForTimeout(700);ok(((await p.textContent('#rcMsg'))||'').length>5,'blurry receipt is not accepted');
+await p.fill('#rcTot','100.04');ok((await p.textContent('#rcRes')).replace(/\s+/g,' ').includes('$100.04 earns $'+(Math.round(10004*brand.rewards.backPct/100)/100).toFixed(2)),'receipt $100.04 earns exactly '+(Math.round(10004*brand.rewards.backPct/100)/100).toFixed(2)+' (to the penny)');await p.fill('#rcTot','11.37');ok((await p.textContent('#rcRes')).includes('earns $'+(Math.round(1137*brand.rewards.backPct/100)/100).toFixed(2)),'receipt $11.37 earns to the penny');await p.fill('#rcTot','42.80');
 await p.setInputFiles('#rcFile',{name:'sharp.png',mimeType:'image/png',buffer:sharp});await p.fill('#rcTot','42.80');await p.click('#rcAdd');await p.waitForTimeout(900);
-const bal=(await p.textContent('#pts')).trim();ok(bal==='$'+((earn+Math.ceil(4280*brand.rewards.backPct/100))/100).toFixed(2),'clear receipt adds '+bal);
+const bal=(await p.textContent('#pts')).trim();ok(bal==='$'+((earn+Math.round(4280*brand.rewards.backPct/100))/100).toFixed(2),'clear receipt adds '+bal);
 // ---------- helper
 const askBot=async q=>{await p.click('#botBtn');const inp=await p.$('#botP input');await inp.fill(q);await inp.press('Enter');await p.waitForTimeout(450);const t=(await p.textContent('#botM')).replace(/\s+/g,' ');await p.click('#botX');return t};
 ok((await askBot('what are your hours')).includes(data('locations')[0].ht[0][1].split(' ')[0]),'helper knows the hours');
