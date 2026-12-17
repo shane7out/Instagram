@@ -25,6 +25,8 @@ HONEST LIMIT: no website can make a business "impossible to sue". This register 
 9. TRADEMARKS: OPEN (picture is back on the home screen at Shane's wish, sign-up uses a typed banner): the storefront picture (img/store-full.jpg, the top of the app) looks AI-made and shows the Buffalo Bills logo on a flag and in the window. Team logos are trademarks: use a real photo or a picture without team logos (needs Shane's decision). Also check that picture is a fair look at the real building. The mascot is an original drawing. Bar sports/team names only as plain text if needed.
 10. ALLERGENS: menu says to ask; Johnny never promises allergen-free.
 
+11. TEXTING US (added 2026-12-17): replies to a guest who texted first are allowed, but keep them to the question asked; no marketing in the reply unless they ticked the text consent; honour STOP at once; confirm the number can receive texts; a person must answer or the button promises too much (wording says 'as soon as we can', no speed promised). Keep the text threads private and delete when no longer needed.
+
 ## WATCH LIST (check each time a page is touched, and monthly)
 - Texting: TCPA and FCC consent rules (they change; one-to-one consent rule was in court in 2025). CTIA messaging guidelines.
 - Email: CAN-SPAM. Inbox-provider sender rules (Gmail/Yahoo bulk sender rules).
