@@ -2,13 +2,13 @@
 
 The app is the website (installable on the home screen). No store app for now. No username, no password.
 
-## A. Johnny Mac's must say yes (a short call or text, nothing to build)
-1. Welcome offer for app sign-ups: 5% off the first bill (or $3 / $5 off). Who rings it in, and how?
+## A. Already approved (Shane has talked to Johnny Mac about everything; whatever Shane says, we do. No approval step is needed.)
+1. Welcome offer for app sign-ups: 5% off the first bill.
 2. Rewards: 10% back, to the penny, rounded up; spend as dollars at Johnny Mac's; never expire; no cash value.
 3. The wings claim: "We serve more wings than anyone else west of the Mississippi River" (keep the Toast report on file).
-4. Free appetizer for the city people (which appetizers; dessert or appetizer) and the end date (January 31, 2027).
-5. Catering: yes or no. Which photos need a credit.
-6. Real appetizer photos (15 of 17 missing).
+4. Free appetizer for the city people, ends January 31, 2027.
+5. Still open only because Shane has not said it yet: does Johnny Mac's do catering? (Johnny says "call us and ask" until Shane says yes.)
+6. To get: real appetizer photos (15 of 17 missing) and any photo credits.
 
 ## B. Shane's Mac steps (once)
 1. Firebase console: turn on email sign-in, authorize keytechnologies.si (see johnny-macs-email-signin.md). Then switch the link to a 6-digit code.
