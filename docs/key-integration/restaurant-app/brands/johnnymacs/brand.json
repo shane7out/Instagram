@@ -157,5 +157,6 @@
   "unit": "Johnny Points",
   "gameTitle": "Wing Catch",
   "gameText": "Catch as many falling wings as you can in 20 seconds."
- }
+ },
+ "analytics": true
 }
