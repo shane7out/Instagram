@@ -82,7 +82,9 @@ function seed(){var o=ost(),now=Date.now(),S=[['Dana',"dana@example.com",'555010
 <!--IF tables_ui--><!--INCLUDE owner_res.js-->
 <!--/IF tables_ui--><!--IF team--><!--INCLUDE owner_team.js-->
 <!--/IF team--><!--IF extras_row--><!--INCLUDE owner_media.js-->
-<!--/IF extras_row-->function draw(){<!--IF tables_ui-->drawTables();<!--/IF tables_ui--><!--IF team-->drawTeam();<!--/IF team-->drawReceipts();drawGuests();drawToday();drawSettings()}
+<!--/IF extras_row--><!--IF has_coupons--><!--INCLUDE owner_cpn.js-->
+<!--/IF has_coupons--><!--IF has_play--><!--INCLUDE owner_play.js-->
+<!--/IF has_play-->function draw(){<!--IF tables_ui-->drawTables();<!--/IF tables_ui--><!--IF team-->drawTeam();<!--/IF team-->drawReceipts();drawGuests();drawToday();<!--IF has_coupons-->drawCpnToday();<!--/IF has_coupons--><!--IF has_play-->drawPlayToday();<!--/IF has_play-->drawSettings()}
 window.addEventListener('storage',function(e){if(e.key===OKEY)draw()});window.addEventListener('focus',draw);draw();
 })();
 </script>

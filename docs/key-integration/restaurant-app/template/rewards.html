@@ -439,7 +439,9 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <!--IF faceLogin--><!--INCLUDE face.css-->
 <!--/IF faceLogin--><!--IF tables_ui--><!--INCLUDE res.css-->
 <!--/IF tables_ui--><!--IF giftCards--><!--INCLUDE gc.css-->
-<!--/IF giftCards--><!--IF waitlist--><!--INCLUDE wl.css-->
+<!--/IF giftCards--><!--IF has_play--><!--INCLUDE play.css-->
+<!--/IF has_play--><!--IF has_coupons--><!--INCLUDE cpn.css-->
+<!--/IF has_coupons--><!--IF waitlist--><!--INCLUDE wl.css-->
 <!--/IF waitlist--></style>
 <script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#0c3a20}</style><meta name="theme-color" content="#0c3a20"></head>
 <body>
@@ -448,7 +450,9 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <!--IF reservations--><!--INCLUDE res.html-->
 <!--/IF reservations--><!--IF waitlist--><!--INCLUDE wl.html-->
 <!--/IF waitlist--><!--IF giftCards--><!--INCLUDE gc.html-->
-<!--/IF giftCards--><!--IF show--><!--INCLUDE show.html-->
+<!--/IF giftCards--><!--IF has_play--><!--INCLUDE play.html-->
+<!--/IF has_play--><!--IF has_coupons--><!--INCLUDE cpn.html-->
+<!--/IF has_coupons--><!--IF show--><!--INCLUDE show.html-->
 <!--/IF show--><div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
  <div class="md"><button type="button" class="ovx" id="ovx" aria-label="Close this and look around first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="ban" role="img" aria-label="{{name}} {{kind_and}}, {{city}}, since {{since}}"><span class="bn1">{{name}}</span><span class="bn2"><i></i><span class="hn">{{city}}</span><i></i></span><span class="bn3">{{raw:kind_h}} &middot; Est. {{since}}</span></div>
@@ -474,7 +478,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 </div>
 <div class="col">
 <section id="sMain" class="lock">
- <div class="top"><img src="img/logo.png" alt="" width="36" height="34"><b>{{name}}<span>Rewards</span></b><a class="callb" id="phoneBtn" href="tel:{{phone_tel}}" aria-label="Phone {{name}}, {{phone}}" title="{{phone}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button class="callb" id="homeBtn" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.8V20h4.5v-5.5h3V20H18V9.8"/></svg></button><button class="callb out" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="dd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="dd hide" id="dd" aria-label="Menu"><button type="button" data-go="home">Home</button><button type="button" data-go="join" class="gonly">Sign up or sign in</button><button type="button" data-go="menu">Menu &amp; Order</button><!--IF reservations--><button type="button" data-go="reserve">Reserve a table</button><!--/IF reservations--><!--IF waitlist--><button type="button" data-go="waitlist">Join the waitlist</button><!--/IF waitlist--><button type="button" data-go="rw">My Rewards</button><!--IF giftCards--><button type="button" data-go="gift">Gift cards</button><!--/IF giftCards--><!--IF show--><button type="button" data-go="show">{{show.button}}</button><!--/IF show--><a class="ddi" href="sms:{{phone_tel}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Text us</span></a><a class="ddi" href="tel:{{phone_tel}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>{{phone}}</span></a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><button type="button" id="out" class="monly">Log out</button></nav></div>
+ <div class="top"><img src="img/logo.png" alt="" width="36" height="34"><b>{{name}}<span>Rewards</span></b><a class="callb" id="phoneBtn" href="tel:{{phone_tel}}" aria-label="Phone {{name}}, {{phone}}" title="{{phone}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button class="callb" id="homeBtn" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2M6 9.8V20h4.5v-5.5h3V20H18V9.8"/></svg></button><button class="callb out" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="dd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="dd hide" id="dd" aria-label="Menu"><button type="button" data-go="home">Home</button><button type="button" data-go="join" class="gonly">Sign up or sign in</button><button type="button" data-go="menu">Menu &amp; Order</button><!--IF reservations--><button type="button" data-go="reserve">Reserve a table</button><!--/IF reservations--><!--IF waitlist--><button type="button" data-go="waitlist">Join the waitlist</button><!--/IF waitlist--><button type="button" data-go="rw">My Rewards</button><!--IF has_play--><button type="button" data-go="play">{{play.title}}</button><!--/IF has_play--><!--IF giftCards--><button type="button" data-go="gift">Gift cards</button><!--/IF giftCards--><!--IF show--><button type="button" data-go="show">{{show.button}}</button><!--/IF show--><a class="ddi" href="sms:{{phone_tel}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Text us</span></a><a class="ddi" href="tel:{{phone_tel}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>{{phone}}</span></a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><button type="button" id="out" class="monly">Log out</button></nav></div>
  <div class="hero" role="img" aria-label="The front of {{name}} {{kind_and}}, {{city}}"><!--IF hero.plaque--><span class="plq plq2" aria-hidden="true">{{raw:hero.plaque.html}}</span><!--/IF hero.plaque--></div><div class="hstrip"><span class="bn2"><i></i><span class="hn">{{city}}</span><i></i></span></div>
  <!--IF claim--><div class="award" role="img" aria-label="{{claim.alt}}"><i class="tl t1"></i><i class="tl t2"></i><span class="seal"><img src="img/logo.png" alt="" width="64" height="60"></span><div class="bn"><small>{{raw:claim.small}}</small><em>{{claim.em}}</em><b>{{claim.b}}</b></div></div>
 <!--/IF claim--><p class="tagl">{{raw:tagline}}</p>
@@ -488,10 +492,12 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <!--/IF map-->  <div class="chip2" id="chip"></div>
   <!--IF tables_ui--><div class="{{table_row_class}}"><!--IF reservations--><button type="button" class="sbtn" id="rsOpen">Reserve a table</button><!--/IF reservations--><!--IF waitlist--><button type="button" class="sbtn" id="wlOpen">Join the waitlist</button><!--/IF waitlist--></div><!--IF reservations--><div id="rsMine" class="hide"></div><!--/IF reservations--><!--IF waitlist--><div id="wlMine" class="hide"></div><!--/IF waitlist-->
   <!--/IF tables_ui--><div class="two2"><!--IF printedMenu--><button type="button" class="sbtn" data-menu>Printed menu</button><!--/IF printedMenu--><a class="sbtn" href="#specSec" id="goSpec">Specials by day</a></div>
-  <!--IF extras_row--><div class="{{extras_row_class}}"><!--IF giftCards--><button type="button" class="sbtn" id="gcOpen">Gift cards</button><!--/IF giftCards--><!--IF show--><button type="button" class="sbtn" id="shOpen">{{show.button}}</button><!--/IF show--></div>
+  <!--IF has_play--><div class="two2 one"><button type="button" class="sbtn" id="spOpen">Spin the wheel &middot; {{play.title}}</button></div>
+  <!--/IF has_play--><!--IF extras_row--><div class="{{extras_row_class}}"><!--IF giftCards--><button type="button" class="sbtn" id="gcOpen">Gift cards</button><!--/IF giftCards--><!--IF show--><button type="button" class="sbtn" id="shOpen">{{show.button}}</button><!--/IF show--></div>
   <!--/IF extras_row--><div class="two2 one"><button type="button" class="sbtn" id="rcGo">Send receipt, earn rewards</button></div>
   <div id="today" class="today hide"></div>
   <div id="mine" class="mine hide"></div>
+  <!--IF has_coupons--><div id="cpn" class="cpn hide"></div><!--/IF has_coupons-->
   <div class="rib">Popular</div>
   <div id="popBox" class="rgrid pop"></div>
   <div class="rib">Full menu</div>
@@ -524,7 +530,9 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  <div id="locList"></div>
 <!--IF has_gallery--> <div class="rib">Inside {{name_c}}</div>
  <div id="gal"></div>
-<!--/IF has_gallery--> <div class="rib">How it works</div>
+<!--/IF has_gallery--> <!--IF has_play--> <div class="rib">{{play.title}}</div>
+ <div class="panel pcard monly" style="text-align:center"><b>Your free spin</b><span style="display:block;margin:4px 0">One spin of the wheel every week. Save up your {{play.unit}} for perks, even a meet and greet with Johnny.</span><button type="button" class="btn" id="spOpen2">Open {{play.title}}</button></div>
+<!--/IF has_play--> <div class="rib">How it works</div>
  <div class="panel rules"><div><span>Earn</span><b>{{rewards.backPct}}% back, only in this app</b></div><div><span>Receipt photo</span><b>Rewards are added</b></div><div><span>Your rewards</span><b>Never expire</b></div><div><span>Spend</span><b>One tap, one time</b></div></div>
  <div class="rib">Put it on your phone</div>
  <div class="panel apcard"><p class="apt">Open {{name}} like an app. No username and no password.</p><ol class="aps"><li><b>iPhone</b><span>Tap the Share button, then Add to Home Screen.</span></li><li><b>Android</b><span>Tap the menu (three dots), then Install app or Add to Home screen.</span></li></ol></div>
@@ -546,7 +554,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <div class="foot"><img src="img/logo.png" alt="" width="58" height="54"><a class="callnum" href="tel:{{phone_tel}}" aria-label="Call {{name}} at {{phone}}"><small>Tap to call</small><b>{{phone}}</b></a><a class="textbtn" href="sms:{{phone_tel}}" aria-label="Text {{name}} at {{phone}}">Or text us<small>We text back as soon as we can.</small></a><span class="locs">{{raw:loc_summary}}</span></div>
 <script>
 (function(){
- var DEMO_FRESH=true,RES={{json:reservations}},RESOPEN=null,RESPAINT=null,RESBOT=null,WL={{json:waitlist}},WLOPEN=null,WLPAINT=null,WLBOT=null,GCOPEN=null,SHOPEN=null,FACESNAP=null,FACEPAINT=null,KEY='{{storage.app}}',$=function(i){return document.getElementById(i)};
+ var DEMO_FRESH=true,RES={{json:reservations}},RESOPEN=null,RESPAINT=null,RESBOT=null,WL={{json:waitlist}},WLOPEN=null,WLPAINT=null,WLBOT=null,GCOPEN=null,SHOPEN=null,CPPAINT=null,CPBOT=null,SPOPEN=null,SPBOT=null,JPADD=null,FACESNAP=null,FACEPAINT=null,KEY='{{storage.app}}',$=function(i){return document.getElementById(i)};
  /* Free appetizer: guests pick ONE from this list (Toast appetizers). Shane/{{name}} choose which ones to keep. */
  var GIFTS={{json:d_gifts}};
  var REW={{json:d_rewards}};
@@ -626,7 +634,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   S.last={no:S.orderNo,items:cartCount(),total:c.due,earn:c.earn,d1:c.d1,rw:c.rw,loc:S.loc||'{{defaultLocation}}'};
   if(c.d1&&S.first){S.first.used=true;S.first.usedNo=S.orderNo;S.act.push({t:'{{rewards.firstBillPct}}% off your first bill',d:'Order #'+S.orderNo,p:0})}
   if(c.rw){S.act.push({t:'Rewards spent \u00b7 Order #'+S.orderNo,d:'Taken off your bill',p:-c.rw})}
-  S.pts+=c.earn-c.rw;if(c.earn)S.act.push({t:'Order #'+S.orderNo+' \u00b7 '+usd(c.due),d:'{{rewards.backPct}}% back, to the penny',p:c.earn});
+  S.pts+=c.earn-c.rw;<!--IF has_play-->if(JPADD)JPADD(Math.floor(c.due/100)*{{play.perDollar}},'Order #'+S.orderNo);<!--/IF has_play-->if(c.earn)S.act.push({t:'Order #'+S.orderNo+' \u00b7 '+usd(c.due),d:'{{rewards.backPct}}% back, to the penny',p:c.earn});
   S.useRw=false;S.cart={};S.free=[];save();step='done';sheet()}
 
  var tab='menu',openCats={0:true},toastT=0;
@@ -660,7 +668,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
     row.appendChild(ac);d.appendChild(row)});B.appendChild(d)})}
  var BROWSE=false;function showJoin(){BROWSE=false;paint();var f=$('nm');window.scrollTo(0,0)}
  function paint(){
-  if(FACEPAINT)FACEPAINT();if(RESPAINT)RESPAINT();if(WLPAINT)WLPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);
+  if(FACEPAINT)FACEPAINT();if(RESPAINT)RESPAINT();if(WLPAINT)WLPAINT();if(CPPAINT)CPPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);
   if(!S.on){var bt0=$('bot');if(bt0){if(BROWSE)bt0.classList.remove('hide');else bt0.classList.add('hide')}$('pts').textContent='$0.00';$('hn').textContent='';if(BROWSE){drawLocs();drawDays();renderMenu()}updateCart();return}
   $('hn').textContent=S.name;$('pts').textContent=usd(S.pts);
   var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');drawLocs();drawDays();renderMenu();updateCart();
@@ -688,7 +696,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 
  function ostore(){try{var o=JSON.parse(localStorage.getItem(OKEY)||'null');if(o&&o.receipts)return o}catch(e){}return{members:{},receipts:[],settings:{auto:false}}}
  function osave(o){try{localStorage.setItem(OKEY,JSON.stringify(o))}catch(e){}}
- function osyncMember(){if(!S.on||!S.name)return;var o=ostore();o.members.me={id:'me',name:S.name,em:S.em||'',ph:S.ph||'',ln:S.ln||'',sm:S.sm||'',ad:S.ad||null,bd:S.bd||null,an:S.an||null,c:S.c||null,joined:S.joinedAt||Date.now(),bal:S.pts};osave(o)}
+ function osyncMember(){if(!S.on||!S.name)return;var o=ostore();o.members.me={id:'me',name:S.name,em:S.em||'',ph:S.ph||'',ln:S.ln||'',sm:S.sm||'',ad:S.ad||null,bd:S.bd||null,an:S.an||null,c:S.c||null,joined:S.joinedAt||Date.now(),bal:S.pts,jp:S.jp||0};osave(o)}
  function analyzePhoto(file,cb){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var m=720,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,c.width,c.height);var d='';try{d=c.toDataURL('image/jpeg',0.6)}catch(e){}
    /* sharpness: variance of a Laplacian on a small grey copy */
    var sw=320,sh=Math.max(8,Math.round(320*h/w)),t=document.createElement('canvas');t.width=sw;t.height=sh;var tg=t.getContext('2d',{willReadFrequently:true});tg.drawImage(im,0,0,sw,sh);var px=tg.getImageData(0,0,sw,sh).data,gr=new Float32Array(sw*sh);for(var i=0;i<sw*sh;i++)gr[i]=0.3*px[4*i]+0.59*px[4*i+1]+0.11*px[4*i+2];var sum=0,sq=0,n=0;for(var y=1;y<sh-1;y++)for(var x=1;x<sw-1;x++){var L=4*gr[y*sw+x]-gr[y*sw+x-1]-gr[y*sw+x+1]-gr[(y-1)*sw+x]-gr[(y+1)*sw+x];sum+=L;sq+=L*L;n++}var sharp=n?sq/n-(sum/n)*(sum/n):0;
@@ -715,7 +723,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  $('rcAdd').addEventListener('click',function(){var r=rcPts(),f=$('rcFile').files&&$('rcFile').files[0];if(!r||!f||busy)return;busy=true;$('rcAdd').disabled=true;rcMsg('Checking your receipt...',true);analyzePhoto(f,function(an){var o=ostore(),cents=Math.round(r.t*100),why=checkReceipt(f,an,cents,o),id='r'+Date.now();
    if(why){o.receipts.push({id:id,uid:'me',name:S.name,claimed:cents,total:cents,at:Date.now(),status:'rejected',note:why,photo:an?an.photo:'',hash:an?an.hash:''});osave(o);busy=false;$('rcAdd').disabled=false;rcMsg(why,false);return}
    var earn=Math.round(cents*{{rewards.backPct}}/100);o.receipts.push({id:id,uid:'me',name:S.name,claimed:cents,total:cents,earn:earn,photo:an.photo,hash:an.hash,sharp:Math.round(an.sharp),at:Date.now(),status:'approved',by:'auto',decidedAt:Date.now()});osave(o);
-   S.pts+=earn;S.act.push({t:'Receipt photo \u00b7 '+usd(cents),d:'Checked, {{rewards.backPct}}% back, to the penny',p:earn});if(!S.rc)S.rc=[];S.rc.push({id:id,total:cents,earn:earn,at:Date.now(),status:'approved'});save();busy=false;rcReset();rcMsg('',true);paint();toast('Approved: '+usd(earn)+' added to your rewards')})});
+   <!--IF has_play-->if(JPADD)JPADD(Math.floor(cents/100)*{{play.perDollar}},'Receipt photo');<!--/IF has_play-->S.pts+=earn;S.act.push({t:'Receipt photo \u00b7 '+usd(cents),d:'Checked, {{rewards.backPct}}% back, to the penny',p:earn});if(!S.rc)S.rc=[];S.rc.push({id:id,total:cents,earn:earn,at:Date.now(),status:'approved'});save();busy=false;rcReset();rcMsg('',true);paint();toast('Approved: '+usd(earn)+' added to your rewards')})});
  $('rcGo').addEventListener('click',function(){showTab('rw');setTimeout(function(){var t=$('rcSec');if(t)window.scrollTo(0,Math.max(0,t.getBoundingClientRect().top+window.scrollY-120))},60)});
 
  /* {{helper.name}} helper: answers from {{name_poss}} own information in this page (no outside service). */
@@ -728,6 +736,8 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  function botMenu(t){var stop={'the':1,'what':1,'whats':1,'how':1,'much':1,'does':1,'cost':1,'price':1,'prices':1,'you':1,'have':1,'any':1,'with':1,'for':1,'and':1,'are':1,'got':1,'can':1,'get':1,'menu':1,'food':1,'eat':1,'want':1,'something':1,'there':1,'your':1,'about':1,'show':1,'tell':1,'me':1,'is':1,'a':1,'an':1,'do':1};var tk=t.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>2&&!stop[w]});if(!tk.length)return null;var hits=[];MENU.forEach(function(g){g.i.forEach(function(x){var hay=(x[1]+' '+g.c+' '+x[2]).toLowerCase();var ok=tk.every(function(w){var w2=w.replace(/s$/,'');return hay.indexOf(w2)>-1});if(ok&&x[3]!==undefined)hits.push(x)})});if(!hits.length)return null;hits.sort(function(a,b){function sc(x){var n=x[1].toLowerCase();return tk.every(function(w){return n.indexOf(w.replace(/s$/,''))>-1})?0:1}return sc(a)-sc(b)});var out=hits.slice(0,6).map(function(x){return x[1]+(x[3]?' '+usd(x[3]):' (ask for the price)')});return 'Here is what I found: '+out.join(', ')+(hits.length>6?', and more on the Menu & Order tab.':'. You can add it on the Menu & Order tab.')}
  function botAnswer(q){var t=' '+q.toLowerCase().replace(/[^a-z0-9%$ ]/g,' ')+' ';function has(){for(var i=0;i<arguments.length;i++)if(t.indexOf(arguments[i])>-1)return true;return false}
   if(has('terms','privacy','my data','my information','delete my','unsubscribe',' stop ','opt out','opt-out','personal information'))return{t:'You can read the Terms and the Privacy Policy at the bottom of the app. To stop texts, reply STOP to any text. To unsubscribe from email, use the link in any email. To see, fix or delete your information, call us.',call:BOT_PH};
+  if(SPBOT){var sbr=SPBOT(has);if(sbr)return sbr}
+  if(CPBOT){var cbr=CPBOT(has);if(cbr)return cbr}
   if(GCOPEN&&has('gift card','giftcard','gift certificate'))return{t:'You can buy a gift card for yourself or for someone else, and redeem a code, under Gift cards in the menu. It is credit toward a bill here. No cash value.',go:'gift',btn:'Open gift cards'};
   if(SHOPEN&&has('video','watch','show','tv'))return{t:'Our videos are in the menu: {{js:show.button}}.',go:'show',btn:'Watch the videos'};
   if(WLBOT){var wbr=WLBOT(has);if(wbr)return wbr}
@@ -750,7 +760,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   var m=botMenu(t);if(m)return{t:m};
   if(has.apply(null,{{raw:bot_food_words}}))return{t:'Open the Menu & Order tab for the full menu and prices. Tell me a dish, {{js:bot.dishExamples}}, and I will look it up.',go:'menu',btn:'Open the menu'};
   return{t:"I'm not sure about that one. Please call us and a person will help.",call:BOT_PH}}
- function botAsk(q){q=q.trim().slice(0,120);if(!q)return;botSay('u',q);var a=botAnswer(q);setTimeout(function(){botSay('b',a.t);if(a.call)botCall(a.call);if(a.text)botText(a.text);if(a.go){var b=document.createElement('button');b.type='button';b.className='bcall';b.style.border='0';b.textContent=a.btn;b.addEventListener('click',function(){botOpen(false);if(a.go==='menu')showTab('menu');else if(a.go==='rc'){$('rcGo').click()}else if(a.go==='res'){if(RESOPEN)RESOPEN()}else if(a.go==='wl'){if(WLOPEN)WLOPEN()}else if(a.go==='gift'){if(GCOPEN)GCOPEN()}else if(a.go==='show'){if(SHOPEN)SHOPEN()}else showTab('rw')});$('botM').appendChild(b);$('botM').scrollTop=$('botM').scrollHeight}},250)}
+ function botAsk(q){q=q.trim().slice(0,120);if(!q)return;botSay('u',q);var a=botAnswer(q);setTimeout(function(){botSay('b',a.t);if(a.call)botCall(a.call);if(a.text)botText(a.text);if(a.go){var b=document.createElement('button');b.type='button';b.className='bcall';b.style.border='0';b.textContent=a.btn;b.addEventListener('click',function(){botOpen(false);if(a.go==='menu')showTab('menu');else if(a.go==='rc'){$('rcGo').click()}else if(a.go==='res'){if(RESOPEN)RESOPEN()}else if(a.go==='wl'){if(WLOPEN)WLOPEN()}else if(a.go==='play'){if(SPOPEN)SPOPEN()}else if(a.go==='gift'){if(GCOPEN)GCOPEN()}else if(a.go==='show'){if(SHOPEN)SHOPEN()}else showTab('rw')});$('botM').appendChild(b);$('botM').scrollTop=$('botM').scrollHeight}},250)}
  function botOpen(on){var P=$('botP'),B=$('botBtn');P.classList.toggle('hide',!on);B.classList.toggle('hide',on);B.setAttribute('aria-expanded',on?'true':'false');if(on){if(!$('botM').childNodes.length){botSay('b',"I'm {{helper.name}}. What can I answer for you?");botSay('b','Ask me about the menu, hours, specials, your rewards, or catering.')}setTimeout(function(){$('botI').focus()},60)}else{try{B.focus()}catch(e){}}}
  $('botBtn').addEventListener('click',function(){botOpen(true)});$('botX').addEventListener('click',function(){botOpen(false)});
  $('botF').addEventListener('submit',function(e){e.preventDefault();var i=$('botI');botAsk(i.value);i.value=''});
@@ -808,7 +818,7 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  mb.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.contains('hide');dd.classList.toggle('hide',!o);mb.setAttribute('aria-expanded',o?'true':'false')});
  function goHome(){showTab('menu');window.scrollTo(0,0)}
  $('homeBtn').addEventListener('click',function(){close();goHome()});
- dd.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){var g=b.getAttribute('data-go');close();if(g==='join')showJoin();else if(g==='home')goHome();else if(g==='reserve'){if(RESOPEN)RESOPEN()}else if(g==='waitlist'){if(WLOPEN)WLOPEN()}else if(g==='gift'){if(GCOPEN)GCOPEN()}else if(g==='show'){if(SHOPEN)SHOPEN()}else{showTab(g);window.scrollTo(0,0)}}else if(e.target.closest('a'))close()});
+ dd.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){var g=b.getAttribute('data-go');close();if(g==='join')showJoin();else if(g==='home')goHome();else if(g==='reserve'){if(RESOPEN)RESOPEN()}else if(g==='waitlist'){if(WLOPEN)WLOPEN()}else if(g==='play'){if(SPOPEN)SPOPEN()}else if(g==='gift'){if(GCOPEN)GCOPEN()}else if(g==='show'){if(SHOPEN)SHOPEN()}else{showTab(g);window.scrollTo(0,0)}}else if(e.target.closest('a'))close()});
  document.addEventListener('click',function(e){if(!dd.classList.contains('hide')&&!dd.contains(e.target))close()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  $('out').addEventListener('click',close)})();
@@ -821,7 +831,7 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  fixAll();
  /* Johnny's wave is a slow animation; people who ask their phone for less motion get him standing still. */
  try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)[].forEach.call(document.querySelectorAll('#bison animateTransform'),function(a){a.parentNode.removeChild(a)})}catch(e){}
-<!--IF giftCards--><!--INCLUDE gc_lib.js--><!--INCLUDE gc.js--><!--/IF giftCards--><!--IF show--><!--INCLUDE show_lib.js--><!--INCLUDE show.js--><!--/IF show--><!--IF reservations--><!--INCLUDE res.js--><!--/IF reservations--><!--IF waitlist--><!--INCLUDE wl.js--><!--/IF waitlist--><!--IF faceLogin--><!--INCLUDE face.js--><!--/IF faceLogin-->})();
+<!--IF has_play--><!--INCLUDE play.js--><!--/IF has_play--><!--IF has_coupons--><!--INCLUDE cpn.js--><!--/IF has_coupons--><!--IF giftCards--><!--INCLUDE gc_lib.js--><!--INCLUDE gc.js--><!--/IF giftCards--><!--IF show--><!--INCLUDE show_lib.js--><!--INCLUDE show.js--><!--/IF show--><!--IF reservations--><!--INCLUDE res.js--><!--/IF reservations--><!--IF waitlist--><!--INCLUDE wl.js--><!--/IF waitlist--><!--IF faceLogin--><!--INCLUDE face.js--><!--/IF faceLogin-->})();
 </script>
 <p class="legal" style="text-align:center;margin:0;padding:14px 16px 4px;background:#0b3d1f;font:800 14px/1.3 Lato,system-ui,sans-serif"><a href="terms.html" style="color:#cfe3d3">Terms</a> &middot; <a href="privacy.html" style="color:#cfe3d3">Privacy</a> &middot; <a href="accessibility.html" style="color:#cfe3d3">Accessibility</a><!--IF team--> &middot; <a href="team.html" style="color:#cfe3d3">Team sign-in</a><!--/IF team--></p>
 <p class="ktcredit" style="text-align:center;margin:0;padding:14px 16px 22px;background:#0b3d1f;font:700 14px/1.3 Lato,system-ui,sans-serif;letter-spacing:.06em;color:#cfe3d3"><!--KTCREDIT-->Built by <a href="https://keytechnologies.si/" style="color:inherit;text-decoration:underline">KeyTechnologies.si</a></p>

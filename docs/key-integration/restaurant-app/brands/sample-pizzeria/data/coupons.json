@@ -1,0 +1,22 @@
+[
+ {
+  "id": "hh7",
+  "title": "Happy hour: $5 off",
+  "text": "$5 off your bill on Wednesday evenings. (Sample.)",
+  "days": [
+   3
+  ],
+  "from": "17:00",
+  "to": "19:00"
+ },
+ {
+  "id": "slice",
+  "title": "Free dessert",
+  "text": "One dessert on us on Thursday lunch. (Sample.)",
+  "days": [
+   4
+  ],
+  "from": "12:00",
+  "to": "14:00"
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "soda",
+  "title": "Free soft drink",
+  "cost": 25,
+  "text": "Any soft drink on us."
+ },
+ {
+  "id": "fries",
+  "title": "Free fries",
+  "cost": 50,
+  "text": "A basket of fries on us."
+ },
+ {
+  "id": "app",
+  "title": "Free appetizer",
+  "cost": 100,
+  "text": "One appetizer on us."
+ },
+ {
+  "id": "dessert",
+  "title": "Free dessert",
+  "cost": 200,
+  "text": "One dessert on us."
+ },
+ {
+  "id": "meet",
+  "title": "Meet and greet with Johnny",
+  "cost": 500,
+  "star": true,
+  "meet": true,
+  "text": "Meet Johnny Mac in person. A photo together, and Johnny signs an autograph for you."
+ }
+]

@@ -1,0 +1,4 @@
+/* ---- Owner: coupons opened today (check the code a guest shows) */
+function drawCpnToday(){var V=$('v3');if(!V)return;var o=ost(),L=(o.coupons||[]).slice().sort(function(a,b){return b.at-a.at}),c=el('div','card');c.appendChild(el('h3',null,'Coupons opened'));
+ if(!L.length){c.appendChild(el('p','muted','None yet. When a guest opens a coupon, the guest name, the coupon and a 4-digit code show here so your server can check it.'));V.appendChild(c);return}
+ L.slice(0,25).forEach(function(x){var d=el('div','mem');d.style.cssText='padding:8px 0;border-top:1px solid rgba(11,61,31,.18)';d.appendChild(el('b',null,x.title));var k=el('div','k');k.appendChild(el('span',null,x.name+' \u00b7 code '+x.code));k.appendChild(el('span',null,ago(x.at)));d.appendChild(k);c.appendChild(d)});V.appendChild(c)}

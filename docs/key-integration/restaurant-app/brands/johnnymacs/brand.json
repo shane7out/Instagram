@@ -152,5 +152,10 @@
  "show": {
   "title": "The Johnny Mac Show",
   "intro": "Videos from Johnny Mac's and the crew. Turn your sound on!"
+ },
+ "play": {
+  "unit": "Johnny Points",
+  "gameTitle": "Wing Catch",
+  "gameText": "Catch as many falling wings as you can in 20 seconds."
  }
 }

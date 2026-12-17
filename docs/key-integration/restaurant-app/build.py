@@ -196,6 +196,15 @@ SHOW_DEFAULTS = {'maxSeconds': 90, 'maxMB': 80,
                  'tab': 'Videos', 'teamIntro': 'Share a short clip from work: a special, a good moment, a shout-out to a teammate.'}
 
 
+PLAY_DEFAULTS = {'title': 'Play and Win', 'unit': 'Points', 'perDollar': 1, 'gameTitle': 'Catch Game', 'gameText': 'Catch as many as you can in 20 seconds.', 'gameSeconds': 20,
+                 'rules': ['The wheel is free. Every member gets one free spin each week (Monday to Sunday, in our local time). No purchase is needed to spin.',
+                           'You must be signed in and old enough to be a member. Spins cannot be saved up, shared or traded.',
+                           'The wheel pays points, not money. Points have no cash value, cannot be bought or traded for money, and can only be used for the perks listed. Points do not expire unless we tell you first.',
+                           'You also earn 1 point for every whole dollar you pay through this app. The game is just for fun and pays nothing.',
+                           'A meet and greet depends on our schedule. We phone you to pick a day. The photo is for you; we ask first before using it anywhere.',
+                           'We may change or end the wheel, the points or the perks at any time. This is a demo: spins and points are kept on this phone.']}
+
+
 def derive(b):
     """All the small variants of the brand name, phone, etc. the templates ask for."""
     c = copy.deepcopy({k: v for k, v in b.items() if not k.startswith('_')})
@@ -242,10 +251,25 @@ def derive(b):
         s['brandName'] = b['name']
         c['show'] = s
     c['d_show'] = b.get('data', {}).get('show', [])
+    c['d_wheel'] = b.get('data', {}).get('wheel', [])
+    c['d_perks'] = b.get('data', {}).get('perks', [])
+    c['play'] = None
+    if b.get('play') is not None and c['d_wheel'] and c['d_perks']:
+        pl = copy.deepcopy(PLAY_DEFAULTS)
+        pl.update(b['play'] or {})
+        c['play'] = pl
+    c['has_play'] = bool(c['play'])
+    c['d_coupons'] = b.get('data', {}).get('coupons', [])
+    c['has_coupons'] = bool(c['d_coupons'])
+    cf = {'fine': 'Dine in only. One coupon use per guest per day. Cannot be combined with other offers. Not valid on tax or tip.'}
+    cf.update(b.get('coupons') or {})
+    c['coupons'] = cf
     c['extras_row'] = bool(c['giftCards'] or c['show'])
     c['extras_row_class'] = 'two2' if (c['giftCards'] and c['show']) else 'two2 one'
     c['num_gc'] = 16 + (1 if b.get('reservations') else 0) + (1 if b.get('waitlist') else 0)
     c['num_show'] = c['num_gc'] + (1 if c['giftCards'] else 0)
+    c['num_cpn'] = c['num_show'] + (1 if c['show'] else 0)
+    c['num_play'] = c['num_cpn'] + (1 if b.get('data', {}).get('coupons') else 0)
     if b.get('team') is not None:
         t = copy.deepcopy(TEAM_DEFAULTS)
         for k, v in (b['team'] or {}).items():
@@ -259,7 +283,7 @@ def derive(b):
     c['table_row_class'] = 'two2' if (c['reservations'] and c['waitlist']) else 'two2 one'
     c['num_res'] = 16
     c['num_wl'] = 16 + (1 if c['reservations'] else 0)
-    c['num_contact'] = 16 + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0) + (1 if c['giftCards'] else 0) + (1 if c['show'] else 0)
+    c['num_contact'] = 16 + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0) + (1 if c['giftCards'] else 0) + (1 if c['show'] else 0) + (1 if c['has_coupons'] else 0) + (1 if c['has_play'] else 0)
     c['owner_tab_cols'] = 3 if (c['tables_ui'] or c['team']) else 4
     c['owner_first_receipts'] = 'false' if c['tables_ui'] else 'true'
     c['owner_v1_hide'] = ' class="hide"' if c['tables_ui'] else ''

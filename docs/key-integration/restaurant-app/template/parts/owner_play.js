@@ -1,0 +1,6 @@
+/* ---- Owner: wheel spins and perks cashed in */
+function drawPlayToday(){var V=$('v3');if(!V)return;var o=ost(),sp=(o.spins||[]),pk=(o.perks||[]).slice().sort(function(a,b){return b.at-a.at}),c=el('div','card');c.appendChild(el('h3',null,'Play and win'));
+ c.appendChild(el('p','muted',sp.length+' spin'+(sp.length===1?'':'s')+' so far in this demo. Points are a thank-you with no cash value. Perks below are what guests cashed points in for: check the code, serve it, then press Done.'));
+ if(!pk.length)c.appendChild(el('p','muted','No perks cashed in yet.'));
+ pk.slice(0,20).forEach(function(x){var d=el('div','mem');d.style.cssText='padding:8px 0;border-top:1px solid rgba(11,61,31,.18)';d.appendChild(el('b',null,x.title));var k=el('div','k');k.appendChild(el('span',null,x.name+' \u00b7 code '+x.code+(x.ph&&x.meet?' \u00b7 phone '+x.ph:'')));k.appendChild(el('span',null,x.status==='done'?'Done':ago(x.at)));d.appendChild(k);
+  if(x.status!=='done'){var b=el('button','btn alt','Done');b.type='button';b.style.marginTop='6px';b.addEventListener('click',function(){var o2=ost();(o2.perks||[]).forEach(function(y){if(y.code===x.code&&y.at===x.at)y.status='done'});osv(o2);draw()});d.appendChild(b)}c.appendChild(d)});V.appendChild(c)}

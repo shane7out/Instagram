@@ -130,5 +130,10 @@
  },
  "team": {},
  "giftCards": {},
- "show": {}
+ "show": {},
+ "play": {
+  "unit": "Points",
+  "gameTitle": "Slice Catch",
+  "gameText": "Catch as many falling pizzas as you can in 20 seconds."
+ }
 }
