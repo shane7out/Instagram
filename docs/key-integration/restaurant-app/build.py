@@ -220,6 +220,8 @@ def derive(b):
     c['kind_h'] = _esc(b['kind'])
     c['kind_and'] = b['kind'].replace('&', 'and')
     c['year_now_offset'] = b['since']
+    import datetime as _dt
+    c['years_now'] = _dt.date.today().year - int(b['since'])
     c['dollars_max'] = b['receipts']['maxTotalCents'] // 100
     c['theme_color'] = b['theme'].get('primaryDark', '#0b3d1f')
     # data blocks as JSON the page script reads
