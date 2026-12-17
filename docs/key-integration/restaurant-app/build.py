@@ -297,7 +297,7 @@ def derive(b):
     c['receipts']['perDayWord'] = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six'}.get(b['receipts']['perDay'], str(b['receipts']['perDay']))
     c['has_gallery'] = bool(d.get('gallery'))
     c['mascot_symbol'] = b['mascot_symbol'] or (
-        '<symbol id="bison" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#6fd9ce"/>'
+        '<symbol id="bison" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0f5d34" stroke="#8fbfa0" stroke-width="4"/>'
         '<image href="img/logo.png" x="12" y="14" width="76" height="72" preserveAspectRatio="xMidYMid meet"/></symbol>')
     c['has_mascot'] = bool(b['mascot_symbol'])
     # locations summary + keyword lists for the helper
