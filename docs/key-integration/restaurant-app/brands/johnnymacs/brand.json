@@ -1,0 +1,128 @@
+{
+ "slug": "johnnymacs",
+ "outDir": "johnny-macs-demo",
+ "name": "Johnny Mac's",
+ "kind": "Sports Bar & Grill",
+ "city": "Henderson",
+ "since": 1983,
+ "phone": "702-564-2121",
+ "instagram": "johnnymacssportsbar",
+ "tagline": "Pizza &bull; Wings &bull; Pasta &bull; Gaming",
+ "loc_summary": "Three locations: two in Henderson, Nevada &bull; one in Cedar City, Utah",
+ "defaultLocation": "boulder",
+ "timezone": "America/Los_Angeles",
+ "helper": {
+  "name": "Johnny",
+  "about": "the bull"
+ },
+ "theme": {
+  "primary": "#078339",
+  "accent": "#6fd9ce",
+  "primaryDark": "#0b3d1f",
+  "overrides": {}
+ },
+ "storage": {
+  "app": "jm_rewards_demo_v8",
+  "owner": "jm_owner_demo_v1",
+  "pending": "jm_pending_v1",
+  "photolist": "jm_photolist_v1"
+ },
+ "rewards": {
+  "backPct": 10,
+  "firstBillPct": 5,
+  "minAge": 18,
+  "expiryLine": "Rewards never expire and have no cash value."
+ },
+ "receipts": {
+  "maxAgeMin": 15,
+  "perDay": 3,
+  "maxTotalCents": 50000,
+  "minSharp": 60
+ },
+ "hero": {
+  "img": "img/store-full6.jpg",
+  "ratio": "1100/796",
+  "landscape": "img/store-hero.jpg",
+  "plaque": {
+   "html": "Est.<br>1983",
+   "left": "46.6%",
+   "top": "68.6%",
+   "width": "14%",
+   "height": "9.6%"
+  }
+ },
+ "claim": {
+  "alt": "We serve more wings than anyone else west of the Mississippi River",
+  "small": "&#9733; We serve more wings &#9733;",
+  "em": "than anyone else west of",
+  "b": "the Mississippi River"
+ },
+ "map": {
+  "img": "img/mississippi-wings-lens.jpg",
+  "w": 1080,
+  "h": 1290,
+  "alt": "We serve more wings than anyone else west of the Mississippi River. A map of the United States with the Mississippi River, and a magnifying glass over Nevada showing Johnny Mac's two Henderson locations, Boulder Highway and Water Street, plus Cedar City, Utah."
+ },
+ "weekly": {
+  "img": "img/specials-1.jpg",
+  "w": 900,
+  "h": 614,
+  "alt": "Weekly specials: Tuesday corned beef and cabbage dinner, Wednesday half price pizza, Thursday two for one spaghetti"
+ },
+ "printedMenu": {
+  "img": "img/menu.jpg",
+  "w": 1100,
+  "h": 1420,
+  "alt": "appetizers, chicken fingers, house specialty pizzas, daily deals, salads and sides"
+ },
+ "daily": {
+  "label": "Every day",
+  "title": "Buffalo, New York famous BBQ wings",
+  "text": "Signature sauces: Mild, Medium, Hot, Suicide, Hickory BBQ, Teriyaki, Lemon Pepper, Garlic Parmesan.",
+  "img": "img/real-wings-orange.jpg",
+  "alt": "Wings"
+ },
+ "bot": {
+  "dishExamples": "like \"wings\" or \"pizza\"",
+  "specialsTail": " Happy hour is Monday to Friday, 3 to 6 PM.",
+  "cateringLine": "Catering and big groups: please call us and ask. A person will tell you what is possible and what it costs.",
+  "orderLine": "Order ahead on the Menu & Order tab, pick a location, and pay when you pick up. Delivery: call the restaurant and ask."
+ },
+ "botFoodWords": [
+  "pizza",
+  "wings",
+  "burger"
+ ],
+ "botWhereWords": [
+  "boulder",
+  "henderson"
+ ],
+ "ownerCsvName": "johnny-macs-guests.csv",
+ "legal": {
+  "address": "842 S Boulder Hwy, Henderson, Nevada 89015",
+  "effective": "December 17, 2026",
+  "state": "Nevada",
+  "county": "Clark County, Nevada",
+  "alcohol": true,
+  "stateRightsHtml": "<li><b>Nevada residents:</b> Nevada law lets you opt out of having your covered information exchanged for money. We do not do this and we will not. You can still send us a verified opt-out request by calling 702-564-2121.</li>"
+ },
+ "stateAbbr": "NV",
+ "sample": {
+  "zip": "89015",
+  "zip2": "89012",
+  "farCity": "Las Vegas",
+  "farZip": "89101",
+  "receiptLines": [
+   "Wings, 2 lb      33.00",
+   "Garlic Bread      3.95",
+   "Soda              2.75"
+  ]
+ },
+ "giftPromo": {
+  "img": "img/promo-free-appetizer.jpg",
+  "w": 900,
+  "h": 533,
+  "alt": "Free appetizer. Your pick of 17, on us."
+ },
+ "legalName": "Johnny Mac's Sports Bar & Grill"
+}

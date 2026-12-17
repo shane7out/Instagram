@@ -1,0 +1,23 @@
+[
+ {
+  "id": "r1",
+  "n": "Garlic Knots",
+  "d": "Six, fresh from the oven",
+  "c": 600,
+  "img": "img/dish.jpg"
+ },
+ {
+  "id": "r2",
+  "n": "Cheese Pizza",
+  "d": "Medium, classic",
+  "c": 1500,
+  "img": "img/dish.jpg"
+ },
+ {
+  "id": "r3",
+  "n": "Tiramisu",
+  "d": "House made",
+  "c": 800,
+  "img": "img/dish.jpg"
+ }
+]

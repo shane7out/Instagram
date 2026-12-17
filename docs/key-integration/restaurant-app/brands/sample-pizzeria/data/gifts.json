@@ -1,0 +1,18 @@
+[
+ {
+  "id": "g0",
+  "g": "Starters",
+  "n": "Garlic Knots",
+  "img": "img/dish.jpg"
+ },
+ {
+  "id": "g1",
+  "g": "Starters",
+  "n": "Mozzarella Sticks"
+ },
+ {
+  "id": "g2",
+  "g": "Starters",
+  "n": "Side Salad"
+ }
+]

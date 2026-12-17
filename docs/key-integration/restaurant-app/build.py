@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""Restaurant rewards-and-ordering app builder (Key Technologies).
+
+    python3 docs/key-integration/restaurant-app/build.py johnnymacs
+    python3 docs/key-integration/restaurant-app/build.py sample-pizzeria
+    python3 docs/key-integration/restaurant-app/build.py --all
+
+A restaurant = one folder under brands/<slug>/ (brand.json, data/*.json, optional img/ and mascot). The engine (template/) is shared:
+the money rules, receipt checks, ordering flow, owner screen, legal pages, helper chat, install card and browse-before-sign-up all
+come from the template, so a bug fix or a new feature is made once and every restaurant gets it on the next build.
+
+Output goes to sites/key-technologies/<outDir>/ . Nothing is downloaded, installed or sent anywhere.
+"""
+import colorsys, copy, glob, html as _html, json, os, re, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+SITE = os.path.join(ROOT, 'sites', 'key-technologies')
+
+# Words that must never appear in anything a guest reads (Shane's standing rules).
+BANNED = [r'\bsell\b', r'\bsells\b', r'\bselling\b', r'\bsold\b', r'\bseller\b', r'\bproblems?\b', r'\bfrustrations?\b', r'\bclaude\b']
+
+# ---------------------------------------------------------------- theme
+# The Johnny Mac's palette is the reference. A new brand names its own primary and accent colour; every green in the app is
+# rotated to the new primary hue and every teal to the new accent hue (lightness stays, so contrast stays about the same).
+BASE_PRIMARY = '#078339'
+BASE_ACCENT = '#6fd9ce'
+GREEN_FAMILY = ['#8fbfa0', '#0b3d1f', '#e2f0e6', '#cfe3d3', '#eaf6ee', '#12301c', '#0c3a20', '#4f6a5a', '#06722f', '#f4faf6', '#06331d',
+                '#0b6b34', '#072f1b', '#bfe6cc', '#0f5d34', '#0e4426', '#06240f', '#14703f', '#0b4a29', '#116b3c', '#0a4526', '#0b3d24',
+                '#078339', '#fbfdfb', '#082d17', '#d9ecd9', '#bcd9c3', '#0f5d34',
+                '#d9ead9', '#3f6a52', '#9db4a4', '#44574b', '#f1f8ee', '#e8f1e5', '#e9f5ee', '#2d4a1f', '#bfe8cf', '#106b3c', '#16241b']
+ACCENT_FAMILY = ['#6fd9ce', '#1fb5a6', '#9be3da', '#8fe8dc', '#06201c', '#e8f6f2', '#9fe3d9', '#128a7f']
+GREEN_RGB = [(143, 191, 160), (7, 131, 57), (6, 114, 47), (5, 40, 22), (5, 18, 10), (11, 61, 31), (4, 14, 8)]
+
+
+def _hex2rgb(h):
+    h = h.lstrip('#')
+    if len(h) == 3:
+        h = ''.join(c * 2 for c in h)
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _rgb2hex(rgb):
+    return '#%02x%02x%02x' % tuple(max(0, min(255, int(round(v)))) for v in rgb)
+
+
+def _hls(rgb):
+    return colorsys.rgb_to_hls(*[v / 255 for v in rgb])
+
+
+def make_color_map(theme):
+    """Return {old hex: new hex} for the whole palette (empty when the brand keeps the original colours)."""
+    theme = theme or {}
+    prim, acc = theme.get('primary', BASE_PRIMARY), theme.get('accent', BASE_ACCENT)
+    over = {k.lower(): v for k, v in (theme.get('overrides') or {}).items()}
+    mp = {}
+    bh, bl, bs = _hls(_hex2rgb(BASE_PRIMARY))
+    nh, nl, ns = _hls(_hex2rgb(prim))
+    ah, al, as_ = _hls(_hex2rgb(BASE_ACCENT))
+    bh2, _, bs2 = _hls(_hex2rgb(BASE_ACCENT))
+    nh2, _, ns2 = _hls(_hex2rgb(acc))
+    sat_p = (ns / bs) if bs else 1
+    sat_a = (ns2 / bs2) if bs2 else 1
+
+    def shift(hexv, dh, sr):
+        r, g, b = _hex2rgb(hexv)
+        h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        h = (h + dh) % 1.0
+        s = max(0.0, min(1.0, s * sr))
+        return _rgb2hex([c * 255 for c in colorsys.hls_to_rgb(h, l, s)])
+    if prim.lower() != BASE_PRIMARY:
+        for c in GREEN_FAMILY:
+            mp[c] = shift(c, nh - bh, min(sat_p, 1.4))
+    if acc.lower() != BASE_ACCENT:
+        for c in ACCENT_FAMILY:
+            mp[c] = shift(c, nh2 - bh2, min(sat_a, 1.4))
+    for k, v in over.items():
+        mp[k] = v
+    return mp
+
+
+def apply_theme(text, theme):
+    mp = make_color_map(theme)
+    if not mp:
+        return text
+    rx = re.compile(r'#[0-9a-fA-F]{6}\b')
+    text = rx.sub(lambda m: mp.get(m.group(0).lower(), m.group(0)), text)
+    # the same greens written as rgba(r,g,b,a)
+    prim = (theme or {}).get('primary', BASE_PRIMARY)
+    if prim.lower() != BASE_PRIMARY:
+        def rg(m):
+            rgb = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            if rgb in GREEN_RGB:
+                new = _hex2rgb(mp.get(_rgb2hex(rgb), _rgb2hex(rgb))) if _rgb2hex(rgb) in mp else None
+                if new is None:
+                    bh, bl, bs = _hls(_hex2rgb(BASE_PRIMARY))
+                    nh, nl, ns = _hls(_hex2rgb(prim))
+                    h, l, s = _hls(rgb)
+                    h = (h + nh - bh) % 1.0
+                    new = tuple(c * 255 for c in colorsys.hls_to_rgb(h, l, min(1, s * (ns / bs if bs else 1))))
+                return 'rgba(%d,%d,%d,%s' % (round(new[0]), round(new[1]), round(new[2]), m.group(4))
+            return m.group(0)
+        text = re.sub(r'rgba\((\d+),\s*(\d+),\s*(\d+),([^)]*)', rg, text)
+    return text
+
+
+# ---------------------------------------------------------------- template engine
+def _esc(v):
+    return _html.escape(str(v), quote=False)
+
+
+def _lookup(ctx, path):
+    cur = ctx
+    for part in path.split('.'):
+        if isinstance(cur, dict) and part in cur:
+            cur = cur[part]
+        else:
+            raise KeyError(path)
+    return cur
+
+
+def render(tpl, ctx, label=''):
+    """{{path}} = text (HTML-escaped)   {{raw:path}} = as written   {{json:path}} = JSON for scripts   {{js:path}} = safe inside a single-quoted script string
+       <!--IF path-->...<!--/IF path--> keeps the block only when the value is set (not empty / null / false)
+       <!--IFNOT path-->...<!--/IFNOT path--> the opposite"""
+    def block(m):
+        neg, path, body = m.group(1) == 'IFNOT', m.group(2), m.group(3)
+        try:
+            val = _lookup(ctx, path)
+        except KeyError:
+            val = None
+        on = bool(val)
+        return body if on != neg else ''
+    for _ in range(6):  # nested blocks
+        new = re.sub(r'<!--(IF|IFNOT) ([\w.]+)-->(.*?)<!--/\1 \2-->', block, tpl, flags=re.S)
+        if new == tpl:
+            break
+        tpl = new
+
+    def sub(m):
+        mode, path = m.group(1) or '', m.group(2)
+        try:
+            v = _lookup(ctx, path)
+        except KeyError:
+            raise SystemExit('%s: the brand does not define "%s" (needed by the template)' % (label, path))
+        if mode == 'raw:':
+            return str(v)
+        if mode == 'js:':
+            return str(v).replace('\\', '\\\\').replace("'", "\\'").replace('\n', ' ')
+        if mode == 'json:':
+            return json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+        return _esc(v)
+    return re.sub(r'\{\{(raw:|json:|js:)?([\w.]+)\}\}', sub, tpl)
+
+
+# ---------------------------------------------------------------- brand loading
+def load_brand(slug):
+    bdir = os.path.join(HERE, 'brands', slug)
+    b = json.load(open(os.path.join(bdir, 'brand.json'), encoding='utf-8'))
+    b['_dir'] = bdir
+    data = {}
+    for f in glob.glob(os.path.join(bdir, 'data', '*.json')):
+        data[os.path.basename(f)[:-5]] = json.load(open(f, encoding='utf-8'))
+    b['data'] = data
+    mp = os.path.join(bdir, 'mascot-symbol.svg')
+    b['mascot_symbol'] = open(mp, encoding='utf-8').read().strip() if os.path.exists(mp) else None
+    return b
+
+
+def derive(b):
+    """All the small variants of the brand name, phone, etc. the templates ask for."""
+    c = copy.deepcopy({k: v for k, v in b.items() if not k.startswith('_')})
+    name = b['name']
+    c['name_c'] = name.replace("'", '\u2019')
+    c['name_u'] = name.replace("'", '\\u2019')
+    low = name.lower()
+    c['name_poss'] = name if low.endswith(("'s", '\u2019s')) else (name + "'" if low.endswith('s') else name + "'s")
+    c['helper_c'] = b['helper']['name'].replace("'", '\u2019')
+    digits = re.sub(r'\D', '', b['phone'])
+    c['phone_tel'] = '+1' + digits[-10:]
+    c['kind_h'] = _esc(b['kind'])
+    c['kind_and'] = b['kind'].replace('&', 'and')
+    c['year_now_offset'] = b['since']
+    c['dollars_max'] = b['receipts']['maxTotalCents'] // 100
+    c['theme_color'] = b['theme'].get('primaryDark', '#0b3d1f')
+    # data blocks as JSON the page script reads
+    d = b['data']
+    for k in ['gifts', 'rewards', 'menu', 'locations', 'daypics', 'days', 'popular', 'gallery']:
+        c['d_' + k] = d.get(k, [] if k != 'daypics' else {})
+    c['has_gifts'] = bool(d.get('gifts'))
+    no_photo = [g for g in d.get('gifts', []) if not g.get('img') and not g.get('hasPhoto')]
+    c['photo_dishes'] = [[g['n'], g.get('photoNote', '')] for g in no_photo]
+    c['photo_count'] = len(no_photo)
+    c['gifts_count'] = len(d.get('gifts', []))
+    c['name_upper'] = name.upper()
+    c['ovh_small'] = min(18.5, round(250 / ((len(name) + 13) * 0.54), 1))
+    lg = c.setdefault('legal', {})
+    lg['operator_h'] = _esc(b['legalName'] + ', ' + b['legal']['address'] + ', telephone ' + b['phone'])
+    lg['contact_h'] = _esc(b['legalName'] + ', ' + b['legal']['address'] + '. Telephone ' + b['phone'] + '.')
+    c['receipts']['perDayWord'] = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six'}.get(b['receipts']['perDay'], str(b['receipts']['perDay']))
+    c['has_gallery'] = bool(d.get('gallery'))
+    c['mascot_symbol'] = b['mascot_symbol'] or (
+        '<symbol id="bison" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#6fd9ce"/>'
+        '<image href="img/logo.png" x="12" y="14" width="76" height="72" preserveAspectRatio="xMidYMid meet"/></symbol>')
+    c['has_mascot'] = bool(b['mascot_symbol'])
+    # locations summary + keyword lists for the helper
+    c['bot_where_words'] = json.dumps(['where', 'address', 'location', 'directions', 'near'] + sum([l.get('keys', []) for l in d.get('locations', [])], []) + b.get('botWhereWords', []))
+    c['bot_food_words'] = json.dumps(['menu', 'food', 'eat', 'hungry'] + b.get('botFoodWords', []))
+    return c
+
+
+# ---------------------------------------------------------------- build
+def check_words(label, text):
+    # only the visible text: skip scripts' variable names by checking the whole text but allow code identifiers listed below
+    plain = re.sub(r'<script[^>]*>.*?</script>', lambda m: ' '.join(re.findall(r"""['"]([^'"]{12,})['"]""", m.group(0))), text, flags=re.S)
+    plain = re.sub(r'<style[^>]*>.*?</style>', ' ', plain, flags=re.S)
+    bad = []
+    for rx in BANNED:
+        for m in re.finditer(rx, plain, flags=re.I):
+            bad.append(plain[max(0, m.start() - 30):m.end() + 30].replace('\n', ' '))
+    if bad:
+        raise SystemExit('%s: banned word(s) found: %s' % (label, bad[:3]))
+
+
+def build(slug):
+    b = load_brand(slug)
+    ctx = derive(b)
+    out = b['outDir'] if os.path.isabs(b['outDir']) else os.path.join(SITE, b['outDir'])
+    os.makedirs(out, exist_ok=True)
+    tdir = os.path.join(HERE, 'template')
+    made = []
+    for tf in sorted(os.listdir(tdir)):
+        if tf.startswith('.'):
+            continue
+        if tf in ('appetizers.html', 'photo-list.html') and not ctx['has_gifts']:
+            continue
+        text = open(os.path.join(tdir, tf), encoding='utf-8').read()
+        if tf.endswith('.py'):
+            continue
+        text = render(text, ctx, slug + '/' + tf)
+        text = apply_theme(text, b['theme'])
+        if tf.endswith('.html'):
+            check_words(slug + '/' + tf, text)
+        open(os.path.join(out, tf), 'w', encoding='utf-8').write(text)
+        made.append(tf)
+    # web-app manifest ("Add to Home Screen")
+    man = {'name': b['name'] + ' Rewards', 'short_name': b['name'], 'description': 'Order ahead, send your receipt and earn rewards at ' + b['legalName'] + '.',
+           'start_url': 'rewards.html', 'scope': './', 'display': 'standalone', 'orientation': 'portrait',
+           'background_color': apply_theme('#0c3a20', b['theme']), 'theme_color': apply_theme('#0b3d1f', b['theme']),
+           'icons': [{'src': 'img/app-icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any maskable'},
+                     {'src': 'img/app-icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}
+    open(os.path.join(out, 'manifest.webmanifest'), 'w', encoding='utf-8').write(json.dumps(man, ensure_ascii=False, separators=(',', ':')) + '\n')
+    made.append('manifest.webmanifest')
+    # pictures: brands/<slug>/img/ is copied into the output (Johnny Mac's pictures already live in place)
+    src_img = os.path.join(b['_dir'], 'img')
+    if os.path.isdir(src_img):
+        shutil.copytree(src_img, os.path.join(out, 'img'), dirs_exist_ok=True)
+    os.makedirs(os.path.join(out, 'img', 'app'), exist_ok=True)
+    pj = os.path.join(out, 'img', 'app', 'photos.js')
+    if not os.path.exists(pj):
+        open(pj, 'w').write('window.APP_PHOTOS={};\nwindow.APP_PHOTOS_TEMP={};\n')
+    return out, made + ['(warnings: %d)' % report(slug, b, ctx, out)]
+
+
+def report(slug, b, ctx, out):
+    """Plain checks a human would forget: missing pictures, left-over starter text, unreadable colours."""
+    warns = []
+    paths = set()
+    blob = json.dumps({k: v for k, v in ctx.items() if not k.startswith('_')}, ensure_ascii=False)
+    for m in re.finditer(r'img/[A-Za-z0-9_./-]+\.(?:jpg|jpeg|png|webp|svg)', blob):
+        paths.add(m.group(0))
+    for p in ['img/logo.png', 'img/apple-touch-icon.png', 'img/app-icon-192.png', 'img/app-icon-512.png']:
+        paths.add(p)
+    gal = ctx.get('d_gallery') or []
+    for g in gal:
+        for it in g[1]:
+            if it[0] and not it[0].startswith('img/'):
+                paths.add('img/inside/' + it[0] + '.jpg')
+    for p in sorted(paths):
+        if not os.path.exists(os.path.join(out, p)):
+            warns.append('missing picture: ' + p)
+    for token in ['Your Restaurant', 'Your City', 'Month Day, Year', '555-010-0100', 'a lawyer must write']:
+        if token in blob:
+            warns.append('still has starter text: ' + token)
+    prim = (b['theme'] or {}).get('primary', BASE_PRIMARY)
+    r, g, bl = _hex2rgb(prim)
+    lum = lambda c: (lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4)(c / 255)
+    L = 0.2126 * lum(r) + 0.7152 * lum(g) + 0.0722 * lum(bl)
+    if (1.05) / (L + 0.05) < 4.5 and (L + 0.05) / 0.05 < 4.5:
+        warns.append('primary colour %s is too light for white text and too dark for black text: pick a stronger colour' % prim)
+    if not ctx['legal'].get('effective') or 'Month' in ctx['legal']['effective']:
+        warns.append('legal pages have no effective date')
+    for w in warns:
+        print('  WARNING', slug + ':', w)
+    return len(warns)
+
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    if not args:
+        raise SystemExit(__doc__)
+    slugs = sorted(x for x in os.listdir(os.path.join(HERE, 'brands')) if not x.startswith('_')) if args == ['--all'] else args
+    for s in slugs:
+        out, made = build(s)
+        print('built', s, '->', os.path.relpath(out, ROOT), '(%d files)' % len(made))

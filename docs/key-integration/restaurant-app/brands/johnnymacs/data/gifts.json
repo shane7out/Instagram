@@ -1,0 +1,92 @@
+[
+ {
+  "id": "g0",
+  "g": "Fried favorites",
+  "n": "Mozzarella Sticks",
+  "photoNote": "Pull one apart so the cheese stretches."
+ },
+ {
+  "id": "g1",
+  "g": "Fried favorites",
+  "n": "Zucchini Sticks"
+ },
+ {
+  "id": "g2",
+  "g": "Fried favorites",
+  "n": "Mushroom Caps"
+ },
+ {
+  "id": "g3",
+  "g": "Fried favorites",
+  "n": "Fried Pickle Spears"
+ },
+ {
+  "id": "g4",
+  "g": "Fried favorites",
+  "n": "Cowboy Bites",
+  "photoNote": "Tell us what is in them."
+ },
+ {
+  "id": "g5",
+  "g": "Fried favorites",
+  "n": "Southwest Eggrolls",
+  "photoNote": "Cut one in half to show the filling."
+ },
+ {
+  "id": "g6",
+  "g": "Fries and rings",
+  "n": "French Fries"
+ },
+ {
+  "id": "g7",
+  "g": "Fries and rings",
+  "n": "Cajun Fries"
+ },
+ {
+  "id": "g8",
+  "g": "Fries and rings",
+  "n": "Garlic Parm Fries"
+ },
+ {
+  "id": "g9",
+  "g": "Fries and rings",
+  "n": "Cheese Fries"
+ },
+ {
+  "id": "g10",
+  "g": "Fries and rings",
+  "n": "Onion Rings"
+ },
+ {
+  "id": "g11",
+  "g": "Bread and hot plates",
+  "n": "Homemade Garlic Bread",
+  "img": "img/garlicbread.jpg"
+ },
+ {
+  "id": "g12",
+  "g": "Bread and hot plates",
+  "n": "Garlic Bread (4)",
+  "hasPhoto": true
+ },
+ {
+  "id": "g13",
+  "g": "Bread and hot plates",
+  "n": "Appetizer Meatballs"
+ },
+ {
+  "id": "g14",
+  "g": "Bread and hot plates",
+  "n": "Pretzel"
+ },
+ {
+  "id": "g15",
+  "g": "Fresh and snacks",
+  "n": "Veggie Tray"
+ },
+ {
+  "id": "g16",
+  "g": "Fresh and snacks",
+  "n": "Bag of Chips"
+ }
+]

@@ -1,0 +1,112 @@
+{
+ "slug": "sample-pizzeria",
+ "outDir": "sample-pizzeria-demo",
+ "name": "Sample Pizzeria",
+ "legalName": "Sample Pizzeria Inc.",
+ "kind": "Pizza & Pasta",
+ "city": "Sampleton",
+ "since": 1998,
+ "phone": "555-010-0123",
+ "instagram": "samplepizzeria",
+ "tagline": "Pizza &bull; Pasta &bull; Salads",
+ "loc_summary": "Two locations in Sampleton",
+ "defaultLocation": "downtown",
+ "timezone": "America/Chicago",
+ "stateAbbr": "TX",
+ "helper": {
+  "name": "Luigi",
+  "about": "the helper"
+ },
+ "theme": {
+  "primary": "#b3261e",
+  "accent": "#ffb347",
+  "primaryDark": "#7a1913",
+  "overrides": {}
+ },
+ "storage": {
+  "app": "sp_rewards_demo_v1",
+  "owner": "sp_owner_demo_v1",
+  "pending": "sp_pending_v1",
+  "photolist": "sp_photolist_v1"
+ },
+ "rewards": {
+  "backPct": 8,
+  "firstBillPct": 10,
+  "minAge": 18,
+  "expiryLine": "Rewards expire 12 months after you earn them and have no cash value."
+ },
+ "receipts": {
+  "maxAgeMin": 20,
+  "perDay": 2,
+  "maxTotalCents": 30000,
+  "minSharp": 60
+ },
+ "hero": {
+  "img": "img/hero.jpg",
+  "ratio": "1100/796",
+  "landscape": "img/hero-wide.jpg",
+  "plaque": {
+   "html": "Est.<br>1998",
+   "left": "43%",
+   "top": "78%",
+   "width": "14%",
+   "height": "9.6%"
+  }
+ },
+ "claim": {
+  "alt": "Hand tossed since 1998",
+  "small": "&#9733; Hand tossed &#9733;",
+  "em": "fresh dough every morning,",
+  "b": "since 1998"
+ },
+ "map": null,
+ "weekly": null,
+ "printedMenu": null,
+ "daily": {
+  "label": "Every day",
+  "title": "Fresh dough, made every morning",
+  "text": "Ask for the sauce of the day.",
+  "img": "img/dish.jpg",
+  "alt": "A dish"
+ },
+ "giftPromo": {
+  "img": "img/promo.jpg",
+  "w": 900,
+  "h": 533,
+  "alt": "Free starter. Your pick of 3, on us."
+ },
+ "bot": {
+  "dishExamples": "like \"pizza\" or \"calzone\"",
+  "specialsTail": " Kids eat free on Sundays.",
+  "cateringLine": "For parties and catering please call us and ask.",
+  "orderLine": "Order ahead on the Menu & Order tab, pick a location, and pay when you pick up."
+ },
+ "botFoodWords": [
+  "pizza",
+  "pasta",
+  "calzone"
+ ],
+ "botWhereWords": [
+  "sampleton"
+ ],
+ "ownerCsvName": "sample-pizzeria-guests.csv",
+ "sample": {
+  "zip": "75001",
+  "zip2": "75002",
+  "farCity": "Dallas",
+  "farZip": "75201",
+  "receiptLines": [
+   "Large Pizza      18.00",
+   "Garlic Knots      6.00",
+   "Soda              3.00"
+  ]
+ },
+ "legal": {
+  "address": "1 Sample Way, Sampleton, Texas 75001",
+  "effective": "December 17, 2026",
+  "state": "Texas",
+  "county": "Dallas County, Texas",
+  "alcohol": true,
+  "stateRightsHtml": "<li><b>Texas residents:</b> SAMPLE TEXT ONLY. A Texas attorney must write the real privacy-rights line before this restaurant launches.</li>"
+ }
+}

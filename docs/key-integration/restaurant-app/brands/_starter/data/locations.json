@@ -1,0 +1,53 @@
+[
+ {
+  "id": "main",
+  "img": "img/loc-main.jpg",
+  "n": "Main Street",
+  "tag": "Your City",
+  "a1": "123 Main Street",
+  "a2": "Your City, NV 89101",
+  "ph": "555-010-0100",
+  "tz": "America/Los_Angeles",
+  "order": true,
+  "hh": "Open daily",
+  "note": "Order here for pickup, or call.",
+  "short": "Main Street",
+  "keys": [],
+  "h": [
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ]
+  ],
+  "ht": [
+   [
+    "Every day",
+    "11:00 AM – 9:00 PM"
+   ]
+  ]
+ }
+]

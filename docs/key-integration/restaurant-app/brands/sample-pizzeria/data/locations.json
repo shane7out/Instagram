@@ -1,0 +1,120 @@
+[
+ {
+  "id": "downtown",
+  "img": "img/loc-main.jpg",
+  "n": "Downtown",
+  "tag": "Sampleton · the original",
+  "a1": "1 Sample Way",
+  "a2": "Sampleton, TX 75001",
+  "ph": "555-010-0123",
+  "tz": "America/Chicago",
+  "order": true,
+  "hh": "Happy hour Mon – Fri, 4 – 6 PM",
+  "note": "Order here for pickup, or call.",
+  "short": "Downtown",
+  "keys": [
+   "downtown"
+  ],
+  "h": [
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    22
+   ],
+   [
+    11,
+    22
+   ],
+   [
+    11,
+    22
+   ],
+   [
+    11,
+    22
+   ],
+   [
+    11,
+    23
+   ],
+   [
+    11,
+    22
+   ]
+  ],
+  "ht": [
+   [
+    "Mon – Thu",
+    "11:00 AM – 10:00 PM"
+   ],
+   [
+    "Friday",
+    "11:00 AM – 11:00 PM"
+   ],
+   [
+    "Saturday",
+    "11:00 AM – 10:00 PM"
+   ],
+   [
+    "Sunday",
+    "11:00 AM – 9:00 PM"
+   ]
+  ]
+ },
+ {
+  "id": "north",
+  "img": "img/loc-main.jpg",
+  "n": "North Side",
+  "tag": "Sampleton · newest",
+  "a1": "90 North Road",
+  "a2": "Sampleton, TX 75002",
+  "ph": "555-010-0456",
+  "tz": "America/Chicago",
+  "order": true,
+  "hh": "Happy hour Mon – Fri, 4 – 6 PM",
+  "note": "Pickup only.",
+  "short": "North Side",
+  "keys": [
+   "north"
+  ],
+  "h": [
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ]
+  ],
+  "ht": [
+   [
+    "Every day",
+    "11:00 AM – 9:00 PM"
+   ]
+  ]
+ }
+]

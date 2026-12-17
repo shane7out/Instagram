@@ -1,0 +1,65 @@
+[
+ {
+  "c": "Pizza",
+  "i": [
+   [
+    "p1",
+    "Cheese Pizza, medium",
+    "Tomato, mozzarella",
+    1500
+   ],
+   [
+    "p2",
+    "Pepperoni Pizza, medium",
+    "",
+    1700
+   ],
+   [
+    "p3",
+    "Veggie Pizza, medium",
+    "Peppers, onions, mushrooms",
+    1800
+   ]
+  ]
+ },
+ {
+  "c": "Pasta",
+  "i": [
+   [
+    "s1",
+    "Meatball Spaghetti",
+    "",
+    1400
+   ],
+   [
+    "s2",
+    "Fettuccine Alfredo",
+    "",
+    1300
+   ]
+  ]
+ },
+ {
+  "c": "Salads and sides",
+  "i": [
+   [
+    "a1",
+    "House Salad",
+    "",
+    700
+   ],
+   [
+    "a2",
+    "Garlic Knots",
+    "Six pieces",
+    600
+   ],
+   [
+    "a3",
+    "Soda",
+    "",
+    300
+   ]
+  ]
+ }
+]

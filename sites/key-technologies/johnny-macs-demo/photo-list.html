@@ -39,11 +39,11 @@ h1{margin:0 0 10px;font-size:26px;line-height:1.15;text-wrap:balance}
 </ol></div>
 <p class="cnt" id="cnt"></p>
 <div id="list"></div>
-<p class="fine">Only real photos of Johnny Mac's own food go in the app. The two garlic breads already have&nbsp;one.</p>
+<p class="fine">Only real photos of Johnny Mac's own food go in the app. Dishes that already have a photo are not on this&nbsp;list.</p>
 </main>
 <script>
 (function(){
- var D=[["Mozzarella Sticks", "Pull one apart so the cheese stretches."], ["Zucchini Sticks", ""], ["Mushroom Caps", ""], ["Fried Pickle Spears", ""], ["Cowboy Bites", "Tell us what is in them."], ["Southwest Eggrolls", "Cut one in half to show the filling."], ["French Fries", ""], ["Cajun Fries", ""], ["Garlic Parm Fries", ""], ["Cheese Fries", ""], ["Onion Rings", ""], ["Appetizer Meatballs", ""], ["Pretzel", ""], ["Veggie Tray", ""], ["Bag of Chips", ""]];var KEY='jm_photolist_v1',got={};
+ var D=[["Mozzarella Sticks","Pull one apart so the cheese stretches."],["Zucchini Sticks",""],["Mushroom Caps",""],["Fried Pickle Spears",""],["Cowboy Bites","Tell us what is in them."],["Southwest Eggrolls","Cut one in half to show the filling."],["French Fries",""],["Cajun Fries",""],["Garlic Parm Fries",""],["Cheese Fries",""],["Onion Rings",""],["Appetizer Meatballs",""],["Pretzel",""],["Veggie Tray",""],["Bag of Chips",""]];var KEY='jm_photolist_v1',got={};
  try{got=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){got={}}
  var L=document.getElementById('list'),C=document.getElementById('cnt');
  function count(){var n=0;D.forEach(function(d){if(got[d[0]])n++});C.textContent=n+' of '+D.length+' photos taken'}

@@ -27,31 +27,7 @@ body{margin:0;background:#0e4426;color:var(--ink);font:400 17px/1.4 Lato,system-
 .t[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),0 5px 14px rgba(0,0,0,.35)}.t[aria-pressed=true] .ck{display:block}
 .t .fr{position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:5px;background:var(--gold);color:#06201c;font-size:10px;font-weight:900;letter-spacing:.08em}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--deep);border-top:3px solid var(--edge);text-align:center;color:var(--cream);font-weight:800}
-.bar span{color:var(--gold)}
-</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<title>Johnny Mac's appetizers | KeyTechnologies.si</title>
-<meta name="description" content="All the appetizers a guest can pick from for the free appetizer. Private preview for Johnny Mac's.">
-<link rel="stylesheet" href="/fonts/lato.css">
-<style>
-:root{--green:#078339;--deep:#0b3d1f;--cream:#eaf6ee;--edge:#d6c48c;--ink:#1d1a12;--mute:#6b6246}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#0e4426;color:var(--ink);font:400 17px/1.4 Lato,system-ui,sans-serif}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:9px 14px 6px;background:var(--deep);border-bottom:3px solid var(--edge)}
-.top img{width:36px;height:34px;object-fit:contain}.top b{font-size:19px;line-height:1.1;color:var(--cream);font-weight:900;letter-spacing:.02em;text-transform:uppercase}.top b span{display:block;font-size:14px;font-weight:800;letter-spacing:.2em;margin-top:2px;color:#d9ecd9}
-.wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
-.intro{margin:0 0 16px;padding:12px 14px;background:var(--cream);border:3px solid var(--edge);border-radius:14px;text-align:center;font-weight:700}
-.card{margin:0 0 16px;background:var(--cream);border:3px solid var(--edge);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.ph{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-.soon{aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#0b3d1f;color:#bcd9c3;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
-.soon img{width:64px;height:60px;object-fit:contain;opacity:.8}
-.pw{position:relative}.ill{position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:8px;background:rgba(11,61,31,.85);color:#d9ecd9;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.nm{padding:12px 14px 14px;text-align:center}.nm b{display:block;font-size:21px;line-height:1.15;font-weight:900;color:var(--ink)}
-.nm small{display:block;margin-top:4px;color:var(--mute);font-size:14px}
-.n{display:inline-block;margin-bottom:6px;color:var(--green);font-weight:900;font-size:13px;letter-spacing:.12em}
-</style>
+
 <script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#0c3a20}</style><meta name="theme-color" content="#0c3a20"></head>
 <body>
 <div class="top"><img src="img/logo.png" alt="" width="36" height="34"><b>Johnny Mac's<span>Appetizers</span></b></div>
@@ -62,11 +38,8 @@ body{margin:0;background:#0e4426;color:var(--ink);font:400 17px/1.4 Lato,system-
 <div class="bar" id="bar" role="status">Tap an appetizer to&nbsp;choose it</div>
 <script>
 (function(){
- var G=[
-  ['Fried favorites',[['Mozzarella Sticks',''],['Zucchini Sticks',''],['Mushroom Caps',''],['Fried Pickle Spears',''],['Cowboy Bites',''],['Southwest Eggrolls','']]],
-  ['Fries and rings',[['French Fries',''],['Cajun Fries',''],['Garlic Parm Fries',''],['Cheese Fries',''],['Onion Rings','']]],
-  ['Bread and hot plates',[['Homemade Garlic Bread','img/garlicbread.jpg'],['Garlic Bread (4)','img/garlicbread.jpg'],['Appetizer Meatballs',''],['Pretzel','']]],
-  ['Fresh and snacks',[['Veggie Tray',''],['Bag of Chips','']]]];
+ var GIFTS=[{"id":"g0","g":"Fried favorites","n":"Mozzarella Sticks","photoNote":"Pull one apart so the cheese stretches."},{"id":"g1","g":"Fried favorites","n":"Zucchini Sticks"},{"id":"g2","g":"Fried favorites","n":"Mushroom Caps"},{"id":"g3","g":"Fried favorites","n":"Fried Pickle Spears"},{"id":"g4","g":"Fried favorites","n":"Cowboy Bites","photoNote":"Tell us what is in them."},{"id":"g5","g":"Fried favorites","n":"Southwest Eggrolls","photoNote":"Cut one in half to show the filling."},{"id":"g6","g":"Fries and rings","n":"French Fries"},{"id":"g7","g":"Fries and rings","n":"Cajun Fries"},{"id":"g8","g":"Fries and rings","n":"Garlic Parm Fries"},{"id":"g9","g":"Fries and rings","n":"Cheese Fries"},{"id":"g10","g":"Fries and rings","n":"Onion Rings"},{"id":"g11","g":"Bread and hot plates","n":"Homemade Garlic Bread","img":"img/garlicbread.jpg"},{"id":"g12","g":"Bread and hot plates","n":"Garlic Bread (4)","hasPhoto":true},{"id":"g13","g":"Bread and hot plates","n":"Appetizer Meatballs"},{"id":"g14","g":"Bread and hot plates","n":"Pretzel"},{"id":"g15","g":"Fresh and snacks","n":"Veggie Tray"},{"id":"g16","g":"Fresh and snacks","n":"Bag of Chips"}],G=[],idx={};
+ GIFTS.forEach(function(g){if(!(g.g in idx)){idx[g.g]=G.length;G.push([g.g,[]])}G[idx[g.g]][1].push([g.n,g.img||''])});
  var L=document.getElementById('list'),bar=document.getElementById('bar'),sel=null,tiles=[];
  function pick(t,name){tiles.forEach(function(x){x.setAttribute('aria-pressed','false')});if(sel===name){sel=null;bar.textContent='Tap an appetizer to\u00a0choose it';return}sel=name;t.setAttribute('aria-pressed','true');bar.textContent='';bar.appendChild(document.createTextNode('Your free appetizer: '));var sp=document.createElement('span');sp.textContent=name;bar.appendChild(sp)}
  G.forEach(function(g){
@@ -74,7 +47,8 @@ body{margin:0;background:#0e4426;color:var(--ink);font:400 17px/1.4 Lato,system-
   var gr=document.createElement('div');gr.className='grid';
   g[1].forEach(function(a){
    var t=document.createElement('button');t.type='button';t.className='t';t.setAttribute('aria-pressed','false');
-   var ak=a[0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),asrc=a[1]||(window.APP_PHOTOS||{})[ak]||(window.APP_PHOTOS_TEMP||{})[ak];if(asrc){var im=document.createElement('img');im.className='ph';im.src=asrc;im.alt=a[0];im.width=400;im.height=300;im.loading='lazy';t.appendChild(im)}
+   var ak=a[0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),asrc=a[1]||(window.APP_PHOTOS||{})[ak]||(window.APP_PHOTOS_TEMP||{})[ak];
+   if(asrc){var im=document.createElement('img');im.className='ph';im.src=asrc;im.alt=a[0];im.width=400;im.height=300;im.loading='lazy';t.appendChild(im)}
    else{var s=document.createElement('div');s.className='soon';var lg=document.createElement('img');lg.src='img/logo.png';lg.alt='';lg.width=44;lg.height=41;s.appendChild(lg);t.appendChild(s)}
    var fr=document.createElement('span');fr.className='fr';fr.textContent='FREE';t.appendChild(fr);
    var b=document.createElement('b');b.textContent=a[0];t.appendChild(b);

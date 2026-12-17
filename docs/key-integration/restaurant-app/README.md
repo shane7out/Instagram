@@ -1,0 +1,54 @@
+# Restaurant rewards and ordering app (Key Technologies)
+
+One engine, one folder per restaurant. Johnny Mac's was the first. The hard parts are built once and every restaurant gets them:
+
+| Built once (in `template/`) | Different for each restaurant (in `brands/<slug>/`) |
+|---|---|
+| Sign up and sign in without a password, look-around-first (X on the pop-up), 18+ box, email and text consent | Name, city, phone, Instagram, tagline |
+| Rewards math (percent back, rounded up to the next cent), first-bill discount, spend rewards, order ahead, pickup location | The percentages, minimum age, receipt limits, "how rewards expire" sentence |
+| Receipt photo checks (fresh, sharp, no repeats, daily limit, size limit) and take-it-back owner screen | Colors (one primary, one accent) |
+| Johnny-style helper chat (hours, places, menu, rewards, text us, call us) | Helper name and mascot picture (or the logo) |
+| Phone icon always in the bar, call and text buttons, live-person card | Phone numbers, locations, hours, pictures |
+| Terms, Privacy, Accessibility pages | Operator name and address, state, county, effective date, the state privacy line |
+| Home-screen install card, owner screen, guest CSV | Menu, popular items, reward items, daily specials, gallery |
+| Optional blocks: claim banner, map card, weekly-specials picture, printed-menu picture, daily feature, free-starter campaign pages | Turn each on or off with one line in `brand.json` |
+
+## Add a restaurant (about an hour once you have the facts)
+
+1. `python3 docs/key-integration/restaurant-app/new_restaurant.py marios-pizza "Mario's Pizza" --primary "#1d5fa8" --accent "#f2b705"`
+   (makes `brands/marios-pizza/`, draws placeholder pictures, builds `sites/key-technologies/marios-pizza-demo/rewards.html`).
+2. Open `brands/marios-pizza/brand.json` and fill it in: name, city, phone, locations summary, percentages, legal block.
+3. Fill `brands/marios-pizza/data/`: `menu.json` (categories and items, prices in cents), `locations.json` (addresses, hours), `rewards.json`, `popular.json`, `days.json` (specials by day).
+4. Drop the real logo and photos into `brands/marios-pizza/img/` using the same file names as the placeholders (`logo.png`, `hero.jpg`, `app-icon-192.png`, ...), then `python3 docs/key-integration/restaurant-app/build.py marios-pizza`.
+5. Read the warnings the build prints. Zero warnings means no picture is missing and no starter text is left.
+
+Change the engine (a fix, a new feature): edit `template/*.html`, then `python3 docs/key-integration/restaurant-app/build.py --all`. Every restaurant is rebuilt.
+`build.py` refuses to write a page that contains a word Shane banned (sell, problem, frustration, Claude).
+
+## The files
+
+- `build.py` builds a brand: fills the templates, changes the colors, checks the words, writes the pictures, prints warnings.
+- `template/` the engine: `rewards.html` (the app), `owner.html`, `terms.html`, `privacy.html`, `accessibility.html`, `appetizers.html`, `photo-list.html`.
+- `brands/johnnymacs/` Johnny Mac's (the live demo, `johnny-macs-demo/`). `brands/sample-pizzeria/` a made-up second restaurant that proves the engine (`sample-pizzeria-demo/`). `brands/_starter/` the copy-me starting point.
+- `tools/make_placeholder_images.js` draws the placeholder pictures. `tools/_extract.py`, `_make_template*.py` are the one-time scripts that turned the finished Johnny Mac's files into the template (kept for the record).
+
+## Colors
+
+Give the brand a `primary` and an `accent` in `brand.json` (`theme`). Every green in the app is moved to the primary color's hue and every teal to the accent's hue, and lightness stays, so contrast stays about the same. If a color needs to be exact, add `"overrides": {"#0b3d1f": "#101820"}` (the old color on the left).
+Run the contrast check after changing colors (the a11y script in the notes), and look at the screens.
+
+## What a new restaurant still needs before real guests use it (not done by the engine)
+
+1. **A lawyer in that state reviews Terms, Privacy and the consent wording.** The pages are drafts written by AI/SI. The state privacy line (`legal.stateRightsHtml`) is a placeholder until a lawyer writes it. Nothing here says it is "fully compliant". See `docs/key-integration/johnny-macs-compliance-register.md` for the list of things to watch (texting consent, email unsubscribe and postal address, accessibility, claims that need proof, alcohol and gaming rules, photo credits).
+2. **Real photos and the logo** (the placeholders say "PLACEHOLDER" on purpose). Real food photos only.
+3. **The live database and the receipt-reading service.** The engine runs as a demo that saves on the guest's own device. Going live is the same one-time Mac step as Johnny Mac's (see `johnny-macs-live-data-plan.md`). Nothing is live until Shane runs it.
+4. **A texting number that can receive texts** and a person who answers; a texting service later (a new outside host needs Shane's OK).
+5. **The facts**: menu and prices from the restaurant's own system, hours, addresses, what the owner approves (percentages, expiry, the first-bill offer).
+
+## Honest limits
+
+- It is a website app (add to Home Screen), not an App Store app.
+- Keep popular item names short (under about 20 characters): the page keeps the last three words together, so a very long name in a narrow card can break mid-word.
+- The legal text is Nevada-shaped for Johnny Mac's. For another state change `legal.state`, `legal.county` and `legal.stateRightsHtml`, and have a lawyer check the rest.
+- The helper is scripted from the restaurant's own data. It is not an AI model and says so.
+- One rewards rule per brand (a single percent back, a single first-bill percent). Tiers, points for visits, and gift cards are not built.

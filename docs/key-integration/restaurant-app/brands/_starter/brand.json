@@ -1,0 +1,88 @@
+{
+ "slug": "_starter",
+ "outDir": "/tmp/restaurant-app-starter",
+ "name": "Your Restaurant",
+ "legalName": "Your Restaurant LLC",
+ "kind": "Restaurant",
+ "city": "Your City",
+ "since": 2000,
+ "phone": "555-010-0100",
+ "instagram": "",
+ "tagline": "Pizza &bull; Pasta &bull; Salads",
+ "loc_summary": "One location in Your City",
+ "defaultLocation": "main",
+ "timezone": "America/Los_Angeles",
+ "stateAbbr": "NV",
+ "helper": {
+  "name": "Chef",
+  "about": "the helper"
+ },
+ "theme": {
+  "primary": "#b3261e",
+  "accent": "#ffb347",
+  "primaryDark": "#0b3d1f",
+  "overrides": {}
+ },
+ "storage": {
+  "app": "yr_rewards_demo_v1",
+  "owner": "yr_owner_demo_v1",
+  "pending": "yr_pending_v1",
+  "photolist": "yr_photolist_v1"
+ },
+ "rewards": {
+  "backPct": 10,
+  "firstBillPct": 5,
+  "minAge": 18,
+  "expiryLine": "Rewards never expire and have no cash value."
+ },
+ "receipts": {
+  "maxAgeMin": 15,
+  "perDay": 3,
+  "maxTotalCents": 50000,
+  "minSharp": 60
+ },
+ "hero": {
+  "img": "img/hero.jpg",
+  "ratio": "1100/796",
+  "landscape": "img/hero-wide.jpg",
+  "plaque": null
+ },
+ "claim": null,
+ "map": null,
+ "weekly": null,
+ "printedMenu": null,
+ "daily": null,
+ "giftPromo": null,
+ "bot": {
+  "dishExamples": "like \"pizza\" or \"salad\"",
+  "specialsTail": "",
+  "cateringLine": "Catering and big groups: please call us and ask. A person will tell you what is possible and what it costs.",
+  "orderLine": "Order ahead on the Menu & Order tab, pick a location, and pay when you pick up. Delivery: call the restaurant and ask."
+ },
+ "botFoodWords": [
+  "pizza",
+  "pasta",
+  "salad"
+ ],
+ "botWhereWords": [],
+ "ownerCsvName": "guests.csv",
+ "sample": {
+  "zip": "89101",
+  "zip2": "89102",
+  "farCity": "Another City",
+  "farZip": "89103",
+  "receiptLines": [
+   "Large Pizza      18.00",
+   "Garlic Knots      6.00",
+   "Soda              3.00"
+  ]
+ },
+ "legal": {
+  "address": "123 Main Street, Your City, Nevada 89101",
+  "effective": "Month Day, Year",
+  "state": "Nevada",
+  "county": "Clark County, Nevada",
+  "alcohol": false,
+  "stateRightsHtml": "<li><b>Your state:</b> a lawyer must write this line for the state where the restaurant is (privacy rights, opt-outs). Until then do not launch.</li>"
+ }
+}
