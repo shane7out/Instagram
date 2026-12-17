@@ -27,17 +27,17 @@ layer+=f'<path d="{pth(HI_CA,True)}" fill="#ffe566" fill-opacity=".22"/><path d=
 layer+=''.join(f'<path d="{pth(l)}" fill="none" stroke="#0b3d1f" stroke-opacity=".8" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>' for l in ST)
 layer+='</g>'
 # big WEST watermark in the green territory, then state names
-LAB=[('WA',-120.5,47.4,30),('OR',-120.6,44.0,30),('CA',-119.9,37.0,40),('NV',-117.6,40.7,40),('UT',-111.5,41.2,40),('ID',-114.6,44.2,30),('MT',-109.6,47.0,30),('WY',-107.5,43.0,30),('CO',-105.5,39.0,30),('AZ',-111.7,34.3,34),('NM',-106.1,34.4,30),('ND',-100.5,47.4,30),('SD',-100.2,44.4,30),('NE',-99.8,41.5,30),('KS',-98.4,38.5,30),('OK',-97.5,35.5,30),('TX',-99.3,31.3,36),('IA',-94.3,42.1,28),('MO',-93.7,38.3,28),('AR',-93.6,34.8,28),('LA',-93.5,31.1,24)]
+LAB=[('WA',-120.5,47.4,30),('OR',-120.6,44.0,30),('CA',-119.9,37.0,40),('NV',-117.6,40.7,40),('UT',-111.5,41.2,40),('ID',-114.6,44.2,30),('MT',-109.6,47.0,30),('WY',-107.5,43.0,30),('CO',-105.5,39.0,30),('AZ',-111.7,34.3,34),('NM',-106.1,34.4,30),('ND',-100.5,47.4,30),('SD',-100.2,44.4,30),('NE',-99.8,41.5,30),('KS',-98.4,38.5,30),('OK',-97.5,35.5,30),('TX',-99.3,31.3,36),('IA',-95.0,42.1,28),('MO',-94.7,38.3,28),('AR',-94.2,34.8,28),('LA',-94.3,31.2,28)]
 for t,lo,la,fs in LAB:
     x,y=P(lo,la)
     hl=t in ('CA','NV','UT')
     layer+=f'<text x="{x:.0f}" y="{y+fs*.35:.0f}" font-family="Lato,system-ui,sans-serif" font-weight="900" font-size="{fs}" fill="{"#06201c" if hl else "#0b3d1f"}" fill-opacity="{1 if hl else .78}" text-anchor="middle" letter-spacing="1">{t}</text>'
 # river label box on the east side with a bold arrow pointing at the river
-bx,by=700,548
+bx,by=768,548
 layer+=f'<rect x="{bx}" y="{by}" width="236" height="84" rx="12" fill="#0b3d1f" stroke="#1fa65a" stroke-width="5"/>'
 ay=by+42
 layer+=f'<text x="{bx+118}" y="{by+36}" font-family="Lato,system-ui,sans-serif" font-weight="900" font-size="32" fill="#e2f0e6" text-anchor="middle" letter-spacing="2">MISSISSIPPI</text><text x="{bx+118}" y="{by+70}" font-family="Lato,system-ui,sans-serif" font-weight="900" font-size="32" fill="#7ee0a0" text-anchor="middle" letter-spacing="4">RIVER</text>'
-layer+=f'<path d="M{bx} {ay} L{bx-50} {ay}" stroke="#0f8a43" stroke-width="16" stroke-linecap="round"/><path d="M{bx-40} {ay-34} L{bx-96} {ay} L{bx-40} {ay+34} Z" fill="#0f8a43" stroke="#0f8a43" stroke-width="5" stroke-linejoin="round"/>'
+layer+=f'<path d="M{bx} {ay} L{bx-62} {ay}" stroke="#0f8a43" stroke-width="16" stroke-linecap="butt"/><path d="M{bx-58} {ay-36} L{bx-118} {ay} L{bx-58} {ay+36} Z" fill="#0f8a43" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>'
 k2=s.index('<path d="M',s.index('filter="url(#glow)"')-700)
 # find the glow river path start: last '<path d="M' before the glow filter use
 gi=s.index('filter="url(#glow)"'); ps=s.rfind('<path d="M',0,gi)
