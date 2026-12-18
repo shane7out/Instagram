@@ -43,7 +43,9 @@ rep("pins=cone+lens+disc(306,562,32,3,False,(cx,cy))","pins=cone+lens+pinv(cx,cy
 rep("V=1\n","V=1\n") if False else None
 s="V=%d\n"%V+s
 # 4) legend with the same pins
-rep("return disc(498,y-14,32,n,star)+","return pinv(498,y+12,23,n,star,V)+")
+rep("return disc(498,y-14,32,n,star)+","return pinv(543,y+12,23,n,star,V)+")
+rep('<text x="548" y="{y}"','<text x="593" y="{y}"')
+rep('<text x="548" y="{y+32}"','<text x="593" y="{y+32}"')   # whole picture centred: legend moved 45 right with the lens
 # 5) main map: Nevada and Utah stand out, labels moved
 rep("""<path d="{pth(HI_NV,True)}" fill="#ffe566" fill-opacity=".55"/><path d="{pth(HI_UT,True)}" fill="#ffe566" fill-opacity=".55"/>'""","""<path d="{pth(HI_NV,True)}" fill="#ffe566" fill-opacity=".8"/><path d="{pth(HI_UT,True)}" fill="#ffe566" fill-opacity=".8"/>'""")
 rep("layer+=''.join(f'<path d=\"{pth(l)}\" fill=\"none\" stroke=\"#0b3d1f\" stroke-opacity=\".8\" stroke-width=\"2.8\"","layer+=f'<path d=\"{pth(HI_NV,True)}\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"{pth(HI_UT,True)}\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>'\nlayer+=''.join(f'<path d=\"{pth(l)}\" fill=\"none\" stroke=\"#0b3d1f\" stroke-opacity=\".8\" stroke-width=\"2.8\"")
@@ -54,12 +56,12 @@ rep("('CA',-119.9,37.0,40)","('CA',-119.9,36.4,40)")
 def rep2(a,b):
     global s
     assert a in s,a[:60]; s=s.replace(a,b,1)
-rep2("LCX,LCY,LR=270,915,150","LCX,LCY,LR=275,925,170")
+rep2("LCX,LCY,LR=270,915,150","LCX,LCY,LR=320,925,170")
 rep2("PL=lambda lo,la:(LCX+120*(lo+115.0),LCY+152*(36.2-la))","PL=lambda lo,la:(LCX+144*(lo+115.0),LCY+182*(36.2-la))")
 rep2("nx_,ny_=LCX,LCY-92","nx_,ny_=LCX,LCY-104")
 rep2("y=\"{LCY-50}\" {F} font-size=\"27\"","y=\"{LCY-58}\" {F} font-size=\"28\"")
-rep2("lens+=pinv(LCX-66,LCY+64,PR,1,True,V)+pinv(LCX-2,LCY+64,PR,2,False,V)","lens+=pinv(LCX-84,LCY+66,PR,1,True,V)+pinv(LCX+0,LCY+66,PR,2,False,V)")
-rep2("lens+=tag(LCX-34,LCY+93,'★ BOULDER HIGHWAY',17)+tag(LCX-34,LCY+114,'2  WATER STREET',17)","lens+=tag(LCX-84,LCY+92,'BOULDER',16)+tag(LCX-84,LCY+110,'HIGHWAY',16)+tag(LCX+0,LCY+92,'WATER',16)+tag(LCX+0,LCY+110,'STREET',16)")
+rep2("lens+=pinv(LCX-66,LCY+64,PR,1,True,V)+pinv(LCX-2,LCY+64,PR,2,False,V)","lens+=pinv(LCX-58,LCY+66,PR,1,True,V)+pinv(LCX+58,LCY+66,PR,2,False,V)")
+rep2("lens+=tag(LCX-34,LCY+93,'★ BOULDER HIGHWAY',17)+tag(LCX-34,LCY+114,'2  WATER STREET',17)","lens+=tag(LCX-58,LCY+92,'BOULDER',16)+tag(LCX-58,LCY+110,'HIGHWAY',16)+tag(LCX+58,LCY+92,'WATER',16)+tag(LCX+58,LCY+110,'STREET',16)")
 
 # Henderson on the big map: a small pin whose tip is on the true spot and whose head sits in the wide part of Nevada, so it never looks outside the state
 rep2("""<circle cx="{ringx:.0f}" cy="{ringy:.0f}" r="15" fill="none" stroke="#ffe566" stroke-width="6"/><circle cx="{ringx:.0f}" cy="{ringy:.0f}" r="6" fill="#ffe566" stroke="#0b3d1f" stroke-width="3"/>'""","""'""")
