@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Da Cuzin's Hawaiian BBQ & Poke / @cuzinshawaiian (Instagram screenshot from Shane, 2026-12-18; standing rule 10a). Dedup first, num claimed atomically, status pending, attempts. ADD ONLY.
+# One-shot: add Soup Dumpling Las Vegas / @soupdumplinglv (Instagram screenshot from Shane, 2026-12-18; standing rule 10a). Dedup first, num claimed atomically, status pending, attempts. ADD ONLY.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'cuzins', match: n => /(da\s+)?cuzin'?s?\s*(hawaiian)?/i.test(String(n).trim()) && /hawaiian|cuzin/i.test(String(n)), handle: 'cuzinshawaiian',
+    key: 'soupdumpling', match: n => /soup\s*dumpling\s*(las\s*vegas|lv)?/i.test(String(n).trim()), handle: 'soupdumplinglv',
     record: {
-      name: 'Da Cuzin\'s Hawaiian BBQ & Poke', instagram: '@cuzinshawaiian', cuisine: 'Hawaiian BBQ & poke (catering, events, food truck)',
-      address: '', phone: '', email: '', owner: '', website: '',
-      notes: 'Added from Shane\'s Instagram screenshot 2026-12-18 (standing rule 10a). Profile name "Da Cuzin\'s". 60 posts / 1,174 followers / 509 following as of add date. Category: Catering & Event Services. Bio: Island flavors, big aloha; Hawaiian BBQ & fresh poke. Profile link: tiktok.com/@cuzinshawaiianbbq. Recent posts show Las Vegas events (Silverton Casino featured-vendor market 12/19, The Winter Trail holiday market 12/13, Mongo\'s Hood Keiki Toy Drive 12/5) and a new Hawaiian BBQ food truck. No street address, phone, email or owner on the profile (left blank, not invented). Facebook page: "Cuzin\'s Hawaiian BBQ an..." linked.'
+      name: 'Soup Dumpling Las Vegas', instagram: '@soupdumplinglv', cuisine: 'Northern Style Chinese (soup dumplings)',
+      address: '5300 Spring Mountain Rd, Las Vegas, NV', phone: '', email: '', owner: '', website: '',
+      notes: 'Added from Shane\'s Instagram screenshot 2026-12-18 (standing rule 10a). Profile name "Soup Dumpling Las Vegas". 49 posts / 686 followers / 9 following as of add date. Bio: $4.99 soup dumplings, Northern Style Chinese food; Mon-Thurs 11AM-8PM, Fri-Sun 9AM-9PM; address starts "5300 Spring Mountain Rd..." (the rest was cut off in the screenshot, so no suite or zip). Posts show a menu, soup dumplings, handcrafted bao buns, a winter noodle/slurp season post and a "We are hiring" post (kitchen staff, cook). Facebook page "Soup Dumplings" linked. No phone, email or owner on the profile (the hiring post lists a contact for job applicants only; not copied here).'
     }
   }
 ];
