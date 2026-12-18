@@ -151,7 +151,7 @@ function gate(msg){clearInterval(timer);me=null;setSess(null);$('lockBtn').class
   var go=el('button','btn','Sign in');go.type='button';go.style.marginTop='10px';go.id='pinGo';go.addEventListener('click',function(){pinIn(e,pi.value)});pi.addEventListener('keydown',function(ev){if(ev.key==='Enter')pinIn(e,pi.value)});c.appendChild(go);
   var nu=el('button','btn alt sm','Not you?');nu.type='button';nu.style.marginTop='10px';nu.addEventListener('click',function(){setDev(null);gate()});c.appendChild(nu)}
  else{c.appendChild(el('h2',null,'Team sign-in'));c.appendChild(el('p','muted','For '+BRAND+' staff. Your manager gives you a 6-digit code to start.'));
-  c.appendChild(el('label',null,'Your 6-digit code'));var ci=el('input','pin');ci.id='codeIn';ci.inputMode='numeric';ci.maxLength=6;ci.autocomplete='off';c.appendChild(ci);
+  var cl=el('label',null,'Your 6-digit code');cl.setAttribute('for','codeIn');c.appendChild(cl);var ci=el('input','pin');ci.id='codeIn';ci.inputMode='numeric';ci.maxLength=6;ci.autocomplete='off';c.appendChild(ci);
   var nx=el('button','btn','Continue');nx.type='button';nx.id='codeGo';nx.style.marginTop='10px';nx.addEventListener('click',function(){codeIn(ci.value.trim())});c.appendChild(nx)}
  var m=el('p','msg',msg||'');m.id='gmsg';m.setAttribute('role','alert');c.appendChild(m);A.appendChild(c)}
 function gmsg(t){var m=$('gmsg');if(m)m.textContent=t}

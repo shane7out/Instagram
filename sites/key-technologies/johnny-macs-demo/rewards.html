@@ -652,7 +652,7 @@ html{--igtop:env(safe-area-inset-top,0px)}html.igweb{--igtop:calc(env(safe-area-
   <div class="two2 one fmtop"><button type="button" class="sbtn" id="fmOpen">Full menu</button></div>
   <section class="joinc guestok" aria-label="Join Johnny Mac's Rewards"><b>Join Johnny Mac's Rewards</b><span>5% off your first bill, and 10% back in rewards on every bill.</span><button type="button" class="btn joinbtn">Sign up or sign in</button></section>
   <section id="promo" class="promo hide" aria-label="Your welcome offer: 5% off your first bill"><small>Your welcome offer</small><h2>5% off</h2><p>your first bill</p><p class="pnote">Show this code to your server, or order here and it is taken off for you.</p><div class="pcode">Code <b id="promoCode"></b></div></section>
-  <img class="wmap" src="img/mississippi-wings-lens8.jpg" alt="We serve more wings than anyone else west of the Mississippi River. A map of the United States with the Mississippi River, and a magnifying glass over Nevada showing Johnny Mac's two Henderson locations, Boulder Highway and Water Street, plus Cedar City, Utah." width="1080" height="1290">
+  <img class="wmap" src="img/mississippi-wings-lens10.jpg" alt="We serve more wings than anyone else west of the Mississippi River. A map of the United States with the Mississippi River, and a magnifying glass over Nevada showing Johnny Mac's two Henderson locations, Boulder Highway and Water Street, plus Cedar City, Utah." width="1080" height="1290">
   <p class="sinceln"><span class="sl">Serving Henderson since 1983:</span><span class="sl"><b><span class="yn">43</span> years</b> and counting.</span></p>
   <div class="chip2" id="chip"></div>
   <div class="two2"><button type="button" class="sbtn" id="rsOpen">Reserve a table</button><button type="button" class="sbtn" id="wlOpen">Join the waitlist</button></div><div id="rsMine" class="hide"></div><div id="wlMine" class="hide"></div>
@@ -861,7 +861,7 @@ html{--igtop:env(safe-area-inset-top,0px)}html.igweb{--igtop:calc(env(safe-area-
     row.appendChild(ac);d.appendChild(row)});B.appendChild(d)})}
  var BROWSE=false;function showJoin(){if(window.FMCLOSE)window.FMCLOSE();BROWSE=false;paint();var f=$('nm');window.scrollTo(0,0)}
  function paint(){
-  if(FACEPAINT)FACEPAINT();if(RESPAINT)RESPAINT();if(WLPAINT)WLPAINT();if(CPPAINT)CPPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);
+  if(FACEPAINT)FACEPAINT();if(RESPAINT)RESPAINT();if(WLPAINT)WLPAINT();if(CPPAINT)CPPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);try{$('sMain').inert=(!S.on&&!BROWSE)}catch(e){}
   if(!S.on){var bt0=$('bot');if(bt0){if(BROWSE)bt0.classList.remove('hide');else bt0.classList.add('hide')}$('pts').textContent='$0.00';$('hn').textContent='';if(BROWSE){drawLocs();drawDays();renderMenu()}updateCart();return}
   $('hn').textContent=S.name;$('pts').textContent=usd(S.pts);
   var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');drawLocs();drawDays();renderMenu();updateCart();
