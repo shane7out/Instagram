@@ -10,7 +10,7 @@
 :is(#gc,#sh,#rs,#wl,#cp,#os) .body>div[style*="var(--mute)"]{color:#cfe3d6!important}
 :is(#gc,#sh,#rs,#wl,#cp,#os) .body>p.gcn{color:#1d1d1d}
 #cp .body p{color:#dcebe1}#cp .cb{color:#1d1d1d}#cp .cb p,#cp .cb .csub{color:#1d1d1d}#cp .cb .cbg{color:#06722f}#cp .cb span{color:#0b3d1f}
-#cp .cb .cbg{font:900 60px/1 Lato,system-ui,sans-serif;letter-spacing:.02em}#cp .cb .csub{font:900 17px/1.2 Lato,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#cp .cb .cbg{font:900 60px/1 Lato,system-ui,sans-serif;letter-spacing:.02em}#cp .cb .csub{font:900 17px/1.2 Lato,system-ui,sans-serif;letter-spacing:normal;text-transform:none}
 /* inside Instagram's (and Facebook's) built-in browser the top buttons float over the page and fixed full-screen pop-ups start under them: push every pop-up's title bar down so it is never hidden (Shane 2026-12-18, screenshot) */
 html{--igtop:env(safe-area-inset-top,0px)}html.igweb{--igtop:calc(env(safe-area-inset-top,0px) + 44px)}
 .os .bar2,.mv .bar2{padding-top:calc(10px + var(--igtop))}.fm{top:calc(14px + var(--igtop))}

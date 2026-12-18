@@ -1,8 +1,8 @@
 .cpn .cc{position:relative;margin:0 0 18px;padding:0;border:3px solid var(--green);border-radius:14px;background:#fffdf6;color:var(--ink);overflow:visible;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .cpn .cc.on{box-shadow:0 0 0 3px rgba(111,217,206,.55),0 8px 20px rgba(0,0,0,.45)}
-.cpn .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;background:var(--green);color:var(--cream);border-radius:10px 10px 0 0;font:900 13px/1.2 Lato,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}.cpn .ch span:last-child{letter-spacing:.04em;text-transform:none;font-size:14px;text-align:right}
+.cpn .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;background:var(--green);color:var(--cream);border-radius:10px 10px 0 0;font:900 13px/1.2 Lato,system-ui,sans-serif;letter-spacing:normal;text-transform:none}.cpn .ch span:last-child{letter-spacing:.04em;text-transform:none;font-size:14px;text-align:right}
 .cpn .cm{margin:10px 12px 0;padding:10px 8px 12px;border:2px dashed var(--edge);border-radius:10px;text-align:center}
-.cpn .cbg{font:900 52px/1 Lato,system-ui,sans-serif;letter-spacing:.02em;color:var(--green)}.cpn .csub{margin:2px 0 0;font:900 17px/1.2 Lato,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.cpn .cbg{font:900 52px/1 Lato,system-ui,sans-serif;letter-spacing:.02em;color:var(--green)}.cpn .csub{margin:2px 0 0;font:900 17px/1.2 Lato,system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--deep)}
 .cpn .cm b{display:block;margin:8px 0 0;font:900 19px/1.2 Lato,system-ui,sans-serif;color:var(--deep)}.cpn .cm p{margin:4px 0 0;font:700 16px/1.35 Lato,system-ui,sans-serif;color:var(--ink)}
 .cpn .cperf{position:relative;margin:14px 0 0;border-top:3px dashed var(--edge);height:0}.cpn .cperf::before,.cpn .cperf::after{content:"";position:absolute;top:-14px;width:24px;height:24px;border-radius:50%;background:#0e4426;border:3px solid var(--green)}.cpn .cperf::before{left:-15px;clip-path:inset(0 0 0 50%)}.cpn .cperf::after{right:-15px;clip-path:inset(0 50% 0 0)}
 .cpn .cf{padding:10px 12px 12px;text-align:center}
