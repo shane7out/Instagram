@@ -16,3 +16,5 @@
 #sp .plink{color:#cfe3d6}#sp .wh .wr{box-shadow:0 6px 22px rgba(0,0,0,.55)}#sp .btn.alt{background:transparent;color:#eaf4ee;border:2px solid #6fd9ce}#sp .btn.alt[disabled]{opacity:.45}
 #sp .rib{background:#0f5d34;color:#f1f7f3;border-color:#2f7a4c}
 #sp .foot2{background:#06210f}
+/* nothing light shows under the phone's bottom bar: the dark footer colour continues below the screen */
+.os::after{content:"";position:absolute;left:0;right:0;top:100%;height:160px;background:#06240f;pointer-events:none}#sp::after{background:#06210f}
