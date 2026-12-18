@@ -1735,3 +1735,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 1096. REVIEW SCREEN SPACING (Shane 2026-12-18, screenshot: the Call button touched the sentence above it and the Google link under it). Now there is clear space above and below the button (22 px above, 18 px below), and the 5-star fine print is centred. The old rule "no text may touch a box edge" applies to this screen too.
 
 1097. WHEEL BUTTON WHILE SLOWING DOWN (Shane 2026-12-18, screenshot: a dim, empty-looking "Stop" button with the line under it too close). When Stop is pressed the wheel needs a few seconds to settle; the button now says "Slowing down..." and stays readable (it was greyed out and still said Stop), and the note under the demo button has more space.
+
+1098. WHEEL SCREEN SPACING (Shane 2026-12-18, "Why does this look uneven? Let's space it out properly"; the screenshot did not arrive, so this is my reading of the wheel screen). Every block (card, wheel, button, note) now has the same 14 px between it and the next; the empty result line takes no room (the Winner pop-up shows the result); the odd teal frame around the title is gone.

@@ -536,6 +536,11 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 
 /* while the wheel slows down the button stays readable (it was a dim, dead-looking Stop) and the line under it has room */
 #sp .btn[disabled]{opacity:.82}#sp .btn.alt[disabled]{opacity:.7}#sp #spDemo{margin-bottom:10px}#sp .pnote{margin:14px 2px 14px}
+/* even rhythm on the wheel screen: the same 14 px between the cards, the wheel, the button and the notes; the empty result line takes no room */
+#sp .pw>*{margin-top:0;margin-bottom:0}#sp .pw>*+*{margin-top:14px}
+#sp .wh{margin:14px auto}#sp .sres{min-height:0;margin:14px 0 0}#sp .sres:empty{display:none}
+#sp .pw>.btn{display:block;width:100%;box-sizing:border-box}#sp .pw>.pnote{margin-top:14px}#sp #spDemo{margin-bottom:0}
+#sp #spT:focus,#rv #rvT:focus{outline:0}
 
 /* REVIEWS: guest pop-up */
 .rvcard{text-align:center}.rvcard b{display:block;font-size:20px;font-weight:900}.rvcard span.rvs{display:block;margin:4px 0 10px;font-size:15px;color:var(--mute)}
