@@ -14,7 +14,7 @@
     f.appendChild(el('label',null,'Your name (optional)')).setAttribute('for','rvNm');var nm=document.createElement('input');nm.id='rvNm';nm.maxLength=40;nm.value=st.name;nm.autocomplete='given-name';nm.addEventListener('input',function(){st.name=nm.value});f.appendChild(nm);
     f.appendChild(el('label',null,'Phone or email, only if you want us to get back to you (optional)')).setAttribute('for','rvCt');var ct=document.createElement('input');ct.id='rvCt';ct.maxLength=80;ct.value=st.contact;ct.addEventListener('input',function(){st.contact=ct.value});f.appendChild(ct);
     f.appendChild(el('p','rvfine','Your review goes to the manager. If you give '+RV.publicMin+' stars, we also offer to help you share it on Google. If you give fewer, a manager reads it first and may reach out, and you can still post it on Google yourself. We never pay or reward anyone for a review. See the Privacy Policy for how we keep what you send.'));
-    B.appendChild(f);var m=el('p','rvfine','');m.id='rvMsg';m.setAttribute('role','alert');m.style.color='#8a2b2b';B.appendChild(m);
+    B.appendChild(f);var m=el('p','rvfine','');m.id='rvMsg';m.setAttribute('role','alert');m.style.color='#ffd75e';m.style.fontWeight='800';B.appendChild(m);
     var go=el('button','btn','Send my review');go.type='button';go.id='rvGo';go.addEventListener('click',submit);F.appendChild(go);return}
    var pub=step==='pub',L=LOCS[st.loc]||LOCS[0],lk=links(st.loc);B.className='body rvdone';
    if(pub){$('rvT').textContent='Thank you!';B.appendChild(el('div','big','\u2605\u2605\u2605\u2605\u2605 Thank you!'));B.appendChild(el('p',null,'We are so glad you had a great visit. Would you share it on Google too? It helps other people find us, and it only takes a minute.'));

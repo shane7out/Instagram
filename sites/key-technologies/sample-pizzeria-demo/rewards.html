@@ -140,7 +140,7 @@ body.fmopen{overflow:hidden}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 .rgrid.pop .pcard{display:flex;flex-direction:column}.pimg img{display:block;width:100%}
 .pimg{cursor:pointer;-webkit-tap-highlight-color:transparent}.pimg:active img{opacity:.85}
-.pst{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:92px;background:var(--green);border-radius:8px;color:#fff;overflow:hidden;flex:none}.pst button{width:28px;height:26px;padding:0;border:0;background:none;color:#fff;font:900 17px/1 Lato,system-ui,sans-serif;cursor:pointer}.pst button:disabled{opacity:.4;cursor:default}.pst span{flex:1;text-align:center;font:900 13px/1 Lato,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.pst{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:92px;background:var(--green);border-radius:8px;color:#fff;overflow:hidden;flex:none}.pst button{width:28px;height:26px;padding:0;border:0;background:none;color:#fff;font:900 17px/1 Lato,system-ui,sans-serif;cursor:pointer}.pst button:disabled{opacity:.4;cursor:default}.pst button{position:relative}.pst button::after{content:"";position:absolute;inset:-9px -3px}.ck a{padding:5px 2px}.pst span{flex:1;text-align:center;font:900 13px/1 Lato,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .rgrid.pop .pcard{border-radius:18px;padding:8px 8px 4px;border-width:2px}.rgrid.pop .pcard .pimg img{aspect-ratio:1/1;border-radius:14px;object-fit:cover}
 .rgrid.pop.g2 .pt small{display:none}.rgrid.pop.g2 .pt{padding:8px 4px 8px}.rgrid.pop.g2 .pt b{font-size:16px}.rgrid.pop.g2 .pp{font-size:17px}
 .rgrid.pop .pt{display:flex;flex-direction:column;flex:1}.rgrid.pop .pt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
@@ -539,7 +539,13 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 .rvst{display:flex;justify-content:center;gap:6px;margin:8px 0 14px}.rvst button{width:52px;height:52px;padding:0;border:2px solid var(--edge);border-radius:12px;background:#fbfdfb;color:#b9c9bf;font:900 30px/1 Lato,system-ui,sans-serif;cursor:pointer}.rvst button.on{color:#e0a800;background:#fff7dc;border-color:#e0a800}
 .rvf label{display:block;margin:10px 0 4px;font:900 15px Lato,system-ui,sans-serif;color:var(--deep);text-align:left}.rvf textarea,.rvf input,.rvf select{width:100%;box-sizing:border-box;padding:11px 12px;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:#1d1d1d;font:700 17px Lato,system-ui,sans-serif}.rvf textarea{min-height:104px;resize:vertical}
 .rvfine{margin:12px 2px 0;font-size:13.5px;line-height:1.4;color:var(--mute);text-align:left}
-.rvdone{text-align:center}.rvdone .big{font:900 26px/1.2 Lato,system-ui,sans-serif;color:var(--green);margin:10px 0}.rvdone p{font:700 17px/1.4 Lato,system-ui,sans-serif;margin:8px 0}.rvdone .btn{margin:8px 0}.rvdone a.small{display:inline-block;margin-top:10px;padding:10px 6px;color:var(--green);font:800 15px Lato,system-ui,sans-serif}
+.rvdone{text-align:center}.rvdone .big{font:900 26px/1.2 Lato,system-ui,sans-serif;color:var(--green);margin:10px 0}.rvdone p{font:700 17px/1.4 Lato,system-ui,sans-serif;margin:8px 0}.rvdone .btn{margin:16px 0 8px}.rvdone a.small{display:inline-block;margin-top:10px;padding:10px 6px;color:var(--green);font:800 15px Lato,system-ui,sans-serif}
+
+/* the review screen uses the same darker green as the wheel */
+#rv{background:linear-gradient(180deg,#133524 0%,#072a16 100%);color:#eaf4ee}#rv .body{color:#eaf4ee;padding-bottom:26px}
+#rv .rvf label{color:#eaf4ee}#rv .rvst button{background:rgba(255,255,255,.08);border-color:#2f7a4c;color:#5f8f73}#rv .rvst button.on{color:#ffd75e;background:rgba(255,215,94,.14);border-color:#ffd75e}
+#rv .rvfine{color:#b9d3c2}#rv .rvdone .big{color:#a2dca5}#rv .rvdone p{color:#eaf4ee;text-wrap:balance}#rv .rvdone a.small{color:#cfe3d6}
+#rv .foot2{border-top:0;background:linear-gradient(180deg,rgba(7,42,22,0) 0,#072a16 34%);padding-top:18px;margin-top:-18px;position:relative}#rv .foot2 .btn{border-color:#2f7a4c;box-shadow:none}#rv::after{background:#072a16}
 
 .cpn .cc{position:relative;margin:0 0 18px;padding:0;border:3px solid var(--green);border-radius:14px;background:#fffdf6;color:var(--ink);overflow:visible;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .cpn .cc.on{box-shadow:0 0 0 3px rgba(111,217,206,.55),0 8px 20px rgba(0,0,0,.45)}
@@ -1103,7 +1109,7 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
     f.appendChild(el('label',null,'Your name (optional)')).setAttribute('for','rvNm');var nm=document.createElement('input');nm.id='rvNm';nm.maxLength=40;nm.value=st.name;nm.autocomplete='given-name';nm.addEventListener('input',function(){st.name=nm.value});f.appendChild(nm);
     f.appendChild(el('label',null,'Phone or email, only if you want us to get back to you (optional)')).setAttribute('for','rvCt');var ct=document.createElement('input');ct.id='rvCt';ct.maxLength=80;ct.value=st.contact;ct.addEventListener('input',function(){st.contact=ct.value});f.appendChild(ct);
     f.appendChild(el('p','rvfine','Your review goes to the manager. If you give '+RV.publicMin+' stars, we also offer to help you share it on Google. If you give fewer, a manager reads it first and may reach out, and you can still post it on Google yourself. We never pay or reward anyone for a review. See the Privacy Policy for how we keep what you send.'));
-    B.appendChild(f);var m=el('p','rvfine','');m.id='rvMsg';m.setAttribute('role','alert');m.style.color='#8a2b2b';B.appendChild(m);
+    B.appendChild(f);var m=el('p','rvfine','');m.id='rvMsg';m.setAttribute('role','alert');m.style.color='#ffd75e';m.style.fontWeight='800';B.appendChild(m);
     var go=el('button','btn','Send my review');go.type='button';go.id='rvGo';go.addEventListener('click',submit);F.appendChild(go);return}
    var pub=step==='pub',L=LOCS[st.loc]||LOCS[0],lk=links(st.loc);B.className='body rvdone';
    if(pub){$('rvT').textContent='Thank you!';B.appendChild(el('div','big','\u2605\u2605\u2605\u2605\u2605 Thank you!'));B.appendChild(el('p',null,'We are so glad you had a great visit. Would you share it on Google too? It helps other people find us, and it only takes a minute.'));
