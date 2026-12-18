@@ -32,7 +32,7 @@
    return s+'<circle cx="150" cy="150" r="16" fill="#0b3d1f" stroke="#8fbfa0" stroke-width="3"/></svg>'}
   function ptr(){return '<svg class="wp" viewBox="0 0 28 34" aria-hidden="true"><path d="M14 34L2 8a14 14 0 0 1 24 0z" fill="#fbfdfb" stroke="#0b3d1f" stroke-width="3"/></svg>'}
   function open(){opener=document.activeElement;view='main';armed=null;$('sp').classList.remove('hide');document.body.style.overflow='hidden';draw();var t=$('spT');t.setAttribute('tabindex','-1');t.focus()}
-  function close(){if(phase==='stopping')return;if(phase==='free'){cancelAnimationFrame(raf);phase='idle';spinning=false}GAMESTOP();$('sp').classList.add('hide');document.body.style.overflow='';if(opener&&opener.focus){try{opener.focus()}catch(e){}}}
+  function close(){if(phase==='stopping')return;hideWin();if(phase==='free'){cancelAnimationFrame(raf);phase='idle';spinning=false}GAMESTOP();$('sp').classList.add('hide');document.body.style.overflow='';if(opener&&opener.focus){try{opener.focus()}catch(e){}}}
   function need(B,F,msg){var b=el('button','btn','Sign up or sign in to spin for real');b.type='button';b.addEventListener('click',function(){close();showJoin()});F.appendChild(b)}
   function oddsText(){var m={};WH.forEach(function(v){m[v]=(m[v]||0)+1});return Object.keys(m).map(Number).sort(function(a,b){return a-b}).map(function(v){return m[v]+' of '+WH.length+' slices pay '+v+' points (1 in '+(WH.length/m[v]).toFixed(m[v]*10%WH.length?1:0).replace(/\.0$/,'')+')'}).join('; ')}
   function draw(){var B=$('spB'),F=$('spF');B.textContent='';F.textContent='';
@@ -48,6 +48,9 @@
    B.appendChild(el('div','rib','What you can get'));perks(B);
    B.appendChild(el('div','rib','Just for fun'));var g=el('div','pk');g.appendChild(el('b',null,PL.gameTitle));g.appendChild(el('p',null,PL.gameText));var gb=el('button','btn','Play');gb.type='button';gb.id='gmGo';gb.addEventListener('click',function(){view='game';draw()});g.appendChild(gb);B.appendChild(g);
    var cl=el('button','btn','Done');cl.type='button';cl.addEventListener('click',close);F.appendChild(cl)}
+  /* the winner pop-up: shown when the wheel stops */
+  function hideWin(){var w=$('spWin');if(w&&w.parentNode)w.parentNode.removeChild(w)}
+  function showWin(won,demo){hideWin();var w=el('div','winov');w.id='spWin';w.setAttribute('role','alertdialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','spWinT');var c=el('div','wincard');if(demo)c.appendChild(el('small','wd','Demo spin'));var t=el('div','wt','WINNER!');t.id='spWinT';c.appendChild(t);c.appendChild(el('div','wn',String(won)));c.appendChild(el('div','wu','{{js:play.unit}}'));c.appendChild(el('p',null,demo?'It is only a trial, so no points were added. Sign in to spin for real.':'Added to your points. Save them up for food perks.'));var b=el('button','btn','Nice!');b.type='button';b.id='spWinOk';b.addEventListener('click',hideWin);c.appendChild(b);w.appendChild(c);$('sp').appendChild(w);try{b.focus()}catch(e){}}
   function demoBtn(){var d=el('button','btn alt',phase==='free'&&isDemo?'Stop':'Try a demo spin (just a trial)');d.type='button';d.id='spDemo';d.disabled=phase==='stopping'||(phase==='free'&&!isDemo);d.addEventListener('click',function(){spin(true)});return d}
   function wheelBox(live){var w=el('div','wh');w.innerHTML='<div class="wr" id="wr" style="transform:rotate('+rot+'deg)">'+wheelSvg()+'</div>'+ptr();return w}
   var isDemo=false,phase='idle',raf=0,speed=110,freeT=0;
@@ -62,7 +65,7 @@
   function stopIt(){if(phase==='stopping')return;cancelAnimationFrame(raf);var go=$('spGo'),gd=$('spDemo');if(go)go.disabled=true;if(gd)gd.disabled=true;phase='stopping';spinning=true;
    var i=rnd(WH.length),won=WH[i],N=WH.length,sl=360/N,jit=(rnd(61)-30)/100*sl,target=-(i+.5)*sl+jit,m=(((target-rot)%360)+360)%360,D=m<180?m+360:m,v0=reduce()?0:speed,T=v0?2*D/v0:0,cur=rot,t0=performance.now(),done=false;
    if(!isDemo){S.spin={wk:nowTz().wk,at:Date.now(),won:won,idx:i};add(won,'Wheel spin');var o=ostore();o.spins=o.spins||[];o.spins.push({name:S.name,wk:S.spin.wk,won:won,at:Date.now()});osave(o)}
-   function fin(){if(done)return;done=true;rot=cur+D;setRot();phase='idle';spinning=false;var r=$('spRes');if(r){r.textContent=isDemo?'Demo spin: that would be '+won+' {{js:play.unit}}. It is only a trial, so no points were added.':'You won '+won+' {{js:play.unit}}!'}chimeSnd();var p=$('spPts');if(p)p.lastChild.textContent=String(jp());paint();if(view==='main')draw2()}
+   function fin(){if(done)return;done=true;rot=cur+D;setRot();phase='idle';spinning=false;var r=$('spRes');if(r){r.textContent=isDemo?'Demo spin: that would be '+won+' {{js:play.unit}}. It is only a trial, so no points were added.':'You won '+won+' {{js:play.unit}}!'}chimeSnd();var p=$('spPts');if(p)p.lastChild.textContent=String(jp());paint();if(view==='main')draw2();showWin(won,isDemo)}
    if(!T){fin();return}
    function step(now){if(done)return;var t=Math.min(T,(now-t0)/1000);rot=cur+v0*t-(v0/(2*T))*t*t;setRot();if(t>=T){fin();return}requestAnimationFrame(step)}
    requestAnimationFrame(step)}
@@ -84,6 +87,6 @@
     w.forEach(function(x){x.y+=x.v*dt;x.r+=x.s*dt});w=w.filter(function(x){return x.y<430});dr(cv,w,score,Math.max(0,Math.ceil(PL.gameSeconds-el2)));
     if(el2>=PL.gameSeconds){GM=null;st.disabled=false;st.textContent='Play again';cv.onpointerdown=null;if(score>(S.gbest||0)){S.gbest=score;save()}sc.textContent='You caught '+score+'. Best: '+(S.gbest||0);return}requestAnimationFrame(tick)}
    requestAnimationFrame(tick)}
-  $('spOpen').addEventListener('click',open);$('spX').addEventListener('click',close);if($('spOpen2'))$('spOpen2').addEventListener('click',open);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sp').classList.contains('hide'))close()});SPOPEN=open;
+  $('spOpen').addEventListener('click',open);$('spX').addEventListener('click',close);if($('spOpen2'))$('spOpen2').addEventListener('click',open);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sp').classList.contains('hide')){if($('spWin'))hideWin();else close()}});SPOPEN=open;
   SPBOT=function(has){if(!has('spin','wheel','game','play','points','meet','johnny mac meet','autograph'))return null;return{t:'Members get one free spin of the wheel {{js:play.every}}, and you can cash points in for perks, including a meet and greet with Johnny. Open Play and win from the menu.',go:'play',btn:'Play and win'}};
  })();

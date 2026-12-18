@@ -18,3 +18,14 @@
 #sp .foot2{background:#06210f}
 /* nothing light shows under the phone's bottom bar: the dark footer colour continues below the screen */
 .os::after{content:"";position:absolute;left:0;right:0;top:100%;height:160px;background:#06240f;pointer-events:none}#sp::after{background:#06210f}
+
+/* clean bottom: the footer melts into the screen, no hard light line */
+#sp .foot2{border-top:0;background:linear-gradient(180deg,rgba(7,42,22,0) 0,#072a16 34%);padding-top:18px;margin-top:-18px;position:relative}#sp .foot2 .btn{border-color:#2f7a4c;box-shadow:none}
+#sp .body{padding-bottom:26px}
+/* winner pop-up */
+.winov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(3,18,9,.72)}
+.wincard{width:min(320px,100%);padding:22px 18px 18px;border:3px solid #6fd9ce;border-radius:20px;background:linear-gradient(180deg,#0f5d34,#0b3d1f);text-align:center;color:#f1f7f3;box-shadow:0 14px 40px rgba(0,0,0,.55);animation:winpop .38s cubic-bezier(.2,1.4,.4,1) both}
+.wincard .wd{display:inline-block;margin:0 0 6px;padding:4px 12px;border:2px solid #6fd9ce;border-radius:8px;font:900 13px Lato,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9be3da}
+.wincard .wt{font:900 30px/1.1 Lato,system-ui,sans-serif;letter-spacing:.04em;color:#ffd75e}.wincard .wn{font:900 88px/1 Lato,system-ui,sans-serif;margin:6px 0 0;color:#fff}.wincard .wu{font:800 20px Lato,system-ui,sans-serif;color:#9be3da;margin:0 0 8px}.wincard p{margin:6px 0 12px;font:700 16px/1.35 Lato,system-ui,sans-serif;color:#dcebe1}
+@keyframes winpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.wincard{animation:none}}
