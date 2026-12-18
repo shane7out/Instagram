@@ -29,3 +29,6 @@
 .wincard .wt{font:900 30px/1.1 Lato,system-ui,sans-serif;letter-spacing:.04em;color:#ffd75e}.wincard .wn{font:900 88px/1 Lato,system-ui,sans-serif;margin:6px 0 0;color:#fff}.wincard .wu{font:800 20px Lato,system-ui,sans-serif;color:#9be3da;margin:0 0 8px}.wincard p{margin:6px 0 12px;font:700 16px/1.35 Lato,system-ui,sans-serif;color:#dcebe1}
 @keyframes winpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.wincard{animation:none}}
+
+/* while the wheel slows down the button stays readable (it was a dim, dead-looking Stop) and the line under it has room */
+#sp .btn[disabled]{opacity:.82}#sp .btn.alt[disabled]{opacity:.7}#sp #spDemo{margin-bottom:10px}#sp .pnote{margin:14px 2px 14px}

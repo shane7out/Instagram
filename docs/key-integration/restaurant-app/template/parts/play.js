@@ -62,7 +62,7 @@
    lastK=sliceK();phase='free';spinning=true;var go=$(d?'spDemo':'spGo'),o0=$(d?'spGo':'spDemo');if(o0)o0.disabled=true;go.textContent='Stop';var res=$('spRes');if(res)res.textContent='';var last=performance.now();freeT=last;
    function tick(now){if(phase!=='free')return;var dt=Math.min(60,now-last)/1000;last=now;rot+=speed*dt;setRot();if(now-freeT>20000){stopIt();return}raf=requestAnimationFrame(tick)}
    raf=requestAnimationFrame(tick)}
-  function stopIt(){if(phase==='stopping')return;cancelAnimationFrame(raf);var go=$('spGo'),gd=$('spDemo');if(go)go.disabled=true;if(gd)gd.disabled=true;phase='stopping';spinning=true;
+  function stopIt(){if(phase==='stopping')return;cancelAnimationFrame(raf);var go=$('spGo'),gd=$('spDemo');if(go)go.disabled=true;if(gd)gd.disabled=true;var ab=isDemo?gd:go;if(ab)ab.textContent='Slowing down\u2026';phase='stopping';spinning=true;
    var i=rnd(WH.length),won=WH[i],N=WH.length,sl=360/N,jit=(rnd(61)-30)/100*sl,target=-(i+.5)*sl+jit,m=(((target-rot)%360)+360)%360,D=m<180?m+360:m,v0=reduce()?0:speed,T=v0?2*D/v0:0,cur=rot,t0=performance.now(),done=false;
    if(!isDemo){S.spin={wk:nowTz().wk,at:Date.now(),won:won,idx:i};add(won,'Wheel spin');var o=ostore();o.spins=o.spins||[];o.spins.push({name:S.name,wk:S.spin.wk,won:won,at:Date.now()});osave(o)}
    function fin(){if(done)return;done=true;rot=cur+D;setRot();phase='idle';spinning=false;var r=$('spRes');if(r){r.textContent=isDemo?'Demo spin: that would be '+won+' {{js:play.unit}}. It is only a trial, so no points were added.':'You won '+won+' {{js:play.unit}}!'}chimeSnd();var p=$('spPts');if(p)p.lastChild.textContent=String(jp());paint();if(view==='main')draw2();showWin(won,isDemo)}
