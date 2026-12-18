@@ -215,6 +215,28 @@ TEXTING_DEFAULTS = {'windows': [{'days': [1, 2, 3, 4, 5], 'from': 12, 'to': 17},
 TZ_NAMES = {'America/Los_Angeles': 'Pacific time', 'America/Denver': 'Mountain time', 'America/Chicago': 'Central time', 'America/New_York': 'Eastern time'}
 
 
+def harden_csp(html):
+    """Security (2026-12-18): no 'unsafe-inline' for scripts. Every inline <script> is allowed by its own SHA-256 hash, so a script an attacker
+    injects into the page cannot run. Unused outside hosts (analytics, tag manager, form handlers, PageSpeed) are taken out of the policy."""
+    import hashlib, base64
+    m = re.search(r'(<meta http-equiv="Content-Security-Policy" content=")([^"]*)(")', html)
+    if not m:
+        return html
+    hashes = []
+    for sm in re.finditer(r'<script(?![^>]*\ssrc=)([^>]*)>(.*?)</script>', html, re.S):
+        if re.search(r'type="(application/ld\+json|application/json)"', sm.group(1)):
+            continue
+        h = "'sha256-" + base64.b64encode(hashlib.sha256(sm.group(2).encode('utf-8')).digest()).decode() + "'"
+        if h not in hashes:
+            hashes.append(h)
+    pol = m.group(2)
+    pol = re.sub(r"script-src [^;]*", "script-src 'self' " + ' '.join(hashes), pol)
+    for host in ('https://www.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com',
+                 'https://formspree.io', 'https://formsubmit.co', 'https://www.googleapis.com'):
+        pol = pol.replace(' ' + host, '')
+    return html[:m.start(2)] + pol + html[m.end(2):]
+
+
 def derive(b):
     """All the small variants of the brand name, phone, etc. the templates ask for."""
     c = copy.deepcopy({k: v for k, v in b.items() if not k.startswith('_')})
@@ -390,6 +412,7 @@ def build(slug):
         text = apply_theme(text, b['theme'])
         if tf.endswith('.html'):
             check_words(slug + '/' + tf, text)
+            text = harden_csp(text)
         open(os.path.join(out, tf), 'w', encoding='utf-8').write(text)
         made.append(tf)
     # web-app manifest ("Add to Home Screen")

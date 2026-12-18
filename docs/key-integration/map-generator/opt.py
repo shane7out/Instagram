@@ -1,7 +1,7 @@
 import base64,re
 exec(open('map.py').read().split("W,H=1080,1000")[0])   # reuse data + b64 helpers (OUT, LAKE, RIV, b64)
 W,H=1080,1000
-S=20.4; K=0.79; OX,OY=60,330
+S=20.4; K=0.79; OX,OY=70,330
 def P(lon,lat): return (OX+(lon+125)*K*S, OY+(50-lat)*S)
 def path(pts,close=True):
     d='M'+' L'.join('%.1f,%.1f'%P(a,b) for a,b in pts); return d+(' Z' if close else '')

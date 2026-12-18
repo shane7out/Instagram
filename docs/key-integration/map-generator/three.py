@@ -5,7 +5,7 @@ import base64
 IMG='/home/user/Instagram/sites/key-technologies/johnny-macs-demo/img/'
 b64=lambda f:'data:image/jpeg;base64,'+base64.b64encode(open(IMG+f,'rb').read()).decode()
 wings=''
-OX,OY,K,S=60,330,.79,20.4
+OX,OY,K,S=70,330,.79,20.4
 P=lambda lo,la:(OX+(lo+125)*K*S,OY+(50-la)*S)
 F='font-family="Lato,system-ui,sans-serif" font-weight="900"'
 def pin(label,x,y,r,fs):
