@@ -546,6 +546,9 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 #rv .rvf label{color:#eaf4ee}#rv .rvst button{background:rgba(255,255,255,.08);border-color:#2f7a4c;color:#5f8f73}#rv .rvst button.on{color:#ffd75e;background:rgba(255,215,94,.14);border-color:#ffd75e}
 #rv .rvfine{color:#b9d3c2}#rv .rvdone .big{color:#a2dca5}#rv .rvdone p{color:#eaf4ee;text-wrap:balance}#rv .rvdone a.small{color:#cfe3d6}
 #rv .foot2{border-top:0;background:linear-gradient(180deg,rgba(7,42,22,0) 0,#072a16 34%);padding-top:18px;margin-top:-18px;position:relative}#rv .foot2 .btn{border-color:#2f7a4c;box-shadow:none}#rv::after{background:#072a16}
+/* breathing room: text, button and link never touch */
+#rv .rvdone p{margin:10px 0 22px!important}#rv .rvdone .btn{margin:0 auto 18px!important}#rv .rvdone a.small{margin-top:6px}#rv .rvdone .big+p{margin-top:12px!important}
+.rvdone .rvfine{text-align:center!important;margin:14px 10px 0}
 
 .cpn .cc{position:relative;margin:0 0 18px;padding:0;border:3px solid var(--green);border-radius:14px;background:#fffdf6;color:var(--ink);overflow:visible;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .cpn .cc.on{box-shadow:0 0 0 3px rgba(111,217,206,.55),0 8px 20px rgba(0,0,0,.45)}
