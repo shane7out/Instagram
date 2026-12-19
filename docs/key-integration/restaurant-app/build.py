@@ -444,7 +444,7 @@ def report(slug, b, ctx, out):
     blob = json.dumps({k: v for k, v in ctx.items() if not k.startswith('_')}, ensure_ascii=False)
     for m in re.finditer(r'img/[A-Za-z0-9_./-]+\.(?:jpg|jpeg|png|webp|svg)', blob):
         paths.add(m.group(0))
-    for p in ['img/logo.png', 'img/apple-touch-icon.png', 'img/app-icon-192.png', 'img/app-icon-512.png']:
+    for p in ['img/logo.png', 'img/logo-round.png', 'img/apple-touch-icon.png', 'img/app-icon-192.png', 'img/app-icon-512.png']:
         paths.add(p)
     gal = ctx.get('d_gallery') or []
     for g in gal:

@@ -17,6 +17,7 @@ How it works: say "add to my list: ..." in chat and it goes here. Tick things of
 - [ ] Johnny Mac confirms, in writing: opened in 1983 or 1963; every location really is non-smoking; the "more wings than anyone west of the Mississippi" claim (we need proof such as supplier records, or we soften the line); the coupon rules ($7 off, free cheesecake, free appetizer); the staff gift-card bonus; the points rule (1 point per dollar).
 - [ ] Google review link for each location (one link is in for all three, and a Yelp link). Decide whether to keep the Yelp button (Yelp asks businesses not to ask for reviews).
 - [ ] Johnny Mac videos for the Johnny Mac Show (please send them in chat).
+- [ ] A high-resolution or vector copy of the Johnny Mac's logo (the one we have is only 360 pixels wide, so it cannot look as sharp as it should on the biggest screens).
 - [ ] A short written agreement with Johnny Mac's: who owns the member list (you said only Key Technologies and Johnny Mac's hold it), what happens if either side stops, who pays for texts and email, who answers guests' privacy requests.
 - [ ] Test the app with a real screen reader on a real phone (VoiceOver on iPhone, TalkBack on Android), plus text at the largest size.
 - [ ] Test on real phones: old iPhone, a small Android, Instagram's own browser, Safari, Chrome.

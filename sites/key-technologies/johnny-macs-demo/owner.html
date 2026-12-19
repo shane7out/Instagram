@@ -12,7 +12,7 @@
 <style>
 :root{--deep:#0b3d1f;--green:#0f5d34;--cream:#e2f0e6;--edge:#8fbfa0;--ink:#1d1a12;--mute:#4f6a5a;--teal:#1fb5a6}
 *{box-sizing:border-box}body{margin:0;background:#0c3a20 linear-gradient(180deg,#0e4426,#082d17);color:var(--cream);font:400 17px/1.4 Lato,system-ui,-apple-system,sans-serif;min-height:100vh}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#06240f;border-bottom:3px solid var(--edge)}.top img{width:38px;height:36px;object-fit:contain}.top b{flex:1;font:900 19px/1.1 Lato,system-ui,sans-serif;letter-spacing:.02em}.top small{display:block;font:700 12px Lato,sans-serif;letter-spacing:normal;text-transform:none;color:#9be3da;margin-top:2px}.top a{color:var(--cream);font-weight:800;text-decoration:none;border:2px solid var(--edge);border-radius:10px;padding:7px 12px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#06240f;border-bottom:3px solid var(--edge)}.top img{width:38px;height:38px;object-fit:contain}.top b{flex:1;font:900 19px/1.1 Lato,system-ui,sans-serif;letter-spacing:.02em}.top small{display:block;font:700 12px Lato,sans-serif;letter-spacing:normal;text-transform:none;color:#9be3da;margin-top:2px}.top a{color:var(--cream);font-weight:800;text-decoration:none;border:2px solid var(--edge);border-radius:10px;padding:7px 12px}
 main{max-width:640px;margin:0 auto;padding:14px 14px 40px;display:flex;flex-direction:column;gap:14px}
 .note{padding:10px 12px;border:2px dashed #6fd9ce;border-radius:10px;font-weight:700;font-size:15px;color:#cfe3d3;text-align:center}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tabs button{padding:11px 4px;border:2px solid var(--edge);border-radius:10px;background:var(--cream);color:var(--green);font:900 14.5px Lato,sans-serif;cursor:pointer}.tabs button[aria-selected=true]{background:#06722f;color:#fff}.tabs i{font-style:normal;margin-left:4px;background:var(--teal);color:#06201c;border-radius:50%;padding:0 6px}
@@ -27,7 +27,7 @@ input[type=number],select{font:800 18px Lato,sans-serif;padding:8px 10px;border:
 </style>
 <style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#0c3a20}</style><meta name="theme-color" content="#0c3a20"></head>
 <body>
-<div class="top"><img src="img/logo.png" alt="" width="38" height="36"><b>Johnny Mac's<small>Owner screen</small></b><a href="rewards.html">Open the app</a></div>
+<div class="top"><img src="img/logo-round.png" alt="" width="38" height="38"><b>Johnny Mac's<small>Owner screen</small></b><a href="rewards.html">Open the app</a></div>
 <main>
 <div class="note" id="demoNote">Demo: this screen reads what is saved on this device. Send a receipt in the app (same browser) and it shows here. Receipts are approved automatically when the checks pass; you can take one back if something looks wrong.</div>
 <div class="tabs" role="tablist"><button id="t5" role="tab" aria-selected="true">Tables<i id="n5" class="hide">0</i></button><button id="t1" role="tab" aria-selected="false">Receipts<i id="n1" class="hide">0</i></button><button id="t2" role="tab" aria-selected="false">Guests</button><button id="t3" role="tab" aria-selected="false">Today</button><button id="t4" role="tab" aria-selected="false">Settings</button><button id="t6" role="tab" aria-selected="false">Team<i id="n6" class="hide">0</i></button></div>

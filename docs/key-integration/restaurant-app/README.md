@@ -20,7 +20,7 @@ One engine, one folder per restaurant. Johnny Mac's was the first. The hard part
    (makes `brands/marios-pizza/`, draws placeholder pictures, builds `sites/key-technologies/marios-pizza-demo/rewards.html`).
 2. Open `brands/marios-pizza/brand.json` and fill it in: name, city, phone, locations summary, percentages, legal block.
 3. Fill `brands/marios-pizza/data/`: `menu.json` (categories and items, prices in cents), `locations.json` (addresses, hours), `rewards.json`, `popular.json`, `days.json` (specials by day).
-4. Drop the real logo and photos into `brands/marios-pizza/img/` using the same file names as the placeholders (`logo.png`, `hero.jpg`, `app-icon-192.png`, ...), then `python3 docs/key-integration/restaurant-app/build.py marios-pizza`.
+4. Drop the real logo and photos into `brands/marios-pizza/img/` using the same file names as the placeholders (`logo.png`, and `logo-round.png`: the logo as a SQUARE picture, cut to a clean circle if it is round, so it is never squeezed in the top bar; `hero.jpg`, `app-icon-192.png`, ...), then `python3 docs/key-integration/restaurant-app/build.py marios-pizza`.
 5. Read the warnings the build prints. Zero warnings means no picture is missing and no starter text is left.
 
 Change the engine (a fix, a new feature): edit `template/*.html`, then `python3 docs/key-integration/restaurant-app/build.py --all`. Every restaurant is rebuilt.
