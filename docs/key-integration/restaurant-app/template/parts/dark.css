@@ -22,3 +22,8 @@ html{--igtop:env(safe-area-inset-top,0px)}html.igweb{--igtop:calc(env(safe-area-
 .legal{box-shadow:inset 0 1px 0 rgba(143,191,160,.25);padding:22px 16px 6px!important}
 .ktcredit{padding:6px 16px 96px!important}
 body{padding-bottom:0!important}body.hascart{padding-bottom:76px!important}   /* no lighter green strip under the footer; room for the order bar only when it shows */
+/* sign-up pop-up header: never clipped (it used a height that shrank on short screens, such as Instagram's browser, and cut off the first and last lines) */
+.md .ban{height:auto!important;min-height:0!important;overflow:visible}
+@media (max-height:780px){.md .ban .bn3{display:none}.md .ban{padding-top:16px!important;padding-bottom:14px!important}}
+@media (max-height:760px){#ovh{padding:0 54px;box-sizing:border-box;font-size:17.5px;white-space:nowrap}}   /* on short screens the title sits in the corner next to the X: keep it clear of the X */
+@media (max-height:760px){.md .ovx{width:36px!important;height:36px!important;top:8px!important;right:8px!important}}
