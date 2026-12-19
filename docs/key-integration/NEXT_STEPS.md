@@ -1787,3 +1787,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 1122. FOOTER BALANCED (Shane 2026-12-19, screenshot of the phone and text boxes at the bottom). The call box and the Or text us box are now the same width and the same dark-green family (the text button was bright aqua); the places line is three short centred lines (Three locations / Two in Henderson, Nevada / One in Cedar City, Utah) so nothing is left alone at the end of a line.
 
 1123. FOOTER LOGO BIGGER AND BOXES LINED UP (Shane 2026-12-19). The round logo at the bottom is 120 px (was 76); the call box and the Or text us box are the same width (up to 320 px), centred on one line with even gaps.
+
+1124. FOOTER POLISH (Shane 2026-12-19): more space under the logo (28 px), the call and text boxes are a little smaller (290 px wide) with a soft shadow so they float, 18 px between them, a bit more room before the places lines.
