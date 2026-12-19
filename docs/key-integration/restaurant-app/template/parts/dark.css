@@ -16,3 +16,9 @@ html{--igtop:env(safe-area-inset-top,0px)}html.igweb{--igtop:calc(env(safe-area-
 .os .bar2,.mv .bar2{padding-top:calc(10px + var(--igtop))}.fm{top:calc(14px + var(--igtop))}
 /* "Welcome back": same clean Lato as the other ribbons, full width, not a script font in a small box */
 .hello span.script{display:block;width:100%;box-sizing:border-box;font-family:Lato,system-ui,sans-serif;font-weight:900;font-style:normal;font-size:20px}
+/* footer: one calm dark green from the logo to the last line (it was three bands of slightly different greens), a bigger logo, even spacing */
+.foot{background:#06240f}.legal,.ktcredit{background:#06240f!important}
+.foot img{width:76px!important;height:76px!important}
+.legal{box-shadow:inset 0 1px 0 rgba(143,191,160,.25);padding:22px 16px 6px!important}
+.ktcredit{padding:6px 16px 96px!important}
+body{padding-bottom:0!important}body.hascart{padding-bottom:76px!important}   /* no lighter green strip under the footer; room for the order bar only when it shows */
