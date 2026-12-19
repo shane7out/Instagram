@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Soup Dumpling Las Vegas / @soupdumplinglv (Instagram screenshot from Shane, 2026-12-18; standing rule 10a). Dedup first, num claimed atomically, status pending, attempts. ADD ONLY.
+# One-shot: add Snack N Screen / @snacknscreens (Instagram screenshot from Shane, 2026-12-19; standing rule 10a). Dedup first, num claimed atomically, status pending, attempts. ADD ONLY.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,15 +17,14 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'soupdumpling', match: n => /soup\s*dumpling\s*(las\s*vegas|lv)?/i.test(String(n).trim()), handle: 'soupdumplinglv',
+    key: 'snacknscreen', match: n => /snack\s*n\s*screen/i.test(String(n).trim()), handle: 'snacknscreens',
     record: {
-      name: 'Soup Dumpling Las Vegas', instagram: '@soupdumplinglv', cuisine: 'Northern Style Chinese (soup dumplings)',
-      address: '5300 Spring Mountain Rd, Las Vegas, NV', phone: '', email: '', owner: '', website: '',
-      notes: 'Added from Shane\'s Instagram screenshot 2026-12-18 (standing rule 10a). Profile name "Soup Dumpling Las Vegas". 49 posts / 686 followers / 9 following as of add date. Bio: $4.99 soup dumplings, Northern Style Chinese food; Mon-Thurs 11AM-8PM, Fri-Sun 9AM-9PM; address starts "5300 Spring Mountain Rd..." (the rest was cut off in the screenshot, so no suite or zip). Posts show a menu, soup dumplings, handcrafted bao buns, a winter noodle/slurp season post and a "We are hiring" post (kitchen staff, cook). Facebook page "Soup Dumplings" linked. No phone, email or owner on the profile (the hiring post lists a contact for job applicants only; not copied here).'
+      name: 'Snack N Screen', instagram: '@snacknscreens', cuisine: 'Immersive dining experience (Taste the Scene)',
+      address: 'Las Vegas, NV', phone: '', email: '', owner: '', website: 'www.snacknscreen.com',
+      notes: 'Added from Shane\'s Instagram screenshot 2026-12-19 (standing rule 10a; Shane confirmed he wants this handle). Verified account. 51 posts / 1,851 followers / 808 following as of add date. Bio: Immersive dining experience, Taste The scene, #LasVegas, collab link in bio; bio links www.snacknscreen.com and one more. Posts show themed dinner events with reservations (a reservation partner is tagged in the bio). No street address, phone or email in the screenshot.'
     }
   }
 ];
-
 (async () => {
   let crec, custom, stg, deleted;
   try {
