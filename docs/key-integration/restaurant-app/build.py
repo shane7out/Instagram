@@ -187,7 +187,7 @@ TEAM_DEFAULTS = {
 }
 
 
-GIFT_DEFAULTS = {'amounts': [25, 50, 100], 'min': 10, 'max': 250, 'staffBonusPct': 0,
+GIFT_DEFAULTS = {'amounts': [25, 50], 'min': 10, 'max': 500, 'staffBonusPct': 0,
                  'expiryLine': 'This card does not expire.',
                  'noteLine': 'A gift card is credit toward a bill here. It has no cash value, cannot be replaced if lost, and is used for food and drinks. Questions? Please phone us.'}
 SHOW_DEFAULTS = {'maxSeconds': 90, 'maxMB': 80,
