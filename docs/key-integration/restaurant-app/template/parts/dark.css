@@ -51,3 +51,6 @@ body{padding-bottom:0!important}body.hascart{padding-bottom:76px!important}   /*
 .pq{display:inline-block;min-width:70px;text-align:center;padding:6px 8px;border-radius:8px;background:var(--green);color:#fff;font:800 13px/1.2 Lato,system-ui,sans-serif;flex:none}.pq.none{background:none;color:var(--green);border:2px solid var(--edge);padding:4px 6px}
 .rgrid.pop .pt b{font-size:14px;line-height:1.18;-webkit-line-clamp:3;min-height:2.36em}
 .rgrid.pop .pt b{margin-bottom:4px}
+.foot .callnum,.foot .textbtn{width:100%;max-width:300px;box-sizing:border-box}
+.foot .textbtn{background:#06722f;color:#f1faf4;font:800 19px Lato,system-ui,sans-serif;border-color:#8fbfa0}.foot .textbtn small{color:#cfe3d6;font-weight:600;letter-spacing:normal}
+.foot .locs{text-wrap:balance;font-size:15px;line-height:1.45;max-width:300px}
