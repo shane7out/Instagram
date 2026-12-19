@@ -14,3 +14,5 @@
 /* inside Instagram's (and Facebook's) built-in browser the top buttons float over the page and fixed full-screen pop-ups start under them: push every pop-up's title bar down so it is never hidden (Shane 2026-12-18, screenshot) */
 html{--igtop:env(safe-area-inset-top,0px)}html.igweb{--igtop:calc(env(safe-area-inset-top,0px) + 44px)}
 .os .bar2,.mv .bar2{padding-top:calc(10px + var(--igtop))}.fm{top:calc(14px + var(--igtop))}
+/* "Welcome back": same clean Lato as the other ribbons, full width, not a script font in a small box */
+.hello span.script{display:block;width:100%;box-sizing:border-box;font-family:Lato,system-ui,sans-serif;font-weight:900;font-style:normal;font-size:20px}
