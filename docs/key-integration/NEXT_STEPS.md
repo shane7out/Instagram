@@ -1779,3 +1779,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 1118. NEVER YELL IN THE SIGN-UP FORM (Shane 2026-12-19, screenshot: the State box showed STATE and the Zip box ZIP in capitals). The State field forced capitals even for its hint. Now the hint reads "State" in normal case; what a guest types (for example nv) still shows as the two state letters NV, which is an abbreviation. ZIP stays as the usual acronym.
 
 1119. The Zip hint in the sign-up form now reads "Zip" in normal case too (Shane 2026-12-19, never yell).
+
+1120. SIGN-UP FORM LIGHTER (Shane 2026-12-19: "all the wording just a little bit smaller and a little bit lighter, so it's not so invasive"). In the sign-up pop-up the typed text is 16 px (was 18 to 22) and lighter, the hints 15 px and lighter, the labels 13 px, the Month and Day boxes 15 px, and the consent lines 13.5 px, all in a softer weight. Zip and State now look alike (Zip, State).
