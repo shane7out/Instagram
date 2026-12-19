@@ -1789,3 +1789,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 1123. FOOTER LOGO BIGGER AND BOXES LINED UP (Shane 2026-12-19). The round logo at the bottom is 120 px (was 76); the call box and the Or text us box are the same width (up to 320 px), centred on one line with even gaps.
 
 1124. FOOTER POLISH (Shane 2026-12-19): more space under the logo (28 px), the call and text boxes are a little smaller (290 px wide) with a soft shadow so they float, 18 px between them, a bit more room before the places lines.
+
+1125. PHONE CARD IN MY REWARDS (Shane 2026-12-19, screenshot of the Prefer to talk to a person card, bright aqua and left-heavy). Now the same deep green and soft edge as the other buttons, icon and number centred as a group, a little space above and below, number stays large and easy to read for older guests.

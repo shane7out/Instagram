@@ -58,3 +58,4 @@ body{padding-bottom:0!important}body.hascart{padding-bottom:76px!important}   /*
 .foot{gap:18px}.foot img{margin:6px auto 22px!important}
 .foot .callnum,.foot .textbtn{width:min(100%,290px);max-width:290px;box-shadow:0 8px 20px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.08) inset;padding:12px 18px}
 .foot .callnum b{font-size:30px}.foot .textbtn{font-size:18px}.foot .locs{margin-top:12px!important}
+.callrow{justify-content:center;gap:16px;margin:6px 0 22px;padding:14px 18px;background:#06722f;color:#f1faf4;border-color:#8fbfa0;box-shadow:0 8px 20px rgba(0,0,0,.35)}.callrow svg{stroke:#f1faf4}.callrow>span{text-align:left}.callrow b{font-size:17px;font-weight:800}.callrow small{font-size:26px;font-weight:800;color:#f1faf4}
