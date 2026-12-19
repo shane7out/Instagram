@@ -64,3 +64,4 @@ How it works: say "add to my list: ..." in chat and it goes here. Tick things of
 - [ ] Johnny Mac Show rules: who may appear in videos, written okay from everyone shown, no music we do not own.
 - [ ] A status page or a simple way to tell guests when something is down.
 - [ ] Decide what "done" means for version 1, and what waits for version 2.
+- [ ] AFTER MONDAY (credits reset; Shane plans to add $20 of credits now): make Johnny Mac's real. Run the one-time Mac command for the live database, then pick an email service so sign-ups, orders, reviews and reservations reach his email and his owner screen. A new email service is a new outside host: his OK first. Until then it is a demo and nothing is sent.
