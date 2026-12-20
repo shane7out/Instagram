@@ -922,8 +922,8 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
    function pop(){if(done||shown>=5||document.hidden||box.classList.contains('hide')||box.classList.contains('opened'))return;if(document.querySelector('.os:not(.hide),.ov:not(.hide),.mv:not(.hide)'))return;shown++;hi.classList.add('show');clearTimeout(t);t=setTimeout(bye,5000)}
    function openChat(e){if(e)e.stopPropagation();done=true;bye();botOpen(true)}
    hi.addEventListener('click',openChat);$('botHx').addEventListener('click',openChat);
-   setTimeout(pop,1800);var sc=false;window.addEventListener('scroll',function(){if(!sc){sc=true;setTimeout(pop,400)}},{passive:true});
-   setInterval(pop,60000)})();
+   setTimeout(pop,1800);
+   setInterval(function(){if(window.scrollY<500)pop()},90000)})();
  function setTopH(){var t=document.querySelector('.top');if(t)document.documentElement.style.setProperty('--topH',t.offsetHeight+'px')}setTopH();window.addEventListener('resize',setTopH);
  handleReturn();
  fixAll();
