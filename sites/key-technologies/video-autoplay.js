@@ -1,4 +1,5 @@
-// Starts a video by itself, WITH SOUND where the browser allows it (Shane, 2026-12-02: "I want the sound to be automatically playing").
+// 2026-12-20 (Shane: "the only way a page should talk to me is if I click a video and start watching it"): a video may start by itself but is always SILENT; sound (and any spoken narration) begins only after a tap on the video. This replaces the older text below that says sound starts by itself.
+// (older) Starts a video by itself, WITH SOUND where the browser allows it (Shane, 2026-12-02: "I want the sound to be automatically playing").
 // Browsers decide this, not the site: Safari on iPhone and most browsers refuse to start sound until the visitor has touched the page. So:
 //   1. when the video is well on screen (40% or more), it tries to start with sound;
 //   2. if the browser says no (iPhone Safari always does), it plays anyway, muted (every phone allows that; the picture and the on-screen words tell the story) (no on-screen "Tap for sound" button; the speaker icon in the bar is enough),
@@ -185,13 +186,14 @@
         // some phones count the end of a swipe as the touch they need; where a phone does not, the play is refused and the big button simply stays. Never after the person has paused it.
         if (needTap && inView && !userPaused && (v.currentTime || 0) < 0.3 && !v.ended) {
           var r = v.getBoundingClientRect(), vis = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-          if (vis >= 0.5 * r.height) { v.muted = false; v.volume = 1; started = true; var sp = v.play(); if (sp && sp.catch) sp.catch(function () {}); }
+          // (no sound on a swipe any more: a page never starts talking by itself)
         }
         return;
       }
       if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;     // Tab or arrow keys are not a tap
-      if (needTap && inView) playWithSound();
-      if (autoMuted && v.muted) unmute(!!(e.target && e.target.closest && e.target.closest('[data-vbar]')));   // a tap on the bar's own buttons turns the sound on but does what the button says (no restart)
+      var onVid = !!(e.target && ((e.target.closest && e.target.closest('[data-vbar]')) || (w.contains && w.contains(e.target))));   // only a tap ON the video (or its bar) turns the sound on, never a tap elsewhere on the page
+      if (needTap && inView && onVid) playWithSound();
+      if (autoMuted && v.muted && onVid) unmute(!!(e.target && e.target.closest && e.target.closest('[data-vbar]')));   // a tap on the bar's own buttons turns the sound on but does what the button says (no restart)
       if (!autoMuted && !needTap && started) ['touchend', 'click', 'keydown'].forEach(function (n) { document.removeEventListener(n, gesture, true); });   // only once the sound is really on
     }
     ['touchend', 'click', 'keydown'].forEach(function (n) { document.addEventListener(n, gesture, true); });
@@ -225,15 +227,11 @@
       try { w.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {}
     });
     function start() {
-      v.muted = false; v.volume = 1;
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {
-        if (v.hasAttribute('data-wait-tap')) { showOv(true); return; }   // opt-in: wait on the picture with one big button, sound from the start
-        // default (Shane, 2026-12-02: "play automatically on all phones"): the picture plays by itself, muted, because every phone allows that;
-        // the first tap anywhere (or the Tap for sound button) turns the sound on and starts it over from the beginning
-        v.muted = true; autoMuted = true;
-        var q2 = v.play(); if (q2 && q2.catch) q2.catch(function () { started = false; showOv(true); });
-      });
+      // Shane, 2026-12-20: "the only way a page should talk to me is if I click a video and start watching it". A video may start by itself, but ALWAYS silent;
+      // sound begins only when the person taps the video (or its bar).
+      if (v.hasAttribute('data-wait-tap')) { showOv(true); return; }
+      v.muted = true; autoMuted = true;
+      var q2 = v.play(); if (q2 && q2.catch) q2.catch(function () { started = false; showOv(true); });
     }
     var started = false, pausedByScroll = false;
     // ---- Narration (Shane, 2026-12-02: "a narrator, a lady's voice"): the phone's OWN built-in voice reads the walkthrough script in step with the picture.
@@ -262,16 +260,17 @@
       var words = txt.split(/\s+/).length, rate = Math.min(1.25, Math.max(0.95, words / (avail * 2.3)));
       // iPhone Safari silently drops speech that starts right after cancel(): wait a moment, then speak (and skip it if the viewer paused or jumped meanwhile)
       setTimeout(function () {
-        if (g !== gen || v.paused) return;
+        if (g !== gen || v.paused || v.muted) return;
         var vo = pickVoice(); try { SS.resume(); } catch (e) {}
         (txt.match(/[^.!?]+[.!?]*/g) || [txt]).forEach(function (sent) { sent = sent.trim(); if (!sent) return; var u = new SpeechSynthesisUtterance(sent); u.lang = 'en-US'; if (vo) u.voice = vo; u.rate = rate; u.pitch = 1.04; SS.speak(u); });
       }, 140); }
-    function narSync() { if (!narOn || v.paused) return; var i = lineAt(v.currentTime); if (i < 0 || i === narIdx) return; narIdx = i; say(i); }
+    function narSync() { if (!narOn || v.paused || v.muted) return; var i = lineAt(v.currentTime); if (i < 0 || i === narIdx) return; narIdx = i; say(i); }
     if (narOn) {
       try { SS.getVoices(); if (SS.addEventListener) SS.addEventListener('voiceschanged', function () { voice = null; }); } catch (e) {}
       ['pointerdown', 'touchend', 'click'].forEach(function (n) { w.addEventListener(n, unlock, true); });
       v.addEventListener('play', function () { narIdx = -2; narSync(); });
       v.addEventListener('timeupdate', narSync);
+      v.addEventListener('volumechange', function () { if (v.muted) { stopTalking(); narIdx = -2; } else { narIdx = -2; narSync(); } });
       v.addEventListener('pause', function () { stopTalking(); narIdx = -2; });
       v.addEventListener('seeking', function () { stopTalking(); narIdx = -2; });
       v.addEventListener('seeked', function () { narIdx = -2; narSync(); });
