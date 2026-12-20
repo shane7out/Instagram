@@ -717,7 +717,9 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  var DESC={};MENU.forEach(function(g){g.i.forEach(function(x){DESC[x[0]]=x[2]})});
  function renderPop(){var B=$('popBox');if(!B)return;B.textContent='';
   POP.forEach(function(p){var id=p[0],q=S.cart[id]||0,c=el('div','panel pcard'),w=el('div','pimg');var im=el('img');im.src=p[1];im.alt=p[2];im.width=300;im.height=225;im.loading='lazy';w.appendChild(im);
-   var ctl=el('span',q?'pq':'pq none',q?'In order: '+q:'Choose');
+   var st=el('div','pst'),mn=document.createElement('button'),pl=document.createElement('button'),ct=document.createElement('span');mn.type='button';pl.type='button';mn.textContent='\u2212';pl.textContent='+';ct.textContent=String(q);mn.disabled=!q;mn.setAttribute('aria-label','One less '+p[2]);pl.setAttribute('aria-label','One more '+p[2]);
+   function ch(d){var n=(S.cart[id]||0)+d;if(n<0)return;var first=!S.cart[id];if(n>0)S.cart[id]=n;else delete S.cart[id];ct.textContent=String(n);mn.disabled=!n;save();renderMenu();updateCart();if(d>0&&first)joinNudge()}
+   mn.addEventListener('click',function(e){e.stopPropagation();ch(-1)});pl.addEventListener('click',function(e){e.stopPropagation();ch(1)});st.addEventListener('click',function(e){e.stopPropagation()});st.appendChild(mn);st.appendChild(ct);st.appendChild(pl);var ctl=st;
    w.setAttribute('role','button');w.tabIndex=0;w.setAttribute('aria-label','Choose how many '+p[2]);c.addEventListener('click',function(){openIp(id)});w.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openIp(id)}});
    c.appendChild(w);var tx=el('div','pt');var nb=document.createElement('b');nb.textContent=p[2];tx.appendChild(nb);if(p[3])tx.appendChild(el('small',null,p[3]));var row=el('div','prow');row.appendChild(el('span','pp',usd(PRICE[id])));row.appendChild(ctl);tx.appendChild(row);c.appendChild(tx);B.appendChild(c)});fitGrid(B,GRIDMAX)}
  /* the item pop-up: tap a picture, choose 1, 2 or 3 and it is saved to the order at once; the X (or a tap outside) closes it */

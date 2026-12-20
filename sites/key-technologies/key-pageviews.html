@@ -541,7 +541,7 @@
   #mapPop{position:fixed;inset:0;z-index:2147482700;background:#07111a;display:none;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;}
   #mapPop.on{display:block;}
   #mapPop .mp-view{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#0a1824;}
-  #mapPop .mp-tiles{position:absolute;inset:0;filter:invert(1) hue-rotate(188deg) saturate(.75) brightness(.82) contrast(.95);}
+  #mapPop .mp-tiles{position:absolute;inset:0;filter:invert(1) hue-rotate(188deg) brightness(.8);}
   #mapPop .mp-tiles img{position:absolute;max-width:none;display:block;-webkit-user-drag:none;pointer-events:none;}
   #mapPop .mp-top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px 14px;background:linear-gradient(rgba(7,17,26,.94),rgba(7,17,26,.0));pointer-events:none;}
   #mapPop .mp-top h2{margin:0;font-size:18px;line-height:1.2;flex:1;min-width:0;}
@@ -1197,7 +1197,7 @@ document.addEventListener("click", function (e) { if (e.target.closest && e.targ
 // ---------- the big pop-up map (Shane 2026-12-08: "give me a pop-up map of where everybody is coming from ... zoom in with my fingers ... a little X in the corner to close") ----------
 // Tap a map (or "Open the big map"): a full-screen street map with every place on it. Two fingers pinch to zoom (and move), one finger drags, a double tap zooms in, the + and - buttons and the mouse wheel work too.
 // Tap a dot for the place and its latest visitor. The X (top right) or Escape closes it. Map pictures: OpenStreetMap, the one approved map host; the tiles are darkened here with a filter.
-var MP = null, MP_MAXZ = 23; // Shane 2026-12-14: zoom in as far as possible. OpenStreetMap tiles stop at 19; beyond that the same picture is simply enlarged.
+var MP = null, MP_MAXZ = 20; // Shane 2026-12-20: zooming in crashed the phone. OpenStreetMap tiles stop at 19; at 23 one tile was enlarged 16 times (thousands of pixels wide, under a colour filter), which runs a phone out of memory. 20 keeps it sharp and safe.
 function mapPoints() {
   var now = Date.now(), by = {};
   (LASTV || []).forEach(function (v) {
