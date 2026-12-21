@@ -675,7 +675,10 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   var cur=locById(S.loc||'{{defaultLocation}}');$('osCall').href=tel(cur.ph);
   if(step==='review'){$('osT').textContent='My order';var sm=el('div','sum');
    S.free.forEach(function(f){var r=el('div','row');r.appendChild(el('span',null,f.n+' (reward)'));r.appendChild(el('span','free','Free'));sm.appendChild(r)});
-   Object.keys(S.cart).forEach(function(k){var r=el('div','row');r.appendChild(el('span',null,S.cart[k]+' \u00d7 '+NAME[k]));r.appendChild(el('span',null,usd(PRICE[k]*S.cart[k])));sm.appendChild(r)});
+   Object.keys(S.cart).forEach(function(k){var r=el('div','row crow'),nm=el('div','cname');nm.textContent=NAME[k];r.appendChild(nm);var ct=el('div','cctl'),sp=el('div','cstep'),mn=document.createElement('button'),pl=document.createElement('button'),q=document.createElement('span');mn.type='button';pl.type='button';mn.textContent='\u2212';pl.textContent='+';q.textContent=String(S.cart[k]);mn.setAttribute('aria-label','One less '+NAME[k]);pl.setAttribute('aria-label','One more '+NAME[k]);
+    function chg(d){var n=(S.cart[k]||0)+d;if(n>0)S.cart[k]=n;else delete S.cart[k];save();renderMenu();renderPop();updateCart();sheet()}
+    mn.addEventListener('click',function(){chg(-1)});pl.addEventListener('click',function(){chg(1)});sp.appendChild(mn);sp.appendChild(q);sp.appendChild(pl);ct.appendChild(sp);
+    var rm=el('button','crm','Remove');rm.type='button';rm.setAttribute('aria-label','Remove '+NAME[k]+' from my order');rm.addEventListener('click',function(){delete S.cart[k];save();renderMenu();renderPop();updateCart();sheet()});ct.appendChild(rm);ct.appendChild(el('span','cpr',usd(PRICE[k]*S.cart[k])));r.appendChild(ct);sm.appendChild(r)});
    if(!cartCount()){sm.appendChild(el('div','row','Your order is empty.'))}
    var cc=calc();if(cc.d1){var r1=el('div','row');r1.appendChild(el('span',null,'{{rewards.firstBillPct}}% off your first bill'));r1.appendChild(el('span','free','\u2212'+usd(cc.d1)));sm.appendChild(r1)}if(cc.rw){var r2=el('div','row');r2.appendChild(el('span',null,'Your rewards'));r2.appendChild(el('span','free','\u2212'+usd(cc.rw)));sm.appendChild(r2)}
    B.appendChild(sm);var t=el('div','tot');t.appendChild(el('span',null,'Total'));t.appendChild(el('span',null,usd(cc.due)));B.appendChild(t);

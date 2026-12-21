@@ -15,7 +15,7 @@
 .dd button,.dd a{display:block;width:100%;margin:0;padding:13px 14px;border:0;border-radius:10px;background:none;color:#0b3d1f;font:800 18px/1.2 Lato,system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
 .dd button:active,.dd a:active,.dd button:hover,.dd a:hover{background:rgba(6,114,47,.12)}
 .dd #out{margin-top:4px;border-top:2px solid rgba(6,114,47,.18);border-radius:0 0 10px 10px}
-</style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cYifhgCTg8TWidNwPElxvjQnoZGZB4IlbKYNFWnxvBI=' 'sha256-cuSVKwCeYtokRZmX4ZyQzrFFVYNQbkcVOWZgGPy+jBU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
+</style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cYifhgCTg8TWidNwPElxvjQnoZGZB4IlbKYNFWnxvBI=' 'sha256-iOB8/QsxUHfUN5ZZ/EK39uKpAUnIESep+m4mrrRlKjc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Johnny Mac's Rewards | KeyTechnologies.si</title>
@@ -645,6 +645,10 @@ body{padding-bottom:0!important}body.hascart{padding-bottom:76px!important}   /*
 .rgrid.pop .pcard .pt{flex:1;display:flex;flex-direction:column}.rgrid.pop .pt .prow{margin-top:auto!important;padding-top:6px}
 .pq{max-width:100%;box-sizing:border-box}.pq:not(.none){padding:7px 6px;min-width:0;font-size:13px;white-space:nowrap}.pq.none{min-width:0;width:84%}
 .rgrid.pop .pst{width:100%;max-width:none;height:46px;border-radius:12px;background:#06722f}.rgrid.pop .pst button{width:40px;height:46px;font-size:26px}.rgrid.pop .pst button:disabled{opacity:.45}.rgrid.pop .pst span{font-size:19px;font-weight:900;text-align:center;flex:1}
+.sum .crow{display:block;padding:12px 0}.sum .cname{font-weight:800;font-size:17px;line-height:1.25;margin:0 0 8px;color:#1d1d1d}
+.sum .cctl{display:flex;align-items:center;gap:12px}.sum .cstep{display:flex;align-items:center;border:2px solid #06722f;border-radius:12px;overflow:hidden;background:#06722f;color:#fff;flex:none}
+.sum .cstep button{width:46px;height:44px;border:0;background:none;color:#fff;font:900 24px/1 Lato,system-ui,sans-serif;padding:0;cursor:pointer}.sum .cstep span{min-width:34px;text-align:center;font:900 18px Lato,system-ui,sans-serif}
+.sum .crm{margin-left:2px;background:none;border:0;color:#4f6a5a;font:700 15px Lato,system-ui,sans-serif;text-decoration:underline;padding:10px 6px;cursor:pointer}.sum .cpr{margin-left:auto;font:900 18px Lato,system-ui,sans-serif;color:#1d1d1d}
 </style>
 <script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#0c3a20}</style><meta name="theme-color" content="#0c3a20"></head>
 <body>
@@ -855,7 +859,10 @@ body{padding-bottom:0!important}body.hascart{padding-bottom:76px!important}   /*
   var cur=locById(S.loc||'boulder');$('osCall').href=tel(cur.ph);
   if(step==='review'){$('osT').textContent='My order';var sm=el('div','sum');
    S.free.forEach(function(f){var r=el('div','row');r.appendChild(el('span',null,f.n+' (reward)'));r.appendChild(el('span','free','Free'));sm.appendChild(r)});
-   Object.keys(S.cart).forEach(function(k){var r=el('div','row');r.appendChild(el('span',null,S.cart[k]+' \u00d7 '+NAME[k]));r.appendChild(el('span',null,usd(PRICE[k]*S.cart[k])));sm.appendChild(r)});
+   Object.keys(S.cart).forEach(function(k){var r=el('div','row crow'),nm=el('div','cname');nm.textContent=NAME[k];r.appendChild(nm);var ct=el('div','cctl'),sp=el('div','cstep'),mn=document.createElement('button'),pl=document.createElement('button'),q=document.createElement('span');mn.type='button';pl.type='button';mn.textContent='\u2212';pl.textContent='+';q.textContent=String(S.cart[k]);mn.setAttribute('aria-label','One less '+NAME[k]);pl.setAttribute('aria-label','One more '+NAME[k]);
+    function chg(d){var n=(S.cart[k]||0)+d;if(n>0)S.cart[k]=n;else delete S.cart[k];save();renderMenu();renderPop();updateCart();sheet()}
+    mn.addEventListener('click',function(){chg(-1)});pl.addEventListener('click',function(){chg(1)});sp.appendChild(mn);sp.appendChild(q);sp.appendChild(pl);ct.appendChild(sp);
+    var rm=el('button','crm','Remove');rm.type='button';rm.setAttribute('aria-label','Remove '+NAME[k]+' from my order');rm.addEventListener('click',function(){delete S.cart[k];save();renderMenu();renderPop();updateCart();sheet()});ct.appendChild(rm);ct.appendChild(el('span','cpr',usd(PRICE[k]*S.cart[k])));r.appendChild(ct);sm.appendChild(r)});
    if(!cartCount()){sm.appendChild(el('div','row','Your order is empty.'))}
    var cc=calc();if(cc.d1){var r1=el('div','row');r1.appendChild(el('span',null,'5% off your first bill'));r1.appendChild(el('span','free','\u2212'+usd(cc.d1)));sm.appendChild(r1)}if(cc.rw){var r2=el('div','row');r2.appendChild(el('span',null,'Your rewards'));r2.appendChild(el('span','free','\u2212'+usd(cc.rw)));sm.appendChild(r2)}
    B.appendChild(sm);var t=el('div','tot');t.appendChild(el('span',null,'Total'));t.appendChild(el('span',null,usd(cc.due)));B.appendChild(t);
