@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Red Rice Las Vegas / @redricelv (Instagram screenshot from Shane, 2026-12-21; standing rule 10a). Dedup first, num claimed atomically, status pending, attempts. ADD ONLY.
+# One-shot: add ThaiWok ToGo / @thaiwoktogo (Instagram screenshot from Shane, 2026-12-21; standing rule 10a). Dedup first, num claimed atomically, status pending, attempts. ADD ONLY.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'redrice', match: n => /red\s*rice(\s*(las\s*vegas|lv))?/i.test(String(n).trim()), handle: 'redricelv',
+    key: 'thaiwoktogo', match: n => /thai\s*wok\s*to\s*-?\s*go/i.test(String(n).trim()), handle: 'thaiwoktogo',
     record: {
-      name: 'Red Rice Las Vegas', instagram: '@redricelv', cuisine: 'Chamorro island BBQ',
-      address: 'Las Vegas, NV', phone: '', email: '', owner: '', website: 'www.redricelv.com',
-      notes: 'Added from Shane\'s Instagram screenshot 2026-12-21 (standing rule 10a). Category: Restaurant. 784 posts / 18.5K followers / 1,030 following as of add date. Bio: Chamorro Island BBQ, voted Best Cultural Restaurant in Vegas (their claim), family owned and operated, open 11AM-8PM daily (the rest of the bio was cut off). Posts show food, a TV news segment, a Thanksgiving special and food-event stories. Bio links www.redricelv.com and one more. No street address, phone or email in the screenshot.'
+      name: 'ThaiWok ToGo', instagram: '@thaiwoktogo', cuisine: 'Thai comfort food to go (veggie and gluten-free options)',
+      address: '1910 Village Center Cir, Ste #3, Summerlin, Las Vegas, NV 89134', phone: '725-214-9322', email: '', owner: '', website: 'www.thaiwoktogo-usa.com',
+      notes: 'Added from Shane\'s Instagram screenshot 2026-12-21 (standing rule 10a). Category on the profile: Product/service. 21 posts / 310 followers / 1,159 following as of add date. Bio: a little Thai kitchen in Summerlin, fresh Thai comfort food to go, veggie and gluten-free option, phone 725.214.9322; the bio spells the street "Village Cebter Cir" (typo), the flyer in the posts shows 1910 Village Center Cir Ste #3, Las Vegas NV 89134. Posts show holiday pre-order flyers (Mother\'s Day, Thanksgiving) and a text-to-order line; website thaiwoktogo-usa.com on the flyers. Followed by Yelp Las Vegas. No email in the screenshot.'
     }
   }
 ];
