@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Kim's Kreative Sweets, Smashed Bean, Output Wings LV, Horror Vibes Coffee and Vinyl Room Las Vegas (Instagram screenshots from Shane, 2026-12-21; standing rule 10a). Dedup first, num claimed atomically, status pending, attempts. ADD ONLY.
+# One-shot: add Rick's Rollin Smoke BBQ / @ricksrsbbq (Instagram screenshot from Shane, 2026-12-21; standing rule 10a). Dedup first, num claimed atomically, status pending, attempts. ADD ONLY.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,43 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'kimskreative', match: n => /kim'?s\\s*kreative\\s*sweets/i.test(String(n).trim()), handle: 'kimskreativesweets',
+    key: 'ricksbbq', match: n => /rick'?s\s*rollin\s*smoke/i.test(String(n).trim()), handle: 'ricksrsbbq',
     record: {
-      name: "Kim's Kreative Sweets", instagram: '@kimskreativesweets', cuisine: 'Hand-made chocolate bars (viral Dubai chocolate), pre-orders',
-      address: 'Las Vegas, NV', phone: '', email: '', owner: 'Kim (first name on the public profile)', website: '',
-      notes: "Added from Shane's Instagram screenshot 2026-12-21 (standing rule 10a). 54 posts / 1,963 followers / 143 following as of add date. Bio: female veteran owned, only the finest chocolates, Las Vegas based, viral Dubai chocolate bars; orders by a form link in the bio (not copied here). Posts show drops, a pre-order pause notice and a local-feature video. No street address, phone or email in the screenshot."
-    }
-  },
-  {
-    key: 'smashedbean', match: n => /smashed\\s*bean/i.test(String(n).trim()), handle: 'smashed.bean',
-    record: {
-      name: 'Smashed Bean', instagram: '@smashed.bean', cuisine: 'Coffee trailer (organic coffee, canned coffee pickup and delivery, events)',
-      address: 'Henderson, NV', phone: '', email: '', owner: '', website: 'www.smashedbeancoffee.com',
-      notes: "Added from Shane's Instagram screenshot 2026-12-21 (standing rule 10a). Category: Food Truck. 192 posts / 1,239 followers / 358 following as of add date. Bio: Henderson coffee trailer, contact for events, viral canned coffee pickup/delivery, organic. Menu and a new winter menu in the posts; pop-up schedule in the highlights. An Email button is on the profile (address not copied). No street address or phone in the screenshot."
-    }
-  },
-  {
-    key: 'outputwings', match: n => /output\\s*wings/i.test(String(n).trim()), handle: 'outputwingslv',
-    record: {
-      name: 'Output Wings LV', instagram: '@outputwingslv', cuisine: 'Chicago-style wings (food truck, catering, pop-ups)',
-      address: 'Las Vegas, NV', phone: '', email: '', owner: '', website: 'www.outputwingsvegas.com',
-      notes: "Added from Shane's Instagram screenshot 2026-12-21 (standing rule 10a). Profile name: Output Wings LV | Catering & Wings. 176 posts / 1,337 followers / 281 following as of add date. Bio: est. 2024, Chicago-style wings in Las Vegas, food truck, catering, pop-ups, events; DM for bookings and catering orders. An Email button is on the profile (address not copied). No street address or phone in the screenshot."
-    }
-  },
-  {
-    key: 'horrorvibes', match: n => /horror\\s*vibes/i.test(String(n).trim()), handle: 'horrorvibescoffee',
-    record: {
-      name: 'Horror Vibes Coffee', instagram: '@horrorvibescoffee', cuisine: 'Horror-themed coffee shop (franchising in select states)',
-      address: 'Las Vegas, NV (also North Hollywood)', phone: '', email: '', owner: '', website: 'www.horrorvibes.com/links',
-      notes: "Added from Shane's Instagram screenshot 2026-12-21 (standing rule 10a). Verified account. 934 posts / 95.9K followers / 493 following as of add date. Bio: your favorite horror-themed coffee shop, North Hollywood and Las Vegas; a media inquiry email is in the bio (not copied here) and a media account @horrorvibesmedia. Highlights: hours, vend with us, franchise, merch, collabs. Posts show a franchising announcement, holiday hours, a winter menu and a holiday gift card deal. No Las Vegas street address in the screenshot."
-    }
-  },
-  {
-    key: 'vinylroom', match: n => /vinyl\\s*room/i.test(String(n).trim()), handle: 'vinylroomlasvegas',
-    record: {
-      name: 'Vinyl Room Las Vegas', instagram: '@vinylroomlasvegas', cuisine: 'Lounge with music and cocktails (top floor of Mandalay Bay)',
-      address: 'Mandalay Bay (top floor), Las Vegas, NV', phone: '', email: '', owner: '', website: '',
-      notes: "Added from Shane's Instagram screenshot 2026-12-21 (standing rule 10a). 56 posts / 11.4K followers / 27 following as of add date. Bio: where sound finds its soul, on the top floor of Mandalay Bay, 3pm to close daily; a ticket-link page in the bio. Posts show cocktails, DJ nights, a rooftop lounge and NYE party and an after-concert party. No phone or email in the screenshot."
+      name: "Rick's Rollin Smoke BBQ", instagram: '@ricksrsbbq', cuisine: 'BBQ bar and grill (weekly comedy showcase)',
+      address: '725 S Las Vegas Blvd, Las Vegas, NV', phone: '', email: '', owner: '', website: 'rrsbbq.com',
+      notes: "Added from Shane's Instagram screenshot 2026-12-21 (standing rule 10a). Category: Bar & Grill. 2,622 posts / 49.7K followers / 923 following as of add date. Bio: weekly comedy showcase at 8pm every Wednesday; address 725 S Las Vegas Blvd, Las Vegas, Nevada; website rrsbbq.com. A Call button is on the profile (number not shown in the screenshot). Posts and highlights show football game days, a Christmas Eve comedy showcase and a menu. No email in the screenshot."
     }
   }
 ];
