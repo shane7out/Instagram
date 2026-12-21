@@ -22,5 +22,5 @@ STATUS: NOT BUILT YET. The rules, the one-command script and the switch of the a
 
 ## Before the public sees it
 - A lawyer reads the Terms, Privacy, consent wording, gift cards, the $2 welcome credit and Send my credit.
-- Johnny's videos and the 15 appetizer photos; which Google and Yelp link goes with which location; catering yes or no; 1983 or 1963.
+- Johnny's videos and the 15 appetizer photos; which Google and Yelp link goes with which location; catering yes or no. (The year is settled: 1983, Shane confirmed 2026-12-21.)
 - QR code for tables, bags and receipts; a short staff walkthrough of the 5% code.
