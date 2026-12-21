@@ -30,6 +30,7 @@
  "rewards": {
   "backPct": 10,
   "firstBillPct": 5,
+  "startCents": 200,
   "minAge": 18,
   "expiryLine": "Rewards never expire and have no cash value."
  },

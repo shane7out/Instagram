@@ -259,6 +259,10 @@ def derive(b):
     d = b['data']
     for k in ['gifts', 'rewards', 'menu', 'locations', 'daypics', 'days', 'popular', 'gallery']:
         c['d_' + k] = d.get(k, [] if k != 'daypics' else {})
+    sc = int((b.get('rewards') or {}).get('startCents') or 0)   # a welcome credit every new member starts with (Shane 2026-12-21: "Start everybody off with $2")
+    c['start_cents'] = sc
+    c['has_start'] = sc > 0
+    c['start_usd'] = '$%d' % (sc // 100) if sc % 100 == 0 else '$%.2f' % (sc / 100)
     gr = {'cols': 4}
     gr.update(b.get('grid') or {})
     c['grid'] = gr

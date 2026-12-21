@@ -67,5 +67,7 @@ HONEST LIMIT: no website can make a business "impossible to sue". This register 
 
 26. GIFT CARDS AND CREDIT TRANSFER (added 2026-12-19, Shane): $25, $50 or a custom amount up to $500 per card, active the moment it is bought; members can send part of their credit to anyone as a code. Attorney: state gift-card law (Nevada and Utah: balances, expiry, escheat, "no cash value" and cash-back rules), whether rewards credit may be transferred between people, fraud and chargeback exposure when real payments start (payment page only, never card numbers on our pages), and a per-day limit on sending. The demo takes no card and charges nothing.
 
+27. WELCOME CREDIT (added 2026-12-21, Shane): every new member starts with $2.00 in rewards (brand setting rewards.startCents). Risks: fake or repeat sign-ups collecting the $2 (a live version needs one welcome credit per verified phone number and a rate limit), moving the credit to other people with Send my credit (a live version should hold welcome credit for spending only, or add a waiting period), expiry rules (business chooses expire or never expire), and wording: no cash value, not exchangeable for cash. Attorney to review with item 26.
+
 ## REVIEW HABIT (standing rule, see CLAUDE.md)
 Every time Johnny Mac's pages change: (1) does the new thing collect data or make a claim? (2) is it in the Terms/Privacy? (3) update the effective date if the pages change; (4) add anything new to this register and tell Shane in the reply.

@@ -1805,3 +1805,5 @@ Pending from Shane: he has NOT yet given the page a PIN of his own choosing - it
 1132. NEWS 2026-12-21: post-states-sue-ai-firms-2026-12-21 (four states sue AI companies over independent safety checks; sources AP via NY1, Boston Globe, Daily Record). Added to front of approved.json, SEO page news-states-sue-ai-firms-2026-12-21.html built.
 
 1133. WELCOME WORDING (Shane 2026-12-21, polish). A brand-new member now sees Welcome, Maria on the first visit and Welcome back, Maria afterwards (it said Welcome back right after signing up).
+
+1134. WELCOME CREDIT (Shane 2026-12-21: "Start everybody off with $2"). A brand setting rewards.startCents (Johnny Mac's: 200, other restaurants: none). Every new member starts with $2.00 in rewards, added once when they join, shown in the sign-up box ($2 in rewards to start), in My Rewards, in the activity list (Welcome credit) and in the Terms (no cash value, not exchangeable for cash). Compliance register 27: watch for fake sign-ups farming the $2 and moving it with Send my credit (real version: one welcome credit per verified phone number, and a hold before credit can be sent); attorney to review.
