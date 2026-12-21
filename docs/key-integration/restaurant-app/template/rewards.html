@@ -568,7 +568,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 
  <div id="vRw" class="hide">
   <div class="guestok joinwrap2"><section class="joinc guestok" aria-label="Join {{name}} Rewards"><b>Join {{name}} Rewards</b><span>{{rewards.firstBillPct}}% off your first bill, and {{rewards.backPct}}% back in rewards on every bill.</span><button type="button" class="btn joinbtn">Sign up or sign in</button></section></div>
-  <div class="hello"><span class="script">Welcome back, <span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
+  <div class="hello"><span class="script"><span id="hw">Welcome back, </span><span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
   <a class="callrow guestok" href="tel:{{phone_tel}}" aria-label="Talk to a person at {{name}}, {{phone}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><b>Prefer to talk to&nbsp;a&nbsp;person?</b><small>{{phone}}</small></span></a>
   <!--IF faceLogin--><div id="faceCard" class="panel facec monly hide"><b>Quick sign-in on this phone</b><span id="faceTxt"></span><button type="button" class="btn" id="faceOn">Turn on face sign-in</button><button type="button" class="btn" id="pinOn">Set a 6-digit PIN</button><div id="pinSet" class="hide"><input id="pinA" class="pinin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Choose a 6-digit PIN" placeholder="6 numbers"><input id="pinB" class="pinin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Type the PIN again" placeholder="Again"><button type="button" class="btn" id="pinSave">Save my PIN</button><span id="pinMsg" role="alert"></span></div></div><!--/IF faceLogin-->
   <div class="panel pc"><div class="hi">Your rewards</div><div class="pts" id="pts"></div><div class="pl">to spend</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
@@ -751,7 +751,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  function paint(){
   if(FACEPAINT)FACEPAINT();if(RESPAINT)RESPAINT();if(WLPAINT)WLPAINT();if(CPPAINT)CPPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);try{$('sMain').inert=(!S.on&&!BROWSE)}catch(e){}
   if(!S.on){var bt0=$('bot');if(bt0){if(BROWSE)bt0.classList.remove('hide');else bt0.classList.add('hide')}$('pts').textContent='$0.00';$('hn').textContent='';if(BROWSE){drawLocs();drawDays();renderMenu()}updateCart();return}
-  $('hn').textContent=S.name;$('pts').textContent=usd(S.pts);
+  $('hn').textContent=S.name;$('hw').textContent=S.seen?'Welcome back, ':'Welcome, ';if(!S.seen){S.seen=true;save()}$('pts').textContent=usd(S.pts);
   var mn=$('mine');if(S.free.length){mn.classList.remove('hide');mn.textContent='';mn.appendChild(el('b',null,'In your order, free: '));mn.appendChild(document.createTextNode(S.free.map(function(f){return f.n}).join(', ')))}else mn.classList.add('hide');drawLocs();drawDays();renderMenu();updateCart();
   var bt=$('bot');if(bt)bt.classList.remove('hide');paintRc();var pr=$('promo');if(pr){var wsh=S.first&&!S.first.used;pr.classList.toggle('hide',!wsh);var pcd=$('promoCode');if(pcd)pcd.textContent=S.first?S.first.code:''}
   var gb=$('gifts');gb.textContent='';
