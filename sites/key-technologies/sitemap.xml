@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://keytechnologies.si/news.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -496,6 +496,12 @@
     <priority>0.6</priority>
   </url>
 <!--NEWS-URLS-->
+  <url>
+    <loc>https://keytechnologies.si/news-states-sue-ai-firms-2026-12-21.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://keytechnologies.si/news-ai-agent-identity-2026-12-16.html</loc>
     <lastmod>2026-12-16</lastmod>

@@ -1,0 +1,39 @@
+{
+ "id": "post-states-sue-ai-firms-2026-12-21",
+ "type": "post",
+ "auto": true,
+ "topic": "ai",
+ "title": "Four states sue AI companies over safety checks",
+ "summary": "Four state attorneys general filed a federal suit on December 16 asking for independent safety checks on frontier AI. What was reported, and steps for a business.",
+ "blocks": [
+  {
+   "p": "The Associated Press, as carried by NY1, reports that four U.S. states have sued major AI companies in federal court, asking for outside safety checks."
+  },
+  {
+   "h": "What was reported"
+  },
+  {
+   "li": [
+    "Attorneys general from Rhode Island, Kentucky, New Mexico and New Hampshire filed the suit on December 16 in federal court in Rhode Island, according to AP and local reports.",
+    "Reports name OpenAI, Anthropic, Google, Meta and SpaceX, plus several Chinese AI firms, as defendants. The states ask for independent monitors and a pause on new high-risk models until safety is shown.",
+    "The companies have not been ordered to stop anything. A judge will decide whether to grant the fast-tracked request, and OpenAI and Anthropic said they will keep working with governments."
+   ]
+  },
+  {
+   "h": "What a small business can do"
+  },
+  {
+   "li": [
+    "Keep a simple list of the AI tools your team uses, and who approved each one.",
+    "Do not tie your whole business to a single AI tool. Know how you would switch.",
+    "Keep a person in charge of anything customers see or money moves through.",
+    "Watch for rule changes in your state, and ask an attorney about anything regulated."
+   ]
+  },
+  {
+   "note": "AI/SI are tools. This is a plain summary of public reports, not advice, and no system is perfectly secure. Details may change as the case moves; check the court record."
+  }
+ ],
+ "sources": "NY1 (Associated Press), AI companies sued by 4 states seeking more safety measures before high-risk technology is released | https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/16/ai-companies-sued-by-4-states-seeking-more-safety-measures-before-high-risk-technology-is-released\nThe Boston Globe, AI companies safety lawsuit | https://www.bostonglobe.com/2026/12/16/metro/ai-companies-safety-lawsuit-openai-antropic-meta-google/\nThe Daily Record, Four states sue American, Chinese AI giants, demand independent safety oversight | https://thedailyrecord.com/2026/12/16/four-states-sue-american-chinese-ai-companies-safety-oversight/",
+ "approvedAt": 1797870364299
+}
