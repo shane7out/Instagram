@@ -1,0 +1,167 @@
+{
+ "jm_members": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  "$uid": {
+   ".read": "auth != null && (auth.uid == $uid || auth != null && auth.uid == '__OWNER_UID__')",
+   ".write": "auth != null && (auth.uid == $uid || auth.uid == '__OWNER_UID__')",
+   ".validate": "!newData.exists() || (newData.hasChildren(['name','em','consent','joinedAt']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 30 && newData.child('em').isString() && newData.child('em').val().length >= 1 && newData.child('em').val().length <= 120 && newData.child('em').val().matches(/^[^ @]+@[^ @]+[.][^ @]+$/) && (!newData.child('ln').exists() || (newData.child('ln').isString() && newData.child('ln').val().length <= 40)) && (!newData.child('ph').exists() || (newData.child('ph').isString() && newData.child('ph').val().length <= 20)) && (!newData.child('sm').exists() || (newData.child('sm').isString() && newData.child('sm').val().length <= 40)) && newData.child('joinedAt').isNumber() && newData.child('consent').hasChildren(['email','text','other','terms']) && newData.child('consent').child('email').isBoolean() && newData.child('consent').child('text').isBoolean() && newData.child('consent').child('other').isBoolean() && newData.child('consent').child('terms').isString() && newData.child('consent').child('terms').val().length <= 20)",
+   "name": {},
+   "em": {},
+   "ln": {},
+   "ph": {},
+   "sm": {},
+   "joinedAt": {},
+   "ad": {
+    ".validate": "newData.hasChildren(['s','c','st','z']) && newData.child('s').isString() && newData.child('s').val().length <= 60 && newData.child('c').isString() && newData.child('c').val().length <= 40 && newData.child('st').isString() && newData.child('st').val().length <= 3 && newData.child('z').isString() && newData.child('z').val().length <= 10"
+   },
+   "bd": {
+    ".validate": "newData.hasChildren(['m','d','y']) && newData.child('m').isNumber() && newData.child('d').isNumber() && newData.child('y').isNumber() && newData.child('y').val() >= 1900 && newData.child('y').val() <= 2100"
+   },
+   "an": {
+    ".validate": "newData.hasChildren(['m','d','y']) && newData.child('m').isNumber() && newData.child('d').isNumber() && newData.child('y').isNumber()"
+   },
+   "consent": {
+    "email": {},
+    "text": {},
+    "other": {},
+    "terms": {},
+    "at": {},
+    "$o": {
+     ".validate": false
+    }
+   },
+   "$other": {
+    ".validate": false
+   }
+  }
+ },
+ "jm_ledger": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  "$uid": {
+   ".read": "auth != null && (auth.uid == $uid || auth != null && auth.uid == '__OWNER_UID__')",
+   "$eid": {
+    ".write": "auth != null && (auth != null && auth.uid == '__OWNER_UID__' || ($eid == 'welcome' && auth.uid == $uid && !data.exists() && newData.exists() && root.child('jm_members').child($uid).exists() && newData.child('cents').val() == 200))",
+    ".validate": "!newData.exists() || (newData.hasChildren(['cents','t','at']) && newData.child('cents').isNumber() && newData.child('cents').val() >= -5000000 && newData.child('cents').val() <= 5000000 && newData.child('cents').val() % 1 == 0 && newData.child('t').isString() && newData.child('t').val().length >= 1 && newData.child('t').val().length <= 80 && newData.child('at').isNumber() && (!newData.child('ref').exists() || (newData.child('ref').isString() && newData.child('ref').val().length <= 40)))",
+    "cents": {},
+    "t": {},
+    "at": {},
+    "ref": {},
+    "$other": {
+     ".validate": false
+    }
+   }
+  }
+ },
+ "jm_receipts": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  "$rid": {
+   ".read": "auth != null && (auth.uid == data.child('uid').val() || auth != null && auth.uid == '__OWNER_UID__')",
+   ".write": "auth != null && (auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.exists() && newData.child('uid').val() == auth.uid && newData.child('status').val() == 'pending'))",
+   ".validate": "!newData.exists() || (newData.hasChildren(['uid','claimedCents','status','at']) && newData.child('uid').isString() && newData.child('claimedCents').isNumber() && newData.child('claimedCents').val() >= 1 && newData.child('claimedCents').val() <= 50000 && newData.child('claimedCents').val() % 1 == 0 && newData.child('status').val().matches(/^(pending|approved|rejected)$/) && newData.child('at').isNumber() && (!newData.child('approvedCents').exists() || (newData.child('approvedCents').isNumber() && newData.child('approvedCents').val() >= 0 && newData.child('approvedCents').val() <= 50000 && newData.child('approvedCents').val() % 1 == 0)) && (!newData.child('reason').exists() || (newData.child('reason').isString() && newData.child('reason').val().length <= 200)) && (!newData.child('loc').exists() || (newData.child('loc').isString() && newData.child('loc').val().length <= 40)))",
+   "uid": {},
+   "claimedCents": {},
+   "status": {},
+   "at": {},
+   "approvedCents": {},
+   "reason": {},
+   "loc": {},
+   "$other": {
+    ".validate": false
+   }
+  }
+ },
+ "jm_receipt_photos": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  "$rid": {
+   ".write": "auth != null && (auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.exists() && root.child('jm_receipts').child($rid).child('uid').val() == auth.uid))",
+   ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 400000)"
+  }
+ },
+ "jm_orders": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  "$id": {
+   ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+   ".write": "(auth != null && auth.uid == '__OWNER_UID__') || (!data.exists() && newData.exists())",
+   ".validate": "!newData.exists() || (newData.hasChildren(['no','loc','name','ph','items','totalCents','status','at']) && newData.child('no').isNumber() && newData.child('no').val() >= 1 && newData.child('no').val() <= 99999999 && newData.child('no').val() % 1 == 0 && newData.child('loc').isString() && newData.child('loc').val().length >= 1 && newData.child('loc').val().length <= 40 && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 40 && newData.child('ph').isString() && newData.child('ph').val().length >= 1 && newData.child('ph').val().length <= 20 && newData.child('items').isString() && newData.child('items').val().length >= 1 && newData.child('items').val().length <= 4000 && newData.child('totalCents').isNumber() && newData.child('totalCents').val() >= 0 && newData.child('totalCents').val() <= 500000 && newData.child('totalCents').val() % 1 == 0 && newData.child('status').val().matches(/^(new|accepted|ready|done|cancelled)$/) && newData.child('at').isNumber() && (!newData.child('uid').exists() || (newData.child('uid').isString() && newData.child('uid').val().length <= 40)) && (!newData.child('note').exists() || (newData.child('note').isString() && newData.child('note').val().length <= 300)))",
+   "no": {},
+   "loc": {},
+   "name": {},
+   "ph": {},
+   "items": {},
+   "totalCents": {},
+   "status": {},
+   "at": {},
+   "uid": {},
+   "note": {},
+   "$other": {
+    ".validate": false
+   }
+  }
+ },
+ "jm_reviews": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  "$id": {
+   ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+   ".write": "(auth != null && auth.uid == '__OWNER_UID__') || (!data.exists() && newData.exists())",
+   ".validate": "!newData.exists() || (newData.hasChildren(['stars','at']) && newData.child('stars').isNumber() && newData.child('stars').val() >= 1 && newData.child('stars').val() <= 5 && newData.child('stars').val() % 1 == 0 && newData.child('at').isNumber() && (!newData.child('text').exists() || (newData.child('text').isString() && newData.child('text').val().length <= 1000)) && (!newData.child('name').exists() || (newData.child('name').isString() && newData.child('name').val().length <= 40)) && (!newData.child('loc').exists() || (newData.child('loc').isString() && newData.child('loc').val().length <= 40)) && (!newData.child('ph').exists() || (newData.child('ph').isString() && newData.child('ph').val().length <= 20)) && (!newData.child('em').exists() || (newData.child('em').isString() && newData.child('em').val().length <= 120 && newData.child('em').val().matches(/^[^ @]+@[^ @]+[.][^ @]+$/))) && (!newData.child('reply').exists() || (newData.child('reply').isString() && newData.child('reply').val().length <= 1000)) && (!newData.child('status').exists() || (newData.child('status').isString() && newData.child('status').val().length <= 20)))",
+   "stars": {},
+   "at": {},
+   "text": {},
+   "name": {},
+   "loc": {},
+   "ph": {},
+   "em": {},
+   "reply": {},
+   "status": {},
+   "$other": {
+    ".validate": false
+   }
+  }
+ },
+ "jm_reservations": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  "$id": {
+   ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+   ".write": "(auth != null && auth.uid == '__OWNER_UID__') || (!data.exists() && newData.exists())",
+   ".validate": "!newData.exists() || (newData.hasChildren(['name','ph','loc','party','when','at']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 40 && newData.child('ph').isString() && newData.child('ph').val().length >= 1 && newData.child('ph').val().length <= 20 && newData.child('loc').isString() && newData.child('loc').val().length >= 1 && newData.child('loc').val().length <= 40 && newData.child('party').isNumber() && newData.child('party').val() >= 1 && newData.child('party').val() <= 40 && newData.child('party').val() % 1 == 0 && newData.child('when').isNumber() && newData.child('at').isNumber() && (!newData.child('note').exists() || (newData.child('note').isString() && newData.child('note').val().length <= 300)) && (!newData.child('status').exists() || (newData.child('status').isString() && newData.child('status').val().length <= 20)) && (!newData.child('uid').exists() || (newData.child('uid').isString() && newData.child('uid').val().length <= 40)) && (!newData.child('em').exists() || (newData.child('em').isString() && newData.child('em').val().length <= 120 && newData.child('em').val().matches(/^[^ @]+@[^ @]+[.][^ @]+$/))))",
+   "name": {},
+   "ph": {},
+   "loc": {},
+   "party": {},
+   "when": {},
+   "at": {},
+   "note": {},
+   "status": {},
+   "uid": {},
+   "em": {},
+   "$other": {
+    ".validate": false
+   }
+  }
+ },
+ "jm_waitlist": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  "$id": {
+   ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+   ".write": "(auth != null && auth.uid == '__OWNER_UID__') || (!data.exists() && newData.exists())",
+   ".validate": "!newData.exists() || (newData.hasChildren(['name','ph','loc','party','at']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 40 && newData.child('ph').isString() && newData.child('ph').val().length >= 1 && newData.child('ph').val().length <= 20 && newData.child('loc').isString() && newData.child('loc').val().length >= 1 && newData.child('loc').val().length <= 40 && newData.child('party').isNumber() && newData.child('party').val() >= 1 && newData.child('party').val() <= 40 && newData.child('party').val() % 1 == 0 && newData.child('at').isNumber() && (!newData.child('status').exists() || (newData.child('status').isString() && newData.child('status').val().length <= 20)) && newData.child('textOk').isBoolean())",
+   "name": {},
+   "ph": {},
+   "loc": {},
+   "party": {},
+   "at": {},
+   "status": {},
+   "textOk": {},
+   "$other": {
+    ".validate": false
+   }
+  }
+ },
+ "jm_settings": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  ".write": "auth != null && auth.uid == '__OWNER_UID__'",
+  "$k": {
+   ".validate": "newData.isString() && newData.val().length <= 200 || newData.isBoolean() || newData.isNumber()"
+  }
+ }
+}

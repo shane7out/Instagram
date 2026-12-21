@@ -11,9 +11,16 @@ Plain words. Nothing here is live until you do it. Never type a password or key 
 6. Tell Claude "email sign-in works". Claude then switches the live flag on.
 Good to know: the email comes from Firebase with the project's name (Authentication > Templates changes the wording). The free plan has a daily limit on sign-in emails. For a real launch a separate Firebase project just for Johnny Mac's guests is cleaner (Claude can set that up; it is one more project and one more key).
 
-## Step 2. The database step (one Terminal command, written by Claude first)
-What it will do: create the private places for Johnny Mac's members, orders, receipts, reviews, reservations and the wheel, with rules so a guest can only read and write their own, and only you (owner PIN) can see everyone. Add-only, with a backup first and an automatic rollback.
-STATUS: NOT BUILT YET. The rules, the one-command script and the switch of the app from the guest's own phone to the database still have to be written and tested here first (Claude builds it, runs the rule tests, then gives you the single command to paste). Nothing is live in the database until you run it. Say "build the database step" and Claude starts.
+## Step 2. The database step (one command in Terminal)
+Do Step 1 first. You need the owner login you already use for the other deploy scripts (if you have never made one, run owner-login.sh first; Claude can walk you through it).
+1. Open Terminal on the Mac. Paste this one line and press Return:
+   curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --speed-time 6 --max-time 150 "https://raw.githubusercontent.com/shane7out/Instagram/claude/master-file-e6ofy0/.github/db-task/mac/deploy-johnny-rules.sh?cb=$(date +%s)" -o /tmp/dj.sh && bash /tmp/dj.sh
+2. It asks for the owner email and the owner password. Type them on the keyboard (the password stays hidden). Never paste them into chat.
+3. It saves a copy of your current rules first (~/lvr-rules-backups/LATEST-BEFORE-JM.json), adds only nine new private places (jm_members, jm_ledger, jm_receipts, jm_receipt_photos, jm_orders, jm_reviews, jm_reservations, jm_waitlist, jm_settings), then checks 22 things (a stranger is locked out, you are in, a guest can still place an order and leave a review, nobody can give themselves credit).
+4. If you see ALL CHECKS PASSED, it worked. If any check fails it puts your old rules back by itself and says so. To undo later by hand: the same style of line with undo-johnny-rules.sh.
+5. Tell Claude "database step worked".
+What this does NOT do yet: the app still saves on each guest's own phone. Step 2b (Claude, after you say it worked) switches sign-up, orders, reviews, reservations, waitlist and receipts over to these places and the owner screen to read them. Not in the database at all yet, on purpose: the weekly wheel (a server must pick winners, or a guest could write their own win), gift cards (need the payment page) and the receipt reader.
+Tested: 67 checks in the Firebase emulator (.github/db-task/rules/test-jm-rules.js), none touching the real database.
 
 ## Step 3. After step 2 (each needs your OK, each is a new outside service)
 - Email and text sender (alerts to your email, guest messages inside the 12 to 5 and 12 to 2 windows).
