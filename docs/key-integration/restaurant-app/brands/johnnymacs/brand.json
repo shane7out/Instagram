@@ -40,14 +40,15 @@
   "maxTotalCents": 50000,
   "minSharp": 60
  },
- "hero": {
+ "home": {"title": "Johnny Mac's Sports Bar & Grill | Henderson NV and Cedar City UT", "ogTitle": "Johnny Mac's Sports Bar & Grill", "description": "Wings, pizza and pasta since 1983. Order ahead, see the menu and find us in Henderson, Nevada or Cedar City, Utah."},
+  "hero": {
   "img": "img/store-full11.jpg",
   "ratio": "1100/1068",
   "landscape": "img/store-hero.jpg"
  },
  "claim": {
   "alt": "We serve more wings than anyone else west of the Mississippi River",
-  "small": "&#9733; We serve more wings &#9733;",
+  "small": "We serve more wings",
   "em": "than anyone else west of",
   "b": "the Mississippi River"
  },

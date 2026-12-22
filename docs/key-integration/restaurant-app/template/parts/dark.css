@@ -68,3 +68,9 @@ body{padding-bottom:0!important}body.hascart{padding-bottom:76px!important}   /*
 .sum .cctl{display:flex;align-items:center;gap:12px}.sum .cstep{display:flex;align-items:center;border:2px solid #06722f;border-radius:12px;overflow:hidden;background:#06722f;color:#fff;flex:none}
 .sum .cstep button{width:46px;height:44px;border:0;background:none;color:#fff;font:900 24px/1 Lato,system-ui,sans-serif;padding:0;cursor:pointer}.sum .cstep span{min-width:34px;text-align:center;font:900 18px Lato,system-ui,sans-serif}
 .sum .crm{margin-left:2px;background:none;border:0;color:#4f6a5a;font:700 15px Lato,system-ui,sans-serif;text-decoration:underline;padding:10px 6px;cursor:pointer}.sum .cpr{margin-left:auto;font:900 18px Lato,system-ui,sans-serif;color:#1d1d1d}
+html{background:#06240f!important}symbol,.botbtn svg,#bot svg{overflow:visible}#bot{overflow:visible}
+/* the wings ribbon: one colour, one style, bigger (Shane 2026-12-22: "this needs to be easier to read") */
+.award{height:116px}.award .bn{height:100px;margin-top:8px;padding:0 20px 0 62px;gap:3px}
+.award small,.award em,.award b{font-style:normal!important;letter-spacing:normal!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);white-space:normal}
+.award small{font:800 clamp(14px,4.4vw,17px)/1.2 Lato,system-ui,sans-serif!important}.award em{font:800 clamp(14px,4.4vw,17px)/1.2 Lato,system-ui,sans-serif!important}.award b{font:900 clamp(17px,5.4vw,21px)/1.2 Lato,system-ui,sans-serif!important}
+.award .seal{top:8px}.award .tl{top:74px}

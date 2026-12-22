@@ -18,9 +18,11 @@
 </style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://formspree.io https://formsubmit.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>{{name}} Rewards | KeyTechnologies.si</title>
+<!--IF is_home--><title>{{home.title}}</title>
+<link rel="canonical" href="{{site_base}}"><meta property="og:type" content="website"><meta property="og:site_name" content="{{name}}"><meta property="og:title" content="{{home.ogTitle}}"><meta property="og:description" content="{{home.description}}"><meta property="og:url" content="{{site_base}}"><meta property="og:image" content="{{site_base}}{{home.ogImage}}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{home.ogTitle}}"><meta name="twitter:description" content="{{home.description}}"><meta name="twitter:image" content="{{site_base}}{{home.ogImage}}"><!--/IF is_home-->
+<!--IFNOT is_home--><title>{{name}} Rewards | KeyTechnologies.si</title><meta property="og:type" content="website"><meta property="og:title" content="{{name}} Rewards"><meta property="og:description" content="Order ahead, send your receipt and earn rewards at {{home.ogTitle}}."><meta property="og:image" content="{{site_base}}{{home.ogImage}}"><meta name="twitter:card" content="summary_large_image"><!--/IFNOT is_home-->
 <meta name="description" content="{{name_poss}} own rewards program: sign in, pick a reward, redeem it once. Sample person and sample numbers.">
-<meta name="theme-color" content="#0b3d1f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{{name}}"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#06240f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{{name}}"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="/fonts/lato.css">
 <style>
 :root{--brick:#8a3a2b;--green:#0f5d34;--deep:#0b3d1f;--cream:#e2f0e6;--edge:#8fbfa0;--ink:#1d1a12;--mute:#4f6a5a;--gold:#1fb5a6}
@@ -36,7 +38,7 @@ body{margin:0;color:var(--ink);font:400 18px/1.45 Lato,system-ui,-apple-system,"
 .top{position:sticky;top:0;z-index:5;margin:0 -14px;padding:8px 14px;display:flex;align-items:center;gap:10px;background:var(--deep);border-bottom:3px solid var(--edge)}
 .top img{width:46px;height:46px;object-fit:contain}.top b{flex:1;font-size:17px;line-height:1.1;color:var(--cream);font-weight:900;letter-spacing:.02em;text-transform:none}.top b span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:#bcd9c3}
 .out{background:none;border:2px solid var(--edge);color:var(--cream);border-radius:10px;padding:6px 11px;font:900 13px Lato,system-ui,sans-serif;cursor:pointer}
-.hero{margin:0 -14px;background:#0f3a6b url({{hero.img}}) center top/cover no-repeat;aspect-ratio:{{hero.ratio}};position:relative}
+.hero{margin:0 -14px;background:#06240f url({{hero.img}}) center top/cover no-repeat;aspect-ratio:{{hero.ratio}};position:relative}
 .hello{margin:16px 0 12px;position:relative;text-align:center}
 .hello span{display:inline-block;background:var(--green);color:var(--cream);border:3px solid var(--edge);border-radius:12px;padding:8px 18px;font-size:22px;line-height:1.15}
 .panel{background:var(--cream);border:3px solid var(--edge);border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
@@ -480,7 +482,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <!--/IF has_reviews--><!--IF has_coupons--><!--INCLUDE cpn.css-->
 <!--/IF has_coupons--><!--IF waitlist--><!--INCLUDE wl.css-->
 <!--/IF waitlist--><!--INCLUDE dark.css--></style>
-<script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#0c3a20}</style><meta name="theme-color" content="#0c3a20"></head>
+<script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#06240f}</style><meta name="theme-color" content="#06240f"></head>
 <body>
 <div class="mv hide" id="mv" role="dialog" aria-modal="true" aria-label="{{name_poss}} menu"><div class="bar2"><b>The menu</b><button type="button" id="mz">Zoom in</button><button type="button" id="mx">Close</button></div><div class="sc"><!--IF printedMenu--><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}"><!--/IF printedMenu--></div></div>
 <div class="fmbk hide" id="fmBk"></div>
@@ -750,7 +752,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
      mn.addEventListener('click',function(){if(S.cart[x[0]]>1)S.cart[x[0]]--;else delete S.cart[x[0]];save();renderMenu();updateCart()});pl.addEventListener('click',function(){S.cart[x[0]]++;save();renderMenu();updateCart()});
      st.appendChild(mn);st.appendChild(el('span',null,q));st.appendChild(pl);ac.appendChild(st)}
     row.appendChild(ac);d.appendChild(row)});B.appendChild(d)})}
- var BROWSE=false;function showJoin(){if(window.FMCLOSE)window.FMCLOSE();BROWSE=false;paint();var f=$('nm');window.scrollTo(0,0)}
+ var BROWSE={{browse_init}};function showJoin(){if(window.FMCLOSE)window.FMCLOSE();BROWSE=false;paint();var f=$('nm');window.scrollTo(0,0)}
  function paint(){
   if(FACEPAINT)FACEPAINT();if(RESPAINT)RESPAINT();if(WLPAINT)WLPAINT();if(CPPAINT)CPPAINT();document.body.classList.toggle('guest',!S.on);$('ov').classList.toggle('hide',S.on||BROWSE);$('sMain').classList.toggle('lock',!S.on&&!BROWSE);try{$('sMain').inert=(!S.on&&!BROWSE)}catch(e){}
   if(!S.on){var bt0=$('bot');if(bt0){if(BROWSE)bt0.classList.remove('hide');else bt0.classList.add('hide')}$('pts').textContent='$0.00';$('hn').textContent='';if(BROWSE){drawLocs();drawDays();renderMenu()}updateCart();return}

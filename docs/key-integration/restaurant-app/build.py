@@ -263,6 +263,12 @@ def derive(b):
     c['start_cents'] = sc
     c['has_start'] = sc > 0
     c['start_usd'] = '$%d' % (sc // 100) if sc % 100 == 0 else '$%.2f' % (sc / 100)
+    hm = {'title': b['legalName'], 'ogTitle': b['legalName'], 'description': 'Order ahead, see the menu, find a location and earn rewards at ' + b['legalName'] + '.', 'ogImage': (b.get('hero') or {}).get('landscape') or (b.get('hero') or {}).get('img', '')}
+    hm.update(b.get('home') or {})
+    c['home'] = hm
+    c['site_base'] = 'https://keytechnologies.si/' + b['outDir'].strip('/') + '/'
+    c['is_home'] = False
+    c['browse_init'] = 'false'
     gr = {'cols': 4}
     gr.update(b.get('grid') or {})
     c['grid'] = gr
@@ -419,6 +425,17 @@ def build(slug):
             text = harden_csp(text)
         open(os.path.join(out, tf), 'w', encoding='utf-8').write(text)
         made.append(tf)
+        if tf == 'rewards.html':
+            # the HOME page (Shane 2026-12-22): the same app, but it opens on the menu with no sign-up box on top, and carries the website's own share card
+            ctx_h = dict(ctx, is_home=True, browse_init='true')
+            th = open(os.path.join(tdir, tf), encoding='utf-8').read()
+            th = re.sub(r'<!--INCLUDE ([\w.]+)-->', lambda m: open(os.path.join(tdir, 'parts', m.group(1)), encoding='utf-8').read(), th)
+            th = render(th, ctx_h, slug + '/index.html')
+            th = apply_theme(th, b['theme'])
+            check_words(slug + '/index.html', th)
+            th = harden_csp(th)
+            open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(th)
+            made.append('index.html')
     # web-app manifest ("Add to Home Screen")
     man = {'name': b['name'] + ' Rewards', 'short_name': b['name'], 'description': 'Order ahead, send your receipt and earn rewards at ' + b['legalName'] + '.',
            'start_url': 'rewards.html', 'scope': './', 'display': 'standalone', 'orientation': 'portrait',
