@@ -716,7 +716,9 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   var fmo=!$('fm').classList.contains('hide'),ff=$('fmF'),fc=$('fmCart');ff.classList.toggle('hide',!(fmo&&n>0));if(fmo&&n>0){fc.textContent='';fc.appendChild(el('span',null,'View cart ('+n+')'));fc.appendChild(el('span',null,usd(cartTotal())))}
   b.classList.toggle('hide',!show);document.body.classList.toggle('hascart',show);
   if(show){b.textContent='';b.appendChild(el('span',null,'View cart ('+n+')'));b.appendChild(el('span',null,usd(cartTotal())))}
-  var c=$('chip');c.textContent='';c.appendChild(el('span',null,'You have '));var bb=el('b',null,usd(S.pts)+' in rewards');c.lastChild.appendChild(bb);var go=el('button',null,'My rewards');go.type='button';go.addEventListener('click',function(){showTab('rw')});c.appendChild(go)}
+  var c=$('chip');c.textContent='';
+  if(!S.on){var gt='{{rewards.firstBillPct}}% off your first bill';<!--IF has_start-->gt='Start with {{start_usd}} in rewards';<!--/IF has_start-->c.appendChild(el('b',null,gt));var gj=el('button',null,'Join');gj.type='button';gj.addEventListener('click',showJoin);c.appendChild(gj);return}
+  c.appendChild(el('span',null,'You have '));var bb=el('b',null,usd(S.pts)+' in rewards');c.lastChild.appendChild(bb);var go=el('button',null,'My rewards');go.type='button';go.addEventListener('click',function(){showTab('rw')});c.appendChild(go)}
 
  var POP={{json:d_popular}};
  var DESC={};MENU.forEach(function(g){g.i.forEach(function(x){DESC[x[0]]=x[2]})});
