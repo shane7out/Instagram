@@ -486,7 +486,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <!--/IF waitlist--><!--INCLUDE dark.css--></style>
 <script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#06240f}</style><meta name="theme-color" content="#06240f"></head>
 <body>
-<div class="mv hide" id="mv" role="dialog" aria-modal="true" aria-label="{{name_poss}} menu"><div class="bar2"><b>The menu</b><button type="button" id="mz">Zoom in</button><button type="button" id="mx">Close</button></div><div class="sc"><!--IF printedMenu--><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}"><!--/IF printedMenu--></div></div>
+<div class="mv hide" id="mv" role="dialog" aria-modal="true" aria-label="{{name_poss}} menu"><div class="bar2"><b>The menu</b><button type="button" id="mz" hidden>Zoom in</button><button type="button" id="mx">Close</button></div><div class="sc"><!--IF printedMenu--><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}"><!--/IF printedMenu--></div></div>
 <div class="fmbk hide" id="fmBk"></div>
 <div class="ipw hide" id="ip"><div class="ipc" role="dialog" aria-modal="true" aria-label="Choose how many"><button type="button" class="ipx" id="ipX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="ipB"></div></div></div>
 <div class="fm hide" id="fm" role="dialog" aria-modal="true" aria-label="Full menu"><div class="fmh"><b>Full menu</b><button type="button" class="fmx" id="fmX" aria-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="fms"><input id="fmSearch" type="search" inputmode="search" autocomplete="off" maxlength="40" placeholder="Search the menu" aria-label="Search the menu"></div><div class="fmb"><div id="menuBox" class="menubox"></div></div><div class="fmf hide" id="fmF"><button type="button" class="btn" id="fmCart"></button></div></div>
@@ -531,14 +531,15 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 
  <div id="vMenu">
   <!--IF faceLogin--><div id="faceNudge" class="panel facec monly hide"><b>Sign in faster next time</b><span>Use your face, or a 6-digit PIN, instead of waiting for an email link. Both are optional. Your phone checks your face and we never see it.</span><button type="button" class="btn" id="faceNudgeOn">Turn on face sign-in</button><button type="button" class="btn" id="pinNudgeOn">Use a 6-digit PIN</button><button type="button" class="mbtn" id="faceNudgeNo" style="color:var(--deep)">Not now</button></div><!--/IF faceLogin-->
-  <div class="two2 one fmtop"><button type="button" class="sbtn" id="fmOpen">Full menu</button></div>
+  <div class="two2 fmtop<!--IFNOT printedMenu--> one<!--/IFNOT printedMenu-->"><!--IF printedMenu--><button type="button" class="sbtn" id="lookMenu" data-menu>Look at the menu</button><!--/IF printedMenu--><button type="button" class="sbtn sbtn-go" id="fmOpen">Order from the menu</button></div>
+  <!--IF has_locs--><section class="panel findus" id="findUs" aria-label="Addresses and phone numbers"><h2>Find us</h2>{{raw:loc_block}}</section><!--/IF has_locs-->
   <section class="joinc guestok" aria-label="Join {{name}} Rewards"><b>Join {{name}} Rewards</b><span>{{rewards.firstBillPct}}% off your first bill, and {{rewards.backPct}}% back in rewards on every bill.</span><button type="button" class="btn joinbtn">Sign up or sign in</button></section>
   <section id="promo" class="promo hide" aria-label="Your welcome offer: {{rewards.firstBillPct}}% off your first bill"><small>Your welcome offer</small><h2>{{rewards.firstBillPct}}% off</h2><p>your first bill</p><p class="pnote">Show this code to your server, or order here and it is taken off for you.</p><div class="pcode">Code <b id="promoCode"></b></div></section>
 <!--IF map-->  <img class="wmap" src="{{map.img}}" alt="{{map.alt}}" width="{{map.w}}" height="{{map.h}}">
 <!--/IF map-->  <p class="sinceln"><span class="sl">Serving {{city}} since {{since}}:</span><span class="sl"><b><span class="yn">{{years_now}}</span> years</b> and counting.</span></p>
   <div class="chip2" id="chip"></div>
   <!--IF tables_ui--><div class="{{table_row_class}}"><!--IF reservations--><button type="button" class="sbtn" id="rsOpen">Reserve a table</button><!--/IF reservations--><!--IF waitlist--><button type="button" class="sbtn" id="wlOpen">Join the waitlist</button><!--/IF waitlist--></div><!--IF reservations--><div id="rsMine" class="hide"></div><!--/IF reservations--><!--IF waitlist--><div id="wlMine" class="hide"></div><!--/IF waitlist-->
-  <!--/IF tables_ui--><div class="two2"><!--IF printedMenu--><button type="button" class="sbtn" data-menu>Printed menu</button><!--/IF printedMenu--><a class="sbtn" href="#specSec" id="goSpec">Specials by day</a></div>
+  <!--/IF tables_ui--><div class="two2 one"><a class="sbtn" href="#specSec" id="goSpec">Specials by day</a></div>
   <!--IF has_play--><div class="two2 one"><button type="button" class="sbtn" id="spOpen">Spin the wheel &middot; {{play.title}}</button></div>
   <!--/IF has_play--><!--IF extras_row--><div class="{{extras_row_class}}"><!--IF giftCards--><button type="button" class="sbtn" id="gcOpen">Gift cards</button><!--/IF giftCards--><!--IF show--><button type="button" class="sbtn" id="shOpen">{{show.button}}</button><!--/IF show--></div>
   <!--/IF extras_row--><div class="two2 one"><button type="button" class="sbtn" id="rcGo">Send receipt, earn rewards</button></div>
@@ -548,7 +549,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <div class="rib" id="popHead">Popular</div>
   <div id="popBox" class="rgrid pop"></div>
   <div class="two2 one"><button type="button" class="sbtn" id="fmOpen2">See the full menu</button></div>
-<!--IF printedMenu-->  <div class="panel mcard3" id="menuInline"><b>Our menu</b><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}" data-menu role="button" tabindex="0" loading="lazy"><button class="btn" type="button" data-menu>Zoom in on the menu</button></div>
+<!--IF printedMenu-->  <div class="panel mcard3" id="menuInline"><b>Our menu</b><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}" data-menu role="button" tabindex="0" loading="lazy"></div>
 <!--/IF printedMenu-->  <div class="rib tgt" id="specSec">Specials by day</div>
   <div class="panel days" id="dayList"></div>
 <!--IF weekly--> <div class="rib">This week's specials</div>
@@ -614,7 +615,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <div id="lb" class="lb hide" role="dialog" aria-modal="true" aria-label="Photo"><div class="lbb"><span id="lbn"></span><button type="button" id="lbP">Back</button><button type="button" id="lbN">Next</button><button type="button" id="lbX">Close</button></div><img id="lbI" alt=""><p id="lbC"></p></div>
 <div class="toast2 hide" id="toast2" role="status"></div>
 <div class="jnudge hide" id="jnudge" role="status"><span>Join {{name_poss}} Rewards. It is free: {{rewards.firstBillPct}}% off your first bill and {{rewards.backPct}}% back.</span><button type="button" id="jnGo">Join</button></div>
-<div class="foot"><img src="img/logo-round.png" alt="" width="58" height="58"><a class="callnum" href="tel:{{phone_tel}}" aria-label="Call {{name}} at {{phone}}"><small>Tap to call</small><b>{{phone}}</b></a><a class="textbtn" href="sms:{{phone_tel}}" aria-label="Text {{name}} at {{phone}}">Or text us<small>We text back as soon as we can.</small></a><span class="locs">{{raw:loc_summary}}</span></div>
+<div class="foot"><img src="img/logo-round.png" alt="" width="58" height="58"><a class="callnum" href="tel:{{phone_tel}}" aria-label="Call {{name}} at {{phone}}"><small>Tap to call</small><b>{{phone}}</b></a><a class="textbtn" href="sms:{{phone_tel}}" aria-label="Text {{name}} at {{phone}}">Or text us<small>We text back as soon as we can.</small></a><div class="floc"><b>Find us</b>{{raw:loc_block}}</div></div>
 <script>
 (function(){
  var RVOPEN=null,DEMO_FRESH=true,RES={{json:reservations}},RESOPEN=null,RESPAINT=null,RESBOT=null,WL={{json:waitlist}},WLOPEN=null,WLPAINT=null,WLBOT=null,GCOPEN=null,SHOPEN=null,CPPAINT=null,CPBOT=null,SPOPEN=null,SPBOT=null,JPADD=null,FACESNAP=null,FACEPAINT=null,KEY='{{storage.app}}',$=function(i){return document.getElementById(i)};

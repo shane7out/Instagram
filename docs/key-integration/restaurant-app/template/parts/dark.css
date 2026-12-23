@@ -97,3 +97,19 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 .jtop{max-width:320px;min-height:68px;padding:14px 22px 13px;border-radius:16px;border:1.5px solid rgba(244,236,201,.55);background:linear-gradient(180deg,#14894a 0%,#0a6a31 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px rgba(0,0,0,.38);font:900 19px/1.2 Lato,system-ui,sans-serif;letter-spacing:.1px;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .jtop small{margin-top:5px;font:700 14.5px Lato,system-ui,sans-serif;color:#f4ecc9;opacity:.92}
 .jtop:active{transform:scale(.98)}
+
+/* Shane 2026-12-23: the menu is wide, almost full screen; two clear choices at the top */
+.sbtn-go{background:#06722f!important;color:#fff!important;border-color:#8fbfa0!important}
+@media (max-width:599px){.mcard3{margin-left:-10px;margin-right:-10px;padding:14px 0 16px}.mcard3>b{padding:0 12px}.mcard3 img{border-radius:0;border-left:0;border-right:0}.mcard3 .btn{margin-left:12px;margin-right:12px;width:calc(100% - 24px)}
+.fm{inset:calc(6px + var(--igtop)) 4px 4px;max-width:none;border-radius:14px}.fm .fmb{padding:10px 8px}}
+@media (max-width:599px){#menuBox .it{grid-template-columns:76px minmax(0,1fr) auto!important;gap:4px 10px!important;padding:12px 8px!important}#menuBox .it .ith,#menuBox .it .noph.ith{width:76px;height:76px}#menuBox .it .add{padding:6px 12px;min-width:58px}}
+
+/* Shane 2026-12-23: addresses and phone numbers everywhere, the address itself is the link (no extra buttons) */
+.findus{padding:14px 12px 6px;text-align:center}.findus h2{margin:0 0 8px;font:900 21px Lato,system-ui,sans-serif;color:#06722f}
+.lblk{display:block}.lrow{padding:12px 4px 14px;border-top:1px solid rgba(6,114,47,.25);text-align:center}.lrow:first-child{border-top:0}
+.lrow b{display:block;font:900 19px Lato,system-ui,sans-serif;margin:0 0 3px}
+.laddr{display:block;color:#06722f;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:4px 0}.laddr address{font:800 18px/1.35 Lato,system-ui,sans-serif;font-style:normal;margin:0}
+.lph{display:inline-block;color:#06722f;font:900 20px Lato,system-ui,sans-serif;text-decoration:none;padding:8px 6px;margin-top:2px}
+.foot{flex-wrap:wrap}.floc{width:100%;max-width:360px;margin:6px auto 0;text-align:center}.floc>b{display:block;font:900 20px Lato,system-ui,sans-serif;margin:0 0 4px;color:#f4ecc9}
+.foot .lrow{border-top:1px solid rgba(244,236,201,.22)}.foot .lrow b{color:#f4ecc9;font-size:18px}.foot .laddr,.foot .lph{color:#f1faf4}
+.limg{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:480/192;object-fit:cover;margin:0 auto 10px;border-radius:12px;border:2px solid #8fbfa0;background:#06240f}.foot .limg{display:none}

@@ -11,7 +11,7 @@ come from the template, so a bug fix or a new feature is made once and every res
 
 Output goes to sites/key-technologies/<outDir>/ . Nothing is downloaded, installed or sent anywhere.
 """
-import colorsys, copy, glob, html as _html, json, os, re, shutil, sys
+import colorsys, copy, glob, html as _html, json, os, re, shutil, sys, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -382,6 +382,18 @@ def derive(b):
     c['has_mascot'] = bool(b['mascot_symbol'])
     # locations summary + keyword lists for the helper
     c['bot_where_words'] = json.dumps(['where', 'address', 'location', 'directions', 'near'] + sum([l.get('keys', []) for l in d.get('locations', [])], []) + b.get('botWhereWords', []))
+    # every address and phone number, as plain links (Shane 2026-12-23: easy to find, on every page)
+    rows = []
+    for l in d.get('locations', []):
+        addr = l['a1'] + ', ' + l['a2']
+        q = re.sub(r'\s*#\S+', '', addr)
+        maps = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(q)
+        tel = '+1' + re.sub(r'\D', '', l['ph'])[-10:]
+        pic = ('<img class="limg" src="%s" alt="%s storefront" width="480" height="192" loading="lazy">' % (_esc(l['img']), _esc(l['n']))) if l.get('img') else ''
+        rows.append('<div class="lrow">' + pic + '<b>%s</b><a class="laddr" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s, %s. Opens the map."><address>%s<br>%s</address></a><a class="lph" href="tel:%s" aria-label="Call %s at %s">%s</a></div>' % (
+            _esc(l['n']), maps, _esc(l['n']), _esc(addr), _esc(l['a1']), _esc(l['a2']), tel, _esc(l['n']), _esc(l['ph']), _esc(l['ph'])))
+    c['loc_block'] = '<div class="lblk">' + ''.join(rows) + '</div>' if rows else ''
+    c['has_locs'] = bool(rows)
     c['bot_food_words'] = json.dumps(['menu', 'food', 'eat', 'hungry'] + b.get('botFoodWords', []))
     return c
 

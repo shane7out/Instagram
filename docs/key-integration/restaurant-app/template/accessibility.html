@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style>html,body{background:#0c3a20}</style>
+<meta charset="utf-8"><style>html,body{background:#0c3a20}.lblk{display:block}.lrow{padding:12px 0 14px;border-top:1px solid #cfe0d5}.lrow:first-child{border-top:0}.lrow b{display:block;font-size:19px;margin:0 0 3px}.laddr{display:block;color:#06722f;text-decoration:underline;padding:4px 0}.laddr address{font-style:normal;font-size:17px;font-weight:700;line-height:1.4;margin:0}.lph{display:inline-block;color:#06722f;font-weight:900;font-size:19px;text-decoration:none;padding:8px 0}
+.limg{display:block;width:100%;max-width:340px;height:auto;border-radius:12px;margin:0 0 8px}
+</style>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -34,4 +36,4 @@ h2{margin:22px 0 6px;font:900 20px/1.25 Lato,sans-serif;color:var(--green)}p,li{
 <p>Some older pictures may have short descriptions. The menu picture of the printed menu is also available as text in the menu. We keep improving.</p>
 <h2>Need help or found a barrier?</h2>
 <p>Call {{phone}} and tell us what you could not use. We will help you place an order or join the program by phone, and we will work on fixing it. You can also order by phone at any time.</p>
-</article></main></body></html>
+<!--IF has_locs--><h2>Our locations</h2><p>Addresses and phone numbers for every {{name}} location.</p>{{raw:loc_block}}<!--/IF has_locs--></article></main></body></html>
