@@ -123,3 +123,11 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 .payam{grid-area:am;display:flex;align-items:center;gap:4px;font:900 20px Lato,system-ui,sans-serif;color:#0b4a26}.payam input{width:92px;padding:10px 8px;border:2px solid #8fbfa0;border-radius:10px;font:800 19px Lato,system-ui,sans-serif;text-align:right;background:#fbfdfb;color:#1d1a12}
 .os .payw .paynote,.payw .paynote{color:#2f5240!important}.os .payw .paysplit,.payw .paysplit{color:#2f5240!important}.os .payw .gmsg{color:#8a4b00}
 #os label[for=ordNote]{color:#d9ebde!important}
+
+/* Shane 2026-12-23: no "Find us" title; one green zoomable map beside the addresses */
+.findus{padding:10px 12px 6px}.fgrid{display:block}
+.fmap{margin:6px 0 10px}.fmtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}.fmapt{padding:9px 4px;border:2px solid #8fbfa0;border-radius:10px;background:#fbfdfb;color:#0b6b34;font:900 14.5px/1.15 Lato,system-ui,sans-serif;min-height:42px;cursor:pointer}.fmapt[aria-pressed=true]{background:#06722f;color:#fff;border-color:#06722f}
+.fmw{position:relative;border:3px solid #8fbfa0;border-radius:16px;overflow:hidden;background:#cfe6d6;box-shadow:0 8px 22px rgba(0,0,0,.35)}.fmapf{display:block;width:100%;height:320px;border:0}
+.fmtint{position:absolute;inset:0;pointer-events:none;background:#8fd0a6;mix-blend-mode:multiply}
+.fmn{display:block;margin:7px 4px 0;font:600 13px/1.3 Lato,system-ui,sans-serif;color:#3d5a49;text-align:center}
+@media (min-width:760px){.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.fmap{margin:0;position:sticky;top:96px}.fmapf{height:420px}}

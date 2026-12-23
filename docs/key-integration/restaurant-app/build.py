@@ -394,6 +394,17 @@ def derive(b):
             _esc(l['n']), maps, _esc(l['n']), _esc(addr), _esc(l['a1']), _esc(l['a2']), tel, _esc(l['n']), _esc(l['ph']), _esc(l['ph'])))
     c['loc_block'] = '<div class="lblk">' + ''.join(rows) + '</div>' if rows else ''
     c['has_locs'] = bool(rows)
+    # one green, zoomable map with a button per location (Shane 2026-12-23)
+    mp = ''
+    if rows and c.get('locationMaps'):
+        locs = d.get('locations', [])
+        def mq(l):
+            return 'https://www.google.com/maps?q=' + urllib.parse.quote(re.sub(r'\s*#\S+', '', l['a1'] + ', ' + l['a2'])) + '&z=15&output=embed'
+        tabs = ''.join('<button type="button" class="fmapt" data-src="%s" aria-pressed="%s">%s</button>' % (_esc(mq(l)), 'true' if i == 0 else 'false', _esc(l.get('short') or l['n'])) for i, l in enumerate(locs))
+        mp = ('<div class="fmap"><div class="fmtabs" role="group" aria-label="Choose a location on the map">' + tabs + '</div>'
+              '<div class="fmw"><iframe class="fmapf" title="Map of our locations. Drag to move, pinch or use the plus and minus buttons to zoom." loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" src="' + _esc(mq(locs[0])) + '"></iframe><div class="fmtint" aria-hidden="true"></div></div>'
+              '<small class="fmn">Drag to move around. Pinch or use the plus and minus to zoom. Map by Google Maps.</small></div>')
+    c['loc_map'] = mp
     c['bot_food_words'] = json.dumps(['menu', 'food', 'eat', 'hungry'] + b.get('botFoodWords', []))
     return c
 
