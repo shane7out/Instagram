@@ -246,6 +246,7 @@ def derive(b):
     low = name.lower()
     c['name_poss'] = name if low.endswith(("'s", '\u2019s')) else (name + "'" if low.endswith('s') else name + "'s")
     c['helper_c'] = b['helper']['name'].replace("'", '\u2019')
+    c['helper_on'] = not b['helper'].get('hide', False)
     digits = re.sub(r'\D', '', b['phone'])
     c['phone_tel'] = '+1' + digits[-10:]
     c['kind_h'] = _esc(b['kind'])
