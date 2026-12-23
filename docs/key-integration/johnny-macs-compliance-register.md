@@ -71,3 +71,5 @@ HONEST LIMIT: no website can make a business "impossible to sue". This register 
 
 ## REVIEW HABIT (standing rule, see CLAUDE.md)
 Every time Johnny Mac's pages change: (1) does the new thing collect data or make a claim? (2) is it in the Terms/Privacy? (3) update the effective date if the pages change; (4) add anything new to this register and tell Shane in the reply.
+
+28. Payment choice at checkout (2026-12-23): the guest picks Cash or Credit card, or splits between up to 3 payments. The app charges nothing and has no card-number field; it only records how the guest will pay at pickup. Wording says so on the screen. Before taking cards in the app: a payment processor (new outside host, Shane's OK first), card-data rules (PCI, use the processor's own form), refund and receipt wording in the Terms, and attorney review. Tax is added at the register.
