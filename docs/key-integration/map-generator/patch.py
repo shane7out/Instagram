@@ -46,6 +46,12 @@ s="V=%d\n"%V+s
 rep("return disc(498,y-14,32,n,star)+","return pinv(543,y+12,23,n,star,V)+")
 rep('<text x="548" y="{y}"','<text x="593" y="{y}"')
 rep('<text x="548" y="{y+32}"','<text x="593" y="{y+32}"')   # whole picture centred: legend moved 45 right with the lens
+# 4b) 2026-12-23 (Shane: "this needs to be easier to read"): bigger legend words, plain white names, a light second line, a shorter first line so nothing runs off the picture
+rep('<text x="593" y="{y+32}"','<text x="593" y="{y+44}"')
+rep('font-size="38" fill="#f3e8cb" letter-spacing="1">{name}','font-size="44" fill="#ffffff" letter-spacing="0">{name}')
+rep('font-size="24" fill="#ffe566" letter-spacing="1">{sub}','font-size="30" fill="#c9f5ee" letter-spacing="0">{sub}')
+rep("'HENDERSON · THE ORIGINAL SINCE 1983'","'HENDERSON · THE ORIGINAL'")
+rep("row(1,905,","row(1,893,");rep("row(2,1005,","row(2,1008,");rep("row(3,1105,","row(3,1123,")   # more air between the three rows
 # 5) main map: Nevada and Utah stand out, labels moved
 rep("""<path d="{pth(HI_NV,True)}" fill="#ffe566" fill-opacity=".55"/><path d="{pth(HI_UT,True)}" fill="#ffe566" fill-opacity=".55"/>'""","""<path d="{pth(HI_NV,True)}" fill="#ffe566" fill-opacity=".8"/><path d="{pth(HI_UT,True)}" fill="#ffe566" fill-opacity=".8"/>'""")
 rep("layer+=''.join(f'<path d=\"{pth(l)}\" fill=\"none\" stroke=\"#0b3d1f\" stroke-opacity=\".8\" stroke-width=\"2.8\"","layer+=f'<path d=\"{pth(HI_NV,True)}\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"{pth(HI_UT,True)}\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>'\nlayer+=''.join(f'<path d=\"{pth(l)}\" fill=\"none\" stroke=\"#0b3d1f\" stroke-opacity=\".8\" stroke-width=\"2.8\"")
