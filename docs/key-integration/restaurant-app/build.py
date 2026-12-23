@@ -438,7 +438,7 @@ def build(slug):
             made.append('index.html')
     # web-app manifest ("Add to Home Screen")
     man = {'name': b['name'] + ' Rewards', 'short_name': b['name'], 'description': 'Order ahead, send your receipt and earn rewards at ' + b['legalName'] + '.',
-           'start_url': 'rewards.html', 'scope': './', 'display': 'standalone', 'orientation': 'portrait',
+           'start_url': 'index.html', 'scope': './', 'display': 'standalone', 'orientation': 'portrait',
            'background_color': apply_theme('#0c3a20', b['theme']), 'theme_color': apply_theme('#0b3d1f', b['theme']),
            'icons': [{'src': 'img/app-icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any maskable'},
                      {'src': 'img/app-icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}

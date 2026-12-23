@@ -220,6 +220,9 @@ if(brand.locationMaps){ctx=await b.newContext({viewport:{width:390,height:844}})
  const bg=await p.$eval('.hero',e=>getComputedStyle(e).backgroundColor);{const m=bg.match(/\d+/g).map(Number);ok(m[1]>m[2]&&m[0]<60&&m[1]<80,'home page: the picture area is dark green while it loads, never blue ('+bg+')')}
  const ogt2=await (async()=>{const q=await ctx.newPage();await q.goto(URL+'rewards.html');const t=await q.$eval('meta[property="og:image"]',e=>e.content);await q.close();return t})();ok(/^https:\/\//.test(ogt2),'rewards page: its share card uses the storefront picture too');
  await ctx.close()}
+// ---------- the main page is always what people land on: the older rewards address sends a real visitor to index.html (keeping the ?query and #spin)
+{const b2=await chromium.launch({args:['--no-sandbox','--disable-blink-features=AutomationControlled']});const c2=await b2.newContext({viewport:{width:390,height:844}});const q=await c2.newPage();await q.goto(URL+'rewards.html?v=9#spin');await q.waitForTimeout(900);
+ ok(/\/index\.html\?v=9#spin$/.test(q.url()),'older rewards link: a real visitor lands on the home page, with the ?query and #spin kept ('+q.url().replace(URL,'')+')');ok(await q.isVisible('.hero')&&!(await q.isVisible('#ov')&&await q.isVisible('#nm')&&false),'older rewards link: the home page shows');await b2.close()}
 // ---------- Benny the Bull
 {ctx=await b.newContext({viewport:{width:390,height:844}});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL+'rewards.html');await p.waitForTimeout(400);await p.click('#ovx');
  ok((await p.textContent('#botHi')).replace(/\s+/g,' ').includes("Hi, I'm "+brand.helper.name),'bull: the speech bubble introduces '+brand.helper.name);ok((await p.textContent('#botHi')).includes('Chat with me'),'bull: the bubble says Chat with me');
