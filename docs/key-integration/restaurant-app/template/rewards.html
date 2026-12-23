@@ -544,7 +544,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <div id="today" class="today hide"></div>
   <div id="mine" class="mine hide"></div>
   <!--IF has_coupons--><div id="cpn" class="cpn hide"></div><!--/IF has_coupons-->
-  <div class="rib">Popular</div>
+  <div class="rib" id="popHead">Popular</div>
   <div id="popBox" class="rgrid pop"></div>
   <div class="two2 one"><button type="button" class="sbtn" id="fmOpen2">See the full menu</button></div>
 <!--IF printedMenu-->  <div class="panel mcard2"><img src="{{printedMenu.img}}" alt="" width="96" height="120"><div><b>The printed menu</b><small>The menu as printed in the restaurant.</small><button class="btn" type="button" data-menu>Open the menu</button></div></div>
@@ -918,7 +918,7 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  var hb=$('homeBtn');function hs(){hb.classList.toggle('gone',(window.scrollY||document.documentElement.scrollTop||0)<120)}window.addEventListener('scroll',hs,{passive:true});hs();
  function goHome(){showTab('menu');window.scrollTo(0,0)}
  $('homeBtn').addEventListener('click',function(){close();goHome()});
- dd.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){var g=b.getAttribute('data-go');close();if(g==='join')showJoin();else if(g==='home')goHome();else if(g==='review'){if(RVOPEN)RVOPEN()}else if(g==='fullmenu'){showTab('menu');if(window.FMOPEN)window.FMOPEN()}else if(g==='reserve'){if(RESOPEN)RESOPEN()}else if(g==='waitlist'){if(WLOPEN)WLOPEN()}else if(g==='play'){if(SPOPEN)SPOPEN()}else if(g==='gift'){if(GCOPEN)GCOPEN()}else if(g==='show'){if(SHOPEN)SHOPEN()}else{showTab(g);window.scrollTo(0,0)}}else if(e.target.closest('a'))close()});
+ dd.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){var g=b.getAttribute('data-go');close();if(g==='join')showJoin();else if(g==='home')goHome();else if(g==='review'){if(RVOPEN)RVOPEN()}else if(g==='fullmenu'){showTab('menu');if(window.FMOPEN)window.FMOPEN()}else if(g==='menu'){showTab('menu');setTimeout(function(){var t=$('popHead');if(t){var y=t.getBoundingClientRect().top+window.pageYOffset-150;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}},60)}else if(g==='reserve'){if(RESOPEN)RESOPEN()}else if(g==='waitlist'){if(WLOPEN)WLOPEN()}else if(g==='play'){if(SPOPEN)SPOPEN()}else if(g==='gift'){if(GCOPEN)GCOPEN()}else if(g==='show'){if(SHOPEN)SHOPEN()}else{showTab(g);window.scrollTo(0,0)}}else if(e.target.closest('a'))close()});
  document.addEventListener('click',function(e){if(!dd.classList.contains('hide')&&!dd.contains(e.target))close()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  $('out').addEventListener('click',close)})();
