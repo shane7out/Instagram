@@ -547,7 +547,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <div class="rib" id="popHead">Popular</div>
   <div id="popBox" class="rgrid pop"></div>
   <div class="two2 one"><button type="button" class="sbtn" id="fmOpen2">See the full menu</button></div>
-<!--IF printedMenu-->  <div class="panel mcard2"><img src="{{printedMenu.img}}" alt="" width="96" height="120"><div><b>The printed menu</b><small>The menu as printed in the restaurant.</small><button class="btn" type="button" data-menu>Open the menu</button></div></div>
+<!--IF printedMenu-->  <div class="panel mcard3" id="menuInline"><b>Our menu</b><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}" data-menu role="button" tabindex="0" loading="lazy"><button class="btn" type="button" data-menu>Zoom in on the menu</button></div>
 <!--/IF printedMenu-->  <div class="rib tgt" id="specSec">Specials by day</div>
   <div class="panel days" id="dayList"></div>
 <!--IF weekly--> <div class="rib">This week's specials</div>
