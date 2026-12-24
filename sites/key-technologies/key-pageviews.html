@@ -449,7 +449,7 @@
   @media (max-width:899px){
     .tabs{flex-wrap:wrap;overflow:visible;gap:6px;padding:0 0 10px;}
     .tabs button{flex:1 1 auto;padding:0 10px;font-size:13.5px;min-height:40px;}
-    #range{width:116px;min-width:0;flex:none;}
+    #range,#site{width:116px;min-width:0;flex:none;}
   }
 
   /* the "more" menu */
@@ -687,6 +687,8 @@
     <div class="in">
       <div class="bar">
         <a class="ttl" href="index.html" aria-label="Visitors. Back to the Key Technologies website"><img src="brand/key-gold.svg" alt="" width="32" height="15" style="display:inline-block;vertical-align:middle;margin-right:2px"><h1 style="font:inherit;margin:0;line-height:1.2">Visitors</h1></a>
+        <label class="sr" for="site">Which website</label>
+        <select id="site"><option value="all" selected>Both websites</option><option value="kt">KeyTechnologies.si</option><option value="jm">Johnny Mac's</option></select>
         <label class="sr" for="range">Time range</label>
         <select id="range">
           <option value="1" selected>24 hours</option>
@@ -812,6 +814,7 @@ var PAGE_LABELS = {
 };
 function pageName(key) {
   var p = String(key).replace(/__/g, "/").replace(/_html$/, ".html");
+  var jm = /^johnny-macs-demo\/(.*)\.html$/.exec(p); if (jm) { var JL = { "index": "Home", "rewards": "Home (old link)", "terms": "Terms", "privacy": "Privacy", "accessibility": "Accessibility", "appetizers": "Appetizers" }; return "Johnny Mac's: " + (JL[jm[1]] || jm[1]); }
   if (PAGE_LABELS[p]) return PAGE_LABELS[p];
   var m = /^key-platform\/demos\/(.+)\.html$/.exec(p); if (m) return "Demo: " + m[1].replace(/-/g, " ");
   m = /^guides\/(.+)\.html$/.exec(p); if (m) return "Guide: " + m[1].replace(/-/g, " ");
@@ -1031,6 +1034,7 @@ $("refreshBtn").addEventListener("click", loadData);
 setInterval(function () { if (!document.hidden && !auto && !alertTimer && RAW && RAW.views && RAW.views.length) loadData(); }, 15000);
 
 $("range").addEventListener("change", render);
+if ($("site")) $("site").addEventListener("change", render);
 $("autoBtn").addEventListener("click", function () {
   var b = this;
   if (auto) { clearInterval(auto); auto = null; b.setAttribute("aria-pressed", "false"); b.textContent = "Auto-refresh: off"; }
@@ -1491,8 +1495,10 @@ function renderVideos(ve) {
 function render() {
   var days = Number($("range").value), cutoff = Math.max(days > 0 ? Date.now() - days * 86400000 : 0, LAUNCH);
   var keep = function (r) { return days === -1 ? r.t < LAUNCH : r.t >= cutoff; };
-  var views = RAW.views.filter(keep).filter(function (v) { return !isMe(v); });
-  var events = RAW.events.filter(keep).filter(function (e) { return !isMe(e); });
+  var siteSel = $("site") ? $("site").value : "all", isJM = function (p) { return /^johnny-macs-demo__/.test(String(p || "")); };
+  var siteOK = function (p) { return siteSel === "all" || (siteSel === "jm") === isJM(p); };
+  var views = RAW.views.filter(keep).filter(function (v) { return siteOK(v.page) && !isMe(v); });
+  var events = RAW.events.filter(keep).filter(function (e) { return siteOK(e.p) && !isMe(e); });
   // time on page and scroll depth, matched to a view by its code (keep the biggest value per view)
   var eng = {};
   events.forEach(function (e) { if (e.k === "d" && e.v) { var c = eng[e.v]; if (!c || (e.dur || 0) > c.dur) eng[e.v] = { dur: e.dur || 0, sc: e.sc || 0 }; } });

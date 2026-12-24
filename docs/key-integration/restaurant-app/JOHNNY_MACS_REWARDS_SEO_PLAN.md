@@ -22,3 +22,10 @@ Shane: Johnny Mac keeps his real website. This site becomes a second, side-by-si
 
 ## Gate before we switch indexing on
 Real photos in, demo wording out, lawyer review of Terms/Privacy/claims (compliance register), the database step run on Shane's Mac, wings claim report on file, Shane approves the name and the address. Then remove noindex on the public pages only.
+
+## Shane's list, 2026-12-24
+- STATS: the visit counter (pv.js) was already on Johnny Mac's home page; the privacy page already says so. The KeyTechnologies visitor report (key-pageviews.html, Shane's PIN) now has a "Which website" box: Both, KeyTechnologies.si, Johnny Mac's, and Johnny Mac pages show by name ("Johnny Mac's: Home"). Only the home page is counted today; the legal pages are not. Data lives in the same database under the page address, so nothing new is needed on the Mac.
+- TIME CLOCK: already built in the Team app (team.html: Time clock tab, plus Schedule, Swaps, Chat, Ideas, Points). Employees sign in with their own code (the footer "Team sign-in" link). Owner sees it on the owner screen Team tab. Nothing to build; it needs the database step to be shared between phones.
+- MERCH: not built. Needs Shane: the product list (shirts, hats, etc.), real photos, sizes, whether prices show, and how payment works (until the payment company exists: "Reserve" with no payment, like the class order on keytechnologies.si).
+- SEO: see above.
+- Also worth adding (ideas): catering request form, jobs/hiring page, events and live music calendar (Water Street Tavern), a Google Business Profile post kit, an email and text sign-up list with consent, in-store poster with the rewards QR, Apple/Google Wallet pass.
