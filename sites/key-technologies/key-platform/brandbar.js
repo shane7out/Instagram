@@ -1,3 +1,5 @@
+/* 2026-12-24: if a page is opened over plain http, switch to https (the PIN pad needs a secure page) */
+try{if(location.protocol==='http:'&&/(^|\.)keytechnologies\.si$/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash)}catch(e){}
 /* The KEYTECHNOLOGIES.SI brand bar on EVERY page (Shane, 2026-12-04: "keep it up there on everything, no matter what").
    Pages built on the standard shell already have the full header; the app-style screens (Key Rewards phone screens, owner pages, account pages)
    get this self-contained bar: sticky at the top, solid navy, a 2 px blue rule, the gold key + wordmark, a Home button and a Menu button.

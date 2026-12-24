@@ -1,3 +1,5 @@
+/* 2026-12-24: if a page is opened over plain http, switch to https (the PIN pad needs a secure page) */
+try{if(location.protocol==='http:'&&/(^|\.)keytechnologies\.si$/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash)}catch(e){}
 /* Key Technologies visitor counter: first-party database, plus one outside lookup (ipwho.is) for the rough city.
    Records, in this site's own database (no ad network):
      - one record per page view: which page, when, the page that linked here (address only, no query), screen width,

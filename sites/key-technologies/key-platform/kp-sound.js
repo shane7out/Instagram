@@ -1,3 +1,5 @@
+/* 2026-12-24: if a page is opened over plain http, switch to https (the PIN pad needs a secure page) */
+try{if(location.protocol==='http:'&&/(^|\.)keytechnologies\.si$/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash)}catch(e){}
 /* KEY Platform: a soft "tap" when you press a demo (the on/off switch was removed 2026-12-04).
    Sound is made in the browser (no audio files). It only plays after a tap or click. */
 (function(){

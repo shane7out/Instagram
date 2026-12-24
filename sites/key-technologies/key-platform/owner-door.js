@@ -1,3 +1,5 @@
+/* 2026-12-24: if a page is opened over plain http, switch to https (the PIN pad needs a secure page) */
+try{if(location.protocol==='http:'&&/(^|\.)keytechnologies\.si$/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash)}catch(e){}
 /* Owner shortcuts (Shane, final 2026-12-05). Tap or click the KeyTechnologies.si key at the top left several times quickly:
      THREE quick taps -> the OWNER SCREEN (key-owner.html, 2026-12-07: your Inbox on top and the visitor stats right below, one PIN sign-in),
      FOUR quick taps  -> the same owner screen (2026-12-07: one list of options, so no need to remember 3, 4 or 5),

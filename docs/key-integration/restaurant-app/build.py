@@ -237,6 +237,10 @@ def harden_csp(html):
     return html[:m.start(2)] + pol + html[m.end(2):]
 
 
+def slug_of(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
 def derive(b):
     """All the small variants of the brand name, phone, etc. the templates ask for."""
     c = copy.deepcopy({k: v for k, v in b.items() if not k.startswith('_')})
@@ -365,6 +369,13 @@ def derive(b):
     c['num_wl'] = 16 + (1 if c['reservations'] else 0)
     c['num_rev'] = c['num_play'] + (1 if c['has_play'] else 0)
     c['num_contact'] = 16 + (1 if c['has_reviews'] else 0) + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0) + (1 if c['giftCards'] else 0) + (1 if c['show'] else 0) + (1 if c['has_coupons'] else 0) + (1 if c['has_play'] else 0)
+    ld_locs = []
+    for l in d.get('locations', []):
+        mm = re.match(r'(.+),\s*([A-Z]{2})\s+(\d{5})', l['a2'])
+        ld_locs.append({'@type': 'Restaurant', 'name': b['legalName'] + ' - ' + l['n'], 'telephone': '+1-' + l['ph'], 'url': c['site_base'] + slug_of(l.get('short') or l['n']) + '.html',
+                        'address': {'@type': 'PostalAddress', 'streetAddress': l['a1'], 'addressLocality': mm.group(1) if mm else l['a2'], 'addressRegion': mm.group(2) if mm else '', 'postalCode': mm.group(3) if mm else '', 'addressCountry': 'US'}})
+    c['home_ld'] = json.dumps({'@context': 'https://schema.org', '@type': 'Organization', 'name': b['legalName'], 'url': c['site_base'], 'foundingDate': str(b['since']),
+                               'logo': c['site_base'] + 'img/logo.png', 'telephone': '+1-' + b['phone'], 'subOrganization': ld_locs}, ensure_ascii=False).replace('</', '<\\/')
     c['d_itempics'] = d.get('itempics', {})
     sp = {}
     if b.get('samplePictures'):
