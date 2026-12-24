@@ -113,7 +113,7 @@ def build_pages(b, ctx, out, render, apply_theme, check_words, harden_csp, tdir)
                 h += '<h2>%s</h2><p>%s</p><p><a href="%s.html">Hours and address</a></p>' % (_e(l['n']), _e(l['note']), l['_slug'])
         hh = {l['hh'] for l in locs if l.get('hh')}
         if hh:
-            h += '<h2>Happy hour</h2><p>%s at our locations. Ask a team member for the details.</p>' % _e(', '.join(sorted(hh)))
+            h += '<h2>Happy hour</h2><p>%s. Ask a team member for the details.</p>' % _e(', '.join(sorted(hh)))
         h += '<h2>Specials by day</h2>'
         for day in d.get('days', []):
             h += '<p><b>%s: %s.</b> %s</p>' % (_e(day[0]), _e(day[1]), _e(day[2]))
@@ -160,7 +160,7 @@ def build_pages(b, ctx, out, render, apply_theme, check_words, harden_csp, tdir)
 
     spec = [('menu.html', 'Menu', 'menu', menu_body, '%s menu | %s' % (name, legal), 'Pizza, wings, pasta, sandwiches and more at %s. See every item and price.' % legal)]
     for l in locs:
-        spec.append((l['_slug'] + '.html', l['n'], l['id'], (lambda l=l: loc_body(l)), '%s, %s | %s' % (legal, l['n'], re.sub(r',?\s*\d{5}$', '', l['a2'])), '%s at %s, %s. Hours, phone, directions and online ordering.' % (legal, l['a1'], l['a2'])))
+        spec.append((l['_slug'] + '.html', l.get('short') or l['n'], l['id'], (lambda l=l: loc_body(l)), '%s, %s | %s' % (legal, l['n'], re.sub(r',?\s*\d{5}$', '', l['a2'])), '%s at %s, %s. Hours, phone, directions and online ordering.' % (legal, l['a1'], l['a2'])))
     spec += [('events.html', 'Events', 'events', events_body, 'Events, specials and happy hour | %s' % legal, 'Weekly specials, happy hour and live music at %s.' % legal),
              ('catering.html', 'Catering', 'catering', catering_body, 'Catering and big groups | %s' % legal, 'Plan catering or a big group with %s. Tell us about your event and a person will call you.' % legal),
              ('jobs.html', 'Jobs', 'jobs', jobs_body, 'Work with us | %s' % legal, 'Tell %s about the work you would like to do.' % legal),
