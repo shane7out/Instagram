@@ -375,7 +375,17 @@ def derive(b):
             cat = g['c'].lower()
             kind = next((v for k, v in keys if k in cat), 'special')
             for it in g['i']:
-                sp[it[0]] = 'img/sample/' + kind + '.svg'
+                nm = it[1].lower()
+                k2 = kind
+                if 'shake' in nm: k2 = 'dessert'
+                elif 'cheesecake' in nm or ' cake' in nm or 'pudding' in nm or 'cobbler' in nm or 'tiramisu' in nm or 'toffee' in nm: k2 = 'cake'
+                elif nm.endswith(' pie') or 'apple pie' in nm: k2 = 'pie'
+                elif 'sauce' in cat or nm in ('mild', 'medium', 'hot', 'suicide', 'bbq', 'teriyaki', 'hot honey', 'honey mustard', 'cajun ranch', 'garlic parm', 'mango habanero') or 'lemon pepper' in nm: k2 = 'sauce' if 'dressing' not in cat else k2
+                elif 'coleslaw' in nm: k2 = 'salad'
+                elif any(w in nm for w in ('noodles', 'ravioli', 'mac and cheese', 'fettuccine', 'spaghetti')): k2 = 'pasta'
+                elif 'chips' in nm: k2 = 'fries'
+                elif 'pretzel' in nm: k2 = 'appetizer'
+                sp[it[0]] = 'img/sample/' + k2 + '.svg'
     c['d_samplepics'] = sp
     c['site_pages'] = bool(b.get('sitePages', True) and d.get('locations'))
     c['order_tools'] = any(l.get('order', True) is not False for l in d.get('locations', []))

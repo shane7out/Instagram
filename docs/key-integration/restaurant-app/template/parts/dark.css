@@ -145,3 +145,13 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 .fm .fms{padding-bottom:10px;background:var(--cream)}
 .catrib{margin-top:18px}#allBox .rgrid.pop{margin-bottom:6px}.pimg .noph{width:100%;aspect-ratio:1/1;height:auto;border-radius:14px}.pimg img[src*="/sample/"]{object-fit:cover}
 .lcard .st{background:#cfe3d3!important;color:#0b3a1c!important}.lcard .st.on{background:#06722f!important;color:#fff!important}
+
+/* every dish card the same size: three across on a phone, no stretched cards in the last row */
+#allBox .allg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch}#allBox .allg .pcard{grid-column:auto!important;width:auto!important;margin:0}
+@media (min-width:600px){#allBox .allg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important}}
+#allBox .allg .pimg{aspect-ratio:1/1;overflow:hidden;border-radius:12px}#allBox .allg .pimg img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+
+/* even rows: every card the same size; a short last row is centred; 2 or 4 dishes sit two across so nothing looks lonely */
+#allBox .allg{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px!important;--cols:3}#allBox .allg.c2{--cols:2}
+#allBox .allg .pcard{flex:0 0 calc((100% - (var(--cols) - 1) * 8px) / var(--cols))!important;width:auto!important;max-width:none}
+@media (min-width:700px){#allBox .allg{--cols:5}#allBox .allg.c2{--cols:2}}

@@ -616,7 +616,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <div id="lb" class="lb hide" role="dialog" aria-modal="true" aria-label="Photo"><div class="lbb"><span id="lbn"></span><button type="button" id="lbP">Back</button><button type="button" id="lbN">Next</button><button type="button" id="lbX">Close</button></div><img id="lbI" alt=""><p id="lbC"></p></div>
 <div class="toast2 hide" id="toast2" role="status"></div>
 <div class="jnudge hide" id="jnudge" role="status"><span>Join {{name_poss}} Rewards. It is free: {{rewards.firstBillPct}}% off your first bill and {{rewards.backPct}}% back.</span><button type="button" id="jnGo">Join</button></div>
-<div class="foot"><img src="img/logo-round.png" alt="" width="58" height="58"><a class="callnum" href="tel:{{phone_tel}}" aria-label="Call {{name}} at {{phone}}"><small>Tap to call</small><b>{{phone}}</b></a><a class="textbtn" href="sms:{{phone_tel}}" aria-label="Text {{name}} at {{phone}}">Or text us<small>We text back as soon as we can.</small></a><div class="floc">{{raw:loc_block}}</div></div>
+<div class="foot"><img src="img/logo-round.png" alt="" width="58" height="58"><a class="callnum" href="tel:{{phone_tel}}" aria-label="Call {{name}} at {{phone}}"><small>Tap to call</small><b>{{phone}}</b></a><a class="textbtn" href="sms:{{phone_tel}}" aria-label="Text {{name}} at {{phone}}">Or text us<small>We text back as soon as we can.</small></a></div>
 <script>
 (function(){
  var RVOPEN=null,DEMO_FRESH=true,ORDADD=null,ORDPAINT=null,TBL=null,RES={{json:reservations}},RESOPEN=null,RESPAINT=null,RESBOT=null,WL={{json:waitlist}},WLOPEN=null,WLPAINT=null,WLBOT=null,GCOPEN=null,SHOPEN=null,CPPAINT=null,CPBOT=null,SPOPEN=null,SPBOT=null,JPADD=null,FACESNAP=null,FACEPAINT=null,KEY='{{storage.app}}',$=function(i){return document.getElementById(i)};
@@ -773,7 +773,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
      function ch(d){var m=(S.cart[id]||0)+d;if(m<0)return;var first=!S.cart[id];if(m>0)S.cart[id]=m;else delete S.cart[id];save();renderMenu();updateCart();if(d>0&&first)joinNudge()}
      mn.addEventListener('click',function(e){e.stopPropagation();ch(-1)});pl.addEventListener('click',function(e){e.stopPropagation();ch(1)});st.addEventListener('click',function(e){e.stopPropagation()});st.appendChild(mn);st.appendChild(ct);st.appendChild(pl);row.appendChild(st)}
     tx.appendChild(row);c.appendChild(tx);gr.appendChild(c);n++});
-   if(n){var h=el('div','rib catrib',g.c);A.appendChild(h);A.appendChild(gr);fitGrid(gr,GRIDMAX)}})}
+   if(n){var h=el('div','rib catrib',g.c);A.appendChild(h);gr.className='rgrid pop g3 allg'+((n===2||n===4)?' c2':'');A.appendChild(gr)}})}
  /* the item pop-up: tap a picture, choose 1, 2 or 3 and it is saved to the order at once; the X (or a tap outside) closes it */
  var IPID=null,IPLAST=null;
  function ipDraw(){var it=ITEMS[IPID];if(!it)return;var B=$('ipB'),q=S.cart[IPID]||0;B.textContent='';B.appendChild(picEl(IPID,'ipimg'));var nb=el('b','ipn');nb.textContent=it.n;B.appendChild(nb);B.appendChild(el('span','ipp',it.p==null?'Tuesdays':usd(it.p)));if(it.d)B.appendChild(el('small','ipd',it.d));
