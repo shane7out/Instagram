@@ -365,6 +365,7 @@ def derive(b):
     c['num_wl'] = 16 + (1 if c['reservations'] else 0)
     c['num_rev'] = c['num_play'] + (1 if c['has_play'] else 0)
     c['num_contact'] = 16 + (1 if c['has_reviews'] else 0) + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0) + (1 if c['giftCards'] else 0) + (1 if c['show'] else 0) + (1 if c['has_coupons'] else 0) + (1 if c['has_play'] else 0)
+    c['site_pages'] = bool(b.get('sitePages', True) and d.get('locations'))
     c['order_tools'] = any(l.get('order', True) is not False for l in d.get('locations', []))
     c['order_locs'] = [{'id': l['id'], 'n': l['n']} for l in d.get('locations', []) if l.get('order', True) is not False]
     c['owner_tab_cols'] = 3 if (c['tables_ui'] or c['team'] or c['order_tools']) else 4
@@ -462,6 +463,9 @@ def build(slug):
             th = harden_csp(th)
             open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(th)
             made.append('index.html')
+    if b.get('sitePages', True) and ctx['d_locations']:
+        import pages as _pages
+        made += _pages.build_pages(b, ctx, out, render, apply_theme, check_words, harden_csp, tdir)
     # web-app manifest ("Add to Home Screen")
     man = {'name': b['name'] + ' Rewards', 'short_name': b['name'], 'description': 'Order ahead, send your receipt and earn rewards at ' + b['legalName'] + '.',
            'start_url': 'index.html', 'scope': './', 'display': 'standalone', 'orientation': 'portrait',

@@ -42,4 +42,10 @@ function drawOrders(){var V=$('v7');if(!V)return;V.textContent='';var o=ost(),al
   var cp=el('button','btn alt','Copy the message');cp.type='button';cp.style.marginTop='6px';cp.addEventListener('click',function(){try{navigator.clipboard.writeText(ta.value);cp.textContent='Copied'}catch(e){ta.select()}});box.appendChild(cp);oc.appendChild(box)});
  oc.appendChild(el('p','muted','Texts need the guest\u2019s recorded yes and must say how to stop (reply STOP). Emails need an unsubscribe link and our mailing address. No offer is promised here beyond what the app already shows.'));
  V.appendChild(oc);
+ var rq=el('div','card');rq.id='reqCard';rq.appendChild(el('h3',null,'Requests from the website'));var inq=(o.inquiries||[]).slice().sort(function(a,b){return b.at-a.at}).slice(0,20);
+ if(!inq.length)rq.appendChild(el('p','muted','Catering, jobs and merch notes from the website show here.'));
+ inq.forEach(function(q){var f=q.f||{},bx=el('div');bx.style.cssText='padding:8px 0;border-top:1px solid #cfe0d5';var kl=q.kind==='catering'?'Catering':q.kind==='job'?'Job interest':q.kind==='merch'?'Merch interest':q.kind;bx.appendChild(el('b',null,kl+': '+(f.name||'')));
+  var bits=[];if(f.phone)bits.push(fmtP(f.phone));if(f.loc)bits.push(f.loc);if(f.date)bits.push(f.date);if(f.guests)bits.push(f.guests+' people');if(f.work)bits.push(f.work);if(f.want)bits.push(f.want);bits.push(ago(q.at));if(f.consent)bits.push('OK to call or text');
+  bx.appendChild(el('div','ow',bits.join(' \u00b7 ')));var tx=f.details||f.about;if(tx)bx.appendChild(el('div','ow',tx));rq.appendChild(bx)});
+ V.appendChild(rq);
  var cnt=act.filter(function(r){return r.status==='new'}).length,nb=$('n7');if(nb){nb.textContent=String(cnt);nb.classList.toggle('hide',!cnt)}}
