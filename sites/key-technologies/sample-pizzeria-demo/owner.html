@@ -2,8 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><style>html,body{background:#143224}.dh{margin:16px 0 6px;font:900 16px/1.2 Lato,sans-serif;color:var(--cream)}.res .rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.res .rh b{font:900 24px/1.1 Lato,sans-serif;color:var(--green)}.res .rh span{font:800 16px Lato,sans-serif;color:var(--ink)}.res .rn{margin:4px 0 0;font:900 19px/1.2 Lato,sans-serif;color:var(--ink)}.res .rp{display:inline-block;margin:2px 0 4px;font:800 16px Lato,sans-serif;color:var(--green)}.res .note2{margin:4px 0;font:italic 700 15px/1.3 Lato,sans-serif;color:var(--ink)}.res.off{opacity:.72}.res.rdy{border-color:var(--green);box-shadow:0 0 0 3px var(--green) inset}.wi{display:grid;gap:8px;margin:0 0 10px}.wi input,.wi select{width:100%}
+.ocard{display:grid;gap:8px}.ocard .oh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.ocard .on{font:900 26px Lato,sans-serif;color:var(--green)}.ocard .ow{font-size:14.5px;color:var(--mute)}.ocard .oi{font:700 16px/1.35 Lato,sans-serif;margin:0;padding:0;list-style:none}.ocard .oi li{padding:2px 0}.ocard .os2{display:inline-block;padding:3px 9px;border-radius:8px;font:900 13.5px Lato,sans-serif;background:#d2e0d6;color:#0b4a26}.ocard .os2.new{background:#f4ecc9;color:#5a4300}.ocard .os2.ready{background:#18603b;color:#fff}
+.otab{display:grid;gap:10px}.oqr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.oqc{background:#fff;color:#111;border:2px solid #111;border-radius:12px;padding:10px;text-align:center;break-inside:avoid}.oqc b{display:block;font:900 22px Lato,sans-serif}.oqc small{display:block;font:700 13px Lato,sans-serif;color:#333}.oqc svg{display:block;width:100%;height:auto;margin:6px auto}
+.ooff textarea{width:100%;min-height:96px;font:600 15.5px/1.4 Lato,sans-serif;padding:10px;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:var(--ink)}
+@media print{body *{visibility:hidden}#printSheet,#printSheet *{visibility:visible}#printSheet{position:absolute;left:0;top:0;width:100%}.top,.tabs,.note{display:none!important}}
+.otab>h3{margin:4px 0 0;font:900 20px Lato,sans-serif;color:var(--cream)}
 </style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+lfmwv+PaczIBr2iEHtCyqFpt+pFx+EfCjkTPkmMvqU='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aofteLBuKpHlf4SOga1/hCAP1+mCZSFRnPRoPUY5vCI='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Sample Pizzeria Owner | KeyTechnologies.si</title>
@@ -30,10 +35,11 @@ input[type=number],select{font:800 18px Lato,sans-serif;padding:8px 10px;border:
 <div class="top"><img src="img/logo-round.png" alt="" width="38" height="38"><b>Sample Pizzeria<small>Owner screen</small></b><a href="index.html">Open the app</a></div>
 <main>
 <div class="note" id="demoNote">Demo: this screen reads what is saved on this device. Send a receipt in the app (same browser) and it shows here. Receipts are approved automatically when the checks pass; you can take one back if something looks wrong.</div>
-<div class="tabs" role="tablist"><button id="t5" role="tab" aria-selected="true">Tables<i id="n5" class="hide">0</i></button><button id="t1" role="tab" aria-selected="false">Receipts<i id="n1" class="hide">0</i></button><button id="t2" role="tab" aria-selected="false">Guests</button><button id="t3" role="tab" aria-selected="false">Today</button><button id="t4" role="tab" aria-selected="false">Settings</button><button id="t6" role="tab" aria-selected="false">Team<i id="n6" class="hide">0</i></button></div>
-<section id="v5"></section><section id="v1" class="hide"></section><section id="v2" class="hide"></section><section id="v3" class="hide"></section><section id="v4" class="hide"></section><section id="v6" class="hide"></section>
+<div class="tabs" role="tablist"><button id="t5" role="tab" aria-selected="true">Tables<i id="n5" class="hide">0</i></button><button id="t1" role="tab" aria-selected="false">Receipts<i id="n1" class="hide">0</i></button><button id="t2" role="tab" aria-selected="false">Guests</button><button id="t3" role="tab" aria-selected="false">Today</button><button id="t4" role="tab" aria-selected="false">Settings</button><button id="t6" role="tab" aria-selected="false">Team<i id="n6" class="hide">0</i></button><button id="t7" role="tab" aria-selected="false">Orders<i id="n7" class="hide">0</i></button></div>
+<section id="v5"></section><section id="v1" class="hide"></section><section id="v2" class="hide"></section><section id="v3" class="hide"></section><section id="v4" class="hide"></section><section id="v6" class="hide"></section><section id="v7" class="hide"></section>
 </main>
 <div class="lb hide" id="lb"><div class="bar"><button class="btn alt" id="lbx" type="button">Close</button></div><img id="lbi" alt="Receipt photo"></div>
+<script src="/key-platform/qrcode.js"></script>
 <script>
 (function(){
 /* ---- GIFT CARDS (demo). Cards live in the shared owner store on this device. A live restaurant needs a payment page (a new outside host, Shane's OK first) and server-side checks of every code. No card number is ever typed into our pages. */
@@ -116,7 +122,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
 var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function ago(ms){var m=Math.round((Date.now()-ms)/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<24)return h+' h ago';return Math.round(h/24)+' d ago'}
 function age(b){if(!b||!b.y)return '';var n=new Date(),a=n.getFullYear()-b.y;if(n.getMonth()+1<b.m||(n.getMonth()+1===b.m&&n.getDate()<b.d))a--;return a+' years old'}
-var KS=['1','2','3','4'];KS.unshift('5');KS.push('6');
+var KS=['1','2','3','4'];KS.unshift('5');KS.push('6');KS.push('7');
 function show(n){KS.forEach(function(k){$('v'+k).classList.toggle('hide',k!==String(n));$('t'+k).setAttribute('aria-selected',k===String(n))})}
 KS.forEach(function(k){$('t'+k).addEventListener('click',function(){show(k)})});
 $('lbx').addEventListener('click',function(){$('lb').classList.add('hide')});$('lb').addEventListener('click',function(e){if(e.target===$('lb'))$('lb').classList.add('hide')});
@@ -205,6 +211,51 @@ function seedWait(o,now){o.waitlist=o.waitlist||[];var L=Object.keys(LOCN)[0]||'
 function seedTables(o,now){if(WL)seedWait(o,now);if(!RES)return;var t0=ymdTZ(),L=Object.keys(LOCN)[0]||'',base=[['Dana','5550100111',4,'18:30','Birthday'],['Chris','5550100122',2,'19:00',''],['Pat','5550100133',6,'20:00','High chair please'],['Sam','5550100144',3,'12:30','']];o.reservations=o.reservations||[];
  base.forEach(function(x,i){var id='sres'+i;if(o.reservations.some(function(r){return r.id===id}))return;o.reservations.push({id:id,code:String(2000+i*111),loc:L,date:i<3?(i===2?addD(t0,1):t0):addD(t0,2),time:x[3],party:x[2],name:x[0],ph:x[1],note:x[4],status:'booked',by:'guest',at:now-i*600000})})}
 
+/* ORDERS, TABLE QR CODES and OFFERS on the owner screen (demo: saved on this device with the guest's app). Nothing is sent anywhere. */
+var ORD_SITE='https://keytechnologies.si/sample-pizzeria-demo/',ORD_LOCS=[{"id":"downtown","n":"Downtown"},{"id":"north","n":"North Side"}];
+function fmtP(p){var dg=String(p||'').replace(/\D/g,'').slice(-10);return dg.length===10?'('+dg.slice(0,3)+') '+dg.slice(3,6)+'-'+dg.slice(6):(p||'')}
+function ordSet(id,st){var o=ost();(o.orders||[]).forEach(function(r){if(r.id===id){r.status=st;r.at2=Date.now();r['t_'+st]=Date.now()}});osv(o);draw()}
+function ordCard(r){var c=el('div','card ocard'),h=el('div','oh'),n=el('span','on','#'+r.no),s=el('span','os2 '+r.status,r.status==='new'?'New':r.status==='making'?'Being made':r.status==='ready'?'Ready':r.status==='cancelled'?'Cancelled':'Picked up');h.appendChild(n);h.appendChild(s);c.appendChild(h);
+ var w=el('div','ow',r.name+(r.ph?' \u00b7 '+fmtP(r.ph):'')+' \u00b7 '+(ORD_LOCN[r.loc]||'')+' \u00b7 '+(r.table?'Table '+r.table:'Pickup')+' \u00b7 '+ago(r.at));c.appendChild(w);
+ var ul=el('ul','oi');(r.items||[]).forEach(function(i){ul.appendChild(el('li',null,i.q+' \u00d7 '+i.n))});c.appendChild(ul);
+ if(r.note)c.appendChild(el('div','ow','Note: '+r.note));
+ c.appendChild(el('div','ow','Total '+usd(r.total)+(r.pay?' \u00b7 Pays: '+r.pay.map(function(l){return (l.t==='cash'?'Cash ':'Card ')+usd(l.c)}).join(' + '):'')+(r.textOk?' \u00b7 OK to text when ready':'')));
+ var b=el('div','row');function bt(l,st,alt){var x=el('button','btn'+(alt?' alt':''),l);x.type='button';x.addEventListener('click',function(){ordSet(r.id,st)});b.appendChild(x)}
+ if(r.status==='new'){bt('Start making','making');bt('Cancel','cancelled',true)}else if(r.status==='making'){bt(r.table?'Ready to bring out':'Ready for pickup','ready');bt('Cancel','cancelled',true)}else if(r.status==='ready'){bt(r.table?'Delivered to the table':'Picked up','done')}
+ if(b.children.length)c.appendChild(b);return c}
+var ORD_LOCN={"downtown":"Downtown","north":"North Side"};
+function drawOrders(){var V=$('v7');if(!V)return;V.textContent='';var o=ost(),all=(o.orders||[]).slice().sort(function(a,b){return a.at-b.at});
+ var act=all.filter(function(r){return r.status==='new'||r.status==='making'||r.status==='ready'}),dn=all.filter(function(r){return r.status==='done'||r.status==='cancelled'}).slice(-5).reverse();
+ var t=el('div','otab');t.appendChild(el('h3',null,'Orders now'));
+ if(!act.length){var e=el('div','card empty','No open orders. New ones from the app show here.');t.appendChild(e)}else act.forEach(function(r){t.appendChild(ordCard(r))});
+ if(dn.length){var h2=el('h3',null,'Finished');h2.style.marginTop='8px';t.appendChild(h2);dn.forEach(function(r){t.appendChild(ordCard(r))})}
+ V.appendChild(t);
+ /* table QR codes */
+ var qc=el('div','card');qc.id='qrCard';qc.appendChild(el('h3',null,'Table QR codes'));qc.appendChild(el('p','muted','Print one for each table. A guest scans it, orders, and we bring it to that table. Tape or stand it on the table.'));
+ var row=el('div','row'),sel=document.createElement('select');sel.id='qrLoc';sel.setAttribute('aria-label','Location');ORD_LOCS.forEach(function(l){var op=document.createElement('option');op.value=l.id;op.textContent=l.n;sel.appendChild(op)});
+ var num=document.createElement('input');num.type='number';num.id='qrNum';num.min='1';num.max='60';num.value=String(((o.settings||{}).qrTables)||10);num.setAttribute('aria-label','How many tables');
+ var mk=el('button','btn','Make the QR sheet');mk.type='button';mk.id='qrMake';row.appendChild(sel);row.appendChild(num);row.appendChild(mk);qc.appendChild(row);
+ var sheet=el('div');sheet.id='printSheet';sheet.style.marginTop='10px';qc.appendChild(sheet);
+ var pr=el('button','btn alt','Print the sheet');pr.type='button';pr.id='qrPrint';pr.classList.add('hide');pr.style.marginTop='10px';pr.addEventListener('click',function(){window.print()});qc.appendChild(pr);
+ mk.addEventListener('click',function(){var n=Math.max(1,Math.min(60,parseInt(num.value,10)||10)),loc=sel.value,L=ORD_LOCS.filter(function(x){return x.id===loc})[0]||ORD_LOCS[0];sheet.textContent='';var g=el('div','oqr');
+  for(var i=1;i<=n;i++){var url=ORD_SITE+'?table='+i+'&loc='+encodeURIComponent(L.id),cd=el('div','oqc'),svg='';try{var q=qrcode(0,'M');q.addData(url);q.make();svg=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){svg=''}
+   cd.appendChild(el('b',null,'Table '+i));var w=el('div');w.innerHTML=svg;cd.appendChild(w);cd.appendChild(el('small',null,'Scan to order'));cd.appendChild(el('small',null,L.n));g.appendChild(cd)}
+  sheet.appendChild(g);pr.classList.remove('hide');var o2=ost();o2.settings=o2.settings||{};o2.settings.qrTables=n;osv(o2)});
+ V.appendChild(qc);
+ /* offers */
+ var oc=el('div','card ooff');oc.id='offCard';oc.appendChild(el('h3',null,'Offers: birthdays and "we miss you"'));
+ oc.appendChild(el('p','muted','Only guests who said yes to messages are listed as reachable. Nothing is sent from this screen yet: sending email and texts needs the email and text service. This list is ready for it.'));
+ var ms=Object.keys(o.members||{}).map(function(k){return o.members[k]}),now=new Date(),last={};(o.orders||[]).forEach(function(r){last[r.who||'me']=Math.max(last[r.who||'me']||0,r.at)});
+ function bdSoon(m){if(!m.bd)return false;var y=now.getFullYear();for(var d=0;d<7;d++){var t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d);if(t.getMonth()+1===m.bd.m&&t.getDate()===m.bd.d)return true}return false}
+ function quiet(m){var lv=Math.max(last[m.id]||0,m.joined||0);return lv&&(Date.now()-lv)>30*86400000}
+ var segs=[['bd','Birthday this week',ms.filter(bdSoon),'Happy birthday from Sample Pizzeria! Come celebrate with us this week. Open the app to see your rewards: '+ORD_SITE],['miss','We miss you (no order in 30 days)',ms.filter(quiet),'We miss you at Sample Pizzeria. Your rewards are waiting. Order ahead anytime: '+ORD_SITE]];
+ segs.forEach(function(sg){var box=el('div');box.style.marginTop='10px';var hh=el('b',null,sg[1]+': '+sg[2].length);box.appendChild(hh);
+  sg[2].forEach(function(m){var ch=[];if(m.c&&m.c.e)ch.push('email');if(m.c&&m.c.t)ch.push('text');box.appendChild(el('div','ow',m.name+' \u00b7 '+(ch.length?'OK to '+ch.join(' and '):'no permission to message, do not send')))});
+  var ta=document.createElement('textarea');ta.value=sg[3];ta.setAttribute('aria-label','Message: '+sg[1]);ta.id='off_'+sg[0];box.appendChild(ta);
+  var cp=el('button','btn alt','Copy the message');cp.type='button';cp.style.marginTop='6px';cp.addEventListener('click',function(){try{navigator.clipboard.writeText(ta.value);cp.textContent='Copied'}catch(e){ta.select()}});box.appendChild(cp);oc.appendChild(box)});
+ oc.appendChild(el('p','muted','Texts need the guest\u2019s recorded yes and must say how to stop (reply STOP). Emails need an unsubscribe link and our mailing address. No offer is promised here beyond what the app already shows.'));
+ V.appendChild(oc);
+ var cnt=act.filter(function(r){return r.status==='new'}).length,nb=$('n7');if(nb){nb.textContent=String(cnt);nb.classList.toggle('hide',!cnt)}}
 /* ---- Team tab: the owner sets up the people who may sign in on team.html */
 var TMC={"roles":[{"id":"server","label":"Server"},{"id":"bartender","label":"Bartender"},{"id":"cook","label":"Kitchen"},{"id":"host","label":"Host"},{"id":"manager","label":"Manager"}],"channels":[{"id":"all","name":"Everyone","roles":"*"},{"id":"foh","name":"Front of house","roles":["server","bartender","host","manager"]},{"id":"boh","name":"Kitchen","roles":["cook","manager"]},{"id":"mgr","name":"Managers","roles":["manager"]}],"cross":["server>host","host>server","server>bartender","bartender>server"],"points":{"onTime":1,"pickup":5,"idea":20,"kudos":2,"kudosPerDay":3},"rewards":[{"id":"drink","label":"Free staff drink","cost":15,"desc":"On your next shift."},{"id":"meal","label":"Staff meal","cost":30,"desc":"One meal from the staff menu."},{"id":"pick","label":"Pick your next shift","cost":50,"desc":"A manager works with you on one shift of your choice."}],"clock":{"lateGraceMin":10},"ideaCategories":["Food and menu","Service","Cleanliness and safety","Schedule and work","Guests and rewards","Something else"],"notice":["Your manager and the owner can read team chat, schedules, swaps, ideas and your time records. Please keep it about work.","Do not put pay, health, bank or card details in this app.","Team points are a thank-you. They are not pay, they do not change your wages and they have no cash value.","You may send an idea without your name. Talking with coworkers about pay or working conditions is your right, and nobody is punished for it here.","This is a demo: it works on one device only."]},TMTZ="America/Chicago";
 function tmT(o){o.team=o.team||{};['emps','chat','shifts','swaps','punches','ideas','ledger','redeems'].forEach(function(k){o.team[k]=o.team[k]||[]});o.team.seen=o.team.seen||{};return o.team}
@@ -294,7 +345,7 @@ function drawPlayToday(){var V=$('v3');if(!V)return;var o=ost(),sp=(o.spins||[])
  pk.slice(0,20).forEach(function(x){var d=el('div','mem');d.style.cssText='padding:8px 0;border-top:1px solid rgba(19,53,36,.18)';d.appendChild(el('b',null,x.title));var k=el('div','k');k.appendChild(el('span',null,x.name+' \u00b7 code '+x.code+(x.ph&&x.meet?' \u00b7 phone '+x.ph:'')));k.appendChild(el('span',null,x.status==='done'?'Done':ago(x.at)));d.appendChild(k);
   if(x.status!=='done'){var b=el('button','btn alt','Done');b.type='button';b.style.marginTop='6px';b.addEventListener('click',function(){var o2=ost();(o2.perks||[]).forEach(function(y){if(y.code===x.code&&y.at===x.at)y.status='done'});osv(o2);draw()});d.appendChild(b)}c.appendChild(d)});V.appendChild(c)}
 
-function draw(){drawTables();drawTeam();drawReceipts();drawGuests();drawToday();drawCpnToday();drawPlayToday();drawTxtToday();drawRevToday();drawSettings()}
+function draw(){drawTables();drawTeam();drawOrders();drawReceipts();drawGuests();drawToday();drawCpnToday();drawPlayToday();drawTxtToday();drawRevToday();drawSettings()}
 window.addEventListener('storage',function(e){if(e.key===OKEY)draw()});window.addEventListener('focus',draw);draw();
 })();
 </script>

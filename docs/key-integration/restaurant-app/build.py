@@ -365,7 +365,9 @@ def derive(b):
     c['num_wl'] = 16 + (1 if c['reservations'] else 0)
     c['num_rev'] = c['num_play'] + (1 if c['has_play'] else 0)
     c['num_contact'] = 16 + (1 if c['has_reviews'] else 0) + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0) + (1 if c['giftCards'] else 0) + (1 if c['show'] else 0) + (1 if c['has_coupons'] else 0) + (1 if c['has_play'] else 0)
-    c['owner_tab_cols'] = 3 if (c['tables_ui'] or c['team']) else 4
+    c['order_tools'] = any(l.get('order', True) is not False for l in d.get('locations', []))
+    c['order_locs'] = [{'id': l['id'], 'n': l['n']} for l in d.get('locations', []) if l.get('order', True) is not False]
+    c['owner_tab_cols'] = 3 if (c['tables_ui'] or c['team'] or c['order_tools']) else 4
     c['owner_first_receipts'] = 'false' if c['tables_ui'] else 'true'
     c['owner_v1_hide'] = ' class="hide"' if c['tables_ui'] else ''
     c['loc_names'] = {l['id']: l['n'] for l in d.get('locations', [])}
