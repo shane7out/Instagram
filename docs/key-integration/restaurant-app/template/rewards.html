@@ -533,7 +533,20 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <!--IF faceLogin--><div id="faceNudge" class="panel facec monly hide"><b>Sign in faster next time</b><span>Use your face, or a 6-digit PIN, instead of waiting for an email link. Both are optional. Your phone checks your face and we never see it.</span><button type="button" class="btn" id="faceNudgeOn">Turn on face sign-in</button><button type="button" class="btn" id="pinNudgeOn">Use a 6-digit PIN</button><button type="button" class="mbtn" id="faceNudgeNo" style="color:var(--deep)">Not now</button></div><!--/IF faceLogin-->
   <!--IF order_tools--><div id="tblBar" class="panel hide"></div><div id="ordMine" class="panel hide" aria-live="polite"></div><!--/IF order_tools-->
   <div class="two2 fmtop<!--IFNOT printedMenu--> one<!--/IFNOT printedMenu-->"><!--IF printedMenu--><button type="button" class="sbtn" id="lookMenu" data-menu>Look at the menu</button><!--/IF printedMenu--><button type="button" class="sbtn sbtn-go" id="fmOpen">Order from the menu</button></div>
-  <!--IF has_locs--><section class="panel findus" id="findUs" aria-label="Addresses and phone numbers"><div class="fgrid"><div class="fl">{{raw:loc_block}}</div>{{raw:loc_map}}</div></section><!--/IF has_locs-->
+<!--IF printedMenu-->  <div class="panel mcard3" id="menuInline"><b>Our menu</b><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}" data-menu role="button" tabindex="0" loading="lazy"></div>
+<!--/IF printedMenu-->
+  <!--IF order_tools--><div id="again" class="panel hide"></div><!--/IF order_tools-->
+  <div class="rib" id="popHead">Popular</div>
+  <div id="popBox" class="rgrid pop"></div>
+  <div class="two2 one"><button type="button" class="sbtn" id="fmOpen2">See the full menu</button></div>
+  <div id="today" class="today hide"></div>
+  <div id="mine" class="mine hide"></div>
+  <!--IF has_coupons--><div id="cpn" class="cpn hide"></div><!--/IF has_coupons-->
+  <div class="rib tgt" id="specSec">Specials by day</div>
+  <div class="panel days" id="dayList"></div>
+<!--IF weekly--> <div class="rib">This week's specials</div>
+ <div class="panel spec"><img src="{{weekly.img}}" alt="{{weekly.alt}}" width="{{weekly.w}}" height="{{weekly.h}}" loading="lazy"><a class="call" href="tel:{{phone_tel}}">Call {{phone}}</a><p>Follow us on Instagram <a href="https://www.instagram.com/{{instagram}}/" target="_blank" rel="noopener noreferrer">@{{instagram}}</a></p></div>
+<!--/IF weekly-->
   <section class="joinc guestok" aria-label="Join {{name}} Rewards"><b>Join {{name}} Rewards</b><span>{{rewards.firstBillPct}}% off your first bill, and {{rewards.backPct}}% back in rewards on every bill.</span><button type="button" class="btn joinbtn">Sign up or sign in</button></section>
   <section id="promo" class="promo hide" aria-label="Your welcome offer: {{rewards.firstBillPct}}% off your first bill"><small>Your welcome offer</small><h2>{{rewards.firstBillPct}}% off</h2><p>your first bill</p><p class="pnote">Show this code to your server, or order here and it is taken off for you.</p><div class="pcode">Code <b id="promoCode"></b></div></section>
 <!--IF map-->  <img class="wmap" src="{{map.img}}" alt="{{map.alt}}" width="{{map.w}}" height="{{map.h}}">
@@ -544,19 +557,6 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <!--IF has_play--><div class="two2 one"><button type="button" class="sbtn" id="spOpen">Spin the wheel &middot; {{play.title}}</button></div>
   <!--/IF has_play--><!--IF extras_row--><div class="{{extras_row_class}}"><!--IF giftCards--><button type="button" class="sbtn" id="gcOpen">Gift cards</button><!--/IF giftCards--><!--IF show--><button type="button" class="sbtn" id="shOpen">{{show.button}}</button><!--/IF show--></div>
   <!--/IF extras_row--><div class="two2 one"><button type="button" class="sbtn" id="rcGo">Send receipt, earn rewards</button></div>
-  <div id="today" class="today hide"></div>
-  <div id="mine" class="mine hide"></div>
-  <!--IF has_coupons--><div id="cpn" class="cpn hide"></div><!--/IF has_coupons-->
-  <!--IF order_tools--><div id="again" class="panel hide"></div><!--/IF order_tools-->
-  <div class="rib" id="popHead">Popular</div>
-  <div id="popBox" class="rgrid pop"></div>
-  <div class="two2 one"><button type="button" class="sbtn" id="fmOpen2">See the full menu</button></div>
-<!--IF printedMenu-->  <div class="panel mcard3" id="menuInline"><b>Our menu</b><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}" data-menu role="button" tabindex="0" loading="lazy"></div>
-<!--/IF printedMenu-->  <div class="rib tgt" id="specSec">Specials by day</div>
-  <div class="panel days" id="dayList"></div>
-<!--IF weekly--> <div class="rib">This week's specials</div>
- <div class="panel spec"><img src="{{weekly.img}}" alt="{{weekly.alt}}" width="{{weekly.w}}" height="{{weekly.h}}" loading="lazy"><a class="call" href="tel:{{phone_tel}}">Call {{phone}}</a><p>Follow us on Instagram <a href="https://www.instagram.com/{{instagram}}/" target="_blank" rel="noopener noreferrer">@{{instagram}}</a></p></div>
-<!--/IF weekly-->
 <!--IF has_reviews--> <div class="panel rvcard" id="rvSec"><b>How was your visit?</b><span class="rvs">Tell us. Good or not so good, we read every review.</span><button type="button" class="btn" id="rvOpen" data-rvopen>Leave a review</button></div>
 <!--/IF has_reviews--> <div class="rib tgt" id="faqSec">Good to know</div>
  <div class="menubox faq" id="faq">
@@ -572,12 +572,12 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <!--/IF has_play-->  <details><summary>How do I reach a person?</summary><p>Tap the phone button at the top, or call {{phone}}. You can also text us from the menu.</p></details>
   <details><summary>What do you do with my information?</summary><p>We use it to run your account and rewards. Please read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p></details>
  </div>
+ <div class="rib tgt" id="locsSec">Our locations</div>
+ <div id="locList"></div>
  </div>
-
  <div id="vRw" class="hide">
   <div class="guestok joinwrap2"><section class="joinc guestok" aria-label="Join {{name}} Rewards"><b>Join {{name}} Rewards</b><span>{{rewards.firstBillPct}}% off your first bill, and {{rewards.backPct}}% back in rewards on every bill.</span><button type="button" class="btn joinbtn">Sign up or sign in</button></section></div>
   <div class="hello"><span class="script"><span id="hw">Welcome back, </span><span id="hn" style="padding:0;border:0;background:none;display:inline;font-size:inherit"></span></span></div>
-  <a class="callrow guestok" href="tel:{{phone_tel}}" aria-label="Talk to a person at {{name}}, {{phone}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><b>Prefer to talk to&nbsp;a&nbsp;person?</b><small>{{phone}}</small></span></a>
   <!--IF faceLogin--><div id="faceCard" class="panel facec monly hide"><b>Quick sign-in on this phone</b><span id="faceTxt"></span><button type="button" class="btn" id="faceOn">Turn on face sign-in</button><button type="button" class="btn" id="pinOn">Set a 6-digit PIN</button><div id="pinSet" class="hide"><input id="pinA" class="pinin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Choose a 6-digit PIN" placeholder="6 numbers"><input id="pinB" class="pinin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Type the PIN again" placeholder="Again"><button type="button" class="btn" id="pinSave">Save my PIN</button><span id="pinMsg" role="alert"></span></div></div><!--/IF faceLogin-->
   <div class="panel pc"><div class="hi">Your rewards</div><div class="pts" id="pts"></div><div class="pl">to spend</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="nx" id="nx"></div></div>
   <div class="rib tgt" id="rcSec">Rewards from receipts</div>
@@ -591,8 +591,6 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <div id="sdays"></div>
   <div class="rib">Spend your rewards</div>
   <div id="rewards" class="rgrid"></div>
- <div class="rib tgt" id="locsSec">Our locations</div>
- <div id="locList"></div>
 <!--IF has_gallery--> <div class="rib">Inside {{name_c}}</div>
  <div id="gal"></div>
 <!--/IF has_gallery--> <!--IF has_play--> <div class="rib">{{play.title}}</div>
@@ -657,13 +655,12 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   var ad=el('address');ad.appendChild(document.createTextNode(L.a1));ad.appendChild(document.createElement('br'));ad.appendChild(document.createTextNode(L.a2));c.appendChild(ad);
   var tb=el('table');L.ht.forEach(function(r){var tr=el('tr');tr.appendChild(el('td',null,r[0]));tr.appendChild(el('td',null,r[1]));tb.appendChild(tr)});c.appendChild(tb);
   c.appendChild(el('p',null,L.hh));c.appendChild(el('p',null,L.note));
-  var row=el('div','two'),a=el('a','btn','Call '+L.ph);a.href=tel(L.ph);a.style.textDecoration='none';a.style.display='flex';a.style.alignItems='center';a.style.justifyContent='center';a.style.fontSize='15px';a.style.padding='10px 8px';
-  var d=el('a','call','Directions');d.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L.a1+', '+L.a2);d.target='_blank';d.rel='noopener noreferrer';row.appendChild(a);row.appendChild(d);c.appendChild(row);return c}
+  return c}
 
  function locInline(L){var c=el('div','panel lcard');if(L.img){var bi=el('img','lbanner');bi.src=L.img;bi.alt=L.n+' storefront';bi.width=480;bi.height=192;bi.loading='lazy';c.appendChild(bi)}var hd=el('div','hd'),l=el('div');var h=el('h3',null,L.n);h.appendChild(el('span','sub2',L.tag));l.appendChild(h);hd.appendChild(l);var st=openNow(L);if(st.t)hd.appendChild(el('span','st'+(st.on?' on':''),st.t));c.appendChild(hd);
-  c.appendChild(el('address',null,L.a1+', '+L.a2));<!--IF locationMaps-->
+  var mq=(L.a1+', '+L.a2).replace(/\s*#\S+/,''),al=el('a','laddr');al.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mq);al.target='_blank';al.rel='noopener noreferrer';al.appendChild(el('address',null,L.a1+', '+L.a2));c.appendChild(al);var pl=el('a','lph',L.ph);pl.href=tel(L.ph);c.appendChild(pl);<!--IF locationMaps-->
   (function(){var q=(L.a1+', '+L.a2).replace(/\s*#\S+/,''),w=el('div','lmapw'),f=document.createElement('iframe');f.className='lmap';f.title='Map of '+L.n+'. Use the plus and minus buttons to zoom.';f.loading='lazy';f.referrerPolicy='no-referrer';f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups');f.src='https://www.google.com/maps?q='+encodeURIComponent(q)+'&z=15&output=embed';w.appendChild(f);w.appendChild(el('small','lmn','Map by Google Maps. Zoom with the plus and minus buttons or pinch.'));c.appendChild(w)})();
-<!--/IF locationMaps-->  var row=el('div','two'),a=el('a','btn','Call '+L.ph);a.href=tel(L.ph);var d=el('a','call','Directions');d.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L.a1+', '+L.a2);d.target='_blank';d.rel='noopener noreferrer';row.appendChild(a);row.appendChild(d);c.appendChild(row);
+<!--/IF locationMaps-->  
   var dt=el('details');dt.appendChild(el('summary',null,'Hours'));var tb=el('table');L.ht.forEach(function(r){var tr=el('tr');tr.appendChild(el('td',null,r[0]));tr.appendChild(el('td',null,r[1]));tb.appendChild(tr)});dt.appendChild(tb);dt.appendChild(el('p',null,L.hh));dt.appendChild(el('p',null,L.note));c.appendChild(dt);return c}
  function drawLocs(){var b=$('locList');if(!b)return;b.textContent='';LOCS.forEach(function(L){b.appendChild(locInline(L))})}
 

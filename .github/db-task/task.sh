@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Rick's Rollin Smoke BBQ / @ricksrsbbq (Instagram screenshot from Shane, 2026-12-21; standing rule 10a). Dedup first, num claimed atomically, status pending, attempts. ADD ONLY.
+# One-shot: add Fast Eddie's Burgers / @we.love.fasteddiesburgers and Stanton Social Italian / @stantonsocialitalian (Instagram screenshots from Shane, 2026-12-24; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,19 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'ricksbbq', match: n => /rick'?s\s*rollin\s*smoke/i.test(String(n).trim()), handle: 'ricksrsbbq',
+    key: 'fasteddies', match: n => /fast\s*eddie'?s?\s*burgers/i.test(String(n).trim()), handle: 'we.love.fasteddiesburgers',
     record: {
-      name: "Rick's Rollin Smoke BBQ", instagram: '@ricksrsbbq', cuisine: 'BBQ bar and grill (weekly comedy showcase)',
-      address: '725 S Las Vegas Blvd, Las Vegas, NV', phone: '', email: '', owner: '', website: 'rrsbbq.com',
-      notes: "Added from Shane's Instagram screenshot 2026-12-21 (standing rule 10a). Category: Bar & Grill. 2,622 posts / 49.7K followers / 923 following as of add date. Bio: weekly comedy showcase at 8pm every Wednesday; address 725 S Las Vegas Blvd, Las Vegas, Nevada; website rrsbbq.com. A Call button is on the profile (number not shown in the screenshot). Posts and highlights show football game days, a Christmas Eve comedy showcase and a menu. No email in the screenshot."
+      name: "Fast Eddie's Burgers", instagram: '@we.love.fasteddiesburgers', cuisine: 'Burger food truck and catering (old school griddle charred hamburgers)',
+      address: 'Las Vegas area (food truck)', phone: '702-408-4966', email: '', owner: '', website: 'fasteddiesburgers.net',
+      notes: "Added from Shane's Instagram screenshot 2026-12-24 (standing rule 10a). Upscale food truck catering. 1,781 posts / 3,071 followers / 3,515 following as of add date (Shane follows them). Bio: upscale food truck catering bringing the best old school griddle charred hamburgers to the Las Vegas area; website fasteddiesburgers.net. Phone 702-408-4966 is the number painted on the truck in their posts. An email address is shown in a post and was NOT copied here. The truck posts where it will be that week (for example Mountain View on Wednesday Dec 30)."
+    }
+  },
+  {
+    key: 'stantonsocial', match: n => /stanton\s*social/i.test(String(n).trim()), handle: 'stantonsocialitalian',
+    record: {
+      name: 'Stanton Social Italian', instagram: '@stantonsocialitalian', cuisine: 'Italian restaurant and lounge (TAO Group Hospitality, at Caesars Palace)',
+      address: '3570 S Las Vegas Blvd, Las Vegas, NV', phone: '', email: '', owner: '', website: 'shor.by/StantonSocialItalian',
+      notes: "Added from Shane's Instagram screenshot 2026-12-24 (standing rule 10a). Category: Restaurant, verified account. 281 posts / 19.3K followers / 83 following as of add date (Shane follows them). Bio: a @TaoGroupHospitality Italian restaurant and lounge by Chris Santos, from Food Network's Chopped, at Caesars Palace; address 3570 S Las Vegas Blvd, Las Vegas, Nevada; link in bio shor.by/StantonSocialItalian. Part of a hospitality group, so outreach may go through the group. No phone or email in the screenshot."
     }
   }
 ];
