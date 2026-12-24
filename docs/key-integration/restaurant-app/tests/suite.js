@@ -290,6 +290,13 @@ for(const w of [320,390,768]){const c2=await b.newContext({viewport:{width:w,hei
  {const q=await cx.newPage();await q.goto(URL+'index.html');ok(await q.$$eval('a[href="menu.html"],a[href="catering.html"],a[href="jobs.html"]',a=>a.length)>=3,'app footer links to the menu, catering and jobs pages');await q.close()}
  {const r=await cx.request.get(URL+'sitemap.xml'),x=await r.text();ok(r.status()===200&&files.every(f=>x.includes('/'+f+'.html')),'site: the sitemap lists every page')}
  await cx.close()}
+{const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push(e.message));await q.goto(URL+'index.html');await q.waitForTimeout(600);const nI=data('menu').reduce((a,g)=>a+g.i.length,0);
+ ok((await q.$$eval('#allBox .pcard',a=>a.length))===nI,'pictures: every dish ('+nI+') has its own picture card on the menu page, not only the specials');
+ ok(await q.$$eval('#allBox .pcard .pimg',a=>a.every(w=>w.querySelector('img')||w.querySelector('.noph'))),'pictures: every card has a picture or a Photo coming soon tile');
+ if(brand.samplePictures){ok(await q.$$eval('#allBox .pcard .pimg',a=>a.every(w=>w.querySelector('img'))),'pictures: no empty tiles, a real photo or a labelled sample picture for everything');ok((await q.$$eval('#allBox img[src*="img/menu/"]',a=>a.length))>=30,'pictures: dishes use the restaurant\u2019s own real photos where there is one')}
+ ok(!(await q.$('#menuInline b')),'menu card: no "Our menu" title above the menu picture');
+ await q.click('#tabMenu');await q.waitForTimeout(200);await q.click('#allBox .pcard .pst button >> nth=1');await q.waitForTimeout(250);ok((await q.textContent('#cartBar')).includes('1'),'pictures: the plus on any picture card adds to the order');
+ await q.close()}
 const lp=await b.newPage();for(const f of ['terms','privacy','accessibility'].concat(brand.team?['team']:[])){const r=await lp.goto(URL+f+'.html');ok(r.status()===200,f+' page loads')}
 ok(errs.length===0,'no script errors '+errs.slice(0,2));
 await b.close();

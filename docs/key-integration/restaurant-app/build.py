@@ -365,6 +365,18 @@ def derive(b):
     c['num_wl'] = 16 + (1 if c['reservations'] else 0)
     c['num_rev'] = c['num_play'] + (1 if c['has_play'] else 0)
     c['num_contact'] = 16 + (1 if c['has_reviews'] else 0) + (1 if c['reservations'] else 0) + (1 if c['waitlist'] else 0) + (1 if c['giftCards'] else 0) + (1 if c['show'] else 0) + (1 if c['has_coupons'] else 0) + (1 if c['has_play'] else 0)
+    c['d_itempics'] = d.get('itempics', {})
+    sp = {}
+    if b.get('samplePictures'):
+        keys = [('special', 'special'), ('wing', 'wings'), ('burger', 'burger'), ('pizza', 'pizza'), ('ciabatta', 'sub'), ('pasta', 'pasta'), ('sandwich', 'sub'), ('sub', 'sub'),
+                ('chicken fingers', 'tenders'), ('appetizer', 'appetizer'), ('fries', 'fries'), ('salad', 'salad'), ('kids', 'kids'), ('dessert', 'dessert'), ('shake', 'dessert'),
+                ('dip', 'dips'), ('sauce', 'dips'), ('dressing', 'dips'), ('drink', 'drink'), ('beverage', 'drink')]
+        for g in d.get('menu', []):
+            cat = g['c'].lower()
+            kind = next((v for k, v in keys if k in cat), 'special')
+            for it in g['i']:
+                sp[it[0]] = 'img/sample/' + kind + '.svg'
+    c['d_samplepics'] = sp
     c['site_pages'] = bool(b.get('sitePages', True) and d.get('locations'))
     c['order_tools'] = any(l.get('order', True) is not False for l in d.get('locations', []))
     c['order_locs'] = [{'id': l['id'], 'n': l['n']} for l in d.get('locations', []) if l.get('order', True) is not False]
@@ -481,6 +493,8 @@ def build(slug):
     src_show = os.path.join(b['_dir'], 'show')
     if os.path.isdir(src_show):
         shutil.copytree(src_show, os.path.join(out, 'show'), dirs_exist_ok=True)
+    if b.get('samplePictures'):
+        shutil.copytree(os.path.join(tdir, 'sample'), os.path.join(out, 'img', 'sample'), dirs_exist_ok=True)
     os.makedirs(os.path.join(out, 'img', 'app'), exist_ok=True)
     pj = os.path.join(out, 'img', 'app', 'photos.js')
     if not os.path.exists(pj):

@@ -140,3 +140,8 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 /* Shane 2026-12-24: the word Rewards under the name a little larger, no wide spacing */
 .top b span{font-size:15.5px!important;font-weight:800!important;letter-spacing:.04em!important;margin-top:2px!important;color:#d9ecd9}
 @media (max-width:359px){.top b span{font-size:13px!important;letter-spacing:.03em!important}}
+/* Shane 2026-12-24: "Photo coming soon" never touches the tile edge; the search bar has breathing room */
+#menuBox .it .noph.ith span{font-size:10.5px!important;line-height:1.2;padding:0 8px!important}#menuBox .it .noph.ith img{width:34px!important;height:34px!important}
+.fm .fms{padding-bottom:10px;background:var(--cream)}
+.catrib{margin-top:18px}#allBox .rgrid.pop{margin-bottom:6px}.pimg .noph{width:100%;aspect-ratio:1/1;height:auto;border-radius:14px}.pimg img[src*="/sample/"]{object-fit:cover}
+.lcard .st{background:#cfe3d3!important;color:#0b3a1c!important}.lcard .st.on{background:#06722f!important;color:#fff!important}

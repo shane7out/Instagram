@@ -533,11 +533,12 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   <!--IF faceLogin--><div id="faceNudge" class="panel facec monly hide"><b>Sign in faster next time</b><span>Use your face, or a 6-digit PIN, instead of waiting for an email link. Both are optional. Your phone checks your face and we never see it.</span><button type="button" class="btn" id="faceNudgeOn">Turn on face sign-in</button><button type="button" class="btn" id="pinNudgeOn">Use a 6-digit PIN</button><button type="button" class="mbtn" id="faceNudgeNo" style="color:var(--deep)">Not now</button></div><!--/IF faceLogin-->
   <!--IF order_tools--><div id="tblBar" class="panel hide"></div><div id="ordMine" class="panel hide" aria-live="polite"></div><!--/IF order_tools-->
   <div class="two2 fmtop<!--IFNOT printedMenu--> one<!--/IFNOT printedMenu-->"><!--IF printedMenu--><button type="button" class="sbtn" id="lookMenu" data-menu>Look at the menu</button><!--/IF printedMenu--><button type="button" class="sbtn sbtn-go" id="fmOpen">Order from the menu</button></div>
-<!--IF printedMenu-->  <div class="panel mcard3" id="menuInline"><b>Our menu</b><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}" data-menu role="button" tabindex="0" loading="lazy"></div>
+<!--IF printedMenu-->  <div class="panel mcard3" id="menuInline"><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}" data-menu role="button" tabindex="0" loading="lazy"></div>
 <!--/IF printedMenu-->
   <!--IF order_tools--><div id="again" class="panel hide"></div><!--/IF order_tools-->
   <div class="rib" id="popHead">Popular</div>
   <div id="popBox" class="rgrid pop"></div>
+  <div id="allBox"></div>
   <div class="two2 one"><button type="button" class="sbtn" id="fmOpen2">See the full menu</button></div>
   <div id="today" class="today hide"></div>
   <div id="mine" class="mine hide"></div>
@@ -642,8 +643,9 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  var PRICE={},NAME={},ITEMS={};MENU.forEach(function(g){g.i.forEach(function(x){PRICE[x[0]]=x[3];NAME[x[0]]=x[1];ITEMS[x[0]]={n:x[1],d:x[2]||'',p:x[3],c:g.c}})});
  /* every item has a picture slot: the real photo when we have one, otherwise a tidy Photo coming soon tile (never a made-up photo) */
  function slugOf(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
- function photoOf(id){var it=ITEMS[id];if(!it)return '';if(it.img)return it.img;var ap=window.APP_PHOTOS||{};return ap[slugOf(it.n)]||''}
- function picEl(id,cls){var u=photoOf(id),it=ITEMS[id]||{n:''};if(u){var im=el('img',cls);im.src=u;im.alt=it.n;im.loading='lazy';return im}var d=el('div',cls+' noph');d.setAttribute('role','img');d.setAttribute('aria-label','Photo of '+it.n+' coming soon');var lg=el('img');lg.src='img/logo-round.png';lg.alt='';lg.width=36;lg.height=36;d.appendChild(lg);d.appendChild(el('span',null,'Photo'));d.appendChild(el('span',null,'coming soon'));return d}
+ var ITEMPICS={{json:d_itempics}},SAMPLEPICS={{json:d_samplepics}};
+ function photoOf(id){var it=ITEMS[id];if(!it)return '';if(it.img)return it.img;var ap=window.APP_PHOTOS||{};return ap[slugOf(it.n)]||ITEMPICS[id]||SAMPLEPICS[id]||''}
+ function picEl(id,cls){var u=photoOf(id),it=ITEMS[id]||{n:''};if(u){var im=el('img',cls);im.src=u;im.alt=(/\/sample\//.test(u)?'Sample picture of ':'')+it.n;im.loading='lazy';return im}var d=el('div',cls+' noph');d.setAttribute('role','img');d.setAttribute('aria-label','Photo of '+it.n+' coming soon');var lg=el('img');lg.src='img/logo-round.png';lg.alt='';lg.width=36;lg.height=36;d.appendChild(lg);d.appendChild(el('span',null,'Photo'));d.appendChild(el('span',null,'coming soon'));return d}
 
  var LOCS={{json:d_locations}};
  function locById(id){for(var i=0;i<LOCS.length;i++)if(LOCS[i].id===id)return LOCS[i];return LOCS[0]}
@@ -760,7 +762,18 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
    function ch(d){var n=(S.cart[id]||0)+d;if(n<0)return;var first=!S.cart[id];if(n>0)S.cart[id]=n;else delete S.cart[id];ct.textContent=String(n);mn.disabled=!n;save();renderMenu();updateCart();if(d>0&&first)joinNudge()}
    mn.addEventListener('click',function(e){e.stopPropagation();ch(-1)});pl.addEventListener('click',function(e){e.stopPropagation();ch(1)});st.addEventListener('click',function(e){e.stopPropagation()});st.appendChild(mn);st.appendChild(ct);st.appendChild(pl);var ctl=st;
    w.setAttribute('role','button');w.tabIndex=0;w.setAttribute('aria-label','Choose how many '+p[2]);c.addEventListener('click',function(){openIp(id)});w.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openIp(id)}});
-   c.appendChild(w);var tx=el('div','pt');var nb=document.createElement('b');nb.textContent=p[2];tx.appendChild(nb);if(p[3])tx.appendChild(el('small',null,p[3]));var row=el('div','prow');row.appendChild(el('span','pp',usd(PRICE[id])));row.appendChild(ctl);tx.appendChild(row);c.appendChild(tx);B.appendChild(c)});fitGrid(B,GRIDMAX)}
+   c.appendChild(w);var tx=el('div','pt');var nb=document.createElement('b');nb.textContent=p[2];tx.appendChild(nb);if(p[3])tx.appendChild(el('small',null,p[3]));var row=el('div','prow');row.appendChild(el('span','pp',usd(PRICE[id])));row.appendChild(ctl);tx.appendChild(row);c.appendChild(tx);B.appendChild(c)});fitGrid(B,GRIDMAX);renderAll()}
+ /* every dish with its picture, grouped by menu section (Shane 2026-12-24: all the pictures up there, not just the specials) */
+ function renderAll(){var A=$('allBox');if(!A)return;A.textContent='';
+  MENU.forEach(function(g){var gr=el('div','rgrid pop'),n=0;
+   g.i.forEach(function(x){var id=x[0],q=S.cart[id]||0,priced=x[3]!=null,c=el('div','panel pcard'),w=el('div','pimg');w.appendChild(picEl(id,''));
+    w.setAttribute('role','button');w.tabIndex=0;w.setAttribute('aria-label','Choose how many '+x[1]);c.addEventListener('click',function(){openIp(id)});w.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openIp(id)}});c.appendChild(w);
+    var tx=el('div','pt'),nb=document.createElement('b');nb.textContent=x[1];tx.appendChild(nb);if(x[2])tx.appendChild(el('small',null,x[2]));var row=el('div','prow');row.appendChild(el('span','pp',priced?usd(x[3]):'Tuesdays'));
+    if(priced){var st=el('div','pst'),mn=document.createElement('button'),pl=document.createElement('button'),ct=document.createElement('span');mn.type='button';pl.type='button';mn.textContent='\u2212';pl.textContent='+';ct.textContent=String(q);mn.disabled=!q;mn.setAttribute('aria-label','One less '+x[1]);pl.setAttribute('aria-label','One more '+x[1]);
+     function ch(d){var m=(S.cart[id]||0)+d;if(m<0)return;var first=!S.cart[id];if(m>0)S.cart[id]=m;else delete S.cart[id];save();renderMenu();updateCart();if(d>0&&first)joinNudge()}
+     mn.addEventListener('click',function(e){e.stopPropagation();ch(-1)});pl.addEventListener('click',function(e){e.stopPropagation();ch(1)});st.addEventListener('click',function(e){e.stopPropagation()});st.appendChild(mn);st.appendChild(ct);st.appendChild(pl);row.appendChild(st)}
+    tx.appendChild(row);c.appendChild(tx);gr.appendChild(c);n++});
+   if(n){var h=el('div','rib catrib',g.c);A.appendChild(h);A.appendChild(gr);fitGrid(gr,GRIDMAX)}})}
  /* the item pop-up: tap a picture, choose 1, 2 or 3 and it is saved to the order at once; the X (or a tap outside) closes it */
  var IPID=null,IPLAST=null;
  function ipDraw(){var it=ITEMS[IPID];if(!it)return;var B=$('ipB'),q=S.cart[IPID]||0;B.textContent='';B.appendChild(picEl(IPID,'ipimg'));var nb=el('b','ipn');nb.textContent=it.n;B.appendChild(nb);B.appendChild(el('span','ipp',it.p==null?'Tuesdays':usd(it.p)));if(it.d)B.appendChild(el('small','ipd',it.d));

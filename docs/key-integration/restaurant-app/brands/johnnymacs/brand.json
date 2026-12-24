@@ -153,6 +153,7 @@
  "analytics": true,
  "crm": {},
  "locationMaps": true,
+ "samplePictures": true,
  "grid": {
   "cols": 3
  },
