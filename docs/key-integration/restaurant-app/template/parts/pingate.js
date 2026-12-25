@@ -1,0 +1,5 @@
+/* Owner pages ask for the PIN first (Shane 2026-12-25: "I don't want anybody to just stumble across it"). The page stays hidden until the PIN is right; the session lives in this tab only. The PIN is the same master PIN as the other owner pages (rr-auth.js). NOTE: this keeps people from wandering in; the real protection of live data is the database rules plus the PIN account. */
+(function(){var NAME={{json:name}};document.documentElement.classList.add('ktgate');var st=document.createElement('style');st.textContent='html.ktgate body>*:not(#rrGate){visibility:hidden!important}html.ktgate{background:#0c3a20}';document.head.appendChild(st);
+function openUp(){document.documentElement.classList.remove('ktgate')}
+function start(){if(!window.RR){setTimeout(start,100);return}if(RR.signedIn()){openUp();return}RR.gate({title:NAME+' owner',sub:'Type your PIN.',email:RR.TREASURER.email,salt:RR.TREASURER.salt,onOK:openUp})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();

@@ -5,7 +5,7 @@
 .sub{font-weight:700;color:var(--mute);margin:2px 0 6px;overflow-wrap:anywhere}.msgbox{white-space:pre-wrap;background:#fbfdfb;border:2px solid var(--edge);border-radius:10px;padding:10px;font:600 15px/1.45 Lato,sans-serif;color:var(--ink);overflow-wrap:anywhere}
 .top b small{letter-spacing:.02em;font-size:12px}.stats{grid-template-columns:repeat(4,1fr)}
 </style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qo+y08taqOXzZoKdHQa0Dw94plwzCRj9iQ3t/Wwhe3w='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://nominatim.openstreetmap.org https://overpass-api.de https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com ; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jSYlzwYSQQLWh5j1GwI/AVrAn5XQ693QPX1HmyItGc0=' 'sha256-qo+y08taqOXzZoKdHQa0Dw94plwzCRj9iQ3t/Wwhe3w='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://nominatim.openstreetmap.org https://overpass-api.de https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com ; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Johnny Mac's Email queue | KeyTechnologies.si</title>
@@ -30,6 +30,12 @@ label{display:block;margin:8px 0 3px;font:800 14px Lato,sans-serif;color:var(--m
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#06240f;border:2px solid var(--edge);color:#fff;border-radius:10px;padding:10px 16px;font:800 15px Lato,sans-serif;z-index:20}.hide{display:none!important}
 @media (max-width:380px){.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
+<script src="/key-platform/rr-auth.js?v=faceid2"></script><script>/* Owner pages ask for the PIN first (Shane 2026-12-25: "I don't want anybody to just stumble across it"). The page stays hidden until the PIN is right; the session lives in this tab only. The PIN is the same master PIN as the other owner pages (rr-auth.js). NOTE: this keeps people from wandering in; the real protection of live data is the database rules plus the PIN account. */
+(function(){var NAME="Johnny Mac's";document.documentElement.classList.add('ktgate');var st=document.createElement('style');st.textContent='html.ktgate body>*:not(#rrGate){visibility:hidden!important}html.ktgate{background:#0c3a20}';document.head.appendChild(st);
+function openUp(){document.documentElement.classList.remove('ktgate')}
+function start(){if(!window.RR){setTimeout(start,100);return}if(RR.signedIn()){openUp();return}RR.gate({title:NAME+' owner',sub:'Type your PIN.',email:RR.TREASURER.email,salt:RR.TREASURER.salt,onOK:openUp})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
+</script>
 </head>
 <body>
 <div class="top"><img src="img/logo-round.png" alt="" width="42" height="42"><b>Johnny Mac's<small>Email queue</small></b><a href="owner.html">Owner screen</a></div>
@@ -53,7 +59,6 @@ label{display:block;margin:8px 0 3px;font:800 14px Lato,sans-serif;color:var(--m
 <p class="muted">Save asks for your PIN, then keeps the whole list in the shared database so it is not tied to one phone. Until the one-time database step is done on your Mac, it stays on this device and browser: download a copy now and then.</p></div>
 <p class="muted" style="color:#cfe3d3;text-align:center">Businesses only, never private people. Use your real name and address, an honest subject, and honor every no. Rules differ by place; your attorney should review this before you start. This page is not legal advice.</p>
 </main>
-<script src="/key-platform/rr-auth.js?v=faceid2"></script>
 <script>
 (function(){
 var K='jm_owner_demo_v1_mq',NAME="Johnny Mac's",PHONE="702-564-2121",CITY="Henderson",MQ={"center":"842 S Boulder Hwy, Henderson, NV 89015","postal":"842 S Boulder Hwy, Henderson, NV 89015","miles":10,"daily":2,"templates":[{"name":"Say hello","subject":"A neighbor from {restaurant}","body":"Hello {business} team,\n\nThis is {sender} at {restaurant}, {milesphrase}. We would love to meet your team. If you ever want a quick lunch or a place to get together, stop by or call us at {phone}.\n\n{restaurant}\n{postal}\n\nIf you would rather not hear from us, just reply no thanks and we will not write again."},{"name":"Team lunch","subject":"Lunch for your team, from {restaurant}","body":"Hello {business} team,\n\nThis is {sender} at {restaurant}. If your team ever needs lunch or a place to get together, we are {milesphrase}. Call us at {phone} and we will help.\n\n{restaurant}\n{postal}\n\nIf you would rather not hear from us, just reply no thanks and we will not write again."}],"followDays":3,"sendEndpoint":"","follow":{"subject":"Following up from {restaurant}","body":"Hello {business} team,\n\nThis is {sender} at {restaurant}, following up on my note from a few days ago. We would still love to have your team in. Call us at {phone} any time.\n\n{restaurant}\n{postal}\n\nIf you would rather not hear from us, just reply no thanks and we will not write again."},"sendOrigin":"","centerShort":"842 S Boulder Hwy"};

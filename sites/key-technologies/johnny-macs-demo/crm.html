@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><style>html,body{background:#0c3a20}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/3QZA1wa1wajPKM8gjj9XpWLkxVL6mWosst0vEObGeg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jSYlzwYSQQLWh5j1GwI/AVrAn5XQ693QPX1HmyItGc0=' 'sha256-/3QZA1wa1wajPKM8gjj9XpWLkxVL6mWosst0vEObGeg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Johnny Mac's Nearby businesses | KeyTechnologies.si</title>
@@ -27,6 +27,12 @@ label{display:block;margin:8px 0 3px;font:800 14px Lato,sans-serif;color:var(--m
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#06240f;border:2px solid var(--edge);color:#fff;border-radius:10px;padding:10px 16px;font:800 15px Lato,sans-serif;z-index:20}.hide{display:none!important}
 @media (max-width:380px){.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
+<script src="/key-platform/rr-auth.js?v=faceid2"></script><script>/* Owner pages ask for the PIN first (Shane 2026-12-25: "I don't want anybody to just stumble across it"). The page stays hidden until the PIN is right; the session lives in this tab only. The PIN is the same master PIN as the other owner pages (rr-auth.js). NOTE: this keeps people from wandering in; the real protection of live data is the database rules plus the PIN account. */
+(function(){var NAME="Johnny Mac's";document.documentElement.classList.add('ktgate');var st=document.createElement('style');st.textContent='html.ktgate body>*:not(#rrGate){visibility:hidden!important}html.ktgate{background:#0c3a20}';document.head.appendChild(st);
+function openUp(){document.documentElement.classList.remove('ktgate')}
+function start(){if(!window.RR){setTimeout(start,100);return}if(RR.signedIn()){openUp();return}RR.gate({title:NAME+' owner',sub:'Type your PIN.',email:RR.TREASURER.email,salt:RR.TREASURER.salt,onOK:openUp})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
+</script>
 </head>
 <body>
 <div class="top"><img src="img/logo-round.png" alt="" width="42" height="42"><b>Johnny Mac's<small>Nearby businesses</small></b><a href="owner.html">Owner screen</a></div>

@@ -15,7 +15,7 @@
 .dd button,.dd a{display:block;width:100%;margin:0;padding:13px 14px;border:0;border-radius:10px;background:none;color:#133524;font:800 18px/1.2 Lato,system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
 .dd button:active,.dd a:active,.dd button:hover,.dd a:hover{background:rgba(24,96,59,.12)}
 .dd #out{margin-top:4px;border-top:2px solid rgba(24,96,59,.18);border-radius:0 0 10px 10px}
-</style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cYifhgCTg8TWidNwPElxvjQnoZGZB4IlbKYNFWnxvBI=' 'sha256-E+XNnRDVhdC7hc2av83M3X8A2CizuSo0yJEaeEDe4Lw=' 'sha256-5QbjK+lNFwfDfMq8TecnM9chikTXVo7QLV93N5k8DLs=' 'sha256-djLptwXScerHeoMVDSwthei8moWS3vfyTwWmPqJA52E=' 'sha256-tKltIm9QVoX635APf/4oL+gF9v4IKs7GXx0Ac1BGk3s='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
+</style><!--KTSEC1--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cYifhgCTg8TWidNwPElxvjQnoZGZB4IlbKYNFWnxvBI=' 'sha256-E+XNnRDVhdC7hc2av83M3X8A2CizuSo0yJEaeEDe4Lw=' 'sha256-IUVtwYXje1QRDT7l3FKESJ9bIRdfVDvM2FOZlrvREGc=' 'sha256-LiRmxTu5/2V9Ruveow9zLQRSI6A/cg3tnoRpyYMVD04=' 'sha256-tKltIm9QVoX635APf/4oL+gF9v4IKs7GXx0Ac1BGk3s='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/KTSEC1-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 
@@ -672,7 +672,7 @@ html{background:#0b1f13!important}symbol,.botbtn svg,#bot svg{overflow:visible}#
 /* every menu item has a picture slot (Shane 2026-12-23): real photo or a Photo coming soon tile */
 #menuBox .it{grid-template-columns:88px 1fr auto!important;grid-template-areas:"th nm pr" "th ds ac"!important;gap:4px 12px!important;padding:12px!important;align-items:center}
 #menuBox .it .ith{grid-area:th;width:88px;height:88px;border-radius:12px;object-fit:cover;border:2px solid #97b7a6;background:#0b1f13;cursor:pointer}
-#menuBox .it .nmb{cursor:pointer}
+#menuBox .it .nmb{cursor:default}
 .noph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(160deg,#0f4a2a,#0b1f13);color:#c6dfd1;text-align:center;font:700 12px/1.2 Lato,system-ui,sans-serif;box-sizing:border-box}
 .noph img{width:36px;height:36px;border-radius:50%;opacity:.9;border:0!important}.noph span{padding:0 6px}
 #menuBox .it .noph.ith{width:88px;height:88px;padding:4px}
@@ -1096,7 +1096,7 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
  window.addEventListener('resize',function(){var B=$('popBox');if(B)fitGrid(B,GRIDMAX);var R=$('rewards');if(R)fitGrid(R,2)});
  function renderMenu(){var B=$('menuBox'),sy=window.pageYOffset;B.textContent='';
   var shown=0;MENU.forEach(function(g,gi){var d=el('details'),before=shown;if(openCats[gi]!==false||MQ)d.open=true;d.addEventListener('toggle',function(){openCats[gi]=d.open});d.appendChild(el('summary',null,g.c));
-   g.i.forEach(function(x){if(MQ&&(x[1]+' '+(x[2]||'')+' '+g.c).toLowerCase().indexOf(MQ)<0)return;shown++;var q=S.cart[x[0]]||0,row=el('div','it');var th=picEl(x[0],'ith');th.addEventListener('click',function(){openIp(x[0])});row.appendChild(th);var nb2=el('b','nmb',x[1]);nb2.addEventListener('click',function(){openIp(x[0])});row.appendChild(nb2);row.appendChild(el('small','dsc',x[2]||' '));row.appendChild(el('div','pr',x[3]==null?'Tuesdays':usd(x[3])));
+   g.i.forEach(function(x){if(MQ&&(x[1]+' '+(x[2]||'')+' '+g.c).toLowerCase().indexOf(MQ)<0)return;shown++;var q=S.cart[x[0]]||0,row=el('div','it');var th=picEl(x[0],'ith');row.appendChild(th);var nb2=el('b','nmb',x[1]);row.appendChild(nb2);row.appendChild(el('small','dsc',x[2]||' '));row.appendChild(el('div','pr',x[3]==null?'Tuesdays':usd(x[3])));
     var ac=el('div','ac');
     if(x[3]==null){row.appendChild(ac);d.appendChild(row);return}
     var st=el('div','stp'),mn=el('button','mn','\u2212'),pl=el('button','pl','+'),qn=el('span','qn',String(q));mn.type='button';pl.type='button';mn.setAttribute('aria-label','One less '+x[1]);pl.setAttribute('aria-label','One more '+x[1]);if(!q)mn.disabled=true;qn.setAttribute('role','button');qn.setAttribute('tabindex','0');qn.setAttribute('aria-label','Add one '+x[1]+', now '+q);
@@ -1768,9 +1768,9 @@ var SHW=(function(){
 <p class="legal" style="text-align:center;margin:0;padding:6px 16px 4px;background:#133524;color:#d2e0d6;font:800 14px/1.5 Lato,system-ui,sans-serif"><a href="menu.html" style="color:#d2e0d6">Menu</a> &middot; <a href="events.html" style="color:#d2e0d6">Events</a> &middot; <a href="catering.html" style="color:#d2e0d6">Catering</a> &middot; <a href="jobs.html" style="color:#d2e0d6">Jobs</a> &middot; <a href="merch.html" style="color:#d2e0d6">Merch</a></p>
 <p class="ktcredit" style="text-align:center;margin:0;padding:14px 16px 22px;background:#133524;font:700 14px/1.3 Lato,system-ui,sans-serif;letter-spacing:.06em;color:#d2e0d6"><!--KTCREDIT-->Built by <a href="https://keytechnologies.si/" style="color:inherit;text-decoration:underline">KeyTechnologies.si</a></p>
 <script>
-/* Owner shortcuts (Shane 2026-12-25): two quick taps on the logo or the name in the top bar open the restaurant's own online ordering page (Toast), three quick taps open the owner screen (PIN there). Guests see nothing. */
-(function(){var n=0,t=0,tm=null,tp=document.querySelector('.top'),TU="";if(!tp)return;
-function hit(e){var x=e.target;if(!(x.tagName==='IMG'||x.tagName==='B'||x.tagName==='SPAN'))return;var now=Date.now();if(now-t>1500)n=0;t=now;n++;clearTimeout(tm);if(n>=3){n=0;location.href='owner.html';return}if(n===2&&TU){tm=setTimeout(function(){n=0;window.open(TU,'_blank','noopener')},450)}}
+/* Owner shortcut (Shane 2026-12-25): two or three quick taps on the logo or the name in the top bar open the owner side, which asks for the PIN before it shows anything. Guests see nothing. */
+(function(){var n=0,t=0,tm=null,tp=document.querySelector('.top');if(!tp)return;
+function hit(e){var x=e.target;if(!(x.tagName==='IMG'||x.tagName==='B'||x.tagName==='SPAN'))return;var now=Date.now();if(now-t>1500)n=0;t=now;n++;clearTimeout(tm);if(n>=3){n=0;location.href='owner.html';return}if(n===2){tm=setTimeout(function(){n=0;location.href='owner.html'},450)}}
 tp.addEventListener('click',hit)})();
 </script>
 <script>

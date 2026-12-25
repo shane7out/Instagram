@@ -83,7 +83,7 @@ html{background:#06240f!important}symbol,.botbtn svg,#bot svg{overflow:visible}#
 /* every menu item has a picture slot (Shane 2026-12-23): real photo or a Photo coming soon tile */
 #menuBox .it{grid-template-columns:88px 1fr auto!important;grid-template-areas:"th nm pr" "th ds ac"!important;gap:4px 12px!important;padding:12px!important;align-items:center}
 #menuBox .it .ith{grid-area:th;width:88px;height:88px;border-radius:12px;object-fit:cover;border:2px solid #8fbfa0;background:#06240f;cursor:pointer}
-#menuBox .it .nmb{cursor:pointer}
+#menuBox .it .nmb{cursor:default}
 .noph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(160deg,#0f4a2a,#06240f);color:#bfe6cc;text-align:center;font:700 12px/1.2 Lato,system-ui,sans-serif;box-sizing:border-box}
 .noph img{width:36px;height:36px;border-radius:50%;opacity:.9;border:0!important}.noph span{padding:0 6px}
 #menuBox .it .noph.ith{width:88px;height:88px;padding:4px}
