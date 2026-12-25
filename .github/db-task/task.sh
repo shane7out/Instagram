@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Capital Seafood Las Vegas / @capitalseafoodlv (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Taqueria Casa Del Sabor / @casa_del_sabor2 (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'capitalseafood', match: n => /capital\s*seafood/i.test(String(n).trim()), handle: 'capitalseafoodlv',
+    key: 'casadelsabor', match: n => /casa\s*del\s*sabor/i.test(String(n).trim()), handle: 'casa_del_sabor2',
     record: {
-      name: 'Capital Seafood Las Vegas', instagram: '@capitalseafoodlv', cuisine: 'Chinese restaurant (seafood, lobster)',
-      address: '4215 W Spring Mountain Rd #B202, Las Vegas, NV', phone: '(702) 227-3588', email: '', owner: '', website: 'www.capitalseafoodlv.com',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Category: Chinese Restaurant. 293 posts / 6,223 followers / 129 following as of add date (Shane follows them). Bio: since 2004; 11am-9pm every day; Las Vegas and Garden Grove (sister account @capitalseafoodgg, phone (714) 892-4182); Las Vegas phone (702) 227-3588; 4215 W Spring Mountain Rd # B202, Las Vegas, Nevada; website www.capitalseafoodlv.com; Facebook link; Call button on the profile. Known for garlic lobster noodles; in Chinatown. Followed by lasvegasfill and mangoworldlv."
+      name: 'Taqueria Casa Del Sabor', instagram: '@casa_del_sabor2', cuisine: 'Mexican taqueria: tacos, tortas, burritos, quesabirrias (open 24 hours)',
+      address: '6840 W Sahara Ave, Las Vegas, NV 89146', phone: '(702) 399-0088, (702) 640-8539', email: '', owner: '', website: 'casadelsaborlv.com',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). 215 posts / 12.9K followers / 173 following as of add date (Shane follows them). Bio: 6840 W Sahara Ave 89146; tacos, tortas, burritos, quesabirrias; phones (702)399 0088 and (702)640 8539; open 24 hrs, 7 days; website casadelsaborlv.com. Posts a taco van, trompo al pastor and a food trailer; a second account @casadelsabor03 is tagged in their videos."
     }
   }
 ];
