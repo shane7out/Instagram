@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Aguafresca Queen / @aguafrescaqueen (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Capital Seafood Las Vegas / @capitalseafoodlv (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'aguafrescaqueen', match: n => /agua\s*fresca\s*queen/i.test(String(n).trim()), handle: 'aguafrescaqueen',
+    key: 'capitalseafood', match: n => /capital\s*seafood/i.test(String(n).trim()), handle: 'capitalseafoodlv',
     record: {
-      name: 'Aguafresca Queen', instagram: '@aguafrescaqueen', cuisine: 'Food & beverage: aguas frescas and horchata (drink stands)',
-      address: '3713 E South St, Long Beach, CA (also 9769 Woodman Ave, Arleta, CA and 4334 S Figueroa St, Los Angeles, CA)', phone: '', email: '', owner: '', website: 'aguafrescaqueen.com',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). NOT in Las Vegas: Southern California drink stands. Category: Food & beverage. 1,043 posts / 131K followers / 913 following as of add date (Shane follows them). Bio: Tues-Sun 11-7pm at 3713 E South Long Beach; Fri-Sun 11-7pm at 4334 S Figueroa (more cut off); website aguafrescaqueen.com and 1 more; also on Threads as aguafrescaqueen. A weekly schedule post (Dec 23-27, 2026) lists Long Beach, Arleta (9769 Woodman Ave) and Los Angeles (4334 S Figueroa St). Tuesday deal: strawberry horchata 3 for $20. No phone or email in the screenshot."
+      name: 'Capital Seafood Las Vegas', instagram: '@capitalseafoodlv', cuisine: 'Chinese restaurant (seafood, lobster)',
+      address: '4215 W Spring Mountain Rd #B202, Las Vegas, NV', phone: '(702) 227-3588', email: '', owner: '', website: 'www.capitalseafoodlv.com',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Category: Chinese Restaurant. 293 posts / 6,223 followers / 129 following as of add date (Shane follows them). Bio: since 2004; 11am-9pm every day; Las Vegas and Garden Grove (sister account @capitalseafoodgg, phone (714) 892-4182); Las Vegas phone (702) 227-3588; 4215 W Spring Mountain Rd # B202, Las Vegas, Nevada; website www.capitalseafoodlv.com; Facebook link; Call button on the profile. Known for garlic lobster noodles; in Chinatown. Followed by lasvegasfill and mangoworldlv."
     }
   }
 ];
