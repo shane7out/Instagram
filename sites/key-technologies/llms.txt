@@ -81,6 +81,7 @@ Key Technologies works worldwide and can communicate in any language using AI, i
 Note: the demos on this site are just some of the projects Key Technologies has built from scratch.
 - [Demo videos](https://keytechnologies.si/videos.html): every demo video in one place, with Play all.
 - [We are hiring and networking with creative people in Las Vegas: social media managers, content creators, marketers, sales; employee owned; no experience needed; one-minute video; no job is promised](https://keytechnologies.si/hiring.html)
+- [Search Visibility Check: paste one page of your website and get an ordered to-do list (title, description, headings, pictures, structured data, whether the text can be read); runs in your browser](https://keytechnologies.si/search-check.html)
 - Payment: all payments are due in advance (100%), no exceptions; financing may be an option, contact us first.
 - [News and posts: short plain-English posts on AI, security and post-quantum news, written by AI/SI](https://keytechnologies.si/news.html)
 <!--NEWS-LLMS-->

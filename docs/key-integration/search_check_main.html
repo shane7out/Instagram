@@ -1,0 +1,123 @@
+<main id="main" class="wrap kp-main">
+<nav class="kp-switch" aria-label="Search check"><span class="lbl">Search check</span><a href="index.html">Home</a><a href="#check">Check a page</a><a href="#after">After the check</a></nav>
+<section class="page active" style="display:block;padding-top:6px">
+<div class="hero"><span class="eyebrow">A tool we built</span><h1 style="margin-top:10px">Can search and AI/SI tools read your page?</h1><p>Paste one page of your website and get a short, ordered to-do list. It looks at the title, description, headings, pictures and structured data, and whether the words are really there to be read. It is a tool: it reads one page and shows what it finds.</p></div>
+<style>
+.sc-card{border:1px solid var(--line,#2b3a48);border-radius:14px;background:#0b141b;padding:18px;margin-top:18px}
+.sc-card h2{margin:0 0 8px;font-size:1.25em}
+.sc-card p{margin:8px 0}
+.sc-steps{margin:10px 0 14px;padding-left:20px;line-height:1.5}
+.sc-ta{display:block;width:100%;box-sizing:border-box;min-height:190px;border:1px solid #35506a;border-radius:12px;background:#08111a;color:#e8f1f8;padding:12px;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.sc-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:center}
+.sc-btn{min-height:46px;padding:10px 22px;border-radius:12px;border:1px solid #4cc3f1;background:#00a8e1;color:#04121b;font-weight:800;font-size:1em;cursor:pointer}
+.sc-btn.sc-ghost{background:transparent;color:#4cc3f1}
+.sc-note{font-size:.92em;color:#9bb4c4}
+.sc-grp{margin-top:22px}
+.sc-grp h3{margin:0 0 4px;font-size:1.15em}
+.sc-grp .sc-sub{color:#9bb4c4;font-size:.92em;margin:0 0 10px}
+.sc-item{border:1px solid #2b3f52;border-left:4px solid #4cc3f1;border-radius:10px;background:#0b141b;padding:12px 14px;margin:0 0 10px}
+.sc-item b{display:block;margin-bottom:2px}
+.sc-item span{display:block;color:#c6d6e2;line-height:1.45}
+.sc-first .sc-item{border-left-color:#f9d75c}
+.sc-ok .sc-item{border-left-color:#35506a}
+.sc-sum{font-size:1.05em;line-height:1.5;margin:0 0 6px}
+.sc-out[hidden]{display:none}
+</style>
+<div class="sc-card" id="check">
+<h2>Check a page</h2>
+<ol class="sc-steps">
+<li>Open the page you want checked in your browser.</li>
+<li>On a computer: right-click, choose View page source, select all, copy.</li>
+<li>Paste it below and press Check this page.</li>
+</ol>
+<label for="scIn" class="sc-note">Paste the page&rsquo;s HTML here</label>
+<textarea id="scIn" class="sc-ta" spellcheck="false" autocomplete="off" placeholder="<!doctype html> ..."></textarea>
+<div class="sc-row"><button class="sc-btn" id="scGo" type="button">Check this page</button><button class="sc-btn sc-ghost" id="scEx" type="button">Try an example</button></div>
+<p class="sc-note">It runs in your browser. What you paste is not sent anywhere and nothing is saved. It is easier from a computer than a phone.</p>
+</div>
+<div class="sc-out" id="scOut" hidden aria-live="polite">
+<div class="sc-card"><h2>Your to-do list</h2><p class="sc-sum" id="scSum"></p>
+<div class="sc-grp sc-first" id="scFirst"></div>
+<div class="sc-grp" id="scNext"></div>
+<div class="sc-grp sc-ok" id="scOk"></div>
+<div class="sc-row"><button class="sc-btn sc-ghost" id="scCopy" type="button">Copy the list</button><span class="sc-note" id="scCopied"></span></div>
+</div>
+<div class="sc-card"><h2>Check these separately</h2>
+<p class="sc-note">One pasted page cannot show these, so look at them yourself.</p>
+<ul class="sc-steps"><li><b>robots.txt</b>: open yoursite.com/robots.txt. It should not block the pages you want found.</li><li><b>sitemap.xml</b>: open yoursite.com/sitemap.xml. It should list your real pages.</li><li><b>llms.txt</b>: an optional plain list of your main pages for AI/SI answer tools, at yoursite.com/llms.txt.</li><li><b>Speed and phones</b>: open the page on your phone on mobile data and see how it feels.</li><li><b>Your Google Business Profile</b>: for a local business, the name, address and phone should match your website.</li></ul>
+</div>
+</div>
+<div class="sc-card" id="after"><h2>After the check</h2>
+<p>This reads the page you paste, the way a search engine or an AI/SI answer tool would meet it. It can&rsquo;t see how you rank, how fast the page loads, or who links to you. It is a starting list, and a person should decide what is right for your business.</p>
+<p>Want help working through the list, or a check that covers your whole site? Talk to us.</p>
+<div class="sc-row"><a class="sc-btn" href="index.html#contact" style="text-decoration:none;display:inline-flex;align-items:center">Talk to us</a></div>
+</div>
+</section>
+</main>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+var SAMPLE=['!doctype html','html','head','title>Home</title','link rel="stylesheet" #="s.css"','/head','body','h1>Maria\'s Bakery</h1','h1>Fresh bread daily</h1','img @="a.jpg"','img @="b.jpg" alt="Sourdough loaf on a board"','h3>Our story</h3','p>We bake bread.</p','a #="/menu">click here</a','/body','/html'].map(function(x){return '<'+x.replace('#','hre'+'f').replace('@','sr'+'c')+'>'}).join('');
+function words(t){return (t.replace(/\s+/g,' ').trim().match(/\S+/g)||[]).length}
+function run(html){
+ var d=new DOMParser().parseFromString(html,'text/html'),first=[],next=[],ok=[];
+ function F(t,w){first.push([t,w])}function N(t,w){next.push([t,w])}function O(t,w){ok.push([t,w])}
+ var q=function(s){return d.querySelector(s)},qa=function(s){return Array.prototype.slice.call(d.querySelectorAll(s))};
+ var meta=function(n){var e=q('meta[name="'+n+'"]');return e?(e.getAttribute('content')||'').trim():''};
+ var og=function(n){var e=q('meta[property="'+n+'"]');return e?(e.getAttribute('content')||'').trim():''};
+ var t=(q('title')&&q('title').textContent||'').trim();
+ if(!t)F('Add a page title','The page has no title. It is the first thing people see in search results. Aim for about 30 to 60 characters that say what the page is.');
+ else if(t.length<25||t.length>65)N('Adjust the title length','The title is '+t.length+' characters: "'+t.slice(0,70)+'". Around 30 to 60 characters reads best and is less likely to be cut off.');
+ else O('Title looks right','"'+t+'" ('+t.length+' characters).');
+ var ds=meta('description');
+ if(!ds)F('Add a meta description','There is no description. Write one or two plain sentences (about 70 to 160 characters) saying what the page offers. It is often the text shown under your title.');
+ else if(ds.length<70||ds.length>165)N('Adjust the description length','The description is '+ds.length+' characters. About 70 to 160 reads best.');
+ else O('Description looks right',ds.length+' characters.');
+ var rb=meta('robots').toLowerCase();
+ if(rb.indexOf('noindex')>=0)F('The page tells search engines to skip it','The robots tag says noindex. If you want this page found, remove noindex.');
+ var h1=qa('h1');
+ if(h1.length===0)F('Add one main heading (h1)','There is no h1. One clear main heading helps people and search tools see what the page is about.');
+ else if(h1.length>1)N('Use one main heading (h1)','There are '+h1.length+' h1 headings. Keep one for the main topic and use h2 for the sections.');
+ else O('One main heading','"'+h1[0].textContent.trim().slice(0,70)+'"');
+ var hs=qa('h1,h2,h3,h4,h5,h6').map(function(h){return +h.tagName.charAt(1)}),skip=false;
+ for(var i=1;i<hs.length;i++){if(hs[i]>hs[i-1]+1){skip=true;break}}
+ if(skip)N('Keep headings in order','A heading jumps down a level (for example h1 straight to h3). Go h1, then h2, then h3 so the outline makes sense.');
+ var hl=d.documentElement.getAttribute('lang');
+ if(!hl)N('Add the page language','The html tag has no lang. Add lang="en" (or your language) so tools know how to read it.');
+ if(!q('meta[name="viewport"]'))F('Add the phone viewport tag','There is no viewport tag, so the page may look tiny on a phone. Add <meta name="viewport" content="width=device-width, initial-scale=1">.');
+ var cn=q('link[rel="canonical"]');
+ if(!cn)N('Add a canonical link','A canonical link tells search tools which address is the main one for this page.');
+ var miss=[];['og:title','og:description','og:image'].forEach(function(k){if(!og(k))miss.push(k)});
+ if(miss.length)N('Add link preview tags','Missing: '+miss.join(', ')+'. These control how the page looks when someone shares it in a message or on social media.');
+ else O('Link preview tags present','Title, description and image are set.');
+ var ld=qa('script[type="application/ld+json"]'),types=[],bad=0;
+ ld.forEach(function(s){try{var j=JSON.parse(s.textContent),a=Array.isArray(j)?j:(j['@graph']||[j]);a.forEach(function(x){if(x&&x['@type'])types.push([].concat(x['@type']).join('/'))})}catch(e){bad++}});
+ if(bad)F('Fix the structured data','One structured data block (JSON-LD) is not valid JSON, so tools will ignore it. Check for a stray comma or quote.');
+ else if(!ld.length)N('Add structured data','There is no JSON-LD. It describes your business in a form tools can read exactly. For a local business, add LocalBusiness (or Restaurant) with name, address, phone and hours.');
+ else O('Structured data found','Types: '+types.join(', ')+'.');
+ var imgs=qa('img'),noalt=imgs.filter(function(i){var a=i.getAttribute('alt');return a===null||!a.trim()});
+ if(imgs.length&&noalt.length)N('Describe your pictures','Pictures without alt text: '+noalt.length+' of '+imgs.length+'. Add a short description to each real picture. It helps people using screen readers and helps search tools understand the picture.');
+ else if(imgs.length)O('Pictures have descriptions','All '+imgs.length+' pictures have alt text.');
+ var scripts=qa('script').length;qa('script,style,noscript,template').forEach(function(e){e.parentNode.removeChild(e)});
+ var wc=words((d.body&&d.body.textContent)||'');
+ if(wc<80&&scripts>2)F('The words may not be in the page itself','Only about '+wc+' words are in the HTML, and the page loads '+scripts+' scripts. If your text appears only after scripts run, search engines and AI/SI answer tools may not see it. Ask your web person about showing the main text in the page itself.');
+ else if(wc<150)N('Add more to read','About '+wc+' words of text. Very short pages give search and AI/SI tools little to go on. Say who you help, what you do, where you are and how to reach you.');
+ else O('Enough text to read','About '+wc+' words.');
+ var as=qa('a[href]'),vague=as.filter(function(a){return /^(click here|here|read more|more|link)$/i.test(a.textContent.trim())}),internal=as.filter(function(a){var h=a.getAttribute('href')||'';return h.charAt(0)==='/'||h.charAt(0)==='#'||h.indexOf('http')!==0}).length;
+ if(vague.length)N('Make link words say where they go','Links that only say "'+vague[0].textContent.trim()+'": '+vague.length+'. Use words like "See the lunch menu".');
+ if(!internal)N('Link to your other pages','No links to other pages on your site were found.');
+ return {first:first,next:next,ok:ok};
+}
+function draw(el,title,sub,arr){el.innerHTML='';if(!arr.length){el.hidden=true;return}el.hidden=false;var h=document.createElement('h3');h.textContent=title;el.appendChild(h);var p=document.createElement('p');p.className='sc-sub';p.textContent=sub;el.appendChild(p);arr.forEach(function(x){var d=document.createElement('div');d.className='sc-item';var b=document.createElement('b');b.textContent=x[0];var s=document.createElement('span');s.textContent=x[1];d.appendChild(b);d.appendChild(s);el.appendChild(d)})}
+var last='';
+function go(){var v=$('scIn').value;if(!v.trim()||v.indexOf('<')<0){$('scSum').textContent='Paste the page\u2019s HTML first (it starts with <!doctype html> or <html>).';$('scOut').hidden=false;['scFirst','scNext','scOk'].forEach(function(i){$(i).innerHTML='';$(i).hidden=true});return}
+ var r=run(v);$('scOut').hidden=false;
+ $('scSum').textContent=r.first.length+' to fix first, '+r.next.length+' to do next, '+r.ok.length+' already fine.';
+ draw($('scFirst'),'Fix first','These can keep the page from being found or read.',r.first);
+ draw($('scNext'),'Do next','Good improvements that take a little time.',r.next);
+ draw($('scOk'),'Already fine','Nothing to do here.',r.ok);
+ last='Search visibility check (KeyTechnologies.si)\n'+$('scSum').textContent+'\n\n'+[['fix first',r.first],['do next',r.next]].map(function(g){return g[1].length?g[0]+':\n'+g[1].map(function(x,i){return (i+1)+'. '+x[0]+' - '+x[1]}).join('\n'):''}).join('\n\n');
+ $('scCopied').textContent='';try{$('scOut').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+$('scGo').addEventListener('click',go);
+$('scEx').addEventListener('click',function(){$('scIn').value=SAMPLE;go()});
+$('scCopy').addEventListener('click',function(){var done=function(m){$('scCopied').textContent=m};try{navigator.clipboard.writeText(last).then(function(){done('Copied.')},function(){done('Select and copy the list yourself.')})}catch(e){done('Select and copy the list yourself.')}});
+})();</script>
