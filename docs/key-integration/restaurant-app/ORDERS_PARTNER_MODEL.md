@@ -12,3 +12,8 @@ Plan: each restaurant keeps its permanent website. The "<Name> Rewards" site (th
 
 ## Why this fits search (what is already done)
 Text menu page, one page per location with Restaurant schema, hours and tap-to-call, events, catering, jobs, sitemap, home page Organization schema with all locations, canonical and description on every public page, smaller pictures. Still to do: the "Johnny Mac Rewards" name and address decision, real photos, price check (compliance item 30), WebP, and turning indexing on only after the gate list in JOHNNY_MACS_REWARDS_SEO_PLAN.md.
+
+## 2026-12-25 Shane's plan for Johnny Mac's (notes only; nothing public, no prices on any page)
+- Johnny keeps working with his current website company. Johnny Mac's Rewards is an EXTRA channel: a second, search-friendly page of Shane's that takes orders and runs rewards.
+- Shane OWNS the page (the template, the domain for it, the code). Johnny pays a monthly fee for it; updates and improvements are part of the ongoing work, which is why Johnny would not want to own it himself.
+- To write down before launch (attorney, not legal advice): who owns the page, the domain and the guest data (the guest list and its consent records belong to the restaurant; we run them for him); what the monthly fee covers (hosting, updates, support) and what is extra; how either side can leave and what Johnny keeps if he does (his guest data export, his photos, his menu); the percentage on orders if any; payment processing rules; recording and email consent rules (registers 31, 32 and the phone plan); who answers a guest's complaint. Keep the agreement fair and readable: a deal Johnny would sign gladly lasts longer.
