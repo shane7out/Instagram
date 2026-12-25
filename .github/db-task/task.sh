@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Taqueria Casa Del Sabor / @casa_del_sabor2 (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Lao Hu Tong Las Vegas / @laohutonglas (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'casadelsabor', match: n => /casa\s*del\s*sabor/i.test(String(n).trim()), handle: 'casa_del_sabor2',
+    key: 'laohutong', match: n => /lao\s*hu\s*tong/i.test(String(n).trim()), handle: 'laohutonglas',
     record: {
-      name: 'Taqueria Casa Del Sabor', instagram: '@casa_del_sabor2', cuisine: 'Mexican taqueria: tacos, tortas, burritos, quesabirrias (open 24 hours)',
-      address: '6840 W Sahara Ave, Las Vegas, NV 89146', phone: '(702) 399-0088, (702) 640-8539', email: '', owner: '', website: 'casadelsaborlv.com',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). 215 posts / 12.9K followers / 173 following as of add date (Shane follows them). Bio: 6840 W Sahara Ave 89146; tacos, tortas, burritos, quesabirrias; phones (702)399 0088 and (702)640 8539; open 24 hrs, 7 days; website casadelsaborlv.com. Posts a taco van, trompo al pastor and a food trailer; a second account @casadelsabor03 is tagged in their videos."
+      name: 'Lao Hu Tong Las Vegas', instagram: '@laohutonglas', cuisine: 'Chinese: handmade dumplings, soup dumplings, dim sum, ramen, bao',
+      address: '6960 S Rainbow Blvd, Las Vegas, NV 89118', phone: '(702) 473-5588', email: '', owner: '', website: 'pos.chowbus.com online ordering (link cut off in the screenshot)',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). New restaurant: grand opening gifts posts (spend $25/$50/$100/$200 and get a gift, 50 of each, first come first served) and a Merry Christmas post saying they are open regular hours. 37 posts / 597 followers / 13 following as of add date (Shane follows them). Bio: authentic Chinese cuisine and handmade dumplings; soup dumplings, dim sum, Chinese classics; 6960 S Rainbow Blvd, Las Vegas; online ordering link on pos.chowbus.com (cut off). Phone (702) 473-5588 is printed on their post graphic. The profile has an Email button; the address was NOT copied. Facebook page Lao Hu Tong Las Vegas. Followed by detdetdaily and vegasbythebite."
     }
   }
 ];
