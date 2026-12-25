@@ -8,7 +8,7 @@ g = (ROOT / 'games.html').read_text()
 head = g.split('<main id="main"', 1)[0]   # everything before the page content (NOT a fixed line count: the menu lists change)
 tail = g.split('\n<footer>', 1)[1]
 TITLE = 'Business Finder | KeyTechnologies.si'
-DESC = 'Type an address and a distance and see nearby businesses from public OpenStreetMap data: restaurants, offices, clinics, schools, hotels and shops. Keep a simple list with status and notes.'
+DESC = 'Type an address and a distance to see nearby businesses from public OpenStreetMap data, and keep a simple list with a status and notes for each.'
 head = head.replace("connect-src 'self'", "connect-src 'self' https://nominatim.openstreetmap.org https://overpass-api.de", 1)
 head = re.sub(r'<title>.*?</title>', '<title>' + TITLE + '</title>', head, count=1)
 head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + DESC + '">', head, count=1)

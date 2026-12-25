@@ -87,6 +87,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://keytechnologies.si/key-platform/demos/business-finder.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://keytechnologies.si/news.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
@@ -249,6 +255,12 @@
   <url>
     <loc>https://keytechnologies.si/key-platform/demos/social-media-scheduler.html</loc>
     <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://keytechnologies.si/key-platform/demos/text-marketing.html</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

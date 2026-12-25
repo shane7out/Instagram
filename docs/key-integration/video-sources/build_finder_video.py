@@ -60,15 +60,10 @@ L = S('i', D['i'], J('<div class="full" style="gap:34px"><img class="a" data-a="
 L += topbar_scene('w', D['w'], 'Any company', 'Who is <span class=\\"b\\">around you?</span>', [
     row('0.8', 'building', 'Offices and clinics', big=True), row('2.2', 'coffee', 'Restaurants and hotels', big=True), row('3.6', 'globe', 'Schools and shops', big=True)],
     "+'<div class=\"cap a\" data-a=\"5.2,0.6,fade\" style=\"color:#b4c8d6;bottom:150px\">Neighbors who could become partners and customers.</div>'")
-def phone_scene(sid, pill, h, img, ph_h, pan, cap, dur_key):
-    inner = '<div style="padding-top:46px;height:100%%;overflow:hidden;background:#0b141b"><img class="pan" src="%s" style="width:100%%;display:block"></div>' % img
-    fx = "function(l,el){var im=el.querySelector('img.pan');if(im)im.style.transform='translateY(-'+Math.min(Math.max(l-1.2,0)/%s,1)*%d+'px)'}" % (D[dur_key] - 2.4, pan)
-    rest = '<div class="vis" style="justify-content:center"><div class="a" data-a="0.9,0.8,up">%s</div></div><div class="cap a" data-a="1.6,0.6,fade" style="color:#b4c8d6;bottom:70px">%s</div>' % ('%PHONE%', cap)
-    return S(sid, D[dur_key], TBS(pill, h) + '+' + J(rest.replace('%PHONE%', '')).replace('"<div class=\\"vis\\"', '"<div class=\\"vis\\"') , fx) if False else None
 def PH(sid, pill, h, img, pan, cap, dkey):
-    ph = "phone(%s,410,%d)" % (J(('<div style="padding-top:46px;height:100%;overflow:hidden;background:#0b141b"><img class="pan" src="' + img + '" style="width:100%;display:block"></div>')), 760)
+    ph = "phone(%s,410,%d)" % (J(('<div style="padding-top:50px;height:100%;background:#0b141b"><div style="height:100%;overflow:hidden"><img class="pan" src="' + img + '" style="width:100%;display:block"></div></div>')), 760)
     fx = "function(l,el){var im=el.querySelector('img.pan');if(im)im.style.transform='translateY(-'+Math.min(Math.max(l-1.2,0)/%s,1)*%d+'px)'}" % (D[dkey] - 2.4, pan)
-    code = "%s+'<div class=\"vis\" style=\"justify-content:center\"><div class=\"a\" data-a=\"0.9,0.8,up\">'+%s+'</div></div>'+%s" % (TBS(pill, h), ph, J('<div class="cap a" data-a="1.6,0.6,fade" style="color:#b4c8d6;bottom:70px">' + cap + '</div>'))
+    code = "%s+'<div class=\"vis\" style=\"justify-content:center\"><div class=\"a\" data-a=\"0.9,0.8,up\">'+%s+'</div></div>'+%s" % (TBS(pill, h), ph, J('<div class="cap a" data-a="1.6,0.6,fade" style="color:#b4c8d6;bottom:112px;font-size:30px">' + cap + '</div>'))
     return S(sid, D[dkey], code, fx)
 L += PH('f', 'Step one', 'Type an <span class="b">address.</span>', 'finder-shots/v_form.png', 0, 'Pick a distance and what kind of business.', 'f')
 # map scene
@@ -76,9 +71,12 @@ import math, random
 random.seed(7)
 dots = ''
 pts = []
-for k in range(34):
+LABS = [(310, 310 + 60 - 24), (310, 310 + 180 - 24), (310, 310 + 300 - 26)]
+while len(pts) < 34:
     ang = random.random() * 2 * math.pi; rad = (0.12 + 0.88 * math.sqrt(random.random())) * 290
-    pts.append((310 + rad * math.cos(ang), 310 + rad * math.sin(ang)))
+    x, y = 310 + rad * math.cos(ang), 310 + rad * math.sin(ang)
+    if any(abs(x - lx) < 80 and abs(y - ly) < 34 for lx, ly in LABS): continue
+    pts.append((x, y))
 for k, (x, y) in enumerate(pts):
     sz = 20 if k % 3 else 26
     col = '#ffffff' if k % 4 == 0 else '#4cc3f1'
@@ -87,12 +85,12 @@ mapw = ('<div style="position:relative;width:620px;height:620px">'
    '<div class="ring a" data-a="0.6,0.8,pop" style="left:10px;top:10px;width:600px;height:600px;border:3px solid #4cc3f1;background:rgba(0,168,225,.06)"></div>'
    '<div class="ring a" data-a="1.2,0.8,pop" style="left:130px;top:130px;width:360px;height:360px;border:3px solid rgba(76,195,241,.7)"></div>'
    '<div class="ring a" data-a="1.8,0.8,pop" style="left:250px;top:250px;width:120px;height:120px;border:3px solid rgba(76,195,241,.5)"></div>'
-   '<div class="lab a" data-a="2.0,0.5,fade" style="left:376px;top:286px">1 mile</div><div class="lab a" data-a="1.4,0.5,fade" style="left:456px;top:196px">3 miles</div><div class="lab a" data-a="0.8,0.5,fade" style="left:496px;top:96px">5 miles</div>'
+   '<div class="lab a" data-a="2.0,0.5,fade" style="left:260px;top:334px;width:100px;text-align:center">1 mile</div><div class="lab a" data-a="1.4,0.5,fade" style="left:260px;top:454px;width:100px;text-align:center">3 miles</div><div class="lab a" data-a="0.8,0.5,fade" style="left:260px;top:574px;width:100px;text-align:center">5 miles</div>'
    + dots +
    '<div class="dot a" data-a="0.4,0.6,pop" style="left:293px;top:293px;width:34px;height:34px;background:#f9d75c;border:4px solid #fff;box-shadow:0 0 24px rgba(249,215,92,.8)"></div></div>')
-L += S('r', D['r'], TBS('Public map data', 'Find who is <span class="b">nearby.</span>') + '+' + J('<div class="vis" style="justify-content:center">' + mapw + '</div><div class="cap a" data-a="7.4,0.6,fade" style="color:#b4c8d6;bottom:70px">Example map: the dots are sample businesses.</div>'))
-L += PH('l', 'Step two', 'A clean list, <span class="b">nearest first.</span>', 'finder-shots/v_list.png', 520, 'Address, phone and website when the map has them.', 'l')
-L += PH('s', 'Step three', 'Keep <span class="b">track.</span>', 'finder-shots/v_items.png', 330, 'A status and a note for each one. Saved on your device.', 's')
+L += S('r', D['r'], TBS('Public map data', 'Find who is <span class="b">nearby.</span>') + '+' + J('<div class="vis" style="justify-content:center">' + mapw + '</div><div class="cap a" data-a="7.4,0.6,fade" style="color:#b4c8d6;bottom:112px;font-size:30px">Example map: the dots are sample businesses.</div>'))
+L += PH('l', 'Step two', 'Nearest <span class="b">first.</span>', 'finder-shots/v_list.png', 520, 'Address, phone and website, when the map has them.', 'l')
+L += PH('s', 'Step three', 'Keep <span class="b">track.</span>', 'finder-shots/v_items.png', 330, 'A status and a note for each one, saved on your device.', 's')
 L += S('m', D['m'], TBS('Your voice', 'Write it <span class="b">once.</span>') + '+' + J('<div class="vis" style="justify-content:center">'
     '<div class="card a" data-a="0.9,0.7,up" style="width:600px;padding:26px 30px;font-size:34px;line-height:1.35;font-weight:700"><div style="color:#9bb4c4;font-size:24px;margin-bottom:12px">Your message</div>Hello, this is [your name] at [your business], nearby. If you would rather not hear from us, just tell us and we will stop.</div>'
     '<div class="card row a" data-a="2.6,0.6,left" style="width:600px;padding:18px 26px;margin-top:26px;gap:20px"><div class="ico" style="width:70px;height:70px">' + 'ICON_CHAT' + '</div><div style="font-size:36px;font-weight:900">Copy it for each business</div></div>'
@@ -111,14 +109,14 @@ L += S('z', D['z'], J('<div class="full" style="gap:34px"><img class="a" data-a=
 order = ['i', 'w', 'f', 'r', 'l', 's', 'm', 'u', 'v', 'z']
 lines = ["Every company needs to know who is nearby. This is the Business Finder, a tool we built at Key Technologies.",
          "Offices, clinics, restaurants, hotels, schools, and shops. They are all around you, and a clear list makes it easier to say hello.",
-         "You type an address, pick a distance and the kind of business, and press one button.",
-         "It reads public map data and finds the businesses around that spot. One mile, three miles, five, or ten.",
-         "You get a clean list, nearest first, with the address, and the phone number and website when the map has them.",
-         "Keep track as you go. Mark each one new, contacted, or replied, add a note, and download the whole list as a spreadsheet.",
-         "Write your message once, in your own voice, then copy it for each business. You press send yourself.",
+         "You type an address, pick a distance and the kind of business, and press one button. It could be your own location, or any neighborhood you are curious about.",
+         "It reads public map data and finds the businesses around that spot. One mile, three miles, five, or ten. Every search adds the new ones to your saved list, so it keeps growing over time.",
+         "You get a clean list, nearest first, with the address, and the phone number and website when the map has them. You can read it like a directory of your neighbors.",
+         "Keep track as you go. Mark each one new, contacted, or replied, add a note, and download the whole list as a spreadsheet whenever you like.",
+         "Write your message once, in your own voice, then use it for each business. You press send yourself, one at a time, from your own accounts.",
          "It is built for businesses, not people. Email needs your real name, an address, and a way to say no. Texts need consent. And map data can be out of date, so a person decides who to contact.",
          "As a service, we set it up for your company: your area, your kinds of businesses, your message, and a list your team can use. These are tools, and your team stays in charge.",
-         "Any company can use it. Talk to us, and we will help you get to know your neighbors."]
+         "Any company can use it. Talk to us, and we will help you get to know your neighbors, one business at a time."]
 starts = []; t = 0
 for k in order: starts.append(t); t += D[k]
 page = head + L + '/*SUBS*/window.SUBS=[];/*ENDSUBS*/\n' + engine

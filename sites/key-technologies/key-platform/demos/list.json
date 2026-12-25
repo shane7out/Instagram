@@ -349,5 +349,14 @@
   "cat": "Marketing & Content",
   "thumb": "",
   "href": "demos/social-media-scheduler.html"
+ },
+ {
+  "slug": "business-finder",
+  "num": "40",
+  "title": "Business Finder",
+  "tag": "See the businesses around your location from public map data, keep a growing list with a status and a note for each, and reach out one at a time, by hand.",
+  "cat": "Operations & Sales",
+  "thumb": "",
+  "href": "demos/business-finder.html"
  }
 ]

@@ -323,6 +323,8 @@ def derive(b):
              'body': "Hello {business} team,\n\nThis is {sender} at {restaurant}, {milesphrase}. We would love to meet your team. If you ever want a quick lunch or a place to get together, stop by or call us at {phone}.\n\n{restaurant}\n{postal}\n\nIf you would rather not hear from us, just reply no thanks and we will not write again."},
             {'name': 'Team lunch', 'subject': 'Lunch for your team, from {restaurant}',
              'body': "Hello {business} team,\n\nThis is {sender} at {restaurant}. If your team ever needs lunch or a place to get together, we are {milesphrase}. Call us at {phone} and we will help.\n\n{restaurant}\n{postal}\n\nIf you would rather not hear from us, just reply no thanks and we will not write again."}]}
+        mq.update({'followDays': 3, 'sendEndpoint': '', 'follow': {'subject': 'Following up from {restaurant}',
+            'body': "Hello {business} team,\n\nThis is {sender} at {restaurant}, following up on my note from a few days ago. We would still love to have your team in. Call us at {phone} any time.\n\n{restaurant}\n{postal}\n\nIf you would rather not hear from us, just reply no thanks and we will not write again."}})
         mq.update(mqb or {})
         mq['centerShort'] = re.sub(r',.*$', '', mq['center']) or c.get('city', '')
         c['mq'] = mq
