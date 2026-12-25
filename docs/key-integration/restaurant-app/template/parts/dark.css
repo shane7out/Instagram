@@ -158,3 +158,5 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 /* Shane 2026-12-25: the hamburger drop-down scrolls inside itself (swipe up to see the bottom items); the page behind stays still */
 .dd{max-height:calc(100vh - 110px)!important;max-height:calc(100dvh - 110px)!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .dd{padding-bottom:96px!important}
+/* 2026-12-25 Shane: the list menu is THE menu, on the main page, every section open (a minus/plus on each header closes it) */
+#vMenu .fms{padding:2px 0 12px;background:none}#vMenu .menubox{columns:1}#vMenu .menubox details{break-inside:auto}

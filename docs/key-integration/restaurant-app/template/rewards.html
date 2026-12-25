@@ -488,9 +488,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
 <script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#06240f}</style><meta name="theme-color" content="#06240f"></head>
 <body>
 <div class="mv hide" id="mv" role="dialog" aria-modal="true" aria-label="{{name_poss}} menu"><div class="bar2"><b>The menu</b><button type="button" id="mz" hidden>Zoom in</button><button type="button" id="mx">Close</button></div><div class="sc"><!--IF printedMenu--><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}"><!--/IF printedMenu--></div></div>
-<div class="fmbk hide" id="fmBk"></div>
 <div class="ipw hide" id="ip"><div class="ipc" role="dialog" aria-modal="true" aria-label="Choose how many"><button type="button" class="ipx" id="ipX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="ipB"></div></div></div>
-<div class="fm hide" id="fm" role="dialog" aria-modal="true" aria-label="Full menu"><div class="fmh"><b>Full menu</b><button type="button" class="fmx" id="fmX" aria-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="fms"><input id="fmSearch" type="search" inputmode="search" autocomplete="off" maxlength="40" placeholder="Search the menu" aria-label="Search the menu"></div><div class="fmb"><div id="menuBox" class="menubox"></div></div><div class="fmf hide" id="fmF"><button type="button" class="btn" id="fmCart"></button></div></div>
 <div class="os hide" id="os" role="dialog" aria-modal="true" aria-label="Order"><div class="bar2"><b id="osT">Order</b><a href="tel:{{phone_tel}}" id="osCall">Call</a><button type="button" id="osX">Close</button></div><div class="body" id="osB"></div><div class="foot2" id="osF"></div></div>
 <!--IF reservations--><!--INCLUDE res.html-->
 <!--/IF reservations--><!--IF waitlist--><!--INCLUDE wl.html-->
@@ -533,14 +531,12 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  <div id="vMenu">
   <!--IF faceLogin--><div id="faceNudge" class="panel facec monly hide"><b>Sign in faster next time</b><span>Use your face, or a 6-digit PIN, instead of waiting for an email link. Both are optional. Your phone checks your face and we never see it.</span><button type="button" class="btn" id="faceNudgeOn">Turn on face sign-in</button><button type="button" class="btn" id="pinNudgeOn">Use a 6-digit PIN</button><button type="button" class="mbtn" id="faceNudgeNo" style="color:var(--deep)">Not now</button></div><!--/IF faceLogin-->
   <!--IF order_tools--><div id="tblBar" class="panel hide"></div><div id="ordMine" class="panel hide" aria-live="polite"></div><!--/IF order_tools-->
-  <!--IF printedMenu--><div class="two2 fmtop"><button type="button" class="sbtn" id="lookMenu" data-menu>Look at the menu</button><button type="button" class="sbtn sbtn-go" id="fmOpen">Order from the menu</button></div><!--/IF printedMenu--><!--IFNOT printedMenu--><div class="two2 fmtop"><button type="button" class="sbtn" id="fmOpen">Read the menu</button><button type="button" class="sbtn sbtn-go" id="goPics">Order with pictures</button></div><!--/IFNOT printedMenu-->
 <!--IF printedMenu-->  <div class="panel mcard3" id="menuInline"><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}" data-menu role="button" tabindex="0" loading="lazy"></div>
 <!--/IF printedMenu-->
   <!--IF order_tools--><div id="again" class="panel hide"></div><!--/IF order_tools-->
-  <div class="rib" id="popHead">Popular</div>
-  <div id="popBox" class="rgrid pop"></div>
-  <div id="allBox"></div>
-  <div class="two2 one"><button type="button" class="sbtn" id="fmOpen2">See the full menu</button></div>
+  <div id="menuTop" class="menutop"></div>
+  <div class="fms"><input id="fmSearch" type="search" inputmode="search" autocomplete="off" maxlength="40" placeholder="Search the menu" aria-label="Search the menu"></div>
+  <div id="menuBox" class="menubox"></div>
   <div id="today" class="today hide"></div>
   <div id="mine" class="mine hide"></div>
   <!--IF has_coupons--><div id="cpn" class="cpn hide"></div><!--/IF has_coupons-->
@@ -746,11 +742,10 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  var tab='menu',openCats={0:true},toastT=0;
  /* My Rewards: a visitor goes straight to sign in or sign up; a member sees the rewards, scrolled so they start right under the tabs (Shane 2026-12-25) */
  function goRewards(){if(!S.on){showJoin();return}showTab('rw');setTimeout(function(){var v=$('vRw');if(v){var y=v.getBoundingClientRect().top+window.pageYOffset-150;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}},60)}
- function goOrder(){showTab('menu');setTimeout(function(){var t=$('popHead');if(t){var y=t.getBoundingClientRect().top+window.pageYOffset-150;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}},60)}
+ function goOrder(){showTab('menu');setTimeout(function(){var t=$('menuTop');if(t){var y=t.getBoundingClientRect().top+window.pageYOffset-150;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}},60)}
  function showTab(t){tab=t;var vv=$(t==='menu'?'vMenu':'vRw');vv.classList.remove('vin');void vv.offsetWidth;vv.classList.add('vin');$('vMenu').classList.toggle('hide',t!=='menu');$('vRw').classList.toggle('hide',t!=='rw');$('tabMenu').setAttribute('aria-selected',t==='menu');$('tabRw').setAttribute('aria-selected',t==='rw');updateCart();window.scrollTo(0,0)}
  function toast(m){var t=$('toast2');t.textContent=m;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.add('hide')},2200)}
- function updateCart(){var n=cartCount(),b=$('cartBar'),show=tab==='menu'&&n>0&&$('os').classList.contains('hide')&&$('mv').classList.contains('hide')&&$('fm').classList.contains('hide');
-  var fmo=!$('fm').classList.contains('hide'),ff=$('fmF'),fc=$('fmCart');ff.classList.toggle('hide',!(fmo&&n>0));if(fmo&&n>0){fc.textContent='';fc.appendChild(el('span',null,'View cart ('+n+')'));fc.appendChild(el('span',null,usd(cartTotal())))}
+ function updateCart(){var n=cartCount(),b=$('cartBar'),show=tab==='menu'&&n>0&&$('os').classList.contains('hide')&&$('mv').classList.contains('hide');
   b.classList.toggle('hide',!show);document.body.classList.toggle('hascart',show);
   if(show){b.textContent='';b.appendChild(el('span',null,'View cart ('+n+')'));b.appendChild(el('span',null,usd(cartTotal())))}
   var c=$('chip');c.textContent='';
@@ -794,8 +789,8 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   if(!c){var bs=-1;for(k=Math.min(pref,n);k>=2;k--){var sc=(n%k)/k;if(sc>bs+1e-9){bs=sc;c=k}}}
   if(!c)c=1;B.className=B.className.replace(/\bg\d\b/g,'').replace(/\s+/g,' ').trim()+' g'+c;B.style.gridTemplateColumns='repeat('+c+',1fr)';items.forEach(function(e){e.style.gridColumn=''});var r=n%c;if(r&&n>c){items[n-1].style.gridColumn='span '+(c-r+1)}}
  window.addEventListener('resize',function(){var B=$('popBox');if(B)fitGrid(B,GRIDMAX);var R=$('rewards');if(R)fitGrid(R,2)});
- function renderMenu(){renderPop();var B=$('menuBox');B.textContent='';
-  var shown=0;MENU.forEach(function(g,gi){var d=el('details'),before=shown;if(openCats[gi]||MQ)d.open=true;d.addEventListener('toggle',function(){openCats[gi]=d.open});d.appendChild(el('summary',null,g.c));
+ function renderMenu(){var B=$('menuBox'),sy=window.pageYOffset;B.textContent='';
+  var shown=0;MENU.forEach(function(g,gi){var d=el('details'),before=shown;if(openCats[gi]!==false||MQ)d.open=true;d.addEventListener('toggle',function(){openCats[gi]=d.open});d.appendChild(el('summary',null,g.c));
    g.i.forEach(function(x){if(MQ&&(x[1]+' '+(x[2]||'')+' '+g.c).toLowerCase().indexOf(MQ)<0)return;shown++;var q=S.cart[x[0]]||0,row=el('div','it');var th=picEl(x[0],'ith');th.addEventListener('click',function(){openIp(x[0])});row.appendChild(th);var nb2=el('b','nmb',x[1]);nb2.addEventListener('click',function(){openIp(x[0])});row.appendChild(nb2);row.appendChild(el('small','dsc',x[2]||' '));row.appendChild(el('div','pr',x[3]==null?'Tuesdays':usd(x[3])));
     var ac=el('div','ac');
     if(x[3]==null){row.appendChild(ac);d.appendChild(row);return}
@@ -803,7 +798,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
     else{var st=el('div','stp'),mn=el('button',null,'\u2212'),pl=el('button',null,'+');mn.type='button';pl.type='button';mn.setAttribute('aria-label','One less');pl.setAttribute('aria-label','One more');
      mn.addEventListener('click',function(){if(S.cart[x[0]]>1)S.cart[x[0]]--;else delete S.cart[x[0]];save();renderMenu();updateCart()});pl.addEventListener('click',function(){S.cart[x[0]]++;save();renderMenu();updateCart()});
      st.appendChild(mn);st.appendChild(el('span',null,q));st.appendChild(pl);ac.appendChild(st)}
-    row.appendChild(ac);d.appendChild(row)});if(!MQ||shown>before)B.appendChild(d)});if(MQ&&!shown){B.appendChild(el('p','nores','Nothing matches \u201c'+MQ+'\u201d. Try another word, or call us.'))}}
+    row.appendChild(ac);d.appendChild(row)});if(!MQ||shown>before)B.appendChild(d)});if(MQ&&!shown){B.appendChild(el('p','nores','Nothing matches \u201c'+MQ+'\u201d. Try another word, or call us.'))}window.scrollTo(0,sy)}
  var MQ='';
  var BROWSE={{browse_init}};function showJoin(){if(window.FMCLOSE)window.FMCLOSE();BROWSE=false;paint();var f=$('nm');window.scrollTo(0,0)}
  function paint(){
@@ -962,14 +957,7 @@ $('osX').addEventListener('click',closeSheet);var fsq=$('fmSearch');if(fsq)fsq.a
 $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo(0,0)});
 [].forEach.call(document.querySelectorAll('.joinbtn'),function(b){b.addEventListener('click',showJoin)});
 
-(function(){var fm=$('fm'),last=null;
- function openFm(){if(!fm.classList.contains('hide'))return;last=document.activeElement;renderMenu();fm.classList.remove('hide');$('fmBk').classList.remove('hide');document.body.classList.add('fmopen');updateCart();$('fmX').focus();$('fm').querySelector('.fmb').scrollTop=0}
- function closeFm(){if(fm.classList.contains('hide'))return;fm.classList.add('hide');$('fmBk').classList.add('hide');document.body.classList.remove('fmopen');updateCart();if(last&&last.focus&&document.contains(last))try{last.focus()}catch(e){}}
- window.FMCLOSE=closeFm;window.FMOPEN=openFm;
- $('fmOpen').addEventListener('click',openFm);var gp=$('goPics');if(gp)gp.addEventListener('click',function(){goOrder()});$('fmOpen2').addEventListener('click',openFm);$('fmX').addEventListener('click',closeFm);$('fmCart').addEventListener('click',function(){openSheet('review')});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('os').classList.contains('hide'))closeFm()});
- $('fmBk').addEventListener('click',closeFm);
-})();
+
 (function(){var mb=$('menuBtn'),dd=$('dd'),HB='<path d="M4 7h16M4 12h16M4 17h16"/>',XB='<path d="M5 5l14 14M19 5L5 19"/>';function ico(x){mb.querySelector('svg').innerHTML=x?XB:HB;mb.setAttribute('aria-label',x?'Close menu':'Menu')}
  function close(){dd.classList.add('hide');mb.setAttribute('aria-expanded','false');ico(false);document.body.style.overflow=''}
  mb.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.contains('hide');dd.classList.toggle('hide',!o);mb.setAttribute('aria-expanded',o?'true':'false');ico(o);document.body.style.overflow=o?'hidden':'';if(o)dd.scrollTop=0});
