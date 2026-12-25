@@ -1,0 +1,87 @@
+<main id="main" class="wrap kp-main">
+<nav class="kp-switch" aria-label="Post planner"><span class="lbl">Post planner</span><a href="index.html">Home</a><a href="#plan">Plan a week</a><a href="#after">After the plan</a></nav>
+<section class="page active" style="display:block;padding-top:6px">
+<div class="hero"><span class="eyebrow">A tool we built</span><h1 style="margin-top:10px">Plan a week of posts for your business</h1><p>Tell us a little about your business and get seven post drafts, one for each day, with a picture idea for each. They are starting points in plain words. You change them, you check them, and you post them yourself. These are tools, and you stay in charge.</p></div>
+<style>
+.pp-card{border:1px solid var(--line,#2b3a48);border-radius:14px;background:#0b141b;padding:18px;margin-top:18px}
+.pp-card h2{margin:0 0 10px;font-size:1.25em}
+.pp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:700px){.pp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pp-card label{display:block;font-weight:700;margin-bottom:5px}
+.pp-card input,.pp-card select,.pp-card textarea{display:block;width:100%;box-sizing:border-box;min-height:46px;border:1px solid #35506a;border-radius:12px;background:#08111a;color:#e8f1f8;padding:10px 12px;font:inherit}
+.pp-hint{font-size:.88em;color:#9bb4c4;margin-top:4px}
+.pp-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+.pp-btn{font-family:inherit;min-height:46px;padding:10px 22px;border-radius:12px;border:1px solid #4cc3f1;background:#00a8e1;color:#04121b;font-weight:800;font-size:1em;cursor:pointer}
+.pp-btn.pp-ghost{background:transparent;color:#4cc3f1}
+.pp-note{font-size:.92em;color:#9bb4c4}
+.pp-day{border:1px solid #2b3f52;border-left:4px solid #4cc3f1;border-radius:10px;background:#0b141b;padding:14px;margin:0 0 12px}
+.pp-day h3{margin:0 0 2px;font-size:1.1em}
+.pp-day .pp-kind{color:#9bb4c4;font-size:.9em;margin:0 0 8px}
+.pp-cap{white-space:pre-wrap;line-height:1.5;margin:0 0 8px;color:#e8f1f8}
+.pp-pic{color:#c6d6e2;font-size:.95em;margin:0 0 10px}
+.pp-out[hidden]{display:none}
+</style>
+<div class="pp-card" id="plan">
+<h2>Plan a week</h2>
+<div class="pp-grid">
+<div><label for="ppName">Business name</label><input id="ppName" maxlength="60" autocomplete="off" placeholder="Example: Sunrise Dental"></div>
+<div><label for="ppType">What kind of business</label><select id="ppType"><option value="restaurant">Restaurant or cafe</option><option value="salon">Salon or barber</option><option value="fitness">Gym or fitness studio</option><option value="home">Home services (plumbing, cleaning, repair)</option><option value="realestate">Real estate</option><option value="medical">Medical, dental or wellness</option><option value="retail">Shop or retail</option><option value="professional">Professional services (law, accounting)</option><option value="other">Something else</option></select></div>
+<div><label for="ppCity">City</label><input id="ppCity" maxlength="40" value="Las Vegas" autocomplete="off"></div>
+<div><label for="ppTone">Tone</label><select id="ppTone"><option value="friendly">Friendly and warm</option><option value="plain">Plain and professional</option></select></div>
+</div>
+<div style="margin-top:14px"><label for="ppDetail">One thing you want people to know this week</label><textarea id="ppDetail" maxlength="160" rows="2" placeholder="Example: we added Saturday hours. Leave empty if nothing."></textarea><div class="pp-hint">If it is an offer, say when it ends and write the rules yourself. Check what you post against the rules for your field.</div></div>
+<div class="pp-row"><button class="pp-btn" id="ppGo" type="button">Make my week</button></div>
+<p class="pp-note">It runs in your browser. What you type is not sent anywhere and nothing is saved.</p>
+</div>
+<div class="pp-out" id="ppOut" hidden aria-live="polite">
+<div class="pp-card"><h2>Your week</h2><p class="pp-note" id="ppSum"></p><div id="ppList"></div>
+<div class="pp-row"><button class="pp-btn pp-ghost" id="ppAll" type="button">Copy all seven</button><span class="pp-note" id="ppCopied"></span></div></div>
+</div>
+<div class="pp-card" id="after"><h2>After the plan</h2>
+<p>These drafts are templates filled with what you typed. They do not know your customers the way you do, so change the words until they sound like you. Use real photos of your own place, work or team. Check anything about prices, offers, health or results against the rules for your business before you post.</p>
+<p>Want a plan written for your business, with your own voice and pictures? Talk to us.</p>
+<div class="pp-row"><a class="pp-btn" href="index.html#contact" style="text-decoration:none;display:inline-flex;align-items:center">Talk to us</a></div>
+</div>
+</section>
+</main>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+var T={
+restaurant:{noun:'dish',who:'guests',tags:['#LasVegasFood','#LocalEats','#SupportLocal'],pic:['a plated dish in natural light','your team behind the counter or in the kitchen','a close-up of something being made','a table set and ready','a regular enjoying a meal (ask first)','the front of your place','your busiest spot with people in it (ask first)'],tip:'One thing we tell guests: ask for the dish your server likes best.',story:'Tell us about a meal here that you still remember.'},
+salon:{noun:'service',who:'clients',tags:['#LocalSalon','#SupportLocal','#HairGoals'],pic:['a finished look (with permission)','your tools laid out neatly','a before and after (with permission)','your chair and mirror','your team at work','the front door or sign','a quiet moment before opening'],tip:'One tip we give clients: bring a photo of what you like, it saves guessing.',story:'Tell us about a look you loved and how it made you feel.'},
+fitness:{noun:'class',who:'members',tags:['#LocalFitness','#SupportLocal','#MoveMore'],pic:['an empty floor before class','your coach explaining a move','equipment lined up','a group warming up (ask first)','a member finishing a set (ask first)','the front of the studio','a whiteboard with the day\'s plan'],tip:'One tip we give new members: start small and come back often.',story:'Tell us about a moment here that made you proud of yourself.'},
+home:{noun:'job',who:'customers',tags:['#LocalService','#SupportLocal','#HomeCare'],pic:['your truck or tools ready to go','a finished job, tidy (with permission)','a before and after (with permission)','you or your crew at work','a close-up of careful detail','your license or insurance papers if you choose to show them','the neighborhood you work in'],tip:'One tip we give customers: small repairs are easier when they are looked at early.',story:'Tell us about a job we did for you and how it went.'},
+realestate:{noun:'home',who:'neighbors',tags:['#LasVegasHomes','#LocalAgent','#HomeBuying'],pic:['a neighborhood street or park','a door with a key in it','the view from a window','a sign in front of a home (with the owner\'s permission)','you at your desk or on a walk-through','a local shop you like','a checklist on a clipboard'],tip:'One tip we share: walk the neighborhood at different times of day before you decide.',story:'Tell us about the moment you knew a place was right.'},
+medical:{noun:'visit',who:'patients',tags:['#LocalCare','#SupportLocal','#WellnessTips'],pic:['your front desk or waiting room','your team smiling (ask first)','a clean, simple room','a plain tip written on a card','the building and parking','a plant or something calm in the office','the hours on your door'],tip:'One general reminder: ask your own provider what is right for you.',story:'Tell us what made your visit easier.'},
+retail:{noun:'item',who:'customers',tags:['#ShopLocal','#SmallBusiness','#SupportLocal'],pic:['a new arrival on the shelf','the person who picked it out','a display by the window','a close-up of a detail or label','a customer favorite (with permission)','a shelf being restocked','the front of the shop'],tip:'One tip we give shoppers: ask us, we know what is in the back.',story:'Tell us about something you found here that you love.'},
+professional:{noun:'question',who:'clients',tags:['#LocalBusiness','#SmallBusinessTips','#LasVegas'],pic:['your desk with a plain checklist','the building or your office door','a simple chart or list you made','you at a client meeting (with permission)','a stack of well-organized files','a notebook with a question written on it','the hours on your door'],tip:'One general reminder: write your questions down before you call anyone, it saves time.',story:'Tell us what you wish you had known sooner.'},
+other:{noun:'work',who:'customers',tags:['#LocalBusiness','#SupportLocal','#SmallBusiness'],pic:['your place of work','your team','a close-up of what you make or do','a tool you use every day','a customer moment (ask first)','the front of your place','a simple list of your hours'],tip:'One tip we give customers: ask us anything, we like questions.',story:'Tell us about a time we helped you.'}};
+function make(n,city,type,tone,detail){
+ var t=T[type]||T.other,f=tone==='friendly',nm=n||'our business',w=t.who,ex=f?'!':'.',tags=t.tags.join(' ');
+ var days=[
+  ['Monday','Say hello',(f?'Happy Monday from ':'Good morning from ')+nm+' in '+city+ex+'\nWe are glad to be your neighbors, and glad you are here. Here is what we do: [one plain sentence about what you do].\nHow can we help you this week?\n'+tags,t.pic[0]],
+  ['Tuesday','Show the work','A look at how we do things at '+nm+'.\n[Describe one step in plain words, like you would to a friend.]\n'+(f?'We love this part.':'This is the part we care about most.')+'\n'+tags,t.pic[1]],
+  ['Wednesday','Share a tip',t.tip+'\n[Add one real detail from your own experience.]\nIf you have a question for us, send a message.\n'+tags,t.pic[2]],
+  ['Thursday','This week at '+nm,(detail?'This week: '+detail.replace(/\s+/g,' ').trim()+'\n':'This week: [one thing you want '+w+' to know, like hours or something new].\n')+'Questions? Send us a message and we will answer.\n'+tags,t.pic[3]],
+  ['Friday','Ask a question','Question for our '+w+': what would you like to see more of at '+nm+'?\nWe read every answer.\n'+tags,t.pic[4]],
+  ['Saturday','Tell a story',t.story+'\nIf you are comfortable, share it in the comments. We would love to hear it.\n'+tags,t.pic[5]],
+  ['Sunday','Say thanks','Thank you to everyone in '+city+' who stopped by, called or sent a message this week.\n'+(f?'You make this work worth doing.':'We appreciate your support.')+'\nSee you this week.\n'+tags,t.pic[6]]];
+ return days}
+var cur=[];
+function go(){
+ var n=$('ppName').value.trim(),c=$('ppCity').value.trim()||'your city',ty=$('ppType').value,to=$('ppTone').value,d=$('ppDetail').value;
+ cur=make(n,c,ty,to,d);var L=$('ppList');L.innerHTML='';
+ cur.forEach(function(x,i){var box=document.createElement('div');box.className='pp-day';
+  var h=document.createElement('h3');h.textContent=x[0];var k=document.createElement('p');k.className='pp-kind';k.textContent=x[1];
+  var cp=document.createElement('p');cp.className='pp-cap';cp.textContent=x[2];
+  var pc=document.createElement('p');pc.className='pp-pic';pc.textContent='Picture idea: '+x[3];
+  var b=document.createElement('button');b.className='pp-btn pp-ghost';b.type='button';b.textContent='Copy this post';
+  b.addEventListener('click',function(){copy(x[2],b)});
+  box.appendChild(h);box.appendChild(k);box.appendChild(cp);box.appendChild(pc);box.appendChild(b);L.appendChild(box)});
+ $('ppSum').textContent='Seven drafts for '+(n||'your business')+'. Anything in [brackets] is for you to fill in before you post.';
+ $('ppOut').hidden=false;$('ppCopied').textContent='';try{$('ppOut').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+function copy(txt,btn){var old=btn?btn.textContent:'';var ok=function(){if(btn){btn.textContent='Copied';setTimeout(function(){btn.textContent=old},1600)}else $('ppCopied').textContent='Copied.'};
+ try{navigator.clipboard.writeText(txt).then(ok,function(){if(!btn)$('ppCopied').textContent='Select and copy it yourself.'})}catch(e){if(!btn)$('ppCopied').textContent='Select and copy it yourself.'}}
+$('ppGo').addEventListener('click',go);
+$('ppAll').addEventListener('click',function(){copy(cur.map(function(x){return x[0]+'\n'+x[2]+'\nPicture idea: '+x[3]}).join('\n\n'))});
+})();</script>
