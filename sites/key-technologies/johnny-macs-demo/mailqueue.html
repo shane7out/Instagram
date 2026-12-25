@@ -5,7 +5,7 @@
 .sub{font-weight:700;color:var(--mute);margin:2px 0 6px;overflow-wrap:anywhere}.msgbox{white-space:pre-wrap;background:#fbfdfb;border:2px solid var(--edge);border-radius:10px;padding:10px;font:600 15px/1.45 Lato,sans-serif;color:var(--ink);overflow-wrap:anywhere}
 .top b small{letter-spacing:.02em;font-size:12px}.stats{grid-template-columns:repeat(4,1fr)}
 </style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xuD+Cp0aHoZy6qXUcJUJzKHwOEFvETGvZgM5u8MPCB0='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://nominatim.openstreetmap.org https://overpass-api.de; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xO3e6hnF62BECnIhPyhKsYimuIyqForg2ByQ6lrgX8I='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://nominatim.openstreetmap.org https://overpass-api.de https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Johnny Mac's Email queue | KeyTechnologies.si</title>
@@ -39,18 +39,19 @@ label{display:block;margin:8px 0 3px;font:800 14px Lato,sans-serif;color:var(--m
 <div class="card"><h3>Your message</h3><p class="muted">Edit it once. Each email also carries our address and a plain way to say no. A follow-up goes out about 3 days after the first email, and you decide each one.</p>
 <label for="sender">Your name (for the signature)</label><input id="sender" maxlength="60" autocomplete="name" placeholder="Example: Johnny">
 <label for="tpl">Message</label><select id="tpl"></select><label>Preview</label><div class="msgbox" id="prev"></div></div>
-<div class="card"><h3>Find more businesses</h3><p class="muted">Looks at public map data around 842 S Boulder Hwy and keeps only businesses that list an email address. Each search adds new ones to your database. Many businesses do not list an email on the map, so also add a list below.</p>
-<label for="rad">Distance</label><select id="rad"><option value="5">5 miles</option><option value="10" selected>10 miles</option></select>
+<div class="card"><h3>Find more businesses</h3><p class="muted">Email only: this looks at public map data around 842 S Boulder Hwy and keeps only businesses that list an email address. A business with no email is left out. Each search adds new ones to your database. Few businesses list an email on the map, so search wider (15 or 25 miles) and add a list below to get more.</p>
+<label for="rad">Distance</label><select id="rad"><option value="5">5 miles</option><option value="10" selected>10 miles</option><option value="15">15 miles</option><option value="25">25 miles</option></select>
 <button class="btn big" id="find" type="button">Find businesses with an email</button><p class="muted" id="fst" role="status"></p>
 <p class="muted">When you press the button, the address goes to OpenStreetMap services (Nominatim and Overpass). Nothing else is sent.</p></div>
 <div class="card"><h3>Add a list</h3><p class="muted">Paste or choose a list of businesses with their email address (a spreadsheet saved as CSV: name, email, and anything else). Only business email addresses. Rows without a real email are skipped.</p>
 <label for="file">Choose a CSV file</label><input id="file" type="file" accept=".csv,text/csv,text/plain"><label for="paste">Or paste it here</label><textarea id="paste" placeholder="name,email&#10;Example Dental,office@example.com"></textarea>
 <button class="btn big alt" id="imp" type="button">Add to my database</button><p class="muted" id="ist" role="status"></p></div>
 <div class="card"><h3>Do not contact</h3><p class="muted">Paste any email address that asked you to stop. They are never queued again.</p><textarea id="dnc" placeholder="one email address per line"></textarea><button class="btn big alt" id="dncGo" type="button">Add to do-not-contact</button><p class="muted" id="dst" role="status"></p></div>
-<div class="card"><h3>Your database</h3><p class="muted" id="dbn"></p><div class="row"><button class="btn alt" id="dl" type="button">Download a copy (CSV)</button></div>
-<p class="muted">This database is saved on this device and browser. Download a copy now and then. A shared, always-on database comes with the database step.</p></div>
+<div class="card"><h3>Your database</h3><p class="muted" id="dbn"></p><div class="row"><button class="btn big" id="saveDb" type="button">Save to the database</button></div><p class="muted" id="sst" role="status"></p><div class="row"><button class="btn alt" id="loadDb" type="button">Load from the database</button><button class="btn alt" id="dl" type="button">Download a copy (CSV)</button></div>
+<p class="muted">Save asks for your PIN, then keeps the whole list in the shared database so it is not tied to one phone. Until the one-time database step is done on your Mac, it stays on this device and browser: download a copy now and then.</p></div>
 <p class="muted" style="color:#cfe3d3;text-align:center">Businesses only, never private people. Use your real name and address, an honest subject, and honor every no. Rules differ by place; your attorney should review this before you start. This page is not legal advice.</p>
 </main>
+<script src="/key-platform/rr-auth.js?v=faceid2"></script>
 <script>
 (function(){
 var K='jm_owner_demo_v1_mq',NAME="Johnny Mac's",PHONE="702-564-2121",CITY="Henderson",MQ={"center":"842 S Boulder Hwy, Henderson, NV 89015","postal":"842 S Boulder Hwy, Henderson, NV 89015","miles":10,"daily":10,"templates":[{"name":"Say hello","subject":"A neighbor from {restaurant}","body":"Hello {business} team,\n\nThis is {sender} at {restaurant}, {milesphrase}. We would love to meet your team. If you ever want a quick lunch or a place to get together, stop by or call us at {phone}.\n\n{restaurant}\n{postal}\n\nIf you would rather not hear from us, just reply no thanks and we will not write again."},{"name":"Team lunch","subject":"Lunch for your team, from {restaurant}","body":"Hello {business} team,\n\nThis is {sender} at {restaurant}. If your team ever needs lunch or a place to get together, we are {milesphrase}. Call us at {phone} and we will help.\n\n{restaurant}\n{postal}\n\nIf you would rather not hear from us, just reply no thanks and we will not write again."}],"followDays":3,"sendEndpoint":"","follow":{"subject":"Following up from {restaurant}","body":"Hello {business} team,\n\nThis is {sender} at {restaurant}, following up on my note from a few days ago. We would still love to have your team in. Call us at {phone} any time.\n\n{restaurant}\n{postal}\n\nIf you would rather not hear from us, just reply no thanks and we will not write again."},"centerShort":"842 S Boulder Hwy"};
@@ -122,6 +123,16 @@ try{$('sender').value=localStorage.getItem(K+'_sender')||''}catch(e){}
 $('sender').addEventListener('input',function(){try{localStorage.setItem(K+'_sender',$('sender').value)}catch(e){}draw()});
 t.addEventListener('change',draw);$('find').addEventListener('click',find);
 ld();draw();
+function keyOf(em){return btoa(unescape(encodeURIComponent(em))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function withPin(go){var st=$('sst');if(!window.RR){st.textContent='The sign-in did not load. Check your connection and reload.';return}
+ if(RR.signedIn()){go();return}
+ RR.gate({title:NAME+' email list',sub:'Type your PIN.',email:RR.TREASURER.email,salt:RR.TREASURER.salt,onOK:go})}
+function dbMsg(r){if(r.status===200)return null;if(r.status===401||r.status===403)return 'The database is not switched on for this list yet. That is the one-time step on your Mac. Your list is still saved on this device.';if(r.status===0)return 'No connection. Try again.';return 'The database said no (code '+r.status+'). Your list is still saved on this device.'}
+$('saveDb').addEventListener('click',function(){var st=$('sst');withPin(function(){var rows={},n=0;all().forEach(function(r){rows[keyOf(r.email)]=r;n++});var dn={};Object.keys(DB.dnc).forEach(function(e){dn[keyOf(e)]=e});
+ st.textContent='Saving '+n+' businesses\u2026';
+ RR.db('PATCH','jm_mailqueue/rows',rows).then(function(r){var m=dbMsg(r);if(m){st.textContent=m;return}return RR.db('PATCH','jm_mailqueue/dnc',dn).then(function(r2){var m2=dbMsg(r2);st.textContent=m2||('Saved '+n+' businesses to the database.')})})})});
+$('loadDb').addEventListener('click',function(){var st=$('sst');withPin(function(){st.textContent='Loading\u2026';RR.db('GET','jm_mailqueue/rows').then(function(r){var m=dbMsg(r);if(m){st.textContent=m;return}var n=0;Object.keys(r.json||{}).forEach(function(k){var x=r.json[k];if(x&&x.email&&!DB.rows[x.email]){DB.rows[x.email]=x;n++}});
+ return RR.db('GET','jm_mailqueue/dnc').then(function(r2){Object.keys(r2.json||{}).forEach(function(k){DB.dnc[r2.json[k]]=1});sv();draw();st.textContent='Loaded '+n+' new businesses from the database.'})})})});
 })();
 </script>
 </body>

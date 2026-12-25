@@ -163,5 +163,9 @@
   "$k": {
    ".validate": "newData.isString() && newData.val().length <= 200 || newData.isBoolean() || newData.isNumber()"
   }
+ },
+ "jm_mailqueue": {
+  ".read": "auth != null && (auth.uid == '__OWNER_UID__' || auth.uid == '__VIEWER_UID__')",
+  ".write": "auth != null && (auth.uid == '__OWNER_UID__' || auth.uid == '__VIEWER_UID__')"
  }
 }

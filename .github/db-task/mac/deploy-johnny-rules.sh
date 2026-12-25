@@ -5,7 +5,7 @@
 # Makes the private places for Johnny Mac's guests: members and their consent record, rewards ledger, receipts and receipt photos, orders, reviews,
 # reservations, waitlist and the owner's settings. A guest can only read and write their own; only you (owner login) can see everyone; the ledger
 # (the balance) can only be written by you, apart from the one-time $2 welcome credit. ADD ONLY: it saves a copy of your current rules first, only
-# adds the nine jm_ sections (nothing else changes), checks that a stranger is locked out and that you are in, and BACKS OUT AUTOMATICALLY if a check
+# adds the ten jm_ sections (nothing else changes), checks that a stranger is locked out and that you are in, and BACKS OUT AUTOMATICALLY if a check
 # fails. To undo later by hand:  bash undo-johnny-rules.sh
 set +e
 export PATH="/Users/mac/Downloads/google-cloud-sdk/bin:/Users/mac/.local/bin:$PATH"
@@ -14,7 +14,7 @@ const { execSync } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
 const FRAG = 'https://raw.githubusercontent.com/shane7out/Instagram/claude/master-file-e6ofy0/.github/db-task/rules/jm-rules.json?cb=' + Date.now() + Date.now();
-const SECTIONS = ['jm_members', 'jm_ledger', 'jm_receipts', 'jm_receipt_photos', 'jm_orders', 'jm_reviews', 'jm_reservations', 'jm_waitlist', 'jm_settings'];
+const SECTIONS = ['jm_members', 'jm_ledger', 'jm_receipts', 'jm_receipt_photos', 'jm_orders', 'jm_reviews', 'jm_reservations', 'jm_waitlist', 'jm_settings', 'jm_mailqueue'];
 const mask = s => String(s).replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[EMAIL]').replace(/AIza[0-9A-Za-z_-]{20,}/g, '[KEY]').replace(/ya29\.[0-9A-Za-z._-]+/g, '[TOKEN]');
 const out = [], log = s => { const m = mask(s); out.push(m); console.log(m); };
 function ask(q, hidden) {
