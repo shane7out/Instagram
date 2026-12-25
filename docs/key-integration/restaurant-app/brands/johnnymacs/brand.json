@@ -147,6 +147,14 @@
   "gameText": "Catch as many falling wings as you can in 20 seconds."
  },
  "analytics": true,
+ "social": [
+  {"n": "Facebook", "u": "https://www.facebook.com/johnnymacswings/"},
+  {"n": "Instagram", "u": "https://www.instagram.com/johnnymacssportsbar/"},
+  {"n": "Yelp", "u": "https://www.yelp.com/biz/johnny-macs-henderson"},
+  {"n": "Tripadvisor", "u": "https://www.tripadvisor.com/Restaurant_Review-g45953-d422753-Reviews-Johnny_Mac_s_Restaurant_Bar-Henderson_Nevada.html"},
+  {"n": "Google reviews, Boulder Highway", "u": "https://search.google.com/local/reviews?placeid=ChIJcTZlIJnWyIARsYLxIA905os"},
+  {"n": "Google reviews, Water Street", "u": "https://search.google.com/local/reviews?placeid=ChIJBcjyPQDXyIARVokNycVKQGU"}],
+ "accept": ["Visa", "Mastercard", "Discover", "American Express", "Cash"],
  "crm": {},
  "mailqueue": {"center": "842 S Boulder Hwy, Henderson, NV 89015", "postal": "842 S Boulder Hwy, Henderson, NV 89015", "miles": 10, "daily": 2},
  "locationMaps": true,

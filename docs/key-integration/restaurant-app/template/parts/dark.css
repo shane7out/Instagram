@@ -160,3 +160,8 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 .dd{padding-bottom:96px!important}
 /* 2026-12-25 Shane: the list menu is THE menu, on the main page, every section open (a minus/plus on each header closes it) */
 #vMenu .fms{padding:2px 0 12px;background:none}#vMenu .menubox{columns:1}#vMenu .menubox details{break-inside:auto}
+/* Find us online + We accept (2026-12-25) */
+.soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 6px}.acc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 6px}
+.soc a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 10px;border:2px solid var(--edge);border-radius:12px;background:var(--cream);color:var(--green);font-weight:900;font-size:15px;line-height:1.2;text-align:center;text-decoration:none}
+.acc span{flex:0 0 calc(33.333% - 7px);box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:2px solid var(--edge);border-radius:12px;background:#fbfdfb;color:var(--ink);font-weight:800;font-size:15px;text-align:center}
+@media (min-width:600px){.soc{grid-template-columns:repeat(3,minmax(0,1fr))}.acc span{flex-basis:calc(20% - 8px)}}

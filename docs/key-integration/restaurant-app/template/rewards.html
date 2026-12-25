@@ -572,6 +572,8 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  </div>
  <div class="rib tgt" id="locsSec">Our locations</div>
  <div id="locList"></div>
+  <!--IF social--><div class="rib catrib">Find us online</div><div id="socBox" class="soc"></div><!--/IF social-->
+  <!--IF accept--><div class="rib catrib">We accept</div><div id="accBox" class="acc"></div><!--/IF accept-->
  </div>
  <div id="vRw" class="hide">
   <div class="guestok joinwrap2"><section class="joinc guestok" aria-label="Join {{name}} Rewards"><b>Join {{name}} Rewards</b><span>{{rewards.firstBillPct}}% off your first bill, and {{rewards.backPct}}% back in rewards on every bill.</span><button type="button" class="btn joinbtn">Sign up or sign in</button></section></div>
@@ -997,6 +999,12 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
 (function(){var n=0,t=0,tp=document.querySelector('.top');if(!tp)return;
 function hit(e){var x=e.target;if(!(x.tagName==='IMG'||x.tagName==='B'||x.tagName==='SPAN'))return;var now=Date.now();if(now-t>1500)n=0;t=now;n++;if(n>=3){n=0;location.href='owner.html'}}
 tp.addEventListener('click',hit)})();
+</script>
+<script>
+/* Find us online and the cards we take (Shane 2026-12-25). Plain links, text only. */
+(function(){var SO={{json:social}},AC={{json:accept}},sb=document.getElementById('socBox'),ab=document.getElementById('accBox');
+if(sb&&SO)SO.forEach(function(x){var a=document.createElement('a');a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.n;sb.appendChild(a)});
+if(ab&&AC){AC.forEach(function(n){var s=document.createElement('span');s.textContent=n;ab.appendChild(s)})}})();
 </script>
 </body>
 </html>
