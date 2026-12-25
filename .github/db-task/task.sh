@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Fast Eddie's Burgers / @we.love.fasteddiesburgers and Stanton Social Italian / @stantonsocialitalian (Instagram screenshots from Shane, 2026-12-24; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Charm Thai Kitchen & Coffee / @charmthaikitchen.lv and Pepe's Tacos (Fremont St) / @pepestacoslv (Instagram screenshots from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,19 +17,19 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'fasteddies', match: n => /fast\s*eddie'?s?\s*burgers/i.test(String(n).trim()), handle: 'we.love.fasteddiesburgers',
+    key: 'charmthai', match: n => /charm\s*thai/i.test(String(n).trim()), handle: 'charmthaikitchen.lv',
     record: {
-      name: "Fast Eddie's Burgers", instagram: '@we.love.fasteddiesburgers', cuisine: 'Burger food truck and catering (old school griddle charred hamburgers)',
-      address: 'Las Vegas area (food truck)', phone: '702-408-4966', email: '', owner: '', website: 'fasteddiesburgers.net',
-      notes: "Added from Shane's Instagram screenshot 2026-12-24 (standing rule 10a). Upscale food truck catering. 1,781 posts / 3,071 followers / 3,515 following as of add date (Shane follows them). Bio: upscale food truck catering bringing the best old school griddle charred hamburgers to the Las Vegas area; website fasteddiesburgers.net. Phone 702-408-4966 is the number painted on the truck in their posts. An email address is shown in a post and was NOT copied here. The truck posts where it will be that week (for example Mountain View on Wednesday Dec 30)."
+      name: 'Charm Thai Kitchen & Coffee', instagram: '@charmthaikitchen.lv', cuisine: 'Thai kitchen and coffee',
+      address: '1770 Horizon Ridge Pkwy Suite 100, Henderson, NV 89012', phone: '(702) 478-9839', email: '', owner: '', website: 'charmthaikitchenandcoffee.com',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). 106 posts / 1,637 followers / 71 following as of add date (Shane follows them). Bio: address 1770 Horizon Ridge Pkwy suite100 Henderson, NV 89012; phone (702)478-9839; website charmthaikitchenandcoffee.com. Posts Thai dishes and matcha drinks; one post says they closed July 1-7 and reopened July 8."
     }
   },
   {
-    key: 'stantonsocial', match: n => /stanton\s*social/i.test(String(n).trim()), handle: 'stantonsocialitalian',
+    key: 'pepestacosfremont', match: n => /^pepe'?s\s*tacos\s*[-(]?\s*fremont/i.test(String(n).trim()), handle: 'pepestacoslv',
     record: {
-      name: 'Stanton Social Italian', instagram: '@stantonsocialitalian', cuisine: 'Italian restaurant and lounge (TAO Group Hospitality, at Caesars Palace)',
-      address: '3570 S Las Vegas Blvd, Las Vegas, NV', phone: '', email: '', owner: '', website: 'shor.by/StantonSocialItalian',
-      notes: "Added from Shane's Instagram screenshot 2026-12-24 (standing rule 10a). Category: Restaurant, verified account. 281 posts / 19.3K followers / 83 following as of add date (Shane follows them). Bio: a @TaoGroupHospitality Italian restaurant and lounge by Chris Santos, from Food Network's Chopped, at Caesars Palace; address 3570 S Las Vegas Blvd, Las Vegas, Nevada; link in bio shor.by/StantonSocialItalian. Part of a hospitality group, so outreach may go through the group. No phone or email in the screenshot."
+      name: "Pepe's Tacos (Fremont St)", instagram: '@pepestacoslv', cuisine: 'Mexican, tacos, open 24 hours',
+      address: '2490 Fremont St, Las Vegas, NV 89104', phone: '', email: '', owner: '', website: 'www.pepestacoslasvegas.com',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). 151 posts / 4,030 followers / 338 following as of add date (they follow Shane, he can follow back). Bio: 2490 Fremont St, Las Vegas, NV 89104; open 24/7; this location is independently owned and operated since 1/1/13 (Pepe's Tacos has other locations, so this record is the Fremont St one); tag @PepestacosLv #Pepestacos; website www.pepestacoslasvegas.com. Also on Threads as pepestacoslv. Taco Tuesday special posted. No phone or email in the screenshot."
     }
   }
 ];
