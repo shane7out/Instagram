@@ -35,3 +35,12 @@ CRM and lead inbox, outreach tool, review and approve page, daily post writer, s
 - OK on this scope and order, or tell me what to drop.
 - Which one first (I suggest 1).
 - Attorney review before any partner terms; no new outside host or paid service without your OK.
+
+## Business finder: where the list comes from (looked at 2026-12-25; decision needed)
+Earlier notes: restaurant-app/CRM_PLAN.md (5-mile CRM, sample crm.html exists) and business-list-spec.md (what to ask a list company).
+Options, from least to most new:
+A. CSV import (no new outside host, can be built now). The owner brings a list (an export they already have, a purchased list, or a public-records list such as the Henderson business-license request). The tool filters by type and distance, tracks status and notes, makes the message text, and keeps it on their device. We supply no data.
+B. OpenStreetMap map data (new outside host, free, public, patchy: many shops and restaurants, few phone numbers or emails; needs Shane's OK and a CSP line). Gives name, type, address, sometimes website and phone, within a radius of an address.
+C. A paid places service (best data, costs money, needs a key kept on a small server part; new host and an account; Shane's OK and budget first).
+Rules for all: businesses and organizations only, never private people; no scraped emails; sending is manual (copy and open, the owner presses send); email needs postal address and opt-out; texts need consent; keep a do-not-contact list.
+Recommendation: build A first (useful on day one, no risk), then add B only if Shane approves the host.
