@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add The Chicken Shack / @thechickenshackusa (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Ocean Prime / @oceanprime (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'chickenshack', match: n => /^the\s*chicken\s*shack\b/i.test(String(n).trim()), handle: 'thechickenshackusa',
+    key: 'oceanprime', match: n => /ocean\s*prime/i.test(String(n).trim()), handle: 'oceanprime',
     record: {
-      name: 'The Chicken Shack', instagram: '@thechickenshackusa', cuisine: 'Chicken fingers, wings, fries, wraps (Vegas original since 2005, franchising)',
-      address: 'Multiple locations in NV, CA, OR and WA (see mychickenshack.com)', phone: '', email: '', owner: '', website: 'mychickenshack.com',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Chain: a Vegas original since 2005 with locations in NV, CA, OR and WA, and franchising. Official account; 1,102 posts / 29K followers / 1,634 following as of add date (Shane follows them). Bio: website mychickenshack.com and 1 more link; a Shack Fam community chat (42 members); a Contact button; story highlights for fingers, wings and Shack FAM; posts show a 99 cent wings sign and gift cards. The Las Vegas store addresses still need to be looked up. Followed by vanillaricelv and lasvegasfill."
+      name: 'Ocean Prime', instagram: '@oceanprime', cuisine: 'Seafood and steakhouse (chef-curated menu, handcrafted cocktails)',
+      address: 'Multiple locations (national brand; Las Vegas location to be confirmed)', phone: '', email: '', owner: 'Cameron Mitchell Restaurants (@cmrcolumbus)', website: 'gotobio.link/oceanprime',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Verified, nationally acclaimed brand and part of Cameron Mitchell Restaurants (@cmrcolumbus), so outreach may go through the group. 2,241 posts / 51.7K followers / 1,908 following as of add date (Shane follows them). Bio: dynamic seafood and steakhouse; chef-curated menu, handcrafted cocktails and genuine hospitality; link gotobio.link/oceanprime; Call button on the profile (number not shown); highlights Happenings, Food, Drinks; posts gift cards ($25 bonus on $100) and brunch. The Las Vegas location address still needs to be confirmed. Followed by detdetdaily and ryusauce."
     }
   }
 ];
