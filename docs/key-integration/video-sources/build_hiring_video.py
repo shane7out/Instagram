@@ -65,7 +65,7 @@ L += topbar_scene('h', D['h'], 'How to start', 'No experience <span class=\"b\">
     row('0.8', 'check', 'A willingness to work', big=True), row('2.4', 'chat', 'Send a short note', big=True), row('4.0', 'receipt', 'Resume if you have one', big=True)])
 L += topbar_scene('t', D['t'], 'Remember', 'These are <span class=\"b\">tools.</span>', [
     row('0.8', 'sliders', 'AI/SI tools help businesses', big=True), row('2.4', 'user', 'People make the difference', big=True)])
-L += ("scene('z',%s,'<div class=\"full\" style=\"gap:34px\">'+"
+L += ("scene('z',%s,'<div class=\"full\" style=\"gap:30px;padding-bottom:340px\">'+"
       "'<img class=\"a\" data-a=\"0.2,.9,pop\" src=\"/brand/key-gold.svg\" style=\"width:300px;height:auto\">'+"
       "'<div class=\"a\" data-a=\"0.8,0.6,up\" style=\"text-align:center;font-weight:900;font-size:54px;white-space:nowrap\"><span class=\"b\">Key</span>Technologies<span class=\"b\">.si</span></div>'+"
       "'<div class=\"pill a\" data-a=\"1.4,0.5,fade\">Hiring and networking</div>'+"

@@ -101,7 +101,7 @@ L += topbar_scene('u', D['u'], 'Before you reach out', 'Businesses, <span class=
 L += topbar_scene('v', D['v'], 'As a service', 'Set up <span class=\\"b\\">for your company.</span>', [
     row('0.8', 'pin', 'Your area and distance', big=False), row('2.2', 'stack', 'Your kinds of business', big=False),
     row('3.6', 'chat', 'Your message, in your voice', big=False), row('5.0', 'receipt', 'A list your team can use', big=False), row('6.4', 'user', 'Your team stays in charge', big=False)])
-L += S('z', D['z'], J('<div class="full" style="gap:34px"><img class="a" data-a="0.2,.9,pop" src="/brand/key-gold.svg" style="width:300px;height:auto">'
+L += S('z', D['z'], J('<div class="full" style="gap:30px;padding-bottom:340px"><img class="a" data-a="0.2,.9,pop" src="/brand/key-gold.svg" style="width:300px;height:auto">'
     '<div class="a" data-a="0.8,0.6,up" style="text-align:center;font-weight:900;font-size:54px;white-space:nowrap">' + BR + '</div>'
     '<div class="pill a" data-a="1.4,0.5,fade">Business Finder</div>'
     '<div style="text-align:center;font-weight:900;font-size:64px;line-height:1.15" class="a" data-a="2.0,0.6,up">Know your <span class="b">neighbors.</span></div>'

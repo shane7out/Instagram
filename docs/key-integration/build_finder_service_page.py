@@ -17,7 +17,7 @@ ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "name": "Business Finder Service", "description": DESC, "url": "https://keytechnologies.si/key-platform/demos/business-finder.html"},
     {"@type": "Service", "name": "Business Finder", "description": DESC, "provider": {"@type": "Organization", "name": "KeyTechnologies.si", "url": "https://keytechnologies.si/"}, "areaServed": "Las Vegas, Nevada"},
     {"@type": "VideoObject", "name": "Business Finder: know who is nearby", "description": "A tour of the Business Finder: type an address, see the businesses around it from public map data, keep a list with status and notes, and reach out by hand.",
-     "thumbnailUrl": "https://keytechnologies.si/video/business-finder-poster-v1.jpg", "contentUrl": "https://keytechnologies.si/video/business-finder-v1.mp4", "uploadDate": "2026-12-25", "duration": "PT1M45S"}]}
+     "thumbnailUrl": "https://keytechnologies.si/video/business-finder-poster-v1.jpg", "contentUrl": "https://keytechnologies.si/video/business-finder-v2.mp4", "uploadDate": "2026-12-25", "duration": "PT1M45S"}]}
 head = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(ld) + '</script>', head, count=1, flags=re.S)
 LINES = ["Every company needs to know who is nearby. This is the Business Finder, a tool we built at Key Technologies.",
  "Offices, clinics, restaurants, hotels, schools, and shops. They are all around you, and a clear list makes it easier to say hello.",
@@ -30,9 +30,9 @@ LINES = ["Every company needs to know who is nearby. This is the Business Finder
  "As a service, we set it up for your company: your area, your kinds of businesses, your message, and a list your team can use. These are tools, and your team stays in charge.",
  "Any company can use it. Talk to us, and we will help you get to know your neighbors, one business at a time."]
 tr = ''.join('<p style="margin:8px 0">' + l.replace("'", '&rsquo;') + '</p>' for l in LINES)
-VIDEO = ('<div class="bfv" style="margin:22px auto 0;max-width:400px"><video controls playsinline data-autoplay data-end-card=\'{"at":101,"title":"Know your neighbors","text":"Talk to us about setting it up for your company.","label":"Talk to us","href":"../../index.html#contact","logo":"brand/key-gold.svg","site":"KeyTechnologies.si"}\' '
+VIDEO = ('<div class="bfv" style="margin:22px auto 0;max-width:400px"><video controls playsinline data-click-to-play data-autoplay data-end-card=\'{"at":101,"title":"Know your neighbors","text":"Talk to us about setting it up for your company.","label":"Talk to us","href":"../../index.html#contact","site":"KeyTechnologies.si"}\' '
   'preload="none" poster="../../video/business-finder-poster-v1.jpg" aria-label="Business Finder, a tour" data-share data-share-title="Business Finder: know who is nearby" data-share-text="See the businesses around your location from public map data, and keep a simple list. A tool from Key Technologies." '
-  'style="display:block;width:100%;max-width:400px;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1);margin:0 auto"><source src="../../video/business-finder-v1.mp4" type="video/mp4">Your browser cannot play this video.</video>'
+  'style="display:block;width:100%;max-width:400px;height:auto;aspect-ratio:9/16;background:#05080c;border-radius:16px;border:1px solid var(--key-blue,#00a8e1);margin:0 auto"><source src="../../video/business-finder-v2.mp4" type="video/mp4">Your browser cannot play this video.</video>'
   '<p style="font-size:.9em;color:#9bb4c4;margin:10px 0 0;text-align:center">A tour with an AI/SI voice. The sample businesses in it are made up.</p>'
   '<details style="margin-top:10px"><summary>Read the transcript</summary><div style="font-size:.95em;line-height:1.5">' + tr + '</div></details></div>')
 MAIN = '''<main id="main" class="wrap kp-main">
