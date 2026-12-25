@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Pot on Fire Las Vegas / @potonfire_lasvegas (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add The Chicken Shack / @thechickenshackusa (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'potonfire', match: n => /pot\s*on\s*fire/i.test(String(n).trim()), handle: 'potonfire_lasvegas',
+    key: 'chickenshack', match: n => /^the\s*chicken\s*shack\b/i.test(String(n).trim()), handle: 'thechickenshackusa',
     record: {
-      name: 'Pot on Fire | Las Vegas Hot Pot', instagram: '@potonfire_lasvegas', cuisine: 'Taiwanese hot pot, handcrafted milk tea and fruit tea',
-      address: 'Las Vegas, NV (Chinatown and East Valley per their posts)', phone: '', email: '', owner: '', website: 'order.online/business/pot-on-fire (link cut off)',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Category: Restaurant. 116 posts / 1,587 followers / 109 following as of add date (Shane follows them). Bio: Taiwanese hot pot; fresh ingredients, broths simmered daily; handcrafted milk tea and fresh fruit tea; 11:30am-10pm daily (more cut off); online ordering link on order.online; Facebook page Pot on Fire Las Vegas; a Contact button on the profile. A post graphic lists Las Vegas, Chinatown and Eastvale, so there may be more than one location. No street address or phone shown. Followed by thinblue702 and detdetdaily."
+      name: 'The Chicken Shack', instagram: '@thechickenshackusa', cuisine: 'Chicken fingers, wings, fries, wraps (Vegas original since 2005, franchising)',
+      address: 'Multiple locations in NV, CA, OR and WA (see mychickenshack.com)', phone: '', email: '', owner: '', website: 'mychickenshack.com',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Chain: a Vegas original since 2005 with locations in NV, CA, OR and WA, and franchising. Official account; 1,102 posts / 29K followers / 1,634 following as of add date (Shane follows them). Bio: website mychickenshack.com and 1 more link; a Shack Fam community chat (42 members); a Contact button; story highlights for fingers, wings and Shack FAM; posts show a 99 cent wings sign and gift cards. The Las Vegas store addresses still need to be looked up. Followed by vanillaricelv and lasvegasfill."
     }
   }
 ];
