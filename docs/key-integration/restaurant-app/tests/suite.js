@@ -11,6 +11,8 @@ const OFF={'America/Los_Angeles':'-08:00','America/Chicago':'-06:00','America/Ne
 const fillForm=async p=>{const L=data('locations')[0];await p.fill('#nm','Test');await p.fill('#ln','Tester');await p.fill('#em','t@example.com');await p.fill('#ph','(555) 010-0199');await p.fill('#by','1990');await p.fill('#a1','1 Test St');await p.fill('#a2','Town');await p.fill('#a3','NV');await p.fill('#a4','89101');await p.selectOption('#bm','6');await p.selectOption('#bdd','12');await p.check('#cagree');};
 const fillJoin=async p=>{const L=data('locations')[0];await p.fill('#nm','Test');await p.fill('#ln','Tester');await p.fill('#em','t@example.com');await p.fill('#ph','(555) 010-0199');await p.fill('#by','1990');await p.fill('#a1','1 Test St');await p.fill('#a2','Town');await p.fill('#a3','NV');await p.fill('#a4','89101');await p.selectOption('#bm','6');await p.selectOption('#bdd','12');await p.check('#cagree');await p.click('#goBtn');await p.waitForTimeout(250);await p.click('#openLink');await p.waitForTimeout(400)};
 (async()=>{const b=await chromium.launch({args:['--no-sandbox']});
+// every test browser starts at 1 PM on a Wednesday (open) unless a test sets its own clock: scheduling is the default when a place is closed
+{const _nc=b.newContext.bind(b);b.newContext=async o=>{const c=await _nc(o);await c.addInitScript(clock('13'));return c};b.newPage=async o=>{const c=await b.newContext(o);return c.newPage()}}
 // ---------- guest browse
 let ctx=await b.newContext({viewport:{width:390,height:844}});let p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto(URL+'rewards.html');await p.waitForTimeout(500);
@@ -307,5 +309,17 @@ for(const w of [320,390,768]){const c2=await b.newContext({viewport:{width:w,hei
  await q.click('#menuBtn');await q.waitForTimeout(200);ok((await q.evaluate(()=>document.body.style.overflow))==='','menu drop-down: the page scrolls again once it is closed');await q.close()}
 const lp=await b.newPage();for(const f of ['terms','privacy','accessibility'].concat(brand.team?['team']:[])){const r=await lp.goto(URL+f+'.html');ok(r.status()===200,f+' page loads')}
 ok(errs.length===0,'no script errors '+errs.slice(0,2));
+// ---------- scheduled orders (Shane 2026-12-25)
+if(brand.rewards&&data('menu').length){const cx=await b.newContext({viewport:{width:390,height:844}});await cx.addInitScript(clock('03'));const q=await cx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto(URL+'index.html');await q.waitForTimeout(600);
+ await q.click('#menuBox .add >> nth=0');await q.waitForTimeout(200);await q.click('#cartBar');await q.waitForTimeout(400);
+ ok(await q.isVisible('#whenlater')&&await q.$eval('#whenasap',e=>e.disabled),'schedule: when the place is closed, As soon as possible is off and Schedule for later is chosen');
+ const days=await q.$$eval('#wDay option',a=>a.map(o=>o.textContent));ok(days.length>=3,'schedule: the guest can choose among the next open days ('+days.length+')');
+ if((brand.closedDates||[]).length){const cd=brand.closedDates[0];const dts=await q.$$eval('#wDay option',a=>a.map(o=>o.textContent));const dd=new Date(cd+'T12:00:00Z');const lab=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dd.getUTCDay()]+', '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dd.getUTCMonth()]+' '+dd.getUTCDate();ok(!dts.includes(lab),'schedule: a closed holiday ('+cd+') is not offered')}
+ ok(/final/i.test(await q.textContent('#osB'))&&/refund/i.test(await q.textContent('#osB')),'schedule: the checkout says a scheduled order is final and gives no refund if the guest forgets');
+ await q.fill('#gName','Dana');await q.fill('#gPhone','5550100199');await q.click('#payCash');await q.waitForTimeout(150);await q.click('#placeGo');await q.waitForTimeout(250);ok(/day and a time/i.test(await q.textContent('#whenMsg')),'schedule: placing without a time asks for one');
+ await q.selectOption('#wTime',{index:1});await q.click('#placeGo');await q.waitForTimeout(250);ok(/tick/i.test(await q.textContent('#whenMsg')),'schedule: placing without the tick asks for it');
+ await q.check('#wAck');await q.click('#placeGo');await q.waitForTimeout(300);if(await q.$('#confirmYes')){await q.click('#confirmYes');await q.waitForTimeout(300)}
+ ok(/Scheduled for/.test(await q.textContent('#osB')),'schedule: the confirmation shows the day and time');
+ await cx.close()}
 await b.close();
 console.log(`${SLUG}: ${passes.length} passed, ${fails.length} failed`);fails.forEach(f=>console.log('  FAIL',f));process.exit(fails.length?1:0)})();

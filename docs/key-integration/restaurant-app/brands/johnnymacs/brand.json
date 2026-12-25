@@ -160,7 +160,7 @@
  "crm": {},
  "mailqueue": {"center": "842 S Boulder Hwy, Henderson, NV 89015", "postal": "842 S Boulder Hwy, Henderson, NV 89015", "miles": 10, "daily": 2},
  "locationMaps": true,
- "samplePictures": true,
+ "samplePictures": false,
  "grid": {
   "cols": 3
  },
