@@ -4,9 +4,9 @@ Search visibility check (2026-12-25): the visitor pastes one page's HTML; the ch
 Re-run after changing MAIN below; then run keep_key_technologies_together.py, check_page_chrome.py and .github/site-check/static.py."""
 import re, pathlib, json
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'sites' / 'key-technologies'
-g = (ROOT / 'games.html').read_text().split('\n')
-head = '\n'.join(g[:75]) + '\n'
-tail = '\n'.join(g).split('\n<footer>', 1)[1]
+g = (ROOT / 'games.html').read_text()
+head = g.split('<main id="main"', 1)[0]   # everything before the page content (NOT a fixed line count: the menu lists change)
+tail = g.split('\n<footer>', 1)[1]
 TITLE = 'Search Visibility Check | KeyTechnologies.si'
 DESC = 'Paste one page of your website and get an ordered to-do list: title, headings, pictures and whether search and AI/SI tools can read it. Runs in your browser.'
 head = re.sub(r'<title>.*?</title>', '<title>' + TITLE + '</title>', head, count=1)

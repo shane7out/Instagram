@@ -73,8 +73,10 @@
     <li><a href="index.html#faq">FAQ</a></li>
   </ul>
 
+</div>
+
 <main id="main" class="wrap kp-main">
-<nav class="kp-switch" aria-label="Post planner"><span class="lbl">Post planner</span><a href="index.html">Home</a><a href="#plan">Plan a week</a><a href="#after">After the plan</a></nav>
+<nav class="kp-switch" aria-label="Post planner"><span class="lbl">Post planner</span><a href="index.html">Home</a><a href="#plan">Plan a week</a><a href="#write">Have us write it</a></nav>
 <section class="page active" style="display:block;padding-top:6px">
 <div class="hero"><span class="eyebrow">A tool we built</span><h1 style="margin-top:10px">Plan a week of posts for your business</h1><p>Tell us a little about your business and get seven post drafts, one for each day, with a picture idea for each. They are starting points in plain words. You change them, you check them, and you post them yourself. These are tools, and you stay in charge.</p></div>
 <style>
@@ -112,13 +114,26 @@
 <div class="pp-card"><h2>Your week</h2><p class="pp-note" id="ppSum"></p><div id="ppList"></div>
 <div class="pp-row"><button class="pp-btn pp-ghost" id="ppAll" type="button">Copy all seven</button><span class="pp-note" id="ppCopied"></span></div></div>
 </div>
+<div class="pp-card" id="write"><h2>Want us to write it for you?</h2>
+<p>We can write a week of posts for your business with AI/SI tools. A person at Key&nbsp;Technologies checks the drafts before they come back to you, and you decide what to post. These are tools, and a person stays in charge.</p>
+<form id="ppForm" novalidate>
+<div class="pp-grid">
+<div><label for="rqFirst">First name</label><input id="rqFirst" name="firstName" maxlength="40" autocomplete="given-name"></div>
+<div><label for="rqLast">Last name</label><input id="rqLast" name="lastName" maxlength="40" autocomplete="family-name"></div>
+<div><label for="rqEmail">Email</label><input id="rqEmail" name="email" type="email" maxlength="120" autocomplete="email"></div>
+<div><label for="rqPhone">Cell phone</label><input id="rqPhone" name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+</div>
+<div style="margin-top:14px"><label for="rqAbout">Tell us about your business</label><textarea id="rqAbout" name="about" rows="4" maxlength="900" placeholder="What you do, who you help, your voice (warm, plain, funny), and anything you want people to know. If you filled in the planner above, we will use it too."></textarea></div>
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:400"><input id="rqOk" type="checkbox" style="width:22px;min-height:22px;margin-top:3px;flex:none"><span>You may contact me about this request. I understand nothing is posted for me, and no payment is asked here.</span></label>
+<div class="pp-row"><button class="pp-btn" id="rqGo" type="submit">Send my request</button><span class="pp-note" id="rqSt" role="status"></span></div>
+</form>
+</div>
 <div class="pp-card" id="after"><h2>After the plan</h2>
-<p>These drafts are templates filled with what you typed. They do not know your customers the way you do, so change the words until they sound like you. Use real photos of your own place, work or team. Check anything about prices, offers, health or results against the rules for your business before you post.</p>
-<p>Want a plan written for your business, with your own voice and pictures? Talk to us.</p>
-<div class="pp-row"><a class="pp-btn" href="index.html#contact" style="text-decoration:none;display:inline-flex;align-items:center">Talk to us</a></div>
+<p>The drafts above are templates filled with what you typed. They do not know your customers the way you do, so change the words until they sound like you. Use real photos of your own place, work or team. Check anything about prices, offers, health or results against the rules for your business before you post.</p>
 </div>
 </section>
 </main>
+<script src="key-platform/lead-send.js"></script>
 <script>(function(){
 var $=function(i){return document.getElementById(i)};
 var T={
@@ -159,6 +174,19 @@ function copy(txt,btn){var old=btn?btn.textContent:'';var ok=function(){if(btn){
  try{navigator.clipboard.writeText(txt).then(ok,function(){if(!btn)$('ppCopied').textContent='Select and copy it yourself.'})}catch(e){if(!btn)$('ppCopied').textContent='Select and copy it yourself.'}}
 $('ppGo').addEventListener('click',go);
 $('ppAll').addEventListener('click',function(){copy(cur.map(function(x){return x[0]+'\n'+x[2]+'\nPicture idea: '+x[3]}).join('\n\n'))});
+var f=$('ppForm'),st=$('rqSt');
+f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return f.elements[n].value.trim()};
+ var first=g('firstName'),last=g('lastName'),em=g('email'),ph=g('phone'),ab=g('about');
+ if(!first){st.textContent='Please enter your first name.';f.elements.firstName.focus();return}
+ if(!last){st.textContent='Please enter your last name.';f.elements.lastName.focus();return}
+ if(!/^[^ @]+@[^ @]+\.[^ @]+$/.test(em)){st.textContent='Please enter a real email address.';f.elements.email.focus();return}
+ if(ph.replace(/\D/g,'').length<10){st.textContent='Please enter your cell phone with the area code.';f.elements.phone.focus();return}
+ if(ab.length<10){st.textContent='Please tell us a little about your business.';f.elements.about.focus();return}
+ if(!$('rqOk').checked){st.textContent='Please tick the box so we may contact you.';return}
+ var planner='Planner: '+($('ppName').value.trim().slice(0,60)||'-')+' | '+$('ppType').value+' | '+($('ppCity').value.trim().slice(0,40)||'-')+' | '+$('ppTone').value+(($('ppDetail').value.trim())?' | This week: '+$('ppDetail').value.trim().slice(0,160):'');
+ var d={source:'post-request',createdAt:{'.sv':'timestamp'},landingPage:location.pathname,firstName:first.slice(0,40),lastName:last.slice(0,40),email:em.slice(0,120),phone:ph.slice(0,30),message:('Wants a week of posts written. '+planner+'\n'+ab).slice(0,1500)};
+ st.textContent='Sending\u2026';
+ KTLead.send('https://lvr-data-a60c1-default-rtdb.firebaseio.com/key_leads/leads.json','https://formspree.io/f/mzeedbyb',d).then(function(){st.textContent='Thank you. We got your request. We will write drafts, check them, and send them to you.';f.reset()}).catch(function(){st.textContent='That did not go through. Please check your connection and try again.'})});
 })();</script>
 
 <footer>

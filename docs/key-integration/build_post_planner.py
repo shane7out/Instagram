@@ -4,9 +4,9 @@ Post planner (2026-12-25, plugin 2 of OWN_SOFTWARE_PLAN.md): template-filled wee
 Re-run after changing MAIN below; then run keep_key_technologies_together.py, check_page_chrome.py and .github/site-check/static.py."""
 import re, pathlib, json
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'sites' / 'key-technologies'
-g = (ROOT / 'games.html').read_text().split('\n')
-head = '\n'.join(g[:75]) + '\n'
-tail = '\n'.join(g).split('\n<footer>', 1)[1]
+g = (ROOT / 'games.html').read_text()
+head = g.split('<main id="main"', 1)[0]   # everything before the page content (NOT a fixed line count: the menu lists change)
+tail = g.split('\n<footer>', 1)[1]
 TITLE = 'Post Planner | KeyTechnologies.si'
 DESC = 'Tell us about your business and get seven post drafts for the week, each with a picture idea. Plain words you can change and post yourself. Runs in your browser.'
 head = re.sub(r'<title>.*?</title>', '<title>' + TITLE + '</title>', head, count=1)
