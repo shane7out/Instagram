@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Pollos El Belikin / @polloselbelikin (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Shrunken Donuts LV / @shrunkendonutslv (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'polloselbelikin', match: n => /pollos\s*el\s*belikin/i.test(String(n).trim()), handle: 'polloselbelikin',
+    key: 'shrunkendonuts', match: n => /shrunken\s*donuts/i.test(String(n).trim()), handle: 'shrunkendonutslv',
     record: {
-      name: 'Pollos El Belikin', instagram: '@polloselbelikin', cuisine: 'Sinaloa-style charcoal grilled chicken (pollos asados estilo Sinaloa)',
-      address: '4530 E Charleston Blvd, Las Vegas, NV', phone: '702-901-9355', email: '', owner: '', website: '',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). 54 posts / 4,220 followers / 65 following as of add date (Shane does not follow them yet). Bio (Spanish): the smoke, the charcoal and the flavor of Sinaloa; open every day 10-8:00pm; phone 702-901-9355; related account @carneseca_elcompa; address 4530 E Charleston Blvd, Las Vegas, Nevada. Call button and a Facebook page (Pollos El Belikin) on the profile. Followed by realvanillarice_ and richoff_food."
+      name: 'Shrunken Donuts LV', instagram: '@shrunkendonutslv', cuisine: 'Hot mini donuts (event and booking vendor)',
+      address: 'Las Vegas, NV (mobile, booking in bio)', phone: '', email: '', owner: '', website: 'linktr.ee/shrunkenlv',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Verified account, est. 2024. 39 posts / 10.5K followers / 1,338 following as of add date (Shane follows them). Bio: best hot donuts; Las Vegas, NV; veteran owned and family owned; booking link in bio; link linktr.ee/shrunkenlv and 2 more; also on Threads as shrunkendonutslv. A Call button is on the profile (number not shown). Posts a catering-style event (an Amazon employee appreciation event). No email shown. Followed by detdetdaily and snackin_with_chris."
     }
   }
 ];
