@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Shrunken Donuts LV / @shrunkendonutslv (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Red Leaf Organic Coffee | Nevada / @redleafnevada (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'shrunkendonuts', match: n => /shrunken\s*donuts/i.test(String(n).trim()), handle: 'shrunkendonutslv',
+    key: 'redleafnevada', match: n => /red\s*leaf\s*organic/i.test(String(n).trim()), handle: 'redleafnevada',
     record: {
-      name: 'Shrunken Donuts LV', instagram: '@shrunkendonutslv', cuisine: 'Hot mini donuts (event and booking vendor)',
-      address: 'Las Vegas, NV (mobile, booking in bio)', phone: '', email: '', owner: '', website: 'linktr.ee/shrunkenlv',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Verified account, est. 2024. 39 posts / 10.5K followers / 1,338 following as of add date (Shane follows them). Bio: best hot donuts; Las Vegas, NV; veteran owned and family owned; booking link in bio; link linktr.ee/shrunkenlv and 2 more; also on Threads as shrunkendonutslv. A Call button is on the profile (number not shown). Posts a catering-style event (an Amazon employee appreciation event). No email shown. Followed by detdetdaily and snackin_with_chris."
+      name: 'Red Leaf Organic Coffee | Nevada', instagram: '@redleafnevada', cuisine: 'Coffee shop: organic coffee, clean energy drinks, dye-free',
+      address: 'Henderson, NV (Stephanie Street)', phone: '', email: '', owner: '', website: 'Google Maps link in bio',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Category: Coffee shop. New (now open posts), brand from Washington. 36 posts / 834 followers / 220 following as of add date. Bio: from Washington to Nevada; organic coffee; clean energy; dye-free (no artificial colors); link is a Google Maps search; also on Threads as redleafnevada. A hiring post says Henderson at Stephanie Street (barista and baker). A hiring email address in the post graphic was NOT copied. A gift card post says they open early (hours cut off in the screenshot). Followed by lasvegasfill and thatssovegas."
     }
   }
 ];
