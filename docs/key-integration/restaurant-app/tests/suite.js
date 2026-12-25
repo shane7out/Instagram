@@ -301,6 +301,10 @@ for(const w of [320,390,768]){const c2=await b.newContext({viewport:{width:w,hei
  ok(await q.isVisible('#ov')&&await q.isVisible('#goBtn'),'My Rewards (menu): a visitor goes straight to sign in or sign up');
  await q.close()}
  {const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push(e.message));await q.goto(URL+'index.html');await q.waitForTimeout(600);await q.click('#tabRw');await q.waitForTimeout(500);ok(await q.isVisible('#ov'),'My Rewards (tab): a visitor goes straight to sign in or sign up');await q.close()}
+{const q=await b.newPage({viewport:{width:390,height:600}});q.on('pageerror',e=>errs.push(e.message));await q.goto(URL+'index.html');await q.waitForTimeout(600);await q.evaluate(()=>window.scrollTo(0,1200));await q.click('#menuBtn');await q.waitForTimeout(300);
+ const m=await q.$eval('#dd',e=>({sh:e.scrollHeight,ch:e.clientHeight,oy:getComputedStyle(e).overflowY,b:e.getBoundingClientRect().bottom}));ok(m.sh>m.ch&&m.oy==='auto'&&m.b<=600,'menu drop-down: it fits the screen and scrolls inside itself ('+m.sh+' in '+m.ch+')');
+ const y0=await q.evaluate(()=>window.scrollY);await q.$eval('#dd',e=>{e.scrollTop=e.scrollHeight});await q.waitForTimeout(200);const last=await q.$eval('#dd',e=>{const r=e.lastElementChild.getBoundingClientRect(),d=e.getBoundingClientRect();return r.bottom<=d.bottom+1});ok(last,'menu drop-down: scrolling inside it reaches the last item');ok((await q.evaluate(()=>window.scrollY))===y0&&(await q.evaluate(()=>document.body.style.overflow))==='hidden','menu drop-down: the page behind does not move while it is open');
+ await q.click('#menuBtn');await q.waitForTimeout(200);ok((await q.evaluate(()=>document.body.style.overflow))==='','menu drop-down: the page scrolls again once it is closed');await q.close()}
 const lp=await b.newPage();for(const f of ['terms','privacy','accessibility'].concat(brand.team?['team']:[])){const r=await lp.goto(URL+f+'.html');ok(r.status()===200,f+' page loads')}
 ok(errs.length===0,'no script errors '+errs.slice(0,2));
 await b.close();

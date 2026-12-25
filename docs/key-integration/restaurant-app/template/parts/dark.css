@@ -155,3 +155,6 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 #allBox .allg{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px!important;--cols:3}#allBox .allg.c2{--cols:2}
 #allBox .allg .pcard{flex:0 0 calc((100% - (var(--cols) - 1) * 8px) / var(--cols))!important;width:auto!important;max-width:none}
 @media (min-width:700px){#allBox .allg{--cols:5}#allBox .allg.c2{--cols:2}}
+/* Shane 2026-12-25: the hamburger drop-down scrolls inside itself (swipe up to see the bottom items); the page behind stays still */
+.dd{max-height:calc(100vh - 110px)!important;max-height:calc(100dvh - 110px)!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.dd{padding-bottom:96px!important}

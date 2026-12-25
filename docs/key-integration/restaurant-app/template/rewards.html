@@ -971,8 +971,8 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  $('fmBk').addEventListener('click',closeFm);
 })();
 (function(){var mb=$('menuBtn'),dd=$('dd'),HB='<path d="M4 7h16M4 12h16M4 17h16"/>',XB='<path d="M5 5l14 14M19 5L5 19"/>';function ico(x){mb.querySelector('svg').innerHTML=x?XB:HB;mb.setAttribute('aria-label',x?'Close menu':'Menu')}
- function close(){dd.classList.add('hide');mb.setAttribute('aria-expanded','false');ico(false)}
- mb.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.contains('hide');dd.classList.toggle('hide',!o);mb.setAttribute('aria-expanded',o?'true':'false');ico(o)});
+ function close(){dd.classList.add('hide');mb.setAttribute('aria-expanded','false');ico(false);document.body.style.overflow=''}
+ mb.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.contains('hide');dd.classList.toggle('hide',!o);mb.setAttribute('aria-expanded',o?'true':'false');ico(o);document.body.style.overflow=o?'hidden':'';if(o)dd.scrollTop=0});
  var hb=$('homeBtn');function hs(){hb.classList.toggle('gone',(window.scrollY||document.documentElement.scrollTop||0)<120)}window.addEventListener('scroll',hs,{passive:true});hs();
  function goHome(){showTab('menu');window.scrollTo(0,0)}
  $('homeBtn').addEventListener('click',function(){close();goHome()});
