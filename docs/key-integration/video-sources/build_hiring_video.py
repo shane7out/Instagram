@@ -77,7 +77,7 @@ lines = ["We're hiring, and we really want to meet you. This is Key Technologies
          "If you're creative, or you're great with people, we'd love to connect. Even if you're not looking for a job right now, come say hello.",
          "We want to meet social media managers and content creators. Video editors, photographers, and designers. Writers, marketers, and anyone who's good at sales.",
          "And here's the part we're proud of. We're employee owned. Be part of an employee-owned business, not only work for one. Just ask us how it works, and we'll tell you.",
-         "You don't need experience, just a willingness to work. Send us a short note, and a resume if you have one. If you don't, that's fine too.",
+         "You don't need experience, just a willingness to work. Send us a short note, and a résumé if you have one. If you don't, that's fine too.",
          "We use AI/SI tools to help businesses become more profitable. These are tools, and people make the difference.",
          "Nothing here is a job offer, but we'd love to hear from you. Find the hiring page on keytechnologies dot S I, and say hello."]
 starts = []; t = 0
