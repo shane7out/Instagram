@@ -38,8 +38,8 @@ body{padding-bottom:0!important}body.hascart{padding-bottom:76px!important}   /*
 #gc .body>.gcl:empty{display:none}#gc .body>.gcl+.btn,#gc .body>.btn+.btn{margin-top:12px}#gc .body>p{text-wrap:balance}#gc .body>.gch+p{margin-top:8px;margin-bottom:20px}
 #gc .body>.btn{margin:0 0 14px!important}#gc .body>.gch+p{margin-bottom:18px}
 #a3:not(:placeholder-shown){text-transform:uppercase}
-#ov input,#ov select{font-size:16px!important;font-weight:600!important}#ov input::placeholder{font-size:15px;font-weight:500;color:#7a9283}#ov label{font-size:13px!important;font-weight:600!important}
-#ov select{font:500 15px Lato,system-ui,sans-serif!important;color:#4f6a5a}#ov .ck{font-size:13.5px!important;font-weight:600!important}
+.joinin .md input,.joinin .md select{font-size:16px!important;font-weight:600!important}.joinin .md input::placeholder{font-size:15px;font-weight:500;color:#7a9283}.joinin .md label{font-size:13px!important;font-weight:600!important}
+.joinin .md select{font:500 15px Lato,system-ui,sans-serif!important;color:#4f6a5a}.joinin .md .ck{font-size:13.5px!important;font-weight:600!important}
 .ipw{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,18,9,.74)}.ipw.hide{display:none!important}
 .ipc{position:relative;width:100%;max-width:340px;max-height:100%;overflow:auto;background:linear-gradient(180deg,#0b3d1f,#072a16);border:3px solid #8fbfa0;border-radius:18px;padding:14px 16px 18px;text-align:center;color:#eaf4ee;box-shadow:0 12px 40px rgba(0,0,0,.55)}
 .ipx{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:10px;border:2px solid #8fbfa0;background:#0b3d1f;color:#eaf4ee;display:grid;place-items:center;padding:0;cursor:pointer}.ipx svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
@@ -165,3 +165,9 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 .soc a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 10px;border:2px solid var(--edge);border-radius:12px;background:var(--cream);color:var(--green);font-weight:900;font-size:15px;line-height:1.2;text-align:center;text-decoration:none}
 .acc span{flex:0 0 calc(33.333% - 7px);box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:2px solid var(--edge);border-radius:12px;background:#fbfdfb;color:var(--ink);font-weight:800;font-size:15px;text-align:center}
 @media (min-width:600px){.soc{grid-template-columns:repeat(3,minmax(0,1fr))}.acc span{flex-basis:calc(20% - 8px)}}
+
+/* 2026-12-25 Shane: the live sign-up form sits at the bottom of the page (not only a pop-up) */
+.joinin{margin:18px 0 8px}.joinin .md{max-width:none;margin:0;box-shadow:none}.joinin .md .ovx{display:none!important}.joinin.hide{display:none}
+/* menu pictures bigger (Shane 2026-12-25: "make the picture as big as possible") */
+#menuBox .it{grid-template-columns:112px minmax(0,1fr) auto!important}#menuBox .it .ith,#menuBox .it .noph.ith{width:112px!important;height:112px!important}
+@media (max-width:420px){#menuBox .it{grid-template-columns:100px minmax(0,1fr) auto!important}#menuBox .it .ith,#menuBox .it .noph.ith{width:100px!important;height:100px!important}}
