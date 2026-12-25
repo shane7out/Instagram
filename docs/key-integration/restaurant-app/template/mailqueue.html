@@ -5,7 +5,7 @@
 .sub{font-weight:700;color:var(--mute);margin:2px 0 6px;overflow-wrap:anywhere}.msgbox{white-space:pre-wrap;background:#fbfdfb;border:2px solid var(--edge);border-radius:10px;padding:10px;font:600 15px/1.45 Lato,sans-serif;color:var(--ink);overflow-wrap:anywhere}
 .top b small{letter-spacing:.02em;font-size:12px}.stats{grid-template-columns:repeat(4,1fr)}
 </style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://nominatim.openstreetmap.org https://overpass-api.de https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://nominatim.openstreetmap.org https://overpass-api.de https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com {{mq.sendOrigin}}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>{{name}} Email queue | KeyTechnologies.si</title>
@@ -82,8 +82,12 @@ function send(r,m,fu,btn){
  var done=function(){if(fu){r.followOn=today()}else{r.status='sent';r.sentOn=today();r.sentAt=Date.now()}sv();draw()};
 if(r.sample){toast('Demo: this would send to '+r.email);done();return}
  if(!MQ.sendEndpoint){location.href='mailto:'+encodeURIComponent(r.email).replace(/%40/g,'@')+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);setTimeout(function(){if(confirm('Did you send it?'))done()},600);return}
+ var label=fu?'Send the follow-up':'Send',fail=function(msg){btn.disabled=false;btn.textContent=label;toast(msg)};
  btn.disabled=true;btn.textContent='Sending\u2026';
- fetch(MQ.sendEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:r.email,subject:m.subject,text:m.body,followUp:!!fu})}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){if(!j||!j.ok)throw 0;toast('Sent');done()}).catch(function(){btn.disabled=false;btn.textContent=fu?'Send the follow-up':'Send';toast('That did not send. Try again, or open it in your email app.')})}
+ withPin(function(){RR.token().then(function(tk){return fetch(MQ.sendEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({to:r.email,subject:m.subject,text:m.body,followUp:!!fu})})})
+  .then(function(x){return x.json().catch(function(){return {}}).then(function(j){if(x.ok&&j&&j.ok){toast('Sent');done();return}
+   if(x.status===401)fail('Please sign in again with your PIN.');else if(x.status===429)fail('You reached today\u2019s limit. Come back tomorrow.');else if(x.status===409)fail('That address already got an email today.');else fail('That did not send. Try again in a minute.')})})
+  .catch(function(){fail('No connection. Try again.')})})}
 function cur(){var c=$('curCard');c.textContent='';var st=sentToday(),fq=dueFollow(),q=queue();
  if(st>=DAILY()){c.className='card cur done';c.appendChild(el('h3',null,'Done for today'));c.appendChild(el('p','muted','You sent '+st+' today. Come back tomorrow for the next '+DAILY()+'.'));return}
  if(!fq.length&&!q.length){c.className='card cur done';c.appendChild(el('h3',null,'Nothing waiting'));c.appendChild(el('p','muted','Find more businesses or add a list below, and the next ones appear here.'));return}
@@ -91,7 +95,7 @@ function cur(){var c=$('curCard');c.textContent='';var st=sentToday(),fq=dueFoll
  c.appendChild(el('div','sub',[r.type,r.addr,r.miles!=null?(Math.round(r.miles*10)/10)+' miles away':''].filter(Boolean).join(' \u00b7 ')));c.appendChild(el('div','sub',r.email+(fu?'  \u00b7  first email sent '+r.sentOn:'')));
  c.appendChild(el('div','msgbox','Subject: '+m.subject+'\n\n'+m.body));
  var sb=el('button','btn big',fu?'Send the follow-up':'Send');sb.type='button';sb.addEventListener('click',function(){send(r,m,fu,sb)});c.appendChild(sb);
- if(!MQ.sendEndpoint)c.appendChild(el('p','muted','Sending from this page is not connected yet, so this opens your email app. Once it is connected, one tap sends it from here.'));
+ if(!MQ.sendEndpoint)c.appendChild(el('p','muted','Sending from this page is not connected yet, so this opens your email app.'));
  var row=el('div','row');
  var rp=el('button','btn alt','They replied');rp.type='button';rp.addEventListener('click',function(){r.status='replied';sv();draw()});
  var sk=el('button','btn alt','Skip');sk.type='button';sk.addEventListener('click',function(){if(fu){r.followOn='skipped'}else{r.added=Date.now()+1}sv();draw()});

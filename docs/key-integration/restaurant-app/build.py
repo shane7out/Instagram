@@ -326,6 +326,8 @@ def derive(b):
         mq.update({'followDays': 3, 'sendEndpoint': '', 'follow': {'subject': 'Following up from {restaurant}',
             'body': "Hello {business} team,\n\nThis is {sender} at {restaurant}, following up on my note from a few days ago. We would still love to have your team in. Call us at {phone} any time.\n\n{restaurant}\n{postal}\n\nIf you would rather not hear from us, just reply no thanks and we will not write again."}})
         mq.update(mqb or {})
+        _m = re.match(r'(https://[^/]+)', mq.get('sendEndpoint') or '')
+        mq['sendOrigin'] = _m.group(1) if _m else ''
         mq['centerShort'] = re.sub(r',.*$', '', mq['center']) or c.get('city', '')
         c['mq'] = mq
     else:
