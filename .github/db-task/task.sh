@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Umiya Sushi Las Vegas / @umiyasushilv (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Significant Other Kitchen & Cocktails / @significantvegas (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'umiyasushi', match: n => /umiya\s*sushi/i.test(String(n).trim()), handle: 'umiyasushilv',
+    key: 'significantother', match: n => /significant\s*other\s*kitchen/i.test(String(n).trim()), handle: 'significantvegas',
     record: {
-      name: 'Umiya Sushi Las Vegas', instagram: '@umiyasushilv', cuisine: 'Sushi, tapas, sake (all you can eat)',
-      address: '4465 W Flamingo Rd, Las Vegas, NV', phone: '', email: '', owner: '', website: 'umiyalv.com',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Category: Restaurant. 483 posts / 12.5K followers / 1,431 following as of add date (they follow Shane, he can follow back). Bio: daily 11:30am-12:30am, last seating 11:30pm; late night special after 9pm every day; 4465 W. Flamingo Rd, Las Vegas, Nevada; website umiyalv.com; also on Threads as umiyasushilv. Posts say 14 years in business with a 4.5 star rating; open Christmas Day. A Contact button is on the profile. Followed by thinblue702 and antonio_loves_wings."
+      name: 'Significant Other Kitchen & Cocktails', instagram: '@significantvegas', cuisine: 'Restaurant and cocktails (breakfast, lunch and dinner)',
+      address: '1725 E Sunset Rd, Las Vegas (Whitney), NV', phone: '', email: '', owner: '', website: 'solasvegas.com',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Verified account. Category: Restaurant. 10 posts / 3,691 followers / 63 following as of add date (Shane follows them). Bio: great food, thoughtfully crafted cocktails and even better company; breakfast, lunch and dinner; Las Vegas, NV; 1725 E Sunset Rd, Whitney, Nevada; website solasvegas.com and 5 more links; Facebook page Significant Other Kitchen & Cocktails. A Call button is on the profile (number not shown). Followed by lasvegasfill and thatssovegas."
     }
   }
 ];
