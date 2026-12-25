@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Angie's / @eatangies (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Aguafresca Queen / @aguafrescaqueen (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'angies', match: n => /^angie'?s\b/i.test(String(n).trim()), handle: 'eatangies',
+    key: 'aguafrescaqueen', match: n => /agua\s*fresca\s*queen/i.test(String(n).trim()), handle: 'aguafrescaqueen',
     record: {
-      name: "Angie's (The New Fast Food)", instagram: '@eatangies', cuisine: 'Fast food: chicken tenders, burgers, pizza, salads, breakfast',
-      address: 'Multiple locations, see angies.com/locations', phone: '', email: '', owner: '', website: 'www.angies.com/locations',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Verified-style chain account: 762 posts / 69.4K followers / 135 following as of add date (Shane follows them). Bio: The New Fast Food, better food, lower prices, built differently; link www.angies.com/locations and 1 more. A recent post says Baseline & 19th Ave now open; other posts say a new location is coming soon, so this is a growing multi-location chain and the Las Vegas area locations still need to be checked. Followed by thatssovegas. No phone or email in the screenshot."
+      name: 'Aguafresca Queen', instagram: '@aguafrescaqueen', cuisine: 'Food & beverage: aguas frescas and horchata (drink stands)',
+      address: '3713 E South St, Long Beach, CA (also 9769 Woodman Ave, Arleta, CA and 4334 S Figueroa St, Los Angeles, CA)', phone: '', email: '', owner: '', website: 'aguafrescaqueen.com',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). NOT in Las Vegas: Southern California drink stands. Category: Food & beverage. 1,043 posts / 131K followers / 913 following as of add date (Shane follows them). Bio: Tues-Sun 11-7pm at 3713 E South Long Beach; Fri-Sun 11-7pm at 4334 S Figueroa (more cut off); website aguafrescaqueen.com and 1 more; also on Threads as aguafrescaqueen. A weekly schedule post (Dec 23-27, 2026) lists Long Beach, Arleta (9769 Woodman Ave) and Los Angeles (4334 S Figueroa St). Tuesday deal: strawberry horchata 3 for $20. No phone or email in the screenshot."
     }
   }
 ];
