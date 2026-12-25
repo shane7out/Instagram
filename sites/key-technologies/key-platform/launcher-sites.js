@@ -6,6 +6,10 @@ window.KT_SITES=[
   ['Visitor report','Who is visiting, from where, and for how long','/key-pageviews.html'],
   ['Key Rewards Treasury','Wallets, waiting list and approvals','/restaurant-rewards-treasury.html'],
   ['Key Rewards sign-up page','What the public sees','/rewards.html']]},
+ {g:"Johnny Mac's Rewards",items:[
+  ["Johnny Mac's Rewards",'The guest app: menu, ordering and rewards','/johnny-macs-demo/'],
+  ["Johnny Mac's owner screen",'Orders, offers and settings (PIN)','/johnny-macs-demo/owner.html'],
+  ["Johnny Mac's email queue",'The business email database, 10 a day','/johnny-macs-demo/mailqueue.html']]},
  {g:'Key Technologies tools (LVR site, each asks its own PIN)',items:[
   ['Leads','Every form that was sent','https://lvr-data-a60c1.web.app/key-leads.html'],
   ['Prospect CRM','Businesses and people you are working','https://lvr-data-a60c1.web.app/kt-crm.html'],

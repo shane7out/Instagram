@@ -6,16 +6,10 @@
   "status": "In progress (private)"
  },
  {
-  "name": "Johnny Mac's demo",
-  "href": "johnny-macs-demo/index.html",
-  "about": "A rewards and ordering demo made for a restaurant brand, with its own look.",
+  "name": "Johnny Mac's Rewards",
+  "href": "johnny-macs-demo/",
+  "about": "A rewards and online ordering app for a sports bar and grill with three locations: the full menu with pictures, order tracking, rewards and sign-up, and an owner screen with an email queue. Its own look.",
   "status": "Demo"
- },
- {
-  "name": "Johnny Mac's own rewards program",
-  "href": "johnny-macs-demo/rewards.html",
-  "about": "His own rewards program: a sign-in pop-up, then points, a welcome gift (a free slice of pizza or a free cheesecake) and menu rewards. Each redeems once.",
-  "status": "Demo (private)"
  },
  {
   "name": "Thin Blue 702 demo",
