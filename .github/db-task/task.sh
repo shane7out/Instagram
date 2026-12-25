@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Red Leaf Organic Coffee | Nevada / @redleafnevada (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Umiya Sushi Las Vegas / @umiyasushilv (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'redleafnevada', match: n => /red\s*leaf\s*organic/i.test(String(n).trim()), handle: 'redleafnevada',
+    key: 'umiyasushi', match: n => /umiya\s*sushi/i.test(String(n).trim()), handle: 'umiyasushilv',
     record: {
-      name: 'Red Leaf Organic Coffee | Nevada', instagram: '@redleafnevada', cuisine: 'Coffee shop: organic coffee, clean energy drinks, dye-free',
-      address: 'Henderson, NV (Stephanie Street)', phone: '', email: '', owner: '', website: 'Google Maps link in bio',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Category: Coffee shop. New (now open posts), brand from Washington. 36 posts / 834 followers / 220 following as of add date. Bio: from Washington to Nevada; organic coffee; clean energy; dye-free (no artificial colors); link is a Google Maps search; also on Threads as redleafnevada. A hiring post says Henderson at Stephanie Street (barista and baker). A hiring email address in the post graphic was NOT copied. A gift card post says they open early (hours cut off in the screenshot). Followed by lasvegasfill and thatssovegas."
+      name: 'Umiya Sushi Las Vegas', instagram: '@umiyasushilv', cuisine: 'Sushi, tapas, sake (all you can eat)',
+      address: '4465 W Flamingo Rd, Las Vegas, NV', phone: '', email: '', owner: '', website: 'umiyalv.com',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Category: Restaurant. 483 posts / 12.5K followers / 1,431 following as of add date (they follow Shane, he can follow back). Bio: daily 11:30am-12:30am, last seating 11:30pm; late night special after 9pm every day; 4465 W. Flamingo Rd, Las Vegas, Nevada; website umiyalv.com; also on Threads as umiyasushilv. Posts say 14 years in business with a 4.5 star rating; open Christmas Day. A Contact button is on the profile. Followed by thinblue702 and antonio_loves_wings."
     }
   }
 ];
