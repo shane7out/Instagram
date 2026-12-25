@@ -81,3 +81,5 @@ Every time Johnny Mac's pages change: (1) does the new thing collect data or mak
 30b. PRICES, resolved in part (2026-12-24, Shane: "the prices on their menu are the correct ones"): the app now matches the printed menu picture for every item it shows; the other items are listed in restaurant-app/JOHNNY_MACS_PRICE_CHECK.md for Johnny Mac's to confirm before launch.
 
 30c. PRICES, final for now (2026-12-25): the 2026-12-24 change to the picture's prices was reverted; the ordering list is the Toast menu (Shane's own screenshots of 2026-12-15). Their website has no prices and agrees with Toast on the deals. The printed menu picture still shows different prices, see restaurant-app/JOHNNY_MACS_PRICE_CHECK.md and JOHNNY_MACS_WEBSITE_COMPARE.md. Before launch the picture must match or go.
+
+30d. The printed menu picture (older prices) was removed from the page on 2026-12-25; the page shows only the Toast menu and prices. The 127 items not on the website still need Johnny Mac's to confirm before launch.

@@ -533,7 +533,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  <div id="vMenu">
   <!--IF faceLogin--><div id="faceNudge" class="panel facec monly hide"><b>Sign in faster next time</b><span>Use your face, or a 6-digit PIN, instead of waiting for an email link. Both are optional. Your phone checks your face and we never see it.</span><button type="button" class="btn" id="faceNudgeOn">Turn on face sign-in</button><button type="button" class="btn" id="pinNudgeOn">Use a 6-digit PIN</button><button type="button" class="mbtn" id="faceNudgeNo" style="color:var(--deep)">Not now</button></div><!--/IF faceLogin-->
   <!--IF order_tools--><div id="tblBar" class="panel hide"></div><div id="ordMine" class="panel hide" aria-live="polite"></div><!--/IF order_tools-->
-  <div class="two2 fmtop<!--IFNOT printedMenu--> one<!--/IFNOT printedMenu-->"><!--IF printedMenu--><button type="button" class="sbtn" id="lookMenu" data-menu>Look at the menu</button><!--/IF printedMenu--><button type="button" class="sbtn sbtn-go" id="fmOpen">Order from the menu</button></div>
+  <!--IF printedMenu--><div class="two2 fmtop"><button type="button" class="sbtn" id="lookMenu" data-menu>Look at the menu</button><button type="button" class="sbtn sbtn-go" id="fmOpen">Order from the menu</button></div><!--/IF printedMenu--><!--IFNOT printedMenu--><div class="two2 fmtop"><button type="button" class="sbtn" id="fmOpen">Read the menu</button><button type="button" class="sbtn sbtn-go" id="goPics">Order with pictures</button></div><!--/IFNOT printedMenu-->
 <!--IF printedMenu-->  <div class="panel mcard3" id="menuInline"><img src="{{printedMenu.img}}" alt="{{name_poss}} menu: {{printedMenu.alt}}" width="{{printedMenu.w}}" height="{{printedMenu.h}}" data-menu role="button" tabindex="0" loading="lazy"></div>
 <!--/IF printedMenu-->
   <!--IF order_tools--><div id="again" class="panel hide"></div><!--/IF order_tools-->
@@ -966,7 +966,7 @@ $('ovx').addEventListener('click',function(){BROWSE=true;paint();window.scrollTo
  function openFm(){if(!fm.classList.contains('hide'))return;last=document.activeElement;renderMenu();fm.classList.remove('hide');$('fmBk').classList.remove('hide');document.body.classList.add('fmopen');updateCart();$('fmX').focus();$('fm').querySelector('.fmb').scrollTop=0}
  function closeFm(){if(fm.classList.contains('hide'))return;fm.classList.add('hide');$('fmBk').classList.add('hide');document.body.classList.remove('fmopen');updateCart();if(last&&last.focus&&document.contains(last))try{last.focus()}catch(e){}}
  window.FMCLOSE=closeFm;window.FMOPEN=openFm;
- $('fmOpen').addEventListener('click',openFm);$('fmOpen2').addEventListener('click',openFm);$('fmX').addEventListener('click',closeFm);$('fmCart').addEventListener('click',function(){openSheet('review')});
+ $('fmOpen').addEventListener('click',openFm);var gp=$('goPics');if(gp)gp.addEventListener('click',function(){goOrder()});$('fmOpen2').addEventListener('click',openFm);$('fmX').addEventListener('click',closeFm);$('fmCart').addEventListener('click',function(){openSheet('review')});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('os').classList.contains('hide'))closeFm()});
  $('fmBk').addEventListener('click',closeFm);
 })();

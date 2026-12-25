@@ -59,12 +59,8 @@
   "h": 614,
   "alt": "Weekly specials: Tuesday corned beef and cabbage dinner, Wednesday half price pizza, Thursday two for one spaghetti"
  },
- "printedMenu": {
-  "img": "img/menu.jpg",
-  "w": 1100,
-  "h": 1420,
-  "alt": "appetizers, chicken fingers, house specialty pizzas, daily deals, salads and sides"
- },
+ "printedMenu": null,
+ "_printedMenuOff": {"note": "2026-12-25 Shane: replaced the printed menu picture with the Toast text menu. The picture showed older prices. Put this back as printedMenu to bring it back.", "img": "img/menu.jpg", "w": 1100, "h": 1420, "alt": "appetizers, chicken fingers, house specialty pizzas, daily deals, salads and sides"},
  "daily": {
   "label": "Every day",
   "title": "Buffalo, New York famous BBQ wings",
