@@ -43,24 +43,34 @@ def close(level, title_a, title_b, line, sid='z', dur=6):
 # ---------------- hiring and networking video (Shane 2026-12-25: a 60-second video, somebody talking, ready to bring people on) ----------------
 # Voice-over is the same AI voice as the other videos and the video says so in the page text. No job, pay or equal-opportunity claim; no names of other people.
 head = head.replace('</style>', '.pill{text-transform:none!important;letter-spacing:.04em!important}.fld small{text-transform:none!important;letter-spacing:.04em!important}</style>', 1)
+head = head.replace('<div id="subs"></div>', '<div id="subs"></div><div id="kbrand"><span class="b">Key</span>Technologies<span class="b">.si</span></div>', 1)
+head = head.replace('</style>', '#kbrand{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-weight:900;font-size:30px;color:#fff;z-index:5;opacity:.9}</style>', 1)
 D = dict(i=6, w=7, r=10, o=8, h=7, t=6, z=6)
 if os.environ.get('DUR'): D = json.loads(os.environ['DUR'])
-L = intro('H', 'We are', 'hiring', 'And we want to meet you.', D['i']).replace('Level H', 'Hiring and networking')
-L += topbar_scene('w', D['w'], 'Who we want to meet', 'Creative. <span class=\\"b\\">Good with people.</span>', [
+L = ("scene('i',%s,'<div class=\"full\" style=\"gap:34px\">'+"
+     "'<img class=\"a\" data-a=\"0.2,.9,pop\" src=\"/brand/key-gold.svg\" style=\"width:400px;height:auto\">'+"
+     "'<div id=\"ttl\" class=\"a\" data-a=\"0.9,0.7,up\" style=\"text-align:center;font-weight:900;font-size:62px;white-space:nowrap\"><span class=\"b\">Key</span>Technologies<span class=\"b\">.si</span></div>'+"
+     "'<div class=\"pill a\" data-a=\"1.8,0.5,fade\">Hiring and networking</div>'+"
+     "'<div class=\"a\" data-a=\"2.4,0.7,up\" style=\"text-align:center;font-weight:900;font-size:76px;line-height:1.1\">We are <span class=\"b\">hiring</span></div>'+"
+     "'<div class=\"a\" data-a=\"3.6,0.8,fade\" style=\"width:600px;text-align:center;font-size:36px;line-height:1.3;color:#b4c8d6;font-weight:600\">And we want to meet you.</div>'+"
+     "'</div>',null);\n") % D['i']
+L += topbar_scene('w', D['w'], 'Who we want to meet', 'Creative. <span class=\"b\">Good with people.</span>', [
     row('0.8', 'sparkle', 'Creative people', big=True), row('2.0', 'people', 'People who are great with people', big=True), row('3.2', 'chat', 'Just curious? Connect anyway', big=True)])
-L += topbar_scene('r', D['r'], 'Fields', 'Digital marketing <span class=\\"b\\">and content.</span>', [
+L += topbar_scene('r', D['r'], 'Fields', 'Digital marketing <span class=\"b\">and content.</span>', [
     row('0.8', 'chat', 'Social media managers'), row('2.0', 'camera', 'Content creators'), row('3.2', 'sliders', 'Video editors and designers'),
     row('4.4', 'receipt', 'Writers and marketers'), row('5.6', 'people', 'Great with people (sales)')])
-L += topbar_scene('o', D['o'], 'How we work', 'We are <span class=\\"b\\">employee owned.</span>', [
+L += topbar_scene('o', D['o'], 'How we work', 'We are <span class=\"b\">employee owned.</span>', [
     row('0.8', 'people', 'Be part of the business', big=True), row('2.6', 'star', 'Not only work for it', big=True), row('4.4', 'chat', 'Ask us how it works', big=True)])
-L += topbar_scene('h', D['h'], 'How to start', 'No experience <span class=\\"b\\">needed.</span>', [
+L += topbar_scene('h', D['h'], 'How to start', 'No experience <span class=\"b\">needed.</span>', [
     row('0.8', 'check', 'A willingness to work', big=True), row('2.4', 'chat', 'Send a short note', big=True), row('4.0', 'receipt', 'Resume if you have one', big=True)])
-L += topbar_scene('t', D['t'], 'Remember', 'These are <span class=\\"b\\">tools.</span>', [
+L += topbar_scene('t', D['t'], 'Remember', 'These are <span class=\"b\">tools.</span>', [
     row('0.8', 'sliders', 'AI/SI tools help businesses', big=True), row('2.4', 'user', 'People make the difference', big=True)])
-L += ("scene('z',%s,'<div class=\"full\">'+"
-      "'<div class=\"pill a\" data-a=\"0.4,0.5,fade\">Hiring and networking</div>'+"
-      "'<div style=\"text-align:center;font-weight:900;font-size:60px;line-height:1.15\" class=\"a\" data-a=\"1.0,0.6,up\">Come say <span class=\"b\">hello.</span></div>'+"
-      "'<div class=\"a\" data-a=\"2.0,0.8,fade\" style=\"width:600px;text-align:center;font-size:34px;line-height:1.3;color:#b4c8d6;font-weight:600\">The hiring page is on KeyTechnologies.si</div>'+"
+L += ("scene('z',%s,'<div class=\"full\" style=\"gap:34px\">'+"
+      "'<img class=\"a\" data-a=\"0.2,.9,pop\" src=\"/brand/key-gold.svg\" style=\"width:300px;height:auto\">'+"
+      "'<div class=\"a\" data-a=\"0.8,0.6,up\" style=\"text-align:center;font-weight:900;font-size:54px;white-space:nowrap\"><span class=\"b\">Key</span>Technologies<span class=\"b\">.si</span></div>'+"
+      "'<div class=\"pill a\" data-a=\"1.4,0.5,fade\">Hiring and networking</div>'+"
+      "'<div style=\"text-align:center;font-weight:900;font-size:68px;line-height:1.15\" class=\"a\" data-a=\"2.0,0.6,up\">Come say <span class=\"b\">hello.</span></div>'+"
+      "'<div class=\"a\" data-a=\"3.0,0.8,fade\" style=\"width:600px;text-align:center;font-size:34px;line-height:1.3;color:#b4c8d6;font-weight:600\">Find the hiring page on our website.</div>'+"
       "'</div>',null);\n") % D['z']
 order = ['i', 'w', 'r', 'o', 'h', 't', 'z']
 lines = ["We're hiring, and we really want to meet you. This is Key Technologies, right here in Las Vegas.",
@@ -73,6 +83,9 @@ lines = ["We're hiring, and we really want to meet you. This is Key Technologies
 starts = []; t = 0
 for k in order: starts.append(t); t += D[k]
 name = 'hiring-video'
-(HERE / (name + '.html')).write_text(head + L + '/*SUBS*/window.SUBS=[];/*ENDSUBS*/\n' + engine)
+page = head + L + '/*SUBS*/window.SUBS=[];/*ENDSUBS*/\n' + engine
+# the small brand line at the bottom shows only in the middle scenes (the first and last scenes already show the big name)
+page = (page + '<script>(function(){var s0=window.setT;window.setT=function(t){s0(t);var k=document.getElementById("kbrand");if(k)k.style.display=(t>6.2&&t<43.8)?"block":"none"}})()</script>')
+(HERE / (name + '.html')).write_text(page)
 (HERE / ('hiring-narration-lines.json')).write_text(json.dumps([[round(st * 1.2 + 0.35, 2), tx] for st, tx in zip(starts, lines)], ensure_ascii=False, indent=1))
 print(name, 'scenes', len(starts), 'anim seconds', t, 'real', round(t * 1.2, 1))
