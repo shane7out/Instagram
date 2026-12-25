@@ -155,6 +155,8 @@
   {"n": "Google reviews, Boulder Highway", "u": "https://search.google.com/local/reviews?placeid=ChIJcTZlIJnWyIARsYLxIA905os"},
   {"n": "Google reviews, Water Street", "u": "https://search.google.com/local/reviews?placeid=ChIJBcjyPQDXyIARVokNycVKQGU"}],
  "accept": ["Visa", "Mastercard", "Discover", "American Express", "Cash"],
+ "closedDates": ["2026-12-25"],
+ "toastUrl": "https://order.toasttab.com/online/johnny-mac-s",
  "crm": {},
  "mailqueue": {"center": "842 S Boulder Hwy, Henderson, NV 89015", "postal": "842 S Boulder Hwy, Henderson, NV 89015", "miles": 10, "daily": 2},
  "locationMaps": true,

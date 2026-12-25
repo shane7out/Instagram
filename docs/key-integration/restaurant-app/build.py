@@ -245,6 +245,10 @@ def derive(b):
     """All the small variants of the brand name, phone, etc. the templates ask for."""
     c = copy.deepcopy({k: v for k, v in b.items() if not k.startswith('_')})
     name = b['name']
+    c.setdefault('closedDates', [])
+    c.setdefault('toastUrl', '')
+    c.setdefault('social', [])
+    c.setdefault('accept', [])
     c['name_c'] = name.replace("'", '\u2019')
     c['name_u'] = name.replace("'", '\\u2019')
     low = name.lower()

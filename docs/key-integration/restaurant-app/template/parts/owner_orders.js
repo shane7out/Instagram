@@ -5,7 +5,7 @@ function ordSet(id,st){var o=ost();(o.orders||[]).forEach(function(r){if(r.id===
 function ordCard(r){var c=el('div','card ocard'),h=el('div','oh'),n=el('span','on','#'+r.no),s=el('span','os2 '+r.status,r.status==='new'?'New':r.status==='making'?'Being made':r.status==='ready'?'Ready':r.status==='cancelled'?'Cancelled':'Picked up');h.appendChild(n);h.appendChild(s);c.appendChild(h);
  var w=el('div','ow',r.name+(r.ph?' \u00b7 '+fmtP(r.ph):'')+' \u00b7 '+(ORD_LOCN[r.loc]||'')+' \u00b7 '+(r.table?'Table '+r.table:'Pickup')+' \u00b7 '+ago(r.at));c.appendChild(w);
  var ul=el('ul','oi');(r.items||[]).forEach(function(i){ul.appendChild(el('li',null,i.q+' \u00d7 '+i.n))});c.appendChild(ul);
- if(r.note)c.appendChild(el('div','ow','Note: '+r.note));
+ if(r.note)c.appendChild(el('div','ow','Note: '+r.note));if(r.ready)c.appendChild(el('div','ow','Scheduled for '+new Date(r.ready).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' (paid ahead orders are final)'));
  c.appendChild(el('div','ow','Total '+usd(r.total)+(r.pay?' \u00b7 Pays: '+r.pay.map(function(l){return (l.t==='cash'?'Cash ':'Card ')+usd(l.c)}).join(' + '):'')+(r.textOk?' \u00b7 OK to text when ready':'')));
  var b=el('div','row');function bt(l,st,alt){var x=el('button','btn'+(alt?' alt':''),l);x.type='button';x.addEventListener('click',function(){ordSet(r.id,st)});b.appendChild(x)}
  if(r.status==='new'){bt('Start making','making');bt('Cancel','cancelled',true)}else if(r.status==='making'){bt(r.table?'Ready to bring out':'Ready for pickup','ready');bt('Cancel','cancelled',true)}else if(r.status==='ready'){bt(r.table?'Delivered to the table':'Picked up','done')}
