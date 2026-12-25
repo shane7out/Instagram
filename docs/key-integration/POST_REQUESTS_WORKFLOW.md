@@ -11,3 +11,5 @@ Privacy rules
 - The form says: nothing is posted for them, no payment is asked, they may be contacted. No price is shown and none is promised.
 
 Not built (needs Shane's OK): automatic AI writing on the page itself (needs a server part and a new outside host), payment, scheduling posts to Instagram (platform terms: the person posts).
+
+Decision (Shane, 2026-12-25): drafts are checked in chat, no approve-first page for these.
