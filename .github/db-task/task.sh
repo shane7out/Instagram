@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Honesty Wings LV / @honesty_wingslv (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Angie's / @eatangies (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'honestywings', match: n => /honesty\s*wings/i.test(String(n).trim()), handle: 'honesty_wingslv',
+    key: 'angies', match: n => /^angie'?s\b/i.test(String(n).trim()), handle: 'eatangies',
     record: {
-      name: 'Honesty Wings LV', instagram: '@honesty_wingslv', cuisine: 'Wings (order by text, DM for a menu)',
-      address: 'Las Vegas (702)', phone: '702-245-8075', email: '', owner: 'PapaDon (account name)', website: '',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Account name PapaDon. 7,211 posts / 48.3K followers / 231 following as of add date (Shane follows them). Bio: text 702-245-8075 to order; DM for a menu; 702. A business email is shown in the bio and was NOT copied here. The profile links to a YouTube channel (link cut off in the screenshot). Story highlights include a Honesty Wings LV menu and wing flavors. Followed by Vegas Foodie Wars. A pickup or delivery wings business, no street address shown."
+      name: "Angie's (The New Fast Food)", instagram: '@eatangies', cuisine: 'Fast food: chicken tenders, burgers, pizza, salads, breakfast',
+      address: 'Multiple locations, see angies.com/locations', phone: '', email: '', owner: '', website: 'www.angies.com/locations',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Verified-style chain account: 762 posts / 69.4K followers / 135 following as of add date (Shane follows them). Bio: The New Fast Food, better food, lower prices, built differently; link www.angies.com/locations and 1 more. A recent post says Baseline & 19th Ave now open; other posts say a new location is coming soon, so this is a growing multi-location chain and the Las Vegas area locations still need to be checked. Followed by thatssovegas. No phone or email in the screenshot."
     }
   }
 ];
