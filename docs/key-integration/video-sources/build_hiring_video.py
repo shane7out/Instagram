@@ -63,13 +63,13 @@ L += ("scene('z',%s,'<div class=\"full\">'+"
       "'<div class=\"a\" data-a=\"2.0,0.8,fade\" style=\"width:600px;text-align:center;font-size:34px;line-height:1.3;color:#b4c8d6;font-weight:600\">The hiring page is on KeyTechnologies.si</div>'+"
       "'</div>',null);\n") % D['z']
 order = ['i', 'w', 'r', 'o', 'h', 't', 'z']
-lines = ["We're hiring, and we want to meet you. This is Key Technologies, in Las Vegas.",
-         "If you're creative, or you're great with people, we'd love to connect. Even if you're not looking for a job.",
-         "Social media managers. Content creators. Video editors, designers, writers, and marketers. And anyone who's good at sales.",
-         "And we're employee owned. Be part of the business, not only work for it. Ask us how it works.",
-         "No experience needed, just a willingness to work. Send a short note, and a resume if you have one.",
-         "We use AI/SI tools to help businesses become more profitable. These are tools, and the people using them make the difference.",
-         "Nothing here is a job offer, but we'd love to hear from you. Find the hiring page on keytechnologies dot S I."]
+lines = ["We're hiring, and we really want to meet you. This is Key Technologies, right here in Las Vegas.",
+         "If you're creative, or you're great with people, we'd love to connect. Even if you're not looking for a job right now, come say hello.",
+         "We want to meet social media managers and content creators. Video editors, photographers, and designers. Writers, marketers, and anyone who's good at sales.",
+         "And here's the part we're proud of. We're employee owned. Be part of an employee-owned business, not only work for one. Just ask us how it works, and we'll tell you.",
+         "You don't need experience, just a willingness to work. Send us a short note, and a resume if you have one. If you don't, that's fine too.",
+         "We use AI/SI tools to help businesses become more profitable. These are tools, and people make the difference.",
+         "Nothing here is a job offer, but we'd love to hear from you. Find the hiring page on keytechnologies dot S I, and say hello."]
 starts = []; t = 0
 for k in order: starts.append(t); t += D[k]
 name = 'hiring-video'
