@@ -297,6 +297,10 @@ for(const w of [320,390,768]){const c2=await b.newContext({viewport:{width:w,hei
  ok(!(await q.$('#menuInline b')),'menu card: no "Our menu" title above the menu picture');
  await q.click('#tabMenu');await q.waitForTimeout(200);await q.click('#allBox .pcard .pst button >> nth=1');await q.waitForTimeout(250);ok((await q.textContent('#cartBar')).includes('1'),'pictures: the plus on any picture card adds to the order');
  await q.close()}
+{const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push(e.message));await q.goto(URL+'index.html');await q.waitForTimeout(600);await q.evaluate(()=>window.scrollTo(0,3000));await q.click('#menuBtn');await q.waitForTimeout(250);await q.click('[data-go=rw]');await q.waitForTimeout(500);
+ ok(await q.isVisible('#ov')&&await q.isVisible('#goBtn'),'My Rewards (menu): a visitor goes straight to sign in or sign up');
+ await q.close()}
+ {const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push(e.message));await q.goto(URL+'index.html');await q.waitForTimeout(600);await q.click('#tabRw');await q.waitForTimeout(500);ok(await q.isVisible('#ov'),'My Rewards (tab): a visitor goes straight to sign in or sign up');await q.close()}
 const lp=await b.newPage();for(const f of ['terms','privacy','accessibility'].concat(brand.team?['team']:[])){const r=await lp.goto(URL+f+'.html');ok(r.status()===200,f+' page loads')}
 ok(errs.length===0,'no script errors '+errs.slice(0,2));
 await b.close();
