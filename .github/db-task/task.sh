@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Significant Other Kitchen & Cocktails / @significantvegas (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Win Kee HK BBQ and Noodle / @winkeebbq (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'significantother', match: n => /significant\s*other\s*kitchen/i.test(String(n).trim()), handle: 'significantvegas',
+    key: 'winkee', match: n => /win\s*kee/i.test(String(n).trim()), handle: 'winkeebbq',
     record: {
-      name: 'Significant Other Kitchen & Cocktails', instagram: '@significantvegas', cuisine: 'Restaurant and cocktails (breakfast, lunch and dinner)',
-      address: '1725 E Sunset Rd, Las Vegas (Whitney), NV', phone: '', email: '', owner: '', website: 'solasvegas.com',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Verified account. Category: Restaurant. 10 posts / 3,691 followers / 63 following as of add date (Shane follows them). Bio: great food, thoughtfully crafted cocktails and even better company; breakfast, lunch and dinner; Las Vegas, NV; 1725 E Sunset Rd, Whitney, Nevada; website solasvegas.com and 5 more links; Facebook page Significant Other Kitchen & Cocktails. A Call button is on the profile (number not shown). Followed by lasvegasfill and thatssovegas."
+      name: 'Win Kee HK BBQ and Noodle', instagram: '@winkeebbq', cuisine: 'Hong Kong BBQ and noodles (Asian fusion)',
+      address: '7960 S Rainbow Blvd, Ste 8000 D, Las Vegas, NV (Shanghai Plaza)', phone: '(702) 201-1868', email: '', owner: '', website: 'm.yelp.com/biz/win-kee-hk (link cut off) and 1 more',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Category: Asian Fusion Restaurant. New: grand opening posts (soft opening Aug 17, 2026; grand opening Sept 12 at 10am with a lion dance). 43 posts / 5,977 followers / 114 following as of add date (Shane follows them). Bio: a taste of Hong Kong in the southwest area of Las Vegas; phone (702) 201-1868; 7960 S Rainbow Blvd, Ste 8000 D, Las Vegas, Nevada (Shanghai Plaza); Yelp link and 1 more; a Contact button on the profile. Followed by realvanillarice_ and lasvegasfill."
     }
   }
 ];
