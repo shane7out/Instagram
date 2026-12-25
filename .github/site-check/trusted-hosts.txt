@@ -15,6 +15,7 @@ www.google-analytics.com                   # Google Analytics (off)
 *.analytics.google.com                     # Google Analytics (off)
 formspree.io                               # form handler (not configured yet)
 nominatim.openstreetmap.org                  # turns an address typed into a form into a map spot, owner visitor report only (Shane OK 2026-12-07)
+overpass-api.de                            # OpenStreetMap business list in business-finder.html only (Shane OK 2026-12-25, option B); data call from the visitor's browser
 tile.openstreetmap.org                       # street map tiles under the zoom maps of the owner visitor report only (Shane OK 2026-12-07)
 ipwho.is                                   # visitor city lookup (visitor report; city only, no IP stored; Shane OK 2026-12-07)
 formsubmit.co                              # lead alert copy by email

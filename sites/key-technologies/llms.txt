@@ -83,6 +83,7 @@ Note: the demos on this site are just some of the projects Key Technologies has 
 - [We are hiring and networking with creative people in Las Vegas: social media managers, content creators, marketers, sales; employee owned; no experience needed; one-minute video; no job is promised](https://keytechnologies.si/hiring.html)
 - [Search Visibility Check: paste one page of your website and get an ordered to-do list (title, description, headings, pictures, structured data, whether the text can be read); runs in your browser](https://keytechnologies.si/search-check.html)
 - [Post Planner: tell us about your business and get seven post drafts for the week, each with a picture idea; runs in your browser](https://keytechnologies.si/post-planner.html)
+- [Business Finder: type an address and a distance to see nearby businesses from public OpenStreetMap data and keep a simple list; runs in your browser](https://keytechnologies.si/business-finder.html)
 - Payment: all payments are due in advance (100%), no exceptions; financing may be an option, contact us first.
 - [News and posts: short plain-English posts on AI, security and post-quantum news, written by AI/SI](https://keytechnologies.si/news.html)
 <!--NEWS-LLMS-->

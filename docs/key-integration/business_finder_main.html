@@ -1,0 +1,128 @@
+<main id="main" class="wrap kp-main">
+<nav class="kp-switch" aria-label="Business finder"><span class="lbl">Business finder</span><a href="index.html">Home</a><a href="#find">Find businesses</a><a href="#rules">Before you reach out</a></nav>
+<section class="page active" style="display:block;padding-top:6px">
+<div class="hero"><span class="eyebrow">A tool we built</span><h1 style="margin-top:10px">Find businesses near you</h1><p>Type an address and a distance and see the businesses around it from public map data: restaurants, offices, clinics, schools, hotels and shops. Keep a simple list with a status and a note for each one. These are tools, and you decide who to contact and how.</p></div>
+<style>
+.bf-card{border:1px solid var(--line,#2b3a48);border-radius:14px;background:#0b141b;padding:18px;margin-top:18px}
+.bf-card h2{margin:0 0 10px;font-size:1.25em}
+.bf-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:700px){.bf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bf-card label{display:block;font-weight:700;margin-bottom:5px}
+.bf-card input,.bf-card select,.bf-card textarea{display:block;width:100%;box-sizing:border-box;min-height:46px;border:1px solid #35506a;border-radius:12px;background:#08111a;color:#e8f1f8;padding:10px 12px;font:inherit}
+.bf-row{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 14px;align-items:center}
+.bf-btn{font-family:inherit;min-height:46px;padding:10px 22px;border-radius:12px;border:1px solid #4cc3f1;background:#00a8e1;color:#04121b;font-weight:800;font-size:1em;cursor:pointer}
+.bf-btn.bf-ghost{background:transparent;color:#4cc3f1}
+.bf-btn[disabled]{opacity:.6;cursor:wait}
+.bf-note{font-size:.92em;color:#9bb4c4}
+.bf-item{border:1px solid #2b3f52;border-left:4px solid #4cc3f1;border-radius:10px;background:#0b141b;padding:14px;margin:0 0 12px}
+.bf-item h3{margin:0 0 2px;font-size:1.08em}
+.bf-meta{color:#9bb4c4;font-size:.92em;margin:0 0 6px}
+.bf-line{margin:2px 0;color:#e8f1f8;overflow-wrap:anywhere}
+.bf-line a{color:#4cc3f1}
+.bf-ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+@media(min-width:700px){.bf-ctl{grid-template-columns:minmax(0,200px) minmax(0,1fr) auto}}
+.bf-out[hidden]{display:none}
+.bf-attr{font-size:.85em;color:#9bb4c4;margin-top:14px}
+.bf-attr a{color:#4cc3f1}
+</style>
+<div class="bf-card" id="find">
+<h2>Find businesses</h2>
+<div class="bf-grid">
+<div><label for="bfAddr">Address or place</label><input id="bfAddr" maxlength="120" autocomplete="street-address" placeholder="Example: 842 S Boulder Hwy, Henderson, NV"></div>
+<div><label for="bfDist">Distance</label><select id="bfDist"><option value="1">1 mile</option><option value="3">3 miles</option><option value="5" selected>5 miles</option><option value="10">10 miles</option></select></div>
+<div><label for="bfType">What kind</label><select id="bfType"><option value="food">Restaurants and cafes</option><option value="office">Offices</option><option value="health">Clinics, dentists and pharmacies</option><option value="school">Schools and colleges</option><option value="hotel">Hotels</option><option value="shop">Shops</option><option value="all">Any named business</option></select></div>
+</div>
+<div class="bf-row"><button class="bf-btn" id="bfGo" type="button">Find businesses</button><span class="bf-note" id="bfSt" role="status"></span></div>
+<p class="bf-note">When you press the button, your address goes to OpenStreetMap services (Nominatim to find the spot, Overpass to list the businesses). Nothing else is sent. Every search adds new businesses to your saved list, which stays on this device and browser. Download the CSV to keep a copy.</p>
+</div>
+<div class="bf-out" id="bfOut" hidden aria-live="polite">
+<div class="bf-card"><h2>Your list</h2><p class="bf-note" id="bfSum"></p>
+<label for="bfMsg" style="margin-top:12px">Your message (edit it, then copy it for each business)</label>
+<textarea id="bfMsg" rows="5" maxlength="600">Hello, this is [your name] at [your business], nearby in [your city]. [One plain sentence about what you offer.] If you would rather not hear from us, just tell us and we will stop.</textarea>
+<div class="bf-row"><button class="bf-btn bf-ghost" id="bfSaved" type="button">Show my saved list</button><button class="bf-btn bf-ghost" id="bfCsv" type="button">Download my list (CSV)</button><button class="bf-btn bf-ghost" id="bfClear" type="button">Clear my saved list</button></div><p class="bf-note" id="bfCopied" role="status"></p>
+<div id="bfList" style="margin-top:16px"></div>
+<p class="bf-attr">Business data from <a href="https://www.openstreetmap.org/copyright" rel="noopener nofollow" target="_blank">OpenStreetMap contributors</a>, used under the Open Database Licence. It is volunteer-made and can be out of date or incomplete. Check before you rely on it.</p>
+</div>
+</div>
+<div class="bf-card" id="rules"><h2>Before you reach out</h2>
+<p>This list is for businesses and organizations. Do not use it to find or contact private people.</p>
+<p>You press send yourself, one at a time, from your own accounts. Email needs your real name, a postal address and a working way to opt out. Texting needs the person&rsquo;s consent first. Keep a do-not-contact list and honor it. Rules differ by place and by field, so ask your own attorney if you are unsure. This page is not legal advice.</p>
+<p>Want help with a list that fits your business, with a message in your own voice? Talk to us.</p>
+<div class="bf-row"><a class="bf-btn" href="index.html#contact" style="text-decoration:none;display:inline-flex;align-items:center">Talk to us</a></div>
+</div>
+</section>
+</main>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+var TY={
+ food:'["amenity"~"^(restaurant|cafe|fast_food|bar|pub|ice_cream|food_court)$"]',
+ office:'["office"]',
+ health:'["amenity"~"^(clinic|doctors|dentist|hospital|pharmacy)$"]',
+ school:'["amenity"~"^(school|college|university|kindergarten)$"]',
+ hotel:'["tourism"~"^(hotel|motel|guest_house|hostel)$"]',
+ shop:'["shop"]',
+ all:'["name"]["amenity"~"."]'};
+var STAT=['New','Contacted','Replied','Not interested','Do not contact'];
+var rows=[],store={},saved={},mode='search',quiet=false;
+function ld(){try{store=JSON.parse(localStorage.getItem('kt_bf_v1')||'{}')||{}}catch(e){store={}}}
+function sv(){try{localStorage.setItem('kt_bf_v1',JSON.stringify(store))}catch(e){}}
+function ls(){try{saved=JSON.parse(localStorage.getItem('kt_bf_saved_v1')||'{}')||{}}catch(e){saved={}}}
+function ss(){try{localStorage.setItem('kt_bf_saved_v1',JSON.stringify(saved))}catch(e){}}
+ld();ls();
+function mi(a,b,c,d){var R=3958.8,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+function tget(t,k){return (t[k]||'').toString().trim()}
+function kind(t){var k=t.amenity||t.office||t.shop||t.tourism||t.craft||'';return k?String(k).replace(/_/g,' '):'business'}
+function addr(t){var a=[tget(t,'addr:housenumber'),tget(t,'addr:street')].filter(Boolean).join(' '),c=[tget(t,'addr:city'),tget(t,'addr:state'),tget(t,'addr:postcode')].filter(Boolean).join(' ');return [a,c].filter(Boolean).join(', ')}
+function status(m){$('bfSt').textContent=m}
+async function go(){
+ var q=$('bfAddr').value.trim();if(q.length<4){status('Please type an address or a place.');$('bfAddr').focus();return}
+ var btn=$('bfGo');btn.disabled=true;status('Finding that spot\u2026');
+ try{
+  var g=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q),{headers:{'Accept':'application/json'}});
+  if(!g.ok)throw new Error('geo');var gj=await g.json();
+  if(!gj.length){status('We could not find that address. Try adding the city and state.');btn.disabled=false;return}
+  var lat=+gj[0].lat,lon=+gj[0].lon,miles=+$('bfDist').value,r=Math.round(miles*1609.34);
+  status('Listing businesses\u2026');
+  var ql='[out:json][timeout:25];nwr'+TY[$('bfType').value]+'["name"](around:'+r+','+lat+','+lon+');out center tags 1500;';
+  var o=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(ql));
+  if(!o.ok)throw new Error('ov');var oj=await o.json();
+  rows=(oj.elements||[]).map(function(e){var la=e.lat!=null?e.lat:(e.center&&e.center.lat),lo=e.lon!=null?e.lon:(e.center&&e.center.lon);if(la==null||lo==null)return null;var t=e.tags||{};return {id:e.type+e.id,name:tget(t,'name'),kind:kind(t),addr:addr(t),phone:tget(t,'phone')||tget(t,'contact:phone'),web:tget(t,'website')||tget(t,'contact:website'),d:mi(lat,lon,la,lo)}}).filter(Boolean).sort(function(a,b){return a.d-b.d});
+  var total=rows.length;rows=rows.slice(0,300);var added=0;
+  rows.forEach(function(x){if(!saved[x.id]){saved[x.id]={id:x.id,name:x.name,kind:x.kind,addr:x.addr,phone:x.phone,web:x.web,first:Date.now()};x.isNew=true;added++}});ss();
+  mode='search';draw(total,miles,q,added);status('');
+ }catch(e){status('That did not work right now. The map services may be busy. Please try again in a minute, or with a smaller distance.')}
+ btn.disabled=false}
+function draw(total,miles,q,added){
+ var L=$('bfList');L.innerHTML='';
+ rows.forEach(function(x){
+  var s=store[x.id]||{st:0,note:''},box=document.createElement('div');box.className='bf-item';
+  var h=document.createElement('h3');h.textContent=x.name;
+  var m=document.createElement('p');m.className='bf-meta';m.textContent=x.kind+(x.d!=null?' \u00b7 '+x.d.toFixed(1)+' miles':'')+(x.isNew?' \u00b7 New to your list':'');
+  box.appendChild(h);box.appendChild(m);
+  if(x.addr){var p=document.createElement('p');p.className='bf-line';p.textContent=x.addr;box.appendChild(p)}
+  var ph=x.phone.replace(/[^0-9+]/g,'');if(ph.length>=7){var p2=document.createElement('p');p2.className='bf-line';var a=document.createElement('a');a.href='tel:'+ph;a.textContent=x.phone;p2.appendChild(a);box.appendChild(p2)}
+  if(/^https?:\/\//i.test(x.web)){var p3=document.createElement('p');p3.className='bf-line';var a2=document.createElement('a');a2.href=x.web;a2.rel='noopener nofollow';a2.target='_blank';a2.textContent=x.web.replace(/^https?:\/\//i,'').slice(0,60);p3.appendChild(a2);box.appendChild(p3)}
+  var c=document.createElement('div');c.className='bf-ctl';
+  var sel=document.createElement('select');sel.setAttribute('aria-label','Status for '+x.name);STAT.forEach(function(n,i){var op=document.createElement('option');op.value=i;op.textContent=n;sel.appendChild(op)});sel.value=s.st;
+  var nt=document.createElement('input');nt.maxLength=200;nt.placeholder='Note';nt.setAttribute('aria-label','Note for '+x.name);nt.value=s.note;
+  var cp=document.createElement('button');cp.type='button';cp.className='bf-btn bf-ghost';cp.textContent='Copy message';
+  sel.addEventListener('change',function(){store[x.id]=store[x.id]||{st:0,note:''};store[x.id].st=+sel.value;sv()});
+  nt.addEventListener('input',function(){store[x.id]=store[x.id]||{st:0,note:''};store[x.id].note=nt.value;sv()});
+  cp.addEventListener('click',function(){var t=$('bfMsg').value.replace(/\[your business\]/,'[your business]');var txt='To '+x.name+':\n'+t;try{navigator.clipboard.writeText(txt).then(function(){$('bfCopied').textContent='Copied the message for '+x.name+'.'},function(){$('bfCopied').textContent='Select and copy the message yourself.'})}catch(e){$('bfCopied').textContent='Select and copy the message yourself.'}});
+  c.appendChild(sel);c.appendChild(nt);c.appendChild(cp);box.appendChild(c);L.appendChild(box)});
+ if(mode==='saved'){$('bfSum').textContent=rows.length?('Your saved list: '+rows.length+' businesses, newest first.'):'Your saved list is empty. Run a search to start it.'}
+ else $('bfSum').textContent=rows.length?('Found '+total+' within '+miles+' mile'+(miles>1?'s':'')+' of '+q.slice(0,60)+'. '+added+' new to your list. Your saved list now has '+Object.keys(saved).length+'.'+(total>rows.length?' Showing the nearest '+rows.length+'.':'')):'Nothing found for that kind within that distance. Try a larger distance or another kind.';
+ $('bfOut').hidden=false;if(!quiet){try{$('bfOut').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}}
+function cell(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+$('bfGo').addEventListener('click',go);
+function showSaved(){rows=Object.keys(saved).map(function(k){var x=saved[k];return {id:x.id,name:x.name,kind:x.kind,addr:x.addr,phone:x.phone,web:x.web,d:null,first:x.first}}).sort(function(a,b){return b.first-a.first});mode='saved';draw(rows.length,0,'',0)}
+$('bfSaved').addEventListener('click',showSaved);
+if(Object.keys(saved).length){quiet=true;showSaved();quiet=false}
+$('bfClear').addEventListener('click',function(){if(confirm('Clear your saved list and notes from this device?')){saved={};store={};try{localStorage.removeItem('kt_bf_saved_v1');localStorage.removeItem('kt_bf_v1')}catch(e){}rows=[];draw(0,0,'',0);$('bfCopied').textContent='Your saved list is cleared.'}});
+$('bfAddr').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}});
+$('bfCsv').addEventListener('click',function(){
+ var all=Object.keys(saved).map(function(k){return saved[k]}).sort(function(a,b){return b.first-a.first});
+ var out=[['Name','Type','Address','Phone','Website','First seen','Status','Note']].concat(all.map(function(x){var s=store[x.id]||{st:0,note:''};return [x.name,x.kind,x.addr,x.phone,x.web,new Date(x.first).toISOString().slice(0,10),STAT[s.st],s.note]}));
+ var csv=out.map(function(r){return r.map(cell).join(',')}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='business-list.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)});
+})();</script>
