@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot: add Lao Hu Tong Las Vegas / @laohutonglas (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# One-shot: add Pollos El Belikin / @polloselbelikin (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
 set +e
 cat > /tmp/add-restaurants.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
@@ -17,11 +17,11 @@ async function put(p, body, onlyIfEmpty) {
 }
 const NEW = [
   {
-    key: 'laohutong', match: n => /lao\s*hu\s*tong/i.test(String(n).trim()), handle: 'laohutonglas',
+    key: 'polloselbelikin', match: n => /pollos\s*el\s*belikin/i.test(String(n).trim()), handle: 'polloselbelikin',
     record: {
-      name: 'Lao Hu Tong Las Vegas', instagram: '@laohutonglas', cuisine: 'Chinese: handmade dumplings, soup dumplings, dim sum, ramen, bao',
-      address: '6960 S Rainbow Blvd, Las Vegas, NV 89118', phone: '(702) 473-5588', email: '', owner: '', website: 'pos.chowbus.com online ordering (link cut off in the screenshot)',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). New restaurant: grand opening gifts posts (spend $25/$50/$100/$200 and get a gift, 50 of each, first come first served) and a Merry Christmas post saying they are open regular hours. 37 posts / 597 followers / 13 following as of add date (Shane follows them). Bio: authentic Chinese cuisine and handmade dumplings; soup dumplings, dim sum, Chinese classics; 6960 S Rainbow Blvd, Las Vegas; online ordering link on pos.chowbus.com (cut off). Phone (702) 473-5588 is printed on their post graphic. The profile has an Email button; the address was NOT copied. Facebook page Lao Hu Tong Las Vegas. Followed by detdetdaily and vegasbythebite."
+      name: 'Pollos El Belikin', instagram: '@polloselbelikin', cuisine: 'Sinaloa-style charcoal grilled chicken (pollos asados estilo Sinaloa)',
+      address: '4530 E Charleston Blvd, Las Vegas, NV', phone: '702-901-9355', email: '', owner: '', website: '',
+      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). 54 posts / 4,220 followers / 65 following as of add date (Shane does not follow them yet). Bio (Spanish): the smoke, the charcoal and the flavor of Sinaloa; open every day 10-8:00pm; phone 702-901-9355; related account @carneseca_elcompa; address 4530 E Charleston Blvd, Las Vegas, Nevada. Call button and a Facebook page (Pollos El Belikin) on the profile. Followed by realvanillarice_ and richoff_food."
     }
   }
 ];
