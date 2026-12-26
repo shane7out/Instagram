@@ -40,7 +40,7 @@ for slug in sorted(os.listdir(os.path.join(HERE, 'brands'))):
         'loc': loc.replace('Two in Henderson, Nevada, One in Cedar City, Utah', 'Henderson, Nevada and Cedar City, Utah'),
         'blurb': p.get('blurb', ''), 'example': bool(p.get('example')),
         'url': '../%s/' % b['outDir'], 'icon': '../%s/img/app-icon-192.png' % b['outDir'],
-        'key': b['storage']['app'], 'c1': '#1b7fa8', 'c2': '#0d3550', 'welcome': int(p.get('welcomeCents') or WELCOME), 'expiry': exp.rstrip('.') + '.' if exp else ''})
+        'key': b['storage']['app'], 'c1': '#1b7fa8', 'c2': '#0d3550', 'b1': b['theme']['primaryDark'], 'b2': b['theme']['primary'], 'logo': '../%s/img/logo-round.png' % b['outDir'], 'welcome': int(p.get('welcomeCents') or WELCOME), 'expiry': exp.rstrip('.') + '.' if exp else ''})
 
 for x in json.load(open(os.path.join(HERE, 'platform', 'soon.json'))):
     x.setdefault('welcome', WELCOME)

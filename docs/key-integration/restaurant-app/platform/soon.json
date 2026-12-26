@@ -22,7 +22,10 @@
     "lat": 36.1147968,
     "lng": -115.1481593
    }
-  ]
+  ],
+  "b1": "#2a1712",
+  "b2": "#a3401d",
+  "bdark": false
  },
  {
   "id": "tt-terrace",
@@ -31,7 +34,10 @@
   "loc": "Las Vegas, Nevada",
   "blurb": "Invited to join. Not a partner yet.",
   "soon": true,
-  "invited": true
+  "invited": true,
+  "b1": "#5a3022",
+  "b2": "#c47a53",
+  "bdark": false
  },
  {
   "id": "panevino",
@@ -52,7 +58,10 @@
     "lat": 36.0704741,
     "lng": -115.1626504
    }
-  ]
+  ],
+  "b1": "#4a1626",
+  "b2": "#8a2f45",
+  "bdark": false
  },
  {
   "id": "milk-cow",
@@ -67,7 +76,10 @@
   ],
   "zips": [
    "89145"
-  ]
+  ],
+  "b1": "#f7dbe5",
+  "b2": "#d9a9bd",
+  "bdark": true
  },
  {
   "id": "ay-mexican-food",
@@ -76,7 +88,10 @@
   "loc": "Las Vegas, Nevada",
   "blurb": "Invited to join. Not a partner yet.",
   "soon": true,
-  "invited": true
+  "invited": true,
+  "b1": "#17503a",
+  "b2": "#b3402a",
+  "bdark": false
  },
  {
   "id": "vitos-tacos",
@@ -95,7 +110,10 @@
     "lat": 36.0560508,
     "lng": -115.1164163
    }
-  ]
+  ],
+  "b1": "#7a2b0e",
+  "b2": "#e0891e",
+  "bdark": false
  },
  {
   "id": "aspire-coffee",
@@ -117,7 +135,10 @@
     "lat": 36.3135781,
     "lng": -115.3154137
    }
-  ]
+  ],
+  "b1": "#33200f",
+  "b2": "#8b5e3c",
+  "bdark": false
  },
  {
   "id": "ethos",
@@ -128,7 +149,10 @@
   "soon": true,
   "invited": true,
   "c1": "#1b7fa8",
-  "c2": "#0d3550"
+  "c2": "#0d3550",
+  "b1": "#27403b",
+  "b2": "#7fa196",
+  "bdark": false
  },
  {
   "id": "poke-heaven",
@@ -148,6 +172,9 @@
   "reviews": 439,
   "price": "$$",
   "theme": "wave",
-  "ratingFrom": "Yelp"
+  "ratingFrom": "Yelp",
+  "b1": "#0b4f5e",
+  "b2": "#1aa3a3",
+  "bdark": false
  }
 ]

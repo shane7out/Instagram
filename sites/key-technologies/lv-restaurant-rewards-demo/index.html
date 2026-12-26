@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><style id="EARLYDARK">html,body{background:#0f171e!important}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -38,6 +38,7 @@ h2{font-size:22px;line-height:1.2;margin:0 0 6px;color:#fff;text-wrap:balance}
 .amt small{display:block;font:700 12px/1.3 Lato,sans-serif;color:var(--blue2);margin-top:6px}
 label{display:block;font-weight:700;margin:14px 0 6px}
 input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--edge);background:#0c141b;color:#fff;font:inherit;font-size:17px}
+.req{color:#8fe0ff;font-weight:700}.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row4{display:grid;grid-template-columns:minmax(0,1fr) 70px 100px;gap:10px;margin-top:10px}.row3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
 .chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;margin:14px 0;font-weight:400}
 .chk input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--blue)}
 .btn{overflow-wrap:anywhere;display:block;width:100%;min-height:54px;margin:16px 0 0;padding:12px 18px;border-radius:12px;border:0;background:var(--blue);color:#06202e;font:700 18px/1.2 Lato,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
@@ -47,7 +48,15 @@ input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10
 .ucard{width:100%;max-width:420px;aspect-ratio:1.586;margin:0 auto 18px;padding:18px 20px 16px;border-radius:18px;color:#3a2a05;background:linear-gradient(135deg,#fff3ae 0%,#f3c94b 42%,#c88f1f 100%);box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .un{background:none;border:0;padding:6px 0;min-height:44px;text-align:left;color:#3a2a05;cursor:text;border-bottom:2px dashed rgba(58,42,5,.35);align-self:flex-start;max-width:100%}
 .unin{font:700 clamp(22px,6vw,28px)/1.15 Georgia,serif;background:rgba(255,255,255,.55);border:2px solid #5a3d00;border-radius:8px;padding:6px 10px;color:#3a2a05;width:100%;box-sizing:border-box}
-.gwrap{max-width:420px;margin:0 auto}.gctl{padding:12px 2px 6px}.gctl .btn{margin:0 0 8px;background:#fff;color:#0d3550}.gctl .btn.alt{background:transparent;color:#fff;border:1.5px solid #fff}.gctl .btn[disabled]{opacity:.55}.gctl p{margin:6px 0;font-size:15px;color:#d7ecf7}
+.sortbar{max-width:420px;margin:0 auto 12px;display:flex;align-items:center;gap:10px}.sortbar label{margin:0;font-weight:700;white-space:nowrap}.sortbar select{min-height:44px;padding:6px 10px;font-size:16px}
+.gwrap{max-width:420px;margin:0 auto}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.88);opacity:.4}60%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+@keyframes snap{0%{transform:scale(1)}40%{transform:scale(.97)}100%{transform:scale(1)}}
+.gwrap.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .4s ease-out}.gwrap.snap .gflip{animation:snap .3s ease-out}
+.btn:active,.gctl .mvb:active{transform:scale(.97)}.btn,.gctl .mvb{transition:transform .12s ease}
+.mv{display:flex;gap:8px;margin:4px 0 2px}.gctl .mvb{flex:1;min-height:44px;border-radius:10px;border:1.5px solid #2f8fb9;background:transparent;color:#cfe8f5;font:inherit;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.gwrap.rise,.pop,.gwrap.snap .gflip{animation:none}}.gctl{padding:12px 2px 6px}.gctl .btn{margin:0 0 8px;background:#fff;color:#0d3550}.gctl .btn.alt{background:transparent;color:#fff;border:1.5px solid #fff}.gctl .btn[disabled]{opacity:.55}.gctl p{margin:6px 0;font-size:15px;color:#d7ecf7}
 .ucard{position:relative}.ucard::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(90,61,0,.07) 0 1px,transparent 1px 10px);pointer-events:none}.ucard>*{position:relative;z-index:2}.ucard>.gin{position:absolute}
 .ut{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
 .un{font:700 clamp(22px,6vw,28px)/1.15 Georgia,serif;margin:4px 0;overflow-wrap:anywhere}
@@ -60,29 +69,36 @@ input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10
 .gtop{position:absolute;left:14px;right:116px;top:12px;display:flex;align-items:center;gap:10px}.gtop b{font-size:17px;line-height:1.15;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .gbot{position:absolute;left:16px;right:16px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .gbot .ga{margin:0;font:700 clamp(30px,9vw,40px)/1 Georgia,serif;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.gbot .gx{margin:0;font-size:13px;text-align:right}
+.gbot .gx{margin:0;font-size:13px;text-align:right;line-height:1.25}.gbot .gx .cdl{display:block;font-size:11.5px;opacity:.9}.gbot .gx .cd{display:block;font-weight:700;font-variant-numeric:tabular-nums}
 .gcard.back{padding:14px 16px;overflow:auto}
-.gcard.gold{color:#3a2a05;background:linear-gradient(135deg,#fff3ae 0%,#f3c94b 42%,#c88f1f 100%)!important}
-.gcard.gold::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(90,61,0,.07) 0 1px,transparent 1px 10px);pointer-events:none}
-.gin{position:absolute;inset:8px;border:1px solid rgba(90,61,0,.38);border-radius:11px;pointer-events:none;z-index:1}
+.gcard.gold,.ucard{color:#2e2106;background:linear-gradient(118deg,#c9a24a 0%,#f6e6a8 18%,#d9b45a 34%,#fbefc2 50%,#c79a3a 68%,#f0d98a 84%,#b98a2e 100%)!important}
+.gcard.gold .gtop b,.gcard.gold .gbot .ga{text-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 0 rgba(90,61,0,.25)}
+.gcard.gold::after,.ucard::after{content:'';position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 5px,rgba(120,84,10,.16) 5px 6px);pointer-events:none}
+.gcard.gold::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 42%,transparent 54%);pointer-events:none}
+.gin{position:absolute;inset:8px;border:1px solid rgba(90,61,0,.45);border-radius:11px;pointer-events:none;z-index:1;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
 .gcard.gold .gtop{left:22px;right:70px;top:20px}.gcard.gold .gtop b{font:700 clamp(20px,5.6vw,24px)/1.2 Georgia,serif;text-shadow:none;color:#3a2a05}
 .gkey{position:absolute;right:22px;top:20px;z-index:2}
 .gcard.gold .gbot{left:24px;right:24px;bottom:20px}.gcard.gold .gbot .ga{color:#3a2a05;text-shadow:none}
 .gcard.gold .gx{color:#5a3d00}.gsub{position:absolute;left:24px;top:62px;font:italic 14px Georgia,serif;color:#5a3d00;z-index:2}
+.gnm{position:absolute;left:22px;top:56px;z-index:3;background:none;border:0;border-bottom:1px dashed currentColor;padding:6px 0;min-height:40px;font:italic 15px Georgia,serif;color:inherit;cursor:text;max-width:70%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gnmin{position:absolute;left:18px;top:52px;z-index:4;width:64%;font:italic 16px Georgia,serif;padding:4px 8px;border:2px solid #5a3d00;border-radius:8px;background:rgba(255,255,255,.85);color:#3a2a05}
 .gcard.gold.back h3,.gcard.gold.back h4,.gcard.gold.back p,.gcard.gold.back li{color:#3a2a05}.gcard.gold.back a{color:#3a2a05}.gcard.gold.back .lnk{color:#3a2a05}
 .gcard.gold.off{filter:none;opacity:1}
+.lbrand .gcard.gold.brandc{color:#fff;background:linear-gradient(135deg,var(--b1),var(--b2))!important}
+.lbrand .gcard.gold.brandc::after{background:repeating-radial-gradient(circle at center,transparent 0 5px,rgba(255,255,255,.12) 5px 6px)}
+.lbrand .gcard.gold.brandc::before{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.14) 42%,transparent 54%)}
+.lbrand .gcard.gold.brandc .gin{border-color:rgba(255,255,255,.4);box-shadow:none}
+.lbrand .gcard.gold.brandc .gtop b,.lbrand .gcard.gold.brandc .gbot .ga,.lbrand .gcard.gold.brandc .gx,.lbrand .gcard.gold.brandc .gsub,.lbrand .gcard.gold.brandc.back h3,.lbrand .gcard.gold.brandc.back p,.lbrand .gcard.gold.brandc.back a,.lbrand .gcard.gold.brandc.back .lnk{color:#fff;text-shadow:none}
+.lbrand .gcard.gold.brandc.bdark .gtop b,.lbrand .gcard.gold.brandc.bdark .gbot .ga,.lbrand .gcard.gold.brandc.bdark .gx,.lbrand .gcard.gold.brandc.bdark .gsub,.lbrand .gcard.gold.brandc.bdark.back h3,.lbrand .gcard.gold.brandc.bdark.back p,.lbrand .gcard.gold.brandc.bdark.back a,.lbrand .gcard.gold.brandc.bdark.back .lnk{color:#3a2330}
+.lbrand .gkey svg{stroke:#f3c94b}.lbrand .brandc.bdark .gkey svg{stroke:#3a2330}
+.glogo{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;margin-right:8px;vertical-align:middle;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.lbrand .yth .yini{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff}
 .gcard.gold.photo,.lblue .gcard.gold.photo{background:#0d3550!important;color:#fff}.gcard.gold.photo::before{display:none}
 .gcard.gold.photo .gin{border:1.5px solid rgba(243,201,75,.9)}
 .gcard.gold.photo .gtop b,.gcard.gold.photo .gbot .ga,.gcard.gold.photo .gx,.gcard.gold.photo .gsub{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .gcard.gold.photo .gkey svg{stroke:#f3c94b}
 .gcard.gold.photo .gov{background:linear-gradient(180deg,rgba(13,53,80,.62) 0%,rgba(13,53,80,.08) 40%,rgba(13,53,80,.9) 100%)}
 .gcard.gold.th-wave::before,.lblue .gcard.gold.th-wave::before{background:radial-gradient(circle at 50% 100%,transparent 56%,rgba(255,255,255,.2) 57% 60%,transparent 61%) 0 0/46px 24px,radial-gradient(circle at 50% 100%,transparent 56%,rgba(255,255,255,.14) 57% 60%,transparent 61%) 23px 12px/46px 24px}
-.lblue .gcard.gold{color:#fff;background:linear-gradient(135deg,#1b7fa8,#0d3550)!important}
-.lblue .gcard.gold::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 1px,transparent 1px 10px)}
-.lblue .gcard.gold .gin{border-color:rgba(255,255,255,.35)}
-.lblue .gcard.gold .gtop b,.lblue .gcard.gold .gbot .ga,.lblue .gcard.gold .gx,.lblue .gsub,.lblue .gcard.gold.back h3,.lblue .gcard.gold.back h4,.lblue .gcard.gold.back p,.lblue .gcard.gold.back li,.lblue .gcard.gold.back a,.lblue .gcard.gold.back .lnk{color:#fff}
-.lblue .gkey svg{stroke:#f3c94b}
-.lblue .yth .yini{background:linear-gradient(135deg,#1b7fa8,#0d3550);color:#fff}
 .gh{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}.gtop .gh{width:100%}
 .gh{grid-template-columns:48px minmax(0,1fr)!important}.gh .ic,.gh img{width:48px;height:48px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;box-shadow:0 0 0 2px rgba(255,255,255,.55)}.gh .ic{padding:0;font:700 22px Georgia,serif!important;color:#0d3550!important;background:#fff!important}
 .gh b{display:block;font-size:18px;line-height:1.2}.gh span{font-size:14px;opacity:.85}
@@ -131,6 +147,7 @@ input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10
 .ytx h3{margin:0 0 4px;font:800 20px/1.2 Lato,sans-serif;color:#fff}
 .ystars{display:flex;align-items:center;gap:3px;margin:0 0 6px}.ysq{width:22px;height:22px;border-radius:4px;color:#fff;font-size:14px;line-height:22px;text-align:center}.ycnt{margin-left:6px;color:#cfe8f5;font-size:15px}
 .ytx p{margin:0 0 4px;color:#d7ecf7;font-size:15px;line-height:1.4}.ytx .yad{color:#fff}.ytx .ytag{color:#8fe0ff;font-weight:700;font-size:14px}
+.ymapb{display:inline-block;margin:0 14px 0 0;background:none;border:0;color:#fff;font:inherit;font-weight:700;text-decoration:underline;padding:10px 0;min-height:44px;cursor:pointer}.ymapw{margin:4px 0 8px;grid-column:1/-1}.ymapw iframe{width:100%;height:220px;border:0;border-radius:10px;background:#0d3550}.ymapw small{display:block;color:#cfe8f5;margin-top:4px}
 .ysite{display:inline-block;padding:10px 0;min-height:44px;color:#fff;font-weight:700}
 .ybtn{grid-column:1/-1;margin:0!important;background:#fff!important;color:#0d3550!important;border:0!important}
 .rest.has{grid-template-columns:minmax(0,1fr)!important}.rest.has .rh{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;margin:0 0 8px}.rest.has .rh .ic,.rest.has .rh img{width:56px;height:56px;border-radius:50%}
@@ -155,30 +172,44 @@ ul.act small{display:block;color:var(--muted)}
 <body>
 <main id="main">
 <h1>Las Vegas Restaurant Rewards</h1>
-<p class="dek">Key Rewards are universal. Use them at any restaurant on the list, any time. They never expire.</p>
+<p class="dek">Your Wild Key is the master key to every restaurant on the list. Use it any time. It never expires, and it grows each time you use a card.</p>
 <div class="rule"></div>
 
+<div class="card spon" id="sponsor">
+ <h2>Want your name here?</h2>
+ <p class="sub">Sponsors put their business name in front of everyone who uses Las Vegas Restaurant Rewards. If you would like to be part of this, contact us.</p>
+ <a class="btn" href="/index.html#contact">Contact us about sponsoring</a>
+</div>
 <section id="join" class="card" hidden aria-labelledby="jh">
  <h2 id="jh">Join in one step</h2>
  <p class="sub" id="jsub">You start with credit at every restaurant that is open on this list.</p>
  <form id="jf" autocomplete="off" novalidate>
-  <label for="jn">Your first name (you can add it later)</label>
-  <input id="jn" type="text" maxlength="30" autocomplete="given-name">
-  <label class="chk"><input id="j18" type="checkbox"><span>I am 18 or older.</span></label>
-  <label class="chk"><input id="jc1" type="checkbox"><span>Yes, sign me up for the credit and rewards at the restaurants listed here. I can leave any time.</span></label>
-   <p class="err" id="je" role="alert"></p>
+  <p class="fine" style="margin:0 0 6px;text-align:left"><span class="req" aria-hidden="true">*</span> means you need to fill it in.</p>
+  <div class="names"><div><label for="nm">First name <span class="req" aria-hidden="true">*</span></label><input id="nm" type="text" maxlength="30" autocomplete="given-name" placeholder="First name" aria-required="true"></div>
+  <div><label for="ln">Last name <span class="req" aria-hidden="true">*</span></label><input id="ln" type="text" maxlength="40" autocomplete="family-name" placeholder="Last name" aria-required="true"></div></div>
+  <label for="em">Email <span class="req" aria-hidden="true">*</span></label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
+  <label for="ph">Mobile phone <span class="req" aria-hidden="true">*</span></label><input id="ph" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="Mobile number">
+  <label for="a1">Home address <span class="req" aria-hidden="true">*</span></label><input id="a1" type="text" maxlength="60" autocomplete="address-line1" placeholder="Street address">
+  <div class="row4"><input id="a2" type="text" maxlength="40" autocomplete="address-level2" aria-label="City" placeholder="City"><input id="a3" type="text" maxlength="2" autocomplete="address-level1" aria-label="State" placeholder="State" style="text-align:center"><input id="a4" type="text" maxlength="10" inputmode="numeric" autocomplete="postal-code" aria-label="Zip code" placeholder="Zip" style="text-align:center"></div>
+  <label>Birthday <i>(month, day and year)</i> <span class="req" aria-hidden="true">*</span></label>
+  <div class="row3"><select id="bm" aria-label="Birthday month"></select><select id="bdd" aria-label="Birthday day"></select><input id="by" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Year" autocomplete="bday-year" aria-label="Birth year"></div>
+  <label for="sm">Instagram or other social media handle <i>(optional)</i></label><input id="sm" type="text" maxlength="41" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="@yourhandle">
+  <p class="fine">Your birth year stays private. You must be 18 or older.</p>
+  <label class="chk" id="cagWrap"><input type="checkbox" id="cagree"><span><span class="req" aria-hidden="true">*</span> I am 18 or older and I agree to the terms and the privacy policy for Las Vegas Restaurant Rewards. This only covers my gift cards and rewards.</span></label>
+  <p class="err" id="je" role="alert"></p>
   <button class="btn" type="submit" id="jbtn">Join and get my credit</button>
  </form>
  <p class="fine" style="margin-top:14px">Demo only. Your name and credit stay on this phone, and nothing is sent anywhere.</p>
 </section>
 
 <section id="wallet" hidden aria-labelledby="wh">
- <div class="ucard" id="ucard" role="group" aria-label="Your Key Rewards card">
-  <div class="gin"></div><div class="ut"><span>Key Rewards</span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></div>
+ <div class="ucard" id="ucard" role="group" aria-label="Your Wild Key card">
+  <div class="gin"></div><div class="ut"><span>Wild Key</span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></div>
   <button type="button" class="un" id="uname">Your name here</button>
   <div class="ub2"><small>Your credit</small><b id="tot">$0.00</b></div>
   <div class="uf" id="usince"></div>
  </div>
+ <div class="sortbar"><label for="sortSel">Order your cards</label><select id="sortSel"><option value="soon">Expiring soonest first</option><option value="name">Name, A to Z</option><option value="mine">My order</option></select></div>
  <div id="credits" class="cards"></div>
 
  <div class="card">
@@ -224,7 +255,7 @@ ul.act small{display:block;color:var(--muted)}
 </main>
 <script>
 (function(){
-var R=[{"zips": ["84721", "89015"], "pts": [{"lat": 36.0266727, "lng": -114.964857}, {"lat": 36.0335696, "lng": -114.983666}], "addr": ["842 S Boulder Hwy, Henderson, NV 89015", "117 S Water Street, Henderson, NV 89015", "2605 N Main St #130, Cedar City, UT 84721"], "site": "https://www.johnnymacswings.com/", "pic": "../johnny-macs-demo/img/store-hero.jpg", "id": "johnnymacs", "name": "Johnny Mac's", "kind": "Sports Bar & Grill", "loc": "Three locations, Henderson, Nevada and Cedar City, Utah", "blurb": "Pizza, wings, pasta and gaming since 1983.", "example": false, "url": "../johnny-macs-demo/", "icon": "../johnny-macs-demo/img/app-icon-192.png", "key": "jm_rewards_demo_v8", "c1": "#1b7fa8", "c2": "#0d3550", "welcome": 500, "expiry": "Never expires."}, {"id": "vanilla-rice", "name": "Vanilla Rice Hibachi House", "kind": "Hibachi", "loc": "Las Vegas, Nevada", "blurb": "Hibachi and rice bowls. Credit card only for now: its own app comes later.", "noapp": true, "addr": ["6300 W Charleston Blvd Ste 170, Las Vegas, NV 89146", "3654 E Flamingo Rd Ste 12, Las Vegas, NV"], "zips": ["89146"], "pts": [{"lat": 36.1594295, "lng": -115.230887}, {"lat": 36.1147968, "lng": -115.1481593}], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "tt-terrace", "name": "TT Terrace", "kind": "Restaurant", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "panevino", "name": "Panevino Italian Grille", "kind": "Italian", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["246 Via Antonia Ave, Las Vegas, NV 89119"], "zips": ["89119"], "pts": [{"lat": 36.0704741, "lng": -115.1626504}], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "milk-cow", "name": "Milkcow", "kind": "Soft serve and desserts", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["400 S Rampart Blvd Ste 140, Las Vegas, NV 89145"], "zips": ["89145"], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "ay-mexican-food", "name": "Ay Mexican Food", "kind": "Mexican", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "vitos-tacos", "name": "Vito's Tacos", "kind": "Tacos", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["7380 S Eastern Ave Ste 118, Las Vegas, NV"], "site": "https://www.vitostacos.com/", "pts": [{"lat": 36.0560508, "lng": -115.1164163}], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "aspire-coffee", "name": "Aspire Coffee House", "kind": "Coffee", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["10111 W Skye Canyon Park Dr, Las Vegas, NV 89166"], "site": "https://aspirecoffeehouse.com/", "zips": ["89166"], "pts": [{"lat": 36.3135781, "lng": -115.3154137}], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "ethos", "name": "Ethos", "kind": "Day spa or training studio", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "c1": "#1b7fa8", "c2": "#0d3550", "welcome": 500}, {"id": "poke-heaven", "name": "Poke Heaven", "kind": "Poke, Hawaiian, Asian fusion", "loc": "Las Vegas, Nevada", "blurb": "Casual poke spot near UNLV with fresh fish and Korean chicken fries.", "soon": true, "invited": true, "addr": ["4747 S Maryland Pkwy, Las Vegas, NV 89119"], "zips": ["89119"], "rating": 4.7, "reviews": 439, "price": "$$", "theme": "wave", "ratingFrom": "Yelp", "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}];
+var R=[{"zips": ["84721", "89015"], "pts": [{"lat": 36.0266727, "lng": -114.964857}, {"lat": 36.0335696, "lng": -114.983666}], "addr": ["842 S Boulder Hwy, Henderson, NV 89015", "117 S Water Street, Henderson, NV 89015", "2605 N Main St #130, Cedar City, UT 84721"], "site": "https://www.johnnymacswings.com/", "pic": "../johnny-macs-demo/img/store-hero.jpg", "id": "johnnymacs", "name": "Johnny Mac's", "kind": "Sports Bar & Grill", "loc": "Three locations, Henderson, Nevada and Cedar City, Utah", "blurb": "Pizza, wings, pasta and gaming since 1983.", "example": false, "url": "../johnny-macs-demo/", "icon": "../johnny-macs-demo/img/app-icon-192.png", "key": "jm_rewards_demo_v8", "c1": "#1b7fa8", "c2": "#0d3550", "b1": "#0b3d1f", "b2": "#078339", "logo": "../johnny-macs-demo/img/logo-round.png", "welcome": 500, "expiry": "Never expires."}, {"id": "vanilla-rice", "name": "Vanilla Rice Hibachi House", "kind": "Hibachi", "loc": "Las Vegas, Nevada", "blurb": "Hibachi and rice bowls. Credit card only for now: its own app comes later.", "noapp": true, "addr": ["6300 W Charleston Blvd Ste 170, Las Vegas, NV 89146", "3654 E Flamingo Rd Ste 12, Las Vegas, NV"], "zips": ["89146"], "pts": [{"lat": 36.1594295, "lng": -115.230887}, {"lat": 36.1147968, "lng": -115.1481593}], "b1": "#2a1712", "b2": "#a3401d", "bdark": false, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "tt-terrace", "name": "TT Terrace", "kind": "Restaurant", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "b1": "#5a3022", "b2": "#c47a53", "bdark": false, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "panevino", "name": "Panevino Italian Grille", "kind": "Italian", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["246 Via Antonia Ave, Las Vegas, NV 89119"], "zips": ["89119"], "pts": [{"lat": 36.0704741, "lng": -115.1626504}], "b1": "#4a1626", "b2": "#8a2f45", "bdark": false, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "milk-cow", "name": "Milkcow", "kind": "Soft serve and desserts", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["400 S Rampart Blvd Ste 140, Las Vegas, NV 89145"], "zips": ["89145"], "b1": "#f7dbe5", "b2": "#d9a9bd", "bdark": true, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "ay-mexican-food", "name": "Ay Mexican Food", "kind": "Mexican", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "b1": "#17503a", "b2": "#b3402a", "bdark": false, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "vitos-tacos", "name": "Vito's Tacos", "kind": "Tacos", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["7380 S Eastern Ave Ste 118, Las Vegas, NV"], "site": "https://www.vitostacos.com/", "pts": [{"lat": 36.0560508, "lng": -115.1164163}], "b1": "#7a2b0e", "b2": "#e0891e", "bdark": false, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "aspire-coffee", "name": "Aspire Coffee House", "kind": "Coffee", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["10111 W Skye Canyon Park Dr, Las Vegas, NV 89166"], "site": "https://aspirecoffeehouse.com/", "zips": ["89166"], "pts": [{"lat": 36.3135781, "lng": -115.3154137}], "b1": "#33200f", "b2": "#8b5e3c", "bdark": false, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "ethos", "name": "Ethos", "kind": "Day spa or training studio", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "c1": "#1b7fa8", "c2": "#0d3550", "b1": "#27403b", "b2": "#7fa196", "bdark": false, "welcome": 500}, {"id": "poke-heaven", "name": "Poke Heaven", "kind": "Poke, Hawaiian, Asian fusion", "loc": "Las Vegas, Nevada", "blurb": "Casual poke spot near UNLV with fresh fish and Korean chicken fries.", "soon": true, "invited": true, "addr": ["4747 S Maryland Pkwy, Las Vegas, NV 89119"], "zips": ["89119"], "rating": 4.7, "reviews": 439, "price": "$$", "theme": "wave", "ratingFrom": "Yelp", "b1": "#0b4f5e", "b2": "#1aa3a3", "bdark": false, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}];
 var SHARED0=0;
 var KEY='lvrr_demo_v1';
 var $=function(i){return document.getElementById(i)};
@@ -243,7 +274,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function own(r){try{var o=JSON.parse(localStorage.getItem(r.key)||'null');if(o&&o.on&&typeof o.pts==='number')return o.pts;if(o&&typeof o.pts==='number')return o.pts}catch(e){}return null}
 function icon(r){if(!r.icon){var d=el('div','ic',r.name.replace(/[^A-Z]/g,'').slice(0,2));d.style.cssText='font:700 18px Georgia,serif;color:#fff;background:#1e5a74';return d}var i=document.createElement('img');i.src=r.icon;i.alt=r.name+' logo';i.width=48;i.height=48;i.loading='lazy';return i}
 
-var FS=null,KEEP=null;
+var FS=null,KEEP=null,EARN_PCT=10;
 function miles(a,b,c,d){var p=Math.PI/180,x=(c-a)*p,y=(d-b)*p,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);return 2*3958.8*Math.asin(Math.sqrt(h))}
 function near(r){if(!FS||!r.pts||!r.pts.length)return null;var m=1e9;r.pts.forEach(function(q){m=Math.min(m,miles(FS.lat,FS.lng,q.lat,q.lng))});return m}
 function drawList(){
@@ -262,6 +293,9 @@ function drawList(){
   var ad=(r.addr||[]);d.appendChild(el('p','yad',ad.length?ad[0]+(ad.length>1?'  \u00b7  '+(ad.length-1)+' more location'+(ad.length>2?'s':''):''):'Address coming soon'));
   d.appendChild(el('p','ykind',r.kind));
   var tg=r.soon?(r.invited?'Invited':'Joining soon'):(r.noapp?'Gift card only for now':'Open now on this list');d.appendChild(el('p','ytag',tg));
+  if((r.addr||[]).length){var mb=el('button','ymapb','See on the map');mb.type='button';mb.setAttribute('data-map',r.id);var mw=el('div','ymapw');mw.hidden=true;
+   mb.addEventListener('click',function(){if(mw.hidden){mw.hidden=false;if(!mw.firstChild){var f=document.createElement('iframe');f.title=r.name+' map';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.src='https://www.google.com/maps?q='+encodeURIComponent(r.addr[0])+'&z=15&output=embed';mw.appendChild(f);mw.appendChild(el('small',null,'Map by Google Maps. Zoom with the plus and minus buttons or pinch.'))}mb.textContent='Hide the map'}else{mw.hidden=true;mb.textContent='See on the map'}});
+   d.appendChild(mb);d.appendChild(mw)}
   if(r.site){var wa=el('a','ysite','Visit website');wa.href=r.site;wa.rel='noopener noreferrer';wa.target='_blank';d.appendChild(wa)}
   c.appendChild(d);
   var cr=(r.soon||r.noapp)?null:own(r);var dm=near(r);
@@ -272,17 +306,31 @@ function drawList(){
  if(!shown){L.appendChild(el('div','card','No restaurants match. Try a shorter search or a longer distance.'))}
  var fm=$('fmsg');if(fm&&FS&&rad&&noD)fm.textContent=noD>1?'Using your location. These '+noD+' businesses are listed without a distance because their exact spots are not set yet.':'Using your location. This business is listed without a distance because its exact spot is not set yet.'}
 
+var WR={},SHC=null,INTRO=true,AC=null;
+function snapSound(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.setValueAtTime(1500,AC.currentTime);o.frequency.exponentialRampToValueAtTime(700,AC.currentTime+.03);g.gain.setValueAtTime(.05,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.05);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.06)}catch(e){}}
+function editName(b){var i=document.createElement('input');i.type='text';i.maxLength=30;i.className=b.id==='uname'?'unin':'gnmin';i.value=S.name||'';i.setAttribute('aria-label','Your name');i.autocomplete='given-name';b.hidden=true;b.parentNode.insertBefore(i,b.nextSibling);i.focus();
+ var fin=false;function done(){if(fin)return;fin=true;S.name=i.value.trim().replace(/[<>]/g,'');save();i.remove();b.hidden=false;drawWallet()}
+ i.addEventListener('blur',done);i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();done()}});i.addEventListener('click',function(e){e.stopPropagation()})}
+function orderIds(){var all=R.map(function(r){return r.id}),m=S.sort||'soon';
+ if(m==='name'){var nm={};R.forEach(function(r){nm[r.id]=r.name});return all.sort(function(a,b){return nm[a].localeCompare(nm[b])})}
+ if(m==='mine'&&S.order){var o=S.order.filter(function(i){return all.indexOf(i)>-1});all.forEach(function(i){if(o.indexOf(i)<0)o.push(i)});return o}
+ return all.sort(function(a,b){return (S.exp[a]||9e15)-(S.exp[b]||9e15)})}
+function applyOrder(anim){var box=$('credits'),order=orderIds().filter(function(i){return WR[i]}),first={};order.forEach(function(i){first[i]=WR[i].getBoundingClientRect().top});
+ order.forEach(function(i){box.appendChild(WR[i])});if(SHC)box.appendChild(SHC);
+ if(anim&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)&&WR[order[0]]&&WR[order[0]].animate)order.forEach(function(i){var dy=first[i]-WR[i].getBoundingClientRect().top;if(Math.abs(dy)>1)WR[i].animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:400,easing:'cubic-bezier(.2,.8,.2,1)'})})}
+function moveCard(id,dir){var o=[].slice.call($('credits').querySelectorAll('.gwrap')).map(function(n){return n.getAttribute('data-r')}),k=o.indexOf(id),j=k+dir;if(k<0||j<0||j>=o.length)return;var x=o[k];o[k]=o[j];o[j]=x;S.order=o;S.sort='mine';$('sortSel').value='mine';save();applyOrder(true);var w=WR[id];if(w){w.classList.remove('snap');void w.offsetWidth;w.classList.add('snap')}setTimeout(snapSound,230)}
 function drawWallet(){
  var j=!!S;
  $('join').hidden=j;$('wallet').hidden=!j;$('reset').hidden=!j;
  if(!j)return;
- var total=0,box=$('credits');box.textContent='';
- function face(r,cls,plain){var pc=r.pic&&!plain;var g=el('div','gcard gold '+(pc?'photo ':'')+(r.theme&&!plain?'th-'+r.theme+' ':'')+cls);if(pc){var bg=el('div','gbg');bg.style.backgroundImage='url("'+r.pic+'")';g.appendChild(bg);g.appendChild(el('div','gov'))}g.appendChild(el('div','gin'));
-  var tp=el('div','gtop');tp.appendChild(el('b',null,r.name));g.appendChild(tp);g.appendChild(el('div','gsub','Gift card'));return g}
+ WR={};SHC=null;var total=0,box=$('credits');box.textContent='';
+ function face(r,cls,plain){var BR=document.body.classList.contains('lbrand')&&!plain;var pc=r.pic&&BR;var g=el('div','gcard gold '+(BR?'brandc '+(r.bdark?'bdark ':''):'')+(pc?'photo ':'')+(r.theme&&!plain?'th-'+r.theme+' ':'')+cls);if(pc){var bg=el('div','gbg');bg.style.backgroundImage='url("'+r.pic+'")';g.appendChild(bg);g.appendChild(el('div','gov'))}if(BR){g.style.setProperty('--b1',r.b1||'#0d3550');g.style.setProperty('--b2',r.b2||'#1b7fa8')}g.appendChild(el('div','gin'));
+  var tp=el('div','gtop');var nb=el('b',null,r.name);if(BR&&r.logo&&r.id==='johnnymacs'){var lg=document.createElement('img');lg.src=r.logo;lg.alt='';lg.className='glogo';nb.insertBefore(lg,nb.firstChild)}tp.appendChild(nb);g.appendChild(tp);var nbn=el('button','gnm',S&&S.name?S.name:'Your name here');nbn.type='button';nbn.setAttribute('data-name','1');nbn.addEventListener('click',function(e){e.stopPropagation();editName(nbn)});g.appendChild(nbn);return g}
  function mark(g){var m=el('div','gkey');m.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg>';g.appendChild(m)}
- function bot(g,amt,txt){var b=el('div','gbot');b.appendChild(el('div','ga',amt));var x=el('div','gx');x.appendChild(el('span',null,txt));b.appendChild(x);g.appendChild(b)}
+ function bot(g,amt,txt,exp){var b=el('div','gbot');b.appendChild(el('div','ga',amt));var x=el('div','gx');
+  if(exp){x.appendChild(el('span','cdl','Expires'));x.appendChild(el('span','cd',new Date(exp).toLocaleDateString('en-US',{month:'long',year:'numeric'})))}else x.appendChild(el('span',null,txt));b.appendChild(x);g.appendChild(b)}
  function rnd6(){var a=new Uint32Array(1);try{crypto.getRandomValues(a)}catch(e){a[0]=Date.now()}return String(100000+(a[0]%900000))}
- function activate(r,wc,code){S.done[r.id]={at:Date.now(),amt:wc,code:code};S.credits[r.id]=0;S.act.unshift({t:'Opened the '+usd(wc)+' card at '+r.name,d:when()});S.act=S.act.slice(0,20);save();KEEP=r.id;drawWallet();KEEP=null}
+ function activate(r,wc,code){S.done[r.id]={at:Date.now(),amt:wc,code:code};S.credits[r.id]=0;var ern=Math.round(wc*EARN_PCT/100);S.shared=(S.shared||0)+ern;S.act.unshift({t:'Opened the '+usd(wc)+' card at '+r.name+' and earned '+usd(ern)+' on your Wild Key',d:when()});S.act=S.act.slice(0,20);save();KEEP=r.id;drawWallet();KEEP=null}
  function scratchBox(r,wc,dn,gone){var b=el('div','scr');
   if(dn){b.classList.add('open');b.appendChild(el('div','scode',dn.code));return b}
   if(gone||!wc){b.appendChild(el('div','scode sm',gone?'Expired':'Used'));return b}
@@ -307,35 +355,44 @@ function drawWallet(){
  function wrap(r,front,bk,ctl,hint){var o=el('div','gwrap');o.setAttribute('data-r',r.id);var w=el('div','gflip');w.setAttribute('data-r',r.id);w.appendChild(front);w.appendChild(bk);
   function flip(on){w.classList.toggle('flipped',on);front.setAttribute('aria-hidden',on?'true':'false');bk.setAttribute('aria-hidden',on?'false':'true')}
   front.tabIndex=0;front.setAttribute('role','button');front.setAttribute('aria-label',r.name+' gift card. Tap to open.');front.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(true)}});
-  w.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.scr'))return;var un=e.target.closest('[data-unflip]');flip(un?false:!w.classList.contains('flipped'))});
-  ctl.insertBefore(el('p','hint',hint),ctl.firstChild);o.appendChild(w);o.appendChild(ctl);flip(KEEP===r.id);box.appendChild(o)}
- if(/[?&]compare=1/.test(location.search)){var cm=el('div','cmp');var lc=el('div','cmpcol lblue'),rc=el('div','cmpcol');
-  R.forEach(function(r){[[lc,false],[rc,true]].forEach(function(v){var f=face(r,'front',v[1]);mark(f);bot(f,r.soon?'Soon':usd(r.welcome),'');v[0].appendChild(f)})});
-  cm.appendChild(lc);cm.appendChild(rc);box.appendChild(cm)}
+  w.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.scr')||e.target.closest('.gnm')||e.target.closest('.gnmin'))return;var un=e.target.closest('[data-unflip]');flip(un?false:!w.classList.contains('flipped'))});
+  ctl.insertBefore(el('p','hint',hint),ctl.firstChild);
+  var mv=el('div','mv');['up','down'].forEach(function(d){var b=el('button','mvb',d==='up'?'\u2191 Move up':'\u2193 Move down');b.type='button';b.setAttribute('data-move',d);b.setAttribute('aria-label','Move '+r.name+' '+d);b.addEventListener('click',function(e){e.stopPropagation();moveCard(r.id,d==='up'?-1:1)});mv.appendChild(b)});ctl.appendChild(mv);
+  o.appendChild(w);o.appendChild(ctl);flip(KEEP===r.id);if(INTRO){o.classList.add('rise');o.style.animationDelay=(Object.keys(WR).length*60)+'ms'}WR[r.id]=o}
  live().forEach(function(r){
   var wc=usable(r),cr=own(r),dn=S.done[r.id],ex=S.exp[r.id],gone=ex&&Date.now()>ex;total+=wc+(cr||0);
   var g=face(r,'front'+((dn||gone||!wc)?' off':''));mark(g);
   var amt=dn?dn.amt:(gone?(S.credits[r.id]||0):wc);
-  var st=dn?'Opened '+dstr(dn.at):gone?'Expired '+dstr(ex):ex?('Expires '+dstr(ex)+' \u00b7 '+Math.ceil((ex-Date.now())/DAY)+' days left'):'Never expires';
-  bot(g,usd(amt),st);
+  var st=dn?'Opened '+dstr(dn.at):gone?'Expired '+dstr(ex):'Never expires';
+  bot(g,usd(amt),st,(!dn&&!gone&&ex)?ex:0);
   var ctl=el('div','gctl');if(cr)ctl.appendChild(el('p',null,'Plus '+usd(cr)+' you earned in its app.'));
   wrap(r,g,back(r,amt,ex?'Expires '+dstr(ex)+'.':'Never expires.',scratchBox(r,wc,dn,gone)),ctl,dn?'Tap the card to see your code again.':(gone||!wc)?'This card cannot be used.':'Tap the card to open it.')});
- R.filter(function(r){return r.soon}).forEach(function(r){var g=face(r,'front off');mark(g);bot(g,'Coming soon',r.invited?'Invited to join':'Opens when it joins');var ctl=el('div','gctl');wrap(r,g,back(r,0,'Opens if the business joins.',null),ctl,'Tap the card for the address.')});
- if(sharedOk()>0){total+=sharedOk();var g2=face({name:'Key Rewards'},'front');g2.style.maxWidth='420px';g2.style.margin='0 auto 14px';mark(g2);bot(g2,usd(sharedOk()),S.exp.shared?'Expires '+dstr(S.exp.shared):'Never expires');box.appendChild(g2)}
- var un=$('uname');un.textContent=S.name||'Your name here';$('usince').textContent='Member since '+dstr(S.joined||Date.now())+' · Key Rewards included';$('tot').textContent=usd(total);
+ R.filter(function(r){return r.soon}).forEach(function(r){var g=face(r,'front off');mark(g);bot(g,usd(r.welcome),'Never expires',S.exp[r.id]||0);var ctl=el('div','gctl');wrap(r,g,back(r,0,'Opens if the business joins.',null),ctl,'Tap the card for the address.')});
+ applyOrder(false);INTRO=false;
+ if(sharedOk()>0){total+=sharedOk();var g2=face({name:'Wild Key'},'front');g2.style.maxWidth='420px';g2.style.margin='0 auto 14px';mark(g2);bot(g2,usd(sharedOk()),S.exp.shared?'Expires '+dstr(S.exp.shared):'Never expires');SHC=g2;box.appendChild(g2)}
+ var un=$('uname');un.textContent=S.name||'Your name here';$('sortSel').value=S.sort||'soon';$('usince').textContent='Wild Key '+usd(sharedOk())+' works at every restaurant \u00b7 member since '+dstr(S.joined||Date.now())+' · Key Rewards included';(function(){var tt=$('tot'),nv=usd(total);if(tt.textContent!==nv){tt.textContent=nv;tt.classList.remove('pop');void tt.offsetWidth;tt.classList.add('pop')}})();
  var sel=$('us');if(!sel.options.length)R.forEach(function(r,i){if(r.soon)return;var o=document.createElement('option');o.value=i;o.textContent=r.name;sel.appendChild(o)});
  var A=$('act');A.textContent='';var acts=(S.act||[]).slice(0,6);$('actc').hidden=!acts.length;
  acts.forEach(function(x){var li=el('li',null,x.t);li.appendChild(el('small',null,x.d));A.appendChild(li)})}
 
 function when(){var d=new Date();return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' \u00b7 '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 
+(function(){var M=['January','February','March','April','May','June','July','August','September','October','November','December'],bm=$('bm'),bd=$('bdd');function opt(s,v,x){var o=document.createElement('option');o.value=v;o.textContent=x;s.appendChild(o)}opt(bm,'','Month');M.forEach(function(m,i){opt(bm,String(i+1),m)});opt(bd,'','Day');for(var d=1;d<=31;d++)opt(bd,String(d),String(d))})();
 $('jf').addEventListener('submit',function(e){
- e.preventDefault();var n=$('jn').value.trim().replace(/[<>]/g,''),er=$('je');
- 
- if(!$('j18').checked){er.textContent='You must be 18 or older to join.';return}
- if(!$('jc1').checked){er.textContent='Please tick the box to join.';return}
+ e.preventDefault();var n=$('nm').value.trim().replace(/[<>]/g,''),er=$('je');
+ function bad(m){er.textContent=m;return false}
+ if(!n)return bad('Please type your first name.');
+ if(!$('ln').value.trim())return bad('Please type your last name.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('em').value.trim()))return bad('Please type a real email address.');
+ if($('ph').value.replace(/\D/g,'').length<10)return bad('Please type your mobile phone number.');
+ if(!$('a1').value.trim()||!$('a2').value.trim()||$('a3').value.trim().length!==2||!/^\d{5}/.test($('a4').value.trim()))return bad('Please fill in your home address, city, state and zip.');
+ var by=+$('by').value,bm=+$('bm').value,bd=+$('bdd').value;
+ if(!bm||!bd||!(by>1900&&by<=new Date().getFullYear()))return bad('Please give your birthday: month, day and year.');
+ var age=new Date().getFullYear()-by-((new Date().getMonth()+1<bm||(new Date().getMonth()+1===bm&&new Date().getDate()<bd))?1:0);
+ if(age<18)return bad('You must be 18 or older to join.');
+ if(!$('cagree').checked)return bad('Please tick the box to agree.');
  er.textContent='';
- var cr={},ex={},now=Date.now();live().forEach(function(r){cr[r.id]=r.welcome;if(r.expiryDays)ex[r.id]=now+r.expiryDays*DAY});S={name:n||'',joined:now,shared:SHARED0,credits:cr,exp:ex,done:{},act:[{t:'You joined and started with '+usd(welcomeTotal())+' in credit',d:when()}]};save();drawWallet();drawList();window.scrollTo(0,0)});
+ var cr={},ex={},now=Date.now();live().forEach(function(r){cr[r.id]=r.welcome});var offs=[0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6];R.forEach(function(r,i){ex[r.id]=now+((r.expiryDays||182)+offs[i%offs.length])*DAY});S={name:'',first:n,joined:now,shared:SHARED0,credits:cr,exp:ex,done:{},act:[{t:'You joined and started with '+usd(welcomeTotal())+' in credit',d:when()}]};save();drawWallet();drawList();window.scrollTo(0,0)});
 
 $('ugo').addEventListener('click',function(){
  var er=$('ue');er.textContent='';
@@ -345,18 +402,17 @@ $('ugo').addEventListener('click',function(){
  if(use<=0){er.textContent='You have no credit left at '+r.name+'. You can still use its rewards in its app.';return}
  var fromW=Math.min(usable(r),use);S.credits[r.id]=(S.credits[r.id]||0)-fromW;S.shared-=(use-fromW);S.act.unshift({t:'Used '+usd(use)+' at '+r.name,d:'On a '+usd(bill)+' bill \u00b7 '+when()});S.act=S.act.slice(0,20);save();$('ub').value='';drawWallet()});
 
-$('uname').addEventListener('click',function(){var b=$('uname');var i=document.createElement('input');i.type='text';i.maxLength=30;i.className='unin';i.value=S.name||'';i.setAttribute('aria-label','Your name');i.autocomplete='given-name';b.hidden=true;b.parentNode.insertBefore(i,b.nextSibling);i.focus();
- var fin=false;function done(){if(fin)return;fin=true;S.name=i.value.trim().replace(/[<>]/g,'');save();i.remove();b.hidden=false;drawWallet()}
- i.addEventListener('blur',done);i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();done()}})});
+$('uname').addEventListener('click',function(){editName($('uname'))});
+$('sortSel').addEventListener('change',function(){S.sort=this.value;save();applyOrder(true);setTimeout(snapSound,230)});
 $('fq').addEventListener('input',drawList);$('fr').addEventListener('change',drawList);
 $('fwhere').addEventListener('click',function(){var m=$('fmsg');if(!navigator.geolocation){m.textContent='This browser cannot share your location. Type a zip code instead.';return}m.textContent='Checking where you are...';
  navigator.geolocation.getCurrentPosition(function(p){FS={lat:p.coords.latitude,lng:p.coords.longitude};m.textContent='Using where you are now. Your location is not saved.';if(!+$('fr').value)$('fr').value='10';drawList()},function(e){m.textContent=e&&e.code===1?'Location is off for this site. You can type a zip code instead.':'I could not get your location. You can type a zip code instead.'},{enableHighAccuracy:false,timeout:12000,maximumAge:60000})});
 $('reset').addEventListener('click',function(){if(!confirm('Start the demo over? This clears your name and credit on this phone.'))return;S=null;try{localStorage.removeItem(KEY)}catch(e){}$('jn').value='';drawWallet();drawList()});
 
 (function(){var L=live(),s=L.map(function(r){return usd(r.welcome)+' at '+r.name}).join(', ');$('jsub').textContent='You get a gift card at every business that is open on this list: '+s+'. Each business that joins adds its own.';$('jbtn').textContent='Join and get '+usd(welcomeTotal())+' in gift cards';$('gtot').textContent='Everybody who joins starts with '+usd(welcomeTotal())+' in gift cards, '+usd(L[0].welcome)+' from each business that is open. Each business that joins adds its own.'})();
-var LK='lvrr_look';function setLook(v){document.body.classList.toggle('lblue',v!=='gold');try{localStorage.setItem(LK,v)}catch(e){}}
-var q0=/[?&]look=(gold|blue)/.exec(location.search),sv='gold';try{sv=localStorage.getItem(LK)||'gold'}catch(e){}setLook(/[?&]compare=1/.test(location.search)?'gold':(q0?q0[1]:sv));
-$('look').addEventListener('click',function(){setLook(document.body.classList.contains('lblue')?'gold':'blue')});
+var LK='lvrr_look';function setLook(v){document.body.classList.toggle('lbrand',v==='brand');try{localStorage.setItem(LK,v)}catch(e){}}
+var q0=/[?&]look=(gold|brand)/.exec(location.search),sv='gold';try{sv=localStorage.getItem(LK)||'gold'}catch(e){}setLook(q0?q0[1]:sv);
+$('look').addEventListener('click',function(){setLook(document.body.classList.contains('lbrand')?'gold':'brand');drawWallet()});
 drawList();drawWallet();
 })();
 </script>
