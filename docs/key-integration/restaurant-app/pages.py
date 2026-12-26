@@ -62,6 +62,22 @@ def build_pages(b, ctx, out, render, apply_theme, check_words, harden_csp, tdir)
     for l in locs:
         l['_slug'] = slug_of(l.get('short') or l['n']) 
     pages = []  # (file, nav label)
+    # one page per dish (Shane 2026-12-26: "if people look for a pepperoni pizza it pops up with all the details ... on Google and AI")
+    SKIP = ('Featured Items', 'Sides', 'Dressing Sides')
+    dishes, seen = [], set()
+    pics, det = d.get('itempics', {}), d.get('itemdetails', {})
+    for g in d.get('menu', []):
+        if g['c'] in SKIP:
+            continue
+        for it in g['i']:
+            if it[3] is None or it[0] in seen:
+                continue
+            seen.add(it[0])
+            sl = 'dish-' + slug_of(it[1])
+            if any(x['slug'] == sl for x in dishes):
+                continue  # the same dish name in two sections (Toast lists the 6 inch cheese pizza twice): one page
+            dishes.append({'id': it[0], 'name': it[1], 'cents': it[3], 'sec': g['c'], 'slug': sl, 'oos': len(it) > 4 and it[4] == 'oos'})
+    dish_slug = {x['id']: x['slug'] for x in dishes}
 
     # ---------- body builders
     def hours_table(l):
@@ -103,8 +119,39 @@ def build_pages(b, ctx, out, render, apply_theme, check_words, harden_csp, tdir)
             h += '<h2 class="mcat">%s</h2>' % _e(g['c'])
             for it in g['i']:
                 pr = _price(it[3]) if it[3] is not None else ''
-                h += '<div class="mit"><b>%s</b><span>%s</span>%s</div>' % (_e(it[1]), _e(pr), ('<p>%s</p>' % _e(it[2])) if it[2] else '')
+                nm = ('<a href="%s.html">%s</a>' % (dish_slug[it[0]], _e(it[1]))) if it[0] in dish_slug else _e(it[1])
+                h += '<div class="mit"><b>%s</b><span>%s</span>%s</div>' % (nm, _e(pr), ('<p>%s</p>' % _e(it[2])) if it[2] else '')
         return h, None
+
+    town0 = ''
+    if locs:
+        m0 = re.match(r'(.+),\s*([A-Z]{2})\s+(\d{5})', locs[0]['a2'])
+        town0 = (m0.group(1) + ', ' + m0.group(2)) if m0 else locs[0]['a2']
+
+    def dish_body(x):
+        e = det.get(x['id'], {})
+        desc = e.get('d', '')
+        img = e.get('img') or pics.get(x['id'])
+        h = '<h1>%s</h1><p class="lead">%s at %s, %s</p>' % (_e(x['name']), _e(_price(x['cents'])), _e(legal), _e(town0))
+        if img:
+            h += '<img class="phero" src="%s" alt="%s at %s" width="480" height="360">' % (_e(img), _e(x['name']), _e(legal))
+        if desc:
+            h += '<p>%s</p>' % _e(desc)
+        if e.get('ing'):
+            h += '<h2>What is in it</h2><p>%s</p>' % _e(e['ing'])
+        if e.get('how'):
+            h += '<h2>How it is made</h2><p>%s</p>' % _e(e['how'])
+        if x['oos']:
+            h += '<p><b>Out of stock right now.</b></p>'
+        h += '<div class="btnrow"><a class="pb" href="index.html?dish=%s">Order this</a><a class="pb alt" href="menu.html">See the full menu</a><a class="pb alt" href="tel:%s">Call %s</a></div>' % (_e(x['id']), ctx['phone_tel'], _e(b['phone']))
+        h += '<h2>Where to find it</h2><p>' + ' | '.join('<a href="%s.html">%s</a>' % (l['_slug'], _e(l['n'])) for l in locs) + '</p><p>Prices can differ by location. The price at the register is final.</p>'
+        ld = {'@context': 'https://schema.org', '@type': 'Restaurant', 'name': legal, 'url': base, 'telephone': '+1-' + b['phone'], 'hasMenu': {'@type': 'Menu', 'url': base + 'menu.html', 'hasMenuSection': {'@type': 'MenuSection', 'name': x['sec'], 'hasMenuItem': {
+              '@type': 'MenuItem', 'name': x['name'], 'url': base + x['slug'] + '.html', 'offers': {'@type': 'Offer', 'price': '%d.%02d' % (x['cents'] // 100, x['cents'] % 100), 'priceCurrency': 'USD', 'availability': 'https://schema.org/' + ('OutOfStock' if x['oos'] else 'InStock')}}}}}
+        if desc:
+            ld['hasMenu']['hasMenuSection']['hasMenuItem']['description'] = desc
+        if img:
+            ld['hasMenu']['hasMenuSection']['hasMenuItem']['image'] = base + img
+        return h, ld
 
     def events_body():
         h = '<h1>Events and specials at %s</h1><p class="lead">What is happening every week.</p>' % _e(name)
@@ -161,11 +208,16 @@ def build_pages(b, ctx, out, render, apply_theme, check_words, harden_csp, tdir)
     spec = [('menu.html', 'Menu', 'menu', menu_body, '%s menu | %s' % (name, legal), 'Pizza, wings, pasta, sandwiches and more at %s. See every item and price.' % legal)]
     for l in locs:
         spec.append((l['_slug'] + '.html', l.get('short') or l['n'], l['id'], (lambda l=l: loc_body(l)), '%s, %s | %s' % (legal, l['n'], re.sub(r',?\s*\d{5}$', '', l['a2'])), '%s at %s, %s. Hours, phone, directions and online ordering.' % (legal, l['a1'], l['a2'])))
+    for x in dishes:
+        dd = det.get(x['id'], {}).get('d', '')
+        ttl = '%s, %s | %s' % (x['name'], town0.replace(', ', ' '), name)
+        ds = ('%s at %s in %s: %s. %s Order ahead or call %s.' % (x['name'], legal, town0, _price(x['cents']), (dd.rstrip('.') + '.') if dd else '', b['phone'])).replace('  ', ' ')
+        spec.append((x['slug'] + '.html', x['name'], 'dish', (lambda x=x: dish_body(x)), ttl, ds[:300]))
     spec += [('events.html', 'Events', 'events', events_body, 'Events, specials and happy hour | %s' % legal, 'Weekly specials, happy hour and live music at %s.' % legal),
              ('catering.html', 'Catering', 'catering', catering_body, 'Catering and big groups | %s' % legal, 'Plan catering or a big group with %s. Tell us about your event and a person will call you.' % legal),
              ('jobs.html', 'Jobs', 'jobs', jobs_body, 'Work with us | %s' % legal, 'Tell %s about the work you would like to do.' % legal),
              ('merch.html', 'Merch', 'merch', merch_body, '%s merch' % legal, 'Shirts and more from %s.' % legal)]
-    nav = ''.join('<a href="%s">%s</a>' % (f, _e(lab)) for f, lab, _k, _fn, _t, _d in spec) + '<a href="index.html">Rewards</a>'
+    nav = ''.join('<a href="%s">%s</a>' % (f, _e(lab)) for f, lab, _k, _fn, _t, _d in spec if _k != 'dish') + '<a href="index.html">Rewards</a>'
     made = []
     for f, lab, key, fn, title, desc in spec:
         body, ld = fn()
