@@ -641,7 +641,7 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  var PRICE={},NAME={},ITEMS={};MENU.forEach(function(g){g.i.forEach(function(x){PRICE[x[0]]=x[3];NAME[x[0]]=x[1];ITEMS[x[0]]={n:x[1],d:x[2]||'',p:x[3],c:g.c}})});
  /* every item has a picture slot: the real photo when we have one, otherwise a tidy Photo coming soon tile (never a made-up photo) */
  function slugOf(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
- var ITEMPICS={{json:d_itempics}},SAMPLEPICS={{json:d_samplepics}};
+ var ITEMPICS={{json:d_itempics}},SAMPLEPICS={{json:d_samplepics}},IDET={{json:d_itemdetails}};Object.keys(IDET).forEach(function(k){if(ITEMS[k]){var e=IDET[k];if(e.d)ITEMS[k].d=e.d;if(e.ing)ITEMS[k].ing=e.ing;if(e.how)ITEMS[k].how=e.how;if(e.img)ITEMS[k].img=e.img}});
  function photoOf(id){var it=ITEMS[id];if(!it)return '';if(it.img)return it.img;var ap=window.APP_PHOTOS||{};return ap[slugOf(it.n)]||ITEMPICS[id]||SAMPLEPICS[id]||''}
  function picEl(id,cls){var u=photoOf(id),it=ITEMS[id]||{n:''};if(u){var im=el('img',cls);im.src=u;im.alt=(/\/sample\//.test(u)?'Sample picture of ':'')+it.n;im.loading='lazy';return im}var d=el('div',cls+' noph');d.setAttribute('role','img');d.setAttribute('aria-label','Photo of '+it.n+' coming soon');var lg=el('img');lg.src='img/logo-round.png';lg.alt='';lg.width=36;lg.height=36;d.appendChild(lg);d.appendChild(el('span',null,'Photo'));d.appendChild(el('span',null,'coming soon'));return d}
 
@@ -797,7 +797,8 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
    if(n){var h=el('div','rib catrib',g.c);A.appendChild(h);gr.className='rgrid pop g3 allg'+((n===2||n===4)?' c2':'');A.appendChild(gr)}})}
  /* the item pop-up: tap a picture, choose 1, 2 or 3 and it is saved to the order at once; the X (or a tap outside) closes it */
  var IPID=null,IPLAST=null;
- function ipDraw(){var it=ITEMS[IPID];if(!it)return;var B=$('ipB'),q=S.cart[IPID]||0;B.textContent='';B.appendChild(picEl(IPID,'ipimg'));var nb=el('b','ipn');nb.textContent=it.n;B.appendChild(nb);B.appendChild(el('span','ipp',it.p==null?'Tuesdays':usd(it.p)));if(it.d)B.appendChild(el('small','ipd',it.d));
+ function hasMore(id){var it=ITEMS[id];return !!(it&&(it.d||it.ing||it.how||(photoOf(id))))}
+ function ipDraw(){var it=ITEMS[IPID];if(!it)return;var B=$('ipB'),q=S.cart[IPID]||0;B.textContent='';if(MENUPICS||photoOf(IPID))B.appendChild(picEl(IPID,'ipimg'));var nb=el('b','ipn');nb.textContent=it.n;B.appendChild(nb);B.appendChild(el('span','ipp',it.p==null?'Tuesdays':usd(it.p)));if(it.d)B.appendChild(el('small','ipd',it.d));if(it.ing){B.appendChild(el('div','ipsec','What is in it'));B.appendChild(el('small','ipd',it.ing))}if(it.how){B.appendChild(el('div','ipsec','How it is made'));B.appendChild(el('small','ipd',it.how))}
   if(it.p==null){B.appendChild(el('p','ipd','Ask us about this one.'));return}
   B.appendChild(el('div','ipq','How many?'));
   var g=el('div','ipg');[1,2,3].forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=String(n);b.setAttribute('aria-pressed',q===n?'true':'false');b.setAttribute('aria-label',n+' of '+it.n);b.addEventListener('click',function(){var first=!S.cart[IPID];S.cart[IPID]=n;save();renderMenu();updateCart();if(first)joinNudge();ipDraw()});g.appendChild(b)});B.appendChild(g);
@@ -812,10 +813,12 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
   if(!c){var bs=-1;for(k=Math.min(pref,n);k>=2;k--){var sc=(n%k)/k;if(sc>bs+1e-9){bs=sc;c=k}}}
   if(!c)c=1;B.className=B.className.replace(/\bg\d\b/g,'').replace(/\s+/g,' ').trim()+' g'+c;B.style.gridTemplateColumns='repeat('+c+',1fr)';items.forEach(function(e){e.style.gridColumn=''});var r=n%c;if(r&&n>c){items[n-1].style.gridColumn='span '+(c-r+1)}}
  window.addEventListener('resize',function(){var B=$('popBox');if(B)fitGrid(B,GRIDMAX);var R=$('rewards');if(R)fitGrid(R,2)});
+ var MENUPICS={{menu_pics}};
  function renderMenu(){var B=$('menuBox'),sy=window.pageYOffset;B.textContent='';
   var shown=0;MENU.forEach(function(g,gi){var d=el('details'),before=shown;if(openCats[gi]!==false||MQ)d.open=true;d.addEventListener('toggle',function(){openCats[gi]=d.open});d.appendChild(el('summary',null,g.c));
-   g.i.forEach(function(x){if(MQ&&(x[1]+' '+(x[2]||'')+' '+g.c).toLowerCase().indexOf(MQ)<0)return;shown++;var q=S.cart[x[0]]||0,row=el('div','it');var th=picEl(x[0],'ith');row.appendChild(th);var nb2=el('b','nmb');nb2.textContent=x[1];row.appendChild(nb2);row.appendChild(el('small','dsc',x[2]||' '));
-    var ac=el('div','ac');ac.appendChild(el('div','pr',x[3]==null?'Tuesdays':usd(x[3])));
+   g.i.forEach(function(x){if(MQ&&(x[1]+' '+(x[2]||'')+' '+g.c).toLowerCase().indexOf(MQ)<0)return;shown++;var q=S.cart[x[0]]||0,row=el('div','it'+(MENUPICS?'':' tx')+(x[4]==='oos'?' oos':''));if(MENUPICS){var th=picEl(x[0],'ith');row.appendChild(th)}var nb2=el('b','nmb');nb2.textContent=x[1];row.appendChild(nb2);if(MENUPICS||x[2])row.appendChild(el('small','dsc',x[2]||' '));
+    var ac=el('div','ac'),prd=el('div','pr',x[3]==null?'Tuesdays':usd(x[3]));if(!MENUPICS&&hasMore(x[0])&&x[4]!=='oos'){var mb=el('button','more');mb.type='button';mb.setAttribute('aria-label','Details about '+x[1]);var pl=el('span','mp','+');pl.setAttribute('aria-hidden','true');mb.appendChild(pl);mb.appendChild(document.createTextNode('Details'));(function(id){mb.addEventListener('click',function(){openIp(id)});nb2.classList.add('lk');nb2.setAttribute('role','button');nb2.setAttribute('tabindex','0');nb2.setAttribute('aria-label',x[1]+', open details');nb2.addEventListener('click',function(){openIp(id)});nb2.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openIp(id)}})})(x[0]);prd.appendChild(mb)}ac.appendChild(prd);
+    if(x[4]==='oos'){ac.appendChild(el('span','oosl','Out of stock'));row.appendChild(ac);d.appendChild(row);return}
     if(x[3]==null){row.appendChild(ac);d.appendChild(row);return}
     var st=el('div','stp'),mn=el('button','mn','\u2212'),pl=el('button','pl','+'),qn=el('span','qn',String(q));mn.type='button';pl.type='button';mn.setAttribute('aria-label','One less '+x[1]);pl.setAttribute('aria-label','One more '+x[1]);if(!q)mn.disabled=true;qn.setAttribute('role','button');qn.setAttribute('tabindex','0');qn.setAttribute('aria-label','Add one '+x[1]+', now '+q);
      var addOne=function(){S.cart[x[0]]=(S.cart[x[0]]||0)+1;save();renderMenu();updateCart();joinNudge()};

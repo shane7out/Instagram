@@ -407,6 +407,7 @@ def derive(b):
     c['home_ld'] = json.dumps({'@context': 'https://schema.org', '@type': 'Organization', 'name': b['legalName'], 'url': c['site_base'], 'foundingDate': str(b['since']),
                                'logo': c['site_base'] + 'img/logo.png', 'telephone': '+1-' + b['phone'], 'subOrganization': ld_locs}, ensure_ascii=False).replace('</', '<\\/')
     c['d_itempics'] = d.get('itempics', {})
+    c['d_itemdetails'] = d.get('itemdetails', {})
     sp = {}
     if b.get('samplePictures'):
         keys = [('special', 'special'), ('wing', 'wings'), ('burger', 'burger'), ('pizza', 'pizza'), ('ciabatta', 'sub'), ('pasta', 'pasta'), ('sandwich', 'sub'), ('sub', 'sub'),
@@ -432,6 +433,7 @@ def derive(b):
     c['order_tools'] = any(l.get('order', True) is not False for l in d.get('locations', []))
     c['order_locs'] = [{'id': l['id'], 'n': l['n']} for l in d.get('locations', []) if l.get('order', True) is not False]
     c['owner_tab_cols'] = 3
+    c['menu_pics'] = 'false' if b.get('menuPictures') is False else 'true'
     c['owner_first_receipts'] = 'false' if c['tables_ui'] else 'true'
     c['owner_v1_hide'] = ' class="hide"' if c['tables_ui'] else ''
     c['loc_names'] = {l['id']: l['n'] for l in d.get('locations', [])}

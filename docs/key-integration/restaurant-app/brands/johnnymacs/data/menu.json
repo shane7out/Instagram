@@ -1,101 +1,149 @@
 [
  {
-  "c": "Specials and deals",
+  "c": "Featured Items",
   "i": [
    [
-    "ctue",
-    "Corned Beef and Cabbage",
-    "Best in town. Piled high with cabbage and red potatoes.",
-    null
-   ],
-   [
     "hs",
-    "Henderson Special, 16\"",
-    "5 lb of wings plus a large pizza with one topping",
+    "Henderson Special 16'",
+    "",
     5995
    ],
    [
-    "shs",
-    "Small Henderson Special, 12\"",
-    "2 lb of wings plus a small pizza with one topping",
-    4895
-   ],
-   [
-    "fns",
-    "Family Night Special",
-    "5 lb of wings, a large pizza and a large salad",
-    6595
-   ],
-   [
-    "rbw",
-    "Roast Beef on Weck",
-    "On a Kimmelweck roll, with au jus",
-    1995
-   ],
-   [
-    "p65",
-    "6\" Pizza and 5 Wings",
+    "ny16",
+    "16\" Traditional NY Cheese Pizza",
     "",
-    1745
+    2195
    ],
    [
-    "p62",
-    "6\" Pizza and 2 Fingers",
+    "t014",
+    "1 lb Wings",
     "",
-    1695
-   ],
-   [
-    "sl2",
-    "2 Slice Pizza",
-    "",
-    1099
+    1800
    ]
   ]
  },
  {
-  "c": "World’s famous wings",
+  "c": "Appetizers",
   "i": [
    [
-    "w1",
-    "Wings, 1 lb",
-    "Your choice of signature sauce",
-    1800
+    "am",
+    "Appetizer Meatballs",
+    "",
+    895
    ],
    [
-    "w2",
-    "Wings, 2 lb",
-    "Your choice of signature sauce",
-    3300
+    "t001",
+    "Bag Chips",
+    "",
+    225
    ],
    [
-    "w3",
-    "Wings, 3 lb",
-    "Your choice of signature sauce",
-    3800
+    "cf2",
+    "Cajun Fries",
+    "",
+    495
    ],
    [
-    "w5",
-    "Wings, 5 lb",
-    "Your choice of signature sauce",
-    4700
+    "t002",
+    "Coleslaw (Sm)",
+    "",
+    150
+   ],
+   [
+    "chf",
+    "Cheese Fries",
+    "",
+    695
+   ],
+   [
+    "t003",
+    "Coleslaw (Lg)",
+    "",
+    300
+   ],
+   [
+    "cb",
+    "Cowboy Bites",
+    "",
+    995
+   ],
+   [
+    "se",
+    "Southwest Eggrolls",
+    "",
+    1095
+   ],
+   [
+    "ff",
+    "French Fries",
+    "",
+    495
+   ],
+   [
+    "fp",
+    "Fried Pickle Spears",
+    "",
+    895
+   ],
+   [
+    "gb",
+    "Garlic Bread (4) Pieces",
+    "",
+    395
+   ],
+   [
+    "gp",
+    "Garlic Parm Fries",
+    "",
+    595
+   ],
+   [
+    "hg",
+    "Homemade Garlic Bread",
+    "",
+    895
+   ],
+   [
+    "ms",
+    "Mozzarella Sticks",
+    "",
+    995
+   ],
+   [
+    "t004",
+    "Mushrooms Caps",
+    "",
+    895
+   ],
+   [
+    "or",
+    "Onion Rings",
+    "",
+    595
+   ],
+   [
+    "pr",
+    "Pretzel",
+    "",
+    995
+   ],
+   [
+    "vt",
+    "Veggie Tray",
+    "",
+    650
+   ],
+   [
+    "zs",
+    "Zucchini Sticks",
+    "",
+    995
    ]
   ]
  },
  {
   "c": "Burgers",
   "i": [
-   [
-    "b1",
-    "Classic Burger",
-    "",
-    1395
-   ],
-   [
-    "b2",
-    "Plain Burger",
-    "",
-    1300
-   ],
    [
     "b3",
     "Village Burger",
@@ -113,6 +161,24 @@
     "BBQ Bacon Ranch Burger",
     "",
     1595
+   ],
+   [
+    "bb2",
+    "California Burger",
+    "",
+    1695
+   ],
+   [
+    "t005",
+    "Bacon & Mush 3 Cheese",
+    "",
+    1695
+   ],
+   [
+    "b1",
+    "Classic Burger",
+    "",
+    1395
    ],
    [
     "b6",
@@ -139,22 +205,521 @@
     1595
    ],
    [
+    "b2",
+    "Plain Burger",
+    "",
+    1300
+   ],
+   [
     "ba",
-    "Smash Burger",
+    "SMASH BURGER",
+    "",
+    1595
+   ]
+  ]
+ },
+ {
+  "c": "Chicken Fingers",
+  "i": [
+   [
+    "f5",
+    "5 Finger Basket",
     "",
     1595
    ],
    [
-    "bb2",
-    "California Burger",
+    "f10",
+    "10 Finger Basket",
     "",
-    1695
+    2495
    ],
    [
-    "bd",
-    "Bacon and Mushroom 3 Cheese Burger",
+    "f20",
+    "20 Finger Basket",
     "",
-    1695
+    3795
+   ]
+  ]
+ },
+ {
+  "c": "Ribs",
+  "i": [
+   [
+    "rf",
+    "Full Rack Ribs",
+    "",
+    3095
+   ],
+   [
+    "rh",
+    "Half Rack Ribs",
+    "",
+    2295
+   ]
+  ]
+ },
+ {
+  "c": "Desserts",
+  "i": [
+   [
+    "d1",
+    "Apple Pie",
+    "",
+    695
+   ],
+   [
+    "d2",
+    "Butter Toffee Cake",
+    "",
+    895
+   ],
+   [
+    "cn",
+    "Cannolis",
+    "",
+    995
+   ],
+   [
+    "d3",
+    "Banana Pudding",
+    "",
+    995
+   ],
+   [
+    "d4",
+    "Chocolate Fudge Layer Cake",
+    "",
+    995
+   ],
+   [
+    "d5",
+    "Chocolate Milkshake",
+    "",
+    700
+   ],
+   [
+    "d6",
+    "Cookies And Cream Shake",
+    "",
+    700
+   ],
+   [
+    "d7",
+    "Dessert Cup",
+    "",
+    999
+   ],
+   [
+    "d8",
+    "Brownie a la Mode",
+    "",
+    895
+   ],
+   [
+    "d9",
+    "Flourless Chocolate Cake",
+    "",
+    895
+   ],
+   [
+    "da",
+    "Lemon Drop Cheese Cake",
+    "",
+    1095
+   ],
+   [
+    "db",
+    "Mac Cookie",
+    "",
+    995
+   ],
+   [
+    "t006",
+    "Plain Cheesecake",
+    "",
+    895
+   ],
+   [
+    "t007",
+    "Raspberry Donut Cheesecake",
+    "",
+    995
+   ],
+   [
+    "t008",
+    "Red Velvet Cake",
+    "",
+    895,
+    "oos"
+   ],
+   [
+    "t009",
+    "Salted Caramel Shake",
+    "",
+    700
+   ],
+   [
+    "t010",
+    "Shamrock Shake",
+    "",
+    700
+   ],
+   [
+    "t011",
+    "Sprinkle Cake",
+    "",
+    1095
+   ],
+   [
+    "t012",
+    "Strawberry Cheesecake",
+    "",
+    995
+   ],
+   [
+    "dm1",
+    "Strawberry Milkshake",
+    "",
+    700
+   ],
+   [
+    "dt",
+    "Tiramisu",
+    "",
+    1095
+   ],
+   [
+    "dtc",
+    "Turtle Cheesecake",
+    "",
+    1095
+   ],
+   [
+    "dm2",
+    "Vanilla Milkshake",
+    "",
+    700
+   ],
+   [
+    "t013",
+    "Strawberry Crunch Cake",
+    "",
+    1095,
+    "oos"
+   ],
+   [
+    "dpc",
+    "Peach Cobbler",
+    "",
+    895
+   ],
+   [
+    "dac",
+    "Apple Crunch Cake",
+    "",
+    995
+   ],
+   [
+    "dpk",
+    "Pumpkin Cheese Cake",
+    "",
+    895
+   ]
+  ]
+ },
+ {
+  "c": "Wings",
+  "i": [
+   [
+    "t014",
+    "1 lb Wings",
+    "",
+    1800
+   ],
+   [
+    "t015",
+    "2 lbs Wings",
+    "",
+    3300
+   ],
+   [
+    "t016",
+    "3 lbs Wings",
+    "",
+    3800
+   ],
+   [
+    "t017",
+    "5 lbs Wings",
+    "",
+    4700
+   ]
+  ]
+ },
+ {
+  "c": "Salads",
+  "i": [
+   [
+    "t018",
+    "Sm Johnny Mac's House Salad",
+    "",
+    695
+   ],
+   [
+    "t019",
+    "Sm Caesar Salad",
+    "",
+    795
+   ],
+   [
+    "t020",
+    "Sm Antipasto Salad",
+    "",
+    1595
+   ],
+   [
+    "t021",
+    "Sm Greek Salad",
+    "",
+    1195
+   ],
+   [
+    "t022",
+    "Md Johnny Mac's House Salad",
+    "",
+    1095
+   ],
+   [
+    "t023",
+    "Md Caesar Salad",
+    "",
+    1395
+   ],
+   [
+    "t024",
+    "Md Antipasto Salad",
+    "",
+    1995
+   ],
+   [
+    "t025",
+    "Md Greek Salad",
+    "",
+    1495
+   ],
+   [
+    "t026",
+    "Md Greek Salad w/Chicken",
+    "",
+    1995
+   ],
+   [
+    "sg1",
+    "Grilled Chicken Salad",
+    "",
+    1895
+   ],
+   [
+    "sg2",
+    "Crispy Chicken Salad",
+    "",
+    1895
+   ],
+   [
+    "sh",
+    "Bowl House Salad",
+    "",
+    1595
+   ],
+   [
+    "sc",
+    "Bowl Caesar Salad",
+    "",
+    2295
+   ],
+   [
+    "sa",
+    "Bowl Antipasto Salad",
+    "",
+    2495
+   ],
+   [
+    "sg",
+    "Bowl Greek Salad",
+    "",
+    2695
+   ]
+  ]
+ },
+ {
+  "c": "Kid's Menu",
+  "i": [
+   [
+    "ch6",
+    "6\" Cheese Pizza",
+    "",
+    895
+   ],
+   [
+    "t027",
+    "6\" Pepperoni",
+    "",
+    935
+   ],
+   [
+    "t028",
+    "Kid's Cheese Pizza Sub w/ Fries",
+    "",
+    695
+   ],
+   [
+    "t029",
+    "Kid's Pepperoni Pizza Sub w/ Fries",
+    "",
+    795
+   ],
+   [
+    "t030",
+    "Kid's Grilled Cheese w/ Fries",
+    "",
+    595
+   ],
+   [
+    "t031",
+    "Kid's Turkey Sub w/ Fries",
+    "",
+    695
+   ],
+   [
+    "t032",
+    "Kid's Ham Sub w/ Fries",
+    "",
+    695
+   ],
+   [
+    "t033",
+    "Kid's Fingers w/ Fries",
+    "",
+    795
+   ],
+   [
+    "k9",
+    "Kid's Cheese Ravioli",
+    "",
+    895
+   ],
+   [
+    "ka",
+    "Kid's Fettuccine Alfredo",
+    "",
+    895
+   ],
+   [
+    "t034",
+    "Kid's Spaghetti w/ Meatballs",
+    "",
+    795
+   ],
+   [
+    "kc",
+    "Kid's Plain Noodles",
+    "",
+    495
+   ],
+   [
+    "kd",
+    "Buttered Noodles",
+    "",
+    595
+   ],
+   [
+    "ke",
+    "Kids Mac And Cheese",
+    "",
+    895
+   ]
+  ]
+ },
+ {
+  "c": "Pasta (Dinner)",
+  "i": [
+   [
+    "t035",
+    "Spaghetti & Meatballs",
+    "",
+    1895
+   ],
+   [
+    "fa",
+    "Fettuccine Alfredo",
+    "",
+    1795
+   ],
+   [
+    "t036",
+    "Ravioli w/ Fresh Tomato Sauce",
+    "",
+    1795
+   ],
+   [
+    "t037",
+    "Ravioli w/ Vodka Pink Sauce",
+    "",
+    1795
+   ],
+   [
+    "t038",
+    "Ravioli w/ Alfredo",
+    "",
+    1795
+   ],
+   [
+    "t039",
+    "Linguini w/ Clams",
+    "",
+    2095
+   ],
+   [
+    "t040",
+    "Ziti w/ Italian Sausage",
+    "",
+    1895
+   ],
+   [
+    "t041",
+    "Angel Hair Basil Garlic Tomato",
+    "",
+    1795
+   ],
+   [
+    "t042",
+    "Ziti w/ Broccoli",
+    "",
+    1795
+   ],
+   [
+    "t043",
+    "Fettuccini Bolognese",
+    "",
+    1895
+   ],
+   [
+    "t044",
+    "Shrimp Scampi",
+    "",
+    2295
+   ],
+   [
+    "t045",
+    "Chicken Parmesan",
+    "",
+    2095
+   ],
+   [
+    "t046",
+    "Meatball Manicotti",
+    "",
+    1895
    ]
   ]
  },
@@ -162,27 +727,117 @@
   "c": "Pizzas",
   "i": [
    [
+    "t047",
+    "16' Build Your Own",
+    "",
+    2295
+   ],
+   [
     "ny16",
     "16\" Traditional NY Cheese Pizza",
     "",
     2195
    ],
    [
+    "t048",
+    "16' Classic Pepperoni Pizza",
+    "",
+    2295
+   ],
+   [
+    "t049",
+    "16\" Johnny Mac Special",
+    "",
+    2995
+   ],
+   [
+    "t050",
+    "16\" Meat Lovers Pizza",
+    "",
+    2995
+   ],
+   [
+    "t051",
+    "16\" Hawaiian Pizza",
+    "",
+    2795
+   ],
+   [
+    "t052",
+    "16\" California White Pizza",
+    "",
+    2795
+   ],
+   [
+    "t053",
+    "16\" Tomato, Basil, Garlic Pizza",
+    "",
+    2795
+   ],
+   [
+    "t054",
+    "16\" 3 Cheese Pizza",
+    "",
+    2495
+   ],
+   [
+    "t055",
+    "16\" Meatball Marinara Pizza",
+    "",
+    2795
+   ],
+   [
+    "t056",
+    "16\" Vegetarian Pizza",
+    "",
+    2895
+   ],
+   [
+    "t057",
+    "16\" BBQ Chicken Pizza",
+    "",
+    2895
+   ],
+   [
+    "t058",
+    "12\" Build Your Own",
+    "",
+    2095
+   ],
+   [
+    "t059",
+    "12\" Traditional NY Cheese Pizza",
+    "",
+    1995
+   ],
+   [
+    "t060",
+    "12\" Pepperoni Pizza",
+    "",
+    2095
+   ],
+   [
+    "t061",
+    "12\" Johnny Mac Special",
+    "",
+    2695
+   ],
+   [
     "ml",
     "12\" Meat Lovers Pizza",
-    "Sausage, pepperoni, bacon, ground beef",
+    "",
     2695
    ],
    [
     "hw",
     "12\" Hawaiian Pizza",
-    "Ham, pineapple, extra cheese",
+    "",
     2295
    ],
    [
     "cw",
     "12\" California White Pizza",
-    "Ricotta, garlic, fresh basil, tomatoes",
+    "",
     2595
    ],
    [
@@ -194,7 +849,7 @@
    [
     "3c",
     "12\" 3 Cheese Pizza",
-    "Mozzarella, ricotta, Parmesan",
+    "",
     2295
    ],
    [
@@ -206,7 +861,7 @@
    [
     "vg",
     "12\" Vegetarian Pizza",
-    "Mushrooms, onions, green peppers, black olives, tomatoes",
+    "",
     2395
    ],
    [
@@ -216,25 +871,56 @@
     2595
    ],
    [
-    "ch6",
+    "t062",
     "6\" Cheese Pizza",
     "",
     895
+   ],
+   [
+    "t063",
+    "6\" Pizza & 5 Wings",
+    "",
+    1745
+   ],
+   [
+    "t064",
+    "6\" Pizza & 2 Fingers",
+    "",
+    1695
    ],
    [
     "cf",
     "Cauliflower Pizza",
     "",
     1095
-   ]
-  ]
- },
- {
-  "c": "Ciabatta bread",
-  "i": [
+   ],
    [
-    "mc",
-    "Margarita Ciabatta Bread",
+    "hs",
+    "Henderson Special 16'",
+    "",
+    5995
+   ],
+   [
+    "t065",
+    "Sm Henderson Special 12\"",
+    "",
+    4895
+   ],
+   [
+    "fns",
+    "Family Night Special",
+    "",
+    6595
+   ],
+   [
+    "sl2",
+    "2 Slice Pizza",
+    "",
+    1099
+   ],
+   [
+    "t066",
+    "Margarita Ciabbata Bread",
     "",
     1395
    ],
@@ -246,7 +932,7 @@
    ],
    [
     "jc",
-    "Johnny’s Special Ciabatta",
+    "Johnny's Special Ciabatta",
     "",
     1845
    ],
@@ -265,42 +951,228 @@
   ]
  },
  {
-  "c": "Pasta dinners",
+  "c": "Sides",
   "i": [
    [
-    "sp",
-    "Spaghetti and Meatballs",
+    "t067",
+    "Ranch Side",
     "",
-    1895
+    60
    ],
    [
-    "fa",
-    "Fettuccine Alfredo",
+    "t068",
+    "Blue Cheese Side",
     "",
-    1795
+    70
    ],
    [
-    "rt",
-    "Ravioli with Fresh Tomato Sauce",
+    "t069",
+    "Cajun Ranch Side",
     "",
-    1795
+    60
    ],
    [
-    "rv",
-    "Ravioli with Vodka Pink Sauce",
+    "t070",
+    "BBQ Side",
     "",
-    1795
+    50
    ],
    [
-    "ra",
-    "Ravioli with Alfredo",
+    "t071",
+    "Cheese Sauce Side",
     "",
-    1795
+    75
+   ],
+   [
+    "t072",
+    "Coleslaw (Sm)",
+    "",
+    150
+   ],
+   [
+    "t073",
+    "Coleslaw (Lg)",
+    "",
+    300
+   ],
+   [
+    "t074",
+    "Garlic Bread (4) Pieces",
+    "",
+    275
+   ],
+   [
+    "t075",
+    "Garlic Parm Side",
+    "",
+    50
+   ],
+   [
+    "t076",
+    "Honey Mustard Side",
+    "",
+    60
+   ],
+   [
+    "t077",
+    "Hot Honey",
+    "",
+    60
+   ],
+   [
+    "t078",
+    "Hot Side",
+    "",
+    50
+   ],
+   [
+    "t079",
+    "Lemon Pepper Side (DRY)",
+    "",
+    50
+   ],
+   [
+    "t080",
+    "Mango Habanero Side",
+    "",
+    50
+   ],
+   [
+    "t081",
+    "Marinara Side",
+    "",
+    50
+   ],
+   [
+    "t082",
+    "Mayo Side",
+    "",
+    null
+   ],
+   [
+    "t083",
+    "Medium Side",
+    "",
+    50
+   ],
+   [
+    "t084",
+    "Mild Side",
+    "",
+    50
+   ],
+   [
+    "t085",
+    "Suicide Side",
+    "",
+    50
+   ],
+   [
+    "t086",
+    "Teriyaki Side",
+    "",
+    50
+   ],
+   [
+    "t087",
+    "Watermelon BBQ Side",
+    "",
+    50,
+    "oos"
+   ],
+   [
+    "t088",
+    "16oz Ranch",
+    "",
+    400
+   ],
+   [
+    "t089",
+    "32oz Ranch",
+    "",
+    800
+   ],
+   [
+    "t090",
+    "16oz Blue Cheese",
+    "",
+    700
+   ],
+   [
+    "t091",
+    "32oz Blue Cheese",
+    "",
+    1000
+   ],
+   [
+    "t092",
+    "Wet Lemon Pepper Side",
+    "",
+    50
    ]
   ]
  },
  {
-  "c": "Sandwiches and subs",
+  "c": "Dressing Sides",
+  "i": [
+   [
+    "t093",
+    "Ranch",
+    "",
+    60
+   ],
+   [
+    "t094",
+    "Blue Cheese",
+    "",
+    70
+   ],
+   [
+    "t095",
+    "Old World Italian",
+    "",
+    60
+   ],
+   [
+    "t096",
+    "Creamy Italian",
+    "",
+    60
+   ],
+   [
+    "t097",
+    "Honey Mustard",
+    "",
+    60
+   ],
+   [
+    "t098",
+    "Greek Dressing",
+    "",
+    60
+   ],
+   [
+    "t099",
+    "Balsamic Dressing",
+    "",
+    60
+   ],
+   [
+    "t100",
+    "1000 Island Dressing",
+    "",
+    60
+   ],
+   [
+    "t101",
+    "Oil & Vinegar",
+    "",
+    60
+   ]
+  ]
+ },
+ {
+  "c": "Sandwiches",
   "i": [
    [
     "jmc",
@@ -365,647 +1237,13 @@
   ]
  },
  {
-  "c": "Chicken fingers and ribs",
+  "c": "Specials",
   "i": [
    [
-    "f5",
-    "5 Finger Basket",
-    "Plain or tossed in a signature sauce",
-    1595
-   ],
-   [
-    "f10",
-    "10 Finger Basket",
-    "Plain or tossed in a signature sauce",
-    2495
-   ],
-   [
-    "f20",
-    "20 Finger Basket",
-    "Plain or tossed in a signature sauce",
-    3795
-   ],
-   [
-    "rh",
-    "Half Rack Ribs",
-    "",
-    2295
-   ],
-   [
-    "rf",
-    "Full Rack Ribs",
-    "",
-    3095
-   ]
-  ]
- },
- {
-  "c": "Appetizers",
-  "i": [
-   [
-    "am",
-    "Appetizer Meatballs",
-    "",
-    895
-   ],
-   [
-    "ms",
-    "Mozzarella Sticks",
-    "",
-    995
-   ],
-   [
-    "zs",
-    "Zucchini Sticks",
-    "",
-    995
-   ],
-   [
-    "mc2",
-    "Mushroom Caps",
-    "",
-    895
-   ],
-   [
-    "fp",
-    "Fried Pickle Spears",
-    "",
-    895
-   ],
-   [
-    "hg",
-    "Homemade Garlic Bread",
-    "",
-    895
-   ],
-   [
-    "gb",
-    "Garlic Bread, 4 pieces",
-    "",
-    395
-   ],
-   [
-    "cb",
-    "Cowboy Bites",
-    "",
-    995
-   ],
-   [
-    "se",
-    "Southwest Eggrolls",
-    "",
-    1095
-   ],
-   [
-    "pr",
-    "Pretzel",
-    "",
-    995
-   ],
-   [
-    "vt",
-    "Veggie Tray",
-    "",
-    650
-   ],
-   [
-    "bc2",
-    "Bag of Chips",
-    "",
-    225
-   ]
-  ]
- },
- {
-  "c": "Fries and rings",
-  "i": [
-   [
-    "ff",
-    "French Fries",
-    "",
-    495
-   ],
-   [
-    "cf2",
-    "Cajun Fries",
-    "",
-    495
-   ],
-   [
-    "gp",
-    "Garlic Parm Fries",
-    "",
-    595
-   ],
-   [
-    "chf",
-    "Cheese Fries",
-    "",
-    695
-   ],
-   [
-    "or",
-    "Onion Rings",
-    "",
-    595
-   ]
-  ]
- },
- {
-  "c": "Salads",
-  "i": [
-   [
-    "ss1",
-    "Small Johnny Mac’s House Salad",
-    "",
-    695
-   ],
-   [
-    "ss2",
-    "Small Caesar Salad",
-    "",
-    795
-   ],
-   [
-    "ss3",
-    "Small Greek Salad",
-    "",
-    1195
-   ],
-   [
-    "ss4",
-    "Small Antipasto Salad",
-    "",
-    1595
-   ],
-   [
-    "sm1",
-    "Medium Johnny Mac’s House Salad",
-    "",
-    1095
-   ],
-   [
-    "sm2",
-    "Medium Caesar Salad",
-    "",
-    1395
-   ],
-   [
-    "sm3",
-    "Medium Greek Salad",
-    "",
-    1495
-   ],
-   [
-    "sm4",
-    "Medium Antipasto Salad",
+    "rbw",
+    "Roast Beef on Weck",
     "",
     1995
-   ],
-   [
-    "sm5",
-    "Medium Greek Salad with Chicken",
-    "",
-    1995
-   ],
-   [
-    "sg1",
-    "Grilled Chicken Salad",
-    "",
-    1895
-   ],
-   [
-    "sg2",
-    "Crispy Chicken Salad",
-    "",
-    1895
-   ],
-   [
-    "sh",
-    "Bowl House Salad",
-    "",
-    1595
-   ],
-   [
-    "sc",
-    "Bowl Caesar Salad",
-    "",
-    2295
-   ],
-   [
-    "sa",
-    "Bowl Antipasto Salad",
-    "",
-    2495
-   ],
-   [
-    "sg",
-    "Bowl Greek Salad",
-    "",
-    2695
-   ]
-  ]
- },
- {
-  "c": "Kids menu",
-  "i": [
-   [
-    "k1",
-    "6\" Cheese Pizza",
-    "",
-    895
-   ],
-   [
-    "k2",
-    "6\" Pepperoni Pizza",
-    "",
-    935
-   ],
-   [
-    "k3",
-    "Kid’s Cheese Pizza Sub with Fries",
-    "",
-    695
-   ],
-   [
-    "k4",
-    "Kid’s Pepperoni Pizza Sub with Fries",
-    "",
-    795
-   ],
-   [
-    "k5",
-    "Kid’s Grilled Cheese with Fries",
-    "",
-    595
-   ],
-   [
-    "k6",
-    "Kid’s Turkey Sub with Fries",
-    "",
-    695
-   ],
-   [
-    "k7",
-    "Kid’s Ham Sub with Fries",
-    "",
-    695
-   ],
-   [
-    "k8",
-    "Kid’s Fingers with Fries",
-    "",
-    795
-   ],
-   [
-    "k9",
-    "Kid’s Cheese Ravioli",
-    "",
-    895
-   ],
-   [
-    "ka",
-    "Kid’s Fettuccine Alfredo",
-    "",
-    895
-   ],
-   [
-    "kb",
-    "Kid’s Spaghetti with Meatballs",
-    "",
-    795
-   ],
-   [
-    "kc",
-    "Kid’s Plain Noodles",
-    "",
-    495
-   ],
-   [
-    "kd",
-    "Buttered Noodles",
-    "",
-    595
-   ],
-   [
-    "ke",
-    "Kids Mac and Cheese",
-    "",
-    895
-   ]
-  ]
- },
- {
-  "c": "Desserts and shakes",
-  "i": [
-   [
-    "d1",
-    "Apple Pie",
-    "",
-    695
-   ],
-   [
-    "d2",
-    "Butter Toffee Cake",
-    "",
-    895
-   ],
-   [
-    "cn",
-    "Cannolis",
-    "",
-    995
-   ],
-   [
-    "d3",
-    "Banana Pudding",
-    "",
-    995
-   ],
-   [
-    "d4",
-    "Chocolate Fudge Layer Cake",
-    "",
-    995
-   ],
-   [
-    "d5",
-    "Chocolate Milkshake",
-    "",
-    700
-   ],
-   [
-    "d6",
-    "Cookies and Cream Shake",
-    "",
-    700
-   ],
-   [
-    "d7",
-    "Dessert Cup",
-    "",
-    999
-   ],
-   [
-    "d8",
-    "Brownie a la Mode",
-    "",
-    895
-   ],
-   [
-    "d9",
-    "Flourless Chocolate Cake",
-    "",
-    895
-   ],
-   [
-    "da",
-    "Lemon Drop Cheesecake",
-    "",
-    1095
-   ],
-   [
-    "db",
-    "Mac Cookie",
-    "",
-    995
-   ],
-   [
-    "dm1",
-    "Strawberry Milkshake",
-    "",
-    700
-   ],
-   [
-    "dm2",
-    "Vanilla Milkshake",
-    "",
-    700
-   ],
-   [
-    "dt",
-    "Tiramisu",
-    "",
-    1095
-   ],
-   [
-    "dtc",
-    "Turtle Cheesecake",
-    "",
-    1095
-   ],
-   [
-    "dpc",
-    "Peach Cobbler",
-    "",
-    895
-   ],
-   [
-    "dac",
-    "Apple Crunch Cake",
-    "",
-    995
-   ],
-   [
-    "dpk",
-    "Pumpkin Cheesecake",
-    "",
-    895
-   ]
-  ]
- },
- {
-  "c": "Sides and dips",
-  "i": [
-   [
-    "cs1",
-    "Coleslaw, small",
-    "",
-    150
-   ],
-   [
-    "cs2",
-    "Coleslaw, large",
-    "",
-    300
-   ],
-   [
-    "r16",
-    "Ranch, 16 oz",
-    "",
-    400
-   ],
-   [
-    "r32",
-    "Ranch, 32 oz",
-    "",
-    800
-   ],
-   [
-    "b16",
-    "Blue Cheese, 16 oz",
-    "",
-    700
-   ],
-   [
-    "b32",
-    "Blue Cheese, 32 oz",
-    "",
-    1000
-   ],
-   [
-    "chs",
-    "Cheese Sauce",
-    "",
-    75
-   ],
-   [
-    "mar",
-    "Marinara",
-    "",
-    50
-   ]
-  ]
- },
- {
-  "c": "Wing sauce on the side",
-  "i": [
-   [
-    "s1",
-    "Mild",
-    "",
-    50
-   ],
-   [
-    "s2",
-    "Medium",
-    "",
-    50
-   ],
-   [
-    "s3",
-    "Hot",
-    "",
-    50
-   ],
-   [
-    "s4",
-    "Suicide",
-    "",
-    50
-   ],
-   [
-    "s5",
-    "BBQ",
-    "",
-    50
-   ],
-   [
-    "s6",
-    "Teriyaki",
-    "",
-    50
-   ],
-   [
-    "s7",
-    "Lemon Pepper (dry)",
-    "",
-    50
-   ],
-   [
-    "s8",
-    "Wet Lemon Pepper",
-    "",
-    50
-   ],
-   [
-    "s9",
-    "Mango Habanero",
-    "",
-    50
-   ],
-   [
-    "sa1",
-    "Garlic Parm",
-    "",
-    50
-   ],
-   [
-    "sa2",
-    "Hot Honey",
-    "",
-    60
-   ],
-   [
-    "sa3",
-    "Honey Mustard",
-    "",
-    60
-   ],
-   [
-    "sa4",
-    "Cajun Ranch",
-    "",
-    60
-   ]
-  ]
- },
- {
-  "c": "Dressing sides",
-  "i": [
-   [
-    "x1",
-    "Ranch",
-    "",
-    60
-   ],
-   [
-    "x2",
-    "Blue Cheese",
-    "",
-    70
-   ],
-   [
-    "x3",
-    "Old World Italian",
-    "",
-    60
-   ],
-   [
-    "x4",
-    "Creamy Italian",
-    "",
-    60
-   ],
-   [
-    "x5",
-    "Honey Mustard",
-    "",
-    60
-   ],
-   [
-    "x6",
-    "Greek Dressing",
-    "",
-    60
-   ],
-   [
-    "x7",
-    "Balsamic Dressing",
-    "",
-    60
-   ],
-   [
-    "x8",
-    "1000 Island Dressing",
-    "",
-    60
-   ],
-   [
-    "x9",
-    "Oil and Vinegar",
-    "",
-    60
    ]
   ]
  }

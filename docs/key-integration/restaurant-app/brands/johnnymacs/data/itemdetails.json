@@ -1,0 +1,53 @@
+{
+ "hs": {
+  "d": "5 lb of wings plus a large pizza with one topping"
+ },
+ "f5": {
+  "d": "Plain or tossed in a signature sauce"
+ },
+ "f10": {
+  "d": "Plain or tossed in a signature sauce"
+ },
+ "f20": {
+  "d": "Plain or tossed in a signature sauce"
+ },
+ "t050": {
+  "d": "Sausage, pepperoni, bacon, ground beef"
+ },
+ "t051": {
+  "d": "Ham, pineapple, extra cheese"
+ },
+ "t052": {
+  "d": "Ricotta, garlic, fresh basil, tomatoes"
+ },
+ "t054": {
+  "d": "Mozzarella, ricotta, Parmesan"
+ },
+ "t056": {
+  "d": "Mushrooms, onions, green peppers, black olives, tomatoes"
+ },
+ "ml": {
+  "d": "Sausage, pepperoni, bacon, ground beef"
+ },
+ "hw": {
+  "d": "Ham, pineapple, extra cheese"
+ },
+ "cw": {
+  "d": "Ricotta, garlic, fresh basil, tomatoes"
+ },
+ "3c": {
+  "d": "Mozzarella, ricotta, Parmesan"
+ },
+ "vg": {
+  "d": "Mushrooms, onions, green peppers, black olives, tomatoes"
+ },
+ "t065": {
+  "d": "2 lb of wings plus a small pizza with one topping"
+ },
+ "fns": {
+  "d": "5 lb of wings, a large pizza and a large salad"
+ },
+ "rbw": {
+  "d": "On a Kimmelweck roll, with au jus"
+ }
+}

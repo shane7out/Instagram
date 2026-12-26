@@ -197,3 +197,20 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 #menuBox .it .stp{flex-direction:row;width:auto;border-radius:9px}
 #menuBox .it .stp button{width:34px!important;height:34px!important;font-size:19px!important}
 #menuBox .it .stp .qn{min-width:28px!important;width:28px;height:34px;line-height:34px;display:block;text-align:center}
+
+/* Toast-style menu (Shane 2026-12-26: "make ours look exactly like his, like Toast does, with no pictures"): the dish name in bold, its price right under it, a small minus, number and plus on the right, a thin line between dishes. */
+#menuBox .it.tx{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"nm ac" "pr ac"!important;grid-template-rows:auto auto!important;column-gap:14px!important;row-gap:3px!important;padding:15px 12px!important;align-items:center!important;align-content:center!important}
+#menuBox .it.tx .nmb{grid-area:nm;font-size:16.5px;line-height:1.3;text-wrap:balance;align-self:end!important}
+#menuBox .it.tx .ac{display:contents}
+#menuBox .it.tx .ac .pr{grid-area:pr;font:600 15px Lato,system-ui,sans-serif;align-self:start;justify-self:start;color:#3b4a40;white-space:nowrap}
+#menuBox .it.tx .stp{grid-area:ac;justify-self:end;align-self:center;width:auto;flex-direction:row;margin:0}
+#menuBox .it.tx.oos{opacity:.62}#menuBox .it.tx.oos .ac .pr{text-decoration:line-through}
+#menuBox .it.tx .oosl{grid-area:ac;justify-self:end;align-self:center;padding:5px 9px;border:2px solid #c9d8cd;border-radius:8px;background:#eef3ef;color:#4f5a54;font:800 13px Lato,sans-serif}
+
+/* "Details" on a menu row: a small plus and the word, so guests know the dish opens (Shane 2026-12-26: "how are they going to know to click on it?") */
+#menuBox .it.tx .ac .pr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#menuBox .more{display:inline-flex;align-items:center;gap:7px;padding:4px 2px;border:0;background:none;color:#0a6a3a;font:900 14px Lato,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#menuBox .more .mp{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:2px solid #0a6a3a;border-radius:6px;font:900 16px/1 Lato,sans-serif;text-decoration:none}
+#menuBox .nmb.lk{cursor:pointer}
+.ipsec{margin:14px 0 4px;font:900 15px Lato,system-ui,sans-serif;color:#9be3da;text-align:left}
+#ipB .ipd{display:block;text-align:left;font-size:15px;line-height:1.5}
