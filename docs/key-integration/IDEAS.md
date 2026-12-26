@@ -7,6 +7,7 @@ Say "ideas" or "list" and Claude shows this, short. Add new ideas the moment Sha
 3. Lease the LVR database (about 1,800 restaurant contacts) to suppliers like these, and grow the business directory ("huge"). Attorney first; no blasts without his go-ahead.
 
 ## Ideas, newest first
+- 2026-12-26 Street traffic service for restaurants: park a camera car on a busy street, count the traffic and note the company names on passing commercial vehicles (vans, trucks), build a list of nearby businesses, and send them a lunch offer. Safe version: company names and logos only, never license plates, never people; B2B email with unsubscribe and a postal address. Plate-to-owner lookups are off the table (see NEXT_STEPS 1285).
 - 2026-12-26 Key Technologies hosts and runs every business's site and app on its own domain; businesses pay a monthly platform fee (needs real hosting, a service agreement, his OK on the host).
 - 2026-12-26 Sponsors: push hard for businesses to put their name on Las Vegas Restaurant Rewards (a Contact us card is on the page).
 - 2026-12-26 Zoom map with a pin for every restaurant, like Johnny Mac's map (needs his OK on the map host).
