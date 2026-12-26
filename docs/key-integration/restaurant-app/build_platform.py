@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Builds the Las Vegas Restaurant Rewards platform demo (one wallet, every restaurant) from the brands.
+Run: python3 docs/key-integration/restaurant-app/build_platform.py
+Output: sites/key-technologies/lv-restaurant-rewards-demo/index.html (private demo: noindex, not in the sitemap).
+Every brand with brand.json "platform": {"listed": true, "blurb": "..."} appears in the list; add "example": true for a made-up one.
+Never hand-edit the output."""
+import json, os, re, html
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+OUT = os.path.join(ROOT, 'sites', 'key-technologies', 'lv-restaurant-rewards-demo')
+WELCOME = 200  # cents of shared credit when a guest joins (the launch offer, Shane 2026-12-26)
+
+def load(slug):
+    return json.load(open(os.path.join(HERE, 'brands', slug, 'brand.json')))
+
+rest = []
+for slug in sorted(os.listdir(os.path.join(HERE, 'brands'))):
+    if slug.startswith('_'):
+        continue
+    try:
+        b = load(slug)
+    except Exception:
+        continue
+    p = b.get('platform') or {}
+    if not p.get('listed'):
+        continue
+    loc = re.sub(r'<br>', ', ', b.get('loc_summary', b.get('city', '')))
+    loc = html.unescape(re.sub(r'<[^>]+>', '', loc))
+    exp = b['rewards'].get('expiryLine', '')
+    exp = exp.replace(' and have no cash value', '').replace('Rewards never expire', 'Never expires').replace('Rewards expire', 'Expires')
+    rest.append({
+        'id': slug, 'name': b['name'], 'kind': html.unescape(b.get('kind', '')),
+        'loc': loc.replace('Two in Henderson, Nevada, One in Cedar City, Utah', 'Henderson, Nevada and Cedar City, Utah'),
+        'blurb': p.get('blurb', ''), 'example': bool(p.get('example')),
+        'url': '../%s/' % b['outDir'], 'icon': '../%s/img/app-icon-192.png' % b['outDir'],
+        'key': b['storage']['app'], 'expiry': exp.rstrip('.') + '.' if exp else ''})
+
+tpl = open(os.path.join(HERE, 'platform', 'index.html')).read()
+lw = open(os.path.join(HERE, 'template', 'parts', 'lastwords.js')).read()
+page = (tpl.replace('{{welcome_cents}}', str(WELCOME)).replace('{{welcome}}', '$%d.00' % (WELCOME // 100))
+        .replace('{{restaurants_json}}', json.dumps(rest, ensure_ascii=False).replace('</', '<\\/'))
+        .replace('{{lastwords}}', lw.replace("var SEL='p,.muted,.sub,label,small,h3,h4,.stat span,.fine,.empty,.dh,.rn'", "var SEL='.sub,.fine'").replace('</script', '<\\/script')))
+os.makedirs(OUT, exist_ok=True)
+open(os.path.join(OUT, 'index.html'), 'w').write(page)
+print('built platform with %d restaurants -> %s' % (len(rest), OUT))

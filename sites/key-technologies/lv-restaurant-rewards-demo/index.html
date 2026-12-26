@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style id="EARLYDARK">html,body{background:#0f171e!important}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f171e">
+<title>Las Vegas Restaurant Rewards | KeyTechnologies.si</title>
+<meta name="description" content="One wallet for the credit you earn at Las Vegas restaurants, and every place you can use it. Private demo.">
+<link rel="icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/lato.css">
+<style>
+:root{--bg:#0f171e;--panel:#16222c;--panel2:#1b2b38;--edge:#2a4a63;--blue:#22c0f7;--blue2:#7fd8fb;--text:#e8f1f7;--muted:#a4bccb;--gold:#f3c94b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Lato,system-ui,-apple-system,sans-serif;overflow-x:hidden}
+main{max-width:640px;margin:0 auto;padding:28px 18px 56px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;margin:0;letter-spacing:normal;text-transform:none}
+.kick{margin:0 0 10px;color:var(--blue2);font-weight:700;font-size:14px;text-align:center}
+h1{font-size:clamp(30px,8.4vw,44px);line-height:1.1;text-align:center;color:#fff;text-wrap:balance}
+.dek{margin:14px auto 0;max-width:30em;text-align:center;color:var(--muted);font-style:italic;font-family:Georgia,serif;font-size:18px;line-height:1.45}
+.rule{height:0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding-top:3px;margin:28px 0}
+h2{font-size:26px;line-height:1.2;margin:0 0 6px;color:#fff;text-wrap:balance}
+.sub{margin:0 0 16px;color:var(--muted)}
+.card{background:var(--panel);border:1.5px solid var(--edge);border-radius:14px;padding:20px 18px;margin:0 0 18px}
+.wal{text-align:center;border-color:var(--blue)}
+.big{font:700 clamp(44px,14vw,64px)/1.05 Georgia,serif;color:#fff;margin:6px 0 4px}
+.tiny{font-size:14px;color:var(--muted)}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--edge)}
+.row:first-of-type{border-top:0}
+.row img,.ic{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--panel2);display:block}
+.ic{display:flex;align-items:center;justify-content:center}
+.row b{display:block;font-size:17px;color:#fff;line-height:1.25}
+.row .w{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+.amt{font:700 22px/1 Georgia,serif;color:#fff;text-align:right}
+.amt small{display:block;font:700 12px/1.3 Lato,sans-serif;color:var(--blue2);margin-top:6px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--edge);background:#0c141b;color:#fff;font:inherit;font-size:17px}
+.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;margin:14px 0;font-weight:400}
+.chk input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--blue)}
+.btn{overflow-wrap:anywhere;display:block;width:100%;min-height:54px;margin:16px 0 0;padding:12px 18px;border-radius:12px;border:0;background:var(--blue);color:#06202e;font:700 18px/1.2 Lato,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--blue2);border:1.5px solid var(--blue)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;color:var(--blue2);font:inherit;text-decoration:underline;padding:12px 6px;min-height:44px;cursor:pointer}
+.rest{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
+.rest img{width:72px;height:72px;border-radius:14px;object-fit:cover;background:var(--panel2)}
+.rest h3{margin:0 0 4px;font:700 22px/1.2 Georgia,serif;color:#fff}
+.rest p{margin:0 0 8px;color:var(--muted)}.dek{text-wrap:balance}.rest p,.here,.sub,.fine,.row .w{text-wrap:pretty}
+.tag{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:8px;border:1px solid var(--edge);font-size:13px;color:var(--blue2)}
+.here{margin:10px 0 0;padding:12px 14px;border-radius:10px;background:var(--panel2);font-size:15px}
+.err{color:#ffd98a;margin:10px 0 0;min-height:1.2em}
+ul.act{list-style:none;margin:0;padding:0}
+ul.act li{padding:12px 0;border-top:1px solid var(--edge);color:var(--text)}
+ul.act li:first-child{border-top:0}
+ul.act small{display:block;color:var(--muted)}
+.fine{font-size:14px;color:var(--muted);margin:0 0 10px}
+.diamond{color:var(--gold)}
+[hidden]{display:none!important}
+@media (max-width:359px){.rest{grid-template-columns:minmax(0,1fr);gap:12px}.rest img{width:56px;height:56px}h2{font-size:22px}.card{padding:16px 14px}.row{grid-template-columns:40px 1fr}.row .amt{grid-column:2;text-align:left}.row img,.ic{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<main id="main">
+<p class="kick">Private demo</p>
+<h1>Las Vegas Restaurant Rewards</h1>
+<p class="dek">One wallet for the credit you earn at Las Vegas restaurants, and every place you can use it.</p>
+<div class="rule"></div>
+
+<section id="join" class="card" hidden aria-labelledby="jh">
+ <h2 id="jh">Join in one step</h2>
+ <p class="sub">You start with $2.00 in shared credit that works at every restaurant below.</p>
+ <form id="jf" autocomplete="off" novalidate>
+  <label for="jn">Your first name</label>
+  <input id="jn" type="text" maxlength="30" autocomplete="given-name">
+  <label class="chk"><input id="j18" type="checkbox"><span>I am 18 or older.</span></label>
+  <label class="chk"><input id="jc1" type="checkbox"><span>Yes, sign me up for Las Vegas Restaurant Rewards. I can leave any time.</span></label>
+  <label class="chk"><input id="jc2" type="checkbox"><span>Also send me news and offers from Key&nbsp;Technologies. This is optional and you can say no.</span></label>
+  <p class="err" id="je" role="alert"></p>
+  <button class="btn" type="submit">Join and start with $2.00</button>
+ </form>
+ <p class="fine" style="margin-top:14px">Demo only. Your name and credit stay on this phone, and nothing is sent anywhere.</p>
+</section>
+
+<section id="wallet" hidden aria-labelledby="wh">
+ <div class="card wal">
+  <p class="tiny" id="hi" style="margin:0"></p>
+  <h2 id="wh" style="margin-top:4px">Your credit</h2>
+  <div class="big" id="tot">$0.00</div>
+  <p class="tiny" style="margin:0">All credit across every restaurant on the list.</p>
+ </div>
+ <div class="card" id="credits"></div>
+
+ <div class="card">
+  <h2>Use your credit</h2>
+  <p class="sub">Pick a restaurant and the amount of your bill. Shared credit comes off first.</p>
+  <label for="us">Restaurant</label>
+  <select id="us"></select>
+  <label for="ub">Your bill, in dollars</label>
+  <input id="ub" type="number" inputmode="decimal" min="0" step="0.01" placeholder="12.00">
+  <p class="err" id="ue" role="alert"></p>
+  <button class="btn" id="ugo" type="button">Use my credit</button>
+  <p class="fine" style="margin-top:12px">This is a practice screen. At a real restaurant the staff confirms the bill.</p>
+ </div>
+
+ <div class="card" id="actc" hidden>
+  <h2>What you did</h2>
+  <ul class="act" id="act"></ul>
+ </div>
+</section>
+
+<div class="rule"></div>
+<h2>Restaurants on the list</h2>
+<p class="sub">Open any restaurant app from here. Each one keeps its own menu and its own look.</p>
+<div id="list"></div>
+
+<div class="card">
+ <h2>More restaurants are coming</h2>
+ <p class="sub" style="margin:0">Each restaurant agrees before it is listed, and chooses which credit it accepts.</p>
+</div>
+
+<div class="rule"></div>
+<p class="fine">Credit has no cash value. Each restaurant or Key&nbsp;Technologies chooses an expiry date or never, and you always see which one applies. This demo was drafted by AI/SI at Key&nbsp;Technologies. An attorney must review shared credit before anything is live.</p>
+<p style="text-align:center;margin:8px 0 0"><button class="link" id="reset" type="button" hidden>Start the demo over</button></p>
+</main>
+<script>
+(function(){
+var WELCOME=200;
+var R=[{"id": "johnnymacs", "name": "Johnny Mac's", "kind": "Sports Bar & Grill", "loc": "Three locations, Henderson, Nevada and Cedar City, Utah", "blurb": "Pizza, wings, pasta and gaming since 1983.", "example": false, "url": "../johnny-macs-demo/", "icon": "../johnny-macs-demo/img/app-icon-192.png", "key": "jm_rewards_demo_v8", "expiry": "Never expires."}, {"id": "sample-pizzeria", "name": "Sample Pizzeria", "kind": "Pizza & Pasta", "loc": "Two locations in Sampleton", "blurb": "A made-up restaurant that shows how the next one looks.", "example": true, "url": "../sample-pizzeria-demo/", "icon": "../sample-pizzeria-demo/img/app-icon-192.png", "key": "sp_rewards_demo_v1", "expiry": "Expires 12 months after you earn them."}];
+var KEY='lvrr_demo_v1';
+var $=function(i){return document.getElementById(i)};
+function usd(c){return '$'+(c/100).toFixed(2)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||typeof S.shared!=='number')S=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function own(r){try{var o=JSON.parse(localStorage.getItem(r.key)||'null');if(o&&o.on&&typeof o.pts==='number')return o.pts;if(o&&typeof o.pts==='number')return o.pts}catch(e){}return null}
+function icon(r){var i=document.createElement('img');i.src=r.icon;i.alt='';i.width=48;i.height=48;i.loading='lazy';return i}
+
+function drawList(){
+ var L=$('list');L.textContent='';
+ R.forEach(function(r){
+  var c=el('div','card rest');
+  var im=icon(r);im.width=72;im.height=72;c.appendChild(im);
+  var d=el('div');
+  if(r.example)d.appendChild(el('span','tag','Example restaurant'));
+  d.appendChild(el('h3',null,r.name));
+  d.appendChild(el('p',null,r.kind));d.appendChild(el('p',null,r.loc));
+  d.appendChild(el('p',null,r.blurb));
+  var cr=own(r);
+  var h=el('div','here');
+  h.textContent=cr==null?'You have not opened this restaurant app yet. Your credit here starts when you do.':'Your credit here: '+usd(cr)+'. You can also use shared credit.';
+  d.appendChild(h);
+  var a=el('a','btn alt','Open '+r.name);a.href=r.url;d.appendChild(a);
+  c.appendChild(d);L.appendChild(c)})}
+
+function drawWallet(){
+ var j=!!S;
+ $('join').hidden=j;$('wallet').hidden=!j;$('reset').hidden=!j;
+ if(!j)return;
+ var total=S.shared,box=$('credits');box.textContent='';
+ var row=el('div','row');
+ var ic=el('div','ic');ic.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f3c94b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg>';
+ row.appendChild(ic);
+ var m=el('div');m.appendChild(el('b',null,'Shared credit'));m.appendChild(el('span','w','Works at every restaurant on this list. Never expires.'));row.appendChild(m);
+ var am=el('div','amt',usd(S.shared));row.appendChild(am);box.appendChild(row);
+ R.forEach(function(r){
+  var cr=own(r);if(cr!=null)total+=cr;
+  var rw=el('div','row');rw.appendChild(icon(r));
+  var mm=el('div');mm.appendChild(el('b',null,r.name+' rewards'));
+  mm.appendChild(el('span','w',cr==null?'Open the app to start. Works at '+r.name+'.':'Works at '+r.name+'. '+r.expiry));
+  rw.appendChild(mm);rw.appendChild(el('div','amt',cr==null?'\u2013':usd(cr)));box.appendChild(rw)});
+ $('hi').textContent='Hi, '+S.name;$('tot').textContent=usd(total);
+ var sel=$('us');if(!sel.options.length)R.forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent=r.name;sel.appendChild(o)});
+ var A=$('act');A.textContent='';var acts=(S.act||[]).slice(0,6);$('actc').hidden=!acts.length;
+ acts.forEach(function(x){var li=el('li',null,x.t);li.appendChild(el('small',null,x.d));A.appendChild(li)})}
+
+function when(){var d=new Date();return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' \u00b7 '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
+
+$('jf').addEventListener('submit',function(e){
+ e.preventDefault();var n=$('jn').value.trim().replace(/[<>]/g,''),er=$('je');
+ if(!n){er.textContent='Please type your first name.';return}
+ if(!$('j18').checked){er.textContent='You must be 18 or older to join.';return}
+ if(!$('jc1').checked){er.textContent='Please tick the box to join.';return}
+ er.textContent='';
+ S={name:n,shared:WELCOME,news:!!$('jc2').checked,act:[{t:'You joined and started with '+usd(WELCOME),d:when()}]};save();drawWallet();drawList();window.scrollTo(0,0)});
+
+$('ugo').addEventListener('click',function(){
+ var er=$('ue');er.textContent='';
+ var v=parseFloat($('ub').value);if(!(v>0)||v>2000){er.textContent='Please type the amount of your bill.';return}
+ var bill=Math.round(v*100),r=R[+$('us').value];
+ var use=Math.min(S.shared,bill);
+ if(use<=0){er.textContent='You have no shared credit left. You can still use '+r.name+' rewards in its app.';return}
+ S.shared-=use;S.act.unshift({t:'Used '+usd(use)+' at '+r.name,d:'On a '+usd(bill)+' bill \u00b7 '+when()});S.act=S.act.slice(0,20);save();$('ub').value='';drawWallet()});
+
+$('reset').addEventListener('click',function(){if(!confirm('Start the demo over? This clears your name and credit on this phone.'))return;S=null;try{localStorage.removeItem(KEY)}catch(e){}$('jn').value='';drawWallet();drawList()});
+
+drawList();drawWallet();
+})();
+</script>
+<script>/* Shane 2026-12-26: "everything should end a sentence with at least 3 or 4 words ... it looks funny with just 1 word". The last words of each text block are joined with non-breaking spaces so a line never ends with one or two words. Runs again whenever the page draws new text. */
+(function(){var SEL='.sub,.fine';
+function fix(n){if(n.children.length)return;var t=n.textContent;if(!t||t.length<28||/[\n]/.test(t))return;var w=t.split(' ');if(w.length<6)return;var k=w.length>=10?4:3;while(k>3&&w.slice(-k).join(' ').length>28)k--;if(w.slice(-k).join(' ').length>34)return;var nt=w.slice(0,-k).join(' ')+' '+w.slice(-k).join('\u00a0');if(nt!==t)n.textContent=nt}
+var st=document.createElement('style');st.textContent='p,.muted,.sub,label,small,h3,h4,.fine{overflow-wrap:break-word}';document.head.appendChild(st);
+function all(){[].forEach.call(document.querySelectorAll(SEL),fix)}
+var q=0;function soon(){if(q)return;q=requestAnimationFrame(function(){q=0;all()})}
+function start(){all();try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
+</script>
+<script src="/key-platform/brandbar.js"></script>
+<script src="/key-platform/kp-sound.js"></script>
+</body>
+</html>
