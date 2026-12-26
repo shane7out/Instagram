@@ -133,6 +133,7 @@
   "holdMinutes": 10
  },
  "team": {},
+ "mqPrivate": "suite",
  "giftCards": {
   "prefix": "JM",
   "staffBonusPct": 10

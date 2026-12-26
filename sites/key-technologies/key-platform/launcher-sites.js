@@ -9,7 +9,7 @@ window.KT_SITES=[
  {g:"Johnny Mac's Rewards",items:[
   ["Johnny Mac's Rewards",'The guest app: menu, ordering and rewards','/johnny-macs-demo/'],
   ["Johnny Mac's owner screen",'Orders, offers and settings (PIN)','/johnny-macs-demo/owner.html'],
-  ["Johnny Mac's email queue",'The business email database, 10 a day','/johnny-macs-demo/mailqueue.html']]},
+  ["Business search and email queue",'Key Technologies only, 10 a day','/suite/database.html']]},
  {g:'Key Technologies tools (LVR site, each asks its own PIN)',items:[
   ['Leads','Every form that was sent','https://lvr-data-a60c1.web.app/key-leads.html'],
   ['Prospect CRM','Businesses and people you are working','https://lvr-data-a60c1.web.app/kt-crm.html'],

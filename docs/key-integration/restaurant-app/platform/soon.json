@@ -249,5 +249,43 @@
   "b2": "#b8531c",
   "bdark": false,
   "pat": "stripe"
+ },
+ {
+  "id": "tunu-fixxx",
+  "name": "Tunu FIXXX",
+  "kind": "Island BBQ, Guåhan (Guam) roots",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Island BBQ cravings since 2018, family owned and operated, per its Instagram bio. Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "addr": [],
+  "zips": [],
+  "site": "",
+  "ig": "tunufix3lv",
+  "b1": "#12273a",
+  "b2": "#c8552a",
+  "bdark": false,
+  "pat": "wave"
+ },
+ {
+  "id": "delilah",
+  "name": "Delilah at Wynn Las Vegas",
+  "kind": "Restaurant at Wynn Las Vegas",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "A restaurant at Wynn Las Vegas, per its Instagram profile. Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "addr": [
+   "3131 S Las Vegas Blvd, Las Vegas, NV 89109"
+  ],
+  "zips": [
+   "89109"
+  ],
+  "site": "",
+  "ig": "delilahlv",
+  "b1": "#2f4a3a",
+  "b2": "#9fbf9a",
+  "bdark": false,
+  "pat": "leaf"
  }
 ]

@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 const [BASE,SLUG]=[process.argv[2],process.argv[3]];
 const ROOT=path.resolve(__dirname,'..');const brand=JSON.parse(fs.readFileSync(`${ROOT}/brands/${SLUG}/brand.json`));
 const data=n=>JSON.parse(fs.readFileSync(`${ROOT}/brands/${SLUG}/data/${n}.json`));
-const URL=`${BASE}/${brand.outDir}/`;const fails=[],passes=[];
+const URL=`${BASE}/${brand.outDir}/`;const SURL=`${BASE}/${brand.mqPrivate||brand.outDir}/`;const fails=[],passes=[];
 function ok(c,m){(c?passes:fails).push(m)}
 const clock=h=>`(()=>{const R=Date;const fixed=new R('2026-12-16T${h}:00:00-08:00').getTime();const off=fixed-R.now();globalThis.Date=class extends R{constructor(...a){if(a.length)super(...a);else super(R.now()+off)}static now(){return R.now()+off}}})()`;
 const OFF={'America/Los_Angeles':'-08:00','America/Chicago':'-06:00','America/New_York':'-05:00','America/Denver':'-07:00'}[brand.timezone]||'-08:00';const clockOff=h=>clock(h).replace('-08:00',OFF);
@@ -314,10 +314,10 @@ ok(errs.length===0,'no script errors '+errs.slice(0,2));
 // ---------- owner pages ask for the PIN first (Shane 2026-12-25)
 {const cg=await b._raw({viewport:{width:390,height:844}});const g1=await cg.newPage();g1.on('pageerror',e=>errs.push(e.message));
  for(const pg of ['owner.html']){await g1.goto(URL+pg);await g1.waitForTimeout(700);ok(await g1.isVisible('#rrGate'),'owner side: '+pg+' asks for the PIN first');ok(!(await g1.evaluate(()=>[...document.body.children].filter(e=>e.id!=='rrGate'&&getComputedStyle(e).visibility==='visible'&&e.getBoundingClientRect().height>0).length>0)),'owner side: '+pg+' shows nothing behind the PIN pad')}
- if(brand.mailqueue){await g1.goto(URL+'mailqueue.html');await g1.waitForTimeout(700);ok(await g1.isVisible('#rrGate'),'owner side: the email queue asks for the PIN first')}
+ if(brand.mailqueue){await g1.goto(SURL+'mailqueue.html');await g1.waitForTimeout(700);ok(await g1.isVisible('#rrGate'),'owner side: the email queue asks for the PIN first')}
  await cg.close()}
 // ---------- business database (Shane 2026-12-25): search and filter every contact detail
-if(brand.mailqueue){const cx=await b.newContext({viewport:{width:390,height:844}});const d=await cx.newPage();d.on('pageerror',e=>errs.push(e.message));await d.goto(URL+'database.html');await d.waitForTimeout(700);
+if(brand.mailqueue){const cx=await b.newContext({viewport:{width:390,height:844}});const d=await cx.newPage();d.on('pageerror',e=>errs.push(e.message));await d.goto(SURL+'database.html');await d.waitForTimeout(700);
  ok(await d.$eval('#srad',e=>e.value)==='0.5'&&(await d.$$eval('#srad option',a=>a.map(o=>o.textContent))).join('|')==='half a mile|1 mile|2 miles|3 miles|4 miles|5 miles|6 miles|7 miles|8 miles|9 miles|10 miles|15 miles|20 miles|25 miles|30 miles|35 miles|40 miles','database: the search starts at half a mile and grows 1, 2, 3 ... 10, 15, 20 ... 40 miles');
  await d.click('#demoOn');await d.waitForTimeout(400);const tot=await d.$$eval('.biz',a=>a.length);ok(tot>=10,'database: the demo fills the list ('+tot+' on the first page)');
  ok(/24 of 24/.test(await d.textContent('#fcnt')),'database: shows how many match ('+(await d.textContent('#fcnt'))+')');
@@ -346,7 +346,7 @@ if(brand.mailqueue){const cx=await b.newContext({viewport:{width:390,height:844}
  {const fx=await b.newContext({viewport:{width:390,height:844}});const f=await fx.newPage();f.on('pageerror',e=>errs.push(e.message));let sawQ='';
   await f.route('https://nominatim.openstreetmap.org/search*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify([{lat:'36.03',lon:'-114.98'}])}));
   await f.route('https://overpass-api.de/**',r=>{sawQ=decodeURIComponent(r.request().url());r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({elements:[{type:'node',id:11,lat:36.031,lon:-114.981,tags:{name:'Map Cafe',amenity:'cafe',phone:'+1 702 555 0142','addr:housenumber':'5','addr:street':'Water St','addr:city':'Henderson','addr:state':'NV','addr:postcode':'89015','contact:instagram':'https://www.instagram.com/mapcafe/'}},{type:'way',id:12,center:{lat:36.0305,lon:-114.9805},tags:{name:'Map Dental',amenity:'dentist',email:'office@map-dental.example'}}]})})});
-  await f.goto(URL+'database.html');await f.waitForTimeout(600);await f.click('#first');await f.waitForTimeout(2600);
+  await f.goto(SURL+'database.html');await f.waitForTimeout(600);await f.click('#first');await f.waitForTimeout(2600);
   ok(/around:805/.test(sawQ)&&/out center tags 1000/.test(sawQ),'database: Build my first list asks the map for half a mile (805 m) and up to 1,000 businesses');
   ok(/2 of 2/.test(await f.textContent('#fcnt'))&&/Map Cafe/.test(await f.textContent('#res'))&&/\(702\) 555-0142/.test(await f.textContent('#res'))&&/@mapcafe/.test(await f.textContent('#res')),'database: the first list holds names, phone numbers, addresses and Instagram handles');
   ok(await f.evaluate(()=>/Map Cafe/.test(localStorage.getItem(Object.keys(localStorage).find(k=>/_mq$/.test(k))||'')||'')),'database: the list is saved on its own, with no Save button');
@@ -354,7 +354,7 @@ if(brand.mailqueue){const cx=await b.newContext({viewport:{width:390,height:844}
   await fx.close()}
  {const gx=await b.newContext({viewport:{width:390,height:844},geolocation:{latitude:34.0522,longitude:-118.2437},permissions:['geolocation']});const g=await gx.newPage();g.on('pageerror',e=>errs.push(e.message));
   await g.route('https://nominatim.openstreetmap.org/reverse*',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({address:{house_number:'200',road:'N Spring St',city:'Los Angeles',state:'California',postcode:'90012'}})}));
-  await g.goto(URL+'database.html');await g.waitForTimeout(700);await g.click('#loc');await g.waitForTimeout(800);
+  await g.goto(SURL+'database.html');await g.waitForTimeout(700);await g.click('#loc');await g.waitForTimeout(800);
   ok(/200 N Spring St, Los Angeles, California 90012/.test(await g.textContent('#locBox')),'database: Use where I am shows the address found from the phone location');
   await g.click('#locBox .btn');await g.waitForTimeout(200);ok((await g.inputValue('#sq')).includes('200 N Spring St'),'database: one tap on the address fills it into the search');await gx.close()}
  await cx.close()}

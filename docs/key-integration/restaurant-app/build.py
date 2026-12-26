@@ -344,7 +344,9 @@ def derive(b):
         mq['sendOrigin'] = _m.group(1) if _m else ''
         mq['centerShort'] = re.sub(r',.*$', '', mq['center']) or c.get('city', '')
         c['mq'] = mq
+        c['mq_here'] = not b.get('mqPrivate')
     else:
+        c['mq_here'] = False
         c['mq'] = None
     c['d_wheel'] = b.get('data', {}).get('wheel', [])
     c['d_perks'] = b.get('data', {}).get('perks', [])
@@ -514,6 +516,14 @@ def build(slug):
             continue
         if os.path.isdir(os.path.join(tdir, tf)):
             continue
+        dest = out
+        if tf in ('mailqueue.html', 'database.html') and b.get('mqPrivate'):
+            # Shane 2026-12-26: the business search is a Key Technologies tool, not part of the restaurant's app: written to its own private folder
+            dest = os.path.join(SITE, b['mqPrivate'])
+            os.makedirs(os.path.join(dest, 'img'), exist_ok=True)
+            _lg = os.path.join(out, 'img', 'logo-round.png')
+            if os.path.exists(_lg):
+                shutil.copy(_lg, os.path.join(dest, 'img', 'logo-round.png'))
         text = open(os.path.join(tdir, tf), encoding='utf-8').read()
         text = re.sub(r'<!--INCLUDE ([\w.]+)-->', lambda m: open(os.path.join(tdir, 'parts', m.group(1)), encoding='utf-8').read(), text)
         text = render(text, ctx, slug + '/' + tf)
@@ -521,7 +531,7 @@ def build(slug):
         if tf.endswith('.html'):
             check_words(slug + '/' + tf, text)
             text = harden_csp(text)
-        open(os.path.join(out, tf), 'w', encoding='utf-8').write(text)
+        open(os.path.join(dest, tf), 'w', encoding='utf-8').write(text)
         made.append(tf)
         if tf == 'rewards.html':
             # the HOME page (Shane 2026-12-22): the same app, but it opens on the menu with no sign-up box on top, and carries the website's own share card

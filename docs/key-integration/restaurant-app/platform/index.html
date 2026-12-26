@@ -333,7 +333,7 @@ function usd(c){return '$'+(c/100).toFixed(2)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 if(!S||!S.joined)S=null;
-function demoState(){var cr={},ex={},now=Date.now(),offs=[0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6];R.forEach(function(r,i){if(!r.soon)cr[r.id]=r.welcome;ex[r.id]=now+((r.expiryDays||182)+offs[i%offs.length])*86400000});return{demo:true,name:'',joined:now,shared:0,credits:cr,exp:ex,done:{},act:[]}}
+function demoState(){var cr={},ex={},now=Date.now(),offs=(function(){var a=[0],k=1;while(a.length<60){a.push(k,-k);k++}return a})();R.forEach(function(r,i){if(!r.soon)cr[r.id]=r.welcome;ex[r.id]=now+((r.expiryDays||182)+offs[i%offs.length])*86400000});return{demo:true,name:'',joined:now,shared:0,credits:cr,exp:ex,done:{},act:[]}}
 function joined(){return !!S&&!S.demo}
 if(!S)S=demoState();S.shared=S.shared||0;S.credits=S.credits||{};S.exp=S.exp||{};S.done=S.done||{};S.act=S.act||[]
 function live(){return R.filter(function(r){return !r.soon})}
@@ -468,7 +468,7 @@ $('jf').addEventListener('submit',function(e){
  if(age<18)return bad('You must be 18 or older to join.');
  if(!$('cagree').checked)return bad('Please tick the box to agree.');
  er.textContent='';
- var cr={},ex={},now=Date.now();live().forEach(function(r){cr[r.id]=r.welcome});var offs=[0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6];R.forEach(function(r,i){ex[r.id]=now+((r.expiryDays||182)+offs[i%offs.length])*DAY});S={name:'',first:n,joined:now,shared:SHARED0,credits:cr,exp:ex,done:{},act:[{t:'You joined and started with '+usd(welcomeTotal())+' in credit',d:when()}]};save();try{window.KTTrack&&KTTrack.lead('lvrr-signup')}catch(e){}try{window.KTTrack&&KTTrack.lead('lvrr-signup')}catch(e){}drawWallet();drawList();window.scrollTo(0,0)});
+ var cr={},ex={},now=Date.now();live().forEach(function(r){cr[r.id]=r.welcome});var offs=(function(){var a=[0],k=1;while(a.length<60){a.push(k,-k);k++}return a})();R.forEach(function(r,i){ex[r.id]=now+((r.expiryDays||182)+offs[i%offs.length])*DAY});S={name:'',first:n,joined:now,shared:SHARED0,credits:cr,exp:ex,done:{},act:[{t:'You joined and started with '+usd(welcomeTotal())+' in credit',d:when()}]};save();try{window.KTTrack&&KTTrack.lead('lvrr-signup')}catch(e){}try{window.KTTrack&&KTTrack.lead('lvrr-signup')}catch(e){}drawWallet();drawList();window.scrollTo(0,0)});
 
 $('ugo').addEventListener('click',function(){
  var er=$('ue');er.textContent='';
