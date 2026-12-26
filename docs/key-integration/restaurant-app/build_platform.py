@@ -8,8 +8,8 @@ import json, os, re, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OUT = os.path.join(ROOT, 'sites', 'key-technologies', 'lv-restaurant-rewards-demo')
-SHARED_WELCOME = 500  # cents of Las Vegas Restaurant Rewards coins every guest starts with (Shane 2026-12-26: "say $5")
-WELCOME = 200  # cents of shared credit when a guest joins (the launch offer, Shane 2026-12-26)
+SHARED_WELCOME = 0  # cents of Las Vegas Restaurant Rewards coins every guest starts with (Shane 2026-12-26: "say $5")
+WELCOME = 500  # cents of shared credit when a guest joins (the launch offer, Shane 2026-12-26)
 
 def load(slug):
     return json.load(open(os.path.join(HERE, 'brands', slug, 'brand.json')))
@@ -34,11 +34,13 @@ for slug in sorted(os.listdir(os.path.join(HERE, 'brands'))):
     pts = [{'lat': l['lat'], 'lng': l['lng']} for l in locs if isinstance(l.get('lat'), (int, float)) and isinstance(l.get('lng'), (int, float))]
     rest.append({
         'zips': zips, 'pts': pts,
+        'addr': ['%s, %s' % (l['a1'], l['a2']) for l in locs], 'site': p.get('site', ''),
+        'pic': ('../%s/%s' % (b['outDir'], p['pic'])) if p.get('pic') else '',
         'id': slug, 'name': b['name'], 'kind': html.unescape(b.get('kind', '')),
         'loc': loc.replace('Two in Henderson, Nevada, One in Cedar City, Utah', 'Henderson, Nevada and Cedar City, Utah'),
         'blurb': p.get('blurb', ''), 'example': bool(p.get('example')),
         'url': '../%s/' % b['outDir'], 'icon': '../%s/img/app-icon-192.png' % b['outDir'],
-        'key': b['storage']['app'], 'c1': '#1b7fa8', 'c2': '#0d3550', 'welcome': int(b['rewards'].get('startCents') or WELCOME), 'expiry': exp.rstrip('.') + '.' if exp else ''})
+        'key': b['storage']['app'], 'c1': '#1b7fa8', 'c2': '#0d3550', 'welcome': int(p.get('welcomeCents') or WELCOME), 'expiry': exp.rstrip('.') + '.' if exp else ''})
 
 for x in json.load(open(os.path.join(HERE, 'platform', 'soon.json'))):
     x.setdefault('welcome', WELCOME)

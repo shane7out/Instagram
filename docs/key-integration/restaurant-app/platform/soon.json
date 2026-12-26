@@ -6,7 +6,13 @@
   "loc": "Las Vegas, Nevada",
   "blurb": "Hibachi and rice bowls. Credit card only for now: its own app comes later.",
   "noapp": true,
-  "welcome": 200
+  "addr": [
+   "6300 W Charleston Blvd Ste 170, Las Vegas, NV 89146",
+   "3654 E Flamingo Rd Ste 12, Las Vegas, NV"
+  ],
+  "zips": [
+   "89146"
+  ]
  },
  {
   "id": "tt-terrace",
@@ -24,7 +30,13 @@
   "loc": "Las Vegas, Nevada",
   "blurb": "Invited to join. Not a partner yet.",
   "soon": true,
-  "invited": true
+  "invited": true,
+  "addr": [
+   "246 Via Antonia Ave, Las Vegas, NV 89119"
+  ],
+  "zips": [
+   "89119"
+  ]
  },
  {
   "id": "milk-cow",
@@ -51,7 +63,11 @@
   "loc": "Las Vegas, Nevada",
   "blurb": "Invited to join. Not a partner yet.",
   "soon": true,
-  "invited": true
+  "invited": true,
+  "addr": [
+   "7380 S Eastern Ave Ste 118, Las Vegas, NV"
+  ],
+  "site": "https://www.vitostacos.com/"
  },
  {
   "id": "aspire-coffee",
@@ -60,7 +76,14 @@
   "loc": "Las Vegas, Nevada",
   "blurb": "Invited to join. Not a partner yet.",
   "soon": true,
-  "invited": true
+  "invited": true,
+  "addr": [
+   "10111 W Skye Canyon Park Dr, Las Vegas, NV 89166"
+  ],
+  "site": "https://aspirecoffeehouse.com/",
+  "zips": [
+   "89166"
+  ]
  },
  {
   "id": "ethos",
@@ -70,7 +93,6 @@
   "blurb": "Invited to join. Not a partner yet.",
   "soon": true,
   "invited": true,
-  "welcome": 200,
   "c1": "#1b7fa8",
   "c2": "#0d3550"
  }

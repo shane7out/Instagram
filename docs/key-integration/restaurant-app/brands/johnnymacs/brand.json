@@ -1,6 +1,6 @@
 {
  "here": {"radiusM": 100, "placeCents": 100},
- "platform": {"listed": true, "blurb": "Pizza, wings, pasta and gaming since 1983."},
+ "platform": {"listed": true, "blurb": "Pizza, wings, pasta and gaming since 1983.", "site": "https://www.johnnymacswings.com/", "pic": "img/store-hero.jpg"},
  "slug": "johnnymacs",
  "outDir": "johnny-macs-demo",
  "name": "Johnny Mac's",
