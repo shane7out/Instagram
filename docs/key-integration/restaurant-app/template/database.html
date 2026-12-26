@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style>html,body{background:#0c3a20}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://nominatim.openstreetmap.org https://overpass-api.de https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>{{name}} Business database | KeyTechnologies.si</title>
+<meta name="theme-color" content="#0b3d1f">
+<link rel="stylesheet" href="/fonts/lato.css">
+<style>
+:root{--deep:#0b3d1f;--green:#0f5d34;--cream:#e2f0e6;--edge:#8fbfa0;--ink:#1d1a12;--mute:#4f6a5a;--teal:#1fb5a6;--blue:#17407a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none;color-scheme:dark;background:#0c3a20}
+body{margin:0;background:#0c3a20 linear-gradient(180deg,#0e4426,#082d17);color:var(--cream);font:400 17px/1.4 Lato,system-ui,-apple-system,sans-serif;min-height:100vh}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#06240f;border-bottom:3px solid var(--edge)}.top img{width:42px;height:42px;object-fit:contain}.top b{flex:1;font:900 16px/1.1 Lato,system-ui,sans-serif}.top b small{display:block;margin-top:2px;font:800 12px Lato,sans-serif;color:#9be3da}
+.top a{min-height:40px;padding:0 12px;border:2px solid var(--edge);border-radius:10px;color:var(--cream);font:900 14px Lato,sans-serif;text-decoration:none;display:flex;align-items:center}
+main{max-width:760px;margin:0 auto;padding:14px 14px 56px;display:flex;flex-direction:column;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--cream);color:var(--ink);border:2px solid var(--edge);border-radius:12px;padding:8px 4px;text-align:center}.stat b{display:block;font:900 24px/1.1 Lato,sans-serif;color:var(--green)}.stat span{font:800 12px/1.2 Lato,sans-serif;color:var(--mute)}
+.card{background:var(--cream);color:var(--ink);border:2px solid var(--edge);border-radius:14px;padding:12px 14px;box-shadow:0 6px 16px rgba(0,0,0,.3)}.card h3{margin:0 0 4px;font:900 19px/1.2 Lato,sans-serif;color:var(--green)}.muted{color:var(--mute);font-size:15px;margin:4px 0}
+label{display:block;margin:8px 0 3px;font:800 14px Lato,sans-serif;color:var(--mute)}input,select,textarea{width:100%;padding:10px;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:var(--ink);font:700 16px Lato,system-ui,sans-serif}textarea{min-height:80px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn{display:inline-block;padding:10px 12px;border:2px solid #06201c;border-radius:10px;background:#06722f;color:#fff;font:900 15px Lato,sans-serif;cursor:pointer;text-decoration:none;text-align:center}.btn.alt{background:#fbfdfb;color:var(--green);border-color:var(--edge)}.btn.big{display:block;width:100%;padding:13px 12px;font-size:17px;margin-top:10px}.btn:disabled{opacity:.6}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.row .btn{flex:1 1 130px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}.chips button{padding:9px 2px;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:var(--green);font:900 13px Lato,sans-serif;cursor:pointer}.chips button[aria-pressed=true]{background:#06722f;color:#fff;border-color:#06201c}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0;font:800 15px Lato,sans-serif;color:var(--ink)}.chk input{width:22px;height:22px;flex:none}
+.facet{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.facet button{padding:6px 9px;border:2px solid var(--edge);border-radius:8px;background:#fbfdfb;color:var(--green);font:800 13px Lato,sans-serif;cursor:pointer}.facet button b{color:var(--ink)}.facet button[aria-pressed=true]{background:#06722f;color:#fff}.facet button[aria-pressed=true] b{color:#fff}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:6px}.bar{display:grid;grid-template-columns:110px 1fr 38px;gap:8px;align-items:center;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:800 13px Lato,sans-serif;color:var(--ink)}.bar i{display:block;height:12px;border-radius:4px;background:#06722f}.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar em{font-style:normal;text-align:right;color:var(--mute)}
+.res{display:flex;flex-direction:column;gap:10px}
+.biz{background:var(--cream);color:var(--ink);border:2px solid var(--edge);border-radius:14px;padding:11px 13px}.biz.on{border-color:#06722f;box-shadow:0 0 0 3px rgba(31,181,166,.45)}
+.biz h4{margin:0;font:900 18px/1.2 Lato,sans-serif;color:var(--green);overflow-wrap:anywhere}.biz .sub{font-weight:700;color:var(--mute);font-size:14px;margin:2px 0;overflow-wrap:anywhere}
+.biz .ct{display:flex;flex-direction:column;gap:3px;margin:6px 0;font:800 15px Lato,sans-serif;overflow-wrap:anywhere}.biz .ct a{color:var(--blue);text-decoration:underline}.biz .ct span.no{color:#7d8f85;font-weight:700}
+.tag{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:2px solid var(--edge);border-radius:8px;font:800 12px Lato,sans-serif;background:#f4faf6;color:var(--green)}.tag.b{background:#dbeafe;border-color:#7aa7e6;color:#17407a}.tag.g{background:#06722f;border-color:#06201c;color:#fff}.tag.x{background:#e3e7e4;color:#4f5a54}
+.meter{display:flex;gap:3px;margin:6px 0 2px}.meter i{flex:1;height:6px;border-radius:3px;background:#cfe0d4}.meter i.f{background:#06722f}
+.edit{display:grid;gap:4px;margin-top:8px;border-top:2px dotted var(--edge);padding-top:8px}
+.pager{display:flex;align-items:center;gap:8px}.pager .btn{flex:1}.pager span{flex:2;text-align:center;font:800 14px Lato,sans-serif;color:#cfe3d3}
+.radar{width:100%;height:auto;display:block;background:#0b3d1f;border-radius:12px;border:2px solid var(--edge)}
+.msgbox{white-space:pre-wrap;background:#fbfdfb;border:2px solid var(--edge);border-radius:10px;padding:10px;font:600 15px/1.45 Lato,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#06240f;border:2px solid var(--edge);color:#fff;border-radius:10px;padding:10px 16px;font:800 15px Lato,sans-serif;z-index:20;max-width:90vw}.hide{display:none!important}
+.pn{text-align:center;color:#cfe3d3;font-size:14px;margin:0}
+@media (max-width:420px){.g3{grid-template-columns:1fr 1fr}.bar{grid-template-columns:90px 1fr 34px}}
+</style>
+<script src="/key-platform/rr-auth.js?v=faceid2"></script><script><!--INCLUDE pingate.js--></script>
+</head>
+<body>
+<div class="top"><img src="img/logo-round.png" alt="" width="42" height="42"><b>{{name}}<small>Business database</small></b><a href="mailqueue.html">Email queue</a><a href="owner.html">Owner screen</a></div>
+<main>
+<div class="stats" id="stats"></div>
+
+<div class="card"><h3>Start the list</h3><p class="muted">One tap looks at everything on the map within half a mile of {{mq.centerShort}} and adds up to 1,000 businesses with their name, phone, address and any email, website or Instagram the map has. It saves itself. Then search and filter it below.</p><button class="btn big" id="first" type="button">Build my first list (half a mile)</button><p class="muted" id="fst2" role="status"></p></div>
+<div class="card"><h3>Search an area</h3>
+<p class="muted">Looks at public map data and adds every business it finds, with whatever contact details the map has: phone, email, website, Instagram, address, city, state and zip. Each search adds to the same database and fills in blanks on businesses you already have.</p>
+<label for="sq">Search around (an address, a zip code or a city)</label><input id="sq" maxlength="120" autocomplete="off" value="{{mq.center}}"><button class="btn alt big" id="loc" type="button" style="margin-top:8px">Use where I am right now</button><div id="locBox" role="status" aria-live="polite"></div>
+<div class="g2"><div><label for="srad">Distance</label><select id="srad"><option value="0.5" selected>half a mile</option><option value="1">1 mile</option><option value="2">2 miles</option><option value="3">3 miles</option><option value="4">4 miles</option><option value="5">5 miles</option><option value="6">6 miles</option><option value="7">7 miles</option><option value="8">8 miles</option><option value="9">9 miles</option><option value="10">10 miles</option><option value="15">15 miles</option><option value="20">20 miles</option><option value="25">25 miles</option><option value="30">30 miles</option><option value="35">35 miles</option><option value="40">40 miles</option></select></div>
+<div><label for="slim">Most to add</label><select id="slim"><option value="500">500</option><option value="1000" selected>1,000</option><option value="3000">3,000</option></select></div></div>
+<label>Kinds of business</label>
+<div class="chips" id="kinds"></div>
+<label class="chk"><input type="checkbox" id="sonly"> Keep only businesses that list a phone, email, website or Instagram</label>
+<button class="btn big" id="sgo" type="button">Search and add to my database</button><p class="muted" id="sst" role="status"></p>
+<p class="muted">The address you type, or your location if you tap Use where I am right now, goes to OpenStreetMap services (Nominatim and Overpass) to find the address and the businesses. Your location is not saved. Nothing else is sent. Map data from OpenStreetMap contributors. The map lists some details for many businesses and email or Instagram for only a few, so add your own lists too.</p></div>
+
+<div class="card"><h3>Find in my database</h3>
+<label for="fq">Search names, phone, email, address, city, zip or Instagram</label><input id="fq" type="search" maxlength="80" autocomplete="off" placeholder="Example: dental, 89015, @handle">
+<div class="g3"><div><label for="fcity">City</label><select id="fcity"></select></div><div><label for="fstate">State</label><select id="fstate"></select></div><div><label for="fzip">Zip starts with</label><input id="fzip" inputmode="numeric" maxlength="10" placeholder="890"></div></div>
+<div class="g2"><div><label for="fphone">Phone contains</label><input id="fphone" inputmode="tel" maxlength="20" placeholder="702"></div><div><label for="faddr">Street contains</label><input id="faddr" maxlength="40" placeholder="Boulder"></div></div>
+<div class="g3"><div><label for="ftype">Kind</label><select id="ftype"></select></div><div><label for="fdist">Within</label><select id="fdist"><option value="">Any distance</option><option value="0.5">half a mile</option><option value="1">1 mile</option><option value="2">2 miles</option><option value="3">3 miles</option><option value="4">4 miles</option><option value="5">5 miles</option><option value="6">6 miles</option><option value="7">7 miles</option><option value="8">8 miles</option><option value="9">9 miles</option><option value="10">10 miles</option><option value="15">15 miles</option><option value="20">20 miles</option><option value="25">25 miles</option><option value="30">30 miles</option><option value="35">35 miles</option><option value="40">40 miles</option></select></div><div><label for="fstat">Status</label><select id="fstat"><option value="">Any status</option><option value="new">Not contacted</option><option value="sent">Emailed</option><option value="replied">Replied</option><option value="interested">Interested</option><option value="notint">Not interested</option><option value="dnc">Do not contact</option></select></div></div>
+<label>Must have</label>
+<div class="chips" id="has"></div>
+<div class="g2"><div><label for="fsort">Sort by</label><select id="fsort"><option value="near">Closest first</option><option value="name">Name A to Z</option><option value="city">City</option><option value="full">Most details</option><option value="new">Newest</option></select></div><div><label>&nbsp;</label><button class="btn alt" id="fclear" type="button" style="width:100%;padding:12px">Clear all filters</button></div></div>
+<p class="muted" id="fcnt" role="status"></p>
+<div class="facet" id="cityF" aria-label="Cities"></div></div>
+
+<div class="card"><h3>What is in the results</h3><p class="muted">Tap a bar to filter by it.</p><div class="bars" id="barsT"></div><div class="bars" id="barsC" style="margin-top:12px"></div>
+<h3 style="margin-top:14px">Around you</h3><p class="muted">Each dot is a business in your results. Green dots have an email, blue dots have an Instagram, grey dots have neither. The rings are distances from the restaurant. Tap a dot.</p><div id="radarW"></div><p class="muted" id="radarCap" role="status"></p></div>
+
+<div class="res" id="res"></div>
+<div class="pager" id="pager"></div>
+<div class="row" id="bulk"><button class="btn alt" id="cpE" type="button">Copy these emails</button><button class="btn alt" id="cpP" type="button">Copy these phone numbers</button><button class="btn alt" id="dlF" type="button">Download these (CSV)</button></div>
+
+<div class="card" id="dmCard"><h3>Instagram messages, one at a time</h3><p class="muted">Instagram does not allow messages to be sent by a program, so this stays by hand: it shows the next business, you copy the message, open their Instagram, send it yourself, then press the last button.</p>
+<div id="dmCur"></div>
+<label for="dpace">Instagram messages a day</label><select id="dpace"><option value="3">3 a day</option><option value="5">5 a day</option><option value="10">10 a day</option><option value="15">15 a day</option></select></div>
+
+<div class="card"><h3>Add a list</h3><p class="muted">Choose or paste a spreadsheet saved as CSV. Any of these columns are used: name, email, phone, website, instagram, facebook, address, city, state, zip, type. Business details only, never private people.</p>
+<label for="file">Choose a CSV file</label><input id="file" type="file" accept=".csv,text/csv,text/plain"><label for="paste">Or paste it here</label><textarea id="paste" placeholder="name,phone,email,instagram,address,city,state,zip&#10;Example Dental,702-555-0100,office@example.com,exampledental,12 Main St,Henderson,NV,89015"></textarea>
+<button class="btn big alt" id="imp" type="button">Add to my database</button><p class="muted" id="ist" role="status"></p></div>
+
+<div class="card"><h3>Add one by hand</h3><div class="g2"><div><label for="mn">Name</label><input id="mn" maxlength="80"></div><div><label for="mp">Phone</label><input id="mp" inputmode="tel" maxlength="24"></div></div><div class="g2"><div><label for="me">Email</label><input id="me" type="email" maxlength="80"></div><div><label for="mi">Instagram</label><input id="mi" maxlength="60" placeholder="@handle"></div></div><div class="g3"><div><label for="mc">City</label><input id="mc" maxlength="40"></div><div><label for="ms">State</label><input id="ms" maxlength="2"></div><div><label for="mz">Zip</label><input id="mz" inputmode="numeric" maxlength="10"></div></div><button class="btn big alt" id="madd" type="button">Add this business</button><p class="muted" id="mst" role="status"></p></div>
+
+<div class="card"><h3>Your database</h3><p class="muted" id="dbn"></p><p class="muted" id="dsst" role="status">Everything saves by itself on this device.</p><div class="row"><button class="btn alt" id="loadDb" type="button">Load from the database</button><button class="btn alt" id="dlA" type="button">Download everything (CSV)</button></div>
+<div class="row"><button class="btn alt" id="demoOn" type="button">Show me a demo</button><button class="btn alt" id="demoOff" type="button">Remove the demo</button></div>
+<p class="muted">The demo adds made-up businesses so you can try every filter. They are never saved to the database. It saves itself on this device, and into the shared database as soon as the one-time database step is done on your Mac. Download a copy now and then.</p></div>
+<p class="pn">Businesses only, never private people. Map data from OpenStreetMap contributors. Rules for contacting businesses differ by place; your attorney should review before you start. This page is not legal advice.</p>
+</main>
+<script>
+(function(){
+var K='{{storage.owner}}_mq',NAME={{json:name}},CITY={{json:city}},MQ={{json:mq}};
+function $(i){return document.getElementById(i)}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+var DB={rows:{},dnc:{},geo:null},EM=/^[^\s@;,<>]+@[^\s@;,<>]+\.[a-z]{2,}$/i,PER=20,page=0,open={},FS={q:'',city:'',state:'',zip:'',phone:'',addr:'',type:'',dist:'',stat:'',has:{},sort:'near'};
+var HOME=null,DEMO_HOME={lat:36.027,lon:-114.975};
+function ld(){try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.rows)DB=o}catch(e){}}function sv(){try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){toast('Could not save on this device')}autoSaveSoon()}
+function toast(t){var d=el('div','toast',t);d.setAttribute('role','status');document.body.appendChild(d);setTimeout(function(){d.remove()},2400)}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function mi(a,b,c,d){var R=3958.8,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+function home(){return DB.geo&&DB.geo.lat!=null?DB.geo:HOME}
+function dist(r){var h=home();if(r.lat!=null&&r.lon!=null&&h)return mi(h.lat,h.lon,r.lat,r.lon);return r.miles==null?null:r.miles}
+/* ---- cleaning: every value from the map or a list is untrusted text ---- */
+function digits(s){return String(s||'').replace(/\D/g,'')}
+function cleanPhone(s){var d=digits(s);if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?d:(d.length>=7&&d.length<=15?d:'')}
+function fmtPhone(d){return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):d}
+function cleanIg(s){s=String(s||'').trim();var m=s.match(/instagram\.com\/([A-Za-z0-9._]{1,30})/i);if(m)s=m[1];s=s.replace(/^@/,'').replace(/[\/?#].*$/,'');return /^[A-Za-z0-9._]{1,30}$/.test(s)&&!/^(p|reel|explore|accounts|stories)$/i.test(s)?s.toLowerCase():''}
+function cleanWeb(s){s=String(s||'').trim();if(!s)return '';if(!/^https?:\/\//i.test(s))s='https://'+s.replace(/^\/+/,'');try{var u=new URL(s);if(u.protocol!=='https:'&&u.protocol!=='http:')return '';if(!/\./.test(u.hostname))return '';return u.href.slice(0,200)}catch(e){return ''}}
+function cleanFb(s){var w=cleanWeb(s);return /^https?:\/\/([a-z0-9-]+\.)?(facebook|fb)\.com\//i.test(w)?w:''}
+function cleanEmail(s){var e=String(s||'').trim().toLowerCase().split(/[;,\s]/)[0];return EM.test(e)?e.slice(0,100):''}
+function cleanState(s){s=String(s||'').trim().toUpperCase();return /^[A-Z]{2}$/.test(s)?s:''}
+function cleanZip(s){var m=String(s||'').match(/\d{5}/);return m?m[0]:''}
+function txt(s,n){return String(s||'').replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n)}
+function fullAddr(r){var a=[r.street,[r.city,[r.state,r.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ')].filter(Boolean).join(', ');return a||r.addr||''}
+function keyOf(r){if(r.email)return r.email;if(r.osm)return r.osm;return 'm'+Math.abs(hash((r.name||'')+'|'+(r.street||'')+'|'+(r.zip||'')+'|'+digits(r.phone))).toString(36)}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h}
+function fbKey(k){return btoa(unescape(encodeURIComponent(k))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+var FIELDS=['name','email','phone','web','ig','fb','street','city','state','zip','type','lat','lon'];
+function norm(r){var o={name:txt(r.name,80),email:cleanEmail(r.email),phone:cleanPhone(r.phone),web:cleanWeb(r.web),ig:cleanIg(r.ig),fb:cleanFb(r.fb),street:txt(r.street,80),city:txt(r.city,40),state:cleanState(r.state),zip:cleanZip(r.zip),type:txt(r.type,40).toLowerCase(),lat:isFinite(r.lat)&&r.lat!==null&&r.lat!==''?+r.lat:null,lon:isFinite(r.lon)&&r.lon!==null&&r.lon!==''?+r.lon:null,osm:txt(r.osm,24),how:txt(r.how,20)||'csv'};o.addr=fullAddr(o)||txt(r.addr,120);return o}
+function find(o){if(o.email&&DB.rows[o.email])return DB.rows[o.email];var ks=Object.keys(DB.rows),k;if(o.osm&&DB.rows[o.osm])return DB.rows[o.osm];
+ for(var i=0;i<ks.length;i++){k=DB.rows[ks[i]];if(o.osm&&k.osm===o.osm)return k;if(o.email&&k.email===o.email)return k;if(o.phone&&k.phone&&k.phone===o.phone&&k.name&&k.name.toLowerCase()===o.name.toLowerCase())return k}return null}
+/* returns 'new', 'upd' or '' */
+function upsert(raw,mark){var o=norm(raw);if(!o.name&&!o.email)return '';if(!o.name)o.name=o.email;if(o.email&&DB.dnc[o.email])return '';if(!o.email&&!o.phone&&!o.web&&!o.ig&&!o.fb&&!o.street&&!o.city&&!o.zip)return '';
+ var ex=find(o);if(ex){var ch=false;FIELDS.forEach(function(f){if((ex[f]===undefined||ex[f]===''||ex[f]===null)&&o[f]!==''&&o[f]!==null){ex[f]=o[f];ch=true}});if(o.osm&&!ex.osm){ex.osm=o.osm}if(ch){ex.addr=fullAddr(ex)||ex.addr;return 'upd'}return ''}
+ o.key=keyOf(o);if(DB.rows[o.key])o.key=o.key+'_'+Date.now().toString(36);o.added=Date.now();o.status='new';o.dm='';o.note='';if(mark)o.sample=true;DB.rows[o.key]=o;return 'new'}
+function all(){return Object.keys(DB.rows).map(function(k){var r=DB.rows[k];if(!r.key)r.key=k;return r})}
+function has(r,f){return f==='email'?!!r.email:f==='phone'?!!r.phone:f==='web'?!!r.web:f==='ig'?!!r.ig:f==='fb'?!!r.fb:false}
+function score(r){return ['email','phone','web','ig','fb'].filter(function(f){return has(r,f)}).length+((r.street&&r.zip)?1:0)}
+/* ---------------- filtering ---------------- */
+function matches(r){var q=FS.q.toLowerCase();
+ if(q){var hay=[r.name,r.email,r.phone,fmtPhone(r.phone||''),r.ig,'@'+(r.ig||''),r.street,r.city,r.state,r.zip,r.type,r.addr,r.web].join(' ').toLowerCase();var ok=q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1||(digits(w)&&digits(hay).indexOf(digits(w))>-1&&digits(w).length>=3)});if(!ok)return false}
+ if(FS.city&&(r.city||'')!==FS.city)return false;if(FS.state&&(r.state||'')!==FS.state)return false;
+ if(FS.zip&&String(r.zip||'').indexOf(FS.zip)!==0)return false;
+ if(FS.phone&&(digits(r.phone).indexOf(digits(FS.phone))<0||!digits(FS.phone)))return false;
+ if(FS.addr&&((r.street||r.addr||'').toLowerCase().indexOf(FS.addr.toLowerCase())<0))return false;
+ if(FS.type&&(r.type||'')!==FS.type)return false;
+ if(FS.stat&&(r.status||'new')!==FS.stat)return false;
+ if(FS.dist){var d=dist(r);if(d==null||d>+FS.dist)return false}
+ for(var f in FS.has)if(FS.has[f]&&!has(r,f))return false;return true}
+function sorted(list){var s=FS.sort;list.sort(function(a,b){if(s==='name')return a.name.localeCompare(b.name);if(s==='city')return (a.city||'~').localeCompare(b.city||'~')||a.name.localeCompare(b.name);if(s==='full')return score(b)-score(a)||a.name.localeCompare(b.name);if(s==='new')return b.added-a.added;var x=dist(a),y=dist(b);return (x==null?999:x)-(y==null?999:y)||a.name.localeCompare(b.name)});return list}
+var VIEW=[];
+function facets(list){var c={},t={},st={},ct={};list.forEach(function(r){if(r.city)c[r.city]=(c[r.city]||0)+1;if(r.type)t[r.type]=(t[r.type]||0)+1;if(r.state)st[r.state]=(st[r.state]||0)+1});return {c:c,t:t,s:st}}
+function opts(sel,map,any,cur){sel.textContent='';var o=el('option',null,any);o.value='';sel.appendChild(o);Object.keys(map).sort(function(a,b){return map[b]-map[a]||a.localeCompare(b)}).forEach(function(k){var p=el('option',null,k+' ('+map[k]+')');p.value=k;sel.appendChild(p)});sel.value=cur&&map[cur]?cur:''}
+function top(map,n){return Object.keys(map).sort(function(a,b){return map[b]-map[a]||a.localeCompare(b)}).slice(0,n)}
+function bars(box,title,map,key,n){box.textContent='';box.appendChild(el('b',null,title));var ks=top(map,n),mx=ks.length?map[ks[0]]:1;ks.forEach(function(k){var b=el('button','bar');b.type='button';b.appendChild(el('span',null,k));var w=el('div');var i=el('i');i.style.width=Math.max(4,Math.round(map[k]/mx*100))+'%';w.appendChild(i);b.appendChild(w);b.appendChild(el('em',null,String(map[k])));b.setAttribute('aria-label','Filter by '+k+', '+map[k]+' businesses');b.addEventListener('click',function(){FS[key]=FS[key]===k?'':k;page=0;draw();window.scrollTo(0,$('fq').getBoundingClientRect().top+window.scrollY-70)});box.appendChild(b)})}
+function stats(){var a=all(),n=a.length,c=function(f){return a.filter(function(r){return has(r,f)}).length};var b=$('stats');b.textContent='';
+ [[n,'In database'],[c('phone'),'With a phone'],[c('email'),'With an email'],[c('ig'),'With Instagram'],[c('web'),'With a website'],[Object.keys(facets(a).c).length,'Cities']].forEach(function(x){var s=el('div','stat');s.appendChild(el('b',null,String(x[0])));s.appendChild(el('span',null,x[1]));b.appendChild(s)});
+ $('dbn').textContent=n+' businesses in your database'+(a.some(function(r){return r.sample})?' (including demo businesses that are not saved)':'')+'. '+c('email')+' have an email, '+c('phone')+' a phone number, '+c('ig')+' an Instagram and '+a.filter(function(r){return r.zip}).length+' a zip code.'}
+/* ---------------- one result card ---------------- */
+var STL={new:'Not contacted',sent:'Emailed',replied:'Replied',interested:'Interested',notint:'Not interested',dnc:'Do not contact'};
+function link(txt,href,ext){var a=el('a',null,txt);a.href=href;if(ext){a.target='_blank';a.rel='noopener noreferrer'}return a}
+function ctRow(label,node){var d=el('div');d.appendChild(el('span',null,label+': '));if(typeof node==='string')d.appendChild(el('span','no',node));else d.appendChild(node);return d}
+function card(r){var c=el('div','biz'+(open[r.key]?' on':'')),d=dist(r);c.id='b_'+r.key.replace(/[^A-Za-z0-9_-]/g,'_');
+ c.appendChild(el('h4',null,r.name));
+ c.appendChild(el('div','sub',[r.type,fullAddr(r),d!=null?(Math.round(d*10)/10)+' miles away':''].filter(Boolean).join(' \u00b7 ')));
+ var ct=el('div','ct');
+ ct.appendChild(ctRow('Phone',r.phone?link(fmtPhone(r.phone),'tel:'+r.phone):'not listed'));
+ ct.appendChild(ctRow('Email',r.email?link(r.email,'mailto:'+r.email):'not listed'));
+ ct.appendChild(ctRow('Instagram',r.ig?link('@'+r.ig,'https://www.instagram.com/'+r.ig+'/',1):'not listed'));
+ ct.appendChild(ctRow('Website',r.web?link(r.web.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,''),r.web,1):'not listed'));
+ if(r.fb)ct.appendChild(ctRow('Facebook',link('Facebook page',r.fb,1)));
+ c.appendChild(ct);
+ var m=el('div','meter');for(var i=0;i<6;i++)m.appendChild(el('i',i<score(r)?'f':''));m.setAttribute('aria-label',score(r)+' of 6 details known');c.appendChild(m);
+ var tg=el('div');tg.appendChild(el('span','tag '+((r.status||'new')==='new'?'':'g'),STL[r.status||'new']||r.status));if(r.dm==='sent')tg.appendChild(el('span','tag b','Instagram message sent '+(r.dmOn||'')));if(r.sample)tg.appendChild(el('span','tag x','Demo'));tg.appendChild(el('span','tag',score(r)+' of 6 details'));if(r.note)tg.appendChild(el('span','tag x','Has a note'));c.appendChild(tg);
+ var row=el('div','row');var eb=el('button','btn alt',open[r.key]?'Close':'Edit');eb.type='button';eb.addEventListener('click',function(){open[r.key]=!open[r.key];draw()});row.appendChild(eb);c.appendChild(row);
+ if(open[r.key])c.appendChild(editor(r));return c}
+function editor(r){var e=el('div','edit');var F={};
+ [['phone','Phone','tel'],['email','Email','email'],['ig','Instagram handle','text'],['web','Website','text'],['fb','Facebook page','text'],['street','Street address','text'],['city','City','text'],['state','State','text'],['zip','Zip','text']].forEach(function(x){var l=el('label',null,x[1]);l.setAttribute('for','e_'+x[0]);e.appendChild(l);var i=el('input');i.id='e_'+x[0];i.type=x[2]==='email'?'email':'text';i.maxLength=120;i.value=x[0]==='phone'?fmtPhone(r.phone||''):(r[x[0]]||'');F[x[0]]=i;e.appendChild(i)});
+ var l=el('label',null,'Status');l.setAttribute('for','e_status');e.appendChild(l);var s=el('select');s.id='e_status';Object.keys(STL).forEach(function(k){var o=el('option',null,STL[k]);o.value=k;s.appendChild(o)});s.value=r.status||'new';e.appendChild(s);
+ var l2=el('label',null,'Note (only you see it)');l2.setAttribute('for','e_note');e.appendChild(l2);var n=el('textarea');n.id='e_note';n.maxLength=400;n.value=r.note||'';e.appendChild(n);
+ var row=el('div','row'),sb=el('button','btn','Save changes');sb.type='button';sb.addEventListener('click',function(){var o=norm({name:r.name,email:F.email.value,phone:F.phone.value,web:F.web.value,ig:F.ig.value,fb:F.fb.value,street:F.street.value,city:F.city.value,state:F.state.value,zip:F.zip.value,type:r.type,lat:r.lat,lon:r.lon});
+  ['email','phone','web','ig','fb','street','city','state','zip'].forEach(function(f){r[f]=o[f]});r.addr=fullAddr(r)||r.addr;r.status=s.value;r.note=txt(n.value,400);if(r.email&&s.value==='dnc')DB.dnc[r.email]=1;if(s.value==='dnc')r.dm='';open[r.key]=false;sv();draw();toast('Saved')});
+ var db=el('button','btn alt','Do not contact');db.type='button';db.addEventListener('click',function(){r.status='dnc';if(r.email)DB.dnc[r.email]=1;open[r.key]=false;sv();draw();toast('Moved to do not contact')});
+ var rm=el('button','btn alt','Remove');rm.type='button';rm.addEventListener('click',function(){if(confirm('Remove '+r.name+' from your database?')){delete DB.rows[r.key];sv();draw()}});
+ row.appendChild(sb);row.appendChild(db);row.appendChild(rm);e.appendChild(row);return e}
+/* ---------------- radar map (no outside map files) ---------------- */
+function radar(list){var w=$('radarW');w.textContent='';var h=home(),pts=list.filter(function(r){return r.lat!=null&&r.lon!=null}).slice(0,600);
+ if(!h||!pts.length){w.appendChild(el('p','muted','No map spots yet. Search an area to place businesses around the restaurant.'));$('radarCap').textContent='';return}
+ var NS='http://www.w3.org/2000/svg',S=320,C=S/2,mx=0,cl=Math.cos(h.lat*Math.PI/180);pts.forEach(function(r){var d=mi(h.lat,h.lon,r.lat,r.lon);if(d>mx)mx=d});var steps=[0.5,1,2,3,5,10,15,25,40,60],R=steps.filter(function(x){return x>=mx})[0]||Math.ceil(mx),sc=(C-18)/R;
+ var sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 '+S+' '+S);sv.setAttribute('class','radar');sv.setAttribute('role','img');sv.setAttribute('aria-label','Map of the businesses in your results around the restaurant, out to '+R+' miles');
+ function mk(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+ [R/4,R/2,R*3/4,R].forEach(function(r,i){sv.appendChild(mk('circle',{cx:C,cy:C,r:r*sc,fill:'none',stroke:'#3f7a55','stroke-width':1,'stroke-dasharray':'3 4'}));var t=mk('text',{x:C+4,y:C-r*sc+11,fill:'#9fd3b0','font-size':10,'font-family':'Lato,sans-serif'});t.textContent=(Math.round(r*10)/10)+' mi';sv.appendChild(t)});
+ sv.appendChild(mk('line',{x1:C,y1:8,x2:C,y2:S-8,stroke:'#2d6445','stroke-width':1}));sv.appendChild(mk('line',{x1:8,y1:C,x2:S-8,y2:C,stroke:'#2d6445','stroke-width':1}));
+ var n=mk('text',{x:C-4,y:12,fill:'#9fd3b0','font-size':10});n.textContent='N';sv.appendChild(n);
+ pts.forEach(function(r){var x=C+(r.lon-h.lon)*cl*69.17*sc,y=C-(r.lat-h.lat)*69.0*sc;var col=r.email?'#4be08a':r.ig?'#7ab4ff':'#9aa9a0';var c=mk('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:5,fill:col,stroke:'#06240f','stroke-width':1,tabindex:0,role:'button','aria-label':r.name});c.style.cursor='pointer';
+  function pick(){$('radarCap').textContent=r.name+' \u00b7 '+(Math.round(dist(r)*10)/10)+' miles';open[r.key]=true;var i=VIEW.indexOf(r);if(i>-1)page=Math.floor(i/PER);draw(true);var e=$('b_'+r.key.replace(/[^A-Za-z0-9_-]/g,'_'));if(e)e.scrollIntoView({block:'center'})}
+  c.addEventListener('click',pick);c.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick()}});sv.appendChild(c)});
+ sv.appendChild(mk('circle',{cx:C,cy:C,r:7,fill:'#f2c94c',stroke:'#06240f','stroke-width':2}));w.appendChild(sv);$('radarCap').textContent=pts.length+' of '+list.length+' results shown on the map, out to '+R+' miles.'}
+/* ---------------- Instagram messages (by hand) ---------------- */
+function DMPACE(){var v=0;try{v=+localStorage.getItem(K+'_dmpace')}catch(e){}return v>0?v:5}
+function dmToday(){var t=today(),n=0;all().forEach(function(r){if(r.dmOn===t&&r.dm==='sent')n++});return n}
+function dmMsg(r){var T=(MQ.dm||{}).body||'Hi! This is {sender} at {restaurant}. We are a neighbor, about {miles} from you. If your team ever wants lunch or a place to get together, come see us or call {phone}. If you would rather not hear from us, just say so and we will not write again.';var snd='';try{snd=localStorage.getItem(K+'_sender')||''}catch(e){}var d=dist(r);return T.replace(/\{restaurant\}/g,NAME).replace(/\{business\}/g,r.name).replace(/\{sender\}/g,snd||'[your name]').replace(/\{phone\}/g,{{json:phone}}).replace(/\{city\}/g,CITY).replace(/\{miles\}/g,d!=null?(Math.round(d*10)/10)+' miles':'a short drive')}
+function dm(){var c=$('dmCur');c.textContent='';var n=dmToday(),q=all().filter(function(r){return r.ig&&!r.dm&&(r.status||'new')!=='dnc'&&(r.status||'new')!=='notint'&&!r.sample}).sort(function(a,b){var x=dist(a),y=dist(b);return (a.dmSkip||0)-(b.dmSkip||0)||(x==null?999:x)-(y==null?999:y)});
+ var q2=all().filter(function(r){return r.ig&&!r.dm&&(r.status||'new')!=='dnc'&&(r.status||'new')!=='notint'&&r.sample});if(!q.length)q=q2;
+ if(n>=DMPACE()){c.appendChild(el('p','muted','Done for today: you sent '+n+'. Come back tomorrow.'));return}
+ if(!q.length){c.appendChild(el('p','muted','No businesses with an Instagram handle are waiting. Search an area, add a list, or add a handle to a business above.'));return}
+ var r=q[0],m=dmMsg(r);c.appendChild(el('div','muted','Message '+(n+1)+' of '+DMPACE()+' today \u00b7 '+q.length+' waiting'));c.appendChild(el('h4',null,r.name));c.appendChild(el('div','sub','@'+r.ig+(dist(r)!=null?' \u00b7 '+(Math.round(dist(r)*10)/10)+' miles away':'')));var b=el('div','msgbox',m);b.style.margin='8px 0';c.appendChild(b);
+ var row=el('div','row'),cp=el('button','btn alt','Copy the message');cp.type='button';cp.addEventListener('click',function(){copy(m,'Message copied')});
+ var op=link('Open their Instagram','https://www.instagram.com/'+r.ig+'/',1);op.className='btn alt';
+ var dn=el('button','btn','I sent the message');dn.type='button';dn.addEventListener('click',function(){r.dm='sent';r.dmOn=today();sv();draw();toast('Marked as sent')});
+ var sk=el('button','btn alt','Not now');sk.type='button';sk.addEventListener('click',function(){r.dmSkip=Date.now();sv();draw(true)});
+ var wr=el('button','btn alt','Wrong handle');wr.type='button';wr.addEventListener('click',function(){r.ig='';sv();draw();toast('Handle removed')});
+ row.appendChild(cp);row.appendChild(op);c.appendChild(row);var row2=el('div','row');row2.appendChild(dn);row2.appendChild(sk);row2.appendChild(wr);c.appendChild(row2);
+ c.appendChild(el('p','muted','Not now moves it to the end of the line. Wrong handle removes the handle. A business that answers or asks you to stop: set its status to Do not contact.'))}
+function copy(t,msg){function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Press and hold to copy')}a.remove()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg)},fb)}else fb()}
+/* ---------------- draw ---------------- */
+function draw(keep){stats();var a=all();var f=facets(a);opts($('fcity'),f.c,'Any city',FS.city);opts($('fstate'),f.s,'Any state',FS.state);opts($('ftype'),f.t,'Any kind',FS.type);
+ VIEW=sorted(a.filter(matches));var N=VIEW.length,pg=Math.max(1,Math.ceil(N/PER));if(page>=pg)page=pg-1;
+ var act=[];for(var k in FS)if(k!=='sort'&&k!=='has'&&FS[k])act.push(k);for(var h in FS.has)if(FS.has[h])act.push(h);
+ $('fcnt').textContent=N+' of '+a.length+' businesses match'+(act.length?' ('+act.length+' filter'+(act.length>1?'s':'')+' on)':'')+'.';
+ var cf=facets(VIEW);bars($('barsT'),'Kinds of business',cf.t,'type',6);bars($('barsC'),'Cities',cf.c,'city',6);
+ var cityF=$('cityF');cityF.textContent='';
+ var res=$('res');res.textContent='';if(!N){var e=el('div','card');e.appendChild(el('h3',null,a.length?'Nothing matches':'Your database is empty'));e.appendChild(el('p','muted',a.length?'Try fewer filters or press Clear all filters.':'Search an area above, add a list, or press Show me a demo to try it out.'));res.appendChild(e)}
+ VIEW.slice(page*PER,page*PER+PER).forEach(function(r){res.appendChild(card(r))});
+ var p=$('pager');p.textContent='';if(N>PER){var pv=el('button','btn alt','Previous');pv.type='button';pv.disabled=page===0;pv.addEventListener('click',function(){page--;draw();$('res').scrollIntoView()});var nx=el('button','btn alt','Next');nx.type='button';nx.disabled=page>=pg-1;nx.addEventListener('click',function(){page++;draw();$('res').scrollIntoView()});p.appendChild(pv);p.appendChild(el('span',null,'Page '+(page+1)+' of '+pg));p.appendChild(nx)}
+ $('bulk').classList.toggle('hide',!N);
+ if(!keep)radar(VIEW);dm()}
+/* ---------------- search an area ---------------- */
+var KINDS=[['Food and drink',['["amenity"~"^(restaurant|fast_food|cafe|bar|pub|food_court|ice_cream|biergarten)$"]']],['Shops',['["shop"]']],['Offices',['["office"]']],['Health',['["amenity"~"^(dentist|doctors|clinic|pharmacy|veterinary|hospital)$"]','["healthcare"]']],['Hotels',['["tourism"~"^(hotel|motel|hostel|guest_house|apartment|attraction)$"]']],['Gyms and fun',['["leisure"~"^(fitness_centre|sports_centre|golf_course|bowling_alley|amusement_arcade|dance)$"]']],['Trades',['["craft"]']],['Banks and cars',['["amenity"~"^(bank|car_wash|car_rental|car_repair)$"]']],['Schools',['["amenity"~"^(school|college|university|childcare|kindergarten)$"]']]];
+var KSEL={0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1};
+(function(){var b=$('kinds');KINDS.forEach(function(k,i){var x=el('button',null,k[0]);x.type='button';x.setAttribute('aria-pressed',KSEL[i]?'true':'false');x.addEventListener('click',function(){KSEL[i]=!KSEL[i];x.setAttribute('aria-pressed',KSEL[i]?'true':'false')});b.appendChild(x)})})();
+var HAS=[['email','Email'],['phone','Phone'],['web','Website'],['ig','Instagram'],['fb','Facebook']];
+(function(){var b=$('has');HAS.forEach(function(h){var x=el('button',null,h[1]);x.type='button';x.setAttribute('aria-pressed','false');x.addEventListener('click',function(){FS.has[h[0]]=!FS.has[h[0]];x.setAttribute('aria-pressed',FS.has[h[0]]?'true':'false');page=0;draw()});b.appendChild(x)})})();
+function fromTags(e,t){var la=e.lat!=null?e.lat:(e.center&&e.center.lat),lo=e.lon!=null?e.lon:(e.center&&e.center.lon);
+ var ty=t.amenity||t.shop||t.office||t.craft||t.tourism||t.healthcare||t.leisure||'business';
+ return {name:t.name,email:t.email||t['contact:email'],phone:t.phone||t['contact:phone']||t['phone:mobile']||t['contact:mobile'],web:t.website||t['contact:website']||t.url,ig:t['contact:instagram']||t.instagram,fb:t['contact:facebook']||t.facebook,street:[t['addr:housenumber'],t['addr:street']].filter(Boolean).join(' '),city:t['addr:city'],state:t['addr:state'],zip:t['addr:postcode'],type:String(ty).replace(/_/g,' '),lat:la,lon:lo,osm:e.type.charAt(0)+e.id,how:'map'}}
+async function geocode(q){var g=DB.geoCache||(DB.geoCache={});if(g[q])return g[q];var r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q='+encodeURIComponent(q));if(!r.ok)throw 0;var j=await r.json();if(!j.length)return null;g[q]={lat:+j[0].lat,lon:+j[0].lon};sv();return g[q]}
+async function ensureHome(){if(DB.geo&&DB.geo.q===MQ.center&&DB.geo.lat!=null)return;try{if(!(DB.geoCache&&DB.geoCache[MQ.center]))await new Promise(function(r){setTimeout(r,1100)});var g=await geocode(MQ.center);if(g){DB.geo={q:MQ.center,lat:g.lat,lon:g.lon};sv()}}catch(e){}}
+async function search(){var b=$('sgo'),s=$('sst'),sel=Object.keys(KSEL).filter(function(i){return KSEL[i]});if(!sel.length){s.textContent='Choose at least one kind of business.';return}
+ var qs=$('sq').value.trim();if(!qs){s.textContent='Type an address, zip code or city.';return}
+ b.disabled=true;s.textContent='Finding the spot\u2026';
+ try{var g=await geocode(qs);if(!g){s.textContent='Could not find that place. Try an address with the city.';b.disabled=false;return}
+  if(!DB.geo||DB.geo.lat==null){await ensureHome()}
+  var R=Math.round(+$('srad').value*1609.34),parts=[];sel.forEach(function(i){KINDS[i][1].forEach(function(f){parts.push('nwr["name"]'+f+'(around:'+R+','+g.lat+','+g.lon+');')})});
+  var lim=+$('slim').value,q='[out:json][timeout:90];('+parts.join('')+');out center tags '+lim+';';s.textContent='Listing businesses\u2026 this can take up to a minute.';
+  var o=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q));if(!o.ok)throw 0;var oj=await o.json(),els=oj.elements||[],nw=0,up=0,seen=0,only=$('sonly').checked;
+  els.forEach(function(e){var t=e.tags||{};if(!t.name)return;var r=fromTags(e,t);if(r.lat==null)return;if(only&&!(cleanEmail(r.email)||cleanPhone(r.phone)||cleanWeb(r.web)||cleanIg(r.ig)))return;seen++;var x=upsert(r);if(x==='new')nw++;else if(x==='upd')up++});
+  sv();page=0;draw();s.textContent='Found '+seen+' businesses. '+nw+' new, '+up+' filled in with details you did not have.'+(els.length>=lim?' That hit your limit of '+lim+', so pick a smaller distance or fewer kinds. Start small and grow the distance a step at a time to see the rest.':'')}
+ catch(e){s.textContent='That did not work right now. The map services may be busy. Please try again in a minute, or choose a smaller distance.'}
+ b.disabled=false}
+/* ---------------- where I am (GPS), one tap to confirm ---------------- */
+function where(auto){var box=$('locBox');if(!navigator.geolocation){if(!auto)box.textContent='This phone or browser cannot share its location.';return}
+ if(!auto){box.textContent='Finding where you are\u2026 (your phone may ask you to allow it)'}
+ navigator.geolocation.getCurrentPosition(function(p){var la=p.coords.latitude,lo=p.coords.longitude;
+  fetch('https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&addressdetails=1&lat='+la+'&lon='+lo).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var a=j.address||{},st=[a.house_number,a.road].filter(Boolean).join(' '),ci=a.city||a.town||a.village||a.hamlet||a.suburb||'',lab=[st,ci,[a.state,a.postcode].filter(Boolean).join(' ')].filter(Boolean).join(', ')||j.display_name;if(!lab)throw 0;lab=txt(lab,120);
+   box.textContent='';var b=el('button','btn big','You are near '+lab+'. Tap to use it.');b.type='button';b.addEventListener('click',function(){$('sq').value=lab;var g=DB.geoCache||(DB.geoCache={});g[lab]={lat:la,lon:lo};sv();box.textContent='Using '+lab+'. Pick a distance and press Search.'});box.appendChild(b)})
+  .catch(function(){box.textContent='Found you, but could not turn it into an address. Type an address or a zip code instead.'})},
+ function(e){box.textContent=e&&e.code===1?'Location is turned off for this page. Allow it in your browser settings, or type an address or zip code.':'Could not find where you are. Type an address or a zip code instead.'},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+$('loc').addEventListener('click',function(){where(false)});
+try{if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(function(r){if(r.state==='granted')where(true)})}catch(e){}
+$('first').addEventListener('click',async function(){var b=$('first');$('srad').value='0.5';$('slim').value='1000';$('sq').value=MQ.center;Object.keys(KSEL).forEach(function(i){KSEL[i]=1});[].forEach.call($('kinds').querySelectorAll('button'),function(x){x.setAttribute('aria-pressed','true')});$('sonly').checked=false;b.disabled=true;$('fst2').textContent='Working\u2026 this can take up to a minute.';await search();b.disabled=false;$('fst2').textContent=$('sst').textContent;window.scrollTo(0,$('fq').getBoundingClientRect().top+window.scrollY-70)});
+/* ---------------- CSV ---------------- */
+function csvRows(txt){var rows=[],row=[],f='',q=false;txt=txt.replace(/^\ufeff/,'');for(var i=0;i<txt.length;i++){var ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;row.push(f);f='';if(row.some(function(x){return x.trim()}))rows.push(row);row=[]}else f+=ch}row.push(f);if(row.some(function(x){return x.trim()}))rows.push(row);return rows}
+var SYN={name:/^(name|business|company|business name)/,email:/mail/,phone:/(phone|tel|mobile|cell)/,web:/(web|site|url)/,ig:/(insta|\big\b)/,fb:/(face|\bfb\b)/,street:/^(address|street|addr)/,city:/city|town/,state:/^(state|st$|province)/,zip:/(zip|postal)/,type:/^(type|category|kind)/,lat:/^lat/,lon:/^(lon|lng)/};
+function doImport(txt){var R=csvRows(txt);if(!R.length)return 'Nothing to add.';var h=R[0].map(function(x){return x.trim().toLowerCase()}),idx={},hasH=h.some(function(x){return /name|mail|phone|insta|zip|address/.test(x)});
+ if(hasH){for(var f in SYN){idx[f]=h.findIndex(function(x){return SYN[f].test(x)})}}else{idx={name:0,email:1,phone:2}}
+ var n=0,u=0,skip=0,body=hasH?R.slice(1):R;body.forEach(function(r){var o={};for(var f in idx)o[f]=idx[f]>-1?r[idx[f]]:'';o.how='csv';var x=upsert(o);if(x==='new')n++;else if(x==='upd')u++;else skip++});sv();draw();return n+' added, '+u+' updated with new details, '+skip+' skipped (nothing new, on your do-not-contact list, or no usable details).'}
+$('imp').addEventListener('click',function(){var f=$('file').files[0],p=$('paste').value;if(f){var fr=new FileReader();fr.onload=function(){$('ist').textContent=doImport(String(fr.result));$('file').value=''};fr.readAsText(f)}else if(p.trim()){$('ist').textContent=doImport(p);$('paste').value=''}else $('ist').textContent='Choose a file or paste a list first.'});
+function cell(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+function csvOut(list,file){var out=[['Name','Phone','Email','Instagram','Website','Facebook','Street','City','State','Zip','Type','Miles','Status','Instagram message','Emailed on','Source','Note']].concat(list.filter(function(r){return !r.sample}).map(function(r){var d=dist(r);return [r.name,fmtPhone(r.phone||''),r.email,r.ig?'@'+r.ig:'',r.web,r.fb,r.street||r.addr,r.city,r.state,r.zip,r.type,d==null?'':Math.round(d*100)/100,STL[r.status||'new']||r.status,r.dm==='sent'?'sent '+(r.dmOn||''):'',r.sentOn||'',r.how||'',r.note||'']}));
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(function(r){return r.map(cell).join(',')}).join('\r\n')],{type:'text/csv'}));a.download=file;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+$('dlF').addEventListener('click',function(){csvOut(VIEW,'business-results.csv')});$('dlA').addEventListener('click',function(){csvOut(all(),'business-database.csv')});
+$('cpE').addEventListener('click',function(){var l=VIEW.filter(function(r){return r.email&&!r.sample}).map(function(r){return r.email});if(!l.length){toast('No emails in these results');return}copy(l.join('\n'),l.length+' emails copied')});
+$('cpP').addEventListener('click',function(){var l=VIEW.filter(function(r){return r.phone&&!r.sample}).map(function(r){return fmtPhone(r.phone)});if(!l.length){toast('No phone numbers in these results');return}copy(l.join('\n'),l.length+' phone numbers copied')});
+/* ---------------- add by hand ---------------- */
+$('madd').addEventListener('click',function(){var o={name:$('mn').value,phone:$('mp').value,email:$('me').value,ig:$('mi').value,city:$('mc').value,state:$('ms').value,zip:$('mz').value,how:'hand'};var x=upsert(o);var s=$('mst');if(x==='new'){sv();draw();s.textContent='Added.';['mn','mp','me','mi','mc','ms','mz'].forEach(function(i){$(i).value=''})}else s.textContent=x==='upd'?'That business was already there. Missing details were filled in.':'Add at least a name and one detail, such as a phone number.';if(x==='upd'){sv();draw()}});
+/* ---------------- database (shared with the email queue); saves by itself ---------------- */
+var ASV=0,ASN=0;function autoSaveSoon(){clearTimeout(ASV);ASV=setTimeout(autoSave,1800)}
+function autoSave(){var st=$('dsst');if(!window.RR||!RR.signedIn||!RR.signedIn())return;var rows={},n=0;all().forEach(function(r){if(r.sample)return;rows[fbKey(r.key)]=r;n++});if(!n)return;var dn={};Object.keys(DB.dnc).forEach(function(e){dn[fbKey(e)]=e});
+ RR.db('PATCH','jm_mailqueue/rows',rows).then(function(r){var m=dbMsg(r);if(m){st.textContent='Saved on this device. '+m;return}return RR.db('PATCH','jm_mailqueue/dnc',dn).then(function(r2){st.textContent=dbMsg(r2)||('Saved automatically ('+n+' businesses, also in the database).')})}).catch(function(){})}
+function withPin(go){var st=$('dsst');if(!window.RR){st.textContent='The sign-in did not load. Check your connection and reload.';return}
+ if(RR.signedIn()){go();return}RR.gate({title:NAME+' business database',sub:'Type your PIN.',email:RR.TREASURER.email,salt:RR.TREASURER.salt,onOK:go})}
+function dbMsg(r){if(r.status===200)return null;if(r.status===401||r.status===403)return 'The database is not switched on for this list yet. That is the one-time step on your Mac. Your list is still saved on this device.';if(r.status===0)return 'No connection. Try again.';return 'The database said no (code '+r.status+'). Your list is still saved on this device.'}
+$('loadDb').addEventListener('click',function(){var st=$('dsst');withPin(function(){st.textContent='Loading\u2026';RR.db('GET','jm_mailqueue/rows').then(function(r){var m=dbMsg(r);if(m){st.textContent=m;return}var n=0;Object.keys(r.json||{}).forEach(function(k){var x=r.json[k];if(!x||typeof x!=='object')return;var key=x.key||x.email||k;if(!DB.rows[key]){x.key=key;var o=norm(x);o.key=key;['added','status','dm','dmOn','sentOn','sentAt','followOn','note'].forEach(function(f){if(x[f]!==undefined)o[f]=x[f]});if(!o.added)o.added=Date.now();if(!o.status)o.status='new';if(!o.addr)o.addr=txt(x.addr,120);if(x.miles!=null&&o.lat==null)o.miles=x.miles;DB.rows[key]=o;n++}});
+ return RR.db('GET','jm_mailqueue/dnc').then(function(r2){Object.keys(r2.json||{}).forEach(function(k){DB.dnc[r2.json[k]]=1});sv();draw();st.textContent='Loaded '+n+' new businesses from the database.'})})})});
+/* ---------------- demo (made-up businesses, never saved) ---------------- */
+$('demoOn').addEventListener('click',function(){var h=home()||(HOME=DEMO_HOME);var N=['Sample Coffee House|cafe','Sample Dental Office|dentist','Sample Law Office|office','Sample Hotel|hotel','Sample Gym|fitness centre','Sample Pizza|restaurant','Sample Salon|shop','Sample Bank|bank','Sample Auto Repair|car repair','Sample Bakery|shop','Sample Pharmacy|pharmacy','Sample Church Hall|office','Sample Insurance|office','Sample Bar|bar','Sample Realty|office','Sample Vet Clinic|veterinary','Sample Florist|shop','Sample Tire Shop|shop','Sample Accounting|office','Sample Yoga|fitness centre','Sample Print Shop|shop','Sample Taco Stand|fast food','Sample Daycare|childcare','Sample Hardware|shop'];
+ var C=[['Henderson','NV','89015'],['Henderson','NV','89011'],['Henderson','NV','89014'],['Las Vegas','NV','89121'],['Boulder City','NV','89005'],['Las Vegas','NV','89123']],ST=['Main St','Water St','Boulder Hwy','Sunset Rd','Pecos Rd','Horizon Ridge Pkwy'];
+ N.forEach(function(x,i){var p=x.split('|'),c=C[i%C.length],ang=i*2.399,d=0.4+((i*37)%230)/10;var o={name:p[0],type:p[1],street:(100+i*17)+' '+ST[i%ST.length],city:c[0],state:c[1],zip:c[2],lat:h.lat+Math.cos(ang)*d/69,lon:h.lon+Math.sin(ang)*d/(69.17*Math.cos(h.lat*Math.PI/180)),phone:'702555'+('000'+(i*3+10)).slice(-4),how:'demo',osm:'demo'+i};
+  if(i%2===0)o.email='hello'+i+'@sample-business.example';if(i%3===0)o.ig='sample_business_'+i;if(i%4===1)o.web='https://sample-business-'+i+'.example';if(i%5===0)o.fb='https://www.facebook.com/samplebusiness'+i;
+  var k=upsert(o,true)});sv();draw();toast('Demo added')});
+$('demoOff').addEventListener('click',function(){Object.keys(DB.rows).forEach(function(k){if(DB.rows[k].sample)delete DB.rows[k]});sv();draw();toast('Demo removed')});
+/* ---------------- wire the filters ---------------- */
+function bind(id,key,ev){$(id).addEventListener(ev||'input',function(){FS[key]=$(id).value.trim();page=0;draw()})}
+bind('fq','q');bind('fzip','zip');bind('fphone','phone');bind('faddr','addr');bind('fcity','city','change');bind('fstate','state','change');bind('ftype','type','change');bind('fdist','dist','change');bind('fstat','stat','change');bind('fsort','sort','change');
+$('fclear').addEventListener('click',function(){FS={q:'',city:'',state:'',zip:'',phone:'',addr:'',type:'',dist:'',stat:'',has:{},sort:FS.sort};['fq','fzip','fphone','faddr','fdist','fstat'].forEach(function(i){$(i).value=''});$('has').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false')});page=0;draw()});
+var dp=$('dpace');dp.value=String(DMPACE());if(dp.value!==String(DMPACE())){var o=el('option',null,DMPACE()+' a day');o.value=String(DMPACE());dp.appendChild(o);dp.value=String(DMPACE())}dp.addEventListener('change',function(){try{localStorage.setItem(K+'_dmpace',dp.value)}catch(e){}draw(true)});
+ld();
+draw();ensureHome().then(function(){if(home())draw()});
+})();
+</script>
+</body>
+</html>

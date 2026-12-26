@@ -494,7 +494,7 @@ def build(slug):
             continue
         if tf == 'crm.html' and not ctx['crm']:
             continue
-        if tf == 'mailqueue.html' and not ctx['mq']:
+        if tf in ('mailqueue.html', 'database.html') and not ctx['mq']:
             continue
         if os.path.isdir(os.path.join(tdir, tf)):
             continue

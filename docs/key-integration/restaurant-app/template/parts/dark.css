@@ -178,3 +178,6 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 @media (max-width:420px){#menuBox .it{grid-template-columns:88px minmax(0,1fr) auto!important}#menuBox .it .ith,#menuBox .it .noph.ith{width:88px!important;height:88px!important}}
 #menuBox .it .ac{align-self:end;justify-self:end}#menuBox .stp{border-radius:10px}#menuBox .stp button{width:34px!important;height:34px!important;font-size:20px!important}#menuBox .stp .qn{min-width:30px;text-align:center;font:900 16px Lato,system-ui,sans-serif;cursor:pointer;color:#1d1a12;user-select:none}
 #menuBox .stp button:disabled{opacity:.45}
+
+/* hours are always shown, no drop-down (Shane 2026-12-25: "I don't want people to miss that part") */
+.lcard .hrsbox{margin-top:10px;border-top:1px dotted #8fbfa0;padding-top:8px}.lcard .hrsh{display:block;text-align:center;font-weight:900;color:var(--green);font-size:16px;margin:0 0 6px}

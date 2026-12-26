@@ -4,41 +4,41 @@
   "n": "Garlic Bread",
   "d": "4 pieces, fresh from the oven",
   "c": 395,
-  "img": "img/logo-round.png"
+  "img": "img/garlicbread.jpg"
  },
  {
   "id": "cn",
   "n": "Cannolis",
   "d": "Made fresh",
   "c": 995,
-  "img": "img/logo-round.png"
+  "img": "img/cannoli.jpg"
  },
  {
   "id": "bg",
   "n": "Classic Burger",
   "d": "Juicy, grilled to order",
   "c": 1395,
-  "img": "img/logo-round.png"
+  "img": "img/real-burger.jpg"
  },
  {
   "id": "wg",
   "n": "Wings, 1 lb",
   "d": "Your choice of signature sauce",
   "c": 1800,
-  "img": "img/logo-round.png"
+  "img": "img/real-wings-orange.jpg"
  },
  {
   "id": "rb",
   "n": "Roast Beef on Weck",
   "d": "On a Kimmelweck roll, with au jus",
   "c": 1995,
-  "img": "img/logo-round.png"
+  "img": "img/roastbeef.jpg"
  },
  {
   "id": "pz",
   "n": "16\" NY Cheese Pizza",
   "d": "Traditional New York style",
   "c": 2195,
-  "img": "img/logo-round.png"
+  "img": "img/real-pizza-slice.jpg"
  }
 ]
