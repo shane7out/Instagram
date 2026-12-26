@@ -431,7 +431,7 @@ def derive(b):
     c['site_pages'] = bool(b.get('sitePages', True) and d.get('locations'))
     c['order_tools'] = any(l.get('order', True) is not False for l in d.get('locations', []))
     c['order_locs'] = [{'id': l['id'], 'n': l['n']} for l in d.get('locations', []) if l.get('order', True) is not False]
-    c['owner_tab_cols'] = 3 if (c['tables_ui'] or c['team'] or c['order_tools']) else 4
+    c['owner_tab_cols'] = 3
     c['owner_first_receipts'] = 'false' if c['tables_ui'] else 'true'
     c['owner_v1_hide'] = ' class="hide"' if c['tables_ui'] else ''
     c['loc_names'] = {l['id']: l['n'] for l in d.get('locations', [])}
