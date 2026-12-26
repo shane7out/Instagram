@@ -25,7 +25,8 @@
   ],
   "b1": "#2a1712",
   "b2": "#a3401d",
-  "bdark": false
+  "bdark": false,
+  "pat": "chev"
  },
  {
   "id": "tt-terrace",
@@ -37,7 +38,8 @@
   "invited": true,
   "b1": "#5a3022",
   "b2": "#c47a53",
-  "bdark": false
+  "bdark": false,
+  "pat": "leaf"
  },
  {
   "id": "panevino",
@@ -61,7 +63,8 @@
   ],
   "b1": "#4a1626",
   "b2": "#8a2f45",
-  "bdark": false
+  "bdark": false,
+  "pat": "diamond"
  },
  {
   "id": "milk-cow",
@@ -79,7 +82,8 @@
   ],
   "b1": "#f7dbe5",
   "b2": "#d9a9bd",
-  "bdark": true
+  "bdark": true,
+  "pat": "dots"
  },
  {
   "id": "ay-mexican-food",
@@ -91,7 +95,8 @@
   "invited": true,
   "b1": "#17503a",
   "b2": "#b3402a",
-  "bdark": false
+  "bdark": false,
+  "pat": "sun"
  },
  {
   "id": "vitos-tacos",
@@ -113,7 +118,8 @@
   ],
   "b1": "#7a2b0e",
   "b2": "#e0891e",
-  "bdark": false
+  "bdark": false,
+  "pat": "chev"
  },
  {
   "id": "aspire-coffee",
@@ -138,7 +144,8 @@
   ],
   "b1": "#33200f",
   "b2": "#8b5e3c",
-  "bdark": false
+  "bdark": false,
+  "pat": "dots"
  },
  {
   "id": "ethos",
@@ -152,7 +159,8 @@
   "c2": "#0d3550",
   "b1": "#27403b",
   "b2": "#7fa196",
-  "bdark": false
+  "bdark": false,
+  "pat": "leaf"
  },
  {
   "id": "poke-heaven",
@@ -176,7 +184,8 @@
   "b1": "#0b4f5e",
   "b2": "#1aa3a3",
   "bdark": false,
-  "yelp": "https://yelp.to/GpvsyRFgWr"
+  "yelp": "https://yelp.to/GpvsyRFgWr",
+  "pat": "wave"
  },
  {
   "id": "ocean-prime",
@@ -196,7 +205,8 @@
   "ig": "oceanprime",
   "b1": "#17130c",
   "b2": "#8a7440",
-  "bdark": false
+  "bdark": false,
+  "pat": "grid"
  },
  {
   "id": "mia-ava",
@@ -216,6 +226,7 @@
   "ig": "miaavaeastcoast",
   "b1": "#1f1a1a",
   "b2": "#a82a22",
-  "bdark": false
+  "bdark": false,
+  "pat": "stripe"
  }
 ]
