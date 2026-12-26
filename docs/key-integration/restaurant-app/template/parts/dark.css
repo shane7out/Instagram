@@ -181,3 +181,19 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 
 /* hours are always shown, no drop-down (Shane 2026-12-25: "I don't want people to miss that part") */
 .lcard .hrsbox{margin-top:10px;border-top:1px dotted #8fbfa0;padding-top:8px}.lcard .hrsh{display:block;text-align:center;font-weight:900;color:var(--green);font-size:16px;margin:0 0 6px}
+
+/* Shane 2026-12-26: the price sits right above the quantity number, one tidy block on the right of each row */
+#menuBox .it{grid-template-areas:"th nm ac" "th ds ac"!important}
+#menuBox .it .ac{grid-area:ac!important;align-self:center!important;justify-self:end!important;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:98px}
+#menuBox .it .ac .pr{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important;text-align:center;line-height:1.1}
+/* Shane 2026-12-26 (chose style E, "big picture on top, wide amount bar"): each dish is a calm stack: the big picture across the top (4 by 3, Shane: "really big pictures"), the name, the description, then one last line with the price at the bottom left and the minus, number and plus at the far right. Nothing sits side by side, so nothing is crunched. */
+#menuBox .it{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"th th" "nm nm" "ds ds" "pr ac"!important;grid-template-rows:auto!important;row-gap:6px!important;column-gap:12px!important;padding:14px 12px!important;align-items:start!important;align-content:start!important}
+#menuBox .it .ith,#menuBox .it .noph.ith{width:100%!important;height:auto!important;aspect-ratio:4/3;border-radius:14px;object-fit:cover}
+#menuBox .it .nmb,#menuBox .it .dsc{min-width:0;overflow-wrap:break-word;text-align:left}
+#menuBox .it .nmb{font-size:17px;line-height:1.25;text-wrap:balance;align-self:start!important}
+#menuBox .it .dsc{font-size:14px;line-height:1.35;align-self:start!important}
+#menuBox .it .ac{display:contents}
+#menuBox .it .ac .pr{grid-area:pr;font-size:20px;line-height:1.2;align-self:center;justify-self:start;white-space:nowrap}
+#menuBox .it .stp{grid-area:ac;justify-self:end;align-self:center;width:144px;justify-content:space-between;margin-top:6px;flex-direction:row;border-radius:10px}
+#menuBox .it .stp button{width:44px!important;height:38px!important;font-size:22px!important}
+#menuBox .it .stp .qn{flex:1;min-width:0!important;text-align:center;display:block}

@@ -814,8 +814,8 @@ body:not(.guest) .guestok,body:not(.guest) .gonly{display:none!important}body.gu
  window.addEventListener('resize',function(){var B=$('popBox');if(B)fitGrid(B,GRIDMAX);var R=$('rewards');if(R)fitGrid(R,2)});
  function renderMenu(){var B=$('menuBox'),sy=window.pageYOffset;B.textContent='';
   var shown=0;MENU.forEach(function(g,gi){var d=el('details'),before=shown;if(openCats[gi]!==false||MQ)d.open=true;d.addEventListener('toggle',function(){openCats[gi]=d.open});d.appendChild(el('summary',null,g.c));
-   g.i.forEach(function(x){if(MQ&&(x[1]+' '+(x[2]||'')+' '+g.c).toLowerCase().indexOf(MQ)<0)return;shown++;var q=S.cart[x[0]]||0,row=el('div','it');var th=picEl(x[0],'ith');row.appendChild(th);var nb2=el('b','nmb',x[1]);row.appendChild(nb2);row.appendChild(el('small','dsc',x[2]||' '));row.appendChild(el('div','pr',x[3]==null?'Tuesdays':usd(x[3])));
-    var ac=el('div','ac');
+   g.i.forEach(function(x){if(MQ&&(x[1]+' '+(x[2]||'')+' '+g.c).toLowerCase().indexOf(MQ)<0)return;shown++;var q=S.cart[x[0]]||0,row=el('div','it');var th=picEl(x[0],'ith');row.appendChild(th);var nb2=el('b','nmb');nb2.textContent=x[1];row.appendChild(nb2);row.appendChild(el('small','dsc',x[2]||' '));
+    var ac=el('div','ac');ac.appendChild(el('div','pr',x[3]==null?'Tuesdays':usd(x[3])));
     if(x[3]==null){row.appendChild(ac);d.appendChild(row);return}
     var st=el('div','stp'),mn=el('button','mn','\u2212'),pl=el('button','pl','+'),qn=el('span','qn',String(q));mn.type='button';pl.type='button';mn.setAttribute('aria-label','One less '+x[1]);pl.setAttribute('aria-label','One more '+x[1]);if(!q)mn.disabled=true;qn.setAttribute('role','button');qn.setAttribute('tabindex','0');qn.setAttribute('aria-label','Add one '+x[1]+', now '+q);
      var addOne=function(){S.cart[x[0]]=(S.cart[x[0]]||0)+1;save();renderMenu();updateCart();joinNudge()};
