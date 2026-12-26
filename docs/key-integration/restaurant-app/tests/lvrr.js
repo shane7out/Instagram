@@ -95,6 +95,8 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok(!(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped'))), w + ' Back to the card flips it again');
         ok(/842 S Boulder Hwy/.test(await p.textContent('#list')) && !!(await p.$('#list a[href*="johnnymacswings"]')) && !!(await p.$('#list .yth img')), w + ' the directory shows the picture, address and website');
     await p.click('#list [data-map=johnnymacs]'); ok(await p.$eval('#list .ymapw iframe', f => /google\.com\/maps\?q=842/.test(f.src)), w + ' See on the map opens a zoomable map of the address');
+    await p.fill('#fq', 'poke'); ok(/on Yelp/.test(await p.textContent('#list')) && !!(await p.$('#list .ylog')) && !!(await p.$('#list a[href*="yelp"]')) && /4\.7/.test(await p.textContent('#list .ystars').then(()=>p.$eval('#list .ystars', e => e.getAttribute('aria-label')))), w + ' the Yelp rating is clearly labelled as coming from Yelp, with a link');
+    ok(await p.$eval('#list .yini', e => !/(243|201|75)/.test(getComputedStyle(e).backgroundImage.replace(/\s/g,'')) && !/f3c94b|fff3ae/i.test(getComputedStyle(e).backgroundImage)), w + ' no gold on the restaurant rows, gold stays on the cards');
     await p.fill('#fq', 'vito'); ok((await p.$$('#list .card')).length === 1 && /Vito/.test(await p.textContent('#list')), w + ' search by name');
     await p.fill('#fq', '89015'); ok((await p.$$('#list .card')).length === 1 && /Johnny/.test(await p.textContent('#list')), w + ' search by zip code');
     await p.fill('#fq', 'zzzz'); ok(/No restaurants match/.test(await p.textContent('#list')), w + ' search with no match says so');
