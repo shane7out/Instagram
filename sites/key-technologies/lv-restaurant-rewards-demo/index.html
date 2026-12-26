@@ -211,7 +211,7 @@ function drawList(){
   if(dm!=null)d.insertBefore(el('p',null,'About '+(Math.round(dm*10)/10)+' miles from you.'),h);
   c.appendChild(d);L.appendChild(c)});
  if(!shown){L.appendChild(el('div','card','No restaurants match. Try a shorter search or a longer distance.'))}
- var fm=$('fmsg');if(fm&&FS&&rad&&noD)fm.textContent='Using your location. '+noD+' restaurant'+(noD>1?'s':'')+' shown without a distance because its exact spot is not set yet.'}
+ var fm=$('fmsg');if(fm&&FS&&rad&&noD)fm.textContent=noD>1?'Using your location. These '+noD+' businesses are listed without a distance because their exact spots are not set yet.':'Using your location. This business is listed without a distance because its exact spot is not set yet.'}
 
 function drawWallet(){
  var j=!!S;
