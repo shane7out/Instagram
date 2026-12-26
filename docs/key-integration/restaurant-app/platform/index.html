@@ -116,7 +116,7 @@ ul.act small{display:block;color:var(--muted)}
 <div id="list"></div>
 
 <div class="card">
- <h2>More restaurants are coming</h2>
+ <h2>More restaurants are coming soon</h2>
  <p class="sub" style="margin:0">Each restaurant agrees before it is listed, and chooses which credit it accepts.</p>
 </div>
 
@@ -136,23 +136,23 @@ var S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 if(!S||typeof S.shared!=='number')S=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function own(r){try{var o=JSON.parse(localStorage.getItem(r.key)||'null');if(o&&o.on&&typeof o.pts==='number')return o.pts;if(o&&typeof o.pts==='number')return o.pts}catch(e){}return null}
-function icon(r){var i=document.createElement('img');i.src=r.icon;i.alt='';i.width=48;i.height=48;i.loading='lazy';return i}
+function icon(r){if(!r.icon){var d=el('div','ic',r.name.replace(/[^A-Z]/g,'').slice(0,2));d.style.cssText='font:700 18px Georgia,serif;color:#fff;background:#1e5a74';return d}var i=document.createElement('img');i.src=r.icon;i.alt='';i.width=48;i.height=48;i.loading='lazy';return i}
 
 function drawList(){
  var L=$('list');L.textContent='';
  R.forEach(function(r){
   var c=el('div','card rest');
-  var im=icon(r);im.width=72;im.height=72;c.appendChild(im);
+  var im=icon(r);if(im.tagName==='IMG'){im.width=72;im.height=72}else{im.style.width='72px';im.style.height='72px';im.style.borderRadius='14px'}c.appendChild(im);
   var d=el('div');
-  if(r.example)d.appendChild(el('span','tag','Example restaurant'));
+  if(r.soon)d.appendChild(el('span','tag','Joining soon'));
   d.appendChild(el('h3',null,r.name));
   d.appendChild(el('p',null,r.kind));d.appendChild(el('p',null,r.loc));
   d.appendChild(el('p',null,r.blurb));
-  var cr=own(r);
+  var cr=r.soon?null:own(r);
   var h=el('div','here');
-  h.textContent=cr==null?'You have not opened this restaurant app yet. Your credit here starts when you do.':'Your credit here: '+usd(cr)+'. You can also use shared credit.';
+  h.textContent=r.soon?'Credit here starts when its app opens. You will see it in your wallet.':cr==null?'You have not opened this restaurant app yet. Your credit here starts when you do.':'Your credit here: '+usd(cr)+'. You can also use shared credit.';
   d.appendChild(h);
-  var a=el('a','btn alt','Open '+r.name);a.href=r.url;d.appendChild(a);
+  if(!r.soon){var a=el('a','btn alt','Open '+r.name);a.href=r.url;d.appendChild(a)}
   c.appendChild(d);L.appendChild(c)})}
 
 function drawWallet(){
@@ -166,13 +166,13 @@ function drawWallet(){
  var m=el('div');m.appendChild(el('b',null,'Shared credit'));m.appendChild(el('span','w','Works at every restaurant on this list. Never expires.'));row.appendChild(m);
  var am=el('div','amt',usd(S.shared));row.appendChild(am);box.appendChild(row);
  R.forEach(function(r){
-  var cr=own(r);if(cr!=null)total+=cr;
+  if(r.soon)return;var cr=own(r);if(cr!=null)total+=cr;
   var rw=el('div','row');rw.appendChild(icon(r));
   var mm=el('div');mm.appendChild(el('b',null,r.name+' rewards'));
   mm.appendChild(el('span','w',cr==null?'Open the app to start. Works at '+r.name+'.':'Works at '+r.name+'. '+r.expiry));
   rw.appendChild(mm);rw.appendChild(el('div','amt',cr==null?'\u2013':usd(cr)));box.appendChild(rw)});
  $('hi').textContent='Hi, '+S.name;$('tot').textContent=usd(total);
- var sel=$('us');if(!sel.options.length)R.forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent=r.name;sel.appendChild(o)});
+ var sel=$('us');if(!sel.options.length)R.forEach(function(r,i){if(r.soon)return;var o=document.createElement('option');o.value=i;o.textContent=r.name;sel.appendChild(o)});
  var A=$('act');A.textContent='';var acts=(S.act||[]).slice(0,6);$('actc').hidden=!acts.length;
  acts.forEach(function(x){var li=el('li',null,x.t);li.appendChild(el('small',null,x.d));A.appendChild(li)})}
 

@@ -1,0 +1,50 @@
+[
+ {
+  "name": "Johnny Mac's classic tee",
+  "text": "Soft cotton tee with the shamrock logo on the chest. Sizes small to 3XL.",
+  "shape": "tee",
+  "color": "#0b3d1f"
+ },
+ {
+  "name": "Game day hoodie",
+  "text": "Heavy hoodie with the logo on the front. For football Sundays and cold desert nights.",
+  "shape": "hoodie",
+  "color": "#14703f"
+ },
+ {
+  "name": "Johnny Mac's cap",
+  "text": "Adjustable cap with the logo on the front.",
+  "shape": "cap",
+  "color": "#111111"
+ },
+ {
+  "name": "Pint glass",
+  "text": "The logo on a classic pint glass. Ask about sets of four.",
+  "shape": "pint",
+  "color": "#9fd8e8"
+ },
+ {
+  "name": "Coffee mug",
+  "text": "Ceramic mug with the logo. Microwave and dishwasher safe.",
+  "shape": "mug",
+  "color": "#f3ecd2"
+ },
+ {
+  "name": "Can koozie",
+  "text": "Keeps the drink cold and the logo in your hand.",
+  "shape": "koozie",
+  "color": "#078339"
+ },
+ {
+  "name": "Bull and shamrock sticker",
+  "text": "Weatherproof sticker for a car, a cooler or a laptop.",
+  "shape": "sticker",
+  "color": "#f3ecd2"
+ },
+ {
+  "name": "Tote bag",
+  "text": "Canvas tote for takeout, groceries and the beach.",
+  "shape": "tote",
+  "color": "#e9dfbd"
+ }
+]

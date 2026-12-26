@@ -7,6 +7,10 @@ Say "ideas" or "list" and Claude shows this, short. Add new ideas the moment Sha
 3. Lease the LVR database (about 1,800 restaurant contacts) to suppliers like these, and grow the business directory ("huge"). Attorney first; no blasts without his go-ahead.
 
 ## Ideas, newest first
+- 2026-12-26 At-the-restaurant claim: location check (geofence) so a prize or bonus can only be claimed at the restaurant, a quick in-app camera photo with the time and date saved (of the place, or of them using their receipt; being in the picture is optional). Real GPS is not accurate to 5 feet: plan for about 100 m.
+- 2026-12-26 Checkout choice in Johnny Mac's cart: pay with Las Vegas Restaurant Rewards (shared coins) or with Johnny Mac's own rewards. Vanilla Rice's Hibachi House is the second restaurant on the platform (joining soon). Key Technologies stays the main brand; "Las Vegas Restaurant Rewards" is the name guests see. Other cities later, one wallet per city.
+- 2026-12-26 Johnny Mac's giveaway launch: announce it, guests scan a QR at the restaurant and join (consent), instant welcome coins; scan receipts; play the game; come back every 72, 100 and 200 hours for more coins; weekly cash drawing ($25, $50, $100) paid from the monthly fee (sweepstakes rules and the attorney first); make his locations famous.
+- 2026-12-26 Johnny Mac's merchandise: tee, hoodie, cap, pint glass, mug, koozie, sticker, tote (design previews built on his merch page); later a real shop (payment host needs Shane's OK).
 - 2026-12-26 Las Vegas Restaurant Rewards: one wallet and one directory for every restaurant (demo built; attorney and each restaurant's OK before live).
 - 2026-12-26 QR giveaway with Johnny: guests scan a QR on Johnny's phone, take a picture with him, get his rewards plus Key Rewards keys; one pool of guests across restaurants (needs a written agreement after the free 6 months).
 - 2026-12-26 Supplier outreach: wholesalers who deliver to restaurants are customers too (see reminder 2).

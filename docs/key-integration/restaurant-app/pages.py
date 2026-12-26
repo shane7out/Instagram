@@ -51,6 +51,24 @@ def _field(name, label, kind='text', need=False, ph='', opts=None, extra=''):
     return lab + inp
 
 
+_MSHAPES = {
+ 'tee': '<path d="M60 30 L85 22 Q100 38 115 22 L140 30 L174 64 L150 90 L138 78 L138 174 L62 174 L62 78 L50 90 L26 64 Z" fill="{c}" stroke="#000" stroke-opacity=".25"/>',
+ 'hoodie': '<path d="M58 40 Q100 4 142 40 L176 74 L160 156 L142 146 L142 178 L58 178 L58 146 L40 156 L24 74 Z" fill="{c}" stroke="#000" stroke-opacity=".25"/><path d="M78 30 Q100 62 122 30" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3"/><rect x="72" y="134" width="56" height="28" rx="8" fill="#000" fill-opacity=".14"/>',
+ 'cap': '<path d="M40 124 Q40 52 100 52 Q160 52 160 124 Z" fill="{c}" stroke="#000" stroke-opacity=".25"/><path d="M28 124 Q100 108 192 132 Q170 154 100 142 Q58 138 28 124 Z" fill="{c}" stroke="#000" stroke-opacity=".35"/>',
+ 'pint': '<path d="M58 28 L142 28 L130 172 Q100 182 70 172 Z" fill="{c}" fill-opacity=".55" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><path d="M64 40 L136 40" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>',
+ 'mug': '<rect x="48" y="44" width="92" height="116" rx="12" fill="{c}" stroke="#000" stroke-opacity=".25"/><path d="M140 66 Q176 66 176 102 Q176 138 140 138" fill="none" stroke="{c}" stroke-width="12"/>',
+ 'koozie': '<rect x="58" y="40" width="84" height="124" rx="14" fill="{c}" stroke="#000" stroke-opacity=".25"/><rect x="58" y="40" width="84" height="12" rx="6" fill="#000" fill-opacity=".18"/>',
+ 'sticker': '<circle cx="100" cy="100" r="78" fill="{c}" stroke="#fff" stroke-width="8"/><circle cx="100" cy="100" r="78" fill="none" stroke="#000" stroke-opacity=".2"/>',
+ 'tote': '<path d="M70 70 Q70 24 100 24 Q130 24 130 70" fill="none" stroke="#8a7a45" stroke-width="8"/><rect x="40" y="64" width="120" height="112" rx="6" fill="{c}" stroke="#000" stroke-opacity=".25"/>',
+}
+_MLOGO = {'tee': (68, 62, 64), 'hoodie': (70, 62, 60), 'cap': (76, 62, 48), 'pint': (72, 70, 56), 'mug': (62, 70, 64), 'koozie': (68, 66, 64), 'sticker': (46, 46, 108), 'tote': (60, 84, 80)}
+
+def _merch_svg(it, ctx):
+    s = it.get('shape', 'tee')
+    x, y, z = _MLOGO.get(s, (68, 62, 64))
+    return ('<svg class="mimg" viewBox="0 0 200 200" role="img" aria-label="%s preview">%s<image href="img/logo-round.png" x="%d" y="%d" width="%d" height="%d"/></svg>'
+            % (_e(it['name']), _MSHAPES.get(s, _MSHAPES['tee']).replace('{c}', it.get('color', '#0b3d1f')), x, y, z, z))
+
 def build_pages(b, ctx, out, render, apply_theme, check_words, harden_csp, tdir):
     d = b['data']
     locs = d.get('locations', [])
@@ -200,7 +218,13 @@ def build_pages(b, ctx, out, render, apply_theme, check_words, harden_csp, tdir)
                 ['name', 'phone'], 'Thank you. We will tell you when merch is here.', 'Yes, you may text me once when merch is available. Msg and data rates may apply. Reply STOP to stop texts.')
             return h, None
         h = '<h1>%s merch</h1><p class="lead">Ask for these at any location, or call us to reserve. Payment is taken at the restaurant.</p>' % _e(name)
-        for it in items:
+        if any(i.get('shape') for i in items):
+            h += '<p class="mnote">These are design previews. The final products and sizes come from the restaurant.</p><div class="mgrid">'
+            for it in items:
+                h += '<div class="mcard">%s<b>%s</b>%s<p>%s</p></div>' % (_merch_svg(it, ctx), _e(it['name']), ('<span>%s</span>' % _e(_price(it['price']))) if it.get('price') is not None else '', _e(it.get('text', '')))
+            h += '</div>'
+        else:
+          for it in items:
             h += '<div class="mit"><b>%s</b><span>%s</span><p>%s</p></div>' % (_e(it['name']), _e(_price(it['price'])) if it.get('price') is not None else '', _e(it.get('text', '')))
         h += '<p>To reserve one, call <a href="tel:%s"><b>%s</b></a>.</p>' % (ctx['phone_tel'], _e(b['phone']))
         return h, None

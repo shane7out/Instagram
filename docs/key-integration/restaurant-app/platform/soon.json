@@ -1,0 +1,10 @@
+[
+ {
+  "id": "vanilla-rice",
+  "name": "Vanilla Rice's Hibachi House",
+  "kind": "Hibachi",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Hibachi and rice bowls. Its own app is being built.",
+  "soon": true
+ }
+]

@@ -35,6 +35,7 @@ for slug in sorted(os.listdir(os.path.join(HERE, 'brands'))):
         'url': '../%s/' % b['outDir'], 'icon': '../%s/img/app-icon-192.png' % b['outDir'],
         'key': b['storage']['app'], 'expiry': exp.rstrip('.') + '.' if exp else ''})
 
+rest += json.load(open(os.path.join(HERE, 'platform', 'soon.json')))
 tpl = open(os.path.join(HERE, 'platform', 'index.html')).read()
 lw = open(os.path.join(HERE, 'template', 'parts', 'lastwords.js')).read()
 page = (tpl.replace('{{welcome_cents}}', str(WELCOME)).replace('{{welcome}}', '$%d.00' % (WELCOME // 100))

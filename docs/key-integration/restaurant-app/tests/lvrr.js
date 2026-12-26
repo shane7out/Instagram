@@ -13,8 +13,8 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
     await p.goto(base); await p.waitForSelector('h1');
     ok(await p.$eval('#join', e => !e.hidden), w + ' join form shown first');
     ok(await p.$eval('#wallet', e => e.hidden), w + ' wallet hidden before join');
-    ok((await p.$$('#list .card')).length === 2, w + ' two restaurants listed');
-    ok(await p.$eval('#list', e => /Johnny Mac/.test(e.textContent) && /Example restaurant/.test(e.textContent)), w + ' names and example label');
+    ok((await p.$$('#list .card')).length === 2, w + ' two restaurants listed (one joining soon)');
+    ok(await p.$eval('#list', e => /Johnny Mac/.test(e.textContent) && /Vanilla Rice/.test(e.textContent) && /Joining soon/.test(e.textContent)), w + ' names and example label');
     // validation
     await p.click('#jf .btn'); ok(/first name/.test(await p.textContent('#je')), w + ' asks for the name');
     await p.fill('#jn', 'Lisa'); await p.click('#jf .btn'); ok(/18/.test(await p.textContent('#je')), w + ' asks for 18+');
@@ -23,7 +23,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
     await p.check('#jc1'); await p.click('#jf .btn');
     ok(await p.$eval('#wallet', e => !e.hidden), w + ' wallet shown after join');
     ok((await p.textContent('#tot')) === '$2.00', w + ' starts with $2.00');
-    ok((await p.$$('#credits .row')).length === 3, w + ' shared row plus two restaurant rows');
+    ok((await p.$$('#credits .row')).length === 2, w + ' shared row plus Johnny Mac row');
     // use credit
     await p.fill('#ub', '1.25'); await p.click('#ugo');
     ok((await p.textContent('#tot')) === '$0.75', w + ' total after using $1.25: ' + await p.textContent('#tot'));

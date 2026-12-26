@@ -1,5 +1,4 @@
 {
- "platform": {"listed": true, "example": true, "blurb": "A made-up restaurant that shows how the next one looks."},
  "slug": "sample-pizzeria",
  "outDir": "sample-pizzeria-demo",
  "name": "Sample Pizzeria",
