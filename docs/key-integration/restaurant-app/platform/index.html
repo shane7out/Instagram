@@ -16,14 +16,15 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Lato,system-ui,-apple-system,sans-serif;overflow-x:hidden}
-main{max-width:640px;margin:0 auto;padding:28px 18px 56px}
+main{max-width:640px;margin:0 auto;padding:28px 18px 56px;overflow-x:clip}
 h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;margin:0;letter-spacing:normal;text-transform:none}
 .kick{margin:0 0 10px;color:var(--blue2);font-weight:700;font-size:14px;text-align:center}
 h1{font-size:clamp(24px,6.6vw,32px);line-height:1.1;text-align:center;color:#fff;text-wrap:balance}
 .dek{margin:12px auto 0;max-width:30em;text-align:center;color:var(--muted);font-style:italic;font-family:Georgia,serif;font-size:16px;line-height:1.45}
 .rule{height:0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding-top:3px;margin:28px 0}
 h2{font-size:22px;line-height:1.2;margin:0 0 6px;color:#fff;text-wrap:balance}
-.sub{margin:0 0 16px;color:var(--muted)}
+.sub{margin:0 0 16px;color:var(--muted)}.watch{max-width:420px;margin:0 auto 18px;padding:12px 14px;border:1px solid rgba(255,255,255,.65);border-radius:12px;text-align:center;color:#e8f1f7;text-wrap:balance}.watch b{color:#fff}
+.subx{margin:0 0 16px;color:var(--muted);text-wrap:balance}#joinus h2,#sponsor h2{text-wrap:balance}
 .card{background:var(--panel);border:1.5px solid var(--edge);border-radius:14px;padding:20px 18px;margin:0 0 18px}
 .wal{text-align:center;border-color:var(--blue)}
 .big{font:700 clamp(44px,14vw,64px)/1.05 Georgia,serif;color:#fff;margin:6px 0 4px}
@@ -48,8 +49,8 @@ input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10
 .ucard{width:100%;max-width:420px;aspect-ratio:1.586;margin:0 auto 18px;padding:18px 20px 16px;border-radius:18px;color:#3a2a05;background:linear-gradient(135deg,#fff3ae 0%,#f3c94b 42%,#c88f1f 100%);box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .un{background:none;border:0;padding:6px 0;min-height:44px;text-align:left;color:#3a2a05;cursor:text;border-bottom:2px dashed rgba(58,42,5,.35);align-self:flex-start;max-width:100%}
 .unin{font:700 clamp(22px,6vw,28px)/1.15 Georgia,serif;background:rgba(255,255,255,.55);border:2px solid #5a3d00;border-radius:8px;padding:6px 10px;color:#3a2a05;width:100%;box-sizing:border-box}
-.sortbar{max-width:420px;margin:0 auto 12px;display:flex;align-items:center;gap:10px}.sortbar label{margin:0;font-weight:700;white-space:nowrap}.sortbar select{min-height:44px;padding:6px 10px;font-size:16px}
-.gwrap{max-width:420px;margin:0 auto}
+.sortbar{max-width:420px;margin:0 auto 12px;display:flex;align-items:center;gap:10px}.sortbar label{margin:0;font-weight:700;white-space:nowrap}.sortbar select{min-height:44px;padding:6px 10px;font-size:16px;flex:1;min-width:0}
+.gwrap{max-width:420px;margin:0 auto 20px;padding:12px;border:1px solid rgba(255,255,255,.65);border-radius:16px}.gmap iframe{width:100%;height:170px;border:0;border-radius:10px;background:#0d3550;display:block}.gmap small{display:block;color:#cfe8f5;margin:4px 2px 0;font-size:12.5px}
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.88);opacity:.4}60%{transform:scale(1.06)}100%{transform:none;opacity:1}}
 @keyframes snap{0%{transform:scale(1)}40%{transform:scale(.97)}100%{transform:scale(1)}}
@@ -57,11 +58,30 @@ input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10
 .btn:active,.gctl .mvb:active{transform:scale(.97)}.btn,.gctl .mvb{transition:transform .12s ease}
 .mv{display:flex;gap:8px;margin:4px 0 2px}.gctl .mvb{flex:1;min-height:44px;border-radius:10px;border:1.5px solid #2f8fb9;background:transparent;color:#cfe8f5;font:inherit;font-weight:700;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.gwrap.rise,.pop,.gwrap.snap .gflip{animation:none}}.gctl{padding:12px 2px 6px}.gctl .btn{margin:0 0 8px;background:#fff;color:#0d3550}.gctl .btn.alt{background:transparent;color:#fff;border:1.5px solid #fff}.gctl .btn[disabled]{opacity:.55}.gctl p{margin:6px 0;font-size:15px;color:#d7ecf7}
-.ucard{position:relative}.ucard::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(90,61,0,.07) 0 1px,transparent 1px 10px);pointer-events:none}.ucard>*{position:relative;z-index:2}.ucard>.gin{position:absolute}
+.ucard{position:relative}.ucard::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(90,61,0,.07) 0 1px,transparent 1px 10px);pointer-events:none}.ucard>*{position:relative;z-index:2}.ucard>.gin{position:absolute}.ucard>.shine{position:absolute}
 .ut{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
 .un{font:700 clamp(22px,6vw,28px)/1.15 Georgia,serif;margin:4px 0;overflow-wrap:anywhere}
 .ub2 small{display:block;font-size:13px;opacity:.8}.ub2 b{display:block;font:700 clamp(30px,9vw,40px)/1.1 Georgia,serif}
 .uf{font-size:12.5px;opacity:.85;margin-top:4px}
+.wk{font:italic 700 20px Georgia,serif;letter-spacing:.02em}
+.uany{font-size:12.5px;font-weight:700;color:#5a3d00;margin:2px 0 0}
+.ucard{box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 1px rgba(255,243,174,.35)}
+.ucard .shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 6s ease-in-out infinite;pointer-events:none;z-index:3}
+@keyframes sheen{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.spin{text-align:center}.spin h2{text-wrap:balance}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 16px}.step{padding:12px 6px;border-radius:12px;background:#0f1b25;border:1px solid var(--edge);font-size:13.5px;font-weight:700;color:#d7ecf7}
+.step .ill{height:54px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.mini{width:46px;height:46px;border-radius:50%;background:conic-gradient(#1b7fa8 0 25%,#fff 0 50%,#1b7fa8 0 75%,#fff 0);animation:turn 3s linear infinite;border:3px solid #0d3550;box-shadow:0 0 0 2px #22c0f7}
+.coinb{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#fff3ae,#c88f1f);display:flex;align-items:center;justify-content:center;animation:bob 1.6s ease-in-out infinite;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.clk{width:42px;height:42px;border-radius:50%;border:3px solid #22c0f7;position:relative}.clk::before,.clk::after{content:'';position:absolute;left:50%;top:50%;width:3px;background:#fff;border-radius:2px;transform-origin:50% 100%}.clk::before{height:14px;margin:-14px 0 0 -1.5px;animation:turn 6s linear infinite}.clk::after{height:10px;margin:-10px 0 0 -1.5px;animation:turn 36s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.wheelbox{position:relative;width:min(300px,82vw);margin:6px auto 14px}.wheelbox svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#wheel{transition:transform 4.8s cubic-bezier(.12,.62,.08,1);transform-origin:50% 50%}
+.ptr{position:absolute;left:50%;top:-6px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #fff;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.hub{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:#0d3550;border:3px solid #f3c94b;display:flex;align-items:center;justify-content:center;z-index:2}
+.win{animation:pop .5s ease-out}
+@media (prefers-reduced-motion:reduce){.mini,.coinb,.clk::before,.clk::after,.ucard .shine{animation:none}#wheel{transition:none}}
+.spinmsg{min-height:1.4em;font-weight:700;color:#fff;margin:10px 0 4px}
 .cards{display:grid;gap:14px;margin:0 0 18px}
 .gcard{border-radius:16px;padding:0;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);aspect-ratio:1.586;position:relative;overflow:hidden}
 .gbg{position:absolute;inset:0;background-size:cover;background-position:center 80%;z-index:0}.gbg.ph{background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px),linear-gradient(135deg,#2a8fba,#0d3550)}
@@ -70,7 +90,7 @@ input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10
 .gbot{position:absolute;left:16px;right:16px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .gbot .ga{margin:0;font:700 clamp(30px,9vw,40px)/1 Georgia,serif;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .gbot .gx{margin:0;font-size:13px;text-align:right;line-height:1.25}.gbot .gx .cdl{display:block;font-size:11.5px;opacity:.9}.gbot .gx .cd{display:block;font-weight:700;font-variant-numeric:tabular-nums}
-.gcard.back{padding:14px 16px;overflow:auto}
+.gcard.back{padding:14px 16px;overflow:visible}.gflip>.gcard{align-self:start}
 .gcard.gold,.ucard{color:#2e2106;background:linear-gradient(118deg,#c9a24a 0%,#f6e6a8 18%,#d9b45a 34%,#fbefc2 50%,#c79a3a 68%,#f0d98a 84%,#b98a2e 100%)!important}
 .gcard.gold .gtop b,.gcard.gold .gbot .ga{text-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 0 rgba(90,61,0,.25)}
 .gcard.gold::after,.ucard::after{content:'';position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 5px,rgba(120,84,10,.16) 5px 6px);pointer-events:none}
@@ -141,6 +161,7 @@ input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10
 .gcard.back a{color:#fff;font-weight:700;overflow-wrap:anywhere}
 .rpic{width:100%;height:150px;object-fit:cover;border-radius:12px;margin:0 0 12px;display:block}
 .yrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px 16px;align-items:start;padding:14px;border-radius:14px;background:linear-gradient(135deg,#1b7fa8,#0d3550);border:1.5px solid #2f8fb9;margin:0 0 14px}
+.ylink{cursor:pointer;transition:transform .12s ease}.ylink:active{transform:scale(.99)}
 .yth{width:96px;height:96px;border-radius:12px;overflow:hidden;background:#0d3550}
 .yth img{width:100%;height:100%;object-fit:cover;display:block}.yth .yini{width:100%;height:100%;border-radius:0;font:700 30px Georgia,serif;background:linear-gradient(135deg,#2a8fba,#0d3550);color:#fff;display:flex;align-items:center;justify-content:center}
 .ytx h3{margin:0 0 4px;font:800 20px/1.2 Lato,sans-serif;color:#fff}
@@ -172,13 +193,15 @@ ul.act small{display:block;color:var(--muted)}
 <body>
 <main id="main">
 <h1>Las Vegas Restaurant Rewards</h1>
-<p class="dek">Your Wild Key is the master key to every restaurant on the list. Use it any time. It never expires, and it grows each time you use a card.</p>
+<p class="dek">Your Wild Key is the master key to every reward. Use Key Rewards at any restaurant, any business, any event, anywhere we can think of. They never expire.</p>
+<p class="watch" id="watch"><b>Watch for cash giveaways.</b> We will announce each one here, with its official rules.</p>
+
 <div class="rule"></div>
 
 <div class="card spon" id="sponsor">
  <h2>Want your name here?</h2>
- <p class="sub">Sponsors put their business name in front of everyone who uses Las Vegas Restaurant Rewards. If you would like to be part of this, contact us.</p>
- <a class="btn" href="/index.html#contact">Contact us about sponsoring</a>
+ <p class="subx">Sponsors put their business name in front of everyone who uses Las Vegas Restaurant Rewards. If you would like to be part of this, contact us.</p>
+ <a class="btn" href="/index.html#contact">Contact us for pricing</a>
 </div>
 <section id="join" class="card" hidden aria-labelledby="jh">
  <h2 id="jh">Join in one step</h2>
@@ -204,12 +227,13 @@ ul.act small{display:block;color:var(--muted)}
 
 <section id="wallet" hidden aria-labelledby="wh">
  <div class="ucard" id="ucard" role="group" aria-label="Your Wild Key card">
-  <div class="gin"></div><div class="ut"><span>Wild Key</span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></div>
+  <div class="gin"></div><div class="shine"></div><div class="ut"><span class="wk">Wild Key</span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></div>
   <button type="button" class="un" id="uname">Your name here</button>
+  <div class="uany">Works at any restaurant, business or event</div>
   <div class="ub2"><small>Your credit</small><b id="tot">$0.00</b></div>
   <div class="uf" id="usince"></div>
  </div>
- <div class="sortbar"><label for="sortSel">Order your cards</label><select id="sortSel"><option value="soon">Expiring soonest first</option><option value="name">Name, A to Z</option><option value="mine">My order</option></select></div>
+ <div class="sortbar"><label for="sortSel">Order your cards</label><select id="sortSel"><option value="soon">Soonest to expire</option><option value="name">Name, A to Z</option><option value="mine">My order</option></select></div>
  <div id="credits" class="cards"></div>
 
  <div class="card">
@@ -243,20 +267,32 @@ ul.act small{display:block;color:var(--muted)}
 </div>
 <div id="list"></div>
 
+<section class="card spin" id="spin" aria-labelledby="sph">
+ <h2 id="sph">Spin to win more Wild Key</h2>
+ <p class="subx">Spin the wheel to add Key Rewards to your Wild Key. Come back and spin again: the first wait is 24 hours, then it gets longer the more you play.</p>
+ <div class="steps" aria-hidden="true"><div class="step"><div class="ill"><div class="mini"></div></div>Spin</div><div class="step"><div class="ill"><div class="coinb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></div></div>Win Key Rewards</div><div class="step"><div class="ill"><div class="clk"></div></div>Come back</div></div>
+ <div class="wheelbox"><div class="ptr"></div><svg id="wheel" viewBox="0 0 300 300" role="img" aria-label="Prize wheel"></svg><div class="hub"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f3c94b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></div></div>
+ <button class="btn" id="spinBtn" type="button">Spin the wheel</button>
+ <p class="spinmsg" id="spinMsg" role="status"></p>
+ <p class="fine">No purchase needed to play. Key Rewards have no cash value. The prizes and odds here are for the demo.</p>
+</section>
+
 <div class="card" id="joinus">
  <h2>Own a restaurant or a business?</h2>
- <p class="sub">If you would like to be on here, tell us. Restaurants, day spas, salons, barber shops and more are coming soon. Each business agrees before it is listed, and chooses which credit it accepts.</p>
- <a class="btn" href="/index.html#contact">Ask to be on here</a>
+ <p class="subx">Tell us you want to be on here, or to sponsor it. Restaurants, day spas, salons, barber shops and more. Each business agrees before it is listed and chooses which credit it accepts.</p>
+ <a class="btn" href="/index.html#contact">Contact us for pricing</a>
 </div>
 
 <div class="rule"></div>
-<p class="fine">Credit has no cash value. Each restaurant or Key Technologies chooses an expiry date or never, and you always see which one applies. This demo was drafted by AI/SI at Key Technologies. An attorney must review shared credit before anything is live.</p>
+<p class="fine">Credit has no cash value. Each restaurant or Key Technologies chooses an expiry date or never, and you always see which one applies. This demo was drafted by AI/SI at Key Technologies. An attorney must review shared credit before anything is live. We count visits and sign-ups to see how the page is doing, and we never record what you type.</p>
 <p style="text-align:center;margin:8px 0 0"><button class="link" id="look" type="button">Switch card look</button> <button class="link" id="reset" type="button" hidden>Start the demo over</button></p>
 </main>
 <script>
 (function(){
 var R={{restaurants_json}};
 var SHARED0={{shared_cents}};
+var SPIN_WAITS={{spin_waits}};/* hours to wait after the 1st, 2nd and later spins (Shane can change these) */
+var PRIZES=[25,50,25,100,25,75,25,200];/* cents added to the Wild Key, demo prizes */
 var KEY='lvrr_demo_v1';
 var $=function(i){return document.getElementById(i)};
 function usd(c){return '$'+(c/100).toFixed(2)}
@@ -295,11 +331,13 @@ function drawList(){
   var ad=(r.addr||[]);d.appendChild(el('p','yad',ad.length?ad[0]+(ad.length>1?'  \u00b7  '+(ad.length-1)+' more location'+(ad.length>2?'s':''):''):'Address coming soon'));
   d.appendChild(el('p','ykind',r.kind));
   var tg=r.soon?(r.invited?'Invited':'Joining soon'):(r.noapp?'Gift card only for now':'Open now on this list');d.appendChild(el('p','ytag',tg));
-  if((r.addr||[]).length){var mb=el('button','ymapb','See on the map');mb.type='button';mb.setAttribute('data-map',r.id);var mw=el('div','ymapw');mw.hidden=true;
-   mb.addEventListener('click',function(){if(mw.hidden){mw.hidden=false;if(!mw.firstChild){var f=document.createElement('iframe');f.title=r.name+' map';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.src='https://www.google.com/maps?q='+encodeURIComponent(r.addr[0])+'&z=15&output=embed';mw.appendChild(f);mw.appendChild(el('small',null,'Map by Google Maps. Zoom with the plus and minus buttons or pinch.'))}mb.textContent='Hide the map'}else{mw.hidden=true;mb.textContent='See on the map'}});
-   d.appendChild(mb);d.appendChild(mw)}
+  if(r.ig){var ig=el('a','ysite','Instagram @'+r.ig);ig.href='https://www.instagram.com/'+r.ig+'/';ig.rel='noopener noreferrer';ig.target='_blank';ig.style.marginRight='14px';d.appendChild(ig)}
   if(r.site){var wa=el('a','ysite','Visit website');wa.href=r.site;wa.rel='noopener noreferrer';wa.target='_blank';d.appendChild(wa)}
   c.appendChild(d);
+  var tgt=r.yelp||r.site;if(tgt){c.classList.add('ylink');c.setAttribute('data-site',tgt);c.tabIndex=0;c.setAttribute('aria-label',r.name+(r.yelp?'. Opens its Yelp page.':'. Opens its website.'));
+   function go(){window.open(tgt,'_blank','noopener,noreferrer')}
+   c.addEventListener('click',function(e){if(e.target.closest('a,button,iframe,.ymapw'))return;go()});
+   c.addEventListener('keydown',function(e){if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}})}
   var cr=(r.soon||r.noapp)?null:own(r);var dm=near(r);
   if(dm!=null)d.insertBefore(el('p','ykind','About '+(Math.round(dm*10)/10)+' miles from you.'),d.querySelector('.ytag'));
   if(!r.soon&&!r.noapp){var a2=el('a','btn alt ybtn','Open '+r.name);a2.href=r.url;c.appendChild(a2)}
@@ -332,7 +370,7 @@ function drawWallet(){
  function bot(g,amt,txt,exp){var b=el('div','gbot');b.appendChild(el('div','ga',amt));var x=el('div','gx');
   if(exp){x.appendChild(el('span','cdl','Expires'));x.appendChild(el('span','cd',new Date(exp).toLocaleDateString('en-US',{month:'long',year:'numeric'})))}else x.appendChild(el('span',null,txt));b.appendChild(x);g.appendChild(b)}
  function rnd6(){var a=new Uint32Array(1);try{crypto.getRandomValues(a)}catch(e){a[0]=Date.now()}return String(100000+(a[0]%900000))}
- function activate(r,wc,code){S.done[r.id]={at:Date.now(),amt:wc,code:code};S.credits[r.id]=0;var ern=Math.round(wc*EARN_PCT/100);S.shared=(S.shared||0)+ern;S.act.unshift({t:'Opened the '+usd(wc)+' card at '+r.name+' and earned '+usd(ern)+' on your Wild Key',d:when()});S.act=S.act.slice(0,20);save();KEEP=r.id;drawWallet();KEEP=null}
+ function activate(r,wc,code){S.done[r.id]={at:Date.now(),amt:wc,code:code};S.credits[r.id]=0;var ern=Math.round(wc*EARN_PCT/100);S.shared=(S.shared||0)+ern;S.act.unshift({t:'Opened the '+usd(wc)+' card at '+r.name+' and earned '+usd(ern)+' on your Wild Key',d:when()});S.act=S.act.slice(0,20);save();try{window.KTTrack&&KTTrack.event('lvrr:card-opened:'+r.id)}catch(e){}KEEP=r.id;drawWallet();KEEP=null}
  function scratchBox(r,wc,dn,gone){var b=el('div','scr');
   if(dn){b.classList.add('open');b.appendChild(el('div','scode',dn.code));return b}
   if(gone||!wc){b.appendChild(el('div','scode sm',gone?'Expired':'Used'));return b}
@@ -360,7 +398,7 @@ function drawWallet(){
   w.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.scr')||e.target.closest('.gnm')||e.target.closest('.gnmin'))return;var un=e.target.closest('[data-unflip]');flip(un?false:!w.classList.contains('flipped'))});
   ctl.insertBefore(el('p','hint',hint),ctl.firstChild);
   var mv=el('div','mv');['up','down'].forEach(function(d){var b=el('button','mvb',d==='up'?'\u2191 Move up':'\u2193 Move down');b.type='button';b.setAttribute('data-move',d);b.setAttribute('aria-label','Move '+r.name+' '+d);b.addEventListener('click',function(e){e.stopPropagation();moveCard(r.id,d==='up'?-1:1)});mv.appendChild(b)});ctl.appendChild(mv);
-  o.appendChild(w);o.appendChild(ctl);flip(KEEP===r.id);if(INTRO){o.classList.add('rise');o.style.animationDelay=(Object.keys(WR).length*60)+'ms'}WR[r.id]=o}
+  o.appendChild(w);o.appendChild(ctl);if((r.addr||[]).length){var mp=el('div','gmap');var fr=document.createElement('iframe');fr.title=r.name+' map';fr.loading='lazy';fr.referrerPolicy='no-referrer-when-downgrade';fr.src='https://www.google.com/maps?q='+encodeURIComponent(r.addr[0])+'&z=15&output=embed';mp.appendChild(fr);mp.appendChild(el('small',null,'Map by Google Maps. Zoom with the plus and minus buttons or pinch.'));o.appendChild(mp)}flip(KEEP===r.id);if(INTRO){o.classList.add('rise');o.style.animationDelay=(Object.keys(WR).length*60)+'ms'}WR[r.id]=o}
  live().forEach(function(r){
   var wc=usable(r),cr=own(r),dn=S.done[r.id],ex=S.exp[r.id],gone=ex&&Date.now()>ex;total+=wc+(cr||0);
   var g=face(r,'front'+((dn||gone||!wc)?' off':''));mark(g);
@@ -372,7 +410,7 @@ function drawWallet(){
  R.filter(function(r){return r.soon}).forEach(function(r){var g=face(r,'front off');mark(g);bot(g,usd(r.welcome),'Never expires',S.exp[r.id]||0);var ctl=el('div','gctl');wrap(r,g,back(r,0,'Opens if the business joins.',null),ctl,'Tap the card for the address.')});
  applyOrder(false);INTRO=false;
  if(sharedOk()>0){total+=sharedOk();var g2=face({name:'Wild Key'},'front');g2.style.maxWidth='420px';g2.style.margin='0 auto 14px';mark(g2);bot(g2,usd(sharedOk()),S.exp.shared?'Expires '+dstr(S.exp.shared):'Never expires');SHC=g2;box.appendChild(g2)}
- var un=$('uname');un.textContent=S.name||'Your name here';$('sortSel').value=S.sort||'soon';$('usince').textContent='Wild Key '+usd(sharedOk())+' works at every restaurant \u00b7 member since '+dstr(S.joined||Date.now())+' · Key Rewards included';(function(){var tt=$('tot'),nv=usd(total);if(tt.textContent!==nv){tt.textContent=nv;tt.classList.remove('pop');void tt.offsetWidth;tt.classList.add('pop')}})();
+ var un=$('uname');un.textContent=S.name||'Your name here';$('sortSel').value=S.sort||'soon';try{drawSpin()}catch(e){}$('usince').textContent='Wild Key '+usd(sharedOk())+' works at every restaurant'+' · Key Rewards included';(function(){var tt=$('tot'),nv=usd(total);if(tt.textContent!==nv){tt.textContent=nv;tt.classList.remove('pop');void tt.offsetWidth;tt.classList.add('pop')}})();
  var sel=$('us');if(!sel.options.length)R.forEach(function(r,i){if(r.soon)return;var o=document.createElement('option');o.value=i;o.textContent=r.name;sel.appendChild(o)});
  var A=$('act');A.textContent='';var acts=(S.act||[]).slice(0,6);$('actc').hidden=!acts.length;
  acts.forEach(function(x){var li=el('li',null,x.t);li.appendChild(el('small',null,x.d));A.appendChild(li)})}
@@ -394,7 +432,7 @@ $('jf').addEventListener('submit',function(e){
  if(age<18)return bad('You must be 18 or older to join.');
  if(!$('cagree').checked)return bad('Please tick the box to agree.');
  er.textContent='';
- var cr={},ex={},now=Date.now();live().forEach(function(r){cr[r.id]=r.welcome});var offs=[0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6];R.forEach(function(r,i){ex[r.id]=now+((r.expiryDays||182)+offs[i%offs.length])*DAY});S={name:'',first:n,joined:now,shared:SHARED0,credits:cr,exp:ex,done:{},act:[{t:'You joined and started with '+usd(welcomeTotal())+' in credit',d:when()}]};save();drawWallet();drawList();window.scrollTo(0,0)});
+ var cr={},ex={},now=Date.now();live().forEach(function(r){cr[r.id]=r.welcome});var offs=[0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6];R.forEach(function(r,i){ex[r.id]=now+((r.expiryDays||182)+offs[i%offs.length])*DAY});S={name:'',first:n,joined:now,shared:SHARED0,credits:cr,exp:ex,done:{},act:[{t:'You joined and started with '+usd(welcomeTotal())+' in credit',d:when()}]};save();try{window.KTTrack&&KTTrack.lead('lvrr-signup')}catch(e){}try{window.KTTrack&&KTTrack.lead('lvrr-signup')}catch(e){}drawWallet();drawList();window.scrollTo(0,0)});
 
 $('ugo').addEventListener('click',function(){
  var er=$('ue');er.textContent='';
@@ -412,13 +450,36 @@ $('fwhere').addEventListener('click',function(){var m=$('fmsg');if(!navigator.ge
 $('reset').addEventListener('click',function(){if(!confirm('Start the demo over? This clears your name and credit on this phone.'))return;S=null;try{localStorage.removeItem(KEY)}catch(e){}$('jn').value='';drawWallet();drawList()});
 
 (function(){var L=live(),s=L.map(function(r){return usd(r.welcome)+' at '+r.name}).join(', ');$('jsub').textContent='You get a gift card at every business that is open on this list: '+s+'. Each business that joins adds its own.';$('jbtn').textContent='Join and get '+usd(welcomeTotal())+' in gift cards';$('gtot').textContent='Everybody who joins starts with '+usd(welcomeTotal())+' in gift cards, '+usd(L[0].welcome)+' from each business that is open. Each business that joins adds its own.'})();
+var ROT=0,SPINNING=false;
+function fmtWait(ms){var m=Math.ceil(ms/60000),d=Math.floor(m/1440),h=Math.floor((m%1440)/60),mi=m%60;if(d>=1)return d+' day'+(d>1?'s':'')+(h?' '+h+' hr':'');if(h>=1)return h+' hr'+(mi?' '+mi+' min':'');return mi+' min'}
+function buildWheel(){var w=$('wheel'),n=PRIZES.length,ns='http://www.w3.org/2000/svg',R0=146,cx=150,cy=150;w.textContent='';
+ function pt(a,r){var q=a*Math.PI/180;return[cx+r*Math.sin(q),cy-r*Math.cos(q)]}
+ var rim=document.createElementNS(ns,'circle');rim.setAttribute('cx',cx);rim.setAttribute('cy',cy);rim.setAttribute('r',149);rim.setAttribute('fill','#0d3550');rim.setAttribute('stroke','#ffffff');rim.setAttribute('stroke-width','3');w.appendChild(rim);
+ PRIZES.forEach(function(c,i){var a0=i*360/n-180/n,a1=i*360/n+180/n,p0=pt(a0,R0),p1=pt(a1,R0),d=document.createElementNS(ns,'path');d.setAttribute('d','M'+cx+' '+cy+' L'+p0[0].toFixed(2)+' '+p0[1].toFixed(2)+' A'+R0+' '+R0+' 0 0 1 '+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+' Z');d.setAttribute('fill',i%2?'#1b7fa8':'#0d3550');d.setAttribute('stroke','#ffffff');d.setAttribute('stroke-opacity','.55');d.setAttribute('stroke-width','1.5');w.appendChild(d);
+  var tx=document.createElementNS(ns,'text');tx.setAttribute('x',cx);tx.setAttribute('y',58);tx.setAttribute('text-anchor','middle');tx.setAttribute('fill','#fff');tx.setAttribute('font-family','Georgia,serif');tx.setAttribute('font-weight','700');tx.setAttribute('font-size','24');tx.setAttribute('transform','rotate('+(i*360/n)+' '+cx+' '+cy+')');tx.textContent='$'+(c/100).toFixed(2);w.appendChild(tx)});
+ for(var k=0;k<n;k++){var q=pt(k*360/n+180/n,149),ln=document.createElementNS(ns,'circle');ln.setAttribute('cx',q[0]);ln.setAttribute('cy',q[1]);ln.setAttribute('r',3.2);ln.setAttribute('fill','#f3c94b');w.appendChild(ln)}}
+function drawSpin(){var b=$('spinBtn'),m=$('spinMsg');if(!b)return;
+ if(!S){b.disabled=true;b.textContent='Join to spin';m.textContent='Join above to start spinning for Key Rewards.';return}
+ var left=(S.nextSpin||0)-Date.now();
+ if(left>0&&!SPINNING){b.disabled=true;b.textContent='Come back to spin';if(!/You won/.test(m.textContent))m.textContent='Next spin in '+fmtWait(left)+', on '+new Date(S.nextSpin).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})+' at '+new Date(S.nextSpin).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+'.'}
+ else if(!SPINNING){b.disabled=false;b.textContent='Spin the wheel';if(!/You won/.test(m.textContent))m.textContent=''}}
+function doSpin(){if(!S||SPINNING)return;if((S.nextSpin||0)>Date.now()){drawSpin();return}
+ var a=new Uint32Array(2);try{crypto.getRandomValues(a)}catch(e){a[0]=Date.now();a[1]=Date.now()>>3}
+ var n=PRIZES.length,k=a[0]%n,off=((a[1]%1000)/1000-.5)*(360/n*.6),cur=((ROT%360)+360)%360,want=((360-k*360/n+off)%360+360)%360,turn=360*5+((want-cur)+360)%360;
+ SPINNING=true;$('spinBtn').disabled=true;$('spinMsg').textContent='Spinning...';snapSound();
+ var wh=$('wheel'),reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,done=false;
+ function fin(){if(done)return;done=true;SPINNING=false;var win=PRIZES[k];S.plays=(S.plays||0)+1;S.shared=(S.shared||0)+win;var wait=SPIN_WAITS[Math.min(S.plays-1,SPIN_WAITS.length-1)];S.nextSpin=Date.now()+wait*3600000;S.act.unshift({t:'Spun the wheel and won '+usd(win)+' on your Wild Key',d:when()});S.act=S.act.slice(0,20);save();try{window.KTTrack&&KTTrack.event('lvrr:spin')}catch(e){}
+  drawWallet();var sm=$('spinMsg');sm.textContent='You won '+usd(win)+' on your Wild Key.';sm.classList.remove('win');void sm.offsetWidth;sm.classList.add('win');drawSpin();snapSound()}
+ ROT+=turn;wh.style.transform='rotate('+ROT+'deg)';if(reduce){fin()}else{wh.addEventListener('transitionend',function h(e){if(e.target!==wh)return;wh.removeEventListener('transitionend',h);fin()});setTimeout(fin,5600)}}
+buildWheel();$('spinBtn').addEventListener('click',doSpin);
 var LK='lvrr_look';function setLook(v){document.body.classList.toggle('lbrand',v==='brand');try{localStorage.setItem(LK,v)}catch(e){}}
 var q0=/[?&]look=(gold|brand)/.exec(location.search),sv='gold';try{sv=localStorage.getItem(LK)||'gold'}catch(e){}setLook(q0?q0[1]:sv);
 $('look').addEventListener('click',function(){setLook(document.body.classList.contains('lbrand')?'gold':'brand');drawWallet()});
-drawList();drawWallet();
+drawList();drawWallet();drawSpin();
 })();
 </script>
 <script>{{lastwords}}</script>
+<script src="/key-platform/pv.js" defer></script>
 <script src="/key-platform/brandbar.js"></script>
 <script src="/key-platform/kp-sound.js"></script>
 </body>

@@ -177,5 +177,45 @@
   "b2": "#1aa3a3",
   "bdark": false,
   "yelp": "https://yelp.to/GpvsyRFgWr"
+ },
+ {
+  "id": "ocean-prime",
+  "name": "Ocean Prime",
+  "kind": "Seafood and steakhouse",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "addr": [
+   "3716 S Las Vegas Blvd, 4th Floor, Las Vegas, NV 89158"
+  ],
+  "zips": [
+   "89158"
+  ],
+  "site": "https://www.ocean-prime.com/locations-menus/las-vegas/",
+  "ig": "oceanprime",
+  "b1": "#17130c",
+  "b2": "#8a7440",
+  "bdark": false
+ },
+ {
+  "id": "mia-ava",
+  "name": "Mia Ava East Coast Pizza",
+  "kind": "New York style pizza",
+  "loc": "Pahrump, Nevada",
+  "blurb": "2nd place Traditional pizza, 2025 International Pizza Challenge, according to its Instagram bio. Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "addr": [
+   "1971 Pahrump Valley Blvd, Pahrump, NV 89048"
+  ],
+  "zips": [
+   "89048"
+  ],
+  "site": "https://miaavaeastcoastpizza.com/",
+  "ig": "miaavaeastcoast",
+  "b1": "#1f1a1a",
+  "b2": "#a82a22",
+  "bdark": false
  }
 ]

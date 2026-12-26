@@ -8,6 +8,7 @@ import json, os, re, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OUT = os.path.join(ROOT, 'sites', 'key-technologies', 'lv-restaurant-rewards-demo')
+SPIN_WAITS = [24, 72, 168]  # hours to wait after the first, second and later spins (Shane 2026-12-26: 24 hours, then 3 days, then 7 days; he can change them)
 SHARED_WELCOME = 0  # cents of Las Vegas Restaurant Rewards coins every guest starts with (Shane 2026-12-26: "say $5")
 WELCOME = 500  # cents of shared credit when a guest joins (the launch offer, Shane 2026-12-26)
 
@@ -49,7 +50,7 @@ for x in json.load(open(os.path.join(HERE, 'platform', 'soon.json'))):
     rest.append(x)
 tpl = open(os.path.join(HERE, 'platform', 'index.html')).read()
 lw = open(os.path.join(HERE, 'template', 'parts', 'lastwords.js')).read()
-page = (tpl.replace('{{shared_cents}}', str(SHARED_WELCOME)).replace('{{welcome_cents}}', str(WELCOME)).replace('{{welcome}}', '$%d.00' % (WELCOME // 100))
+page = (tpl.replace('{{shared_cents}}', str(SHARED_WELCOME)).replace('{{spin_waits}}', json.dumps(SPIN_WAITS)).replace('{{welcome_cents}}', str(WELCOME)).replace('{{welcome}}', '$%d.00' % (WELCOME // 100))
         .replace('{{restaurants_json}}', json.dumps(rest, ensure_ascii=False).replace('</', '<\\/'))
         .replace('{{lastwords}}', lw.replace("var SEL='p,.muted,.sub,label,small,h3,h4,.stat span,.fine,.empty,.dh,.rn'", "var SEL='.sub,.fine'").replace('</script', '<\\/script')))
 os.makedirs(OUT, exist_ok=True)

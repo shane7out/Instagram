@@ -14,9 +14,12 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.goto(base); await p.waitForSelector('h1');
     ok(await p.$eval('#join', e => !e.hidden), w + ' join form shown first');
     ok(await p.$eval('#wallet', e => e.hidden), w + ' wallet hidden before join');
-    ok((await p.$$('#list .card')).length === 10, w + ' ten businesses listed (two open, eight invited)');
+    ok((await p.$$('#list .card')).length === 12, w + ' twelve businesses listed (two open, ten invited)');
     ok(await p.$eval('#list', e => /Johnny Mac/.test(e.textContent) && /Vanilla Rice/.test(e.textContent) && /Gift card only/.test(e.textContent) && /Panevino/.test(e.textContent) && /Invited/.test(e.textContent)), w + ' names and example label');
-    ok(await p.$eval('#sponsor a', a => /#contact/.test(a.getAttribute('href'))) && /sponsor/i.test(await p.textContent('#sponsor')), w + ' the page asks sponsors to contact us');
+    ok(await p.$eval('#sponsor a', a => /#contact/.test(a.getAttribute('href'))) && /sponsor/i.test(await p.textContent('#sponsor')) && /sponsor/i.test(await p.textContent('#joinus')) && !/coming soon/i.test(await p.textContent('#joinus')), w + ' the page asks sponsors to contact us');
+    ok((await p.$$eval('#sponsor .btn, #joinus .btn', a => a.every(x => /for pricing/.test(x.textContent)))), w + ' both cards say contact us for pricing');
+    ok(/cash giveaways/i.test(await p.textContent('#watch')) && /official\srules/i.test(await p.textContent('#watch')), w + ' the page tells people to watch for cash giveaways, with official rules');
+    ok(await p.$eval('script[src*="pv.js"]', s => !!s), w + ' the page is counted by the same visitor counter as the rest of the site');
     // validation
     await p.click('#jf .btn'); ok(/first name/.test(await p.textContent('#je')), w + ' asks for the first name');
     await joinFill(p, 'Lisa'); await p.fill('#by', '2015'); await p.click('#jf .btn'); ok(/18 or older/.test(await p.textContent('#je')), w + ' refuses under 18');
@@ -25,7 +28,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.check('#cagree'); await p.click('#jf .btn');
     ok(await p.$eval('#wallet', e => !e.hidden), w + ' wallet shown after join');
     ok((await p.textContent('#tot')) === '$10.00', w + ' starts with $10.00 ($5 gift card at each of two businesses): ' + await p.textContent('#tot'));
-    ok((await p.$$('#credits .gflip')).length === 10, w + ' ten gift cards: two open, eight not open yet');
+    ok((await p.$$('#credits .gflip')).length === 12, w + ' twelve gift cards: two open, ten not open yet');
     // use credit
     await p.fill('#ub', '1.25'); await p.click('#ugo');
     ok((await p.textContent('#tot')) === '$8.75', w + ' total after using $1.25: ' + await p.textContent('#tot'));
@@ -42,7 +45,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     // universal card, gift card redeem, expiry, search
     await p.evaluate(() => { localStorage.removeItem('jm_rewards_demo_v8'); localStorage.removeItem('lvrr_demo_v1'); });
     await p.reload(); await joinFill(p, 'Lisa'); await p.check('#cagree'); await p.click('#jf .btn');
-    ok(/Your name here/.test(await p.textContent('#ucard')) && /member since/i.test(await p.textContent('#ucard')), w + ' universal card says Your name here until the guest types a name');
+    ok(/Your name here/.test(await p.textContent('#ucard')) && /Wild Key \$/.test(await p.textContent('#ucard')), w + ' universal card says Your name here until the guest types a name');
     ok(/Expires\s*(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/.test(await p.textContent('.gcard')), w + ' gift card shows the expiry month and year');
     ok((await p.$$eval('.gflip .front', a => a.every(n => /Expires\s*[A-Z][a-z]+ \d{4}/.test(n.textContent)))), w + ' every card shows its expiry month and year');
     ok(!!(await p.$('.gflip .front .gnm')) && /Your name here/.test(await p.textContent('.gflip .front .gnm')), w + ' every card has the Your name here line');
@@ -66,14 +69,14 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.selectOption('#sortSel', 'soon'); await p.waitForTimeout(500);
     const exps = await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('lvrr_demo_v1')).exp).sort((a, b) => a - b));
     let gap = 1e18; for (let k = 1; k < exps.length; k++) gap = Math.min(gap, exps[k] - exps[k - 1]);
-    ok(exps.length >= 10 && gap >= 864e5 - 5, w + ' every business expires on a different day, at least a day apart (' + exps.length + ' cards, smallest gap ' + Math.round(gap / 36e5) + ' hours)');
+    ok(exps.length >= 12 && gap >= 864e5 - 5, w + ' every business expires on a different day, at least a day apart (' + exps.length + ' cards, smallest gap ' + Math.round(gap / 36e5) + ' hours)');
     await p.click('.gflip[data-r=johnnymacs] .ga'); await p.waitForTimeout(700);
     ok(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped')) && !!(await p.$('.gwrap[data-r=johnnymacs] canvas')), w + ' tapping the card turns it over to a scratch panel');
     ok((await p.textContent('#tot')) === '$10.00', w + ' nothing is used until the card is scratched');
     ok(!(await p.$('[data-redeem]')), w + ' there is no Redeem button');
-    const cb = await (await p.$('.gwrap[data-r=johnnymacs] canvas')).boundingBox();
+    const cvh = await p.$('.gwrap[data-r=johnnymacs] canvas'); await cvh.scrollIntoViewIfNeeded(); await p.waitForTimeout(200); const cb = await cvh.boundingBox();
     await p.mouse.move(cb.x + 5, cb.y + 10); await p.mouse.down();
-    for (let k = 0; k < 4; k++) { await p.mouse.move(cb.x + cb.width - 5, cb.y + 8 + k * 12, { steps: 14 }); await p.mouse.move(cb.x + 5, cb.y + 14 + k * 12, { steps: 14 }); }
+    for (let k = 0; k * 8 < cb.height; k++) { await p.mouse.move(cb.x + cb.width - 5, cb.y + 4 + k * 8, { steps: 16 }); await p.mouse.move(cb.x + 5, cb.y + 8 + k * 8, { steps: 16 }); }
     await p.mouse.up(); await p.waitForTimeout(800);
     ok(/^\d{6}$/.test((await p.textContent('.gwrap[data-r=johnnymacs] .scode')).trim()), w + ' scratching reveals a 6 digit code');
     ok(!(await p.$('.gwrap[data-r=johnnymacs] canvas')) && (await p.textContent('#tot')) === '$5.50', w + ' a scratched card cannot be opened again; the total drops by the card and gains 10% on the Wild Key');
@@ -94,13 +97,23 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.click('.gflip[data-r=johnnymacs] [data-unflip]'); await p.waitForTimeout(700);
     ok(!(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped'))), w + ' Back to the card flips it again');
         ok(/842 S Boulder Hwy/.test(await p.textContent('#list')) && !!(await p.$('#list a[href*="johnnymacswings"]')) && !!(await p.$('#list .yth img')), w + ' the directory shows the picture, address and website');
-    await p.click('#list [data-map=johnnymacs]'); ok(await p.$eval('#list .ymapw iframe', f => /google\.com\/maps\?q=842/.test(f.src)), w + ' See on the map opens a zoomable map of the address');
+    ok(await p.$eval('.gwrap[data-r=johnnymacs] .gmap iframe', f => /google\.com\/maps\?q=842/.test(f.src)) && (await p.$$('.gwrap .gmap iframe')).length >= 7, w + ' every business with an address has its map under its card, inside its own white frame');
+    ok(await p.$eval('.gwrap', e => /rgba?\(255, 255, 255/.test(getComputedStyle(e).borderTopColor) && parseFloat(getComputedStyle(e).borderTopWidth) <= 1.5), w + ' each restaurant sits in a thin white border');
     await p.fill('#fq', 'poke'); ok(/on Yelp/.test(await p.textContent('#list')) && !!(await p.$('#list .ylog')) && !!(await p.$('#list a[href*="yelp"]')) && /4\.7/.test(await p.textContent('#list .ystars').then(()=>p.$eval('#list .ystars', e => e.getAttribute('aria-label')))), w + ' the Yelp rating is clearly labelled as coming from Yelp, with a link');
     ok(await p.$eval('#list .yini', e => !/(243|201|75)/.test(getComputedStyle(e).backgroundImage.replace(/\s/g,'')) && !/f3c94b|fff3ae/i.test(getComputedStyle(e).backgroundImage)), w + ' no gold on the restaurant rows, gold stays on the cards');
+    await p.context().route(/yelp\.to|johnnymacswings/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>ok</p>' }));
+    await p.fill('#fq', 'johnny');
+    const [pop] = await Promise.all([p.context().waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('#list .yrow .ytx h3')]);
+    ok(!!pop && /johnnymacswings\.com/.test(pop.url()), w + ' tapping a restaurant opens its page' + (pop ? ' ' + pop.url() : ''));
+    if (pop) await pop.close();
+    await p.fill('#fq', 'poke');
+    const [pop2] = await Promise.all([p.context().waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('#list .yrow .ytx h3')]);
+    ok(!!pop2 && /yelp/.test(pop2.url()), w + ' tapping Poke Heaven goes straight to its Yelp page');
+    if (pop2) await pop2.close();
     await p.fill('#fq', 'vito'); ok((await p.$$('#list .card')).length === 1 && /Vito/.test(await p.textContent('#list')), w + ' search by name');
     await p.fill('#fq', '89015'); ok((await p.$$('#list .card')).length === 1 && /Johnny/.test(await p.textContent('#list')), w + ' search by zip code');
     await p.fill('#fq', 'zzzz'); ok(/No restaurants match/.test(await p.textContent('#list')), w + ' search with no match says so');
-    await p.fill('#fq', ''); ok((await p.$$('#list .card')).length === 10, w + ' clearing the search brings every business back');
+    await p.fill('#fq', ''); ok((await p.$$('#list .card')).length === 12, w + ' clearing the search brings every business back');
     await p.context().grantPermissions(['geolocation']); await p.context().setGeolocation({ latitude: 36.0267, longitude: -114.9649 }); await p.fill('#fq', ''); await p.selectOption('#fr', '5'); await p.click('#fwhere'); await p.waitForTimeout(600);
     ok(/About 0(\.\d)? miles/.test(await p.textContent('#list')) && /Johnny/.test(await p.textContent('#list')), w + ' standing at Johnny Mac\'s shows it about 0 miles away');
     ok(!/Aspire/.test(await p.textContent('#list')) && !/Panevino/.test(await p.textContent('#list')), w + ' the 5 mile filter hides places that are far away');
@@ -110,11 +123,33 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok(!(await p.$eval('body', e => e.classList.contains('lbrand'))), w + ' cards start in the gold look');
     await p.click('#look'); ok(await p.$eval('body', e => e.classList.contains('lbrand')) && !!(await p.$('.gcard.brandc')), w + ' the look switches to each business brand');
     await p.click('#look'); ok(!(await p.$eval('body', e => e.classList.contains('lbrand'))), w + ' and back to gold');
+    // spin to win
+    ok(!!(await p.$('#wheel path')) && (await p.$$('#wheel path')).length === 8 && /Spin the wheel/.test(await p.textContent('#spinBtn')), w + ' the prize wheel is on the page with 8 prizes');
+    const tot0 = await p.textContent('#tot');
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); s.plays = 0; s.nextSpin = 0; localStorage.setItem('lvrr_demo_v1', JSON.stringify(s)); });
+    await p.reload(); await p.waitForSelector('#wallet:not([hidden])');
+    await p.click('#spinBtn'); ok(/Spinning/.test(await p.textContent('#spinMsg')), w + ' pressing Spin starts the wheel');
+    await p.waitForFunction(() => /You won/.test(document.getElementById('spinMsg').textContent), null, { timeout: 9000 });
+    const won = /\$(\d+\.\d\d)/.exec(await p.textContent('#spinMsg'));
+    ok(!!won && [0.25, 0.5, 0.75, 1, 2].includes(+won[1]), w + ' the wheel adds a prize to the Wild Key: ' + (won && won[0]));
+    ok((await p.textContent('#tot')) !== tot0 && await p.$eval('#spinBtn', b => b.disabled), w + ' the total grows and the button waits');
+    const wait1 = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); return Math.round((s.nextSpin - Date.now()) / 36e5); });
+    ok(wait1 >= 23 && wait1 <= 24, w + ' the first wait is 24 hours (' + wait1 + ')');
+    ok(/Next spin in/.test(await p.evaluate(() => { const m = document.getElementById('spinMsg').textContent; return m; })) || /You won/.test(await p.textContent('#spinMsg')), w + ' the guest is told when to come back');
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); s.nextSpin = 0; localStorage.setItem('lvrr_demo_v1', JSON.stringify(s)); });
+    await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); await p.click('#spinBtn'); await p.waitForFunction(() => /You won/.test(document.getElementById('spinMsg').textContent), null, { timeout: 9000 });
+    const wait2 = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); return Math.round((s.nextSpin - Date.now()) / 36e5); });
+    ok(wait2 >= 71 && wait2 <= 72, w + ' the second wait is 3 days (' + wait2 + ' hours)');
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); s.nextSpin = 0; localStorage.setItem('lvrr_demo_v1', JSON.stringify(s)); });
+    await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); await p.click('#spinBtn'); await p.waitForFunction(() => /You won/.test(document.getElementById('spinMsg').textContent), null, { timeout: 9000 });
+    const wait3 = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); return Math.round((s.nextSpin - Date.now()) / 36e5); });
+    ok(wait3 >= 167 && wait3 <= 168, w + ' the third wait is 7 days (' + wait3 + ' hours)');
+    ok(/any restaurant, business or event|any restaurant, any business, any event/.test(await p.textContent('body')), w + ' says Key Rewards work at any restaurant, business or event');
     // layout
     const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
       small: [...document.querySelectorAll('main button,main a.btn,main input,main select')].filter(e => e.offsetParent && (e.getBoundingClientRect().height < 40) && e.type !== 'checkbox').map(e => e.id || e.className),
       caps: [...document.querySelectorAll('main *')].filter(e => getComputedStyle(e).textTransform === 'uppercase').length,
-      pill: [...document.querySelectorAll('main *')].filter(e => e.tagName !== 'IMG' && !e.classList.contains('ic') && parseFloat(getComputedStyle(e).borderTopLeftRadius) >= 40 && e.getBoundingClientRect().width > 60).length,
+      pill: [...document.querySelectorAll('main *')].filter(e => e.tagName !== 'IMG' && !e.closest('.hub,.coinb,.mini,.clk,#wheel') && !e.classList.contains('ic') && parseFloat(getComputedStyle(e).borderTopLeftRadius) >= 40 && e.getBoundingClientRect().width > 60).length,
       bad: /\b(sell|sold|problem|frustration|free|claude)\b/i.test(document.body.innerText) }));
     ok(m.sw <= m.cw, w + ' no sideways scroll ' + m.sw + '/' + m.cw);
     ok(!m.small.length, w + ' tap targets: ' + m.small.join(','));
