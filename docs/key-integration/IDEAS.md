@@ -7,6 +7,7 @@ Say "ideas" or "list" and Claude shows this, short. Add new ideas the moment Sha
 3. Lease the LVR database (about 1,800 restaurant contacts) to suppliers like these, and grow the business directory ("huge"). Attorney first; no blasts without his go-ahead.
 
 ## Ideas, newest first
+- 2026-12-26 Pull each business's Yelp rating, review count, categories and photos into its row (official Yelp business API with a key on a server part, Yelp logo and link back; needs his OK for the host).
 - 2026-12-26 Key Rewards for every business (restaurants, Ethos spa, salons, barbers, more; health businesses only after the attorney): a wild-card balance that works everywhere plus each business's own credit; gift credit to a friend by email; first-order cap; maybe $5 a month. Like Groupon, but ours. Legal questions are in NEXT_STEPS 1267. Decide: keep the name Las Vegas Restaurant Rewards or switch to Key Rewards.
 - 2026-12-26 Add a join-us note on the wallet page for any restaurant or business that wants to be listed (no pricing, no email address; the contact form).
 - 2026-12-26 Pre-order, cook on arrival: the order waits until the guest taps I am here (location checked once), then it goes to the kitchen; restaurant can start it by hand.

@@ -375,7 +375,7 @@ if(brand.here){const cx=await b.newContext({viewport:{width:390,height:844},geol
  const GK=brand.storage.owner+'_geo';
  await q.goto(URL+'rewards.html');await q.waitForTimeout(400);await fillForm(q);await q.check('#ct');await q.click('#goBtn');await q.waitForTimeout(250);await q.click('#openLink');await q.waitForTimeout(400);await q.click('#tabRw');await q.waitForTimeout(300);
  ok(await q.isVisible('#herec'),'here: the I am at the restaurant card is on My Rewards');
- const LO=data('locations');await q.selectOption('#hereLoc',LO[1].id);await q.click('#hereGo');await q.waitForTimeout(200);
+ const LO=data('locations');await q.selectOption('#hereLoc',LO[2].id);await q.click('#hereGo');await q.waitForTimeout(200);
  ok(/not set/.test(await q.textContent('#hereMsg'))&&await q.isVisible('#herePrac'),'here: a location without a spot says so and offers practice mode');
  await q.selectOption('#hereLoc',LO[0].id);await q.evaluate(([k,id])=>{const o={};o[id]={lat:36.0,lng:-115.0};localStorage.setItem(k,JSON.stringify(o))},[GK,LO[0].id]);
  await cx.setGeolocation({latitude:36.01,longitude:-115.0,accuracy:10});await q.click('#hereGo');await q.waitForTimeout(400);
@@ -391,7 +391,7 @@ if(brand.here){const cx=await b.newContext({viewport:{width:390,height:844},geol
  ok((await q.textContent('#pts'))!==before,'here: the rewards total went up');ok(await q.isVisible('#hereList')&&(await q.textContent('#hereRows')).replace(/\u00a0/g,' ').includes(LO[0].n),'here: the visit is listed with the place and the time');
  await q.click('#hereGo');await q.waitForTimeout(400);await q.setInputFiles('#hereFile',{name:'here.jpg',mimeType:'image/jpeg',buffer:jpg});await q.waitForTimeout(600);
  ok(/already claimed/.test(await q.textContent('#hereMsg')),'here: only one claim a day at a location');
- await q.selectOption('#hereLoc',LO[1].id);await q.click('#hereGo');await q.click('#herePrac');await q.setInputFiles('#hereFile',{name:'p.jpg',mimeType:'image/jpeg',buffer:jpg});await q.waitForTimeout(600);
+ await q.selectOption('#hereLoc',LO[2].id);await q.click('#hereGo');await q.click('#herePrac');await q.setInputFiles('#hereFile',{name:'p.jpg',mimeType:'image/jpeg',buffer:jpg});await q.waitForTimeout(600);
  ok((await q.textContent('#hereRows')).includes('(practice)'),'here: practice mode is labelled practice');
  if(brand.platform&&brand.platform.listed){
   await q.evaluate(s=>localStorage.setItem('lvrr_demo_v1',JSON.stringify({name:'Lisa',shared:100,credits:{[s]:100},act:[]})),SLUG);

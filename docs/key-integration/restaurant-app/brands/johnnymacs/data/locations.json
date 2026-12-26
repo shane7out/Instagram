@@ -60,7 +60,9 @@
    ]
   ],
   "short": "Boulder Highway",
-  "keys": []
+  "keys": [],
+  "lat": 36.0266727,
+  "lng": -114.964857
  },
  {
   "id": "water",
@@ -121,7 +123,9 @@
   "short": "Water Street",
   "keys": [
    "water street"
-  ]
+  ],
+  "lat": 36.0335696,
+  "lng": -114.983666
  },
  {
   "id": "cedar",

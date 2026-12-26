@@ -44,15 +44,47 @@ input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10
 .btn.alt{background:transparent;color:var(--blue2);border:1.5px solid var(--blue)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .link{background:none;border:0;color:var(--blue2);font:inherit;text-decoration:underline;padding:12px 6px;min-height:44px;cursor:pointer}
-.ucard{margin:0 0 18px;padding:20px 20px 18px;border-radius:18px;color:#3a2a05;background:linear-gradient(135deg,#fff3ae 0%,#f3c94b 42%,#c88f1f 100%);box-shadow:0 8px 24px rgba(0,0,0,.35);min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.ucard{width:100%;max-width:420px;aspect-ratio:1.586;margin:0 auto 18px;padding:18px 20px 16px;border-radius:18px;color:#3a2a05;background:linear-gradient(135deg,#fff3ae 0%,#f3c94b 42%,#c88f1f 100%);box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.un{background:none;border:0;padding:6px 0;min-height:44px;text-align:left;color:#3a2a05;cursor:text;border-bottom:2px dashed rgba(58,42,5,.35);align-self:flex-start;max-width:100%}
+.unin{font:700 clamp(22px,6vw,28px)/1.15 Georgia,serif;background:rgba(255,255,255,.55);border:2px solid #5a3d00;border-radius:8px;padding:6px 10px;color:#3a2a05;width:100%;box-sizing:border-box}
+.gwrap{max-width:420px;margin:0 auto}.gctl{padding:12px 2px 6px}.gctl .btn{margin:0 0 8px;background:#fff;color:#0d3550}.gctl .btn.alt{background:transparent;color:#fff;border:1.5px solid #fff}.gctl .btn[disabled]{opacity:.55}.gctl p{margin:6px 0;font-size:15px;color:#d7ecf7}
+.ucard{position:relative}.ucard::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(90,61,0,.07) 0 1px,transparent 1px 10px);pointer-events:none}.ucard>*{position:relative;z-index:2}.ucard>.gin{position:absolute}
 .ut{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
-.un{font:700 clamp(24px,7vw,32px)/1.15 Georgia,serif;margin:14px 0 6px;overflow-wrap:anywhere}
-.ub2 small{display:block;font-size:14px;opacity:.8}.ub2 b{display:block;font:700 clamp(34px,10vw,44px)/1.1 Georgia,serif}
-.uf{font-size:13px;opacity:.8;margin-top:10px}
+.un{font:700 clamp(22px,6vw,28px)/1.15 Georgia,serif;margin:4px 0;overflow-wrap:anywhere}
+.ub2 small{display:block;font-size:13px;opacity:.8}.ub2 b{display:block;font:700 clamp(30px,9vw,40px)/1.1 Georgia,serif}
+.uf{font-size:12.5px;opacity:.85;margin-top:4px}
 .cards{display:grid;gap:14px;margin:0 0 18px}
-.gcard{border-radius:16px;padding:16px;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.gh{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
-.gh{grid-template-columns:64px minmax(0,1fr)!important}.gh .ic,.gh img{width:64px;height:64px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;box-shadow:0 0 0 2px rgba(255,255,255,.55)}.gh .ic{padding:0;font:700 22px Georgia,serif!important;color:#0d3550!important;background:#fff!important}
+.gcard{border-radius:16px;padding:0;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);aspect-ratio:1.586;position:relative;overflow:hidden}
+.gbg{position:absolute;inset:0;background-size:cover;background-position:center 80%;z-index:0}.gbg.ph{background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px),linear-gradient(135deg,#2a8fba,#0d3550)}
+.gov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,53,80,.55) 0%,rgba(13,53,80,.05) 38%,rgba(13,53,80,.88) 100%)}
+.gtop{position:absolute;left:14px;right:116px;top:12px;display:flex;align-items:center;gap:10px}.gtop b{font-size:17px;line-height:1.15;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.gbot{position:absolute;left:16px;right:16px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.gbot .ga{margin:0;font:700 clamp(30px,9vw,40px)/1 Georgia,serif;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.gbot .gx{margin:0;font-size:13px;text-align:right}
+.gcard.back{padding:14px 16px;overflow:auto}
+.gcard.gold{color:#3a2a05;background:linear-gradient(135deg,#fff3ae 0%,#f3c94b 42%,#c88f1f 100%)!important}
+.gcard.gold::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(90,61,0,.07) 0 1px,transparent 1px 10px);pointer-events:none}
+.gin{position:absolute;inset:8px;border:1px solid rgba(90,61,0,.38);border-radius:11px;pointer-events:none;z-index:1}
+.gcard.gold .gtop{left:22px;right:70px;top:20px}.gcard.gold .gtop b{font:700 clamp(20px,5.6vw,24px)/1.2 Georgia,serif;text-shadow:none;color:#3a2a05}
+.gkey{position:absolute;right:22px;top:20px;z-index:2}
+.gcard.gold .gbot{left:24px;right:24px;bottom:20px}.gcard.gold .gbot .ga{color:#3a2a05;text-shadow:none}
+.gcard.gold .gx{color:#5a3d00}.gsub{position:absolute;left:24px;top:62px;font:italic 14px Georgia,serif;color:#5a3d00;z-index:2}
+.gcard.gold.back h3,.gcard.gold.back h4,.gcard.gold.back p,.gcard.gold.back li{color:#3a2a05}.gcard.gold.back a{color:#3a2a05}.gcard.gold.back .lnk{color:#3a2a05}
+.gcard.gold.off{filter:none;opacity:1}
+.gcard.gold.photo,.lblue .gcard.gold.photo{background:#0d3550!important;color:#fff}.gcard.gold.photo::before{display:none}
+.gcard.gold.photo .gin{border:1.5px solid rgba(243,201,75,.9)}
+.gcard.gold.photo .gtop b,.gcard.gold.photo .gbot .ga,.gcard.gold.photo .gx,.gcard.gold.photo .gsub{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.gcard.gold.photo .gkey svg{stroke:#f3c94b}
+.gcard.gold.photo .gov{background:linear-gradient(180deg,rgba(13,53,80,.62) 0%,rgba(13,53,80,.08) 40%,rgba(13,53,80,.9) 100%)}
+.gcard.gold.th-wave::before,.lblue .gcard.gold.th-wave::before{background:radial-gradient(circle at 50% 100%,transparent 56%,rgba(255,255,255,.2) 57% 60%,transparent 61%) 0 0/46px 24px,radial-gradient(circle at 50% 100%,transparent 56%,rgba(255,255,255,.14) 57% 60%,transparent 61%) 23px 12px/46px 24px}
+.lblue .gcard.gold{color:#fff;background:linear-gradient(135deg,#1b7fa8,#0d3550)!important}
+.lblue .gcard.gold::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 1px,transparent 1px 10px)}
+.lblue .gcard.gold .gin{border-color:rgba(255,255,255,.35)}
+.lblue .gcard.gold .gtop b,.lblue .gcard.gold .gbot .ga,.lblue .gcard.gold .gx,.lblue .gsub,.lblue .gcard.gold.back h3,.lblue .gcard.gold.back h4,.lblue .gcard.gold.back p,.lblue .gcard.gold.back li,.lblue .gcard.gold.back a,.lblue .gcard.gold.back .lnk{color:#fff}
+.lblue .gkey svg{stroke:#f3c94b}
+.lblue .yth .yini{background:linear-gradient(135deg,#1b7fa8,#0d3550);color:#fff}
+.gh{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}.gtop .gh{width:100%}
+.gh{grid-template-columns:48px minmax(0,1fr)!important}.gh .ic,.gh img{width:48px;height:48px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;box-shadow:0 0 0 2px rgba(255,255,255,.55)}.gh .ic{padding:0;font:700 22px Georgia,serif!important;color:#0d3550!important;background:#fff!important}
 .gh b{display:block;font-size:18px;line-height:1.2}.gh span{font-size:14px;opacity:.85}
 .ga{font:700 40px/1.1 Georgia,serif;margin:14px 0 6px}
 .gx{display:flex;align-items:center;gap:8px;font-size:14px;opacity:.92;margin:0 0 4px}
@@ -66,13 +98,41 @@ input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10
 .gflip.flipped>.back{transform:rotateY(0);visibility:visible;transition:transform .6s ease,visibility 0s}
 @media (prefers-reduced-motion:reduce){.gflip>.gcard,.gflip>.back,.gflip.flipped>.front,.gflip.flipped>.back{transition:none}}
 .gpic{height:150px;margin:-16px -16px 14px;background-size:cover;background-position:center 82%;border-radius:16px 16px 0 0;box-shadow:inset 0 -40px 40px -20px rgba(13,53,80,.75)}
+.gpic.ph{background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px),linear-gradient(135deg,#2a8fba,#0d3550);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -40px 40px -20px rgba(13,53,80,.75)}
+.gwm{font:700 26px/1.2 Georgia,serif;color:rgba(255,255,255,.88);text-align:center;padding:0 18px;overflow-wrap:anywhere}
+.gcard.front{position:relative}.gcard.front::after{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
+.gmark{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:8px;background:rgba(13,53,80,.72);color:#fff;font-size:12px;font-weight:700;z-index:2}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:640px;margin:0 auto 18px}
+.cmpcol{display:grid;gap:10px;align-content:start}
+.cmpcol .gcard{box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.cmpcol .gtop{right:8px!important;top:10px!important;left:12px!important}.cmpcol .gtop b{font-size:13px!important;line-height:1.15;white-space:normal;display:block}
+.cmpcol .gkey,.cmpcol .gsub,.cmpcol .gx{display:none!important}
+.cmpcol .gcard.gold .gbot{left:12px!important;right:10px!important;bottom:8px!important}.cmpcol .gbot .ga{font-size:19px!important}
+.cmpcol .gin{inset:5px}
+.scr{position:relative;height:56px;margin:6px 0;border-radius:8px;border:1.5px dashed currentColor;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:6px;cursor:grab}
+.scode{font:700 28px/1 Georgia,serif;letter-spacing:.08em}.scode.sm{font-size:16px;letter-spacing:0}
+.scr.open{border-style:solid}
+.lnk.sml{font-size:13px;min-height:44px;padding:4px 0}
+.scrw .lnk.sml{display:block;margin:0 auto;text-decoration:underline;font-size:12.5px;min-height:40px;padding:2px 0}
+.gcard.back .rul{font-size:12.5px;line-height:1.35;margin:2px 0 4px}
+.gctl .hint{margin:8px 2px;color:#8fe0ff;font-weight:700;font-size:14px}
+.gctl .lnk{display:inline-block;background:none;border:0;color:#fff;font:inherit;font-weight:700;text-decoration:underline;padding:12px 4px;min-height:44px;cursor:pointer}
 .gcard .lnk{display:inline-block;background:none;border:0;color:#fff;font:inherit;font-weight:700;text-decoration:underline;padding:12px 4px;min-height:44px;cursor:pointer}
-.gcard.back h3{margin:0 0 8px;font:700 20px/1.2 Georgia,serif}
-.gcard.back h4{margin:12px 0 4px;font-size:14px;opacity:.85;font-weight:700}
-.gcard.back p,.gcard.back li{margin:0 0 4px;font-size:15px;line-height:1.45}
-.gcard.back ul{margin:0;padding-left:18px}
+.gcard.back h3{margin:0 0 4px;font:700 18px/1.2 Georgia,serif}
+.gcard.back h4{margin:8px 0 2px;font-size:12.5px;opacity:.85;font-weight:700}
+.gcard.back p,.gcard.back li{margin:0 0 2px;font-size:13px;line-height:1.35}
+.gcard.back ul{margin:0;padding-left:16px}
 .gcard.back a{color:#fff;font-weight:700;overflow-wrap:anywhere}
 .rpic{width:100%;height:150px;object-fit:cover;border-radius:12px;margin:0 0 12px;display:block}
+.yrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px 16px;align-items:start;padding:14px;border-radius:14px;background:linear-gradient(135deg,#1b7fa8,#0d3550);border:1.5px solid #2f8fb9;margin:0 0 14px}
+.yth{width:96px;height:96px;border-radius:12px;overflow:hidden;background:#0d3550}
+.yth img{width:100%;height:100%;object-fit:cover;display:block}.yth .yini{width:100%;height:100%;border-radius:0;font:700 30px Georgia,serif;background:linear-gradient(135deg,#fff3ae,#f3c94b 45%,#c88f1f);color:#3a2a05;display:flex;align-items:center;justify-content:center}
+.ytx h3{margin:0 0 4px;font:800 20px/1.2 Lato,sans-serif;color:#fff}
+.ystars{display:flex;align-items:center;gap:3px;margin:0 0 6px}.ysq{width:22px;height:22px;border-radius:4px;color:#fff;font-size:14px;line-height:22px;text-align:center}.ycnt{margin-left:6px;color:#cfe8f5;font-size:15px}
+.ytx p{margin:0 0 4px;color:#d7ecf7;font-size:15px;line-height:1.4}.ytx .yad{color:#fff}.ytx .ytag{color:#8fe0ff;font-weight:700;font-size:14px}
+.ysite{display:inline-block;padding:10px 0;min-height:44px;color:#fff;font-weight:700}
+.ybtn{grid-column:1/-1;margin:0!important;background:#fff!important;color:#0d3550!important;border:0!important}
 .rest.has{grid-template-columns:minmax(0,1fr)!important}.rest.has .rh{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;margin:0 0 8px}.rest.has .rh .ic,.rest.has .rh img{width:56px;height:56px;border-radius:50%}
 .rest .addr{font-size:15px;color:var(--muted);margin:0 0 6px}
 .rest{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
@@ -95,14 +155,14 @@ ul.act small{display:block;color:var(--muted)}
 <body>
 <main id="main">
 <h1>Las Vegas Restaurant Rewards</h1>
-<p class="dek">One wallet for the credit you earn at Las Vegas restaurants, and every place you can use it.</p>
+<p class="dek">Key Rewards are universal. Use them at any restaurant on the list, any time. They never expire.</p>
 <div class="rule"></div>
 
 <section id="join" class="card" hidden aria-labelledby="jh">
  <h2 id="jh">Join in one step</h2>
  <p class="sub" id="jsub">You start with credit at every restaurant that is open on this list.</p>
  <form id="jf" autocomplete="off" novalidate>
-  <label for="jn">Your first name</label>
+  <label for="jn">Your first name (you can add it later)</label>
   <input id="jn" type="text" maxlength="30" autocomplete="given-name">
   <label class="chk"><input id="j18" type="checkbox"><span>I am 18 or older.</span></label>
   <label class="chk"><input id="jc1" type="checkbox"><span>Yes, sign me up for the credit and rewards at the restaurants listed here. I can leave any time.</span></label>
@@ -113,9 +173,9 @@ ul.act small{display:block;color:var(--muted)}
 </section>
 
 <section id="wallet" hidden aria-labelledby="wh">
- <div class="ucard" id="ucard" role="group" aria-label="Your Las Vegas Restaurant Rewards card">
-  <div class="ut"><span>Las Vegas Restaurant Rewards</span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></div>
-  <div class="un" id="uname"></div>
+ <div class="ucard" id="ucard" role="group" aria-label="Your Key Rewards card">
+  <div class="gin"></div><div class="ut"><span>Key Rewards</span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></div>
+  <button type="button" class="un" id="uname">Your name here</button>
   <div class="ub2"><small>Your credit</small><b id="tot">$0.00</b></div>
   <div class="uf" id="usince"></div>
  </div>
@@ -160,30 +220,30 @@ ul.act small{display:block;color:var(--muted)}
 
 <div class="rule"></div>
 <p class="fine">Credit has no cash value. Each restaurant or Key&nbsp;Technologies chooses an expiry date or never, and you always see which one applies. This demo was drafted by AI/SI at Key&nbsp;Technologies. An attorney must review shared credit before anything is live.</p>
-<p style="text-align:center;margin:8px 0 0"><button class="link" id="reset" type="button" hidden>Start the demo over</button></p>
+<p style="text-align:center;margin:8px 0 0"><button class="link" id="look" type="button">Switch card look</button> <button class="link" id="reset" type="button" hidden>Start the demo over</button></p>
 </main>
 <script>
 (function(){
-var R=[{"zips": ["84721", "89015"], "pts": [], "addr": ["842 S Boulder Hwy, Henderson, NV 89015", "117 S Water Street, Henderson, NV 89015", "2605 N Main St #130, Cedar City, UT 84721"], "site": "https://www.johnnymacswings.com/", "pic": "../johnny-macs-demo/img/store-hero.jpg", "id": "johnnymacs", "name": "Johnny Mac's", "kind": "Sports Bar & Grill", "loc": "Three locations, Henderson, Nevada and Cedar City, Utah", "blurb": "Pizza, wings, pasta and gaming since 1983.", "example": false, "url": "../johnny-macs-demo/", "icon": "../johnny-macs-demo/img/app-icon-192.png", "key": "jm_rewards_demo_v8", "c1": "#1b7fa8", "c2": "#0d3550", "welcome": 500, "expiry": "Never expires."}, {"id": "vanilla-rice", "name": "Vanilla Rice Hibachi House", "kind": "Hibachi", "loc": "Las Vegas, Nevada", "blurb": "Hibachi and rice bowls. Credit card only for now: its own app comes later.", "noapp": true, "addr": ["6300 W Charleston Blvd Ste 170, Las Vegas, NV 89146", "3654 E Flamingo Rd Ste 12, Las Vegas, NV"], "zips": ["89146"], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "tt-terrace", "name": "TT Terrace", "kind": "Restaurant", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "panevino", "name": "Panevino Italian Grille", "kind": "Italian", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["246 Via Antonia Ave, Las Vegas, NV 89119"], "zips": ["89119"], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "milk-cow", "name": "Milk Cow", "kind": "Restaurant", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "i-mexican-food", "name": "I Mexican Food", "kind": "Mexican", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "vitos-tacos", "name": "Vito's Tacos", "kind": "Tacos", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["7380 S Eastern Ave Ste 118, Las Vegas, NV"], "site": "https://www.vitostacos.com/", "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "aspire-coffee", "name": "Aspire Coffee House", "kind": "Coffee", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["10111 W Skye Canyon Park Dr, Las Vegas, NV 89166"], "site": "https://aspirecoffeehouse.com/", "zips": ["89166"], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "ethos", "name": "Ethos", "kind": "Day spa or training studio", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "c1": "#1b7fa8", "c2": "#0d3550", "welcome": 500}];
+var R=[{"zips": ["84721", "89015"], "pts": [{"lat": 36.0266727, "lng": -114.964857}, {"lat": 36.0335696, "lng": -114.983666}], "addr": ["842 S Boulder Hwy, Henderson, NV 89015", "117 S Water Street, Henderson, NV 89015", "2605 N Main St #130, Cedar City, UT 84721"], "site": "https://www.johnnymacswings.com/", "pic": "../johnny-macs-demo/img/store-hero.jpg", "id": "johnnymacs", "name": "Johnny Mac's", "kind": "Sports Bar & Grill", "loc": "Three locations, Henderson, Nevada and Cedar City, Utah", "blurb": "Pizza, wings, pasta and gaming since 1983.", "example": false, "url": "../johnny-macs-demo/", "icon": "../johnny-macs-demo/img/app-icon-192.png", "key": "jm_rewards_demo_v8", "c1": "#1b7fa8", "c2": "#0d3550", "welcome": 500, "expiry": "Never expires."}, {"id": "vanilla-rice", "name": "Vanilla Rice Hibachi House", "kind": "Hibachi", "loc": "Las Vegas, Nevada", "blurb": "Hibachi and rice bowls. Credit card only for now: its own app comes later.", "noapp": true, "addr": ["6300 W Charleston Blvd Ste 170, Las Vegas, NV 89146", "3654 E Flamingo Rd Ste 12, Las Vegas, NV"], "zips": ["89146"], "pts": [{"lat": 36.1594295, "lng": -115.230887}, {"lat": 36.1147968, "lng": -115.1481593}], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "tt-terrace", "name": "TT Terrace", "kind": "Restaurant", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "panevino", "name": "Panevino Italian Grille", "kind": "Italian", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["246 Via Antonia Ave, Las Vegas, NV 89119"], "zips": ["89119"], "pts": [{"lat": 36.0704741, "lng": -115.1626504}], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "milk-cow", "name": "Milkcow", "kind": "Soft serve and desserts", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["400 S Rampart Blvd Ste 140, Las Vegas, NV 89145"], "zips": ["89145"], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "ay-mexican-food", "name": "Ay Mexican Food", "kind": "Mexican", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "vitos-tacos", "name": "Vito's Tacos", "kind": "Tacos", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["7380 S Eastern Ave Ste 118, Las Vegas, NV"], "site": "https://www.vitostacos.com/", "pts": [{"lat": 36.0560508, "lng": -115.1164163}], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "aspire-coffee", "name": "Aspire Coffee House", "kind": "Coffee", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "addr": ["10111 W Skye Canyon Park Dr, Las Vegas, NV 89166"], "site": "https://aspirecoffeehouse.com/", "zips": ["89166"], "pts": [{"lat": 36.3135781, "lng": -115.3154137}], "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "ethos", "name": "Ethos", "kind": "Day spa or training studio", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "c1": "#1b7fa8", "c2": "#0d3550", "welcome": 500}, {"id": "poke-heaven", "name": "Poke Heaven", "kind": "Poke, Hawaiian, Asian fusion", "loc": "Las Vegas, Nevada", "blurb": "Casual poke spot near UNLV with fresh fish and Korean chicken fries.", "soon": true, "invited": true, "addr": ["4747 S Maryland Pkwy, Las Vegas, NV 89119"], "zips": ["89119"], "rating": 4.7, "reviews": 439, "price": "$$", "theme": "wave", "ratingFrom": "Yelp", "welcome": 500, "c1": "#1b7fa8", "c2": "#0d3550"}];
 var SHARED0=0;
 var KEY='lvrr_demo_v1';
 var $=function(i){return document.getElementById(i)};
 function usd(c){return '$'+(c/100).toFixed(2)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
-if(!S||!S.name)S=null;if(S){S.shared=S.shared||0;S.credits=S.credits||{};S.exp=S.exp||{};S.done=S.done||{}}
+if(!S||!S.joined)S=null;if(S){S.shared=S.shared||0;S.credits=S.credits||{};S.exp=S.exp||{};S.done=S.done||{}}
 function live(){return R.filter(function(r){return !r.soon})}
 function welcomeTotal(){var s=SHARED0;live().forEach(function(r){s+=r.welcome});return s}
 function usable(r){var e=S.exp[r.id];return e&&Date.now()>e?0:(S.credits[r.id]||0)}
 function sharedOk(){var e=S.exp.shared;return e&&Date.now()>e?0:(S.shared||0)}
 function credit(r){return usable(r)+sharedOk()}
-var DAY=86400000,LIFE=182;
+var DAY=86400000;
 function dstr(ms){return new Date(ms).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function own(r){try{var o=JSON.parse(localStorage.getItem(r.key)||'null');if(o&&o.on&&typeof o.pts==='number')return o.pts;if(o&&typeof o.pts==='number')return o.pts}catch(e){}return null}
 function icon(r){if(!r.icon){var d=el('div','ic',r.name.replace(/[^A-Z]/g,'').slice(0,2));d.style.cssText='font:700 18px Georgia,serif;color:#fff;background:#1e5a74';return d}var i=document.createElement('img');i.src=r.icon;i.alt=r.name+' logo';i.width=48;i.height=48;i.loading='lazy';return i}
 
-var FS=null;
+var FS=null,KEEP=null;
 function miles(a,b,c,d){var p=Math.PI/180,x=(c-a)*p,y=(d-b)*p,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);return 2*3958.8*Math.asin(Math.sqrt(h))}
 function near(r){if(!FS||!r.pts||!r.pts.length)return null;var m=1e9;r.pts.forEach(function(q){m=Math.min(m,miles(FS.lat,FS.lng,q.lat,q.lng))});return m}
 function drawList(){
@@ -193,23 +253,22 @@ function drawList(){
   if(q){var hay=(r.name+' '+r.kind+' '+r.loc+' '+(r.zips||[]).join(' ')).toLowerCase();if(hay.indexOf(q)<0)return}
   var dm=near(r);if(rad&&FS){if(dm!=null&&dm>rad)return;if(dm==null)noD++}
   shown++;
-  var c=el('div','card rest has');
-  if(r.pic){var pi=document.createElement('img');pi.className='rpic';pi.src=r.pic;pi.alt=r.name+' storefront';pi.loading='lazy';c.appendChild(pi)}
-  var hd=el('div','rh');var im=icon(r);hd.appendChild(im);var hn=el('div');
-  if(r.soon)hn.appendChild(el('span','tag',r.invited?'Invited':'Joining soon'));else if(r.noapp)hn.appendChild(el('span','tag','Gift card only for now'));
-  hn.appendChild(el('h3',null,r.name));hd.appendChild(hn);c.appendChild(hd);
-  var d=el('div');
-  d.appendChild(el('p',null,r.kind));
-  (r.addr||[]).forEach(function(x){d.appendChild(el('p','addr',x))});if(!(r.addr||[]).length)d.appendChild(el('p','addr','Address coming soon'));
-  if(r.site){var wa=el('a',null,'Visit website');wa.href=r.site;wa.rel='noopener noreferrer';wa.target='_blank';wa.style.cssText='display:inline-block;padding:10px 0;min-height:44px;color:var(--blue2);font-weight:700';d.appendChild(wa)}
-  d.appendChild(el('p',null,r.blurb));
-  var cr=(r.soon||r.noapp)?null:own(r);
-  var h=el('div','here');
-  h.textContent=r.noapp?'Your '+usd(r.welcome)+' gift card is in your wallet. Redeem it at the restaurant.':r.invited?'Invited to join. Credit here starts only if it joins.':r.soon?'Credit here starts when its app opens. You will see it in your wallet.':cr==null?'You have not opened this restaurant app yet. Your credit here starts when you do.':'Your credit here: '+usd(cr)+'. You can also use shared credit.';
-  d.appendChild(h);
-  if(!r.soon&&!r.noapp){var a=el('a','btn alt','Open '+r.name);a.href=r.url;d.appendChild(a)}
-  if(dm!=null)d.insertBefore(el('p',null,'About '+(Math.round(dm*10)/10)+' miles from you.'),h);
-  c.appendChild(d);L.appendChild(c)});
+  var c=el('div','card yrow');
+  var th=el('div','yth');if(r.pic){var pi=document.createElement('img');pi.src=r.pic;pi.alt=r.name+' storefront';pi.loading='lazy';th.appendChild(pi)}else{var lg=el('div','yini',r.name.replace(/[^A-Z]/g,'').slice(0,2));th.appendChild(lg)}
+  c.appendChild(th);
+  var d=el('div','ytx');
+  d.appendChild(el('h3',null,r.name));
+  if(typeof r.rating==='number'){var st=el('div','ystars');st.setAttribute('aria-label','Rated '+r.rating+' out of 5 on Yelp');for(var k=0;k<5;k++){var sq=el('span','ysq');var f=Math.max(0,Math.min(1,r.rating-k));sq.style.background='linear-gradient(90deg,#22c0f7 '+(f*100)+'%,#2a4a63 '+(f*100)+'%)';sq.textContent='\u2605';st.appendChild(sq)}st.appendChild(el('span','ycnt','('+(r.reviews||0)+')'));d.appendChild(st)}
+  var ad=(r.addr||[]);d.appendChild(el('p','yad',ad.length?ad[0]+(ad.length>1?'  \u00b7  '+(ad.length-1)+' more location'+(ad.length>2?'s':''):''):'Address coming soon'));
+  d.appendChild(el('p','ykind',r.kind));
+  var tg=r.soon?(r.invited?'Invited':'Joining soon'):(r.noapp?'Gift card only for now':'Open now on this list');d.appendChild(el('p','ytag',tg));
+  if(r.site){var wa=el('a','ysite','Visit website');wa.href=r.site;wa.rel='noopener noreferrer';wa.target='_blank';d.appendChild(wa)}
+  c.appendChild(d);
+  var cr=(r.soon||r.noapp)?null:own(r);var dm=near(r);
+  if(dm!=null)d.insertBefore(el('p','ykind','About '+(Math.round(dm*10)/10)+' miles from you.'),d.querySelector('.ytag'));
+  if(!r.soon&&!r.noapp){var a2=el('a','btn alt ybtn','Open '+r.name);a2.href=r.url;c.appendChild(a2)}
+  L.appendChild(c);return;
+  });
  if(!shown){L.appendChild(el('div','card','No restaurants match. Try a shorter search or a longer distance.'))}
  var fm=$('fmsg');if(fm&&FS&&rad&&noD)fm.textContent=noD>1?'Using your location. These '+noD+' businesses are listed without a distance because their exact spots are not set yet.':'Using your location. This business is listed without a distance because its exact spot is not set yet.'}
 
@@ -218,44 +277,52 @@ function drawWallet(){
  $('join').hidden=j;$('wallet').hidden=!j;$('reset').hidden=!j;
  if(!j)return;
  var total=0,box=$('credits');box.textContent='';
- function pic(g,r){if(r.pic){var d=el('div','gpic');d.style.backgroundImage='url("'+r.pic+'")';g.appendChild(d)}}
- function head(g,r,sub){var h=el('div','gh');h.appendChild(icon(r));var hh=el('div');hh.appendChild(el('b',null,r.name));hh.appendChild(el('span',null,sub));h.appendChild(hh);g.appendChild(h)}
- function clock(txt){var x=el('div','gx');x.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';x.appendChild(el('span',null,txt));return x}
- function back(r,ex,amt,state){var g=el('div','gcard back');g.style.background='linear-gradient(135deg,#0d3550,#1b7fa8)';g.setAttribute('aria-label',r.name+' card details');
-  g.appendChild(el('h3',null,r.name));
-  g.appendChild(el('h4',null,'Where to use it'));var ad=r.addr||[];if(ad.length)ad.forEach(function(x){g.appendChild(el('p',null,x))});else g.appendChild(el('p',null,'Address coming soon.'));
+ function face(r,cls,plain){var pc=r.pic&&!plain;var g=el('div','gcard gold '+(pc?'photo ':'')+(r.theme&&!plain?'th-'+r.theme+' ':'')+cls);if(pc){var bg=el('div','gbg');bg.style.backgroundImage='url("'+r.pic+'")';g.appendChild(bg);g.appendChild(el('div','gov'))}g.appendChild(el('div','gin'));
+  var tp=el('div','gtop');tp.appendChild(el('b',null,r.name));g.appendChild(tp);g.appendChild(el('div','gsub','Gift card'));return g}
+ function mark(g){var m=el('div','gkey');m.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg>';g.appendChild(m)}
+ function bot(g,amt,txt){var b=el('div','gbot');b.appendChild(el('div','ga',amt));var x=el('div','gx');x.appendChild(el('span',null,txt));b.appendChild(x);g.appendChild(b)}
+ function rnd6(){var a=new Uint32Array(1);try{crypto.getRandomValues(a)}catch(e){a[0]=Date.now()}return String(100000+(a[0]%900000))}
+ function activate(r,wc,code){S.done[r.id]={at:Date.now(),amt:wc,code:code};S.credits[r.id]=0;S.act.unshift({t:'Opened the '+usd(wc)+' card at '+r.name,d:when()});S.act=S.act.slice(0,20);save();KEEP=r.id;drawWallet();KEEP=null}
+ function scratchBox(r,wc,dn,gone){var b=el('div','scr');
+  if(dn){b.classList.add('open');b.appendChild(el('div','scode',dn.code));return b}
+  if(gone||!wc){b.appendChild(el('div','scode sm',gone?'Expired':'Used'));return b}
+  var code=rnd6();b.appendChild(el('div','scode',code));
+  var W=300,H=56,cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.setAttribute('aria-hidden','true');b.appendChild(cv);var cx=cv.getContext('2d');
+  var gr=cx.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#b9bec4');gr.addColorStop(.5,'#e4e7ea');gr.addColorStop(1,'#9aa0a6');cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+  cx.fillStyle='rgba(60,66,72,.75)';cx.font='700 15px Lato,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('Scratch here to open your card',W/2,H/2);
+  var down=false,moves=0,done=false;
+  function pt(e){var rc=cv.getBoundingClientRect();return{x:(e.clientX-rc.left)*W/rc.width,y:(e.clientY-rc.top)*H/rc.height}}
+  function scr(e){var q=pt(e);cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(q.x,q.y,13,0,7);cx.fill();moves++;if(moves%6===0)check()}
+  function check(){if(done)return;var d=cx.getImageData(0,0,W,H).data,c=0,n=0;for(var i=3;i<d.length;i+=64){n++;if(d[i]<40)c++}if(c/n>.42){done=true;activate(r,wc,code)}}
+  cv.addEventListener('pointerdown',function(e){down=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}e.stopPropagation();scr(e)});
+  cv.addEventListener('pointermove',function(e){if(down){e.preventDefault();scr(e)}});
+  cv.addEventListener('pointerup',function(){down=false;check()});cv.addEventListener('pointercancel',function(){down=false});
+  var al=el('button','lnk sml','Cannot scratch? Tap here to open it.');al.type='button';al.setAttribute('data-reveal',r.id);al.addEventListener('click',function(e){e.stopPropagation();if(!done){done=true;activate(r,wc,code)}});var wr=el('div','scrw');wr.appendChild(b);wr.appendChild(al);return wr}
+ function back(r,amt,exTxt,sb){var g=el('div','gcard gold back');g.appendChild(el('div','gin'));g.setAttribute('aria-label',r.name+' card details');
+  g.appendChild(el('h3',null,r.name));var ad=r.addr||[];g.appendChild(el('p',null,ad.length?ad[0]+(ad.length>1?' and '+(ad.length-1)+' more':''):'Address coming soon.'));
   if(r.site){var a=el('a',null,'Visit website');a.href=r.site;a.rel='noopener noreferrer';a.target='_blank';var p=el('p');p.appendChild(a);g.appendChild(p)}
-  g.appendChild(el('h4',null,'How this card works'));var u=el('ul');
-  ['Worth '+usd(amt)+' at '+r.name+'. Redeem it once.',state,'Show the code to the team when you redeem. The team takes it off your bill.','No cash value and no refunds.','One card per person. Members are 18 or older.'].forEach(function(x){u.appendChild(el('li',null,x))});g.appendChild(u);
-  var bb=el('button','lnk','Back to the card');bb.type='button';bb.setAttribute('data-unflip','1');g.appendChild(bb);return g}
- function wrap(r,front,bk){var w=el('div','gflip');w.setAttribute('data-r',r.id);w.appendChild(front);w.appendChild(bk);
+  g.appendChild(el('p','rul','Worth '+usd(amt)+'. Used once. '+exTxt+' No cash value, no refunds. 18 or older.'));
+  if(sb)g.appendChild(sb);
+  var bb=el('button','lnk sml','Back to the card');bb.type='button';bb.setAttribute('data-unflip','1');g.appendChild(bb);return g}
+ function wrap(r,front,bk,ctl,hint){var o=el('div','gwrap');o.setAttribute('data-r',r.id);var w=el('div','gflip');w.setAttribute('data-r',r.id);w.appendChild(front);w.appendChild(bk);
   function flip(on){w.classList.toggle('flipped',on);front.setAttribute('aria-hidden',on?'true':'false');bk.setAttribute('aria-hidden',on?'false':'true')}
-  w.addEventListener('click',function(e){if(e.target.closest('button[data-redeem],button[data-yes],a'))return;var un=e.target.closest('[data-unflip]');flip(un?false:!w.classList.contains('flipped'))});
-  var fl=el('button','lnk','Address and rules');fl.type='button';fl.setAttribute('data-flip','1');front.appendChild(fl);
-  flip(false);box.appendChild(w)}
+  front.tabIndex=0;front.setAttribute('role','button');front.setAttribute('aria-label',r.name+' gift card. Tap to open.');front.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(true)}});
+  w.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.scr'))return;var un=e.target.closest('[data-unflip]');flip(un?false:!w.classList.contains('flipped'))});
+  ctl.insertBefore(el('p','hint',hint),ctl.firstChild);o.appendChild(w);o.appendChild(ctl);flip(KEEP===r.id);box.appendChild(o)}
+ if(/[?&]compare=1/.test(location.search)){var cm=el('div','cmp');var lc=el('div','cmpcol lblue'),rc=el('div','cmpcol');
+  R.forEach(function(r){[[lc,false],[rc,true]].forEach(function(v){var f=face(r,'front',v[1]);mark(f);bot(f,r.soon?'Soon':usd(r.welcome),'');v[0].appendChild(f)})});
+  cm.appendChild(lc);cm.appendChild(rc);box.appendChild(cm)}
  live().forEach(function(r){
   var wc=usable(r),cr=own(r),dn=S.done[r.id],ex=S.exp[r.id],gone=ex&&Date.now()>ex;total+=wc+(cr||0);
-  var g=el('div','gcard front'+((dn||gone||!wc)?' off':''));g.style.background='linear-gradient(135deg,'+r.c1+','+r.c2+')';
-  pic(g,r);head(g,r,'Gift card');
-  var amt=dn?dn.amt:(gone?(S.credits[r.id]||0):wc);g.appendChild(el('div','ga',usd(amt)));
-  var left=ex?Math.ceil((ex-Date.now())/DAY):0;
-  var st=dn?'Redeemed '+dstr(dn.at):gone?'Expired '+dstr(ex):ex?('Expires '+dstr(ex)+' \u00b7 '+left+' days left'):'No expiry date';
-  g.appendChild(clock(st));
-  if(cr)g.appendChild(el('p','gx','Plus '+usd(cr)+' you earned in its app.'));
-  if(dn){g.appendChild(el('div','gcode',dn.code));g.appendChild(el('p','gx','Show this code to the team at '+r.name+'. This card cannot be used again.'))}
-  else if(!gone&&wc>0){
-   var bt=el('button','btn','Redeem');bt.type='button';bt.setAttribute('data-redeem',r.id);
-   bt.addEventListener('click',function(){bt.hidden=true;var q=el('div');q.appendChild(el('p','gx','Redeem '+usd(wc)+' at '+r.name+' now? Show your phone to the team. You can only do this once.'));
-    var y=el('button','btn','Yes, redeem now');y.type='button';y.setAttribute('data-yes',r.id);var nb=el('button','btn alt','Not yet');nb.type='button';
-    nb.addEventListener('click',function(e){e.stopPropagation();q.remove();bt.hidden=false});
-    y.addEventListener('click',function(){var a=new Uint32Array(1);try{crypto.getRandomValues(a)}catch(e){a[0]=Date.now()}var code=String(100000+(a[0]%900000));S.done[r.id]={at:Date.now(),amt:wc,code:code};S.credits[r.id]=0;S.act.unshift({t:'Redeemed '+usd(wc)+' at '+r.name,d:when()});S.act=S.act.slice(0,20);save();drawWallet()});
-    q.appendChild(y);q.appendChild(nb);g.insertBefore(q,g.querySelector('[data-flip]'))});g.insertBefore(bt,g.querySelector('[data-flip]')||null)}
-  else if(!gone)g.appendChild(el('p','gx','Used.'));
-  wrap(r,g,back(r,ex,amt,ex?'Expires '+dstr(ex)+'.':'No expiry date.'))});
- R.filter(function(r){return r.soon}).forEach(function(r){var g=el('div','gcard front off');g.style.background='linear-gradient(135deg,'+r.c1+','+r.c2+')';pic(g,r);head(g,r,'Gift card');g.appendChild(el('div','ga','Coming soon'));g.appendChild(el('p','gx',r.invited?'Invited to join. Its card opens if it joins.':'Its card opens when it joins.'));var b2=el('button','btn','Redeem');b2.type='button';b2.disabled=true;g.appendChild(b2);wrap(r,g,back(r,0,r.welcome,'Opens if the business joins.'))});
- if(sharedOk()>0){total+=sharedOk();var g2=el('div','gcard');g2.style.background='linear-gradient(135deg,#1b7fa8,#0d3550)';
-  var h2=el('div','gh');var ic=el('div','ic');ic.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f3c94b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg>';h2.appendChild(ic);var hh2=el('div');hh2.appendChild(el('b',null,'Key Rewards coins'));hh2.appendChild(el('span',null,'Work at every business on the list.'));h2.appendChild(hh2);g2.appendChild(h2);g2.appendChild(el('div','ga',usd(sharedOk())));g2.appendChild(clock(S.exp.shared?'Expires '+dstr(S.exp.shared)+' \u00b7 '+Math.ceil((S.exp.shared-Date.now())/DAY)+' days left':'No expiry date'));box.appendChild(g2)}
- $('uname').textContent=S.name;$('usince').textContent='Member since '+dstr(S.joined||Date.now())+' · Key Rewards included';$('tot').textContent=usd(total);
+  var g=face(r,'front'+((dn||gone||!wc)?' off':''));mark(g);
+  var amt=dn?dn.amt:(gone?(S.credits[r.id]||0):wc);
+  var st=dn?'Opened '+dstr(dn.at):gone?'Expired '+dstr(ex):ex?('Expires '+dstr(ex)+' \u00b7 '+Math.ceil((ex-Date.now())/DAY)+' days left'):'Never expires';
+  bot(g,usd(amt),st);
+  var ctl=el('div','gctl');if(cr)ctl.appendChild(el('p',null,'Plus '+usd(cr)+' you earned in its app.'));
+  wrap(r,g,back(r,amt,ex?'Expires '+dstr(ex)+'.':'Never expires.',scratchBox(r,wc,dn,gone)),ctl,dn?'Tap the card to see your code again.':(gone||!wc)?'This card cannot be used.':'Tap the card to open it.')});
+ R.filter(function(r){return r.soon}).forEach(function(r){var g=face(r,'front off');mark(g);bot(g,'Coming soon',r.invited?'Invited to join':'Opens when it joins');var ctl=el('div','gctl');wrap(r,g,back(r,0,'Opens if the business joins.',null),ctl,'Tap the card for the address.')});
+ if(sharedOk()>0){total+=sharedOk();var g2=face({name:'Key Rewards'},'front');g2.style.maxWidth='420px';g2.style.margin='0 auto 14px';mark(g2);bot(g2,usd(sharedOk()),S.exp.shared?'Expires '+dstr(S.exp.shared):'Never expires');box.appendChild(g2)}
+ var un=$('uname');un.textContent=S.name||'Your name here';$('usince').textContent='Member since '+dstr(S.joined||Date.now())+' · Key Rewards included';$('tot').textContent=usd(total);
  var sel=$('us');if(!sel.options.length)R.forEach(function(r,i){if(r.soon)return;var o=document.createElement('option');o.value=i;o.textContent=r.name;sel.appendChild(o)});
  var A=$('act');A.textContent='';var acts=(S.act||[]).slice(0,6);$('actc').hidden=!acts.length;
  acts.forEach(function(x){var li=el('li',null,x.t);li.appendChild(el('small',null,x.d));A.appendChild(li)})}
@@ -264,11 +331,11 @@ function when(){var d=new Date();return d.toLocaleDateString('en-US',{weekday:'s
 
 $('jf').addEventListener('submit',function(e){
  e.preventDefault();var n=$('jn').value.trim().replace(/[<>]/g,''),er=$('je');
- if(!n){er.textContent='Please type your first name.';return}
+ 
  if(!$('j18').checked){er.textContent='You must be 18 or older to join.';return}
  if(!$('jc1').checked){er.textContent='Please tick the box to join.';return}
  er.textContent='';
- var cr={},ex={},now=Date.now();live().forEach(function(r){cr[r.id]=r.welcome;ex[r.id]=now+LIFE*DAY});ex.shared=now+LIFE*DAY;S={name:n,joined:now,shared:SHARED0,credits:cr,exp:ex,done:{},act:[{t:'You joined and started with '+usd(welcomeTotal())+' in credit',d:when()}]};save();drawWallet();drawList();window.scrollTo(0,0)});
+ var cr={},ex={},now=Date.now();live().forEach(function(r){cr[r.id]=r.welcome;if(r.expiryDays)ex[r.id]=now+r.expiryDays*DAY});S={name:n||'',joined:now,shared:SHARED0,credits:cr,exp:ex,done:{},act:[{t:'You joined and started with '+usd(welcomeTotal())+' in credit',d:when()}]};save();drawWallet();drawList();window.scrollTo(0,0)});
 
 $('ugo').addEventListener('click',function(){
  var er=$('ue');er.textContent='';
@@ -278,12 +345,18 @@ $('ugo').addEventListener('click',function(){
  if(use<=0){er.textContent='You have no credit left at '+r.name+'. You can still use its rewards in its app.';return}
  var fromW=Math.min(usable(r),use);S.credits[r.id]=(S.credits[r.id]||0)-fromW;S.shared-=(use-fromW);S.act.unshift({t:'Used '+usd(use)+' at '+r.name,d:'On a '+usd(bill)+' bill \u00b7 '+when()});S.act=S.act.slice(0,20);save();$('ub').value='';drawWallet()});
 
+$('uname').addEventListener('click',function(){var b=$('uname');var i=document.createElement('input');i.type='text';i.maxLength=30;i.className='unin';i.value=S.name||'';i.setAttribute('aria-label','Your name');i.autocomplete='given-name';b.hidden=true;b.parentNode.insertBefore(i,b.nextSibling);i.focus();
+ var fin=false;function done(){if(fin)return;fin=true;S.name=i.value.trim().replace(/[<>]/g,'');save();i.remove();b.hidden=false;drawWallet()}
+ i.addEventListener('blur',done);i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();done()}})});
 $('fq').addEventListener('input',drawList);$('fr').addEventListener('change',drawList);
 $('fwhere').addEventListener('click',function(){var m=$('fmsg');if(!navigator.geolocation){m.textContent='This browser cannot share your location. Type a zip code instead.';return}m.textContent='Checking where you are...';
  navigator.geolocation.getCurrentPosition(function(p){FS={lat:p.coords.latitude,lng:p.coords.longitude};m.textContent='Using where you are now. Your location is not saved.';if(!+$('fr').value)$('fr').value='10';drawList()},function(e){m.textContent=e&&e.code===1?'Location is off for this site. You can type a zip code instead.':'I could not get your location. You can type a zip code instead.'},{enableHighAccuracy:false,timeout:12000,maximumAge:60000})});
 $('reset').addEventListener('click',function(){if(!confirm('Start the demo over? This clears your name and credit on this phone.'))return;S=null;try{localStorage.removeItem(KEY)}catch(e){}$('jn').value='';drawWallet();drawList()});
 
 (function(){var L=live(),s=L.map(function(r){return usd(r.welcome)+' at '+r.name}).join(', ');$('jsub').textContent='You get a gift card at every business that is open on this list: '+s+'. Each business that joins adds its own.';$('jbtn').textContent='Join and get '+usd(welcomeTotal())+' in gift cards';$('gtot').textContent='Everybody who joins starts with '+usd(welcomeTotal())+' in gift cards, '+usd(L[0].welcome)+' from each business that is open. Each business that joins adds its own.'})();
+var LK='lvrr_look';function setLook(v){document.body.classList.toggle('lblue',v!=='gold');try{localStorage.setItem(LK,v)}catch(e){}}
+var q0=/[?&]look=(gold|blue)/.exec(location.search),sv='gold';try{sv=localStorage.getItem(LK)||'gold'}catch(e){}setLook(/[?&]compare=1/.test(location.search)?'gold':(q0?q0[1]:sv));
+$('look').addEventListener('click',function(){setLook(document.body.classList.contains('lblue')?'gold':'blue')});
 drawList();drawWallet();
 })();
 </script>

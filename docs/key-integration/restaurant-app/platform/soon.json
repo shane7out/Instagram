@@ -12,6 +12,16 @@
   ],
   "zips": [
    "89146"
+  ],
+  "pts": [
+   {
+    "lat": 36.1594295,
+    "lng": -115.230887
+   },
+   {
+    "lat": 36.1147968,
+    "lng": -115.1481593
+   }
   ]
  },
  {
@@ -36,20 +46,32 @@
   ],
   "zips": [
    "89119"
+  ],
+  "pts": [
+   {
+    "lat": 36.0704741,
+    "lng": -115.1626504
+   }
   ]
  },
  {
   "id": "milk-cow",
-  "name": "Milk Cow",
-  "kind": "Restaurant",
+  "name": "Milkcow",
+  "kind": "Soft serve and desserts",
   "loc": "Las Vegas, Nevada",
   "blurb": "Invited to join. Not a partner yet.",
   "soon": true,
-  "invited": true
+  "invited": true,
+  "addr": [
+   "400 S Rampart Blvd Ste 140, Las Vegas, NV 89145"
+  ],
+  "zips": [
+   "89145"
+  ]
  },
  {
-  "id": "i-mexican-food",
-  "name": "I Mexican Food",
+  "id": "ay-mexican-food",
+  "name": "Ay Mexican Food",
   "kind": "Mexican",
   "loc": "Las Vegas, Nevada",
   "blurb": "Invited to join. Not a partner yet.",
@@ -67,7 +89,13 @@
   "addr": [
    "7380 S Eastern Ave Ste 118, Las Vegas, NV"
   ],
-  "site": "https://www.vitostacos.com/"
+  "site": "https://www.vitostacos.com/",
+  "pts": [
+   {
+    "lat": 36.0560508,
+    "lng": -115.1164163
+   }
+  ]
  },
  {
   "id": "aspire-coffee",
@@ -83,6 +111,12 @@
   "site": "https://aspirecoffeehouse.com/",
   "zips": [
    "89166"
+  ],
+  "pts": [
+   {
+    "lat": 36.3135781,
+    "lng": -115.3154137
+   }
   ]
  },
  {
@@ -95,5 +129,25 @@
   "invited": true,
   "c1": "#1b7fa8",
   "c2": "#0d3550"
+ },
+ {
+  "id": "poke-heaven",
+  "name": "Poke Heaven",
+  "kind": "Poke, Hawaiian, Asian fusion",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Casual poke spot near UNLV with fresh fish and Korean chicken fries.",
+  "soon": true,
+  "invited": true,
+  "addr": [
+   "4747 S Maryland Pkwy, Las Vegas, NV 89119"
+  ],
+  "zips": [
+   "89119"
+  ],
+  "rating": 4.7,
+  "reviews": 439,
+  "price": "$$",
+  "theme": "wave",
+  "ratingFrom": "Yelp"
  }
 ]

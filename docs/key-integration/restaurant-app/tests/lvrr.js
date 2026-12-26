@@ -13,17 +13,17 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
     await p.goto(base); await p.waitForSelector('h1');
     ok(await p.$eval('#join', e => !e.hidden), w + ' join form shown first');
     ok(await p.$eval('#wallet', e => e.hidden), w + ' wallet hidden before join');
-    ok((await p.$$('#list .card')).length === 9, w + ' nine businesses listed (two open, seven invited)');
-    ok(await p.$eval('#list', e => /Johnny Mac/.test(e.textContent) && /Vanilla Rice/.test(e.textContent) && /Credit card only/.test(e.textContent) && /Panevino/.test(e.textContent) && /Invited/.test(e.textContent)), w + ' names and example label');
+    ok((await p.$$('#list .card')).length === 10, w + ' ten businesses listed (two open, eight invited)');
+    ok(await p.$eval('#list', e => /Johnny Mac/.test(e.textContent) && /Vanilla Rice/.test(e.textContent) && /Gift card only/.test(e.textContent) && /Panevino/.test(e.textContent) && /Invited/.test(e.textContent)), w + ' names and example label');
     // validation
-    await p.click('#jf .btn'); ok(/first name/.test(await p.textContent('#je')), w + ' asks for the name');
-    await p.fill('#jn', 'Lisa'); await p.click('#jf .btn'); ok(/18/.test(await p.textContent('#je')), w + ' asks for 18+');
+    await p.click('#jf .btn'); ok(/18/.test(await p.textContent('#je')), w + ' asks for 18+ (the name is optional)');
+    await p.fill('#jn', 'Lisa');
     await p.check('#j18'); await p.click('#jf .btn'); ok(/tick/.test(await p.textContent('#je')), w + ' asks for join consent');
     ok(!(await p.$('#jc2')) && !/Key Technologies marketing|news and offers/.test(await p.textContent('#join')), w + ' no marketing sign-up on the join form');
     await p.check('#jc1'); await p.click('#jf .btn');
     ok(await p.$eval('#wallet', e => !e.hidden), w + ' wallet shown after join');
     ok((await p.textContent('#tot')) === '$10.00', w + ' starts with $10.00 ($5 gift card at each of two businesses): ' + await p.textContent('#tot'));
-    ok((await p.$$('#credits .gflip')).length === 9, w + ' nine gift cards: two open, seven not open yet');
+    ok((await p.$$('#credits .gflip')).length === 10, w + ' ten gift cards: two open, eight not open yet');
     // use credit
     await p.fill('#ub', '1.25'); await p.click('#ugo');
     ok((await p.textContent('#tot')) === '$8.75', w + ' total after using $1.25: ' + await p.textContent('#tot'));
@@ -41,17 +41,21 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
     await p.evaluate(() => { localStorage.removeItem('jm_rewards_demo_v8'); localStorage.removeItem('lvrr_demo_v1'); });
     await p.reload(); await p.fill('#jn', 'Lisa'); await p.check('#j18'); await p.check('#jc1'); await p.click('#jf .btn');
     ok(/Lisa/.test(await p.textContent('#ucard')) && /Member since/.test(await p.textContent('#ucard')), w + ' universal card shows the name');
-    ok(/Expires/.test(await p.textContent('.gcard')) && /days left/.test(await p.textContent('.gcard')), w + ' gift card shows an expiry date and days left');
-    const days = +(/(\d+) days left/.exec(await p.textContent('.gcard')) || [0, 0])[1]; ok(days >= 181 && days <= 183, w + ' about six months: ' + days);
-    await p.click('[data-redeem]'); ok(await p.isVisible('[data-yes]'), w + ' redeem asks to confirm first');
-    await p.click('.gcard .btn.alt'); ok(await p.isVisible('[data-redeem]'), w + ' Not yet puts the button back');
-    await p.click('[data-redeem]'); await p.click('[data-yes]');
-    ok(/^\d{6}$/.test((await p.textContent('.gcode')).trim()), w + ' redeem shows a 6 digit code');
-    ok(!(await p.$('[data-r=johnnymacs] [data-redeem]')) && (await p.textContent('#tot')) === '$5.00', w + ' a redeemed card cannot be redeemed again and the total drops');
-    await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); ok(!!(await p.$('.gcode')) && !(await p.$('[data-r=johnnymacs] [data-redeem]')), w + ' redeemed stays redeemed after a reload');
+    ok(/Never expires/.test(await p.textContent('.gcard')), w + ' gift card says it never expires');
+    await p.click('.gflip[data-r=johnnymacs] .ga'); await p.waitForTimeout(700);
+    ok(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped')) && !!(await p.$('.gwrap[data-r=johnnymacs] canvas')), w + ' tapping the card turns it over to a scratch panel');
+    ok((await p.textContent('#tot')) === '$10.00', w + ' nothing is used until the card is scratched');
+    ok(!(await p.$('[data-redeem]')), w + ' there is no Redeem button');
+    const cb = await (await p.$('.gwrap[data-r=johnnymacs] canvas')).boundingBox();
+    await p.mouse.move(cb.x + 5, cb.y + 10); await p.mouse.down();
+    for (let k = 0; k < 4; k++) { await p.mouse.move(cb.x + cb.width - 5, cb.y + 8 + k * 12, { steps: 14 }); await p.mouse.move(cb.x + 5, cb.y + 14 + k * 12, { steps: 14 }); }
+    await p.mouse.up(); await p.waitForTimeout(800);
+    ok(/^\d{6}$/.test((await p.textContent('.gwrap[data-r=johnnymacs] .scode')).trim()), w + ' scratching reveals a 6 digit code');
+    ok(!(await p.$('.gwrap[data-r=johnnymacs] canvas')) && (await p.textContent('#tot')) === '$5.00', w + ' a scratched card cannot be opened again and the total drops');
+    await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); ok(!(await p.$('.gwrap[data-r=johnnymacs] canvas')) && /^\d{6}$/.test((await p.textContent('.gwrap[data-r=johnnymacs] .scode')).trim()), w + ' an opened card stays opened after a reload');
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); s.done = {}; s.credits.johnnymacs = 200; s.exp.johnnymacs = Date.now() - 1000; localStorage.setItem('lvrr_demo_v1', JSON.stringify(s)); });
     await p.reload(); await p.waitForSelector('#wallet:not([hidden])');
-    ok(/Expired/.test(await p.textContent('.gcard')) && !(await p.$('[data-r=johnnymacs] [data-redeem]')) && (await p.textContent('#tot')) === '$5.00', w + ' an expired card cannot be used');
+    ok(/Expired/.test(await p.textContent('.gcard')) && !(await p.$('.gwrap[data-r=johnnymacs] canvas')) && (await p.textContent('#tot')) === '$5.00', w + ' an expired card cannot be used');
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); s.credits.johnnymacs = 500; s.exp.johnnymacs = Date.now() + 100 * 864e5; s.done = {}; localStorage.setItem('lvrr_demo_v1', JSON.stringify(s)); });
     await p.reload(); await p.waitForSelector('#wallet:not([hidden])');
     ok(/\$5\.00/.test(await p.textContent('.gflip[data-r=johnnymacs] .front')), w + ' the Johnny Mac card is worth $5.00');
@@ -59,19 +63,24 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
     await p.click('.gflip[data-r=johnnymacs] .ga'); await p.waitForTimeout(700);
     ok(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped')), w + ' tapping a card flips it');
     const back = await p.textContent('.gflip[data-r=johnnymacs] .back');
-    ok(/842 S Boulder Hwy/.test(back) && /No cash value/.test(back) && /Expires/.test(back), w + ' the back shows the address, rules and expiry');
+    ok(/842 S Boulder Hwy/.test(back) && /No cash value/.test(back) && /expires/i.test(back), w + ' the back shows the address, rules and expiry');
     ok(await p.$eval('.gflip[data-r=johnnymacs] .back a', a => /johnnymacswings\.com/.test(a.href)), w + ' the back links to the website');
     await p.click('.gflip[data-r=johnnymacs] [data-unflip]'); await p.waitForTimeout(700);
     ok(!(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped'))), w + ' Back to the card flips it again');
-    await p.click('.gflip[data-r=johnnymacs] [data-redeem]'); ok(!(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped'))), w + ' pressing Redeem does not flip the card');
-    await p.click('.gflip[data-r=johnnymacs] .btn.alt');
-    ok(/842 S Boulder Hwy/.test(await p.textContent('#list')) && !!(await p.$('#list a[href*="johnnymacswings"]')) && !!(await p.$('#list img.rpic')), w + ' the directory shows the picture, address and website');
+        ok(/842 S Boulder Hwy/.test(await p.textContent('#list')) && !!(await p.$('#list a[href*="johnnymacswings"]')) && !!(await p.$('#list .yth img')), w + ' the directory shows the picture, address and website');
     await p.fill('#fq', 'vito'); ok((await p.$$('#list .card')).length === 1 && /Vito/.test(await p.textContent('#list')), w + ' search by name');
     await p.fill('#fq', '89015'); ok((await p.$$('#list .card')).length === 1 && /Johnny/.test(await p.textContent('#list')), w + ' search by zip code');
     await p.fill('#fq', 'zzzz'); ok(/No restaurants match/.test(await p.textContent('#list')), w + ' search with no match says so');
-    await p.fill('#fq', ''); ok((await p.$$('#list .card')).length === 9, w + ' clearing the search brings every business back');
+    await p.fill('#fq', ''); ok((await p.$$('#list .card')).length === 10, w + ' clearing the search brings every business back');
+    await p.context().grantPermissions(['geolocation']); await p.context().setGeolocation({ latitude: 36.0267, longitude: -114.9649 }); await p.fill('#fq', ''); await p.selectOption('#fr', '5'); await p.click('#fwhere'); await p.waitForTimeout(600);
+    ok(/About 0(\.\d)? miles/.test(await p.textContent('#list')) && /Johnny/.test(await p.textContent('#list')), w + ' standing at Johnny Mac\'s shows it about 0 miles away');
+    ok(!/Aspire/.test(await p.textContent('#list')) && !/Panevino/.test(await p.textContent('#list')), w + ' the 5 mile filter hides places that are far away');
+    await p.selectOption('#fr', '0'); await p.waitForTimeout(200);
     await p.context().grantPermissions(['geolocation']); await p.context().setGeolocation({ latitude: 36.1, longitude: -115.1 });
     await p.click('#fwhere'); await p.waitForTimeout(500); ok(/Using (where|your location)/.test(await p.textContent('#fmsg')), w + ' use where I am works');
+    ok(!(await p.$eval('body', e => e.classList.contains('lblue'))), w + ' cards start in the gold look');
+    await p.click('#look'); ok(await p.$eval('body', e => e.classList.contains('lblue')), w + ' the look switches to blue');
+    await p.click('#look'); ok(!(await p.$eval('body', e => e.classList.contains('lblue'))), w + ' and back to gold');
     // layout
     const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
       small: [...document.querySelectorAll('main button,main a.btn,main input,main select')].filter(e => e.offsetParent && (e.getBoundingClientRect().height < 40) && e.type !== 'checkbox').map(e => e.id || e.className),
