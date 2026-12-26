@@ -398,6 +398,7 @@ def derive(b):
         c['team'] = t
     else:
         c['team'] = None
+    c['street'] = bool(b.get('street') is not None)
     c['table_row_class'] = 'two2' if (c['reservations'] and c['waitlist']) else 'two2 one'
     c['num_res'] = 16
     c['num_wl'] = 16 + (1 if c['reservations'] else 0)
@@ -509,6 +510,8 @@ def build(slug):
         if tf == 'team.html' and not ctx['team']:
             continue
         if tf == 'crm.html' and not ctx['crm']:
+            continue
+        if tf == 'street.html' and not ctx['street']:
             continue
         if tf in ('mailqueue.html', 'database.html') and not ctx['mq']:
             continue
