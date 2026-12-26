@@ -370,5 +370,39 @@ if(brand.rewards&&data('menu').length){const cx=await b.newContext({viewport:{wi
  await q.check('#wAck');await q.click('#placeGo');await q.waitForTimeout(300);if(await q.$('#confirmYes')){await q.click('#confirmYes');await q.waitForTimeout(300)}
  ok(/Scheduled for/.test(await q.textContent('#osB')),'schedule: the confirmation shows the day and time');
  await cx.close()}
+
+if(brand.here){const cx=await b.newContext({viewport:{width:390,height:844},geolocation:{latitude:36.0,longitude:-115.0,accuracy:10},permissions:['geolocation']});const q=await cx.newPage();q.on('pageerror',e=>errs.push(e.message));
+ const GK=brand.storage.owner+'_geo';
+ await q.goto(URL+'rewards.html');await q.waitForTimeout(400);await fillForm(q);await q.check('#ct');await q.click('#goBtn');await q.waitForTimeout(250);await q.click('#openLink');await q.waitForTimeout(400);await q.click('#tabRw');await q.waitForTimeout(300);
+ ok(await q.isVisible('#herec'),'here: the I am at the restaurant card is on My Rewards');
+ const LO=data('locations');await q.selectOption('#hereLoc',LO[1].id);await q.click('#hereGo');await q.waitForTimeout(200);
+ ok(/not set/.test(await q.textContent('#hereMsg'))&&await q.isVisible('#herePrac'),'here: a location without a spot says so and offers practice mode');
+ await q.selectOption('#hereLoc',LO[0].id);await q.evaluate(([k,id])=>{const o={};o[id]={lat:36.0,lng:-115.0};localStorage.setItem(k,JSON.stringify(o))},[GK,LO[0].id]);
+ await cx.setGeolocation({latitude:36.01,longitude:-115.0,accuracy:10});await q.click('#hereGo');await q.waitForTimeout(400);
+ ok(/feet from/.test(await q.textContent('#hereMsg'))&&!(await q.isVisible('#hereCam')),'here: too far away is refused with the distance in feet');
+ await cx.setGeolocation({latitude:36.0,longitude:-115.0,accuracy:500});await q.click('#hereGo');await q.waitForTimeout(400);
+ ok(/cannot tell exactly/.test(await q.textContent('#hereMsg'))&&!(await q.isVisible('#hereCam')),'here: a vague phone location is refused');
+ await cx.setGeolocation({latitude:36.0,longitude:-115.0,accuracy:10});await q.click('#hereGo');await q.waitForTimeout(400);
+ ok(await q.isVisible('#hereCam'),'here: at the door the camera step opens');
+ const before=await q.textContent('#pts');
+ const jpg=Buffer.from('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0/8A/9k=','base64');
+ await q.setInputFiles('#hereFile',{name:'here.jpg',mimeType:'image/jpeg',buffer:jpg});await q.waitForTimeout(700);
+ ok(/was added/.test(await q.textContent('#hereMsg')),'here: a photo claims the visit bonus: '+await q.textContent('#hereMsg'));
+ ok((await q.textContent('#pts'))!==before,'here: the rewards total went up');ok(await q.isVisible('#hereList')&&(await q.textContent('#hereRows')).replace(/\u00a0/g,' ').includes(LO[0].n),'here: the visit is listed with the place and the time');
+ await q.click('#hereGo');await q.waitForTimeout(400);await q.setInputFiles('#hereFile',{name:'here.jpg',mimeType:'image/jpeg',buffer:jpg});await q.waitForTimeout(600);
+ ok(/already claimed/.test(await q.textContent('#hereMsg')),'here: only one claim a day at a location');
+ await q.selectOption('#hereLoc',LO[1].id);await q.click('#hereGo');await q.click('#herePrac');await q.setInputFiles('#hereFile',{name:'p.jpg',mimeType:'image/jpeg',buffer:jpg});await q.waitForTimeout(600);
+ ok((await q.textContent('#hereRows')).includes('(practice)'),'here: practice mode is labelled practice');
+ if(brand.platform&&brand.platform.listed){
+  await q.evaluate(s=>localStorage.setItem('lvrr_demo_v1',JSON.stringify({name:'Lisa',shared:100,credits:{[s]:100},act:[]})),SLUG);
+  await q.click('#tabMenu');await q.waitForTimeout(300);await q.evaluate(()=>{document.querySelectorAll('.it .pl')[0].click()});await q.waitForTimeout(200);await q.click('#cartBar');await q.waitForTimeout(400);
+  ok(await q.isVisible('#lvUse'),'wallet: the cart offers Las Vegas Restaurant Rewards next to the restaurant rewards');
+  const t0=await q.textContent('#osB');await q.click('#lvUse');await q.waitForTimeout(300);const t1=await q.textContent('#osB');
+  ok(/Las Vegas Restaurant Rewards/.test(t1)&&t1!==t0&&/applied/.test(t1),'wallet: choosing it takes it off the bill and shows the line');
+  await q.click('#payCash');await q.click('#placeGo');await q.waitForTimeout(400);if(await q.$('#confirmYes')){await q.click('#confirmYes');await q.waitForTimeout(400)}
+  const L=await q.evaluate(()=>JSON.parse(localStorage.getItem('lvrr_demo_v1')));
+  ok(L.credits[SLUG]+L.shared<200&&L.act.length===1&&/Used/.test(L.act[0].t),'wallet: the shared credit is used and the wallet records where: '+JSON.stringify(L).slice(0,120));
+ }
+ await cx.close()}
 await b.close();
 console.log(`${SLUG}: ${passes.length} passed, ${fails.length} failed`);fails.forEach(f=>console.log('  FAIL',f));process.exit(fails.length?1:0)})();

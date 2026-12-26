@@ -13,35 +13,56 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } }
     await p.goto(base); await p.waitForSelector('h1');
     ok(await p.$eval('#join', e => !e.hidden), w + ' join form shown first');
     ok(await p.$eval('#wallet', e => e.hidden), w + ' wallet hidden before join');
-    ok((await p.$$('#list .card')).length === 2, w + ' two restaurants listed (one joining soon)');
-    ok(await p.$eval('#list', e => /Johnny Mac/.test(e.textContent) && /Vanilla Rice/.test(e.textContent) && /Joining soon/.test(e.textContent)), w + ' names and example label');
+    ok((await p.$$('#list .card')).length === 9, w + ' nine businesses listed (two open, seven invited)');
+    ok(await p.$eval('#list', e => /Johnny Mac/.test(e.textContent) && /Vanilla Rice/.test(e.textContent) && /Credit card only/.test(e.textContent) && /Panevino/.test(e.textContent) && /Invited/.test(e.textContent)), w + ' names and example label');
     // validation
     await p.click('#jf .btn'); ok(/first name/.test(await p.textContent('#je')), w + ' asks for the name');
     await p.fill('#jn', 'Lisa'); await p.click('#jf .btn'); ok(/18/.test(await p.textContent('#je')), w + ' asks for 18+');
     await p.check('#j18'); await p.click('#jf .btn'); ok(/tick/.test(await p.textContent('#je')), w + ' asks for join consent');
-    ok(!(await p.$eval('#jc2', e => e.checked)), w + ' marketing box starts unticked');
+    ok(!(await p.$('#jc2')) && !/Key Technologies marketing|news and offers/.test(await p.textContent('#join')), w + ' no marketing sign-up on the join form');
     await p.check('#jc1'); await p.click('#jf .btn');
     ok(await p.$eval('#wallet', e => !e.hidden), w + ' wallet shown after join');
-    ok((await p.textContent('#tot')) === '$2.00', w + ' starts with $2.00');
-    ok((await p.$$('#credits .row')).length === 2, w + ' shared row plus Johnny Mac row');
+    ok((await p.textContent('#tot')) === '$9.00', w + ' starts with $9.00 ($5 shared plus $2 each at two restaurants): ' + await p.textContent('#tot'));
+    ok((await p.$$('#credits .gcard')).length === 10, w + ' ten cards: two open, seven not open yet, shared coins');
     // use credit
     await p.fill('#ub', '1.25'); await p.click('#ugo');
-    ok((await p.textContent('#tot')) === '$0.75', w + ' total after using $1.25: ' + await p.textContent('#tot'));
+    ok((await p.textContent('#tot')) === '$7.75', w + ' total after using $1.25: ' + await p.textContent('#tot'));
     await p.fill('#ub', '10'); await p.click('#ugo');
-    ok((await p.textContent('#tot')) === '$0.00', w + ' credit never goes below zero');
-    await p.fill('#ub', '5'); await p.click('#ugo'); ok(/no shared credit/.test(await p.textContent('#ue')), w + ' says when credit is gone');
+    ok((await p.textContent('#tot')) === '$2.00', w + ' credit at one restaurant plus shared coins used, Vanilla Rice credit left');
+    await p.fill('#ub', '5'); await p.click('#ugo'); ok(/no credit left/.test(await p.textContent('#ue')), w + ' says when credit is gone');
     ok((await p.$$('#act li')).length === 3, w + ' activity list');
     // reload keeps it
-    await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); ok((await p.textContent('#hi')) === 'Hi, Lisa', w + ' remembers the guest');
+    await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); ok((await p.textContent('#uname')) === 'Lisa', w + ' remembers the guest');
     // restaurant credit read from the restaurant app's own storage
     await p.evaluate(() => localStorage.setItem('jm_rewards_demo_v8', JSON.stringify({ on: true, pts: 450 })));
     await p.reload(); await p.waitForSelector('#wallet:not([hidden])');
-    ok((await p.textContent('#tot')) === '$4.50', w + ' adds restaurant credit: ' + await p.textContent('#tot'));
+    ok((await p.textContent('#tot')) === '$6.50', w + ' adds restaurant credit: ' + await p.textContent('#tot'));
+    // universal card, gift card redeem, expiry, search
+    await p.evaluate(() => { localStorage.removeItem('jm_rewards_demo_v8'); localStorage.removeItem('lvrr_demo_v1'); });
+    await p.reload(); await p.fill('#jn', 'Lisa'); await p.check('#j18'); await p.check('#jc1'); await p.click('#jf .btn');
+    ok(/Lisa/.test(await p.textContent('#ucard')) && /Member since/.test(await p.textContent('#ucard')), w + ' universal card shows the name');
+    ok(/Expires/.test(await p.textContent('.gcard')) && /days left/.test(await p.textContent('.gcard')), w + ' gift card shows an expiry date and days left');
+    const days = +(/(\d+) days left/.exec(await p.textContent('.gcard')) || [0, 0])[1]; ok(days >= 181 && days <= 183, w + ' about six months: ' + days);
+    await p.click('[data-redeem]'); ok(await p.isVisible('[data-yes]'), w + ' redeem asks to confirm first');
+    await p.click('.gcard .btn.alt'); ok(await p.isVisible('[data-redeem]'), w + ' Not yet puts the button back');
+    await p.click('[data-redeem]'); await p.click('[data-yes]');
+    ok(/^\d{6}$/.test((await p.textContent('.gcode')).trim()), w + ' redeem shows a 6 digit code');
+    ok(!(await p.$('[data-r=johnnymacs] [data-redeem]')) && (await p.textContent('#tot')) === '$7.00', w + ' a redeemed card cannot be redeemed again and the total drops');
+    await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); ok(!!(await p.$('.gcode')) && !(await p.$('[data-r=johnnymacs] [data-redeem]')), w + ' redeemed stays redeemed after a reload');
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); s.done = {}; s.credits.johnnymacs = 200; s.exp.johnnymacs = Date.now() - 1000; localStorage.setItem('lvrr_demo_v1', JSON.stringify(s)); });
+    await p.reload(); await p.waitForSelector('#wallet:not([hidden])');
+    ok(/Expired/.test(await p.textContent('.gcard')) && !(await p.$('[data-r=johnnymacs] [data-redeem]')) && (await p.textContent('#tot')) === '$7.00', w + ' an expired card cannot be used');
+    await p.fill('#fq', 'vito'); ok((await p.$$('#list .card')).length === 1 && /Vito/.test(await p.textContent('#list')), w + ' search by name');
+    await p.fill('#fq', '89015'); ok((await p.$$('#list .card')).length === 1 && /Johnny/.test(await p.textContent('#list')), w + ' search by zip code');
+    await p.fill('#fq', 'zzzz'); ok(/No restaurants match/.test(await p.textContent('#list')), w + ' search with no match says so');
+    await p.fill('#fq', ''); ok((await p.$$('#list .card')).length === 9, w + ' clearing the search brings every business back');
+    await p.context().grantPermissions(['geolocation']); await p.context().setGeolocation({ latitude: 36.1, longitude: -115.1 });
+    await p.click('#fwhere'); await p.waitForTimeout(500); ok(/Using (where|your location)/.test(await p.textContent('#fmsg')), w + ' use where I am works');
     // layout
     const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
       small: [...document.querySelectorAll('main button,main a.btn,main input,main select')].filter(e => e.offsetParent && (e.getBoundingClientRect().height < 40) && e.type !== 'checkbox').map(e => e.id || e.className),
       caps: [...document.querySelectorAll('main *')].filter(e => getComputedStyle(e).textTransform === 'uppercase').length,
-      pill: [...document.querySelectorAll('main *')].filter(e => parseFloat(getComputedStyle(e).borderTopLeftRadius) >= 40 && e.getBoundingClientRect().width > 60).length,
+      pill: [...document.querySelectorAll('main *')].filter(e => e.tagName !== 'IMG' && !e.classList.contains('ic') && parseFloat(getComputedStyle(e).borderTopLeftRadius) >= 40 && e.getBoundingClientRect().width > 60).length,
       bad: /\b(sell|sold|problem|frustration|free|claude)\b/i.test(document.body.innerText) }));
     ok(m.sw <= m.cw, w + ' no sideways scroll ' + m.sw + '/' + m.cw);
     ok(!m.small.length, w + ' tap targets: ' + m.small.join(','));

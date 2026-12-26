@@ -1,10 +1,77 @@
 [
  {
   "id": "vanilla-rice",
-  "name": "Vanilla Rice's Hibachi House",
+  "name": "Vanilla Rice Hibachi House",
   "kind": "Hibachi",
   "loc": "Las Vegas, Nevada",
-  "blurb": "Hibachi and rice bowls. Its own app is being built.",
-  "soon": true
+  "blurb": "Hibachi and rice bowls. Credit card only for now: its own app comes later.",
+  "noapp": true,
+  "welcome": 200
+ },
+ {
+  "id": "tt-terrace",
+  "name": "TT Terrace",
+  "kind": "Restaurant",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true
+ },
+ {
+  "id": "panevino",
+  "name": "Panevino Italian Grille",
+  "kind": "Italian",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true
+ },
+ {
+  "id": "milk-cow",
+  "name": "Milk Cow",
+  "kind": "Restaurant",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true
+ },
+ {
+  "id": "i-mexican-food",
+  "name": "I Mexican Food",
+  "kind": "Mexican",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true
+ },
+ {
+  "id": "vitos-tacos",
+  "name": "Vito's Tacos",
+  "kind": "Tacos",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true
+ },
+ {
+  "id": "aspire-coffee",
+  "name": "Aspire Coffee House",
+  "kind": "Coffee",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true
+ },
+ {
+  "id": "ethos",
+  "name": "Ethos",
+  "kind": "Day spa or training studio",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "welcome": 200,
+  "c1": "#1b7fa8",
+  "c2": "#0d3550"
  }
 ]

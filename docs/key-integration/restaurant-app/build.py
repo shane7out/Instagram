@@ -371,6 +371,10 @@ def derive(b):
         pl['rules'] = [r.replace('{every}', pl['every']) for r in pl['rules']]
         c['play'] = pl
     c['has_play'] = bool(c['play'])
+    c['has_here'] = bool(b.get('here'))
+    if c['has_here']:
+        c['here'] = dict(b['here'], placeUsd='$%.2f' % (b['here']['placeCents'] / 100.0), radiusFt=int(round(b['here']['radiusM'] * 3.28084 / 10.0) * 10))
+    c['has_lvrr'] = bool((b.get('platform') or {}).get('listed') and not (b.get('platform') or {}).get('example'))
     c['d_coupons'] = b.get('data', {}).get('coupons', [])
     c['has_coupons'] = bool(c['d_coupons'])
     c['analytics'] = bool(b.get('analytics'))

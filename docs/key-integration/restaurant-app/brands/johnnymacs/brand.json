@@ -1,4 +1,5 @@
 {
+ "here": {"radiusM": 100, "placeCents": 100},
  "platform": {"listed": true, "blurb": "Pizza, wings, pasta and gaming since 1983."},
  "slug": "johnnymacs",
  "outDir": "johnny-macs-demo",

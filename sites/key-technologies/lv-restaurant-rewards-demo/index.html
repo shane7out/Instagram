@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0f171e">
 <title>Las Vegas Restaurant Rewards | KeyTechnologies.si</title>
-<meta name="description" content="One wallet for the credit you earn at Las Vegas restaurants, and every place you can use it. Private demo.">
+<meta name="description" content="One wallet for the credit you earn at Las Vegas restaurants, and every place you can use it.">
 <link rel="icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/lato.css">
 <style>
@@ -19,10 +19,10 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Lato,system-u
 main{max-width:640px;margin:0 auto;padding:28px 18px 56px}
 h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;margin:0;letter-spacing:normal;text-transform:none}
 .kick{margin:0 0 10px;color:var(--blue2);font-weight:700;font-size:14px;text-align:center}
-h1{font-size:clamp(30px,8.4vw,44px);line-height:1.1;text-align:center;color:#fff;text-wrap:balance}
-.dek{margin:14px auto 0;max-width:30em;text-align:center;color:var(--muted);font-style:italic;font-family:Georgia,serif;font-size:18px;line-height:1.45}
+h1{font-size:clamp(24px,6.6vw,32px);line-height:1.1;text-align:center;color:#fff;text-wrap:balance}
+.dek{margin:12px auto 0;max-width:30em;text-align:center;color:var(--muted);font-style:italic;font-family:Georgia,serif;font-size:16px;line-height:1.45}
 .rule{height:0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding-top:3px;margin:28px 0}
-h2{font-size:26px;line-height:1.2;margin:0 0 6px;color:#fff;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px;color:#fff;text-wrap:balance}
 .sub{margin:0 0 16px;color:var(--muted)}
 .card{background:var(--panel);border:1.5px solid var(--edge);border-radius:14px;padding:20px 18px;margin:0 0 18px}
 .wal{text-align:center;border-color:var(--blue)}
@@ -44,6 +44,21 @@ input[type=text],input[type=number],select{width:100%;min-height:50px;padding:10
 .btn.alt{background:transparent;color:var(--blue2);border:1.5px solid var(--blue)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .link{background:none;border:0;color:var(--blue2);font:inherit;text-decoration:underline;padding:12px 6px;min-height:44px;cursor:pointer}
+.ucard{margin:0 0 18px;padding:20px 20px 18px;border-radius:18px;color:#3a2a05;background:linear-gradient(135deg,#fff3ae 0%,#f3c94b 42%,#c88f1f 100%);box-shadow:0 8px 24px rgba(0,0,0,.35);min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.ut{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+.un{font:700 clamp(24px,7vw,32px)/1.15 Georgia,serif;margin:14px 0 6px;overflow-wrap:anywhere}
+.ub2 small{display:block;font-size:14px;opacity:.8}.ub2 b{display:block;font:700 clamp(34px,10vw,44px)/1.1 Georgia,serif}
+.uf{font-size:13px;opacity:.8;margin-top:10px}
+.cards{display:grid;gap:14px;margin:0 0 18px}
+.gcard{border-radius:16px;padding:16px;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.gh{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
+.gh{grid-template-columns:64px minmax(0,1fr)!important}.gh .ic,.gh img{width:64px;height:64px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;box-shadow:0 0 0 2px rgba(255,255,255,.55)}.gh .ic{padding:0;font:700 22px Georgia,serif!important;color:#0d3550!important;background:#fff!important}
+.gh b{display:block;font-size:18px;line-height:1.2}.gh span{font-size:14px;opacity:.85}
+.ga{font:700 40px/1.1 Georgia,serif;margin:14px 0 6px}
+.gx{display:flex;align-items:center;gap:8px;font-size:14px;opacity:.92;margin:0 0 4px}
+.gcard .btn{margin:12px 0 0;background:#fff;color:#0d3550}.gcard .btn[disabled]{opacity:.55}.gcard .btn.alt{background:transparent;color:#fff;border:1.5px solid #fff}
+.gcode{font:700 34px/1.1 Georgia,serif;margin:12px 0 4px;text-align:center}
+.gcard.off{filter:saturate(.35);opacity:.85}
 .rest{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
 .rest img{width:72px;height:72px;border-radius:14px;object-fit:cover;background:var(--panel2)}
 .rest h3{margin:0 0 4px;font:700 22px/1.2 Georgia,serif;color:#fff}
@@ -63,38 +78,36 @@ ul.act small{display:block;color:var(--muted)}
 </head>
 <body>
 <main id="main">
-<p class="kick">Private demo</p>
 <h1>Las Vegas Restaurant Rewards</h1>
 <p class="dek">One wallet for the credit you earn at Las Vegas restaurants, and every place you can use it.</p>
 <div class="rule"></div>
 
 <section id="join" class="card" hidden aria-labelledby="jh">
  <h2 id="jh">Join in one step</h2>
- <p class="sub">You start with $2.00 in shared credit that works at every restaurant below.</p>
+ <p class="sub" id="jsub">You start with credit at every restaurant that is open on this list.</p>
  <form id="jf" autocomplete="off" novalidate>
   <label for="jn">Your first name</label>
   <input id="jn" type="text" maxlength="30" autocomplete="given-name">
   <label class="chk"><input id="j18" type="checkbox"><span>I am 18 or older.</span></label>
-  <label class="chk"><input id="jc1" type="checkbox"><span>Yes, sign me up for Las Vegas Restaurant Rewards. I can leave any time.</span></label>
-  <label class="chk"><input id="jc2" type="checkbox"><span>Also send me news and offers from Key&nbsp;Technologies. This is optional and you can say no.</span></label>
-  <p class="err" id="je" role="alert"></p>
-  <button class="btn" type="submit">Join and start with $2.00</button>
+  <label class="chk"><input id="jc1" type="checkbox"><span>Yes, sign me up for the credit and rewards at the restaurants listed here. I can leave any time.</span></label>
+   <p class="err" id="je" role="alert"></p>
+  <button class="btn" type="submit" id="jbtn">Join and get my credit</button>
  </form>
  <p class="fine" style="margin-top:14px">Demo only. Your name and credit stay on this phone, and nothing is sent anywhere.</p>
 </section>
 
 <section id="wallet" hidden aria-labelledby="wh">
- <div class="card wal">
-  <p class="tiny" id="hi" style="margin:0"></p>
-  <h2 id="wh" style="margin-top:4px">Your credit</h2>
-  <div class="big" id="tot">$0.00</div>
-  <p class="tiny" style="margin:0">All credit across every restaurant on the list.</p>
+ <div class="ucard" id="ucard" role="group" aria-label="Your Las Vegas Restaurant Rewards card">
+  <div class="ut"><span>Las Vegas Restaurant Rewards</span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></div>
+  <div class="un" id="uname"></div>
+  <div class="ub2"><small>Your credit</small><b id="tot">$0.00</b></div>
+  <div class="uf" id="usince"></div>
  </div>
- <div class="card" id="credits"></div>
+ <div id="credits" class="cards"></div>
 
  <div class="card">
   <h2>Use your credit</h2>
-  <p class="sub">Pick a restaurant and the amount of your bill. Shared credit comes off first.</p>
+  <p class="sub">Pick a restaurant and the amount of your bill. Your credit at that restaurant comes off first.</p>
   <label for="us">Restaurant</label>
   <select id="us"></select>
   <label for="ub">Your bill, in dollars</label>
@@ -112,12 +125,21 @@ ul.act small{display:block;color:var(--muted)}
 
 <div class="rule"></div>
 <h2>Restaurants on the list</h2>
-<p class="sub">Open any restaurant app from here. Each one keeps its own menu and its own look.</p>
+<p class="sub" id="gtot">Open any restaurant app from here. Each one keeps its own menu and its own look.</p>
+<div class="card" id="find">
+ <label for="fq" style="margin-top:0">Search</label>
+ <input id="fq" type="text" maxlength="40" placeholder="Name, kind of food or zip code" autocomplete="off">
+ <label for="fr">How far from you</label>
+ <select id="fr"><option value="0">Any distance</option><option value="5">Within 5 miles</option><option value="10">Within 10 miles</option><option value="15">Within 15 miles</option><option value="25">Within 25 miles</option></select>
+ <button class="btn alt" id="fwhere" type="button">Use where I am</button>
+ <p class="fine" id="fmsg" role="status" style="margin:12px 0 0"></p>
+</div>
 <div id="list"></div>
 
-<div class="card">
- <h2>More restaurants are coming soon</h2>
- <p class="sub" style="margin:0">Each restaurant agrees before it is listed, and chooses which credit it accepts.</p>
+<div class="card" id="joinus">
+ <h2>Own a restaurant or a business?</h2>
+ <p class="sub">If you would like to be on here, tell us. Restaurants, day spas, salons, barber shops and more are coming soon. Each business agrees before it is listed, and chooses which credit it accepts.</p>
+ <a class="btn" href="/index.html#contact">Ask to be on here</a>
 </div>
 
 <div class="rule"></div>
@@ -126,52 +148,80 @@ ul.act small{display:block;color:var(--muted)}
 </main>
 <script>
 (function(){
-var WELCOME=200;
-var R=[{"id": "johnnymacs", "name": "Johnny Mac's", "kind": "Sports Bar & Grill", "loc": "Three locations, Henderson, Nevada and Cedar City, Utah", "blurb": "Pizza, wings, pasta and gaming since 1983.", "example": false, "url": "../johnny-macs-demo/", "icon": "../johnny-macs-demo/img/app-icon-192.png", "key": "jm_rewards_demo_v8", "expiry": "Never expires."}, {"id": "vanilla-rice", "name": "Vanilla Rice's Hibachi House", "kind": "Hibachi", "loc": "Las Vegas, Nevada", "blurb": "Hibachi and rice bowls. Its own app is being built.", "soon": true}];
+var R=[{"zips": ["84721", "89015"], "pts": [], "id": "johnnymacs", "name": "Johnny Mac's", "kind": "Sports Bar & Grill", "loc": "Three locations, Henderson, Nevada and Cedar City, Utah", "blurb": "Pizza, wings, pasta and gaming since 1983.", "example": false, "url": "../johnny-macs-demo/", "icon": "../johnny-macs-demo/img/app-icon-192.png", "key": "jm_rewards_demo_v8", "c1": "#1b7fa8", "c2": "#0d3550", "welcome": 200, "expiry": "Never expires."}, {"id": "vanilla-rice", "name": "Vanilla Rice Hibachi House", "kind": "Hibachi", "loc": "Las Vegas, Nevada", "blurb": "Hibachi and rice bowls. Credit card only for now: its own app comes later.", "noapp": true, "welcome": 200, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "tt-terrace", "name": "TT Terrace", "kind": "Restaurant", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 200, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "panevino", "name": "Panevino Italian Grille", "kind": "Italian", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 200, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "milk-cow", "name": "Milk Cow", "kind": "Restaurant", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 200, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "i-mexican-food", "name": "I Mexican Food", "kind": "Mexican", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 200, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "vitos-tacos", "name": "Vito's Tacos", "kind": "Tacos", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 200, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "aspire-coffee", "name": "Aspire Coffee House", "kind": "Coffee", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 200, "c1": "#1b7fa8", "c2": "#0d3550"}, {"id": "ethos", "name": "Ethos", "kind": "Day spa or training studio", "loc": "Las Vegas, Nevada", "blurb": "Invited to join. Not a partner yet.", "soon": true, "invited": true, "welcome": 200, "c1": "#1b7fa8", "c2": "#0d3550"}];
+var SHARED0=500;
 var KEY='lvrr_demo_v1';
 var $=function(i){return document.getElementById(i)};
 function usd(c){return '$'+(c/100).toFixed(2)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
-if(!S||typeof S.shared!=='number')S=null;
+if(!S||!S.name)S=null;if(S){S.shared=S.shared||0;S.credits=S.credits||{};S.exp=S.exp||{};S.done=S.done||{}}
+function live(){return R.filter(function(r){return !r.soon})}
+function welcomeTotal(){var s=SHARED0;live().forEach(function(r){s+=r.welcome});return s}
+function usable(r){var e=S.exp[r.id];return e&&Date.now()>e?0:(S.credits[r.id]||0)}
+function sharedOk(){var e=S.exp.shared;return e&&Date.now()>e?0:(S.shared||0)}
+function credit(r){return usable(r)+sharedOk()}
+var DAY=86400000,LIFE=182;
+function dstr(ms){return new Date(ms).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function own(r){try{var o=JSON.parse(localStorage.getItem(r.key)||'null');if(o&&o.on&&typeof o.pts==='number')return o.pts;if(o&&typeof o.pts==='number')return o.pts}catch(e){}return null}
-function icon(r){if(!r.icon){var d=el('div','ic',r.name.replace(/[^A-Z]/g,'').slice(0,2));d.style.cssText='font:700 18px Georgia,serif;color:#fff;background:#1e5a74';return d}var i=document.createElement('img');i.src=r.icon;i.alt='';i.width=48;i.height=48;i.loading='lazy';return i}
+function icon(r){if(!r.icon){var d=el('div','ic',r.name.replace(/[^A-Z]/g,'').slice(0,2));d.style.cssText='font:700 18px Georgia,serif;color:#fff;background:#1e5a74';return d}var i=document.createElement('img');i.src=r.icon;i.alt=r.name+' logo';i.width=48;i.height=48;i.loading='lazy';return i}
 
+var FS=null;
+function miles(a,b,c,d){var p=Math.PI/180,x=(c-a)*p,y=(d-b)*p,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);return 2*3958.8*Math.asin(Math.sqrt(h))}
+function near(r){if(!FS||!r.pts||!r.pts.length)return null;var m=1e9;r.pts.forEach(function(q){m=Math.min(m,miles(FS.lat,FS.lng,q.lat,q.lng))});return m}
 function drawList(){
  var L=$('list');L.textContent='';
+ var q=($('fq').value||'').trim().toLowerCase(),rad=+$('fr').value||0,shown=0,noD=0;
  R.forEach(function(r){
+  if(q){var hay=(r.name+' '+r.kind+' '+r.loc+' '+(r.zips||[]).join(' ')).toLowerCase();if(hay.indexOf(q)<0)return}
+  var dm=near(r);if(rad&&FS){if(dm!=null&&dm>rad)return;if(dm==null)noD++}
+  shown++;
   var c=el('div','card rest');
   var im=icon(r);if(im.tagName==='IMG'){im.width=72;im.height=72}else{im.style.width='72px';im.style.height='72px';im.style.borderRadius='14px'}c.appendChild(im);
   var d=el('div');
-  if(r.soon)d.appendChild(el('span','tag','Joining soon'));
+  if(r.soon)d.appendChild(el('span','tag',r.invited?'Invited':'Joining soon'));else if(r.noapp)d.appendChild(el('span','tag','Credit card only for now'));
   d.appendChild(el('h3',null,r.name));
   d.appendChild(el('p',null,r.kind));d.appendChild(el('p',null,r.loc));
   d.appendChild(el('p',null,r.blurb));
-  var cr=r.soon?null:own(r);
+  var cr=(r.soon||r.noapp)?null:own(r);
   var h=el('div','here');
-  h.textContent=r.soon?'Credit here starts when its app opens. You will see it in your wallet.':cr==null?'You have not opened this restaurant app yet. Your credit here starts when you do.':'Your credit here: '+usd(cr)+'. You can also use shared credit.';
+  h.textContent=r.noapp?'Your '+usd(r.welcome)+' welcome credit is in your wallet. Redeem it at the restaurant.':r.invited?'Invited to join. Credit here starts only if it joins.':r.soon?'Credit here starts when its app opens. You will see it in your wallet.':cr==null?'You have not opened this restaurant app yet. Your credit here starts when you do.':'Your credit here: '+usd(cr)+'. You can also use shared credit.';
   d.appendChild(h);
-  if(!r.soon){var a=el('a','btn alt','Open '+r.name);a.href=r.url;d.appendChild(a)}
-  c.appendChild(d);L.appendChild(c)})}
+  if(!r.soon&&!r.noapp){var a=el('a','btn alt','Open '+r.name);a.href=r.url;d.appendChild(a)}
+  if(dm!=null)d.insertBefore(el('p',null,'About '+(Math.round(dm*10)/10)+' miles from you.'),h);
+  c.appendChild(d);L.appendChild(c)});
+ if(!shown){L.appendChild(el('div','card','No restaurants match. Try a shorter search or a longer distance.'))}
+ var fm=$('fmsg');if(fm&&FS&&rad&&noD)fm.textContent='Using your location. '+noD+' restaurant'+(noD>1?'s':'')+' shown without a distance because its exact spot is not set yet.'}
 
 function drawWallet(){
  var j=!!S;
  $('join').hidden=j;$('wallet').hidden=!j;$('reset').hidden=!j;
  if(!j)return;
- var total=S.shared,box=$('credits');box.textContent='';
- var row=el('div','row');
- var ic=el('div','ic');ic.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f3c94b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg>';
- row.appendChild(ic);
- var m=el('div');m.appendChild(el('b',null,'Shared credit'));m.appendChild(el('span','w','Works at every restaurant on this list. Never expires.'));row.appendChild(m);
- var am=el('div','amt',usd(S.shared));row.appendChild(am);box.appendChild(row);
- R.forEach(function(r){
-  if(r.soon)return;var cr=own(r);if(cr!=null)total+=cr;
-  var rw=el('div','row');rw.appendChild(icon(r));
-  var mm=el('div');mm.appendChild(el('b',null,r.name+' rewards'));
-  mm.appendChild(el('span','w',cr==null?'Open the app to start. Works at '+r.name+'.':'Works at '+r.name+'. '+r.expiry));
-  rw.appendChild(mm);rw.appendChild(el('div','amt',cr==null?'\u2013':usd(cr)));box.appendChild(rw)});
- $('hi').textContent='Hi, '+S.name;$('tot').textContent=usd(total);
+ var total=0,box=$('credits');box.textContent='';
+ live().forEach(function(r){
+  var wc=usable(r),cr=own(r),dn=S.done[r.id],ex=S.exp[r.id],gone=ex&&Date.now()>ex;total+=wc+(cr||0);
+  var g=el('div','gcard'+((dn||gone||!wc)?' off':''));g.style.background='linear-gradient(135deg,'+r.c1+','+r.c2+')';g.setAttribute('data-r',r.id);
+  var h=el('div','gh');h.appendChild(icon(r));var hh=el('div');hh.appendChild(el('b',null,r.name));hh.appendChild(el('span',null,'Gift card'));h.appendChild(hh);g.appendChild(h);
+  g.appendChild(el('div','ga',usd(dn?dn.amt:(gone?(S.credits[r.id]||0):wc))));
+  var x=el('div','gx');x.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var left=ex?Math.ceil((ex-Date.now())/DAY):0;
+  x.appendChild(el('span',null,dn?'Redeemed '+dstr(dn.at):gone?'Expired '+dstr(ex):ex?('Expires '+dstr(ex)+' \u00b7 '+left+' days left'):'No expiry date'));g.appendChild(x);
+  if(cr)g.appendChild(el('p','gx','Plus '+usd(cr)+' you earned in its app.'));
+  if(dn){g.appendChild(el('div','gcode',dn.code));g.appendChild(el('p','gx','Show this code to the team at '+r.name+'. This card cannot be used again.'))}
+  else if(!gone&&wc>0){
+   var bt=el('button','btn','Redeem');bt.type='button';bt.setAttribute('data-redeem',r.id);
+   bt.addEventListener('click',function(){bt.hidden=true;var q=el('div');q.appendChild(el('p','gx','Redeem '+usd(wc)+' at '+r.name+' now? Show your phone to the team. You can only do this once.'));
+    var y=el('button','btn','Yes, redeem now');y.type='button';y.setAttribute('data-yes',r.id);var nb=el('button','btn alt','Not yet');nb.type='button';
+    nb.addEventListener('click',function(){q.remove();bt.hidden=false});
+    y.addEventListener('click',function(){var a=new Uint32Array(1);try{crypto.getRandomValues(a)}catch(e){a[0]=Date.now()}var code=String(100000+(a[0]%900000));S.done[r.id]={at:Date.now(),amt:wc,code:code};S.credits[r.id]=0;S.act.unshift({t:'Redeemed '+usd(wc)+' at '+r.name,d:when()});S.act=S.act.slice(0,20);save();drawWallet()});
+    q.appendChild(y);q.appendChild(nb);g.appendChild(q)});g.appendChild(bt)}
+  else if(!gone)g.appendChild(el('p','gx','Used.'));
+  box.appendChild(g)});
+ R.filter(function(r){return r.soon}).forEach(function(r){var g=el('div','gcard off');g.style.background='linear-gradient(135deg,'+r.c1+','+r.c2+')';g.setAttribute('data-r',r.id);var h=el('div','gh');h.appendChild(icon(r));var hh=el('div');hh.appendChild(el('b',null,r.name));hh.appendChild(el('span',null,'Gift card'));h.appendChild(hh);g.appendChild(h);g.appendChild(el('div','ga','Coming soon'));g.appendChild(el('p','gx',r.invited?'Invited to join. Its card opens if it joins.':'Its card opens when it joins.'));var b2=el('button','btn','Redeem');b2.type='button';b2.disabled=true;g.appendChild(b2);box.appendChild(g)});
+ if(sharedOk()>0){total+=sharedOk();var g2=el('div','gcard');g2.style.background='linear-gradient(135deg,#1b7fa8,#0d3550)';
+  var h2=el('div','gh');var ic=el('div','ic');ic.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f3c94b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg>';h2.appendChild(ic);var hh2=el('div');hh2.appendChild(el('b',null,'Las Vegas Restaurant Rewards'));hh2.appendChild(el('span',null,'Coins you earned. Work at every restaurant on the list.'));h2.appendChild(hh2);g2.appendChild(h2);g2.appendChild(el('div','ga',usd(sharedOk())));var x2=el('div','gx');x2.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';x2.appendChild(el('span',null,S.exp.shared?'Expires '+dstr(S.exp.shared)+' \u00b7 '+Math.ceil((S.exp.shared-Date.now())/DAY)+' days left':'No expiry date'));g2.appendChild(x2);box.appendChild(g2)}
+ $('uname').textContent=S.name;$('usince').textContent='Member since '+dstr(S.joined||Date.now())+' · Key Rewards included';$('tot').textContent=usd(total);
  var sel=$('us');if(!sel.options.length)R.forEach(function(r,i){if(r.soon)return;var o=document.createElement('option');o.value=i;o.textContent=r.name;sel.appendChild(o)});
  var A=$('act');A.textContent='';var acts=(S.act||[]).slice(0,6);$('actc').hidden=!acts.length;
  acts.forEach(function(x){var li=el('li',null,x.t);li.appendChild(el('small',null,x.d));A.appendChild(li)})}
@@ -184,18 +234,22 @@ $('jf').addEventListener('submit',function(e){
  if(!$('j18').checked){er.textContent='You must be 18 or older to join.';return}
  if(!$('jc1').checked){er.textContent='Please tick the box to join.';return}
  er.textContent='';
- S={name:n,shared:WELCOME,news:!!$('jc2').checked,act:[{t:'You joined and started with '+usd(WELCOME),d:when()}]};save();drawWallet();drawList();window.scrollTo(0,0)});
+ var cr={},ex={},now=Date.now();live().forEach(function(r){cr[r.id]=r.welcome;ex[r.id]=now+LIFE*DAY});ex.shared=now+LIFE*DAY;S={name:n,joined:now,shared:SHARED0,credits:cr,exp:ex,done:{},act:[{t:'You joined and started with '+usd(welcomeTotal())+' in credit',d:when()}]};save();drawWallet();drawList();window.scrollTo(0,0)});
 
 $('ugo').addEventListener('click',function(){
  var er=$('ue');er.textContent='';
  var v=parseFloat($('ub').value);if(!(v>0)||v>2000){er.textContent='Please type the amount of your bill.';return}
  var bill=Math.round(v*100),r=R[+$('us').value];
- var use=Math.min(S.shared,bill);
- if(use<=0){er.textContent='You have no shared credit left. You can still use '+r.name+' rewards in its app.';return}
- S.shared-=use;S.act.unshift({t:'Used '+usd(use)+' at '+r.name,d:'On a '+usd(bill)+' bill \u00b7 '+when()});S.act=S.act.slice(0,20);save();$('ub').value='';drawWallet()});
+ var use=Math.min(credit(r),bill);
+ if(use<=0){er.textContent='You have no credit left at '+r.name+'. You can still use its rewards in its app.';return}
+ var fromW=Math.min(usable(r),use);S.credits[r.id]=(S.credits[r.id]||0)-fromW;S.shared-=(use-fromW);S.act.unshift({t:'Used '+usd(use)+' at '+r.name,d:'On a '+usd(bill)+' bill \u00b7 '+when()});S.act=S.act.slice(0,20);save();$('ub').value='';drawWallet()});
 
+$('fq').addEventListener('input',drawList);$('fr').addEventListener('change',drawList);
+$('fwhere').addEventListener('click',function(){var m=$('fmsg');if(!navigator.geolocation){m.textContent='This browser cannot share your location. Type a zip code instead.';return}m.textContent='Checking where you are...';
+ navigator.geolocation.getCurrentPosition(function(p){FS={lat:p.coords.latitude,lng:p.coords.longitude};m.textContent='Using where you are now. Your location is not saved.';if(!+$('fr').value)$('fr').value='10';drawList()},function(e){m.textContent=e&&e.code===1?'Location is off for this site. You can type a zip code instead.':'I could not get your location. You can type a zip code instead.'},{enableHighAccuracy:false,timeout:12000,maximumAge:60000})});
 $('reset').addEventListener('click',function(){if(!confirm('Start the demo over? This clears your name and credit on this phone.'))return;S=null;try{localStorage.removeItem(KEY)}catch(e){}$('jn').value='';drawWallet();drawList()});
 
+(function(){var L=live(),s=L.map(function(r){return usd(r.welcome)+' at '+r.name}).join(', ');$('jsub').textContent='You start with '+usd(welcomeTotal())+' in credit: '+usd(SHARED0)+' in Las Vegas Restaurant Rewards that works everywhere, plus '+s+'. Each restaurant that joins adds its own.';$('jbtn').textContent='Join and get '+usd(welcomeTotal())+' in credit';$('gtot').textContent='Everybody who joins starts with '+usd(welcomeTotal())+' in credit. Each restaurant that joins adds its own. Open any restaurant app from here.'})();
 drawList();drawWallet();
 })();
 </script>
