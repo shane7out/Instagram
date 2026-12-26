@@ -64,6 +64,7 @@ label{display:block;margin:8px 0 3px;font:800 14px Lato,sans-serif;color:var(--m
 <div class="g2"><div><label for="fphone">Phone contains</label><input id="fphone" inputmode="tel" maxlength="20" placeholder="702"></div><div><label for="faddr">Street contains</label><input id="faddr" maxlength="40" placeholder="Boulder"></div></div>
 <div class="g3"><div><label for="ftype">Kind</label><select id="ftype"></select></div><div><label for="fdist">Within</label><select id="fdist"><option value="">Any distance</option><option value="0.5">half a mile</option><option value="1">1 mile</option><option value="2">2 miles</option><option value="3">3 miles</option><option value="4">4 miles</option><option value="5">5 miles</option><option value="6">6 miles</option><option value="7">7 miles</option><option value="8">8 miles</option><option value="9">9 miles</option><option value="10">10 miles</option><option value="15">15 miles</option><option value="20">20 miles</option><option value="25">25 miles</option><option value="30">30 miles</option><option value="35">35 miles</option><option value="40">40 miles</option></select></div><div><label for="fstat">Status</label><select id="fstat"><option value="">Any status</option><option value="new">Not contacted</option><option value="sent">Emailed</option><option value="replied">Replied</option><option value="interested">Interested</option><option value="notint">Not interested</option><option value="dnc">Do not contact</option></select></div></div>
 <div class="g2"><div><label for="fdm">Instagram message</label><select id="fdm"><option value="">Any</option><option value="need">Needs a DM</option><option value="sent">DM sent</option><option value="none">No Instagram yet</option></select></div><div><label>&nbsp;</label><button class="btn alt" id="fneed" type="button" style="width:100%;padding:12px">Show who needs a DM</button></div></div>
+<div class="g2"><div><label for="ftx">Text message</label><select id="ftx"><option value="">Any</option><option value="need">Needs a text</option><option value="sent">Text sent</option></select></div><div><label>&nbsp;</label><button class="btn alt" id="fneedt" type="button" style="width:100%;padding:12px">Show who needs a text</button></div></div>
 <label>Must have</label>
 <div class="chips" id="has"></div>
 <div class="g2"><div><label for="fsort">Sort by</label><select id="fsort"><option value="near">Closest first</option><option value="name">Name A to Z</option><option value="city">City</option><option value="full">Most details</option><option value="new">Newest</option></select></div><div><label>&nbsp;</label><button class="btn alt" id="fclear" type="button" style="width:100%;padding:12px">Clear all filters</button></div></div>
@@ -81,6 +82,8 @@ label{display:block;margin:8px 0 3px;font:800 14px Lato,sans-serif;color:var(--m
 <div id="dmCur"></div>
 <label for="dpace">Instagram messages a day</label><select id="dpace"><option value="3">3 a day</option><option value="5">5 a day</option><option value="10">10 a day</option><option value="15">15 a day</option></select></div>
 
+<div class="card" id="txCard"><h3>Needs a text</h3><p class="muted">This stays by hand too: it shows the next business, you copy the message or open your Messages app with it ready, press send yourself, then press the last button. Send only between 8 AM and 9 PM their time, and honor every STOP.</p>
+<div id="txCur"></div><label for="tpace">Texts a day</label><select id="tpace"><option value="3">3 a day</option><option value="5">5 a day</option><option value="10">10 a day</option></select></div>
 <div class="card"><h3>Add a list</h3><p class="muted">Choose or paste a spreadsheet saved as CSV. Any of these columns are used: name, email, phone, website, instagram, facebook, address, city, state, zip, type. Business details only, never private people.</p>
 <label for="file">Choose a CSV file</label><input id="file" type="file" accept=".csv,text/csv,text/plain"><label for="paste">Or paste it here</label><textarea id="paste" placeholder="name,phone,email,instagram,address,city,state,zip&#10;Example Dental,702-555-0100,office@example.com,exampledental,12 Main St,Henderson,NV,89015"></textarea>
 <button class="btn big alt" id="imp" type="button">Add to my database</button><p class="muted" id="ist" role="status"></p></div>
@@ -96,7 +99,7 @@ label{display:block;margin:8px 0 3px;font:800 14px Lato,sans-serif;color:var(--m
 (function(){
 var K='{{storage.owner}}_mq',NAME={{json:name}},CITY={{json:city}},MQ={{json:mq}};
 function $(i){return document.getElementById(i)}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
-var DB={rows:{},dnc:{},geo:null},EM=/^[^\s@;,<>]+@[^\s@;,<>]+\.[a-z]{2,}$/i,PER=20,page=0,open={},FS={q:'',city:'',state:'',zip:'',phone:'',addr:'',type:'',dist:'',stat:'',dm:'',has:{},sort:'near'};
+var DB={rows:{},dnc:{},geo:null},EM=/^[^\s@;,<>]+@[^\s@;,<>]+\.[a-z]{2,}$/i,PER=20,page=0,open={},FS={q:'',city:'',state:'',zip:'',phone:'',addr:'',type:'',dist:'',stat:'',dm:'',tx:'',has:{},sort:'near'};
 var HOME=null,DEMO_HOME={lat:36.027,lon:-114.975};
 function ld(){try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.rows)DB=o}catch(e){}}function sv(){try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){toast('Could not save on this device')}autoSaveSoon()}
 function toast(t){var d=el('div','toast',t);d.setAttribute('role','status');document.body.appendChild(d);setTimeout(function(){d.remove()},2400)}
@@ -128,6 +131,7 @@ function upsert(raw,mark){var o=norm(raw);if(!o.name&&!o.email)return '';if(!o.n
  var ex=find(o);if(ex){var ch=false;FIELDS.forEach(function(f){if((ex[f]===undefined||ex[f]===''||ex[f]===null)&&o[f]!==''&&o[f]!==null){ex[f]=o[f];ch=true}});if(o.osm&&!ex.osm){ex.osm=o.osm}if(ch){ex.addr=fullAddr(ex)||ex.addr;return 'upd'}return ''}
  o.key=keyOf(o);if(DB.rows[o.key])o.key=o.key+'_'+Date.now().toString(36);o.added=Date.now();o.status='new';o.dm='';o.note='';if(mark)o.sample=true;DB.rows[o.key]=o;return 'new'}
 function all(){return Object.keys(DB.rows).map(function(k){var r=DB.rows[k];if(!r.key)r.key=k;return r})}
+function needsTx(r){var st=r.status||'new';return !!r.phone&&String(r.phone).length>=10&&!r.tx&&st!=='dnc'&&st!=='notint'}
 function needsDm(r){var st=r.status||'new';return !!r.ig&&!r.dm&&st!=='dnc'&&st!=='notint'}
 function has(r,f){return f==='email'?!!r.email:f==='phone'?!!r.phone:f==='web'?!!r.web:f==='ig'?!!r.ig:f==='fb'?!!r.fb:false}
 function score(r){return ['email','phone','web','ig','fb'].filter(function(f){return has(r,f)}).length+((r.street&&r.zip)?1:0)}
@@ -140,6 +144,7 @@ function matches(r){var q=FS.q.toLowerCase();
  if(FS.addr&&((r.street||r.addr||'').toLowerCase().indexOf(FS.addr.toLowerCase())<0))return false;
  if(FS.type&&(r.type||'')!==FS.type)return false;
  if(FS.stat&&(r.status||'new')!==FS.stat)return false;
+ if(FS.tx==='need'&&!needsTx(r))return false;if(FS.tx==='sent'&&r.tx!=='sent')return false;
  if(FS.dm==='need'&&!needsDm(r))return false;if(FS.dm==='sent'&&r.dm!=='sent')return false;if(FS.dm==='none'&&r.ig)return false;
  if(FS.dist){var d=dist(r);if(d==null||d>+FS.dist)return false}
  for(var f in FS.has)if(FS.has[f]&&!has(r,f))return false;return true}
@@ -150,7 +155,7 @@ function opts(sel,map,any,cur){sel.textContent='';var o=el('option',null,any);o.
 function top(map,n){return Object.keys(map).sort(function(a,b){return map[b]-map[a]||a.localeCompare(b)}).slice(0,n)}
 function bars(box,title,map,key,n){box.textContent='';box.appendChild(el('b',null,title));var ks=top(map,n),mx=ks.length?map[ks[0]]:1;ks.forEach(function(k){var b=el('button','bar');b.type='button';b.appendChild(el('span',null,k));var w=el('div');var i=el('i');i.style.width=Math.max(4,Math.round(map[k]/mx*100))+'%';w.appendChild(i);b.appendChild(w);b.appendChild(el('em',null,String(map[k])));b.setAttribute('aria-label','Filter by '+k+', '+map[k]+' businesses');b.addEventListener('click',function(){FS[key]=FS[key]===k?'':k;page=0;draw();window.scrollTo(0,$('fq').getBoundingClientRect().top+window.scrollY-70)});box.appendChild(b)})}
 function stats(){var a=all(),n=a.length,c=function(f){return a.filter(function(r){return has(r,f)}).length};var b=$('stats');b.textContent='';
- [[n,'In database'],[c('phone'),'With a phone'],[c('email'),'With an email'],[c('ig'),'With Instagram'],[c('web'),'With a website'],[a.filter(needsDm).length,'Need a DM']].forEach(function(x){var s=el('div','stat');s.appendChild(el('b',null,String(x[0])));s.appendChild(el('span',null,x[1]));b.appendChild(s)});
+ [[n,'In database'],[c('phone'),'With a phone'],[c('email'),'With an email'],[c('ig'),'With Instagram'],[a.filter(needsTx).length,'Need a text'],[a.filter(needsDm).length,'Need a DM']].forEach(function(x){var s=el('div','stat');s.appendChild(el('b',null,String(x[0])));s.appendChild(el('span',null,x[1]));b.appendChild(s)});
  $('dbn').textContent=n+' businesses in your database'+(a.some(function(r){return r.sample})?' (including demo businesses that are not saved)':'')+'. '+c('email')+' have an email, '+c('phone')+' a phone number, '+c('ig')+' an Instagram and '+a.filter(function(r){return r.zip}).length+' a zip code.'}
 /* ---------------- one result card ---------------- */
 var STL={new:'Not contacted',sent:'Emailed',replied:'Replied',interested:'Interested',notint:'Not interested',dnc:'Do not contact'};
@@ -167,7 +172,7 @@ function card(r){var c=el('div','biz'+(open[r.key]?' on':'')),d=dist(r);c.id='b_
  if(r.fb)ct.appendChild(ctRow('Facebook',link('Facebook page',r.fb,1)));
  c.appendChild(ct);
  var m=el('div','meter');for(var i=0;i<6;i++)m.appendChild(el('i',i<score(r)?'f':''));m.setAttribute('aria-label',score(r)+' of 6 details known');c.appendChild(m);
- var tg=el('div');tg.appendChild(el('span','tag '+((r.status||'new')==='new'?'':'g'),STL[r.status||'new']||r.status));if(r.dm==='sent')tg.appendChild(el('span','tag b','Instagram message sent '+(r.dmOn||'')));else if(needsDm(r))tg.appendChild(el('span','tag b','Needs a DM'));if(r.sample)tg.appendChild(el('span','tag x','Demo'));tg.appendChild(el('span','tag',score(r)+' of 6 details'));if(r.note)tg.appendChild(el('span','tag x','Has a note'));c.appendChild(tg);
+ var tg=el('div');tg.appendChild(el('span','tag '+((r.status||'new')==='new'?'':'g'),STL[r.status||'new']||r.status));if(r.dm==='sent')tg.appendChild(el('span','tag b','Instagram message sent '+(r.dmOn||'')));else if(needsDm(r))tg.appendChild(el('span','tag b','Needs a DM'));if(r.tx==='sent')tg.appendChild(el('span','tag b','Text sent '+(r.txOn||'')));else if(needsTx(r))tg.appendChild(el('span','tag b','Needs a text'));if(r.sample)tg.appendChild(el('span','tag x','Demo'));tg.appendChild(el('span','tag',score(r)+' of 6 details'));if(r.note)tg.appendChild(el('span','tag x','Has a note'));c.appendChild(tg);
  var row=el('div','row');var eb=el('button','btn alt',open[r.key]?'Close':'Edit');eb.type='button';eb.addEventListener('click',function(){open[r.key]=!open[r.key];draw()});row.appendChild(eb);c.appendChild(row);
  if(open[r.key])c.appendChild(editor(r));return c}
 function editor(r){var e=el('div','edit');var F={};
@@ -195,7 +200,7 @@ function radar(list){var w=$('radarW');w.textContent='';var h=home(),pts=list.fi
 /* ---------------- Instagram messages (by hand) ---------------- */
 function DMPACE(){var v=0;try{v=+localStorage.getItem(K+'_dmpace')}catch(e){}return v>0?v:5}
 function dmToday(){var t=today(),n=0;all().forEach(function(r){if(r.dmOn===t&&r.dm==='sent')n++});return n}
-function dmMsg(r){var T=(MQ.dm||{}).body||'Hi! This is {sender} at {restaurant}. We are a neighbor, about {miles} from you. If your team ever wants lunch or a place to get together, come see us or call {phone}. If you would rather not hear from us, just say so and we will not write again.';var snd='';try{snd=localStorage.getItem(K+'_sender')||''}catch(e){}var d=dist(r);return T.replace(/\{restaurant\}/g,NAME).replace(/\{business\}/g,r.name).replace(/\{sender\}/g,snd||'[your name]').replace(/\{phone\}/g,{{json:phone}}).replace(/\{city\}/g,CITY).replace(/\{miles\}/g,d!=null?(Math.round(d*10)/10)+' miles':'a short drive')}
+function dmMsg(r){var T=(MQ.dm||{}).body||'Hi! This is {sender} at {restaurant}. We are a neighbor, about {miles} from you. If your team ever wants lunch or a place to get together, come see us or call {phone}. If you would rather not hear from us, just say so and we will not write again.';var snd='';try{snd=localStorage.getItem(K+'_sender')||''}catch(e){}var d=dist(r);return T.replace(/\{restaurant\}/g,NAME).replace(/\{business\}/g,r.name).replace(/\{sender\}/g,snd||'[your name]').replace(/\{phone\}/g,{{json:phone}}).replace(/\{link\}/g,MQ.joinLink||'').replace(/\{city\}/g,CITY).replace(/\{miles\}/g,d!=null?(Math.round(d*10)/10)+' miles':'a short drive')}
 function dm(){var c=$('dmCur');c.textContent='';var n=dmToday(),q=all().filter(function(r){return needsDm(r)&&!r.sample}).sort(function(a,b){var x=dist(a),y=dist(b);return (a.dmSkip||0)-(b.dmSkip||0)||(x==null?999:x)-(y==null?999:y)});
  var q2=all().filter(function(r){return needsDm(r)&&r.sample});if(!q.length)q=q2;
  if(n>=DMPACE()){c.appendChild(el('p','muted','Done for today: you sent '+n+'. Come back tomorrow.'));return}
@@ -208,6 +213,24 @@ function dm(){var c=$('dmCur');c.textContent='';var n=dmToday(),q=all().filter(f
  var wr=el('button','btn alt','Wrong handle');wr.type='button';wr.addEventListener('click',function(){r.ig='';sv();draw();toast('Handle removed')});
  row.appendChild(cp);row.appendChild(op);c.appendChild(row);var row2=el('div','row');row2.appendChild(dn);row2.appendChild(sk);row2.appendChild(wr);c.appendChild(row2);
  c.appendChild(el('p','muted','Not now moves it to the end of the line. Wrong handle removes the handle. A business that answers or asks you to stop: set its status to Do not contact.'))}
+function TPACE(){var v=0;try{v=+localStorage.getItem(K+'_txpace')}catch(e){}return v>0?v:5}
+function txToday(){var t=today(),n=0;all().forEach(function(r){if(r.txOn===t&&r.tx==='sent')n++});return n}
+function txMsg(r){var T=(MQ.sms||{}).body||'Hi, this is {sender} at {restaurant}, about {miles} from you. If your team ever wants lunch or a place to get together, stop by or call {phone}. Reply STOP and we will not text again.';var snd='';try{snd=localStorage.getItem(K+'_sender')||''}catch(e){}var d=dist(r);return T.replace(/\{restaurant\}/g,NAME).replace(/\{business\}/g,r.name).replace(/\{sender\}/g,snd||'[your name]').replace(/\{phone\}/g,{{json:phone}}).replace(/\{link\}/g,MQ.joinLink||'').replace(/\{city\}/g,CITY).replace(/\{miles\}/g,d!=null?(Math.round(d*10)/10)+' miles':'a short drive')}
+function smsHref(r,m){var ph=r.phone.length===10?'+1'+r.phone:'+'+r.phone;return 'sms:'+ph+'?&body='+encodeURIComponent(m)}
+function tx(){var c=$('txCur');c.textContent='';var n=txToday(),q=all().filter(function(r){return needsTx(r)&&!r.sample}).sort(function(a,b){var x=dist(a),y=dist(b);return (a.txSkip||0)-(b.txSkip||0)||(x==null?999:x)-(y==null?999:y)});
+ if(!q.length)q=all().filter(function(r){return needsTx(r)&&r.sample});
+ if(n>=TPACE()){c.appendChild(el('p','muted','Done for today: you sent '+n+'. Come back tomorrow.'));return}
+ if(!q.length){c.appendChild(el('p','muted','No businesses with a phone number are waiting. Search an area, add a list, or add a number to a business above.'));return}
+ var r=q[0],m=txMsg(r);c.appendChild(el('div','muted','Text '+(n+1)+' of '+TPACE()+' today \u00b7 '+q.length+' waiting'));c.appendChild(el('h4',null,r.name));c.appendChild(el('div','sub',fmtPhone(r.phone)+(dist(r)!=null?' \u00b7 '+(Math.round(dist(r)*10)/10)+' miles away':'')));var b=el('div','msgbox',m);b.style.margin='8px 0';c.appendChild(b);
+ var hr=new Date().getHours();if(hr<8||hr>=21)c.appendChild(el('p','muted','It may be outside 8 AM to 9 PM where they are. Wait until morning to send.'));
+ var row=el('div','row'),cp=el('button','btn alt','Copy the message');cp.type='button';cp.addEventListener('click',function(){copy(m,'Message copied')});
+ var op=el('a','btn alt','Open Messages');op.href=smsHref(r,m);
+ var dn=el('button','btn','I sent the text');dn.type='button';dn.addEventListener('click',function(){r.tx='sent';r.txOn=today();sv();draw();toast('Marked as sent')});
+ var sk=el('button','btn alt','Not now');sk.type='button';sk.addEventListener('click',function(){r.txSkip=Date.now();sv();draw(true)});
+ var wr=el('button','btn alt','Wrong number');wr.type='button';wr.addEventListener('click',function(){r.phone='';r.addr=fullAddr(r)||r.addr;sv();draw();toast('Number removed')});
+ var st=el('button','btn alt','They said STOP');st.type='button';st.addEventListener('click',function(){r.status='dnc';if(r.email)DB.dnc[r.email]=1;sv();draw();toast('Moved to do not contact')});
+ row.appendChild(cp);row.appendChild(op);c.appendChild(row);var row2=el('div','row');row2.appendChild(dn);row2.appendChild(sk);c.appendChild(row2);var row3=el('div','row');row3.appendChild(wr);row3.appendChild(st);c.appendChild(row3);
+ c.appendChild(el('p','muted','Only business numbers. Not now moves it to the end of the line. They said STOP puts the business on do-not-contact for good.'))}
 function copy(t,msg){function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Press and hold to copy')}a.remove()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg)},fb)}else fb()}
 /* ---------------- draw ---------------- */
 function draw(keep){stats();var a=all();var f=facets(a);opts($('fcity'),f.c,'Any city',FS.city);opts($('fstate'),f.s,'Any state',FS.state);opts($('ftype'),f.t,'Any kind',FS.type);
@@ -220,7 +243,7 @@ function draw(keep){stats();var a=all();var f=facets(a);opts($('fcity'),f.c,'Any
  VIEW.slice(page*PER,page*PER+PER).forEach(function(r){res.appendChild(card(r))});
  var p=$('pager');p.textContent='';if(N>PER){var pv=el('button','btn alt','Previous');pv.type='button';pv.disabled=page===0;pv.addEventListener('click',function(){page--;draw();$('res').scrollIntoView()});var nx=el('button','btn alt','Next');nx.type='button';nx.disabled=page>=pg-1;nx.addEventListener('click',function(){page++;draw();$('res').scrollIntoView()});p.appendChild(pv);p.appendChild(el('span',null,'Page '+(page+1)+' of '+pg));p.appendChild(nx)}
  $('bulk').classList.toggle('hide',!N);
- if(!keep)radar(VIEW);dm()}
+ if(!keep)radar(VIEW);dm();tx()}
 /* ---------------- search an area ---------------- */
 var KINDS=[['Food and drink',['["amenity"~"^(restaurant|fast_food|cafe|bar|pub|food_court|ice_cream|biergarten)$"]']],['Shops',['["shop"]']],['Offices',['["office"]']],['Health',['["amenity"~"^(dentist|doctors|clinic|pharmacy|veterinary|hospital)$"]','["healthcare"]']],['Hotels',['["tourism"~"^(hotel|motel|hostel|guest_house|apartment|attraction)$"]']],['Gyms and fun',['["leisure"~"^(fitness_centre|sports_centre|golf_course|bowling_alley|amusement_arcade|dance)$"]']],['Trades',['["craft"]']],['Banks and cars',['["amenity"~"^(bank|car_wash|car_rental|car_repair)$"]']],['Schools',['["amenity"~"^(school|college|university|childcare|kindergarten)$"]']]];
 var KSEL={0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1};
@@ -263,7 +286,7 @@ function doImport(txt){var R=csvRows(txt);if(!R.length)return 'Nothing to add.';
  var n=0,u=0,skip=0,body=hasH?R.slice(1):R;body.forEach(function(r){var o={};for(var f in idx)o[f]=idx[f]>-1?r[idx[f]]:'';o.how='csv';var x=upsert(o);if(x==='new')n++;else if(x==='upd')u++;else skip++});sv();draw();return n+' added, '+u+' updated with new details, '+skip+' skipped (nothing new, on your do-not-contact list, or no usable details).'}
 $('imp').addEventListener('click',function(){var f=$('file').files[0],p=$('paste').value;if(f){var fr=new FileReader();fr.onload=function(){$('ist').textContent=doImport(String(fr.result));$('file').value=''};fr.readAsText(f)}else if(p.trim()){$('ist').textContent=doImport(p);$('paste').value=''}else $('ist').textContent='Choose a file or paste a list first.'});
 function cell(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
-function csvOut(list,file){var out=[['Name','Phone','Email','Instagram','Website','Facebook','Street','City','State','Zip','Type','Miles','Status','Instagram message','Emailed on','Source','Note']].concat(list.filter(function(r){return !r.sample}).map(function(r){var d=dist(r);return [r.name,fmtPhone(r.phone||''),r.email,r.ig?'@'+r.ig:'',r.web,r.fb,r.street||r.addr,r.city,r.state,r.zip,r.type,d==null?'':Math.round(d*100)/100,STL[r.status||'new']||r.status,r.dm==='sent'?'sent '+(r.dmOn||''):'',r.sentOn||'',r.how||'',r.note||'']}));
+function csvOut(list,file){var out=[['Name','Phone','Email','Instagram','Website','Facebook','Street','City','State','Zip','Type','Miles','Status','Instagram message','Text message','Emailed on','Source','Note']].concat(list.filter(function(r){return !r.sample}).map(function(r){var d=dist(r);return [r.name,fmtPhone(r.phone||''),r.email,r.ig?'@'+r.ig:'',r.web,r.fb,r.street||r.addr,r.city,r.state,r.zip,r.type,d==null?'':Math.round(d*100)/100,STL[r.status||'new']||r.status,r.dm==='sent'?'sent '+(r.dmOn||''):'',r.tx==='sent'?'sent '+(r.txOn||''):'',r.sentOn||'',r.how||'',r.note||'']}));
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(function(r){return r.map(cell).join(',')}).join('\r\n')],{type:'text/csv'}));a.download=file;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 $('dlF').addEventListener('click',function(){csvOut(VIEW,'business-results.csv')});$('dlA').addEventListener('click',function(){csvOut(all(),'business-database.csv')});
 $('cpE').addEventListener('click',function(){var l=VIEW.filter(function(r){return r.email&&!r.sample}).map(function(r){return r.email});if(!l.length){toast('No emails in these results');return}copy(l.join('\n'),l.length+' emails copied')});
@@ -288,9 +311,11 @@ $('demoOn').addEventListener('click',function(){var h=home()||(HOME=DEMO_HOME);v
 $('demoOff').addEventListener('click',function(){Object.keys(DB.rows).forEach(function(k){if(DB.rows[k].sample)delete DB.rows[k]});sv();draw();toast('Demo removed')});
 /* ---------------- wire the filters ---------------- */
 function bind(id,key,ev){$(id).addEventListener(ev||'input',function(){FS[key]=$(id).value.trim();page=0;draw()})}
-bind('fq','q');bind('fdm','dm','change');bind('fzip','zip');bind('fphone','phone');bind('faddr','addr');bind('fcity','city','change');bind('fstate','state','change');bind('ftype','type','change');bind('fdist','dist','change');bind('fstat','stat','change');bind('fsort','sort','change');
+bind('fq','q');bind('fdm','dm','change');bind('ftx','tx','change');bind('fzip','zip');bind('fphone','phone');bind('faddr','addr');bind('fcity','city','change');bind('fstate','state','change');bind('ftype','type','change');bind('fdist','dist','change');bind('fstat','stat','change');bind('fsort','sort','change');
+$('fneedt').addEventListener('click',function(){FS.tx='need';$('ftx').value='need';page=0;draw();window.scrollTo(0,$('res').getBoundingClientRect().top+window.scrollY-80)});
 $('fneed').addEventListener('click',function(){FS.dm='need';$('fdm').value='need';page=0;draw();window.scrollTo(0,$('res').getBoundingClientRect().top+window.scrollY-80)});
-$('fclear').addEventListener('click',function(){FS={q:'',city:'',state:'',zip:'',phone:'',addr:'',type:'',dist:'',stat:'',dm:'',has:{},sort:FS.sort};['fq','fzip','fphone','faddr','fdist','fstat','fdm'].forEach(function(i){$(i).value=''});$('has').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false')});page=0;draw()});
+$('fclear').addEventListener('click',function(){FS={q:'',city:'',state:'',zip:'',phone:'',addr:'',type:'',dist:'',stat:'',dm:'',tx:'',has:{},sort:FS.sort};['fq','fzip','fphone','faddr','fdist','fstat','fdm','ftx'].forEach(function(i){$(i).value=''});$('has').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false')});page=0;draw()});
+var tp=$('tpace');tp.value=String(TPACE());if(tp.value!==String(TPACE())){var o2=el('option',null,TPACE()+' a day');o2.value=String(TPACE());tp.appendChild(o2);tp.value=String(TPACE())}tp.addEventListener('change',function(){try{localStorage.setItem(K+'_txpace',tp.value)}catch(e){}draw(true)});
 var dp=$('dpace');dp.value=String(DMPACE());if(dp.value!==String(DMPACE())){var o=el('option',null,DMPACE()+' a day');o.value=String(DMPACE());dp.appendChild(o);dp.value=String(DMPACE())}dp.addEventListener('change',function(){try{localStorage.setItem(K+'_dmpace',dp.value)}catch(e){}draw(true)});
 ld();
 draw();ensureHome().then(function(){if(home())draw()});

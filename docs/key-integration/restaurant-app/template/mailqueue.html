@@ -73,7 +73,7 @@ function dayNum(s){var a=s.split('-');return Math.floor(Date.UTC(+a[0],+a[1]-1,+
 function dueFollow(){var t=dayNum(today());return all().filter(function(r){return r.status==='sent'&&r.sentOn&&!r.followOn&&t-dayNum(r.sentOn)>=MQ.followDays}).sort(function(a,b){return dayNum(a.sentOn)-dayNum(b.sentOn)})}
 function msgFor(r,fu){var T=fu?MQ.follow:MQ.templates[$('tpl').selectedIndex||0],snd=($('sender').value.trim()||'[your name]');
  var mp=r&&r.miles!=null?'about '+(Math.round(r.miles*10)/10)+' miles from you':'nearby';
- function f(s){return s.replace(/\{business\}/g,r?r.name:'{business}').replace(/\{restaurant\}/g,NAME).replace(/\{city\}/g,CITY).replace(/\{phone\}/g,PHONE).replace(/\{postal\}/g,MQ.postal).replace(/\{sender\}/g,snd).replace(/\{milesphrase\}/g,mp)}
+ function f(s){return s.replace(/\{business\}/g,r?r.name:'{business}').replace(/\{restaurant\}/g,NAME).replace(/\{city\}/g,CITY).replace(/\{phone\}/g,PHONE).replace(/\{postal\}/g,MQ.postal).replace(/\{sender\}/g,snd).replace(/\{milesphrase\}/g,mp).replace(/\{link\}/g,MQ.joinLink||'')}
  return {subject:f(T.subject),body:f(T.body)}}
 function stats(){var a=all(),w=a.filter(function(r){return r.status==='new'}).length,rp=a.filter(function(r){return r.status==='replied'||r.status==='interested'}).length,b=$('stats');b.textContent='';
  [[a.length,'In database'],[w,'Waiting'],[sentToday()+'/'+DAILY(),'Sent today'],[dueFollow().length,'Follow-ups due']].forEach(function(x){var s=el('div','stat');s.appendChild(el('b',null,String(x[0])));s.appendChild(el('span',null,x[1]));b.appendChild(s)});
