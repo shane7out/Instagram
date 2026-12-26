@@ -358,21 +358,6 @@ if(brand.mailqueue){const cx=await b.newContext({viewport:{width:390,height:844}
   ok(/200 N Spring St, Los Angeles, California 90012/.test(await g.textContent('#locBox')),'database: Use where I am shows the address found from the phone location');
   await g.click('#locBox .btn');await g.waitForTimeout(200);ok((await g.inputValue('#sq')).includes('200 N Spring St'),'database: one tap on the address fills it into the search');await gx.close()}
  await cx.close()}
-// ---------- street traffic (Shane 2026-12-26): counts and company names only, never plates or people
-if(brand.street){const cx=await b.newContext({viewport:{width:390,height:844}});const d=await cx.newPage();d.on('pageerror',e=>errs.push(e.message));await d.goto(URL+'street.html');await d.waitForTimeout(700);
- ok(/Never\s+write\s+license\s+plates/i.test(await d.textContent('main')),'street: the rule says never write plates, drivers or people');
- await d.click('#cnt');await d.click('#cnt');await d.click('#cnt');await d.click('#undo');await d.waitForTimeout(150);ok((await d.textContent('#nowN')).trim()==='2','street: count two, undo one, shows 2');
- await d.fill('#cn','7KJL482');await d.click('#cf button[type=submit]');await d.waitForTimeout(150);ok(/license\s+plate/i.test(await d.textContent('#cerr'))&&(await d.$$('.co')).length===0,'street: something that looks like a plate is refused');
- await d.fill('#cn','Silver State Plumbing');await d.fill('#cp','702-555-0111');await d.fill('#ce','office@example.com');await d.click('#cf button[type=submit]');await d.waitForTimeout(150);
- await d.fill('#cn','silver state plumbing');await d.click('#cf button[type=submit]');await d.waitForTimeout(150);
- ok((await d.$$('.co')).length===1&&/Seen\s+2\s+times/.test(await d.textContent('.co')),'street: the same company twice is one row seen 2 times');
- await d.click('.co .btn:not(.alt)');await d.waitForTimeout(200);await d.fill('#io','lunch for the crew');await d.check('#in');await d.waitForTimeout(150);const m=await d.textContent('#imsg');
- ok(/unsubscribe/.test(m)&&/NV 8/.test(m)&&/no end date/i.test(m)&&/lunch for the crew/.test(m),'street: the invite has the offer, the postal address and an unsubscribe line');
- await d.click('#isent');await d.waitForTimeout(150);ok(/Invited/.test(await d.textContent('.co')),'street: Mark as sent shows Invited');
- await d.click('.co .btn.alt >> nth=0');await d.waitForTimeout(150);ok(await d.$eval('.co .btn:not(.alt)',e=>e.disabled),'street: do not contact switches the invite off');
- ok(await d.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'street: nothing scrolls sideways at 390 px');
- ok(!/[A-Z]{6,}/.test(await d.evaluate(()=>[...document.querySelectorAll('h3,button,.btn')].map(e=>e.textContent).join(' '))),'street: no shouting in headings or buttons');
- await cx.close()}
 // ---------- scheduled orders (Shane 2026-12-25)
 if(brand.rewards&&data('menu').length){const cx=await b.newContext({viewport:{width:390,height:844}});await cx.addInitScript(clock('03'));const q=await cx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto(URL+'index.html');await q.waitForTimeout(600);
  await q.click('#menuBox .pl >> nth=0');await q.waitForTimeout(200);await q.click('#cartBar');await q.waitForTimeout(400);

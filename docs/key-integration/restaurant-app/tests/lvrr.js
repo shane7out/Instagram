@@ -13,8 +13,8 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(base); await p.waitForSelector('h1');
     ok(await p.$eval('#join', e => !e.hidden), w + ' join form shown first');
-    ok(await p.$eval('#wallet', e => !e.hidden) && await p.$eval('#demoBanner', e => !e.hidden) && (await p.$$('#credits .gflip')).length === 12, w + ' visitors see a demo wallet with every card before they join');
-    ok((await p.$$('#list .card')).length === 12, w + ' twelve businesses listed (two open, ten invited)');
+    ok(await p.$eval('#wallet', e => !e.hidden) && await p.$eval('#demoBanner', e => !e.hidden) && (await p.$$('#credits .gflip')).length === 13, w + ' visitors see a demo wallet with every card before they join');
+    ok((await p.$$('#list .card')).length === 13, w + ' thirteen businesses listed (two open, eleven invited)');
     ok(await p.$eval('#list', e => /Johnny Mac/.test(e.textContent) && /Vanilla Rice/.test(e.textContent) && /Gift card only/.test(e.textContent) && /Panevino/.test(e.textContent) && /Invited/.test(e.textContent)), w + ' names and example label');
     ok(await p.$eval('#sponsor a', a => /#contact/.test(a.getAttribute('href'))) && /sponsor/i.test(await p.textContent('#sponsor')) && /sponsor/i.test(await p.textContent('#joinus')) && !/coming soon/i.test(await p.textContent('#joinus')), w + ' the page asks sponsors to contact us');
     ok((await p.$$eval('#sponsor .btn, #joinus .btn', a => a.every(x => /for pricing/.test(x.textContent)))), w + ' both cards say contact us for pricing');
@@ -29,7 +29,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.click('#hub'); await p.waitForFunction(() => !document.getElementById('winpop').hidden, null, { timeout: 9000 });
     ok(/would have won/.test(await p.textContent('#winpop')) && !!(await p.$('#winpop .wcard')) && !!(await p.$('#winpop .confetti i')) && (await p.evaluate(() => localStorage.getItem('lvrr_demo_v1'))) === null, w + ' tapping the key spins a demo wheel and pops up what would have been won, saving nothing');
     ok(/Worldwide\ssoon/.test(await p.textContent('#roll')) && /parties/.test(await p.textContent('#roll')) && /sign\sup\snow/i.test(await p.textContent('#roll')) && /may\searn\sbonus/.test(await p.textContent('#roll')), w + ' the page says worldwide soon, for businesses, events and parties, and asks people to sign up now (bonus wording hedged)');
-    const hts = await p.$$eval('#list .yrow', a => a.map(n => Math.round(n.getBoundingClientRect().height))); ok(hts.length >= 12 && Math.max(...hts) - Math.min(...hts) <= 40, w + ' every restaurant row is about the same size: ' + Math.min(...hts) + ' to ' + Math.max(...hts));
+    const hts = await p.$$eval('#list .yrow', a => a.map(n => Math.round(n.getBoundingClientRect().height))); ok(hts.length >= 13 && Math.max(...hts) - Math.min(...hts) <= 40, w + ' every restaurant row is about the same size: ' + Math.min(...hts) + ' to ' + Math.max(...hts));
     const g1 = await p.$eval('#globe', c => { const x = c.getContext('2d'); const d = x.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 40) if (d[i] > 0) n++; return n; }); ok(g1 > 500, w + ' the globe is drawn');
     await p.$eval('#globe', c => c.scrollIntoView({ block: 'center' })); await p.waitForTimeout(400); const gA = await p.$eval('#globe', c => c.toDataURL()); await p.waitForTimeout(1200); const gB = await p.$eval('#globe', c => c.toDataURL()); ok(gA !== gB, w + ' the globe is turning');
     // validation
@@ -40,7 +40,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.check('#cagree'); await p.click('#jf .btn');
     ok(await p.$eval('#wallet', e => !e.hidden), w + ' wallet shown after join');
     ok((await p.textContent('#tot')) === '$10.00', w + ' starts with $10.00 ($5 gift card at each of two businesses): ' + await p.textContent('#tot'));
-    ok((await p.$$('#credits .gflip')).length === 12, w + ' twelve gift cards: two open, ten not open yet');
+    ok((await p.$$('#credits .gflip')).length === 13, w + ' thirteen gift cards: two open, eleven not open yet');
     // use credit
     await p.fill('#ub', '1.25'); await p.click('#ugo');
     ok((await p.textContent('#tot')) === '$8.75', w + ' total after using $1.25: ' + await p.textContent('#tot'));
@@ -81,7 +81,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.selectOption('#sortSel', 'soon'); await p.waitForTimeout(500);
     const exps = await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('lvrr_demo_v1')).exp).sort((a, b) => a - b));
     let gap = 1e18; for (let k = 1; k < exps.length; k++) gap = Math.min(gap, exps[k] - exps[k - 1]);
-    ok(exps.length >= 12 && gap >= 864e5 - 5, w + ' every business expires on a different day, at least a day apart (' + exps.length + ' cards, smallest gap ' + Math.round(gap / 36e5) + ' hours)');
+    ok(exps.length >= 13 && gap >= 864e5 - 5, w + ' every business expires on a different day, at least a day apart (' + exps.length + ' cards, smallest gap ' + Math.round(gap / 36e5) + ' hours)');
     await p.click('.gflip[data-r=johnnymacs] .ga'); await p.waitForTimeout(700);
     ok(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped')) && !!(await p.$('.gwrap[data-r=johnnymacs] canvas')), w + ' tapping the card turns it over to a scratch panel');
     ok((await p.textContent('#tot')) === '$10.00', w + ' nothing is used until the card is scratched');
@@ -109,7 +109,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.click('.gflip[data-r=johnnymacs] [data-unflip]'); await p.waitForTimeout(700);
     ok(!(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped'))), w + ' Back to the card flips it again');
         ok(/842 S Boulder Hwy/.test(await p.textContent('#list')) && !!(await p.$('#list a[href*="johnnymacswings"]')) && !!(await p.$('#list .yth img')), w + ' the directory shows the picture, address and website');
-    ok(await p.$eval('.gwrap[data-r=johnnymacs] .gmap iframe', f => /google\.com\/maps\?q=842/.test(f.src)) && (await p.$$('.gwrap .gmap iframe')).length === 12, w + ' every business has a map under its card, inside its own white frame (Las Vegas when the address is not known yet)');
+    ok(await p.$eval('.gwrap[data-r=johnnymacs] .gmap iframe', f => /google\.com\/maps\?q=842/.test(f.src)) && (await p.$$('.gwrap .gmap iframe')).length === 13, w + ' every business has a map under its card, inside its own white frame (Las Vegas when the address is not known yet)');
     ok(await p.$eval('.gwrap', e => /rgba?\(255, 255, 255/.test(getComputedStyle(e).borderTopColor) && parseFloat(getComputedStyle(e).borderTopWidth) <= 1.5), w + ' each restaurant sits in a thin white border');
     await p.fill('#fq', 'poke'); ok(/on Yelp/.test(await p.textContent('#list')) && !!(await p.$('#list .ylog')) && !!(await p.$('#list a[href*="yelp"]')) && /4\.7/.test(await p.textContent('#list .ystars').then(()=>p.$eval('#list .ystars', e => e.getAttribute('aria-label')))), w + ' the Yelp rating is clearly labelled as coming from Yelp, with a link');
     ok(await p.$eval('#list .yini', e => !/(243|201|75)/.test(getComputedStyle(e).backgroundImage.replace(/\s/g,'')) && !/f3c94b|fff3ae/i.test(getComputedStyle(e).backgroundImage)), w + ' no gold on the restaurant rows, gold stays on the cards');
@@ -125,7 +125,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.fill('#fq', 'vito'); ok((await p.$$('#list .card')).length === 1 && /Vito/.test(await p.textContent('#list')), w + ' search by name');
     await p.fill('#fq', '89015'); ok((await p.$$('#list .card')).length === 1 && /Johnny/.test(await p.textContent('#list')), w + ' search by zip code');
     await p.fill('#fq', 'zzzz'); ok(/No restaurants match/.test(await p.textContent('#list')), w + ' search with no match says so');
-    await p.fill('#fq', ''); ok((await p.$$('#list .card')).length === 12, w + ' clearing the search brings every business back');
+    await p.fill('#fq', ''); ok((await p.$$('#list .card')).length === 13, w + ' clearing the search brings every business back');
     await p.context().grantPermissions(['geolocation']); await p.context().setGeolocation({ latitude: 36.0267, longitude: -114.9649 }); await p.fill('#fq', ''); await p.selectOption('#fr', '5'); await p.click('#fwhere'); await p.waitForTimeout(600);
     ok(/About 0(\.\d)? miles/.test(await p.textContent('#list')) && /Johnny/.test(await p.textContent('#list')), w + ' standing at Johnny Mac\'s shows it about 0 miles away');
     ok(!/Aspire/.test(await p.textContent('#list')) && !/Panevino/.test(await p.textContent('#list')), w + ' the 5 mile filter hides places that are far away');

@@ -5,47 +5,60 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>{{name}} Street traffic | KeyTechnologies.si</title>
+<title>Street traffic | KeyTechnologies.si</title>
 <meta name="theme-color" content="#0b3d1f">
-<link rel="stylesheet" href="/fonts/lato.css">
 <style>
 :root{--deep:#0b3d1f;--green:#0f5d34;--cream:#e2f0e6;--edge:#8fbfa0;--ink:#1d1a12;--mute:#4f6a5a;--teal:#1fb5a6;--blue:#17407a}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none;color-scheme:dark;background:#0c3a20}
-body{margin:0;background:#0c3a20 linear-gradient(180deg,#0e4426,#082d17);color:var(--cream);font:400 17px/1.4 Lato,system-ui,-apple-system,sans-serif;min-height:100vh}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#06240f;border-bottom:3px solid var(--edge)}.top img{width:42px;height:42px;object-fit:contain}.top b{flex:1;font:900 16px/1.1 Lato,system-ui,sans-serif}.top b small{display:block;font:700 12px Lato,sans-serif;color:#cfe3d3}
-.top a{min-height:40px;padding:0 12px;border:2px solid var(--edge);border-radius:10px;color:var(--cream);font:900 14px Lato,sans-serif;text-decoration:none;display:flex;align-items:center}
+body{margin:0;background:#0c3a20 linear-gradient(180deg,#0e4426,#082d17);color:var(--cream);font:400 17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#06240f;border-bottom:3px solid var(--edge)}.top img{width:42px;height:42px;object-fit:contain}.top b{flex:1;font:900 16px/1.1 system-ui,-apple-system,sans-serif}.top b small{display:block;font:700 12px system-ui,-apple-system,sans-serif;color:#cfe3d3}
+.top a{min-height:40px;padding:0 12px;border:2px solid var(--edge);border-radius:10px;color:var(--cream);font:900 14px system-ui,-apple-system,sans-serif;text-decoration:none;display:flex;align-items:center}
 main{max-width:760px;margin:0 auto;padding:14px 14px 56px;display:flex;flex-direction:column;gap:12px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:var(--cream);color:var(--ink);border:2px solid var(--edge);border-radius:12px;padding:8px 4px;text-align:center}.stat b{display:block;font:900 26px/1.1 Lato,sans-serif;color:var(--green)}.stat span{font:800 12.5px Lato,sans-serif;color:var(--mute)}
-.card{background:var(--cream);color:var(--ink);border:2px solid var(--edge);border-radius:14px;padding:12px 14px;box-shadow:0 6px 16px rgba(0,0,0,.3)}.card h3{margin:0 0 4px;font:900 19px/1.2 Lato,sans-serif;color:var(--green)}.muted{color:var(--mute);font-size:14.5px;margin:2px 0 6px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:var(--cream);color:var(--ink);border:2px solid var(--edge);border-radius:12px;padding:8px 4px;text-align:center}.stat b{display:block;font:900 26px/1.1 system-ui,-apple-system,sans-serif;color:var(--green)}.stat span{font:800 12.5px system-ui,-apple-system,sans-serif;color:var(--mute)}
+.card{background:var(--cream);color:var(--ink);border:2px solid var(--edge);border-radius:14px;padding:12px 14px;box-shadow:0 6px 16px rgba(0,0,0,.3)}.card h3{margin:0 0 4px;font:900 19px/1.2 system-ui,-apple-system,sans-serif;color:var(--green)}.muted{color:var(--mute);font-size:14.5px;margin:2px 0 6px}
 .rule{border:2px solid var(--green);background:#f4faf6}.rule b{color:var(--green)}
-label{display:block;margin:8px 0 3px;font:800 14px Lato,sans-serif;color:var(--mute)}input,select,textarea{width:100%;padding:10px;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:var(--ink);font:700 16px Lato,system-ui,sans-serif}textarea{min-height:72px}
+label{display:block;margin:8px 0 3px;font:800 14px system-ui,-apple-system,sans-serif;color:var(--mute)}input,select,textarea{width:100%;padding:10px;border:2px solid var(--edge);border-radius:10px;background:#fbfdfb;color:var(--ink);font:700 16px system-ui,-apple-system,sans-serif}textarea{min-height:72px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn{display:inline-block;padding:10px 12px;border:2px solid #06201c;border-radius:10px;background:#06722f;color:#fff;font:900 15px Lato,sans-serif;cursor:pointer;text-decoration:none;text-align:center;min-height:44px}.btn.alt{background:#fbfdfb;color:var(--green);border-color:var(--edge)}.btn.big{display:block;width:100%;font-size:20px;min-height:72px;margin-top:8px}.btn[disabled]{opacity:.5}
+.btn{display:inline-block;padding:10px 12px;border:2px solid #06201c;border-radius:10px;background:#06722f;color:#fff;font:900 15px system-ui,-apple-system,sans-serif;cursor:pointer;text-decoration:none;text-align:center;min-height:44px}.btn.alt{background:#fbfdfb;color:var(--green);border-color:var(--edge)}.btn.big{display:block;width:100%;font-size:20px;min-height:72px;margin-top:8px}.btn[disabled]{opacity:.5}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.row .btn{flex:1 1 130px}
-.bars{display:flex;flex-direction:column;gap:5px;margin-top:6px}.bar{display:grid;grid-template-columns:62px 1fr 34px;gap:8px;align-items:center;font:800 13px Lato,sans-serif;color:var(--ink)}.bar i{display:block;height:12px;border-radius:6px;background:#cfe0d4;position:relative;overflow:hidden}.bar i em{position:absolute;left:0;top:0;bottom:0;background:#06722f;border-radius:6px}
-.co{background:var(--cream);color:var(--ink);border:2px solid var(--edge);border-radius:14px;padding:11px 13px}.co h4{margin:0;font:900 18px/1.2 Lato,sans-serif;color:var(--green);overflow-wrap:anywhere}.co .sub{font-weight:700;color:var(--mute);font-size:14px;margin:2px 0;overflow-wrap:anywhere}
-.co .ct{display:flex;flex-direction:column;gap:3px;margin:6px 0;font:800 15px Lato,sans-serif;overflow-wrap:anywhere}.co .ct a{color:var(--blue);text-decoration:underline}.co .ct span.no{color:#7d8f85;font-weight:700}
-.tag{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:2px solid var(--edge);border-radius:8px;font:800 12px Lato,sans-serif;background:#f4faf6;color:var(--green)}.tag.g{background:#06722f;border-color:#06722f;color:#fff}
-.msgbox{white-space:pre-wrap;background:#fbfdfb;border:2px solid var(--edge);border-radius:10px;padding:10px;font:600 15px/1.45 Lato,sans-serif;color:var(--ink);overflow-wrap:anywhere}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#06240f;border:2px solid var(--edge);color:#fff;border-radius:10px;padding:10px 16px;font:800 15px Lato,sans-serif;z-index:20;max-width:90vw}.hide{display:none!important}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:6px}.bar{display:grid;grid-template-columns:62px 1fr 34px;gap:8px;align-items:center;font:800 13px system-ui,-apple-system,sans-serif;color:var(--ink)}.bar i{display:block;height:12px;border-radius:6px;background:#cfe0d4;position:relative;overflow:hidden}.bar i em{position:absolute;left:0;top:0;bottom:0;background:#06722f;border-radius:6px}
+.co{background:var(--cream);color:var(--ink);border:2px solid var(--edge);border-radius:14px;padding:11px 13px}.co h4{margin:0;font:900 18px/1.2 system-ui,-apple-system,sans-serif;color:var(--green);overflow-wrap:anywhere}.co .sub{font-weight:700;color:var(--mute);font-size:14px;margin:2px 0;overflow-wrap:anywhere}
+.co .ct{display:flex;flex-direction:column;gap:3px;margin:6px 0;font:800 15px system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}.co .ct a{color:var(--blue);text-decoration:underline}.co .ct span.no{color:#7d8f85;font-weight:700}
+.tag{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:2px solid var(--edge);border-radius:8px;font:800 12px system-ui,-apple-system,sans-serif;background:#f4faf6;color:var(--green)}.tag.g{background:#06722f;border-color:#06722f;color:#fff}
+.msgbox{white-space:pre-wrap;background:#fbfdfb;border:2px solid var(--edge);border-radius:10px;padding:10px;font:600 15px/1.45 system-ui,-apple-system,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#06240f;border:2px solid var(--edge);color:#fff;border-radius:10px;padding:10px 16px;font:800 15px system-ui,-apple-system,sans-serif;z-index:20;max-width:90vw}.hide{display:none!important}
 .err{color:#7a3b00;font-weight:800;min-height:1.2em;margin:6px 0 0}.pn{text-align:center;color:#cfe3d3;font-size:14px;margin:0}
-.big2{font:900 34px/1.1 Lato,sans-serif;color:var(--green);text-align:center;margin:6px 0 0}
+.big2{font:900 34px/1.1 system-ui,-apple-system,sans-serif;color:var(--green);text-align:center;margin:6px 0 0}
 .pr{display:none}
 @media print{body{background:#fff!important;color:#000!important}.top,main>*:not(#reportCard),.btn,.toast{display:none!important}#reportCard{display:block!important;box-shadow:none!important;border:0!important;background:#fff!important;color:#000!important}#reportCard *{color:#000!important}.pr{display:block}.bar i em{background:#000!important}}
 @media (max-width:420px){.g2{grid-template-columns:1fr}}
 </style>
-<script src="/key-platform/rr-auth.js?v=faceid2"></script><script><!--INCLUDE pingate.js--></script>
+<script src="/key-platform/rr-auth.js?v=faceid2"></script>
+<script>/* Owner pages ask for the PIN first (Shane 2026-12-25: "I don't want anybody to just stumble across it"). The page stays hidden until the PIN is right; the session lives in this tab only. The PIN is the same master PIN as the other owner pages (rr-auth.js). NOTE: this keeps people from wandering in; the real protection of live data is the database rules plus the PIN account. */
+(function(){var NAME="Key Technologies";document.documentElement.classList.add('ktgate');var st=document.createElement('style');st.textContent='html.ktgate body>*:not(#rrGate){visibility:hidden!important}html.ktgate{background:#0c3a20}';document.head.appendChild(st);
+function openUp(){document.documentElement.classList.remove('ktgate')}
+function start(){if(!window.RR){setTimeout(start,100);return}if(RR.signedIn()){openUp();return}RR.gate({title:NAME+' owner',sub:'Type your PIN.',email:RR.TREASURER.email,salt:RR.TREASURER.salt,onOK:openUp})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
+</script>
 </head>
 <body>
-<div class="top"><img src="img/logo-round.png" alt="" width="42" height="42"><b>{{name}}<small>Street traffic</small></b><a href="database.html">Business database</a><a href="owner.html">Owner screen</a></div>
+
 <main>
+<p class="pn" style="text-align:left"><b>Key&nbsp;Technologies private tool.</b> Only you can open this. We do not offer it to restaurants.</p>
 <div class="card rule"><h3>What this page is for</h3>
 <p class="muted"><b>Write down only what anyone can read from the sidewalk:</b> the company name, kind of business and phone number printed on a van or truck, and how many vehicles go by. <b>Never write license plates, drivers, passengers or any person.</b> No video, no audio. A passing van does not prove anyone wants lunch: this list means &ldquo;businesses near you&rdquo;, nothing more.</p></div>
 
+<div class="card"><h3>Which restaurant</h3>
+<label for="rsel">Saved restaurants</label><select id="rsel"></select>
+<details id="radd" style="margin-top:8px"><summary style="font-weight:800;color:var(--green);cursor:pointer;min-height:44px;display:flex;align-items:center">Add a restaurant by its address</summary>
+<label for="rn">Restaurant name</label><input id="rn" maxlength="60">
+<label for="ra1">Street address</label><input id="ra1" maxlength="80" placeholder="Example: 123 Main St">
+<div class="g2"><div><label for="ra2">City, state, zip</label><input id="ra2" maxlength="60" placeholder="Las Vegas, NV 89101"></div><div><label for="ra3">Website (optional)</label><input id="ra3" maxlength="80"></div></div>
+<p class="err" id="rerr" role="alert"></p>
+<div class="row"><button class="btn" id="rsave" type="button">Save this restaurant</button><button class="btn alt" id="rdel" type="button">Remove the selected one</button></div></details></div>
 <div class="stats" id="stats"></div>
 
 <div class="card"><h3>Count the traffic</h3>
-<label for="loc">Which street</label><select id="loc"></select>
 <button class="btn big" id="cnt" type="button">Count one vehicle</button>
 <div class="big2" id="nowN">0</div><p class="pn" id="nowL">vehicles counted this hour</p>
 <div class="row"><button class="btn alt" id="undo" type="button">Undo the last one</button></div>
@@ -62,16 +75,15 @@ label{display:block;margin:8px 0 3px;font:800 14px Lato,sans-serif;color:var(--m
 <p class="err" id="cerr" role="alert"></p>
 <button class="btn" type="submit" style="width:100%">Add to the list</button></form></div>
 
-<div class="card"><h3>Companies near {{name}}</h3>
+<div class="card"><h3 id="coH">Companies near the restaurant</h3>
 <label for="fq">Search the list</label><input id="fq" type="search" maxlength="60" placeholder="Name, kind or phone">
 <p class="muted" id="fcnt" role="status"></p></div>
 <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
 
 <div class="card hide" id="invCard"><h3>Invite to lunch</h3>
 <p class="muted" id="invFor"></p>
-<label for="io">The offer (written by {{name}})</label><input id="io" maxlength="100" placeholder="Example: lunch for the crew">
+<label for="io">The offer (written by the restaurant)</label><input id="io" maxlength="100" placeholder="Example: lunch for the crew">
 <label for="ie">The offer ends</label><input id="ie" type="date"><label class="muted" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="in" style="width:22px;height:22px"> No end date</label>
-<label for="il">Which location is sending</label><select id="il"></select>
 <p class="err" id="ierr" role="alert"></p>
 <div class="msgbox" id="imsg"></div>
 <div class="row"><button class="btn" id="icopy" type="button">Copy the email</button><a class="btn alt" id="imail" href="#">Open my email app</a><button class="btn alt" id="isent" type="button">I sent it</button></div>
@@ -85,24 +97,31 @@ label{display:block;margin:8px 0 3px;font:800 14px Lato,sans-serif;color:var(--m
 
 <div class="card"><h3>Your data</h3><p class="muted">Kept on this phone for now. Download the list any time. Company names and business details only: nothing about people, no plates, no photos kept.</p>
 <div class="row"><button class="btn alt" id="wipe" type="button">Delete everything on this phone</button></div></div>
-<p class="pn">Drafted by AI/SI at Key&nbsp;Technologies. An attorney must review this service before it is used.</p>
+<p class="pn">Private tool for Key&nbsp;Technologies. Not offered to restaurants. Drafted by AI/SI; an attorney must review before real use.</p>
 </main>
 <div class="toast hide" id="toast" role="status"></div>
 <script>
 (function(){
-var LOCS={{json:d_locations}},KEY='{{storage.owner}}_street_v1',NAME={{json:name}};
+var KEY='kt_street_private_v1',NAME='Key Technologies';
 var $=function(i){return document.getElementById(i)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null}
-if(!D||!D.counts)D={counts:[],cos:[]};
+if(!D||!D.counts)D={counts:[],cos:[],rests:[],sel:''};if(!D.rests)D.rests=[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.add('hide')},2200)}
-function loc(){return $('loc').value}
+function loc(){return $('rsel').value}
+function cur(){for(var i=0;i<D.rests.length;i++)if(D.rests[i].id===loc())return D.rests[i];return null}
 function hr(ms){return new Date(ms).getHours()}
 function dayStart(ms){var d=new Date(ms);d.setHours(0,0,0,0);return d.getTime()}
 function fmtH(h){var a=h<12?'AM':'PM',x=h%12||12;return x+' '+a}
 function fmtT(ms){return new Date(ms).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
-LOCS.forEach(function(L){var o=document.createElement('option');o.value=L.id;o.textContent=L.n+' ('+L.a1+')';$('loc').appendChild(o);var o2=o.cloneNode(true);$('il').appendChild(o2)});
+function drawRests(){var S=$('rsel');S.textContent='';if(!D.rests.length){var o=document.createElement('option');o.value='';o.textContent='No restaurant saved yet. Add one below.';S.appendChild(o)}
+ D.rests.forEach(function(L){var o=document.createElement('option');o.value=L.id;o.textContent=L.n+' ('+L.a1+')';S.appendChild(o)});if(D.sel&&D.rests.some(function(x){return x.id===D.sel}))S.value=D.sel;
+ var c=cur();$('coH').textContent=c?'Companies near '+c.n:'Companies near the restaurant';['cnt','undo'].forEach(function(i){$(i).disabled=!c});if(!D.rests.length)$('radd').open=true}
+$('rsel').addEventListener('change',function(){D.sel=loc();save();drawRests();drawAll()});
+$('rsave').addEventListener('click',function(){var n=$('rn').value.trim().replace(/[<>]/g,''),a1=$('ra1').value.trim().replace(/[<>]/g,''),a2=$('ra2').value.trim().replace(/[<>]/g,''),er=$('rerr');if(!n||!a1||!a2){er.textContent='Please fill in the name, the street address and the city, state and zip.';return}er.textContent='';var id='r'+Date.now();D.rests.push({id:id,n:n,a1:a1,a2:a2,w:$('ra3').value.trim()});D.sel=id;save();['rn','ra1','ra2','ra3'].forEach(function(i){$(i).value=''});$('radd').open=false;drawRests();drawAll();toast('Saved '+n)});
+$('rdel').addEventListener('click',function(){var c=cur();if(!c)return;if(!confirm('Remove '+c.n+' and its counts and companies?'))return;D.rests=D.rests.filter(function(x){return x!==c});D.counts=D.counts.filter(function(x){return x.l!==c.id});D.cos=D.cos.filter(function(x){return x.r!==c.id});D.sel='';save();drawRests();drawAll()});
+function drawAll(){drawList();drawCount()}
 /* ---- counting ---- */
 function countsFor(l,from,to){return D.counts.filter(function(c){return c.l===l&&c.t>=from&&c.t<to})}
 function drawCount(){var now=Date.now(),ds=dayStart(now),today=countsFor(loc(),ds,ds+864e5),h=hr(now);
@@ -110,9 +129,9 @@ function drawCount(){var now=Date.now(),ds=dayStart(now),today=countsFor(loc(),d
  var by={};today.forEach(function(c){by[hr(c.t)]=(by[hr(c.t)]||0)+1});var mx=Math.max.apply(null,[1].concat(Object.keys(by).map(function(k){return by[k]}))),B=$('bars');B.textContent='';
  for(var x=6;x<=22;x++){var r=el('div','bar');r.appendChild(el('span',null,fmtH(x)));var i=el('i'),e=el('em');e.style.width=((by[x]||0)/mx*100)+'%';i.appendChild(e);r.appendChild(i);r.appendChild(el('span',null,String(by[x]||0)));B.appendChild(r)}
  drawStats();drawReport()}
-$('cnt').addEventListener('click',function(){D.counts.push({t:Date.now(),l:loc()});save();drawCount()});
+$('cnt').addEventListener('click',function(){if(!cur())return;D.counts.push({t:Date.now(),l:loc()});save();drawCount()});
 $('undo').addEventListener('click',function(){for(var i=D.counts.length-1;i>=0;i--)if(D.counts[i].l===loc()){D.counts.splice(i,1);break}save();drawCount()});
-$('loc').addEventListener('change',drawCount);
+
 /* ---- companies ---- */
 var PLATE=/^[A-Z0-9]{2,3}[- ]?[A-Z0-9]{3,4}$/i;
 function esc(s){return String(s||'')}
@@ -120,13 +139,13 @@ $('cf').addEventListener('submit',function(e){e.preventDefault();var er=$('cerr'
  if(!n){er.textContent='Please type the company name printed on the vehicle.';return}
  if(PLATE.test(n)&&/\d/.test(n)&&/[A-Za-z]/.test(n)&&n.indexOf(' ')<0||/^\d{1,4}[- ]?[A-Z]{2,3}[- ]?\d{0,3}$/i.test(n)){er.textContent='That looks like a license plate. Do not enter plates. Type the company name printed on the vehicle.';return}
  var em=$('ce').value.trim().toLowerCase();if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='That email does not look right.';return}
- er.textContent='';var now=Date.now(),f=null;D.cos.forEach(function(c){if(c.n.toLowerCase()===n.toLowerCase())f=c});
+ er.textContent='';var now=Date.now(),f=null;if(!cur()){er.textContent='Save or pick a restaurant first.';return}D.cos.forEach(function(c){if(c.r===loc()&&c.n.toLowerCase()===n.toLowerCase())f=c});
  if(f){f.seen.push({t:now,l:loc()});if($('cp').value.trim())f.p=$('cp').value.trim();if($('cw').value.trim())f.w=$('cw').value.trim();if(em)f.e=em;toast('Seen again: '+f.n)}
- else{D.cos.push({id:'c'+now,n:n,k:$('ck').value,p:$('cp').value.trim(),w:$('cw').value.trim(),e:em,m:$('cm').value.trim().replace(/[<>]/g,''),seen:[{t:now,l:loc()}],dnc:false,inv:0});toast('Added '+n)}
+ else{D.cos.push({r:loc(),id:'c'+now,n:n,k:$('ck').value,p:$('cp').value.trim(),w:$('cw').value.trim(),e:em,m:$('cm').value.trim().replace(/[<>]/g,''),seen:[{t:now,l:loc()}],dnc:false,inv:0});toast('Added '+n)}
  $('cf').reset();save();drawList();drawStats();drawReport()});
-function match(c,q){q=q.toLowerCase();return !q||(c.n+' '+c.k+' '+c.p).toLowerCase().indexOf(q)>-1}
+function match(c,q){q=q.toLowerCase();return c.r===loc()&&(!q||(c.n+' '+c.k+' '+c.p).toLowerCase().indexOf(q)>-1)}
 function drawList(){var L=$('list');L.textContent='';var q=$('fq').value.trim(),rows=D.cos.filter(function(c){return match(c,q)}).sort(function(a,b){return b.seen.length-a.seen.length||b.seen[b.seen.length-1].t-a.seen[a.seen.length-1].t});
- $('fcnt').textContent=rows.length+' of '+D.cos.length+' companies';
+ $('fcnt').textContent=rows.length+' companies for this restaurant';
  rows.forEach(function(c){var d=el('div','co'),last=c.seen[c.seen.length-1];d.appendChild(el('h4',null,c.n));var s=el('div','sub');s.appendChild(el('span','tag',c.k));s.appendChild(el('span','tag','Seen '+c.seen.length+(c.seen.length>1?' times':' time')));if(c.inv)s.appendChild(el('span','tag g','Invited '+fmtT(c.inv)));if(c.dnc)s.appendChild(el('span','tag','Do not contact'));d.appendChild(s);d.appendChild(el('div','sub','Last seen '+fmtT(last.t)+(c.m?' \u00b7 '+c.m:'')));
   var ct=el('div','ct');if(c.p){var a=el('a',null,c.p);a.href='tel:'+c.p.replace(/[^\d+]/g,'');ct.appendChild(a)}else ct.appendChild(el('span','no','No phone yet'));
   if(c.w){var w=el('a',null,c.w);var u=/^https?:\/\//i.test(c.w)?c.w:'https://'+c.w;w.href=u;w.target='_blank';w.rel='noopener noreferrer';ct.appendChild(w)}if(c.e)ct.appendChild(el('span',null,c.e));d.appendChild(ct);
@@ -136,34 +155,35 @@ function drawList(){var L=$('list');L.textContent='';var q=$('fq').value.trim(),
 $('fq').addEventListener('input',drawList);
 /* ---- invite ---- */
 var CUR=null;
-function locById(id){for(var i=0;i<LOCS.length;i++)if(LOCS[i].id===id)return LOCS[i];return LOCS[0]}
-function buildMail(){var c=CUR,L=locById($('il').value),o=$('io').value.trim(),end=$('in').checked?'':$('ie').value,er=$('ierr');er.textContent='';
+
+function buildMail(){var c=CUR,L=cur()||{n:'',a1:'',a2:''},o=$('io').value.trim(),end=$('in').checked?'':$('ie').value,er=$('ierr');er.textContent='';
  if(!c){return null}
  var endTxt=$('in').checked?'There is no end date.':(end?'The offer ends '+new Date(end+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.':'');
- var subj=NAME+' is inviting your team to lunch';
- var body='Hello '+c.n+',\n\nYour team drives past '+NAME+' ('+L.a1+', '+L.a2+') and we would like to invite you in.\n\n'+(o?'Our offer: '+o+'. ':'')+endTxt+'\n\nThis is a business offer from '+NAME+'. If you would rather not hear from us, reply with the word unsubscribe and we will not email you again.\n\n'+NAME+'\n'+L.a1+', '+L.a2;
+ var subj=L.n+' is inviting your team to lunch';
+ var body='Hello '+c.n+',\n\nYour team drives past '+L.n+' ('+L.a1+', '+L.a2+') and we would like to invite you in.\n\n'+(o?'Our offer: '+o+'. ':'')+endTxt+'\n\nThis is a business offer from '+L.n+'. If you would rather not hear from us, reply with the word unsubscribe and we will not email you again.\n\n'+L.n+'\n'+L.a1+', '+L.a2;
  return{subj:subj,body:body,end:end}}
 function drawInv(){var m=buildMail();if(!m)return;$('imsg').textContent='Subject: '+m.subj+'\n\n'+m.body;$('imail').href='mailto:'+encodeURIComponent(CUR.e)+'?subject='+encodeURIComponent(m.subj)+'&body='+encodeURIComponent(m.body)}
 function openInv(c){CUR=c;$('invCard').classList.remove('hide');$('invFor').textContent='To: '+c.n+' ('+c.e+'). Their public business email only.';drawInv();$('invCard').scrollIntoView({behavior:'smooth',block:'start'})}
-['io','ie','in','il'].forEach(function(i){$(i).addEventListener('input',drawInv);$(i).addEventListener('change',drawInv)});
+['io','ie','in'].forEach(function(i){$(i).addEventListener('input',drawInv);$(i).addEventListener('change',drawInv)});
 $('icopy').addEventListener('click',function(){var m=buildMail();if(!m)return;var txt='Subject: '+m.subj+'\n\n'+m.body;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast('Copied')},function(){toast('Press and hold the text to copy')});else toast('Press and hold the text to copy')});
 $('imail').addEventListener('click',function(e){var o=$('io').value.trim(),er=$('ierr');if(!o){e.preventDefault();er.textContent='Type the offer first.';return}if(!$('in').checked&&!$('ie').value){e.preventDefault();er.textContent='Pick the date the offer ends, or tick No end date.';return}});
 $('isent').addEventListener('click',function(){var er=$('ierr');if(!CUR)return;if(!$('io').value.trim()){er.textContent='Type the offer first.';return}CUR.inv=Date.now();save();drawList();$('invCard').classList.add('hide');toast('Marked as sent')});
 /* ---- stats, report ---- */
-function weekCounts(){var n=Date.now(),f=n-7*864e5;return D.counts.filter(function(c){return c.t>=f})}
-function drawStats(){var S=$('stats');S.textContent='';var w=weekCounts();[['Vehicles counted this week',w.length],['Companies on the list',D.cos.length]].forEach(function(x){var s=el('div','stat');s.appendChild(el('b',null,String(x[1])));s.appendChild(el('span',null,x[0]));S.appendChild(s)})}
+function weekCounts(){var n=Date.now(),f=n-7*864e5;return D.counts.filter(function(c){return c.l===loc()&&c.t>=f})}
+function myCos(){return D.cos.filter(function(c){return c.r===loc()})}
+function drawStats(){var S=$('stats');S.textContent='';var w=weekCounts();[['Vehicles counted this week',w.length],['Companies on the list',myCos().length]].forEach(function(x){var s=el('div','stat');s.appendChild(el('b',null,String(x[1])));s.appendChild(el('span',null,x[0]));S.appendChild(s)})}
 function drawReport(){var w=weekCounts(),by={};w.forEach(function(c){by[hr(c.t)]=(by[hr(c.t)]||0)+1});var best=-1,bv=0;Object.keys(by).forEach(function(k){if(by[k]>bv){bv=by[k];best=+k}});
- var seenW=0;D.cos.forEach(function(c){seenW+=c.seen.filter(function(s){return s.t>=Date.now()-7*864e5}).length});
- var R=$('rep');R.textContent='';var l1=el('p',null,'Vehicles counted: '+w.length+'. Company vehicles written down: '+seenW+'. Companies on the list: '+D.cos.length+'.');R.appendChild(l1);R.appendChild(el('p',null,best>=0?'Busiest hour: '+fmtH(best)+' ('+bv+' vehicles).':'No vehicles counted yet this week.'));
+ var seenW=0;myCos().forEach(function(c){seenW+=c.seen.filter(function(s){return s.t>=Date.now()-7*864e5}).length});
+ var R=$('rep');R.textContent='';var l1=el('p',null,'Vehicles counted: '+w.length+'. Company vehicles written down: '+seenW+'. Companies on the list: '+myCos().length+'.');R.appendChild(l1);R.appendChild(el('p',null,best>=0?'Busiest hour: '+fmtH(best)+' ('+bv+' vehicles).':'No vehicles counted yet this week.'));
  var B=$('repBars');B.textContent='';var mx=Math.max.apply(null,[1].concat(Object.keys(by).map(function(k){return by[k]})));for(var x=6;x<=22;x++){var r=el('div','bar');r.appendChild(el('span',null,fmtH(x)));var i=el('i'),e=el('em');e.style.width=((by[x]||0)/mx*100)+'%';i.appendChild(e);r.appendChild(i);r.appendChild(el('span',null,String(by[x]||0)));B.appendChild(r)}
- $('prHead').textContent=NAME+': street traffic report, week ending '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'. Counts and company names only; no plates or people.'}
+ $('prHead').textContent=(cur()?cur().n:'')+': street traffic report, week ending '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'. Counts and company names only; no plates or people.'}
 $('prt').addEventListener('click',function(){window.print()});
-$('csv').addEventListener('click',function(){var rows=[['Company','Kind','Phone','Website','Public email','Times seen','Last seen','Do not contact','Invited']];D.cos.forEach(function(c){rows.push([c.n,c.k,c.p,c.w,c.e,c.seen.length,new Date(c.seen[c.seen.length-1].t).toISOString(),c.dnc?'yes':'',c.inv?new Date(c.inv).toISOString():''])});
+$('csv').addEventListener('click',function(){var rows=[['Restaurant','Company','Kind','Phone','Website','Public email','Times seen','Last seen','Do not contact','Invited']];D.cos.forEach(function(c){var rr=D.rests.filter(function(x){return x.id===c.r})[0];rows.push([rr?rr.n:'',c.n,c.k,c.p,c.w,c.e,c.seen.length,new Date(c.seen[c.seen.length-1].t).toISOString(),c.dnc?'yes':'',c.inv?new Date(c.inv).toISOString():''])});
  var csv=rows.map(function(r){return r.map(function(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\n');
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='street-traffic-companies.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)});
-$('wipe').addEventListener('click',function(){if(!confirm('Delete every count and company on this phone? This cannot be undone.'))return;D={counts:[],cos:[]};save();drawList();drawCount()});
-drawList();drawCount();
+$('wipe').addEventListener('click',function(){if(!confirm('Delete every count and company on this phone? This cannot be undone.'))return;D={counts:[],cos:[],rests:[],sel:''};save();drawRests();drawAll()});
+drawRests();drawAll();
 })();
 </script>
-</body>
+<script src="/key-platform/brandbar.js" defer></script></body>
 </html>

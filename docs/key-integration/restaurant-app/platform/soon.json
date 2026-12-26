@@ -228,5 +228,26 @@
   "b2": "#a82a22",
   "bdark": false,
   "pat": "stripe"
+ },
+ {
+  "id": "smash-bros",
+  "name": "Smash Bros Burgers",
+  "kind": "Smash burgers food truck",
+  "loc": "Arts District, Las Vegas",
+  "blurb": "Food truck in the Las Vegas Arts District. Lunch Wed to Sun, late nights Fri and Sat, catering by message, per its Instagram bio. Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "addr": [
+   "1431 S Main St, Las Vegas, NV 89104"
+  ],
+  "zips": [
+   "89104"
+  ],
+  "site": "https://smashbroslv.com",
+  "ig": "smashbrosvegas",
+  "b1": "#1d1814",
+  "b2": "#b8531c",
+  "bdark": false,
+  "pat": "stripe"
  }
 ]
