@@ -59,3 +59,14 @@ Not scraping (it breaks each site's terms and can get Johnny's listings in troub
 2. **Next:** the official connections: Google Places API (about 5 reviews), Yelp Places API (short excerpts), Tripadvisor Content API (about 5 reviews). Each needs Johnny's own account and a key kept on a small server part, shows the platform logo and a link back, and has limits on how long the data may be kept. New outside hosts: Shane's OK first.
 3. **Later:** ask happy guests for a review right after a visit (a text or the app), send them to Google first, and answer reviews from one inbox.
 Tripadvisor matters for Las Vegas visitors who plan trips ahead; put its badge and link high on the page.
+
+## Key Rewards pool and the QR giveaway (Shane, 2026-12-26)
+- Flow: guest scans a QR code on the owner's phone, joins in one screen, gets the restaurant's welcome reward plus keys, optionally takes a photo with the owner (shown only with the guest's OK).
+- One pool: keys earned at one restaurant work at others; the restaurant's own rewards stay the restaurant's. Guests choose which to use.
+- Control: Key Technologies runs the keys program and the software; each restaurant keeps its own guest data and menu. Needs a written agreement (the free 6 months end date, monthly service, data export) before the pool is shared.
+- Consent: joining the pool and "hear from Key Technologies" are separate, clear checkboxes; no marketing to anyone who has not agreed. Attorney review before launch.
+
+## Las Vegas Restaurant Rewards (Shane, 2026-12-26)
+- One guest platform: a list of every restaurant on it, one wallet showing the credit from each, and which restaurants accept it. Johnny Mac's is the first on the list; others are added with the template (new_restaurant.py).
+- Pieces: (a) directory page with each restaurant's card (photo, hours, Order / Join); (b) wallet page (credit per restaurant, keys, expiry or never-expires shown clearly); (c) one sign-in/PIN-free join with consent checkboxes; (d) owner view per restaurant of what its guests used elsewhere (counts only, no personal data from other restaurants).
+- Needs the attorney before launch (shared credit is stored value) and each restaurant's written OK. Keys keep the expiry-or-never choice and have no cash value.
