@@ -129,3 +129,4 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Vic and Anthony's Steakhouse | @vegas (new post) | 2026-12 | not checked | no |
 | Torien at Tenshou Collection | @vegas (reel) | 2026-12 | not checked | no |
 | Jeff's Bagel Run (Henderson; handle @jeffsbagelrun as tagged in the caption) | @lvfoodiegang (collab post with @urvegasgems) | 2026-12 | YES, record 1326 (Sept 2026 backup, handle @jeffsbagelrun; live not checked) | no |
+| El Barba's Hotdogs Las Vegas (handle @el_barbas_hotdogs_lasvegas as tagged; bacon wrapped hotdogs) | @thatc0mpt0nf00die (post, 3 others tagged, seen in @lvfoodiegang's posts) | 2026-12 | not in Sept 2026 backup (live not checked) | no |
