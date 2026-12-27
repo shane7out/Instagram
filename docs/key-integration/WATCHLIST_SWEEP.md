@@ -87,3 +87,6 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Itslapz BBQ (3401 Sammy Davis Jr Dr, popup Friday and Saturday) | @thatc0mpt0nf00die (reel) | 2026-12 | not checked | no |
 | Snappy's (drive-in movie night burger) | @its.veliaa (reel) | 2026-12 | not checked | no |
 | A coffee shop with real trees inside (name to confirm) | @its.veliaa (reel) | 2026-12 | not checked | no |
+| Sugarcane | @fantazticfood (story highlight) | 2026-12 | not checked | no |
+| Nielsen's Frozen Custard | @fantazticfood (post) | 2026-12 | not checked | no |
+| Dark Moon Coffee Roasters | @fantazticfood (reel) | 2026-12 | not checked | no |
