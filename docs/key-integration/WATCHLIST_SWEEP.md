@@ -128,4 +128,4 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | A Vegas all you can eat sushi spot (name to confirm) | @vegasadventuresandbeyond (reel) | 2026-12 | not checked | no |
 | Vic and Anthony's Steakhouse | @vegas (new post) | 2026-12 | not checked | no |
 | Torien at Tenshou Collection | @vegas (reel) | 2026-12 | not checked | no |
-| Jeff's Bagel Run (Henderson; handle @jeffsbagelrun as tagged in the caption) | @lvfoodiegang (collab post with @urvegasgems) | 2026-12 | not checked | no |
+| Jeff's Bagel Run (Henderson; handle @jeffsbagelrun as tagged in the caption) | @lvfoodiegang (collab post with @urvegasgems) | 2026-12 | YES, record 1326 (Sept 2026 backup, handle @jeffsbagelrun; live not checked) | no |
