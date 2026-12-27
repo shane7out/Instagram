@@ -17,6 +17,7 @@ Rule: a logo or photo belongs to the business (or to the photographer). We use o
 | Delilah at Wynn Las Vegas | name, Wynn address, @delilahlv | logo, photo (their OK) |
 | Dona Maria Tamales | name, website, @donamariatamales | address, logo, photo (their OK) |
 | The Baked Bear | name, website, @thebakedbear | whether it has a Las Vegas location and its address, logo, photo (their OK) |
+| Las Vegas Mini Grand Prix | name, address, @lasvegasminigrandprix | logo, photo (their OK), website |
 | Ocean Prime | name, address, official page, @oceanprime | logo, photo (their OK) |
 | Mia Ava East Coast Pizza (Pahrump) | name, address, website, @miaavaeastcoast | logo, photo (their OK) |
 

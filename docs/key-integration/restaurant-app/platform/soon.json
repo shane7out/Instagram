@@ -158,9 +158,9 @@
  {
   "id": "poke-heaven",
   "name": "Poke Heaven",
-  "kind": "Poke, Hawaiian, Asian fusion",
+  "kind": "Poke",
   "loc": "Las Vegas, Nevada",
-  "blurb": "Casual poke spot near UNLV with fresh fish and Korean chicken fries.",
+  "blurb": "Invited to join. Not a partner yet.",
   "soon": true,
   "invited": true,
   "addr": [
@@ -169,15 +169,10 @@
   "zips": [
    "89119"
   ],
-  "rating": 4.7,
-  "reviews": 439,
-  "price": "$$",
   "theme": "wave",
-  "ratingFrom": "Yelp",
   "b1": "#0b4f5e",
   "b2": "#1aa3a3",
   "bdark": false,
-  "yelp": "https://yelp.to/GpvsyRFgWr",
   "pat": "wave"
  },
  {
@@ -314,5 +309,26 @@
   "b2": "#4a8fd0",
   "bdark": false,
   "pat": "dots"
+ },
+ {
+  "id": "mini-grand-prix",
+  "name": "Las Vegas Mini Grand Prix",
+  "kind": "Go-karts and family fun park",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Family fun destination with go-kart tracks and rides, per its Instagram bio. Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "addr": [
+   "1401 N Rainbow Blvd, Las Vegas, NV 89108"
+  ],
+  "zips": [
+   "89108"
+  ],
+  "site": "",
+  "ig": "lasvegasminigrandprix",
+  "b1": "#1d2d3a",
+  "b2": "#d9a21b",
+  "bdark": false,
+  "pat": "chev"
  }
 ]

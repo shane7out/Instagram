@@ -362,16 +362,13 @@ function drawList(){
   c.appendChild(th);
   var d=el('div','ytx');
   d.appendChild(el('h3',null,r.name));
-  if(typeof r.rating==='number'){var st=el('div','ystars');st.setAttribute('aria-label','Rated '+r.rating+' out of 5 on Yelp');for(var k=0;k<5;k++){var sq=el('span','ysq');var f=Math.max(0,Math.min(1,r.rating-k));sq.style.background='linear-gradient(90deg,#22c0f7 '+(f*100)+'%,#2a4a63 '+(f*100)+'%)';sq.textContent='\u2605';st.appendChild(sq)}st.appendChild(el('span','ycnt','('+(r.reviews||0)+')'));d.appendChild(st);
-   var ya=el('div','yatt');ya.appendChild(el('span','ylog','Yelp'));ya.appendChild(el('span',null,r.rating+' stars from '+r.reviews+' reviews on Yelp'));d.appendChild(ya);
-   if(r.yelp){var yl=el('a','ysite','Read the reviews on Yelp');yl.href=r.yelp;yl.rel='noopener noreferrer';yl.target='_blank';d.appendChild(yl)}}
   var ad=(r.addr||[]);d.appendChild(el('p','yad',ad.length?ad[0]+(ad.length>1?'  \u00b7  '+(ad.length-1)+' more location'+(ad.length>2?'s':''):''):'Address coming soon'));
   d.appendChild(el('p','ykind',r.kind));
   var tg=r.soon?(r.invited?'Invited':'Joining soon'):(r.noapp?'Gift card only for now':'Open now on this list');d.appendChild(el('p','ytag',tg));
   if(r.ig){var ig=el('a','ysite','Instagram @'+r.ig);ig.href='https://www.instagram.com/'+r.ig+'/';ig.rel='noopener noreferrer';ig.target='_blank';ig.style.marginRight='14px';d.appendChild(ig)}
   if(r.site){var wa=el('a','ysite','Visit website');wa.href=r.site;wa.rel='noopener noreferrer';wa.target='_blank';d.appendChild(wa)}
   c.appendChild(d);
-  var tgt=r.yelp||r.site;if(tgt){c.classList.add('ylink');c.setAttribute('data-site',tgt);c.tabIndex=0;c.setAttribute('aria-label',r.name+(r.yelp?'. Opens its Yelp page.':'. Opens its website.'));
+  var tgt=r.site;if(tgt){c.classList.add('ylink');c.setAttribute('data-site',tgt);c.tabIndex=0;c.setAttribute('aria-label',r.name+'. Opens its website.');
    function go(){window.open(tgt,'_blank','noopener,noreferrer')}
    c.addEventListener('click',function(e){if(e.target.closest('a,button,iframe,.ymapw'))return;go()});
    c.addEventListener('keydown',function(e){if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}})}
@@ -427,7 +424,7 @@ function drawWallet(){
  function back(r,amt,exTxt,sb){var g=el('div','gcard gold back');g.appendChild(el('div','gin'));g.setAttribute('aria-label',r.name+' card details');
   g.appendChild(el('h3',null,r.name));var ad=r.addr||[];g.appendChild(el('p',null,ad.length?ad[0]+(ad.length>1?' and '+(ad.length-1)+' more':''):'Address coming soon.'));
   if(r.site){var a=el('a',null,'Visit website');a.href=r.site;a.rel='noopener noreferrer';a.target='_blank';var p=el('p');p.appendChild(a);g.appendChild(p)}
-  if(typeof r.rating==='number')g.appendChild(el('p','rul',r.rating+' stars from '+r.reviews+' reviews on Yelp.'));g.appendChild(el('p','rul','Worth '+usd(amt)+'. Used once. '+exTxt+' No cash value, no refunds. 18 or older.'));
+  g.appendChild(el('p','rul','Worth '+usd(amt)+'. Used once. '+exTxt+' No cash value, no refunds. 18 or older.'));
   if(sb)g.appendChild(sb);
   var bb=el('button','lnk sml','Back to the card');bb.type='button';bb.setAttribute('data-unflip','1');g.appendChild(bb);return g}
  function wrap(r,front,bk,ctl,hint){var o=el('div','gwrap');o.setAttribute('data-r',r.id);var w=el('div','gflip');w.setAttribute('data-r',r.id);w.appendChild(front);w.appendChild(bk);
