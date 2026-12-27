@@ -29,3 +29,8 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Hatoya | @doseofvegas (story highlight) | 2026-12 | not checked | no |
 | Maiko Matcha | @doseofvegas (story highlight, name partly cut off) | 2026-12 | not checked | no |
 | O Tea Bar | @doseofvegas (cup in a post) | 2026-12 | not checked | no |
+| Mott 32 | @lvfoodgoddess (story highlight) | 2026-12 | not checked | no |
+| Carbone Riviera | @lvfoodgoddess (post) | 2026-12 | not checked | no |
+| Shabu Rokka (new in southwest Las Vegas) | @lvfoodgoddess (post) | 2026-12 | not checked | no |
+| Soup dumpling spot in Chinatown Las Vegas (name not clear) | @lvfoodgoddess (post) | 2026-12 | not checked | no |
+| Chica Las Vegas | @lvfoodgoddess (post) | 2026-12 | not checked | no |
