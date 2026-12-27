@@ -1,6 +1,6 @@
 #!/bin/bash
 # One-shot (run on the Mac): two dashboard fixes in one deploy: (1) the DM click time sticks and shows on the card,
-# (2) the DM wording always ends with Shane's phone number.
+# (2) the DM wording always ends with Shane's phone number, (3) the dashboard keeps its place (search, filter, scroll) when Instagram opens and you come back (patch-keep-place.js).
 # (first fix, in detail:)
 #   patch-dm-draft-persist.js - the "DM clicked <time>" stamp is kept in localStorage (it survives
 #   reloads and Instagram's in-app browser) and shows as a visible line under the card buttons the
@@ -25,7 +25,7 @@ PRISTINE="$IDX.pristine-$(date -u +%Y%m%dT%H%M%SZ)"
 cp "$IDX" "$PRISTINE"
 echo "pristine copy: $PRISTINE ($(wc -c < "$PRISTINE") bytes)" >> "$LOG"
 
-for P in patch-dm-draft-persist.js patch-dm-phone.js; do
+for P in patch-dm-draft-persist.js patch-dm-phone.js patch-keep-place.js; do
 curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --speed-time 6 --max-time 150 -o "/tmp/$P" "$RAWB/$P"
 echo "-- $P ($(wc -c < "/tmp/$P") bytes) --" >> "$LOG"
 node "/tmp/$P" "$IDX" >> "$LOG" 2>&1
@@ -101,7 +101,7 @@ sleep 3
 curl -s https://lvr-data-a60c1.web.app/ -o /tmp/live.html
 echo "-- live check --" >> "$LOG"
 echo "live version : $(grep -ao 'APP_VERSION=[0-9]*' /tmp/live.html | head -1)" >> "$LOG"
-for MARK in 'DMDRAFT-PERSIST' 'dm-clicked' 'DM-PHONE'; do
+for MARK in 'DMDRAFT-PERSIST' 'dm-clicked' 'DM-PHONE' 'KEEPPLACE'; do
   echo "live has $MARK : $(grep -c "$MARK" /tmp/live.html)" >> "$LOG"
 done
 
