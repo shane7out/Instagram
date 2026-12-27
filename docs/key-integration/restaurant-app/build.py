@@ -319,8 +319,10 @@ def derive(b):
             {'name': 'Following up', 'text': "Hi {business}, following up from {restaurant}. We would still love to have your team in. Call us at {phone} any time."}]}
         cr.update(b['crm'] or {})
         c['crm'] = cr
+        c['crm_link'] = bool((b['crm'] or {}).get('link', True))
     else:
         c['crm'] = None
+        c['crm_link'] = False
     mqb = b.get('mailqueue')
     if mqb is not None:
         mq = {'center': '', 'postal': '', 'miles': 10, 'daily': 10, 'templates': [
