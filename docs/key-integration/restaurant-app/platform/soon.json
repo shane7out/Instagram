@@ -98,16 +98,22 @@
  },
  {
   "id": "ay-mexican-food",
-  "name": "Ay Mexican Food",
-  "kind": "Mexican",
-  "loc": "Las Vegas, Nevada",
-  "blurb": "Invited to join. Not a partner yet.",
+  "name": "AyAyAy! Mexican Cuisine",
+  "kind": "Mexican restaurant, brunch and dinner",
+  "loc": "Henderson, Nevada",
+  "blurb": "Mexican brunch and dinner in Henderson, open seven days, per its Instagram bio. Invited to join. Not a partner yet.",
   "soon": true,
   "invited": true,
   "b1": "#17503a",
   "b2": "#b3402a",
   "bdark": false,
-  "pat": "sun"
+  "pat": "sun",
+  "addr": [
+   "1570 Horizon Ridge Pkwy #120, Henderson, NV"
+  ],
+  "zips": [],
+  "site": "https://ayayaymexicancuisinelv.com",
+  "ig": "ayayaymexicancuisinelv"
  },
  {
   "id": "vitos-tacos",

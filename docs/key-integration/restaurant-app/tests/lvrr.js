@@ -116,8 +116,15 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok((await ids0())[0] === 'ambrosia', w + ' choosing name puts A first');
     await p.selectOption('#sortSel', 'soon'); await p.waitForTimeout(600);
     const o1 = await ids0();
-    await p.click('#credits .gwrap:nth-of-type(2) [data-move=up]'); await p.waitForTimeout(700);
-    const o2 = await ids0(); ok(o2[0] === o1[1] && o2[1] === o1[0] && (await p.$eval('#sortSel', e => e.value)) === 'mine', w + ' Move up slides a card up and keeps it');
+    ok((await p.$$('[data-move]')).length === 0, w + ' there are no Move up or Move down buttons');
+    await p.evaluate(() => window.scrollTo(0, document.querySelector('#credits .gwrap').getBoundingClientRect().top + window.scrollY - 10));
+    const g2 = await p.$('#credits .gwrap:nth-of-type(2) [data-grip]'); await g2.scrollIntoViewIfNeeded(); const bx = await g2.boundingBox();
+    const hh = await p.evaluate(() => { const a = document.querySelectorAll('#credits .gwrap'); return a[1].getBoundingClientRect().top - a[0].getBoundingClientRect().top });
+    await p.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); await p.mouse.down(); await p.mouse.move(bx.x + bx.width / 2, Math.max(5, bx.y + bx.height / 2 - hh - 20), {steps: 12}); await p.mouse.up(); await p.waitForTimeout(700);
+    const o2 = await ids0(); ok(o2[0] === o1[1] && o2[1] === o1[0] && (await p.$eval('#sortSel', e => e.value)) === 'mine', w + ' dragging a card by its grip moves it and keeps it');
+    const g3 = await p.$('#credits .gwrap:nth-of-type(1) [data-grip]'); await g3.focus(); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(700);
+    const o3 = await ids0(); ok(o3[1] === o2[0] && o3[0] === o2[1], w + ' the arrow keys also move a card');
+    await p.keyboard.press('ArrowUp'); await p.waitForTimeout(700);
     await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); await p.waitForTimeout(400);
     ok(JSON.stringify(await ids0()) === JSON.stringify(o2), w + ' the order you chose stays after you come back');
     await p.selectOption('#sortSel', 'soon'); await p.waitForTimeout(500);
@@ -151,7 +158,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.click('.gflip[data-r=johnnymacs] [data-unflip]'); await p.waitForTimeout(700);
     ok(!(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped'))), w + ' Back to the card flips it again');
         ok(/842 S Boulder Hwy/.test(await p.textContent('#list')) && !!(await p.$('#list a[href*="johnnymacswings"]')) && !!(await p.$('#list .yth img')), w + ' the directory shows the picture, address and website');
-    ok(await p.$eval('.gwrap[data-r=johnnymacs] .gmap iframe', f => /google\.com\/maps\?q=842/.test(f.getAttribute('data-src'))) && (await p.$$('.gwrap .gmap iframe')).length === NB, w + ' every business has a map under its card, inside its own white frame (Las Vegas when the address is not known yet)');
+    ok((await p.$$('.gwrap .gmap')).length === 0 && /842/.test(await p.$eval('.gwrap[data-r=johnnymacs] .gflip .gcard.front .gad', e => e.textContent)), w + ' no map under the cards; the address is printed on the front of the card')
     ok(await p.$eval('.gwrap', e => /rgba?\(255, 255, 255/.test(getComputedStyle(e).borderTopColor) && parseFloat(getComputedStyle(e).borderTopWidth) <= 1.5), w + ' each restaurant sits in a thin white border');
     ok(!/yelp|stars|reviews/i.test(await p.textContent('main')) && !(await p.$('#list .ylog, #list .ystars')) && !(await p.$('a[href*="yelp"]')), w + ' no Yelp, stars or reviews anywhere on the page');
     ok(await p.$eval('#list .yini', e => !/(243|201|75)/.test(getComputedStyle(e).backgroundImage.replace(/\s/g,'')) && !/f3c94b|fff3ae/i.test(getComputedStyle(e).backgroundImage)), w + ' no gold on the restaurant rows, gold stays on the cards');
@@ -171,8 +178,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.context().grantPermissions(['geolocation']); await p.context().setGeolocation({ latitude: 36.1, longitude: -115.1 });
     await p.click('#fwhere'); await p.waitForTimeout(500); ok(/Using (where|your location)/.test(await p.textContent('#fmsg')), w + ' use where I am works');
     ok(!(await p.$eval('body', e => e.classList.contains('lbrand'))), w + ' cards start in the gold look');
-    await p.click('#look'); ok(await p.$eval('body', e => e.classList.contains('lbrand')) && !!(await p.$('.gcard.brandc')), w + ' the look switches to each business brand');
-    await p.click('#look'); ok(!(await p.$eval('body', e => e.classList.contains('lbrand'))), w + ' and back to gold');
+    ok(!(await p.$('#look')) && !(await p.$('.gcard.brandc')), w + ' there is no look switch; every card stays gold')
     // spin to win
     ok(!!(await p.$('#wheel path')) && (await p.$$('#wheel path')).length === 10 && /Spin the wheel/.test(await p.textContent('#spinBtn')), w + ' the prize wheel is on the page with 10 prizes');
     const tot0 = await p.textContent('#tot');

@@ -104,6 +104,7 @@ Every profile screenshot Shane sends goes on this watch list (Shane 2026-12-26: 
 | [@itssushihenderson](https://www.instagram.com/itssushihenderson/) | ITs SUSHI Henderson (premium all-you-can-eat sushi; 116 N Stephanie St, Henderson; about 183 followers) | 2026-12-27 |
 | [@popcafe.vegas](https://www.instagram.com/popcafe.vegas/) | Pop Café (matcha, coffee and pizza, Chinatown Las Vegas; open 24 hours; about 9,925 followers) | 2026-12-27 |
 | [@kraveekitchenz](https://www.instagram.com/kraveekitchenz/) | Kravee Kitchenz (Chef Sy, verified chef; bio lists Hell's Kitchen and Chopped; supper club; about 6,160 followers; also tags @unlvhospitality, @mise.en.bud and @_k.sweetz) | 2026-12-27 |
+| [@ayayaymexicancuisinelv](https://www.instagram.com/ayayaymexicancuisinelv/) | AyAyAy! Mexican Cuisine LV (Mexican brunch and dinner; 1570 Horizon Ridge Pkwy #120, Henderson; about 6,056 followers; already has a wallet card, now with its address) | 2026-12-27 |
 
 How to add one: Shane sends a screenshot of the profile, Claude adds a row at once (handle, what it is, why watch; a business also gets its wallet card). No question needed. Do not guess a handle.
 
