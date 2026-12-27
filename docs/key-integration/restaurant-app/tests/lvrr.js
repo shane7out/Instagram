@@ -24,13 +24,15 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok(sA !== await p.$eval('#globe', c => c.toDataURL()), w + ' the Earth turns when you drag it left or right');
     /* scratch ticket: 10 spots, 2 picks, match to win */
     await p.$eval('#tkHost', c => c.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
-    ok((await p.$$eval('p.spon:not(.card)', a => a.map(e => e.textContent)).then(x => x.length === 2 && x.every(y => /Sponsored by Las Vegas Restaurants/.test(y)))), w + ' the wheel and the scratch ticket both say sponsored by Las Vegas Restaurants');
+    const spons = await p.$$eval('p.spon', a => a.filter(e => !e.classList.contains('card')).map(e => e.textContent.trim())); ok(spons.length === 2 && spons.every(y => /Sponsored\sby\sLas\sVegas\sRestaurants/.test(y)), w + ' the wheel and the scratch ticket both say sponsored by Las Vegas Restaurants (' + spons.length + ')');
     ok((await p.$$('#tkHost .tkspot')).length === 10, w + ' the ticket has 10 scratch spots');
     const vals = await p.$$eval('#tkHost .tkval', a => a.map(e => +e.dataset.keys).sort()); ok(JSON.stringify(vals) === JSON.stringify([1,1,2,2,3,3,4,4,5,5]), w + ' the ticket hides two each of 1, 2, 3, 4 and 5 keys (' + vals.join(',') + ')');
     ok(/1 in 9/.test(await p.textContent('#tkHost')), w + ' the ticket says the odds of a match are 1 in 9');
     const scr = async n => { const bx = await p.$eval('#tkHost .tkspot:nth-child(' + n + ') canvas', c => { const r = c.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height } }).catch(() => null); if (!bx) return false;
       await p.mouse.move(bx.l + 3, bx.t + bx.h * .3); await p.mouse.down(); for (let k = 0; k < 4; k++) { await p.mouse.move(bx.l + bx.w - 3, bx.t + bx.h * (.2 + k * .2), { steps: 6 }); await p.mouse.move(bx.l + 3, bx.t + bx.h * (.3 + k * .2), { steps: 6 }) } await p.mouse.up(); await p.waitForTimeout(500); return true };
+    await p.evaluate(() => { window.__sndHits = 0; const o = window.__lvScratch; window.__lvScratch = function () { window.__sndHits++; return o.apply(this, arguments) } });
     await scr(1); ok(/pick 2/i.test(await p.textContent('#tkMsg')), w + ' the first scratch is pick 1 and asks for pick 2'); await scr(2); await p.waitForTimeout(1200);
+    ok(await p.evaluate(() => window.__sndHits > 3), w + ' scratching makes the scratch sound');
     ok((await p.$$('#tkHost .tkspot.open')).length === 2 && (await p.$$('#tkHost .tkspot.lock')).length === 8, w + ' after 2 picks the other 8 are locked');
     const t2 = await p.textContent('#tkMsg'), shown2 = await p.$$eval('#tkHost .tkspot.open .tkval', a => a.map(e => +e.dataset.keys));
     if (shown2[0] === shown2[1]) ok(/match/i.test(t2) && new RegExp(shown2[0] + ' keys?').test(t2) && /demo/i.test(t2), w + ' two matching picks win that many keys (' + shown2.join(',') + ') and the demo keeps nothing');
