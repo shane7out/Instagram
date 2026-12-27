@@ -16,7 +16,9 @@ if A['bytes'] > 1_000_000: perf -= 15; notes.append('over 1 MB')
 if A['perf']['fcp'] and A['perf']['fcp'] > 1800: perf -= 15
 if A['fps'] < 50: perf -= 15
 if A['perf']['nodes'] > 1500: perf -= 8; notes.append('many page elements')
-perf -= 8; notes.append(f"{P['iframes']} Google map frames load as you scroll (lazy), they add weight")
+il = P.get('iframesLoaded', P['iframes'])
+if il > 6: perf -= 8; notes.append(f"{il} Google map frames loaded at first view")
+else: notes.append(f"{P['iframes']} Google maps wait until you scroll near them ({il} loaded at first view)")
 cats.append(('Speed', 15, clamp(perf), f"loads in {A['loadMs']} ms, first paint {A['perf']['fcp']} ms, {round(A['bytes']/1024)} KB, {A['fps']} frames per second, {A['perf']['nodes']} elements", notes))
 # 3 accessibility
 acc = 100; n = []
