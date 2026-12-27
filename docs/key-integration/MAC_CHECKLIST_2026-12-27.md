@@ -1,0 +1,29 @@
+# Mac checklist (Shane, 2026-12-27: "I'll get on my Mac so we can make all kinds of changes")
+
+Every step is its own one-line Terminal command. Each saves a backup first and undoes itself if a check fails. Nothing here runs by itself. Do them in this order; stop any time.
+
+## 1. Dashboard fixes (ready now)
+Two fixes in one deploy: the DM button shows its click time right away and keeps it (fixes "it doesn't show a timestamp"), and the DM wording always ends with your cell number.
+```
+curl -sL -o /tmp/dmfixes.sh https://raw.githubusercontent.com/shane7out/Instagram/claude/master-file-e6ofy0/.github/db-task/mac/deploy-dashboard-dmfixes.sh && bash /tmp/dmfixes.sh
+```
+Afterwards: tap DM on a restaurant: a "DM clicked <time>" line shows under the buttons; copy the DM and check the last line says Cell: (949) 899-3059.
+
+## 2. Owner login and the tighter database rules (the security fix)
+First the Firebase console click (Authentication, Sign-in method, Email/Password, Enable). Then:
+```
+curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --speed-time 6 --max-time 150 "https://raw.githubusercontent.com/shane7out/Instagram/claude/master-file-e6ofy0/.github/db-task/mac/owner-login.sh?$(date +%s)" -o /tmp/owner-login.sh && bash /tmp/owner-login.sh
+```
+This creates your owner login and installs the owner-only rules, including the new tighter ones (restaurants, directory, offers, Instagram sign-up list). After it, sign in on the Points admin page before editing restaurants or offers. Details: DB_RULES_TIGHTER_2026-12-27.md.
+
+## 3. After step 2: add the restaurants staged from the hater-list sweep
+They are waiting in `docs/key-integration/WATCHLIST_STAGED_ADDS.json` (El Barba's Hotdogs, Itslapz BBQ, Piapan Bread, Pier88 North Las Vegas, Saint Louis Que, Pollos El Belikin, ITs SUSHI Henderson, Pop Café, Kravee Kitchenz). Adding needs the owner login from step 2, so the add script comes after it; tell me and I will write it. Before adding: check Pier88 and ITs SUSHI against the existing records (the database may already have another location).
+
+## 4. Per-restaurant sign-in, pilot Vanilla Rice (later)
+Plan: RESTAURANT_SIGN_IN_PLAN.md. Step 1 (the new rules, tested) is in progress; it needs step 2 first.
+
+## 5. Still needs a decision from you
+- The real nearby-businesses list for Johnny Mac's needs a data source (a new outside host).
+- Milkcow's second address (for the Key Rewards tour).
+- Vanilla Rice ZIP 89121 (my best knowledge) and its phone.
+- A lawyer's review of the Johnny Mac's terms, privacy and text and email consent wording.

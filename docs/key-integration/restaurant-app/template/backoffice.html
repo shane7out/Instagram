@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><style>html,body{background:#e9f3ed}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tabs button{padding:11px 4px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--bar);font:900 14px Lato,sans-serif;cursor:pointer}.tabs button[aria-selected=true]{background:var(--bright);border-color:#176b40;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--soft);font-weight:800;font-size:13px;padding:6px 4px;border-bottom:2px solid var(--line)}td{padding:8px 4px;border-bottom:1px solid #dcebe1;vertical-align:middle}
+.low{color:#16382a;background:#cfe8d9;border-radius:8px;padding:2px 8px;font-weight:900;font-size:13px}.ok{color:var(--soft);font-weight:800;font-size:13px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sum div{background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center}.sum b{display:block;font:900 22px Lato,sans-serif;color:var(--bar)}.sum span{font:800 13px Lato,sans-serif;color:var(--soft)}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.small{font-size:14px;color:var(--soft);font-weight:600}
+.wrapx{overflow-x:auto}
+.mini{padding:6px 10px;min-height:34px;font-size:13px}
+</style>
+<script src="/key-platform/rr-auth.js?v=faceid2"></script><script><!--INCLUDE pingate.js--></script>
+</head>
+<body>
+<div class="top"><img src="img/logo-round.png" alt="" width="42" height="42"><b>{{name}}<small>Back office</small></b><a href="owner.html">Owner screen</a></div>
+<main>
+<div class="note" id="sampleNote">Sample: the stock, recipes and staff below are made up, to show how it works. Everything is saved on this device only.</div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="view"></div>
+<p class="foot">This is a working demo: it adds, subtracts and totals what you enter. It does not connect to your register, your bank or payroll yet.</p>
+</main>
+<script>
+(function(){
+'use strict';
+var K='{{storage.owner}}_bo',NAME={{json:name}},LOCS={{json:loc_names}};
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function rd(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function uid(){return 'x'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)}
+function money(n){return '$'+(Math.round((Number(n)||0)*100)/100).toFixed(2)}
+function num(v){var n=parseFloat(v);return isNaN(n)?0:n}
+function day(d){return new Date(d||Date.now()).toISOString().slice(0,10)}
+function toast(t){var d=el('div','toast',t);d.setAttribute('role','status');document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
+function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Copied')},function(){toast('Press and hold to copy')})}else toast('Press and hold to copy')}
+/* ---- sample data (made up) ---- */
+function sample(){var a=uid(),b=uid(),c=uid(),d=uid(),e=uid(),f=uid();
+ var items=[{id:a,name:'Chicken wings',unit:'lb',onHand:48,par:60,cost:2.1,vendor:'Sample Poultry Co'},{id:b,name:'Pizza dough balls',unit:'each',onHand:30,par:40,cost:.55,vendor:'Sample Bakery'},{id:c,name:'Mozzarella',unit:'lb',onHand:22,par:20,cost:3.4,vendor:'Sample Dairy'},{id:d,name:'Pizza sauce',unit:'qt',onHand:9,par:8,cost:2.2,vendor:'Sample Foods'},{id:e,name:'Fry oil',unit:'gal',onHand:6,par:10,cost:14,vendor:'Sample Foods'},{id:f,name:'Ranch dressing',unit:'qt',onHand:7,par:6,cost:3.1,vendor:'Sample Dairy'}];
+ var s1=uid(),s2=uid(),s3=uid(),now=Date.now(),days=[];for(var i=0;i<7;i++)days.push(day(now-i*864e5));
+ var shifts=[];[[s1,8],[s2,9],[s3,6]].forEach(function(p,k){days.forEach(function(dd,i){if(i<5)shifts.push({id:uid(),staff:p[0],date:dd,hours:p[1]-(i%2?1:0)+(k===1&&i<2?1:0)})})});
+ return{sample:true,items:items,moves:[],recipes:[{id:uid(),name:'Pound of wings',price:15.5,servings:1,lines:[{item:a,qty:1}]},{id:uid(),name:'Cheese pizza, 12 inch',price:13,servings:1,lines:[{item:b,qty:1},{item:c,qty:.5},{item:d,qty:.1}]}],staff:[{id:s1,name:'Sample Cook',role:'Kitchen',rate:19},{id:s2,name:'Sample Server',role:'Floor',rate:14},{id:s3,name:'Sample Host',role:'Front',rate:13}],shifts:shifts}}
+var D=rd();if(!D||!D.items){D=sample();save()}
+function item(id){return D.items.filter(function(i){return i.id===id})[0]}
+function staffOf(id){return D.staff.filter(function(s){return s.id===id})[0]}
+function move(type,id,qty,note,extra){var it=item(id);if(!it||!(qty>0))return false;var d=(type==='in')?qty:-qty;it.onHand=Math.round((it.onHand+d)*1000)/1000;D.moves.unshift(Object.assign({id:uid(),t:Date.now(),type:type,item:id,qty:qty,note:note||'',cost:it.cost},extra||{}));D.moves=D.moves.slice(0,500);save();return true}
+function field(parent,label,id,type,val,ph){parent.appendChild(el('label',null,label));var i=document.createElement('input');i.id=id;i.type=type||'text';if(val!==undefined)i.value=val;if(ph)i.placeholder=ph;i.autocomplete='off';parent.appendChild(i);return i}
+function sel(parent,label,id,opts,val){parent.appendChild(el('label',null,label));var s=document.createElement('select');s.id=id;opts.forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(o[0]===val)op.selected=true;s.appendChild(op)});parent.appendChild(s);return s}
+function itemOpts(){return D.items.map(function(i){return[i.id,i.name+' ('+i.unit+')']})}
+function btn(txt,cls,fn){var b=el('button','btn '+(cls||''),txt);b.type='button';b.addEventListener('click',fn);return b}
+var TABS=[['stock','Stock'],['in','Receiving'],['out','Out and waste'],['rec','Recipes'],['staff','Staff'],['ot','Overtime']],cur='stock';
+function tabs(){var t=$('tabs');t.textContent='';TABS.forEach(function(x){var b=el('button',null,x[1]);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',x[0]===cur?'true':'false');b.addEventListener('click',function(){cur=x[0];draw()});t.appendChild(b)})}
+function card(h,p){var c=el('div','card');if(h)c.appendChild(el('h3',null,h));if(p)c.appendChild(el('p','muted',p));return c}
+/* ---- Stock ---- */
+function vStock(V){
+ var val=0,low=0;D.items.forEach(function(i){val+=i.onHand*i.cost;if(i.onHand<i.par)low++});
+ var w30=0,cut=Date.now()-30*864e5;D.moves.forEach(function(m){if(m.type==='waste'&&m.t>cut)w30+=m.qty*m.cost});
+ var s=card('Stock today');var g=el('div','sum');[[money(val),'Stock on hand'],[String(low),'Below the par level'],[money(w30),'Waste, last 30 days'],[String(D.items.length),'Items']].forEach(function(x){var d=el('div');d.appendChild(el('b',null,x[0]));d.appendChild(el('span',null,x[1]));g.appendChild(d)});s.appendChild(g);V.appendChild(s);
+ var c=card('Everything in stock','Par level is how much you want on the shelf. Below it, the item goes on the order list.');
+ var tb=el('table');var hr=el('tr');['Item','On hand','Par',''].forEach(function(h){hr.appendChild(el('th',null,h))});tb.appendChild(hr);
+ D.items.forEach(function(i){var r=el('tr');r.appendChild(el('td',null,i.name));r.appendChild(el('td',null,(Math.round(i.onHand*100)/100)+' '+i.unit));r.appendChild(el('td',null,String(i.par)));var td=el('td');td.appendChild(el('span',i.onHand<i.par?'low':'ok',i.onHand<i.par?'Order':'Fine'));r.appendChild(td);tb.appendChild(r)});
+ var wx=el('div','wrapx');wx.appendChild(tb);c.appendChild(wx);V.appendChild(c);
+ var o=card('Order list','What to order to get back to par, grouped by supplier.');var by={};D.items.forEach(function(i){if(i.onHand<i.par){(by[i.vendor||'No supplier']=by[i.vendor||'No supplier']||[]).push(i)}});var any=false,all=[];
+ Object.keys(by).forEach(function(v){any=true;var b=el('div');b.appendChild(el('label',null,v));var txt=by[v].map(function(i){return Math.ceil(i.par-i.onHand)+' '+i.unit+' '+i.name}).join(', ');b.appendChild(el('p','muted',txt));b.appendChild(btn('Copy this order','alt mini',function(){copy('Order for '+NAME+' from '+v+': '+txt)}));o.appendChild(b);all.push(v+': '+txt)});
+ if(!any)o.appendChild(el('p','muted','Nothing is below par.'));V.appendChild(o);
+ var a=card('Add an item');var n=field(a,'Name','nName','text',undefined,'For example, Tortillas'),u=field(a,'Unit (lb, each, qt, gal, case)','nUnit','text','each'),oh=field(a,'On hand now','nOn','number','0'),pa=field(a,'Par level','nPar','number','10'),co=field(a,'Cost per unit','nCost','number','0'),ve=field(a,'Supplier','nVen','text');
+ a.appendChild(btn('Add the item','',function(){var nm=n.value.trim();if(!nm){toast('Type a name first');return}D.items.push({id:uid(),name:nm.slice(0,60),unit:(u.value||'each').slice(0,12),onHand:num(oh.value),par:num(pa.value),cost:num(co.value),vendor:ve.value.trim().slice(0,60)});save();draw();toast('Added')}));V.appendChild(a);
+ var k=card('Count the shelf','Type what you actually counted. The difference is saved as a count so you can see where stock goes.');var si=sel(k,'Item','cItem',itemOpts());var q=field(k,'Counted quantity','cQty','number','');k.appendChild(btn('Save the count','alt',function(){var it=item(si.value);if(!it||q.value==='')return;var diff=Math.round((num(q.value)-it.onHand)*1000)/1000;D.moves.unshift({id:uid(),t:Date.now(),type:'count',item:it.id,qty:Math.abs(diff),note:'Count ('+(diff>=0?'+':'-')+Math.abs(diff)+')',cost:it.cost});it.onHand=num(q.value);save();draw();toast('Count saved')}));V.appendChild(k)}
+/* ---- Receiving (inbound) ---- */
+function log(V,types,title){var c=card(title);var list=D.moves.filter(function(m){return types.indexOf(m.type)>-1}).slice(0,12);if(!list.length)c.appendChild(el('p','muted','Nothing yet.'));list.forEach(function(m){var it=item(m.item);c.appendChild(el('p','small',new Date(m.t).toLocaleDateString('en-US',{month:'short',day:'numeric'})+': '+(it?it.name:'Item')+', '+m.qty+' '+(it?it.unit:'')+(m.note?' ('+m.note+')':'')))});V.appendChild(c)}
+function vIn(V){var c=card('Receiving, what came in','Record a delivery. The stock goes up, and the cost per unit is updated if you type the new price.');var si=sel(c,'Item','rItem',itemOpts()),q=field(c,'Quantity received','rQty','number',''),pr=field(c,'New cost per unit (leave blank to keep the old one)','rCost','number',''),inv=field(c,'Invoice or note','rNote','text');
+ c.appendChild(btn('Receive it','',function(){var it=item(si.value),qty=num(q.value);if(!it||qty<=0){toast('Type a quantity');return}if(pr.value!=='')it.cost=num(pr.value);move('in',it.id,qty,inv.value.trim().slice(0,60));draw();toast('Received')}));V.appendChild(c);log(V,['in'],'Recent deliveries')}
+/* ---- Out and waste (outbound) ---- */
+function vOut(V){var c=card('Out and waste','Everything that leaves the shelf: used in the kitchen, thrown out, comped, a staff meal, or sent to another location.');var si=sel(c,'Item','oItem',itemOpts()),ty=sel(c,'What happened','oType',[['out','Used in the kitchen'],['waste','Waste: spoiled or dropped'],['comp','Comp or staff meal'],['transfer','Sent to another location']]);
+ var locs=Object.keys(LOCS).map(function(k){return[k,LOCS[k]]});var lo=sel(c,'Which location (for a transfer)','oLoc',locs.length?locs:[['','This location']]);var q=field(c,'Quantity','oQty','number',''),no=field(c,'Note','oNote','text');
+ c.appendChild(btn('Take it out','',function(){var it=item(si.value),qty=num(q.value);if(!it||qty<=0){toast('Type a quantity');return}var note=no.value.trim().slice(0,60);if(ty.value==='transfer')note=('To '+(LOCS[lo.value]||'another location')+(note?': '+note:''));move(ty.value,it.id,qty,note);draw();toast('Saved')}));V.appendChild(c);log(V,['out','waste','comp','transfer','count'],'Recent movements')}
+/* ---- Recipes and food cost ---- */
+function recCost(r){var t=0;r.lines.forEach(function(l){var it=item(l.item);if(it)t+=it.cost*l.qty});return t/Math.max(1,r.servings)}
+function vRec(V){var c=card('Recipes and food cost','Cost per serving comes from the stock costs. Food cost percent is the cost divided by the menu price.');
+ D.recipes.forEach(function(r){var cs=recCost(r),pct=r.price>0?Math.round(cs/r.price*1000)/10:0;var b=el('div');b.appendChild(el('label',null,r.name));b.appendChild(el('p','muted','Cost '+money(cs)+' for one serving. Menu price '+money(r.price)+'. Food cost '+pct+'%. Margin '+money(r.price-cs)+'.'));b.appendChild(el('p','small',r.lines.map(function(l){var it=item(l.item);return (it?it.name:'?')+' '+l.qty+' '+(it?it.unit:'')}).join(', ')));
+  b.appendChild(btn('Make 1 serving (takes it from stock)','alt mini',function(){r.lines.forEach(function(l){move('out',l.item,l.qty,'Recipe: '+r.name)});draw();toast('Taken from stock')}));c.appendChild(b)});if(!D.recipes.length)c.appendChild(el('p','muted','No recipes yet.'));V.appendChild(c);
+ var a=card('Add a recipe');var n=field(a,'Dish name','rcName','text'),pr=field(a,'Menu price','rcPrice','number',''),sv=field(a,'Servings this makes','rcServ','number','1');var lines=[];var box=el('div');
+ var si=sel(a,'Ingredient','rcItem',itemOpts()),q=field(a,'Amount of that ingredient','rcQty','number','');a.appendChild(btn('Add the ingredient','alt',function(){var it=item(si.value),qty=num(q.value);if(!it||qty<=0)return;lines.push({item:it.id,qty:qty});box.textContent='Ingredients: '+lines.map(function(l){var i=item(l.item);return i.name+' '+l.qty}).join(', ');q.value=''}));a.appendChild(box);
+ a.appendChild(btn('Save the recipe','',function(){var nm=n.value.trim();if(!nm||!lines.length){toast('Add a name and an ingredient');return}D.recipes.push({id:uid(),name:nm.slice(0,60),price:num(pr.value),servings:Math.max(1,num(sv.value)),lines:lines.slice()});save();draw();toast('Saved')}));V.appendChild(a)}
+/* ---- Staff ---- */
+function vStaff(V){var c=card('Employees');D.staff.forEach(function(s){var r=el('p',null,s.name+' · '+s.role+' · '+money(s.rate)+' an hour');c.appendChild(r)});if(!D.staff.length)c.appendChild(el('p','muted','No employees yet.'));V.appendChild(c);
+ var a=card('Add an employee');var n=field(a,'Name','sName','text'),ro=field(a,'Role (kitchen, floor, bar, host, manager)','sRole','text'),ra=field(a,'Hourly pay','sRate','number','');a.appendChild(btn('Add the employee','',function(){var nm=n.value.trim();if(!nm){toast('Type a name');return}D.staff.push({id:uid(),name:nm.slice(0,60),role:ro.value.trim().slice(0,30)||'Staff',rate:num(ra.value)});save();draw();toast('Added')}));V.appendChild(a);
+ var h=card('Log hours worked','Enter the hours for a day. They feed the overtime page.');var si=sel(h,'Employee','hStaff',D.staff.map(function(s){return[s.id,s.name]}));var dt=field(h,'Date','hDate','date',day()),hr=field(h,'Hours worked','hHrs','number','');h.appendChild(btn('Save the hours','',function(){var s=staffOf(si.value),hh=num(hr.value);if(!s||hh<=0||hh>24){toast('Type the hours');return}D.shifts.push({id:uid(),staff:s.id,date:dt.value||day(),hours:hh});save();draw();toast('Saved')}));V.appendChild(h)}
+/* ---- Overtime ---- */
+function weekStart(d){var x=new Date(d+'T12:00:00');var w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return day(x.getTime())}
+function vOt(V){var ws=weekStart($('wk')?$('wk').value:day()),we=new Date(ws+'T12:00:00');we.setDate(we.getDate()+6);var c=card('Overtime for the week','Federal rule: hours over 40 in a week are overtime at 1.5 times the pay. Nevada also counts hours over 8 in a day for staff paid less than 1.5 times the minimum wage, so daily hours over 8 are flagged below. Check the rules with your payroll provider.');
+ var wk=field(c,'Any date in the week','wk','date',ws);wk.addEventListener('change',function(){draw()});
+ var tb=el('table');var hr=el('tr');['Employee','Hours','Overtime','Pay'].forEach(function(h){hr.appendChild(el('th',null,h))});tb.appendChild(hr);var totalPay=0,totalHrs=0,csv=['Employee,Role,Hours,Overtime hours,Pay'];
+ D.staff.forEach(function(s){var hrs=0,dayMax=0,per={};D.shifts.forEach(function(x){if(x.staff===s.id&&x.date>=ws&&x.date<=day(we.getTime())){hrs+=x.hours;per[x.date]=(per[x.date]||0)+x.hours}});Object.keys(per).forEach(function(k){dayMax=Math.max(dayMax,per[k])});var ot=Math.max(0,hrs-40),reg=hrs-ot,pay=reg*s.rate+ot*s.rate*1.5;totalPay+=pay;totalHrs+=hrs;
+  var r=el('tr');var td=el('td',null,s.name);if(dayMax>8)td.appendChild(el('div','small','Over 8 hours in a day'));r.appendChild(td);var th=el('td',null,String(Math.round(hrs*10)/10));if(hrs>=36&&hrs<=40)th.appendChild(el('div','small','Close to overtime'));r.appendChild(th);r.appendChild(el('td',null,ot>0?String(Math.round(ot*10)/10):'0'));r.appendChild(el('td',null,money(pay)));tb.appendChild(r);csv.push([s.name,s.role,Math.round(hrs*100)/100,Math.round(ot*100)/100,Math.round(pay*100)/100].join(','))});
+ var wx=el('div','wrapx');wx.appendChild(tb);c.appendChild(wx);var sm=el('div','sum');sm.style.marginTop='12px';[[String(Math.round(totalHrs*10)/10),'Total hours'],[money(totalPay),'Labor cost this week']].forEach(function(x){var d=el('div');d.appendChild(el('b',null,x[0]));d.appendChild(el('span',null,x[1]));sm.appendChild(d)});c.appendChild(sm);
+ c.appendChild(btn('Copy the week for payroll','alt',function(){copy(csv.join('\n'))}));V.appendChild(c)}
+function draw(){tabs();var V=$('view');V.textContent='';V.style.display='flex';V.style.flexDirection='column';V.style.gap='14px';({stock:vStock,in:vIn,out:vOut,rec:vRec,staff:vStaff,ot:vOt})[cur](V)}
+draw();
+})();
+</script>
+<script><!--INCLUDE lastwords.js--></script>
+</body>
+</html>

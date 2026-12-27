@@ -310,6 +310,7 @@ def derive(b):
     if c.get('hero', {}).get('plaque'):
         c['hero']['plaque'].setdefault('dir', 'column')
         c['hero']['plaque'].setdefault('font', '2.5cqw')
+    c['backoffice'] = b.get('backoffice') is not None
     c['d_crm_sample'] = b.get('data', {}).get('crm_sample', [])
     if b.get('crm') is not None and c['d_crm_sample']:
         cr = {'templates': [
@@ -512,6 +513,8 @@ def build(slug):
         if tf == 'team.html' and not ctx['team']:
             continue
         if tf == 'crm.html' and not ctx['crm']:
+            continue
+        if tf == 'backoffice.html' and not ctx.get('backoffice'):
             continue
         if tf in ('mailqueue.html', 'database.html') and not ctx['mq']:
             continue
