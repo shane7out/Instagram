@@ -65,3 +65,4 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | The Corner Store (Christmas reservation post) | @sophiafoodphan (post) | 2026-12 | not checked | no |
 | DeMarco's | @antonio_loves_wings (post) | 2026-12 | not checked | no |
 | Spice Drops (hot sauce product) | @antonio_loves_wings (post) | 2026-12 | not checked | no |
+| A rooftop lounge with a Double Chicken Please cocktail menu (name to confirm) | @romarealica (post) | 2026-12 | not checked | no |
