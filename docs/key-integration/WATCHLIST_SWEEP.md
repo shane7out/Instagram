@@ -42,3 +42,4 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Holiday Hoagie (a hoagie special; restaurant name to confirm) | @dinnertimelasvegas (post) | 2026-12 | not checked | no |
 | Ugly Sweater Party pizza (restaurant name to confirm) | @dinnertimelasvegas (post) | 2026-12 | not checked | no |
 | An all you can eat sushi spot (name to confirm) | @dinnertimelasvegas (post) | 2026-12 | not checked | no |
+| The Butcher Block | @brandonfromvegas (post) | 2026-12 | not checked | no |

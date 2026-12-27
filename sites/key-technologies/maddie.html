@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffd6ea">
-<title>Maddie's game</title>
+<title>Maddie Tolen's game</title>
 <style>
 :root{--ink:#4a2c5a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -15,8 +15,8 @@ body{font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",
 .bub{position:fixed;inset:0;pointer-events:none;overflow:hidden}.bub i{position:absolute;bottom:-60px;border-radius:50%;background:rgba(255,255,255,.55);animation:rise linear infinite}
 @keyframes rise{to{transform:translateY(-115vh)}}
 header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px 10px;padding:max(10px,env(safe-area-inset-top)) 14px 6px}
-h1{margin:0;font-size:clamp(26px,8vw,46px);line-height:1;color:#ff5fa2;text-shadow:0 3px 0 #fff,0 6px 12px rgba(120,60,160,.25);letter-spacing:.5px}
-.menub{width:56px;height:56px;flex:none;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:0 6px 14px rgba(120,60,160,.25);padding:11px;cursor:pointer}.menub svg{width:100%;height:100%;display:block}
+h1{margin:0;font-size:clamp(20px,6.4vw,40px);line-height:1;color:#ff5fa2;text-shadow:0 3px 0 #fff,0 6px 12px rgba(120,60,160,.25);letter-spacing:.5px}
+.hbtns{display:flex;gap:10px;flex:none}a.menub{display:block;box-sizing:border-box}.menub{width:56px;height:56px;flex:none;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:0 6px 14px rgba(120,60,160,.25);padding:11px;cursor:pointer}.menub svg{width:100%;height:100%;display:block}
 #picker{position:fixed;inset:0;z-index:95;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;background:linear-gradient(180deg,#ffd6ea 0%,#e9d4ff 55%,#cfe8ff 100%);overflow:auto;touch-action:pan-y}
 .ptitle{font-size:clamp(28px,8vw,40px);font-weight:800;color:#ff5fa2;text-shadow:0 3px 0 #fff,0 6px 12px rgba(120,60,160,.25)}
 .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;width:min(94vw,460px)}.pk{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 13px system-ui,sans-serif;color:#7a3aa0;text-align:center}
@@ -64,7 +64,7 @@ main{flex:1;position:relative;min-height:0}
 </head>
 <body>
 <div class="bub" id="bub" aria-hidden="true"></div>
-<header><h1 id="ttl">Maddie</h1><button class="menub" id="menu" type="button" aria-label="Choose a game"><svg viewBox="0 0 24 24" fill="#ff5fa2"><rect x="3" y="3" width="8" height="8" rx="2.500"/><rect x="13" y="3" width="8" height="8" rx="2.500"/><rect x="3" y="13" width="8" height="8" rx="2.500"/><rect x="13" y="13" width="8" height="8" rx="2.500"/></svg></button></header>
+<header><h1 id="ttl">Maddie Tolen</h1><div class="hbtns"><a class="menub" id="home" href="/index.html" aria-label="Back to the main page"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5fa2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a><button class="menub" id="menu" type="button" aria-label="Choose a game"><svg viewBox="0 0 24 24" fill="#ff5fa2"><rect x="3" y="3" width="8" height="8" rx="2.500"/><rect x="13" y="3" width="8" height="8" rx="2.500"/><rect x="3" y="13" width="8" height="8" rx="2.500"/><rect x="13" y="13" width="8" height="8" rx="2.500"/></svg></button></div></header>
 <div id="picker" role="dialog" aria-label="Pick a game"><div class="ptitle">Pick a game</div><div class="modes" role="group" aria-label="Games" id="modes"></div></div>
 <main><div id="stage"></div><div id="tray" aria-label="Things to drag"></div>
 <button id="again" type="button" aria-label="Play again"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg></button></main>
