@@ -106,3 +106,5 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | South Point Buffet | @explorevegas1 (reel) | 2026-12 | not checked | no |
 | Xaaret Mexico (cheap margaritas and beers) | @bookmarklasvegas (reel) | 2026-12 | not checked | no |
 | The newest Vanderpump restaurant (name to confirm) | @bookmarklasvegas (post) | 2026-12 | not checked | no |
+| Burgundy French Bakery-Cafe | @lasvegasfoodievibes (pinned post) | 2026-12 | not checked | no |
+| The X Pot (all you can eat hot pot 2.0) | @lasvegasfoodievibes (pinned post) | 2026-12 | not checked | no |
