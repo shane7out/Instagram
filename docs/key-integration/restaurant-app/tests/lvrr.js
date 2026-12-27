@@ -32,6 +32,9 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
       await p.mouse.move(bx.l + 3, bx.t + bx.h * .3); await p.mouse.down(); for (let k = 0; k < 4; k++) { await p.mouse.move(bx.l + bx.w - 3, bx.t + bx.h * (.2 + k * .2), { steps: 6 }); await p.mouse.move(bx.l + 3, bx.t + bx.h * (.3 + k * .2), { steps: 6 }) } await p.mouse.up(); await p.waitForTimeout(500); return true };
     await p.evaluate(() => { window.__sndHits = 0; const o = window.__lvScratch; window.__lvScratch = function () { window.__sndHits++; return o.apply(this, arguments) } });
     await scr(1); ok(/pick 2/i.test(await p.textContent('#tkMsg')), w + ' the first scratch is pick 1 and asks for pick 2'); await scr(2); await p.waitForTimeout(1200);
+    ok(await p.$$eval('#join input[type=text],#join input[type=email],#join input[type=tel]', a => a.every(i => i.getBoundingClientRect().height >= 44)), w + ' every box in the join form is a comfortable size (email and phone too)');
+    await p.waitForFunction(() => { const c = document.getElementById('flyCap'); return c && /Las Vegas Boulevard|Johnny|Vanilla|United/.test(c.textContent) }, null, { timeout: 40000 }).catch(() => {}); ok(/United States|Las Vegas Boulevard|Johnny Mac|Vanilla Rice|Tea Terrace/.test(await p.textContent('#flyCap')), w + ' the flyover is running and names where it is (' + (await p.textContent('#flyCap')).slice(0, 30) + ')');
+    ok(!(await p.$('#flyCtl, #flyPlay, #flyNext, #flyPrev')), w + ' the flyover has no Back, Pause or Next buttons');
     ok(await p.evaluate(() => window.__sndHits > 3), w + ' scratching makes the scratch sound');
     ok((await p.$$('#tkHost .tkspot.open')).length === 2 && (await p.$$('#tkHost .tkspot.lock')).length === 8, w + ' after 2 picks the other 8 are locked');
     const t2 = await p.textContent('#tkMsg'), shown2 = await p.$$eval('#tkHost .tkspot.open .tkval', a => a.map(e => +e.dataset.keys));
@@ -198,7 +201,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
       small: [...document.querySelectorAll('main button,main a.btn,main input,main select')].filter(e => e.offsetParent && (e.getBoundingClientRect().height < 40) && e.type !== 'checkbox').map(e => e.id || e.className),
       caps: [...document.querySelectorAll('main *')].filter(e => getComputedStyle(e).textTransform === 'uppercase').length,
-      pill: [...document.querySelectorAll('main *')].filter(e => e.tagName !== 'IMG' && !e.closest('.hub,.coinb,.mini,.clk,#wheel,#globe') && !e.classList.contains('ic') && parseFloat(getComputedStyle(e).borderTopLeftRadius) >= 40 && e.getBoundingClientRect().width > 60).length,
+      pill: [...document.querySelectorAll('main *')].filter(e => e.tagName !== 'IMG' && !e.closest('.hub,.coinb,.mini,.clk,#wheel,#globe,#fly,.gstage') && !e.classList.contains('ic') && parseFloat(getComputedStyle(e).borderTopLeftRadius) >= 40 && e.getBoundingClientRect().width > 60).length,
       bad: /\b(sell|sold|problem|frustration|free|claude)\b/i.test(document.body.innerText) }));
     ok(m.sw <= m.cw, w + ' no sideways scroll ' + m.sw + '/' + m.cw);
     ok(!m.small.length, w + ' tap targets: ' + m.small.join(','));
