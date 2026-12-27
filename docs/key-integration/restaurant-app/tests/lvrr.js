@@ -22,17 +22,19 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     const gb = await p.$eval('#globe', c => { const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } });
     const sA = await p.$eval('#globe', c => c.toDataURL()); await p.mouse.move(gb.x - 60, gb.y); await p.mouse.down(); await p.mouse.move(gb.x + 60, gb.y, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(300);
     ok(sA !== await p.$eval('#globe', c => c.toDataURL()), w + ' the Earth turns when you drag it left or right');
-    /* scratch ticket: 7 spots, scratch 3, highest wins */
+    /* scratch ticket: 10 spots, 2 picks, match to win */
     await p.$eval('#tkHost', c => c.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
-    ok((await p.$$('#tkHost .tkspot')).length === 7, w + ' the ticket has 7 scratch spots');
-    const vals = await p.$$eval('#tkHost .tkval', a => a.map(e => parseInt(e.textContent.replace(/\D/g, ''), 10))); ok(vals.every(v => v >= 1 && v <= 20), w + ' every spot hides $1 to $20 (' + vals.join(',') + ')');
-    for (let s = 0; s < 4; s++) {
-      const bx = await p.$eval('#tkHost .tkspot:nth-child(' + (s + 1) + ') canvas', c => { const r = c.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height } }).catch(() => null); if (!bx) continue;
-      await p.mouse.move(bx.l + 3, bx.t + bx.h * .3); await p.mouse.down(); for (let k = 0; k < 4; k++) { await p.mouse.move(bx.l + bx.w - 3, bx.t + bx.h * (.2 + k * .2), { steps: 6 }); await p.mouse.move(bx.l + 3, bx.t + bx.h * (.3 + k * .2), { steps: 6 }) } await p.mouse.up(); await p.waitForTimeout(500) }
-    await p.waitForTimeout(900);
-    ok((await p.$$('#tkHost .tkspot.open')).length === 3 && (await p.$$('#tkHost .tkspot.lock')).length === 4, w + ' after 3 spots the other 4 are locked');
-    const shown = await p.$$eval('#tkHost .tkspot.open .tkval', a => a.map(e => parseInt(e.textContent.replace(/\D/g, ''), 10)));
-    ok(new RegExp('\\$' + Math.max(...shown) + '\\b').test(await p.textContent('#tkMsg')) && /demo/i.test(await p.textContent('#tkMsg')), w + ' the highest of the three wins (' + shown.join(',') + ') and the demo says nothing is kept');
+    ok((await p.$$eval('p.spon:not(.card)', a => a.map(e => e.textContent)).then(x => x.length === 2 && x.every(y => /Sponsored by Las Vegas Restaurants/.test(y)))), w + ' the wheel and the scratch ticket both say sponsored by Las Vegas Restaurants');
+    ok((await p.$$('#tkHost .tkspot')).length === 10, w + ' the ticket has 10 scratch spots');
+    const vals = await p.$$eval('#tkHost .tkval', a => a.map(e => +e.dataset.keys).sort()); ok(JSON.stringify(vals) === JSON.stringify([1,1,2,2,3,3,4,4,5,5]), w + ' the ticket hides two each of 1, 2, 3, 4 and 5 keys (' + vals.join(',') + ')');
+    ok(/1 in 9/.test(await p.textContent('#tkHost')), w + ' the ticket says the odds of a match are 1 in 9');
+    const scr = async n => { const bx = await p.$eval('#tkHost .tkspot:nth-child(' + n + ') canvas', c => { const r = c.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height } }).catch(() => null); if (!bx) return false;
+      await p.mouse.move(bx.l + 3, bx.t + bx.h * .3); await p.mouse.down(); for (let k = 0; k < 4; k++) { await p.mouse.move(bx.l + bx.w - 3, bx.t + bx.h * (.2 + k * .2), { steps: 6 }); await p.mouse.move(bx.l + 3, bx.t + bx.h * (.3 + k * .2), { steps: 6 }) } await p.mouse.up(); await p.waitForTimeout(500); return true };
+    await scr(1); ok(/pick 2/i.test(await p.textContent('#tkMsg')), w + ' the first scratch is pick 1 and asks for pick 2'); await scr(2); await p.waitForTimeout(1200);
+    ok((await p.$$('#tkHost .tkspot.open')).length === 2 && (await p.$$('#tkHost .tkspot.lock')).length === 8, w + ' after 2 picks the other 8 are locked');
+    const t2 = await p.textContent('#tkMsg'), shown2 = await p.$$eval('#tkHost .tkspot.open .tkval', a => a.map(e => +e.dataset.keys));
+    if (shown2[0] === shown2[1]) ok(/match/i.test(t2) && new RegExp(shown2[0] + ' keys?').test(t2) && /demo/i.test(t2), w + ' two matching picks win that many keys (' + shown2.join(',') + ') and the demo keeps nothing');
+    else { ok(/Sorry/.test(t2), w + ' no match says sorry (' + shown2.join(',') + ')'); await p.click('#tkHost .btn'); await p.waitForTimeout(400); ok((await p.$$('#tkHost .tkspot.lock')).length === 0 && (await p.$$('#tkHost .tkspot canvas')).length === 8, w + ' after sorry the other 8 can be scratched just for fun') }
     await p.$eval('#tryHost canvas', c => c.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
     const sb = await p.$eval('#tryHost canvas', c => { const r = c.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height } });
     ok(!(await p.$eval('#tryHost .scr', e => e.classList.contains('open'))), w + ' the sample scratch card starts covered');
