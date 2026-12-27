@@ -396,9 +396,9 @@ if(brand.here){const cx=await b.newContext({viewport:{width:390,height:844},geol
  if(brand.platform&&brand.platform.listed){
   await q.evaluate(s=>localStorage.setItem('lvrr_demo_v1',JSON.stringify({name:'Lisa',shared:100,credits:{[s]:100},act:[]})),SLUG);
   await q.click('#tabMenu');await q.waitForTimeout(300);await q.evaluate(()=>{document.querySelectorAll('.it .pl')[0].click()});await q.waitForTimeout(200);await q.click('#cartBar');await q.waitForTimeout(400);
-  ok(await q.isVisible('#lvUse'),'wallet: the cart offers Las Vegas Restaurant Rewards next to the restaurant rewards');
+  ok(await q.isVisible('#lvUse'),'wallet: the cart offers Key Rewards next to the restaurant rewards');
   const t0=await q.textContent('#osB');await q.click('#lvUse');await q.waitForTimeout(300);const t1=await q.textContent('#osB');
-  ok(/Las Vegas Restaurant Rewards/.test(t1)&&t1!==t0&&/applied/.test(t1),'wallet: choosing it takes it off the bill and shows the line');
+  ok(/Key Rewards/.test(t1)&&t1!==t0&&/applied/.test(t1),'wallet: choosing it takes it off the bill and shows the line');
   await q.click('#payCash');await q.click('#placeGo');await q.waitForTimeout(400);if(await q.$('#confirmYes')){await q.click('#confirmYes');await q.waitForTimeout(400)}
   const L=await q.evaluate(()=>JSON.parse(localStorage.getItem('lvrr_demo_v1')));
   ok(L.credits[SLUG]+L.shared<200&&L.act.length===1&&/Used/.test(L.act[0].t),'wallet: the shared credit is used and the wallet records where: '+JSON.stringify(L).slice(0,120));

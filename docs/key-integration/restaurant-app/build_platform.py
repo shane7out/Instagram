@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Las Vegas Restaurant Rewards platform demo (one wallet, every restaurant) from the brands.
+"""Builds the Key Rewards wallet page (one wallet, every restaurant) from the brands.
 Run: python3 docs/key-integration/restaurant-app/build_platform.py
 Output: sites/key-technologies/lv-restaurant-rewards-demo/index.html (private demo: noindex, not in the sitemap).
 Every brand with brand.json "platform": {"listed": true, "blurb": "..."} appears in the list; add "example": true for a made-up one.

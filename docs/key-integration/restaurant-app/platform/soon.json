@@ -2,9 +2,9 @@
  {
   "id": "vanilla-rice",
   "name": "Vanilla Rice Hibachi House",
-  "kind": "Hibachi",
+  "kind": "Hibachi catering and takeout",
   "loc": "Las Vegas, Nevada",
-  "blurb": "Hibachi and rice bowls. Credit card only for now: its own app comes later.",
+  "blurb": "Hibachi catering and takeout for private parties and corporate events, per its Instagram bio. Invited to join. Not a partner yet.",
   "noapp": true,
   "addr": [
    "6300 W Charleston Blvd Ste 170, Las Vegas, NV 89146",
@@ -26,7 +26,8 @@
   "b1": "#2a1712",
   "b2": "#a3401d",
   "bdark": false,
-  "pat": "chev"
+  "pat": "chev",
+  "ig": "vanillaricelv"
  },
  {
   "id": "tt-terrace",
@@ -328,6 +329,44 @@
   "ig": "lasvegasminigrandprix",
   "b1": "#1d2d3a",
   "b2": "#d9a21b",
+  "bdark": false,
+  "pat": "chev"
+ },
+ {
+  "id": "ambrosia",
+  "name": "Ambrosia Restaurant & Bar",
+  "kind": "Italian with an American twist",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Brunch, lunch and dinner at Fashion Show, per its Instagram bio. Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "addr": [
+   "3200 S Las Vegas Blvd, Las Vegas, NV 89109"
+  ],
+  "zips": [
+   "89109"
+  ],
+  "site": "https://www.ambrosialasvegas.com",
+  "ig": "ambrosialasvegas",
+  "b1": "#3b2a1a",
+  "b2": "#b98a4a",
+  "bdark": false,
+  "pat": "sun"
+ },
+ {
+  "id": "enabler",
+  "name": "Enabler",
+  "kind": "Cocktail bar in downtown Las Vegas",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Good drinks, bad intentions, per its Instagram bio. Open Wednesday to Sunday evenings. Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "addr": [],
+  "zips": [],
+  "site": "https://www.enablerlv.com",
+  "ig": "enablerlv",
+  "b1": "#1c1a19",
+  "b2": "#c0432b",
   "bdark": false,
   "pat": "chev"
  }
