@@ -235,6 +235,9 @@ if(brand.crm&&brand.crm.live){ctx=await b.newContext({viewport:{width:320,height
  await p.locator('#list .row .btn').first().click();await p.waitForTimeout(200);ok(await vn()===nR,'crm: Save all saves everything that came up, with no question asked');
  await p.reload();await p.waitForTimeout(500);ok(await vn()===nR,'crm: saved businesses are still there after a reload');
  await p.click('#vSav');ok(await cnt()===nR,'crm: the saved list shows them');
+ await p.selectOption('#loc','water');await p.click('#vSav');ok(await cnt()===0&&await vn()===0&&/Water/.test(await p.textContent('#dbName')),'crm: switching to another location shows its own, separate saved list (empty) and says which list you are saving to');
+ await p.selectOption('#loc','boulder');ok(await vn()===nR&&await cnt()===nR,'crm: the Boulder list still has its own businesses');
+ await p.selectOption('#loc','all');ok(await vn()===nR&&/together/.test(await p.textContent('#dbName')),'crm: All shows every location together (the master list)');await p.selectOption('#loc','boulder');
  await p.click('#chips button:has-text("Needs to DM")');ok(await cnt()===nR,'crm: new ones are filed under Needs to DM');await p.click('#chips button[data-k=all]');
  const card=p.locator('.biz:has-text("Real Place 3")');const num=await card.getAttribute('data-num');await card.locator('.btn-dm').click();await p.waitForTimeout(150);ok((await p.locator('.biz[data-num="'+num+'"]').textContent()).includes('DM clicked'),'crm: tapping DM shows the time it was clicked right away');
  await p.reload();await p.waitForTimeout(500);ok((await p.locator('.biz[data-num="'+num+'"]').textContent()).includes('DM clicked'),'crm: the DM time is still there after the page reloads');
@@ -247,6 +250,8 @@ if(brand.crm&&brand.crm.live){ctx=await b.newContext({viewport:{width:320,height
  await p.selectOption('#loc','all');await p.click('#bSearch');await p.waitForTimeout(6500);ok(hosts.filter(h=>/^overpass/.test(h)).length>=4&&hosts.includes('nominatim'),'crm: All our locations searches each one (a location with no saved map spot is found by its address)');
  ok(await cnt()>0&&(await p.$$eval('.biz .btn-save',a=>a.length))>0,'crm: the search of all locations shows new businesses to save');
  await p.click('#bAdd');await p.fill('#aName','Sample New Place');await p.click('#aSave');await p.click('#vSav');ok((await p.textContent('#list')).includes('Sample New Place'),'crm: Build more adds a business to the list');
+ await p.selectOption('#loc','water');await p.click('#bSearch');await p.waitForSelector('.biz .btn-save',{timeout:8000});await p.locator('#list .row .btn').first().click();await p.waitForTimeout(200);await p.click('#vSav');ok(await vn()===14&&await cnt()===14,'crm: saving from a Water Street search puts the businesses in the Water Street list');
+ let tot=0;for(const l of data('locations').map(x=>x.id)){await p.selectOption('#loc',l);tot+=await vn()}await p.selectOption('#loc','all');ok(await vn()===tot&&tot>14,'crm: the master list is exactly the separate location lists added together ('+tot+')');
  const sw=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(sw<=0,'crm: no sideways scroll at 320');
  await ctx.close()}
 if(brand.crm&&brand.crm.link!==false){ctx=await b.newContext({viewport:{width:390,height:844}});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL+'owner.html');await p.waitForTimeout(500);
