@@ -60,3 +60,5 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Mercato della Pescheria (Brosway Italia) | @vegaseatthis (post) | 2026-12 | not checked | no |
 | Papi Steak (steak at home) | @lasvegasfill (post) | 2026-12 | not checked | no |
 | Red Leaf organic coffee | @lasvegasfill (post) | 2026-12 | not checked | no |
+| A new date night sushi restaurant (name to confirm) | @bestoflasvegas702 (post) | 2026-12 | not checked | no |
+| A sushi spot with Strip views and an all you can drink beer and sake special (name to confirm) | @bestoflasvegas702 (post) | 2026-12 | not checked | no |
