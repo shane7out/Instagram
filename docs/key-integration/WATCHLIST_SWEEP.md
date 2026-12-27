@@ -70,3 +70,4 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Umiya Sushi | @vegas_eats_702 (story highlight) | 2026-12 | not checked | no |
 | DeMarco's | @vegas_eats_702 (post) | 2026-12 | not checked | no |
 | A dark fantasy realm bar (name to confirm) | @vegas_eats_702 (post) | 2026-12 | not checked | no |
+| Dark Sister (Arts District bar) | @ddoesvegas (reel) | 2026-12 | not checked | no |
