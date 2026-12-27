@@ -76,3 +76,14 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Kame Omakase (Chef Eric Kim, Durango Resort food hall) | @wherevegaseats (post) | 2026-12 | not checked | no |
 | A viral French cafe pop-up at Durango (name to confirm) | @wherevegaseats (post) | 2026-12 | not checked | no |
 | Friends (burgers and pizza in the same box; name to confirm) | @wherevegaseats (reel) | 2026-12 | not checked | no |
+| The Corner Store | @baileyzeats (reel) | 2026-12 | not checked | no |
+| Chojang House (Korean) | @baileyzeats (reel) | 2026-12 | not checked | no |
+| Le Cafe Vegas | @baileyzeats (reel) | 2026-12 | not checked | no |
+| A pizza and cheesesteak spot with a 27 million view reel (name to confirm) | @baileyzeats (reel) | 2026-12 | not checked | no |
+| Glass Box (sushi and small plates) | @seema.eats (post) | 2026-12 | not checked | no |
+| Tacos Los Neri | @seema.eats (post) | 2026-12 | not checked | no |
+| The Las Vegas Bakery | @seema.eats (post) | 2026-12 | not checked | no |
+| The Sand Dollar (haunting spring mountain drink) | @seema.eats (post) | 2026-12 | not checked | no |
+| Itslapz BBQ (3401 Sammy Davis Jr Dr, popup Friday and Saturday) | @thatc0mpt0nf00die (reel) | 2026-12 | not checked | no |
+| Snappy's (drive-in movie night burger) | @its.veliaa (reel) | 2026-12 | not checked | no |
+| A coffee shop with real trees inside (name to confirm) | @its.veliaa (reel) | 2026-12 | not checked | no |
