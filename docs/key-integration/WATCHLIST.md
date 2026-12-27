@@ -22,5 +22,6 @@ Every profile screenshot Shane sends goes on this watch list (Shane 2026-12-26: 
 | @vanillaricelv | Vanilla Rice Hibachi House | 2026-12-26 |
 | @enablerlv | Enabler (cocktail bar, downtown) | 2026-12-26 |
 | @panevinolasvegas | Panevino Italian Grille | 2026-12-26 |
+| @ricksrsbbq | Rick's Rollin Smoke BBQ (BBQ bar and grill, weekly Wednesday comedy showcase) | 2026-12-26 |
 
 How to add one: Shane sends a screenshot of the profile, Claude adds a row at once (handle, what it is, why watch; a business also gets its wallet card). No question needed. Do not guess a handle.

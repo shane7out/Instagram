@@ -371,5 +371,26 @@
   "b2": "#c0432b",
   "bdark": false,
   "pat": "chev"
+ },
+ {
+  "id": "ricks-bbq",
+  "name": "Rick's Rollin Smoke BBQ",
+  "kind": "BBQ bar and grill",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "BBQ with a weekly comedy showcase on Wednesday nights, per its Instagram bio. Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "addr": [
+   "725 S Las Vegas Blvd, Las Vegas, NV 89101"
+  ],
+  "zips": [
+   "89101"
+  ],
+  "site": "https://rrsbbq.com",
+  "ig": "ricksrsbbq",
+  "b1": "#1b1613",
+  "b2": "#b8321f",
+  "bdark": false,
+  "pat": "chev"
  }
 ]

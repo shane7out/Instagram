@@ -20,6 +20,7 @@ Rule: a logo or photo belongs to the business (or to the photographer). We use o
 | Las Vegas Mini Grand Prix | name, address, @lasvegasminigrandprix | logo, photo (their OK), website |
 | Ambrosia Restaurant & Bar | name, address (Fashion Show), website, @ambrosialasvegas | logo, photo (their OK) |
 | Enabler (bar, downtown) | name, website, @enablerlv | address, logo, photo (their OK); a bar needs the attorney's look at alcohol rules before any credit is offered |
+| Rick's Rollin Smoke BBQ | name, address, website, @ricksrsbbq | logo, photo (their OK) |
 | Ocean Prime | name, address, official page, @oceanprime | logo, photo (their OK) |
 | Mia Ava East Coast Pizza (Pahrump) | name, address, website, @miaavaeastcoast | logo, photo (their OK) |
 
