@@ -107,6 +107,8 @@ var $=function(i){return document.getElementById(i)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null}
 if(!D||!D.counts)D={counts:[],cos:[],rests:[],sel:''};if(!D.rests)D.rests=[];
+/* Shane 2026-12-27: Johnny Mac's Boulder Highway is always there, so the address never has to be typed */
+var SEED=[{id:'jm-boulder',n:"Johnny Mac's, Boulder Highway",a1:'842 S Boulder Hwy',a2:'Henderson, NV 89015',w:'https://www.johnnymacswings.com'}];SEED.forEach(function(r){if(!D.rests.some(function(x){return x.id===r.id}))D.rests.unshift(r)});if(!D.sel)D.sel=SEED[0].id;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.add('hide')},2200)}
 function loc(){return $('rsel').value}
@@ -117,7 +119,7 @@ function fmtH(h){var a=h<12?'AM':'PM',x=h%12||12;return x+' '+a}
 function fmtT(ms){return new Date(ms).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
 function drawRests(){var S=$('rsel');S.textContent='';if(!D.rests.length){var o=document.createElement('option');o.value='';o.textContent='No restaurant saved yet. Add one below.';S.appendChild(o)}
  D.rests.forEach(function(L){var o=document.createElement('option');o.value=L.id;o.textContent=L.n+' ('+L.a1+')';S.appendChild(o)});if(D.sel&&D.rests.some(function(x){return x.id===D.sel}))S.value=D.sel;
- var c=cur();$('coH').textContent=c?'Companies near '+c.n:'Companies near the restaurant';['cnt','undo'].forEach(function(i){$(i).disabled=!c});if(!D.rests.length)$('radd').open=true}
+ var c=cur();$('coH').textContent=c?'Companies near '+c.n:'Companies near the restaurant';['cnt','undo'].forEach(function(i){$(i).disabled=!c});if(D.rests.length<2)$("radd").open=false}
 $('rsel').addEventListener('change',function(){D.sel=loc();save();drawRests();drawAll()});
 $('rsave').addEventListener('click',function(){var n=$('rn').value.trim().replace(/[<>]/g,''),a1=$('ra1').value.trim().replace(/[<>]/g,''),a2=$('ra2').value.trim().replace(/[<>]/g,''),er=$('rerr');if(!n||!a1||!a2){er.textContent='Please fill in the name, the street address and the city, state and zip.';return}er.textContent='';var id='r'+Date.now();D.rests.push({id:id,n:n,a1:a1,a2:a2,w:$('ra3').value.trim()});D.sel=id;save();['rn','ra1','ra2','ra3'].forEach(function(i){$(i).value=''});$('radd').open=false;drawRests();drawAll();toast('Saved '+n)});
 $('rdel').addEventListener('click',function(){var c=cur();if(!c)return;if(!confirm('Remove '+c.n+' and its counts and companies?'))return;D.rests=D.rests.filter(function(x){return x!==c});D.counts=D.counts.filter(function(x){return x.l!==c.id});D.cos=D.cos.filter(function(x){return x.r!==c.id});D.sel='';save();drawRests();drawAll()});

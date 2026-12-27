@@ -1,8 +1,8 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(()=>{try{sessionStorage.setItem('rrSess1',JSON.stringify({idToken:'test',refreshToken:'r',exp:Date.now()+864e5,email:'treasurer@kt-rr.invalid'}))}catch(e){}});
 const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));let n=0,f=0;const ok=(x,m)=>{x?n++:(f++,console.log('FAIL',m))};
 await p.goto('http://localhost:8796/street-traffic.html');await p.waitForTimeout(900);
-ok(await p.$eval('#cnt',e=>e.disabled),'count button off until a restaurant is saved');
-await p.fill('#rn','Test Diner');await p.fill('#ra1','123 Main St');await p.fill('#ra2','Las Vegas, NV 89101');await p.click('#rsave');await p.waitForTimeout(200);
+ok(/Boulder/.test(await p.$eval('#rsel',e=>e.options[e.selectedIndex].textContent)),"Johnny Mac's Boulder Highway is already chosen");
+await p.click('#radd summary');await p.fill('#rn','Test Diner');await p.fill('#ra1','123 Main St');await p.fill('#ra2','Las Vegas, NV 89101');await p.click('#rsave');await p.waitForTimeout(200);
 ok(/Test Diner/.test(await p.$eval('#rsel',e=>e.options[e.selectedIndex].textContent)),'restaurant saved and selected');
 await p.click('#cnt');await p.click('#cnt');await p.click('#cnt');await p.click('#undo');ok((await p.textContent('#nowN')).trim()==='2','count 2');
 await p.fill('#cn','7KJL482');await p.click('#cf button[type=submit]');ok(/license\s+plate/i.test(await p.textContent('#cerr')),'plate refused');
