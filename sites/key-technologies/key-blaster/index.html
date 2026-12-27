@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#0b1826">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Key Blaster">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Key Blaster | KeyTechnologies.si</title>
+<style>
+:root{--ink:#fff;--navy:#0b1826;--blue:#22c0f7;--gold:#f3c94b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1826;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{font:600 17px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;color:var(--ink)}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1826}
+#cam.off{display:none}
+#bk{position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 20%,#17324f,#0b1826 60%,#060d16);display:none}
+#bk.on{display:block}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#home{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:8;width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.7);background:rgba(11,24,38,.7);display:flex;align-items:center;justify-content:center}
+#home svg{width:24px;height:24px}
+#hud{position:fixed;left:0;right:0;top:max(12px,env(safe-area-inset-top));z-index:7;display:flex;justify-content:center;gap:10px;pointer-events:none}
+#hud div{min-width:84px;padding:6px 12px;border-radius:12px;background:rgba(11,24,38,.72);border:1.5px solid rgba(255,255,255,.35);text-align:center;font-size:15px}
+#hud b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+#msg{position:fixed;left:0;right:0;top:34%;z-index:7;text-align:center;font:800 26px/1.2 Georgia,serif;text-shadow:0 2px 10px rgba(0,0,0,.7);pointer-events:none;opacity:0;transition:opacity .25s}
+#hint{position:fixed;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:7;text-align:center;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}
+.panel{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:72px 22px 28px;text-align:center;background:rgba(6,13,22,.82)}
+.panel[hidden]{display:none}
+.panel h1{margin:0;font:700 clamp(34px,10vw,48px)/1.1 Georgia,serif}
+.panel p{margin:0;max-width:30em;color:#d8e6f2}
+.panel .small{font-size:14px;color:#9fb6c8}
+.key{width:84px;height:auto}
+.btn{display:block;width:100%;max-width:320px;min-height:52px;padding:12px 18px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:#0b1826;color:#fff;font:800 18px/1.2 inherit;font-family:inherit;cursor:pointer}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#06202e}
+.btn:active{filter:brightness(.85)}
+.how{max-width:320px;width:100%;text-align:left;font-size:15px;color:#d8e6f2}.how summary{cursor:pointer;text-align:center;font-weight:800;padding:8px}.how p{margin:8px 4px}
+a.btn{text-decoration:none;text-align:center}
+.btn[hidden],.how[hidden]{display:none}
+</style>
+</head>
+<body>
+<video id="cam" class="off" playsinline muted autoplay></video>
+<div id="bk"></div>
+<canvas id="c" aria-label="Key Blaster game"></canvas>
+<a id="home" href="/index.html" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg></a>
+<div id="hud" hidden><div>Score<b id="sc">0</b></div><div>Time<b id="tm">45</b></div><div>Best<b id="bs">0</b></div></div>
+<div id="msg" aria-live="polite"></div>
+<div id="hint" hidden></div>
+
+<section class="panel" id="start">
+<svg class="key" viewBox="0 0 64 28" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".5" stop-color="#f3c94b"/><stop offset="1" stop-color="#b8861b"/></linearGradient></defs><circle cx="14" cy="14" r="10" fill="none" stroke="url(#g1)" stroke-width="5"/><path d="M24 14h34M50 14v8M57 14v6" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+<h1>Key Blaster</h1>
+<p>Point your phone around the room. Balloons and golden keys float in the air. Tap to blast them.</p>
+<p class="small">A balloon is 1 point. A golden key is 5 points. Quick hits in a row build a combo.</p>
+<button class="btn main" id="goCam" type="button">Play with my camera</button>
+<button class="btn" id="goNo" type="button">Play without the camera</button>
+<button class="btn" id="inst" type="button" hidden>Install the game on my phone</button>
+<details class="how" id="how"><summary>How to put the game on my phone</summary><p><b>iPhone:</b> open this page in Safari, tap the Share button, then Add to Home Screen.</p><p><b>Android:</b> open the browser menu, then tap Install app or Add to Home screen.</p><p>If you opened this inside Instagram, tap the three dots and choose Open in browser first. Once it is on your home screen, it plays even without a connection.</p></details>
+<p class="small">The camera view stays on your phone. Nothing is recorded or sent anywhere. This is a demo game made by AI/SI tools at Key&nbsp;Technologies.</p>
+</section>
+
+<section class="panel" id="end" hidden>
+<h1 id="eT">Time is up</h1>
+<p id="eS"></p>
+<button class="btn main" id="again" type="button">Play again</button>
+<a class="btn" href="/index.html">Back to Key&nbsp;Technologies</a>
+</section>
+
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},cv=$('c'),x=cv.getContext('2d'),cam=$('cam');
+var W=0,H=0,D=1,PPD=8;
+function size(){D=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);PPD=Math.max(H,420)/62}
+size();addEventListener('resize',size);
+var best=0;try{best=parseInt(localStorage.getItem('kb_best')||'0',10)||0}catch(e){}
+$('bs').textContent=best;
+/* ---- looking around: the phone's sensors, or a finger drag when there are none ---- */
+var yaw=0,pitch=0,ty=0,tp=0,sensors=false,gotEvt=false,dragging=null,GAME=false;
+function wrap(a){a=((a+180)%360+360)%360-180;return a}
+function onOri(e){var h=(e.webkitCompassHeading!=null)?e.webkitCompassHeading:(e.alpha!=null?360-e.alpha:null);if(h==null||e.beta==null)return;gotEvt=true;sensors=true;ty=h;tp=Math.max(-60,Math.min(60,e.beta-90))}
+function wantSensors(){
+ try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){return DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')addEventListener('deviceorientation',onOri)}).catch(function(){})}}catch(e){}
+ addEventListener('deviceorientation',onOri);return Promise.resolve()}
+/* ---- sound: soft, only after a tap ---- */
+var AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')try{AC.resume()}catch(e){}return AC}
+function beep(f1,f2,d,v,type){var a=ac();if(!a)return;try{var o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function sPew(){beep(620,240,.12,.05,'triangle')}function sPop(k){beep(k?900:520,k?1500:260,.14,.07,'sine')}
+/* ---- the game ---- */
+var T=[],P=[],score=0,left=45,combo=0,lastHit=-9,spawnIn=0,recoil=0,flash=0,clock=0,running=false,lastTs=0,msgT=0;
+var COL=['#22c0f7','#ffffff','#7fe3b0','#ffb3c7','#b9a4ff','#ffd27a'];
+function spawn(){var k=Math.random()<.16;T.push({y:yaw+(Math.random()*130-65),p:Math.random()*34-9,k:k,c:COL[Math.floor(Math.random()*COL.length)],born:clock,life:k?5.2:8,ph:Math.random()*6.28,dy:(Math.random()-.5)*3,r:k?30:36})}
+function say(t){var m=$('msg');m.textContent=t;m.style.opacity=1;msgT=1}
+function burst(X,Y,col,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,v=60+Math.random()*180;P.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:1,c:col})}}
+function proj(t){var dx=wrap(t.y-yaw),bob=Math.sin(clock*1.6+t.ph)*2.2;return{x:W/2+dx*PPD,y:H/2-(t.p+bob-pitch)*PPD,s:Math.min(1,(clock-t.born)*3,(t.life-(clock-t.born))*2)}}
+function shoot(){if(!running)return;recoil=1;flash=1;sPew();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+ var bi=-1,bd=1e9,cx=W/2,cy=H/2;for(var i=0;i<T.length;i++){var q=proj(T[i]),R=Math.max(T[i].r*1.25,40),d=Math.hypot(q.x-cx,q.y-cy);if(d<R&&d<bd){bd=d;bi=i}}
+ if(bi<0){combo=0;return}
+ var t=T[bi],q=proj(t);T.splice(bi,1);combo=(clock-lastHit<1.6)?Math.min(combo+1,5):1;lastHit=clock;var pts=(t.k?5:1)*Math.max(1,Math.ceil(combo/2));score+=pts;sPop(t.k);burst(q.x,q.y,t.k?'#f3c94b':t.c,t.k?26:16);
+ $('sc').textContent=score;say(combo>1?('+'+pts+'  combo x'+combo):'+'+pts)}
+function frame(ts){if(!running)return;var dt=lastTs?Math.min((ts-lastTs)/1000,.1):0;lastTs=ts;clock+=dt;left-=dt;
+ yaw+=wrap(ty-yaw)*Math.min(1,dt*10);pitch+=(tp-pitch)*Math.min(1,dt*10);
+ spawnIn-=dt;if(spawnIn<=0&&T.length<9){spawn();spawnIn=Math.max(.45,1.1-clock*.012)}
+ for(var i=T.length-1;i>=0;i--){var t=T[i];t.y+=t.dy*dt;if(clock-t.born>t.life)T.splice(i,1)}
+ recoil=Math.max(0,recoil-dt*7);flash=Math.max(0,flash-dt*9);if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').style.opacity=0}
+ $('tm').textContent=Math.max(0,Math.ceil(left));if(left<=0){finish();return}
+ draw(dt);requestAnimationFrame(frame)}
+function draw(dt){x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+ T.forEach(function(t){var q=proj(t);if(q.x<-60||q.x>W+60||q.y<-80||q.y>H+60)return;var s=q.s,r=t.r*s;x.save();x.translate(q.x,q.y);
+  if(t.k){x.shadowColor='rgba(243,201,75,.9)';x.shadowBlur=18;x.lineWidth=r*.3;x.strokeStyle='#f3c94b';x.lineCap='round';x.beginPath();x.arc(-r*.45,0,r*.42,0,7);x.stroke();x.beginPath();x.moveTo(-r*.05,0);x.lineTo(r*.95,0);x.moveTo(r*.7,0);x.lineTo(r*.7,r*.4);x.moveTo(r*.95,0);x.lineTo(r*.95,r*.3);x.stroke();x.shadowBlur=0}
+  else{x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1.2;x.beginPath();x.moveTo(0,r*1.05);x.quadraticCurveTo(r*.25,r*1.5,0,r*1.9);x.stroke();x.fillStyle=t.c;x.beginPath();x.ellipse(0,0,r*.82,r,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(-r*.3,-r*.35,r*.18,r*.3,.5,0,7);x.fill();x.fillStyle=t.c;x.beginPath();x.moveTo(-r*.12,r*1);x.lineTo(r*.12,r*1);x.lineTo(0,r*1.15);x.fill()}
+  x.restore()});
+ for(var i=P.length-1;i>=0;i--){var p=P[i];p.l-=dt*1.8;if(p.l<=0){P.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,3.2,0,7);x.fill()}x.globalAlpha=1;
+ /* crosshair */
+ var cx=W/2,cy=H/2;x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=2;x.beginPath();x.arc(cx,cy,18,0,7);x.moveTo(cx-30,cy);x.lineTo(cx-10,cy);x.moveTo(cx+10,cy);x.lineTo(cx+30,cy);x.moveTo(cx,cy-30);x.lineTo(cx,cy-10);x.moveTo(cx,cy+10);x.lineTo(cx,cy+30);x.stroke();
+ /* the toy blaster at the bottom, an original drawing */
+ var gw=Math.min(W*.5,230),gx=W/2,gy=H+10+recoil*18-Math.sin(clock*1.3)*2,k=gw/230;x.save();x.translate(gx,gy);x.scale(k,k);
+ if(flash>0){x.globalAlpha=flash;var fg=x.createRadialGradient(0,-170,0,0,-170,70);fg.addColorStop(0,'#fff6c2');fg.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=fg;x.beginPath();x.arc(0,-170,70,0,7);x.fill();x.globalAlpha=1}
+ x.fillStyle='#3b4756';x.beginPath();x.moveTo(-48,0);x.lineTo(-34,-120);x.lineTo(34,-120);x.lineTo(48,0);x.closePath();x.fill();
+ x.fillStyle='#566478';x.fillRect(-26,-150,52,40);x.fillStyle='#22c0f7';x.fillRect(-26,-136,52,6);
+ x.fillStyle='#2b3541';x.fillRect(-18,-168,36,24);x.fillStyle='#ff9a2e';x.fillRect(-14,-182,28,16);x.fillStyle='#ffd08a';x.fillRect(-14,-182,28,4);
+ x.restore()}
+function finish(){running=false;GAME=false;if(score>best){best=score;try{localStorage.setItem('kb_best',String(best))}catch(e){}$('bs').textContent=best}
+ $('eT').textContent=score>=best&&score>0?'A new best':'Time is up';$('eS').textContent='You scored '+score+'. Your best is '+best+'.';$('end').hidden=false;$('hud').hidden=true;$('hint').hidden=true;$('msg').style.opacity=0}
+function begin(){score=0;left=45;combo=0;lastHit=-9;T=[];P=[];clock=0;spawnIn=.2;lastTs=0;recoil=0;$('sc').textContent='0';$('tm').textContent='45';$('start').hidden=true;$('end').hidden=true;$('hud').hidden=false;$('hint').hidden=false;
+ $('hint').textContent=sensors?'Turn around to find them. Tap to blast.':'Drag to look around. Tap to blast.';GAME=true;running=true;requestAnimationFrame(frame);
+ setTimeout(function(){if(!gotEvt&&running)$('hint').textContent='Drag to look around. Tap to blast.'},1200)}
+/* ---- start buttons ---- */
+function useBackdrop(note){cam.classList.add('off');$('bk').classList.add('on');if(note)say(note)}
+$('goCam').addEventListener('click',function(){ac();wantSensors().then(function(){
+ var md=navigator.mediaDevices;if(!md||!md.getUserMedia){useBackdrop();begin();say('No camera here: built-in backdrop');return}
+ md.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(function(st){cam.srcObject=st;cam.classList.remove('off');$('bk').classList.remove('on');var p=cam.play();if(p&&p.catch)p.catch(function(){});begin()},function(){useBackdrop();begin();say('Camera not allowed: using the backdrop');setTimeout(function(){$('hint').textContent='To use the camera, open this page in your browser, not inside an app.'},2500)})})});
+$('goNo').addEventListener('click',function(){ac();wantSensors().then(function(){useBackdrop();begin()})});
+$('again').addEventListener('click',function(){ac();begin()});
+/* ---- input ---- */
+cv.addEventListener('pointerdown',function(e){if(!GAME)return;dragging={x:e.clientX,y:e.clientY,yy:ty,pp:tp,moved:0};try{cv.setPointerCapture(e.pointerId)}catch(z){}});
+cv.addEventListener('pointermove',function(e){if(!dragging||sensors)return;var dx=e.clientX-dragging.x,dy=e.clientY-dragging.y;dragging.moved=Math.max(dragging.moved,Math.hypot(dx,dy));ty=dragging.yy-dx/PPD;tp=Math.max(-40,Math.min(50,dragging.pp+dy/PPD))});
+cv.addEventListener('pointerup',function(e){if(!GAME||!dragging)return;var m=dragging.moved;dragging=null;if(sensors||m<10)shoot()});
+cv.addEventListener('pointercancel',function(){dragging=null});
+addEventListener('keydown',function(e){if(!GAME)return;if(e.key===' '||e.key==='Enter'){e.preventDefault();shoot()}if(e.key==='ArrowLeft')ty-=6;if(e.key==='ArrowRight')ty+=6;if(e.key==='ArrowUp')tp=Math.min(50,tp+4);if(e.key==='ArrowDown')tp=Math.max(-40,tp-4)});
+document.addEventListener('visibilitychange',function(){if(document.hidden){running=false}else if(GAME&&!running){running=true;lastTs=0;requestAnimationFrame(frame)}});
+addEventListener('pagehide',function(){try{var s=cam.srcObject;s&&s.getTracks().forEach(function(t){t.stop()})}catch(e){}});
+/* ---- install: works offline once added to the home screen ---- */
+var deferred=null,standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+if(standalone){$('how').hidden=true}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('inst').hidden=false});
+$('inst').addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice&&deferred.userChoice.then(function(){deferred=null;$('inst').hidden=true})});
+addEventListener('appinstalled',function(){$('inst').hidden=true;say('Installed. Look for Key Blaster on your home screen.')});
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})}catch(e){}}
+window.__kb={shoot:shoot,state:function(){return{score:score,left:left,targets:T.length,sensors:sensors,running:running,yaw:yaw,pitch:pitch}},aim:function(){var t=T[0];if(t){ty=t.y;tp=t.p+0}return !!t},snap:function(){yaw=ty;pitch=tp}};
+})();
+</script>
+</body>
+</html>

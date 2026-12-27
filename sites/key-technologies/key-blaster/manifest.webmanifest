@@ -1,0 +1,16 @@
+{
+  "name": "Key Blaster",
+  "short_name": "Key Blaster",
+  "description": "A camera game: blast floating balloons and golden keys around you. Made by AI/SI tools at Key Technologies.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1826",
+  "theme_color": "#0b1826",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

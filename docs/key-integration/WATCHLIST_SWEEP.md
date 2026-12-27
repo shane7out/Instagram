@@ -133,3 +133,6 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Tacos del Barrio (handle @tacosdelbarrio, partly cut off; sponsor on El Barba's Christmas outreach flyer) | @el_barbas_hotdogs_lasvegas (own profile, post) | 2026-12 | not checked | no |
 | Carne Seca El Compa (handle @carneseca_elcompa, tagged in Pollos El Belikin's bio) | @polloselbelikin (bio) | 2026-12 | not checked | no |
 | Seared Vegas (Las Vegas Cajun cuisine, handle @searedvegas) | @lvfoodiegang, @thatc0mpt0nf00die (collaborator on the same post) | 2026-12 | YES, in the Sept 2026 backup (@searedvegas; live not checked) | no |
+| GEN X Korean BBQ House, Sahara (5125 W Sahara Ave, Las Vegas, NV 89146; hosting dates Dec 23 and Dec 26-27) | DM to Shane's account from Chubby Group (screenshot 2026-12-27) | 2026-12 | not checked | no |
+| GEN X Korean BBQ House, Miracle Mile (3663 S Las Vegas Blvd Ste 580, Las Vegas, NV 89109; opening expected Dec 29) | DM to Shane's account from Chubby Group (screenshot 2026-12-27) | 2026-12 | not checked | no |
+| Chubby Cattle (Chubby Group; Instagram handle begins chubbycattlebb, cut off in the screenshot, handle not guessed) | DM to Shane's account from Chubby Group (screenshot 2026-12-27) | 2026-12 | not checked | no |

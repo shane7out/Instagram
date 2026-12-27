@@ -7,17 +7,12 @@
   "blurb": "Hibachi catering and takeout for private parties and corporate events, per its Instagram bio. Invited to join. Not a partner yet.",
   "noapp": true,
   "addr": [
-   "6300 W Charleston Blvd Ste 170, Las Vegas, NV 89146",
    "3654 E Flamingo Rd Ste 12, Las Vegas, NV"
   ],
   "zips": [
-   "89146"
+   "89121"
   ],
   "pts": [
-   {
-    "lat": 36.1594295,
-    "lng": -115.230887
-   },
    {
     "lat": 36.1147968,
     "lng": -115.1481593

@@ -5,10 +5,17 @@ Positions came from OpenStreetMap address lookups (ODbL, once, at build time). R
 import json, os
 H = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.abspath(os.path.join(H, '..', '..', '..', '..', 'sites', 'key-technologies'))
 geo = json.load(open(os.path.join(H, 'lv-geo.json'))); soon = json.load(open(os.path.join(H, 'soon.json')))
-stops = [{'id': 'jm-boulder', 'n': "Johnny Mac's, Boulder Highway", 'k': 'Sports bar and grill', 'p': geo['johnnymacs-boulder'], 's': 'on', 'a': '842 S Boulder Hwy, Henderson'},
-         {'id': 'jm-water', 'n': "Johnny Mac's, Water Street", 'k': 'Sports bar and grill', 'p': geo['johnnymacs-water'], 's': 'on', 'a': '117 S Water Street, Henderson'}]
 by = {e['id']: e for e in soon}
-order = ['vanilla-rice', 'vanilla-rice-1', 'tt-terrace', 'ricks-bbq', 'delilah', 'ambrosia', 'ocean-prime', 'panevino', 'smash-bros', 'poke-heaven', 'vitos-tacos', 'milk-cow', 'mini-grand-prix', 'aspire-coffee', 'mia-ava']
+stops = []
+def add(k, n, kind, addr, status):
+    stops.append({'id': k, 'n': n, 'k': kind, 'p': geo[{'jm-boulder': 'johnnymacs-boulder', 'jm-water': 'johnnymacs-water', 'jm-cedar': 'johnnymacs-cedar'}.get(k, k)], 's': status, 'a': addr})
+# Shane 2026-12-27: Vanilla Rice first (one location, Flamingo), then Johnny Mac's (three), then the rest
+e = by['vanilla-rice']; add('vanilla-rice', e['name'], e.get('kind', ''), '3654 E Flamingo Rd Ste 12, Las Vegas', 'inv')
+add('jm-boulder', "Johnny Mac's, Boulder Highway", 'Sports bar and grill', '842 S Boulder Hwy, Henderson', 'on')
+add('jm-water', "Johnny Mac's, Water Street", 'Sports bar and grill', '117 S Water Street, Henderson', 'on')
+add('jm-cedar', "Johnny Mac's, Cedar City", 'Sports bar and grill', '2605 N Main St #130, Cedar City, UT', 'on')
+
+order = ['ay-mexican-food', 'tt-terrace', 'ricks-bbq', 'delilah', 'ambrosia', 'ocean-prime', 'panevino', 'smash-bros', 'poke-heaven', 'vitos-tacos', 'milk-cow', 'mini-grand-prix', 'aspire-coffee', 'mia-ava']
 for k in order:
     base = k.replace('-1', ''); e = by[base]
     if k not in geo: continue

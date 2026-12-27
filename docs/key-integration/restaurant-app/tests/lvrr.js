@@ -16,6 +16,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok(await p.$eval('#join', e => !e.hidden), w + ' join form shown first');
     ok(await p.$eval('#wallet', e => !e.hidden) && await p.$eval('#demoBanner', e => !e.hidden) && (await p.$$('#credits .gflip')).length === NB, w + ' visitors see a demo wallet with every card before they join');
     ok((await p.$$('#list .card')).length === NB, w + ' every business listed (two open, the rest invited)');
+    ok(JSON.stringify((await p.$$eval('#credits .gwrap', a => a.map(n => n.getAttribute('data-r')))).slice(0, 2)) === JSON.stringify(['vanilla-rice', 'johnnymacs']), w + ' the first cards are Vanilla Rice, then Johnny Mac\'s')
     ok(await p.$eval('#list', e => /Johnny Mac/.test(e.textContent) && /Vanilla Rice/.test(e.textContent) && /Gift card only/.test(e.textContent) && /Panevino/.test(e.textContent) && /Invited/.test(e.textContent)), w + ' names and example label');
     const clash = await p.evaluate(() => [...document.querySelectorAll('.gwrap')].map(g => { const c = g.querySelector('.gflip .gcard.front, .gflip>.gcard'); const tp = c.querySelector('.gtop'), nm = c.querySelector('.gnm'), bt = c.querySelector('.gbot'); if (!tp || !nm || !bt) return null; const a = tp.getBoundingClientRect(), n = nm.getBoundingClientRect(), z = bt.getBoundingClientRect(); return (n.top < a.bottom - 1 || n.bottom > z.top + 1) ? g.getAttribute('data-r') : null }).filter(Boolean));
     /* globe, scratch card, gift card and tour */
@@ -34,9 +35,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.evaluate(() => { window.__sndHits = 0; const o = window.__lvScratch; window.__lvScratch = function () { window.__sndHits++; return o.apply(this, arguments) } });
     await scr(1); ok(/pick 2/i.test(await p.textContent('#tkMsg')), w + ' the first scratch is pick 1 and asks for pick 2'); await scr(2); await p.waitForTimeout(1200);
     ok(await p.$$eval('#join input[type=text],#join input[type=email],#join input[type=tel]', a => a.every(i => i.getBoundingClientRect().height >= 44)), w + ' every box in the join form is a comfortable size (email and phone too)');
-    await p.$eval('#fly', c => c.scrollIntoView({ block: 'center' }));
-    await p.waitForFunction(() => { const c = document.getElementById('flyCap'); return c && /Las Vegas Boulevard|Johnny|Vanilla|United/.test(c.textContent) }, null, { timeout: 40000 }).catch(() => {}); ok(/United States|Las Vegas Boulevard|Johnny Mac|Vanilla Rice|Tea Terrace/.test(await p.textContent('#flyCap')), w + ' the flyover is running and names where it is (' + (await p.textContent('#flyCap')).slice(0, 30) + ')');
-    ok(!(await p.$('#flyCtl, #flyPlay, #flyNext, #flyPrev')), w + ' the flyover has no Back, Pause or Next buttons');
+    ok(!(await p.$eval('#fly', c => c.offsetWidth > 0)) && (await p.$$('#globe')).length === 1, w + ' the cartoon flat-map flyover is gone; the Earth stays')
     ok(await p.evaluate(() => window.__sndHits > 3), w + ' scratching makes the scratch sound');
     ok((await p.$$('#tkHost .tkspot.open')).length === 2 && (await p.$$('#tkHost .tkspot.lock')).length === 8, w + ' after 2 picks the other 8 are locked');
     const t2 = await p.textContent('#tkMsg'), shown2 = await p.$$eval('#tkHost .tkspot.open .tkval', a => a.map(e => +e.dataset.keys));
@@ -53,7 +52,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok(/Maya/.test(await p.textContent('#buyForm .bgprev')) && /\$50/.test(await p.textContent('#buyForm .bgprev')), w + ' the gift card preview shows the name and the amount');
     await p.click('#buyForm .btn'); ok(/demo/i.test(await p.textContent('#buyForm .bgout')) && !(await p.$('#buyForm input[autocomplete*=cc], #buyForm input[name*=card]')), w + ' sending a gift card says demo and asks for no card number');
     await p.waitForSelector('#tour:not([hidden])', { timeout: 40000 }); await p.waitForTimeout(500); const n1 = await p.textContent('#tName');
-    ok(/google\.com\/maps\?q=.*&z=\d+/.test(await p.$eval('#tmB', f => f.src)) || /google\.com\/maps\?q=.*&z=\d+/.test(await p.$eval('#tmA', f => f.src)), w + ' the tour starts by itself after the Earth zooms in, with a real map by address');
+    ok(/google\.com\/maps\?q=.*&t=h&z=\d+/.test(await p.$eval('#tmB', f => f.src)) || /google\.com\/maps\?q=.*&t=h&z=\d+/.test(await p.$eval('#tmA', f => f.src)), w + ' the tour starts by itself after the Earth zooms in, with a real satellite map by address');
     await p.click('#tNext'); await p.waitForTimeout(300); ok(n1 !== await p.textContent('#tName'), w + ' the tour moves to the next business');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), w + ' no sideways scroll with the tour open');
     ok(clash.length === 0, w + ' on every card the name line sits clear of the title and the amount (' + clash.join(',') + ')');
@@ -107,7 +106,8 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     const ids0 = async () => p.$$eval('#credits .gwrap', a => a.map(n => n.getAttribute('data-r')));
     const expMap = await p.evaluate(() => JSON.parse(localStorage.getItem('lvrr_demo_v1')).exp);
     const byExp = Object.keys(expMap).sort((a, b) => expMap[a] - expMap[b]);
-    ok(JSON.stringify(await ids0()) === JSON.stringify(byExp), w + ' cards start with the soonest to expire on top');
+    const feat = ['vanilla-rice', 'johnnymacs'], byStart = feat.concat(byExp.filter(i => !feat.includes(i)));
+    ok(JSON.stringify(await ids0()) === JSON.stringify(byStart), w + ' cards start with Vanilla Rice, then Johnny Mac\'s, then the soonest to expire');
     await p.click('#uname'); await p.fill('.unin', 'Sam Test'); await p.keyboard.press('Enter'); await p.waitForTimeout(300);
     ok((await p.$$eval('.gflip .front .gnm', a => a.every(n => n.textContent === 'Sam Test'))) && (await p.textContent('#uname')) === 'Sam Test', w + ' typing the name once puts it on every card');
     await p.click('.gflip .front .gnm'); await p.fill('.gnmin', 'Pat'); await p.keyboard.press('Enter'); await p.waitForTimeout(300);

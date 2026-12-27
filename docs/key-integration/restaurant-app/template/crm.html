@@ -1,45 +1,46 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><style>html,body{background:#f5f7fa}</style>
+<meta charset="utf-8"><style>html,body{background:#0c3a20}</style>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none';">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>{{name}} Nearby businesses | KeyTechnologies.si</title>
-<meta name="theme-color" content="#0b1826">
+<meta name="theme-color" content="#0b3d1f">
 <link rel="stylesheet" href="/fonts/lato.css">
-<style>:root{--ink:#fff;--mute:rgba(255,255,255,.62);--blue:#1493FF}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none;background:#f5f7fa}
-body{margin:0;background:#f5f7fa;color:#0b1826;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.4;min-height:100vh;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0b1826;border-bottom:1px solid rgba(20,147,255,.15)}.top img{width:42px;height:42px;object-fit:contain}.top b{flex:1;color:#fff;font-size:17px;font-weight:800;line-height:1.1}.top b small{display:block;margin-top:2px;color:#90CAF9;font-size:11px;font-weight:600}
-.top a{min-height:38px;padding:0 12px;border:1.5px solid rgba(20,147,255,.4);border-radius:10px;color:#fff;font-size:14px;font-weight:700;text-decoration:none;display:flex;align-items:center}
-main{max-width:680px;margin:0 auto;padding:0 0 48px;display:flex;flex-direction:column}
-.note{margin:12px 14px 0;padding:10px 12px;border:1.5px dashed rgba(20,147,255,.5);border-radius:10px;font-weight:600;font-size:14px;color:#0b1826;text-align:center;background:#e8f2ff}
+<style>:root{--deep:#0b3d1f;--green:#0f5d34;--bright:#06722f;--cream:#e2f0e6;--edge:#8fbfa0;--ink:#1d1a12;--mute:#4f6a5a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none;color-scheme:dark;background:#0c3a20}
+body{margin:0;background:#0c3a20 linear-gradient(180deg,#0e4426,#082d17);color:var(--cream);font:400 17px/1.4 Lato,system-ui,-apple-system,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#06240f;border-bottom:3px solid var(--edge)}.top img{width:42px;height:42px;object-fit:contain}.top b{flex:1;font:900 17px/1.1 Lato,system-ui,sans-serif;color:#fff}.top b small{display:block;margin-top:2px;font:800 12px Lato,sans-serif;color:#9fd9b3}
+.top a{min-height:40px;padding:0 14px;border:2px solid var(--edge);border-radius:10px;color:var(--cream);font:900 14px Lato,sans-serif;text-decoration:none;display:flex;align-items:center}
+main{max-width:680px;margin:0 auto;padding:14px 14px 56px;display:flex;flex-direction:column;gap:14px}
+.note{padding:10px 12px;border:2px dashed #6fd9a0;border-radius:12px;font-weight:700;font-size:15px;color:#fff;text-align:center}
 .stats{display:none}
-.bar{background:#0b1826;padding:10px 14px 14px;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.card{background:var(--cream);color:var(--ink);border:2px solid var(--edge);border-radius:16px;padding:14px 16px;box-shadow:0 8px 22px rgba(0,0,0,.32)}
+.card h3{margin:0 0 6px;font:900 20px/1.2 Lato,sans-serif;color:var(--green)}.muted{color:var(--mute);font-size:15px;font-weight:600}
+label{display:block;margin:12px 0 4px;font:800 14px Lato,sans-serif;color:var(--mute)}
+select{font-size:15px!important;padding-right:6px!important}input,select,textarea{width:100%;padding:11px 12px;border:2px solid var(--edge);border-radius:12px;background:#fbfdfb;color:var(--ink);font:700 16px Lato,system-ui,sans-serif}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--bright);box-shadow:0 0 0 3px rgba(6,114,47,.18)}textarea{min-height:92px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:9px 14px;min-height:40px;border:2px solid #06201c;border-radius:12px;background:var(--bright);color:#fff;font:900 14px Lato,sans-serif;cursor:pointer;text-decoration:none;text-align:center}.btn:active{filter:brightness(.88)}
+.btn.alt{background:#fbfdfb;color:var(--green);border-color:var(--edge)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.barw{background:rgba(0,0,0,.22);border:2px solid rgba(143,191,160,.35);border-radius:16px;padding:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{padding:8px 14px;border:0;border-radius:10px;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;opacity:.9;background:#2E4057;font-family:inherit}
-.chips button[data-k=all]{background:#1a3a6b}.chips button[data-k=new]{background:#283593}.chips button[data-k=dm]{background:#1565C0}.chips button[data-k=replied]{background:#0277BD}.chips button[data-k=interested]{background:#00838F}.chips button[data-k=notint]{background:#AD1457}.chips button[data-k=followup]{background:#00695C}.chips button[data-k=bad]{background:#6A1B9A}.chips button[data-k=dnc]{background:#37474F}
-.chips button[aria-pressed=true]{outline:3px solid #fff;box-shadow:0 0 0 3px rgba(255,255,255,.5);opacity:1}
-.card{margin:10px 14px 0;border-radius:14px;padding:13px 14px;background:#0d1f35;border:1.5px solid rgba(20,147,255,.13);color:#fff}
-.card h3{margin:0 0 5px;font-size:20px;font-weight:900;line-height:1.2;color:#fff}.muted{color:var(--mute);font-size:14px;font-weight:600}
-.card.biz .muted{color:#fff;opacity:.85}
-label{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:#90CAF9}
-input,select,textarea{width:100%;padding:10px;border:1.5px solid rgba(20,147,255,.25);border-radius:10px;background:#0b1826;color:#fff;font:600 16px inherit;font-family:inherit}input:focus,select:focus,textarea:focus{outline:0;border-color:#1493FF;box-shadow:0 0 0 3px rgba(20,147,255,.18)}input::placeholder{color:rgba(111,188,255,.45)}textarea{min-height:92px;resize:vertical}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 13px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;border:0;color:#fff;background:#1493FF;font-family:inherit;min-height:38px}.btn:active{filter:brightness(.8)}
-.btn.alt{background:#1B2E4A;color:#fff}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
-.card.biz .row .btn{flex:0 0 auto}
-.btn-edit{background:#0277BD}.btn-editig{background:#1565C0}.btn-dm{background:#2E7D32}.btn-dm.marked{background:#388E3C}.btn-flagdm{background:#78909C}.btn-flagdm.ready{background:#2E7D32;box-shadow:0 0 0 3px rgba(46,125,50,.3)}
-.btn-bad{background:rgba(123,31,162,.15);color:#CE93D8;border:2px solid rgba(123,31,162,.4)}.btn-bad.flagged{background:#7B1FA2;color:#fff;border:2px solid #fff}
-.btn-yes{background:#00838F;font-size:18px;padding:6px 12px;opacity:.45}.btn-yes.flagged{opacity:1}.btn-no{background:#AD1457;font-size:18px;padding:6px 12px;opacity:.45}.btn-no.flagged{opacity:1}
-.btn-fu{background:#fff;color:#00695C;border:2px solid #00695C}.btn-fu.flagged{background:#00695C;color:#fff}.btn-dnc{background:#37474F}.btn-dnc.flagged{background:#37474F;box-shadow:0 0 0 2.5px #fff}
-.num{font-size:13px;font-weight:700;color:rgba(255,255,255,.4)}
-.dmstamp{margin:6px 0 2px;font-size:13px;font-weight:700;color:#90CAF9}
-.st{display:none}
-.search{background:#0b1826;padding:8px 14px 12px;display:grid;grid-template-columns:1fr;gap:8px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b1826;border:1px solid rgba(20,147,255,.3);box-shadow:0 4px 20px rgba(20,147,255,.2);color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;z-index:20;text-align:center;max-width:90vw}.hide{display:none!important}
-.foot{margin:14px 14px 0;color:#5a6b80;text-align:center;font-size:13px}
+.chips button{padding:9px 14px;border:2px solid rgba(255,255,255,.0);border-radius:12px;color:#fff;font:900 14px Lato,sans-serif;cursor:pointer;background:#24704a;opacity:.92}
+.chips button[data-k=all]{background:#1b5e3b}.chips button[data-k=new]{background:#2c7d52}.chips button[data-k=dm]{background:#0f5d34}.chips button[data-k=replied]{background:#2f8a57}.chips button[data-k=interested]{background:#06722f}.chips button[data-k=notint]{background:#2d5a40}.chips button[data-k=followup]{background:#1f7a4a}.chips button[data-k=bad]{background:#1d4a31}.chips button[data-k=dnc]{background:#16372a}
+.chips button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35);opacity:1}
+.biz .num{font:800 13px Lato,sans-serif;color:var(--mute)}.biz h3{font-size:21px}.biz .info{color:var(--ink);font-weight:700}
+.biz .row .btn{flex:0 0 auto}
+.btn-edit{background:#0f5d34}.btn-editig{background:#1f7a4a}.btn-dm{background:var(--bright)}.btn-dm.marked{background:#2f8a4a}.btn-flagdm{background:#3f8a5f}.btn-flagdm.ready{background:var(--bright);box-shadow:0 0 0 3px rgba(6,114,47,.3)}
+.btn-bad{background:#fbfdfb;color:var(--green);border-color:var(--edge)}.btn-bad.flagged{background:#1d4a31;color:#fff;border-color:#06201c}
+.btn-yes{background:var(--bright);font-size:18px;padding:6px 14px;opacity:.45}.btn-yes.flagged{opacity:1}.btn-no{background:#2d5a40;font-size:18px;padding:6px 14px;opacity:.45}.btn-no.flagged{opacity:1}
+.btn-fu{background:#fbfdfb;color:var(--green);border-color:var(--edge)}.btn-fu.flagged{background:#1f7a4a;color:#fff;border-color:#06201c}.btn-dnc{background:#16372a}.btn-dnc.flagged{box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.dmstamp{margin:8px 0 0;font:800 14px Lato,sans-serif;color:var(--green)}
+.found{margin:12px 2px 0;color:var(--green);font:800 15px Lato,sans-serif}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#06240f;border:2px solid var(--edge);color:#fff;border-radius:12px;padding:10px 16px;font:800 15px Lato,sans-serif;z-index:20;text-align:center;max-width:90vw}.hide{display:none!important}
+.foot{color:#cfe3d3;text-align:center;font-size:14px;margin:4px 6px 0}
+#list{display:flex;flex-direction:column;gap:14px}
+@media (max-width:380px){.two{grid-template-columns:1fr}}
 </style>
 <script src="/key-platform/rr-auth.js?v=faceid2"></script><script><!--INCLUDE pingate.js--></script>
 </head>
@@ -52,7 +53,8 @@ input,select,textarea{width:100%;padding:10px;border:1.5px solid rgba(20,147,255
 <a id="add"></a><div class="card" id="addBox" hidden><h3>Add a business</h3><p class="muted">Add a business you found. It is saved on this device and joins the list below.</p><label for="aName">Business name</label><input id="aName" maxlength="80" autocomplete="off"><label for="aType">Kind of business</label><input id="aType" maxlength="40" autocomplete="off"><label for="aAddr">Address</label><input id="aAddr" maxlength="100" autocomplete="off"><label for="aPh">Phone</label><input id="aPh" type="tel" maxlength="20" autocomplete="off"><label for="aIg">Instagram handle</label><input id="aIg" maxlength="30" autocomplete="off" autocapitalize="none"><label for="aLoc">Near</label><select id="aLoc"></select><label for="aMi">Miles away</label><input id="aMi" type="number" min="0" max="5" step="0.1" value="1"><div class="row"><button class="btn" id="aSave" type="button">Add to the list</button></div><p class="muted" id="aMsg" role="status"></p></div>
 <div class="stats" id="stats"></div>
 <div class="card"><h3>Your message</h3><p class="muted">Pick a message, then copy it for any business. You press send yourself: nothing is sent for you.</p><label for="tpl">Message</label><select id="tpl"></select><label for="prev">Preview</label><textarea id="prev" readonly aria-label="Message preview"></textarea></div>
-<div class="bar"><div class="chips" id="chips"></div></div><div class="search"><input id="q" type="search" placeholder="Search name or type" autocomplete="off" aria-label="Search"><select id="loc" aria-label="Near"></select></div>
+<div class="card" id="findCard"><h3>Find businesses near a location</h3><p class="muted">Pick which location, how far to look, and search by name or kind of business.</p><div class="two"><div><label for="loc">Near</label><select id="loc"></select></div><div><label for="rad">Within</label><select id="rad"><option value="1">1 mile</option><option value="2">2 miles</option><option value="3">3 miles</option><option value="5" selected>5 miles</option></select></div></div><label for="q">Search</label><input id="q" type="search" placeholder="Name or kind of business" autocomplete="off" aria-label="Search"><p class="found" id="found" role="status"></p></div>
+<div class="barw"><div class="chips" id="chips"></div></div>
 <div id="list"></div>
 <p class="foot">Never message a business that asked you to stop, and keep your do-not-contact list. Instagram does not allow automatic messages, so this tool only copies the words and opens the profile.</p>
 </main>
@@ -76,11 +78,11 @@ function nameOf(r){var x=S[r.num];return (x&&x.name)||r.name}function igOf(r){va
 function btn(cls,txt,fn,title){var b=el('button','btn '+cls,txt);b.type='button';if(title)b.title=title;b.addEventListener('click',fn);return b}
 function refresh(){stats();chips();draw()}
 function setSt(r,v){put(r,'status',stOf(r)===v?'new':v);refresh()}
-function draw(){var L=$('list');L.textContent='';var q=$('q').value.trim().toLowerCase(),lc=$('loc').value;var rows=DATA.filter(function(r){return (filt==='all'||stOf(r)===filt)&&(lc==='all'||r.loc===lc)&&(!q||(nameOf(r)+' '+r.type).toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return a.miles-b.miles});
- if(!rows.length)L.appendChild(el('div','card muted','No businesses match.'));
+function draw(){var L=$('list');L.textContent='';var q=$('q').value.trim().toLowerCase(),lc=$('loc').value;var rad=parseFloat($('rad').value)||5;var rows=DATA.filter(function(r){return (filt==='all'||stOf(r)===filt)&&(lc==='all'||r.loc===lc)&&r.miles<=rad&&(!q||(nameOf(r)+' '+r.type).toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return a.miles-b.miles});
+ $('found').textContent=rows.length+(rows.length===1?' business':' businesses')+' within '+rad+(rad===1?' mile':' miles')+(lc==='all'?' of any of our locations':' of '+(LOCS[lc]||''));if(!rows.length)L.appendChild(el('div','card muted','No businesses match.'));
  rows.forEach(function(r){var c=el('div','card biz');c.dataset.num=r.num;var nm=nameOf(r),ig=igOf(r),s=stOf(r),x=S[r.num]||{};
   c.appendChild(el('div','num','#'+r.num+' \u00b7 '+r.miles+' mi from '+(LOCS[r.loc]||'')));c.appendChild(el('h3','rname',nm));c.appendChild(el('div','muted',r.type+' \u00b7 '+r.addr));
-  var line=el('div','muted');var a=el('a',null,r.ph);a.href='tel:'+r.ph.replace(/\D/g,'');a.style.color='#90CAF9';line.appendChild(a);if(ig){line.appendChild(document.createTextNode('  \u00b7  '));var ia=el('a',null,'@'+ig);ia.href='https://www.instagram.com/'+ig+'/';ia.target='_blank';ia.rel='noopener noreferrer';ia.style.color='#90CAF9';line.appendChild(ia)}c.appendChild(line);
+  var line=el('div','muted');var a=el('a',null,r.ph);a.href='tel:'+r.ph.replace(/\D/g,'');a.style.color='#0f5d34';line.appendChild(a);if(ig){line.appendChild(document.createTextNode('  \u00b7  '));var ia=el('a',null,'@'+ig);ia.href='https://www.instagram.com/'+ig+'/';ia.target='_blank';ia.rel='noopener noreferrer';ia.style.color='#0f5d34';line.appendChild(ia)}c.appendChild(line);
   var r1=el('div','row');
   r1.appendChild(btn('btn-edit','Edit Name',function(){var v=prompt('Business name',nm);if(v&&v.trim()){put(r,'name',v.trim().slice(0,80));refresh()}}));
   r1.appendChild(btn('btn-editig','Edit IG',function(){var v=prompt('Instagram handle (no @)',ig);if(v!==null){put(r,'ig',v.replace(/^@/,'').replace(/[^A-Za-z0-9._]/g,''));refresh()}}));
@@ -106,7 +108,7 @@ $('bReport').addEventListener('click',report);$('bAdd').addEventListener('click'
 $('aSave').addEventListener('click',function(){var nm=plain($('aName').value);if(!nm){$('aMsg').textContent='Type the business name first.';return}var ig=plain($('aIg').value).replace(/^@/,'').replace(/[^A-Za-z0-9._]/g,''),mi=parseFloat($('aMi').value);if(isNaN(mi)||mi<0)mi=1;
  var ex=S._extra||[],n=900001+ex.length;var r={num:n,name:nm,type:plain($('aType').value)||'Business',loc:$('aLoc').value,miles:Math.round(mi*10)/10,addr:plain($('aAddr').value),ph:plain($('aPh').value),ig:ig};ex.push(r);S._extra=ex;sv(S);DATA.push(r);['aName','aType','aAddr','aPh','aIg'].forEach(function(i){$('i'===i?i:i).value=''});$('aMsg').textContent=nm+' was added to the list.';stats();chips();draw();toast('Added')});
 if(location.hash==='#report')report();else if(location.hash==='#add')openAdd();
-t.addEventListener('change',prev);$('q').addEventListener('input',draw);lc.addEventListener('change',draw);prev();stats();chips();draw();
+t.addEventListener('change',prev);$('q').addEventListener('input',draw);lc.addEventListener('change',function(){S._loc=lc.value;sv(S);draw()});$('rad').addEventListener('change',function(){S._rad=$('rad').value;sv(S);draw()});if(S._rad)$('rad').value=S._rad;if(S._loc&&[].some.call(lc.options,function(o){return o.value===S._loc}))lc.value=S._loc;prev();stats();chips();draw();
 })();
 </script>
 <script><!--INCLUDE lastwords.js--></script>

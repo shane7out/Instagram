@@ -10,7 +10,7 @@
  "instagram": "vanillaricelv",
  "tagline": "Hibachi &bull; Catering &bull; Takeout",
  "loc_summary": "Two locations in Las Vegas",
- "defaultLocation": "charleston",
+ "defaultLocation": "flamingo",
  "timezone": "America/Los_Angeles",
  "stateAbbr": "NV",
  "helper": {
@@ -69,13 +69,12 @@
  ],
  "botWhereWords": [
   "las vegas",
-  "charleston",
   "flamingo"
  ],
  "ownerCsvName": "vanilla-rice-guests.csv",
  "sample": {
-  "zip": "89146",
-  "zip2": "89121",
+  "zip": "89121",
+  "zip2": "89146",
   "farCity": "Henderson",
   "farZip": "89015",
   "receiptLines": [
@@ -85,7 +84,7 @@
   ]
  },
  "legal": {
-  "address": "6300 W Charleston Blvd Ste 170, Las Vegas, Nevada 89146",
+  "address": "3654 E Flamingo Rd Ste 12, Las Vegas, Nevada",
   "effective": "December 18, 2026",
   "state": "Nevada",
   "county": "Clark County, Nevada",
