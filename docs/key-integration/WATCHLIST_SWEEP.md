@@ -92,3 +92,9 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Dark Moon Coffee Roasters | @fantazticfood (reel) | 2026-12 | not checked | no |
 | Momofuku | @dongkyuverymuch (story highlight) | 2026-12 | not checked | no |
 | Gaze by RL | @dongkyuverymuch (story highlight) | 2026-12 | not checked | no |
+| Taste of Gujurat (Indian) | @nothingtodolveats (pinned post) | 2026-12 | not checked | no |
+| Sukoshi (Christmas shopping reel) | @ak.lv.foodie (reel) | 2026-12 | not checked | no |
+| Philhouse (Filipino grocery and food, Paskong Pinoy) | @detdetdaily (reel) | 2026-12 | not checked | no |
+| A Filipino happy hour spot (name to confirm) | @detdetdaily (reel) | 2026-12 | not checked | no |
+| A Summerlin BBQ spot (name to confirm) | @detdetdaily (post) | 2026-12 | not checked | no |
+| The Pottery Shop | @detdetdaily (reel) | 2026-12 | not checked | no |
