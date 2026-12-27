@@ -710,7 +710,7 @@ function draw(){var t=tNow,c=cam(t),h=c.h;x.clearRect(0,0,PX,PX);var g=x.createR
  if(c.S>400&&c.S<30000){var q2=PR(-115.14,36.17,c);var tw2=Math.min(1,(c.S-400)/600)*Math.min(1,(30000-c.S)/9000);x.globalAlpha=tw2;var lx=q2[0]+12*K,al='left';if(lx>PX*.62){lx=q2[0]-12*K;al='right'}x.textAlign=al;label('Las Vegas',lx+(al==='right'?0:0),q2[1]-10*K,15*K,'#fff');x.globalAlpha=1}
  var txt,sub;if(h.kind==='us'){txt='The United States';sub='Every state'}else if(h.kind==='strip'){txt='Las Vegas Boulevard';sub='The Strip'}else{var s=D.stops[h.stop];txt=s.n;sub=(s.s==='on'?'On Key Rewards':'Invited, not a partner yet')+' \u00b7 '+s.a}
  sparks(dtDraw);if(cap&&cap.dataset.k!==txt){cap.dataset.k=txt;cap.textContent='';var b=document.createElement('b');b.textContent=txt;var sp=document.createElement('span');sp.textContent=sub;cap.appendChild(b);cap.appendChild(sp)}}
-function frame(ts){if(!running)return;var dt=lastTs?Math.min((ts-lastTs)/1000,.1):0;lastTs=ts;dtDraw=dt||.033;if(playing&&!reduce){tNow+=dt;if(tNow>=TOT){tNow=0;lastStop=-1}}
+function frame(ts){if(!running)return;if(!vis){lastTs=0;requestAnimationFrame(frame);return}var dt=lastTs?Math.min((ts-lastTs)/1000,.1):0;lastTs=ts;dtDraw=dt||.033;if(playing&&!reduce){tNow+=dt;if(tNow>=TOT){tNow=0;lastStop=-1}}
  if(vis&&D&&SH.length)draw();requestAnimationFrame(frame)}
 function start(){if(running||!D||!SH.length){if(!running)setTimeout(start,400);return}running=true;fc.style.opacity='1';window.__lvGlobeOff=true;lastTs=0;requestAnimationFrame(frame);if(reduce)draw()}
 window.__lvFlyStart=start;

@@ -33,6 +33,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.evaluate(() => { window.__sndHits = 0; const o = window.__lvScratch; window.__lvScratch = function () { window.__sndHits++; return o.apply(this, arguments) } });
     await scr(1); ok(/pick 2/i.test(await p.textContent('#tkMsg')), w + ' the first scratch is pick 1 and asks for pick 2'); await scr(2); await p.waitForTimeout(1200);
     ok(await p.$$eval('#join input[type=text],#join input[type=email],#join input[type=tel]', a => a.every(i => i.getBoundingClientRect().height >= 44)), w + ' every box in the join form is a comfortable size (email and phone too)');
+    await p.$eval('#fly', c => c.scrollIntoView({ block: 'center' }));
     await p.waitForFunction(() => { const c = document.getElementById('flyCap'); return c && /Las Vegas Boulevard|Johnny|Vanilla|United/.test(c.textContent) }, null, { timeout: 40000 }).catch(() => {}); ok(/United States|Las Vegas Boulevard|Johnny Mac|Vanilla Rice|Tea Terrace/.test(await p.textContent('#flyCap')), w + ' the flyover is running and names where it is (' + (await p.textContent('#flyCap')).slice(0, 30) + ')');
     ok(!(await p.$('#flyCtl, #flyPlay, #flyNext, #flyPrev')), w + ' the flyover has no Back, Pause or Next buttons');
     ok(await p.evaluate(() => window.__sndHits > 3), w + ' scratching makes the scratch sound');
