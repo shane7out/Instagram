@@ -567,16 +567,29 @@ const DAYMS = 86400000, HRMS = 3600000;
   // =====================================================================
   // 9. THINGS THAT STAY OPEN ON PURPOSE (restaurant portal, registry, coupons, directory)
   // =====================================================================
-  await t('catalog: create an item (restaurant / admin)', 'anon', 'PUT', L + 'catalog/van/bowl1', { itemName: 'Free Chicken Bowl', pointCost: 20, active: true }, true);
-  await t('catalog: exactly 15 points is accepted', 'anon', 'PUT', L + 'catalog/van/min15', { itemName: 'Free Plate', pointCost: 15, active: true }, true);
-  await t('catalog: 10 points is refused', 'anon', 'PUT', L + 'catalog/van/cheap', { itemName: 'Free Drink', pointCost: 10, active: true }, false);
-  await t('catalog: lowering an existing offer to 14 is refused', 'anon', 'PATCH', L + 'catalog/van/bowl1', { pointCost: 14 }, false);
-  await t('catalog: switching an offer off still works', 'anon', 'PATCH', L + 'catalog/van/bowl1', { active: false }, true);
-  await t('catalog: delete one item', 'anon', 'DELETE', L + 'catalog/van/min15', undefined, true);
+  await t('catalog: a stranger cannot create an item', 'anon', 'PUT', L + 'catalog/van/hack1', { itemName: 'Free Everything', pointCost: 20, active: true }, false);
+  await t('catalog: the owner creates an item (admin tool)', 'owner', 'PUT', L + 'catalog/van/bowl1', { itemName: 'Free Chicken Bowl', pointCost: 20, active: true }, true);
+  await t('catalog: exactly 15 points is accepted', 'owner', 'PUT', L + 'catalog/van/min15', { itemName: 'Free Plate', pointCost: 15, active: true }, true);
+  await t('catalog: 10 points is refused', 'owner', 'PUT', L + 'catalog/van/cheap', { itemName: 'Free Drink', pointCost: 10, active: true }, false);
+  await t('catalog: lowering an existing offer to 14 is refused', 'owner', 'PATCH', L + 'catalog/van/bowl1', { pointCost: 14 }, false);
+  await t('catalog: a stranger cannot switch an offer off', 'anon', 'PATCH', L + 'catalog/van/bowl1', { active: false }, false);
+  await t('catalog: switching an offer off still works (owner)', 'owner', 'PATCH', L + 'catalog/van/bowl1', { active: false }, true);
+  await t('catalog: an absurd point cost is refused', 'owner', 'PUT', L + 'catalog/van/huge', { itemName: 'X', pointCost: 99999999, active: true }, false);
+  await t('catalog: a stranger cannot delete an item', 'anon', 'DELETE', L + 'catalog/van/min15', undefined, false);
+  await t('catalog: delete one item (owner)', 'owner', 'DELETE', L + 'catalog/van/min15', undefined, true);
   await t('catalog: wipe the whole catalog', 'anon', 'DELETE', L + 'catalog', undefined, false);
-  await t('restaurants: save a business + PIN', 'anon', 'PATCH', L + 'restaurants/van', { bizName: 'Vanilla Rice', pin: '1234', commissionPct: 15 }, true);
-  await t('directory: save a directory entry', 'anon', 'PATCH', L + 'directory/van', { bizName: 'Vanilla Rice', earnRate: 0.05, active: true }, true);
+  await t('restaurants: a stranger cannot save or change a business or its PIN', 'anon', 'PATCH', L + 'restaurants/van', { bizName: 'Vanilla Rice', pin: '0000', commissionPct: 0 }, false);
+  await t('restaurants: a stranger cannot delete a business', 'anon', 'DELETE', L + 'restaurants/van', undefined, false);
+  await t('restaurants: the owner saves a business + PIN', 'owner', 'PATCH', L + 'restaurants/van', { bizName: 'Vanilla Rice', pin: '1234', commissionPct: 15 }, true);
+  await t('restaurants: a commission above 100 is refused', 'owner', 'PATCH', L + 'restaurants/van', { commissionPct: 500 }, false);
+  await t('restaurants: a one-digit PIN is refused', 'owner', 'PATCH', L + 'restaurants/van', { pin: '1' }, false);
+  await t('restaurants: a stranger can still read the list (the restaurant portal needs it)', 'anon', 'GET', L + 'restaurants', undefined, true);
+  await t('directory: a stranger cannot save or change an entry', 'anon', 'PATCH', L + 'directory/van', { bizName: 'Vanilla Rice', earnRate: 9, active: true }, false);
+  await t('directory: the owner saves an entry', 'owner', 'PATCH', L + 'directory/van', { bizName: 'Vanilla Rice', earnRate: 0.05, active: true }, true);
   await t('directory: credit draw-down on redeem (member app)', 'anon', 'PUT', L + 'directory/van/creditRemaining', { '.sv': { increment: -10 } }, true);
+  await t('directory: a stranger cannot raise the credit', 'anon', 'PUT', L + 'directory/van/creditRemaining', 999999, false);
+  await t('directory: a stranger cannot raise the credit by increment', 'anon', 'PUT', L + 'directory/van/creditRemaining', { '.sv': { increment: 500 } }, false);
+  await t('directory: a stranger cannot wipe the credit field', 'anon', 'DELETE', L + 'directory/van/creditRemaining', undefined, false);
   await t('directory: credit set by the owner (admin tool)', 'owner', 'PUT', L + 'directory/van/creditRemaining', 400, true);
   await t('unknown spot under lvr_points (anonymous)', 'anon', 'PUT', L + 'mystery', { a: 1 }, false);
   await t('unknown spot under lvr_points (owner)', 'owner', 'PUT', L + 'mystery', { a: 1 }, false);
@@ -587,6 +600,9 @@ const DAYMS = 86400000, HRMS = 3600000;
   await t('coupons: wipe all claims', 'anon', 'DELETE', '/lvr_coupons/claims', undefined, false);
   await t('coupons: wipe all programs', 'anon', 'DELETE', '/lvr_coupons/programs', undefined, false);
   await t('instagram index: duplicate-check entry for a new sign-up', 'anon', 'PUT', '/lvr_instagram_index/someone', true, true);
+  await t('instagram index: a stranger cannot overwrite an existing entry', 'anon', 'PUT', '/lvr_instagram_index/someone', true, false);
+  await t('instagram index: a stranger cannot delete an entry', 'anon', 'DELETE', '/lvr_instagram_index/someone', undefined, false);
+  await t('instagram index: only true is accepted as the value', 'anon', 'PUT', '/lvr_instagram_index/other', 'abc', false);
   await t('instagram index: owner cleanup removes an entry', 'owner', 'DELETE', '/lvr_instagram_index/someone', undefined, true);
   await t('instagram index: wipe the index', 'anon', 'DELETE', '/lvr_instagram_index', undefined, false);
 

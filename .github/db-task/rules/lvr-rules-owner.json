@@ -59,19 +59,24 @@
   "catalog": {
    "$slug": {
     "$itemId": {
-     ".write": true,
-     ".validate": "newData.child('pointCost').isNumber() && newData.child('pointCost').val() >= 15"
+     ".write": "(auth != null && auth.uid == '__OWNER_UID__')",
+     ".validate": "newData.child('pointCost').isNumber() && newData.child('pointCost').val() >= 15 && newData.child('pointCost').val() <= 1000000 && (!newData.child('itemName').exists() || (newData.child('itemName').isString() && newData.child('itemName').val().length <= 120))"
     }
    }
   },
   "restaurants": {
    "$slug": {
-    ".write": true
+    ".write": "(auth != null && auth.uid == '__OWNER_UID__')",
+    ".validate": "(!newData.child('bizName').exists() || (newData.child('bizName').isString() && newData.child('bizName').val().length <= 120)) && (!newData.child('pin').exists() || (newData.child('pin').isString() && newData.child('pin').val().length >= 4 && newData.child('pin').val().length <= 12)) && (!newData.child('commissionPct').exists() || (newData.child('commissionPct').isNumber() && newData.child('commissionPct').val() >= 0 && newData.child('commissionPct').val() <= 100))"
    }
   },
   "directory": {
    "$slug": {
-    ".write": true
+    ".write": "(auth != null && auth.uid == '__OWNER_UID__')",
+    "creditRemaining": {
+     ".write": "(auth != null && auth.uid == '__OWNER_UID__') || (data.isNumber() && newData.isNumber() && newData.val() < data.val())",
+     ".validate": "newData.isNumber()"
+    }
    }
   },
   "settings": {
@@ -298,7 +303,8 @@
  "lvr_instagram_index": {
   ".read": true,
   "$k": {
-   ".write": true
+   ".write": "(!data.exists() && newData.exists()) || (auth != null && auth.uid == '__OWNER_UID__')",
+   ".validate": "newData.isBoolean()"
   }
  },
  "lvr_coupons": {

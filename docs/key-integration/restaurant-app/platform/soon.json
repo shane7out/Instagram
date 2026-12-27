@@ -554,5 +554,24 @@
   "b2": "#c4281f",
   "bdark": false,
   "pat": "diamond"
+ },
+ {
+  "id": "molokai-bread",
+  "name": "Molokai Hot Bread Las Vegas",
+  "kind": "Molokai Hot Bread since 1935, sweet stuffed bread",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "The original Molokai Hot Bread from Kanemitsu Bakery, sold inside The Las Vegas 808 Store, from 10 AM until sold out, per its Instagram bio. Not a partner yet.",
+  "soon": true,
+  "invited": false,
+  "addr": [
+   "The Las Vegas 808 Store, The Cal Casino, Las Vegas, NV"
+  ],
+  "zips": [],
+  "site": "",
+  "ig": "molokaibread.lasvegas",
+  "b1": "#14231a",
+  "b2": "#c8541f",
+  "bdark": false,
+  "pat": "leaf"
  }
 ]
