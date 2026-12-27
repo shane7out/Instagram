@@ -28,6 +28,7 @@ h2{font-size:22px;line-height:1.2;margin:0 0 6px;color:#fff;text-wrap:balance}
 .ticket{max-width:380px;margin:0 auto;padding:16px 14px 14px;border-radius:14px;background:linear-gradient(135deg,#1b7fa8,#0d3550);border:2px dashed rgba(255,255,255,.7);text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}.tkhead{display:flex;flex-direction:column;gap:2px;margin:0 0 8px}.tkhead b{font:700 26px/1.2 Georgia,serif;color:#fff}.tkhead span{font:700 17px Lato,sans-serif;color:#fff}.tkrule{margin:0 0 14px!important;color:#fff;font-size:18px;line-height:1.45;font-weight:700}.tkpicks{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 16px}.tkpick{width:108px;min-height:112px;border-radius:12px;border:3px solid #fff;background:#fff;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#1d1a12}.tkpick b{font:700 18px Lato,sans-serif;color:#1d1a12}.tkpv{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;min-height:40px}.tkq{font:700 34px Georgia,serif;color:#b7791f}.tkpick.filled{background:#fff}.roll .tkpick b{color:#1d1a12}.roll .tkpick.match b{color:#1d1a12}.roll .tkvs{color:#fff}.tkkey2{display:block;width:30px}.tkpick.match{background:linear-gradient(135deg,#f9e08a,#e8b02c);border-color:#fff;box-shadow:0 0 0 3px #e8b02c}.tkvs{order:0;min-width:64px;text-align:center;font:700 16px Lato,sans-serif;color:#fff}.tkgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.tkspot .tkval{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:2px;width:100%;height:100%;padding:4px;box-sizing:border-box}.tkkey{display:block;width:100%;height:auto;max-width:38px}.tkkey svg,.tkkey2 svg{display:block;width:100%;height:auto;aspect-ratio:2/1}.tkval.k1 .tkkey{max-width:34px}.tkval.k2 .tkkey{max-width:30px;flex:0 0 70%}.tkval.k3 .tkkey,.tkval.k4 .tkkey,.tkval.k5 .tkkey{flex:0 0 46%;max-width:none}.tkval.k5 .tkkey{flex:0 0 40%}.tkspot{position:relative;width:calc((100% - 32px)/5);aspect-ratio:1;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid #fff}.tkspot canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.tkval{font:700 clamp(18px,5.4vw,22px)/1 Georgia,serif;color:#0d3550}.tkspot.lock{opacity:.45;background:#9db3c2}.tkspot.lock .tkval{opacity:0}.tkspot.top{background:linear-gradient(135deg,#f9e08a,#e8b02c);box-shadow:0 0 0 3px #e8b02c}.tkfine{margin:16px 0 0!important;font-size:15px;line-height:1.5;color:#fff}.spon{margin:0 0 10px!important;font:700 16px Lato,sans-serif;color:#8fe0ff!important}.tkwait{padding:18px 8px;display:flex;flex-direction:column;gap:6px}.tkwait b{font:700 20px Georgia,serif;color:#fff}.tkwin{color:#8fe0ff!important;font-weight:700;font-size:21px;line-height:1.4}
 .flycap,#fly,.globecap:has(#flyAgain){display:none}.gstage{position:relative;width:min(300px,86vw);margin:0 auto}.gstage canvas.fly{position:absolute;left:0;top:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none;cursor:pointer}.flycap{max-width:420px;margin:12px auto 0;text-align:center;display:flex;flex-direction:column;gap:3px;min-height:48px}.flycap b{font:700 22px/1.2 Georgia,serif;color:#fff}.flycap span{font:700 16px/1.35 Lato,sans-serif;color:#cfe8f5}.flyctl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:420px;margin:12px auto 0}.flyctl .btn{min-height:46px}.fine2.center{text-align:center;margin:8px auto 18px!important;max-width:420px;font-size:12.5px}.globecap .link{background:none;border:0;color:#8fe0ff;font:700 15px Lato,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
 .globebox{max-width:420px;margin:30px auto 8px;text-align:center}.globebox canvas{width:min(300px,86vw);height:min(300px,86vw);display:block;margin:0 auto;border-radius:50%;box-shadow:0 0 0 2px rgba(143,224,255,.35),0 0 44px 6px rgba(70,170,255,.28)}
+.gstage{margin:44px auto}.flyctl .btn{white-space:nowrap;padding-left:6px;padding-right:6px;font-size:16px}.mapx{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:50%;overflow:hidden;background:#0d3550;opacity:0;pointer-events:none;box-shadow:0 0 0 2px rgba(143,224,255,.35),0 0 44px 6px rgba(70,170,255,.28);transition:left 1.4s cubic-bezier(.4,0,.2,1),right 1.4s cubic-bezier(.4,0,.2,1),top 1.4s cubic-bezier(.4,0,.2,1),bottom 1.4s cubic-bezier(.4,0,.2,1),border-radius 1.4s ease,opacity .9s ease}.mapx.on{opacity:1;pointer-events:auto}.mapx.open{left:calc(50% - min(210px,47vw));right:calc(50% - min(210px,47vw));top:-20px;bottom:-20px;border-radius:16px}.mz{position:absolute;left:50%;top:50%;width:min(420px,94vw);height:340px;margin:-170px 0 0 calc(min(420px,94vw)/-2);border:0;opacity:0;background:#0d3550;transform-origin:50% 50%}.mtap{position:absolute;left:0;top:0;width:100%;height:100%;z-index:5;background:transparent;border:0;cursor:pointer}.mtap[hidden]{display:none}.gcap{max-width:420px;margin:0 auto;text-align:center;min-height:28px;font:700 19px/1.3 Georgia,serif;color:#fff}
 .roll{max-width:420px;margin:0 auto 14px;padding:16px 14px;border:1px solid rgba(255,255,255,.65);border-radius:16px;text-align:center;color:#e8f1f7}.roll h2{margin:0 0 8px;color:#fff;text-wrap:balance}.roll p{margin:0 0 10px;text-wrap:balance}.roll b{color:#8fe0ff}
 .watch{max-width:420px;margin:0 auto 18px;padding:12px 14px;border:1px solid rgba(255,255,255,.65);border-radius:12px;text-align:center;color:#e8f1f7;text-wrap:balance}.watch b{color:#fff}
 .subx{margin:0 0 16px;color:var(--muted);text-wrap:balance}#joinus h2,#sponsor h2{text-wrap:balance}
@@ -226,10 +227,10 @@ ul.act small{display:block;color:var(--muted)}
 <img class="herokey" src="/brand/key-bar.svg" alt="" width="116" height="50">
 <h1>Key Rewards</h1>
 <p class="dek">One key that opens rewards at every business we collaborate with: restaurants, shops, events and more. Starting in Las Vegas, and coming to the rest of the world. Your Key Rewards never expire.</p>
-<div class="globebox" id="globebox"><div class="gstage"><canvas id="globe" role="img" aria-label="The Earth slowly turning, then zooming in on Las Vegas. Drag left or right to turn it."></canvas><canvas id="fly" class="fly" role="img" aria-label="A map that zooms from the United States to Nevada, Las Vegas Boulevard, and then to each business, one by one."></canvas></div></div>
-<div class="flycap" id="flyCap" aria-live="polite"></div>
-<p class="globecap"><button class="link" id="flyAgain" type="button">Replay from the Earth</button></p>
-<p class="globecap">Drag the Earth left or right to turn it.</p>
+<div class="globebox" id="globebox"><div class="gstage" id="gstage"><canvas id="globe" role="img" aria-label="The Earth slowly turning, then zooming in on Las Vegas. Tap it to stop, then drag to spin it and pinch to zoom."></canvas><div class="mapx" id="mapx"><iframe class="mz" id="mzA" title="Map of Las Vegas" referrerpolicy="no-referrer-when-downgrade"></iframe><iframe class="mz" id="mzB" title="Map of Las Vegas" referrerpolicy="no-referrer-when-downgrade"></iframe><button class="mtap" id="mTap" type="button" hidden aria-label="Tap the map to stop the animation and look around"></button></div><canvas id="fly" class="fly" role="img" aria-label="Retired."></canvas></div></div>
+<p class="gcap" id="gCap" aria-live="polite">Zooming in on Las Vegas</p>
+<div class="flyctl" id="gCtl"><button class="btn alt" id="gIn" type="button">Zoom in</button><button class="btn alt" id="gOut" type="button">Zoom out</button><button class="btn alt" id="gAgain" type="button">Replay</button></div>
+<p class="globecap">Tap the Earth to stop it. Then drag to spin it, and pinch or use Zoom to look closer.</p>
 <div class="roll tour" id="tour" hidden><h2>See it from above</h2><p>Real satellite maps, starting with Vanilla Rice and Johnny Mac&rsquo;s, then every business on Key Rewards. Touch the map to stop the tour, then zoom in and look around.</p>
 <div id="tourStage"><div class="tmapw"><iframe class="tm" id="tmA" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><iframe class="tm" id="tmB" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 <div class="tcap" aria-live="polite"><b id="tName"></b><span id="tKind"></span><span id="tAddr"></span><small id="tCount"></small></div>
@@ -612,7 +613,7 @@ function begin(){if(started)return;started=true;box.hidden=false;var D=$('tDots'
 window.__lvrrTour=begin;
 $('tPrev').addEventListener('click',function(){step(-1)});$('tNext').addEventListener('click',function(){step(1)});
 $('tPlay').addEventListener('click',function(){playing=!playing;this.textContent=playing?'Pause':'Play';tick()});
-function hold(){if(!playing)return;playing=false;clearTimeout(timer);$('tPlay').textContent='Play'}F.forEach(function(f){f.addEventListener('mouseenter',hold)});window.addEventListener('blur',function(){var ae=document.activeElement;if(ae&&(ae===F[0]||ae===F[1]))hold()});
+function hold(){if(!playing)return;playing=false;clearTimeout(timer);$('tPlay').textContent='Play'}window.__lvrrTourHold=hold;F.forEach(function(f){f.addEventListener('mouseenter',hold)});window.addEventListener('blur',function(){var ae=document.activeElement;if(ae&&(ae===F[0]||ae===F[1]))hold()});
 })();
 (function(){
 /* The scratch ticket: 10 spots, each hides $1 to $20 in Key Rewards. You get 2 picks. If your 2 picks show the same amount, you win it. Not a match? Sorry, and you can scratch the rest just for fun.
@@ -755,7 +756,8 @@ $('flyAgain')&&$('flyAgain').addEventListener('click',function(){window.__lvFlyR
 try{new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(fc)}catch(e){}
 })();
 (function(){
-/* A real-looking Earth (Natural Earth outlines, public domain), drawn from our own two pictures. It turns slowly, people can drag it left and right, then it settles on Las Vegas and zooms in. */
+/* The Earth, then the map (Shane 2026-12-27). A real-looking Earth (Natural Earth outlines, public domain) turns, settles on Las Vegas and zooms in; then real Google satellite maps zoom the rest of the way: the United States, Nevada, Las Vegas, the Strip.
+   A tap on the Earth or the map stops everything. After that people can spin the Earth (any direction), pinch or use Zoom, and keep zooming into a live map. The map host is the one already approved for the tour below; no other outside host. */
 var cv=$('globe');if(!cv)return;var SZ=300,K=Math.min(window.devicePixelRatio||1,1.5),PX=Math.round(SZ*K);cv.width=PX;cv.height=PX;var cx=cv.getContext('2d');
 var oc=document.createElement('canvas');oc.width=PX;oc.height=PX;var ox=oc.getContext('2d'),img=ox.createImageData(PX,PX),buf=img.data;
 var TW=0,TH=0,TEX=null,ready=false,RAD=Math.PI/180,TAU=Math.PI*2,LV=[36.17,-115.14];
@@ -773,40 +775,96 @@ function render(l0,cs,R,lat0){lut(R,lat0);var U=1/TAU;
   var u=((LV_D[i]+l0)*U+.5)%1;if(u<0)u+=1;var fx=u*TW,x0=fx|0,tx=fx-x0,x1=(x0+1)%TW,fy=LV_V[i],y0=fy|0,ty=fy-y0,y1=y0+1<TH?y0+1:y0;
   var p00=(y0*TW+x0)*4,p10=(y0*TW+x1)*4,p01=(y1*TW+x0)*4,p11=(y1*TW+x1)*4,w00=(1-tx)*(1-ty),w10=tx*(1-ty),w01=(1-tx)*ty,w11=tx*ty;
   var r=TEX[p00]*w00+TEX[p10]*w10+TEX[p01]*w01+TEX[p11]*w11,g=TEX[p00+1]*w00+TEX[p10+1]*w10+TEX[p01+1]*w01+TEX[p11+1]*w11,b=TEX[p00+2]*w00+TEX[p10+2]*w10+TEX[p01+2]*w01+TEX[p11+2]*w11;
-  var sea=b>r*1.3&&b>g*1.05,sh=LV_S[i];
+  var sh=LV_S[i];
   r*=sh;g*=sh;b*=sh;
   var rim=LV_B[i];r+=rim*40;g+=rim*110;b+=rim*190;
   buf[o]=r>255?255:r;buf[o+1]=g>255?255:g;buf[o+2]=b>255?255:b;buf[o+3]=a*255}
  ox.putImageData(img,0,0)}
-/* timeline */
-var BASE=118*K,L0=-8,LNV=LV[1],LAT_A=16,LAT_B=33,SPIN_T=5,ZOOM_A=4.2,ZOOM_B=7.4,ZOOM_X=2.45,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* timeline: spin to Las Vegas, then zoom in until the map takes over */
+var BASE=118*K,L0=-8,LNV=LV[1],LAT_A=16,LAT_B=LV[0],SPIN_T=5,ZOOM_A=3.6,ZOOM_B=8.4,MAXZ=4.2,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
-var t0=0,vis=true,pending=false,drag=null,off=0,vel=0,lastF=0,spinPaused=0,cs=0,lastTs=0,fin=false;window.__lvGlobeReplay=function(){t0=0;off=0;vel=0;lastTs=0;lastF=0;pending=false;setTimeout(function(){if(window.__lvFlyStart)setTimeout(window.__lvFlyStart,(ZOOM_B+.6)*1000)},0);requestAnimationFrame(frame)};
-function state(t){var spin=sm(t/SPIN_T),lon=L0+(LNV-L0)*spin,z=sm((t-ZOOM_A)/(ZOOM_B-ZOOM_A));return{lon:lon,R:BASE*(1+(ZOOM_X-1)*z),lat:(LAT_A+(LAT_B-LAT_A)*z)*RAD,z:z}}
-function frame(ts){if(!ready)return;if(!t0)t0=ts;var dt=lastTs?Math.min((ts-lastTs)/1000,.1):0;lastTs=ts;
- if(window.__lvGlobeOff&&ts-lastF<1000&&!drag){requestAnimationFrame(frame);return}if(ts-lastF<30&&!drag){if(!reduce&&vis&&!document.hidden)requestAnimationFrame(frame);else pending=true;return}lastF=ts;
- var t=reduce?99:(ts-t0)/1000,S=state(t);
- if(drag){}else{if(Math.abs(vel)>.01){off+=vel*dt;vel*=Math.pow(.04,dt)}else vel=0}
- cs+=dt*.004;
- var l0=(S.lon+off)*RAD;render(l0,cs,S.R,S.lat);
+function state(t){var spin=sm(t/SPIN_T),lon=L0+(LNV-L0)*spin,z=sm((t-ZOOM_A)/(ZOOM_B-ZOOM_A));return{lon:lon*RAD,R:BASE*(1+(MAXZ-1)*z),lat:(LAT_A+(LAT_B-LAT_A)*z)*RAD,z:z}}
+function clampR(r){return Math.max(BASE*.8,Math.min(BASE*MAXZ,r))}
+var mode='auto',t0=0,vis=true,pending=false,running=false,dirty=true,vel=0,lastF=0,lastTs=0,nowTs=0,cs=0,fr={lon:LV[1]*RAD,lat:LV[0]*RAD,R:BASE,tR:BASE},mapBegun=false,mapCenter=[LV[0],LV[1]];
+var mapx=$('mapx'),MZ=[$('mzA'),$('mzB')],mTap=$('mTap'),capEl=$('gCap'),cur=0,seqOn=false,seqT=[],nxt=null,gen=0;
+var STG=[[4,'The United States'],[8,'Nevada'],[12,'Las Vegas'],[15,'The Las Vegas Strip']];
+function say(t){if(capEl)capEl.textContent=t}
+function sched(){running=true;requestAnimationFrame(frame)}
+function kick(){if(!running&&ready&&mode!=='map')sched()}
+/* the map phase */
+function msrc(z,la,lo){return 'https://www.google.com/maps?ll='+la.toFixed(4)+','+lo.toFixed(4)+'&z='+z+'&t=h&output=embed'}
+function later(f,ms){var g=gen,id=setTimeout(function(){if(seqOn&&g===gen)f()},ms);seqT.push(id)}
+function stopSeq(){seqOn=false;seqT.forEach(clearTimeout);seqT=[];nxt=null}
+function startTour(){var f=window.__lvrrTour;if(f){window.__lvrrTour=null;f()}}
+function holdTour(){startTour();if(window.__lvrrTourHold)window.__lvrrTourHold()}
+function resetMap(){[0,1].forEach(function(k){var f=MZ[k];f.onload=null;f.style.transition='none';f.style.opacity='0';f.style.transform='scale(1)';f.removeAttribute('src')});cur=0}
+function showFirst(){mode='map';mapx.classList.add('on');MZ[0].style.transition='none';MZ[0].style.opacity='1';MZ[0].style.transform='scale(1)';cur=0;cv.style.transition='opacity .9s ease';cv.style.opacity='0';mTap.hidden=false;say(STG[0][1]);
+ later(function(){mapx.classList.add('open')},reduce?0:900);prep(1,reduce?0:2100)}
+function prep(k,delay){later(function(){var idx=1-cur,f=MZ[idx],n={k:k,idx:idx,loaded:false,wait:false,done:false};nxt=n;f.style.transition='none';f.style.opacity='0';
+  n.fin=function(){if(n.loaded)return;n.loaded=true;f.onload=null;try2()};f.onload=n.fin;f.src=msrc(STG[k][0],LV[0],LV[1]);later(n.fin,6000);later(function(){n.wait=true;try2()},reduce?0:900)},delay)}
+function try2(){var n=nxt;if(!n||!n.loaded||!n.wait||!seqOn||n.done)return;n.done=true;swap(n.k,n.idx);if(n.k<STG.length-1)prep(n.k+1,reduce?0:2100);else later(finish,1600)}
+function swap(k,idx){var nx=MZ[idx],old=MZ[cur];
+ if(reduce){nx.style.transition='none';nx.style.opacity='1';nx.style.transform='scale(1)';old.style.opacity='0'}
+ else{nx.style.transition='none';nx.style.opacity='0';nx.style.transform='scale(.35)';nx.style.zIndex='2';old.style.zIndex='1';void nx.offsetWidth;
+  nx.style.transition='transform 2.4s cubic-bezier(.2,.7,.2,1),opacity 1.4s ease';nx.style.opacity='1';nx.style.transform='scale(1)';
+  old.style.transition='transform 2.4s cubic-bezier(.5,0,.8,.4),opacity 1.6s ease .4s';old.style.transform='scale(3)';old.style.opacity='0'}
+ cur=idx;say(STG[k][1])}
+function finish(){seqOn=false;startTour();say('Tap the map to look around')}
+function begin(){if(mapBegun)return;mapBegun=true;seqOn=true;var f=MZ[0],g=gen,done=false;function fin(){if(done||g!==gen||!seqOn)return;done=true;f.onload=null;showFirst()}f.style.opacity='0';f.onload=fin;f.src=msrc(STG[0][0],LV[0],LV[1]);later(fin,6000)}
+function stopAll(){stopSeq();mTap.hidden=true;holdTour()}
+mTap.addEventListener('click',function(){stopAll();say('Drag to move the map. Pinch or use + and \u2212 to zoom.')});
+function openMapHere(){stopSeq();gen++;var la=fr.lat/RAD,lo=((fr.lon/RAD+540)%360)-180;mapCenter=[la,lo];resetMap();var f=MZ[0],g=gen,done=false;f.style.opacity='0';
+ function fin(){if(done||g!==gen)return;done=true;f.onload=null;mode='map';mapx.classList.add('on','open');f.style.transition='opacity .6s ease';f.style.opacity='1';cv.style.transition='opacity .9s ease';cv.style.opacity='0';mTap.hidden=true;say('Drag to move the map. Pinch or use + and \u2212 to zoom.')}
+ f.onload=fin;f.src=msrc(5,la,lo);setTimeout(fin,6000);say('Opening the map')}
+function backToEarth(){stopSeq();gen++;mapx.classList.remove('open','on');mTap.hidden=true;holdTour();var c=mapCenter;fr={lon:c[1]*RAD,lat:c[0]*RAD,R:BASE*MAXZ,tR:BASE*MAXZ*.62};mode='free';cv.style.touchAction='none';cv.style.cursor='grab';cv.style.opacity='1';dirty=true;lastTs=0;setTimeout(function(){if(mode==='free')resetMap()},1000);say('Drag to spin the Earth. Pinch or use Zoom.');sched()}
+function replay(){stopSeq();gen++;mapx.classList.remove('open','on');mTap.hidden=true;resetMap();mode='auto';mapBegun=false;t0=0;lastTs=0;lastF=0;vel=0;dirty=true;cv.style.touchAction='pan-y';cv.style.cursor='pointer';cv.style.transition='none';cv.style.opacity='1';say('Zooming in on Las Vegas');if(!running)sched()}
+window.__lvGlobeReplay=replay;
+/* freeze the Earth where it is (a tap, a drag, or Zoom) */
+function freeze(){if(mode!=='auto')return;var S=state(reduce?99:Math.max(0,(nowTs-t0)/1000));fr={lon:S.lon,lat:S.lat,R:S.R,tR:S.R};mode='free';cv.style.touchAction='none';cv.style.cursor='grab';stopSeq();holdTour();dirty=true;say('Drag to spin the Earth. Pinch or use Zoom.');kick()}
+/* drawing */
+function frame(ts){running=false;if(!ready||mode==='map')return;nowTs=ts;if(!t0)t0=ts;var dt=lastTs?Math.min((ts-lastTs)/1000,.1):0;lastTs=ts;
+ if(ts-lastF<30){if(!reduce&&vis&&!document.hidden)sched();else pending=true;return}lastF=ts;
+ var S;
+ if(mode==='auto'){var t=reduce?99:(ts-t0)/1000;S=state(t);dirty=true;if(!mapBegun&&t>=ZOOM_B)begin()}
+ else{if(Math.abs(vel)>.01){fr.lon+=vel*dt;vel*=Math.pow(.04,dt);dirty=true}else vel=0;
+  if(Math.abs(fr.R-fr.tR)>.4){fr.R+=(fr.tR-fr.R)*Math.min(1,dt*7);dirty=true}else if(fr.R!==fr.tR){fr.R=fr.tR;dirty=true}
+  S={lon:fr.lon,lat:fr.lat,R:fr.R,z:Math.max(0,Math.min(1,(fr.R/BASE-1)/(MAXZ-1)))}}
+ if(mode!=='auto'&&!dirty){return}
+ dirty=false;cs+=dt*.004;
+ render(S.lon,cs,S.R,S.lat);
  cx.clearRect(0,0,PX,PX);
- for(var s=0;s<28;s++){var sx=(s*97%PX),sy=(s*53%PX),tw=.3+.7*Math.abs(Math.sin(t*.8+s));cx.fillStyle='rgba(190,230,255,'+(tw*.5)+')';cx.fillRect(sx,sy,1.2*K,1.2*K)}
+ for(var s=0;s<28;s++){var sx=(s*97%PX),sy=(s*53%PX),tw=.3+.7*Math.abs(Math.sin(ts/1000*.8+s));cx.fillStyle='rgba(190,230,255,'+(tw*.5)+')';cx.fillRect(sx,sy,1.2*K,1.2*K)}
  var C=PX/2,g=cx.createRadialGradient(C,C,S.R*.9,C,C,S.R*1.22);g.addColorStop(0,'rgba(70,170,255,.42)');g.addColorStop(1,'rgba(70,170,255,0)');cx.fillStyle=g;cx.beginPath();cx.arc(C,C,S.R*1.22,0,7);cx.fill();
  cx.drawImage(oc,0,0);
  /* Las Vegas pin */
- var p=LV[0]*RAD,dl=LV[1]*RAD-l0,cl=Math.cos(S.lat),sl=Math.sin(S.lat),px=Math.cos(p)*Math.sin(dl),py=cl*Math.sin(p)-sl*Math.cos(p)*Math.cos(dl),pz=sl*Math.sin(p)+cl*Math.cos(p)*Math.cos(dl);
+ var p=LV[0]*RAD,dl=LV[1]*RAD-S.lon,cl=Math.cos(S.lat),sl=Math.sin(S.lat),px=Math.cos(p)*Math.sin(dl),py=cl*Math.sin(p)-sl*Math.cos(p)*Math.cos(dl),pz=sl*Math.sin(p)+cl*Math.cos(p)*Math.cos(dl);
  if(pz>0){var X=C+px*S.R,Y=C-py*S.R;
   var la=Math.max(.35,S.z);cx.globalAlpha=la;cx.font='700 '+(14*K)+'px Lato,sans-serif';cx.textAlign='left';cx.lineJoin='round';cx.lineWidth=4*K;cx.strokeStyle='rgba(6,23,38,.9)';var lab=S.z>.7?'Las Vegas, Nevada':'Las Vegas',tw=cx.measureText(lab).width,lx=X+12*K,al='left';if(Math.hypot(lx+tw-C,Y-C)>C-8*K){lx=X-12*K;al='right';if(Math.hypot(lx-tw-C,Y-C)>C-8*K){lx=X;al='center'}}cx.textAlign=al;cx.strokeText(lab,lx,Y-(al==='center'?18:10)*K);cx.fillStyle='#fff';cx.fillText(lab,lx,Y-(al==='center'?18:10)*K);cx.globalAlpha=1}
- if(!reduce&&vis&&!document.hidden)requestAnimationFrame(frame);else pending=true}
-function go(){if(!TEX||ready)return;ready=true;setTimeout(function(){var tf=window.__lvrrTour;if(tf){window.__lvrrTour=null;tf()}},reduce?600:(ZOOM_B+.4)*1000);setTimeout(function(){if(window.__lvFlyStart)window.__lvFlyStart()},reduce?900:(ZOOM_B+.6)*1000);if(reduce){frame(performance.now())}else requestAnimationFrame(frame)}
-/* drag to turn: left and right (up and down still scrolls the page) */
-cv.style.touchAction='pan-y';cv.style.cursor='grab';
-cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,t:performance.now()};vel=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}cv.style.cursor='grabbing'});
-cv.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,now=performance.now(),w=cv.getBoundingClientRect().width||300,deg=-dx*(110/w)*-1;/* drag right = the front moves right = centre longitude goes down */off-=dx*(90/w);vel=-dx*(90/w)/Math.max(.016,(now-drag.t)/1000);drag.x=e.clientX;drag.t=now;if(reduce)frame(performance.now()+100)});
-function up(){if(drag){drag=null;cv.style.cursor='grab';if(Math.abs(vel)>400)vel=vel>0?400:-400}}
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){off+=8;if(reduce)frame(performance.now()+100)}if(e.key==='ArrowRight'){off-=8;if(reduce)frame(performance.now()+100)}});cv.tabIndex=0;
-try{new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&pending&&!reduce){pending=false;requestAnimationFrame(frame)}}).observe(cv)}catch(e){}
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&pending&&!reduce){pending=false;requestAnimationFrame(frame)}});
+ if(!reduce&&vis&&!document.hidden){if(mode==='auto'||dirty||Math.abs(vel)>.01||Math.abs(fr.R-fr.tR)>.4)sched()}else pending=true}
+function go(){if(!TEX||ready)return;ready=true;if(reduce){frame(performance.now());if(mode==='auto')begin()}else sched()}
+/* touch and mouse: a tap stops everything; then drag (any direction) spins, two fingers or the wheel zoom */
+var P={},pn=0,pinch0=0,R0=0,tapS=null,lastMv=0;
+function pdist(){var k=Object.keys(P);if(k.length<2)return 0;var a=P[k[0]],b=P[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)}
+cv.style.touchAction='pan-y';cv.style.cursor='pointer';cv.tabIndex=0;
+cv.addEventListener('pointerdown',function(e){P[e.pointerId]={x:e.clientX,y:e.clientY};pn=Object.keys(P).length;
+ if(mode==='auto'){tapS={x:e.clientX,y:e.clientY,t:performance.now()}}else{try{cv.setPointerCapture(e.pointerId)}catch(x){}vel=0;lastMv=performance.now();if(pn===2){pinch0=pdist();R0=fr.tR}cv.style.cursor='grabbing'}});
+cv.addEventListener('pointermove',function(e){var p=P[e.pointerId];if(!p)return;
+ if(mode==='auto'){if(tapS&&Math.abs(e.clientX-tapS.x)>8&&Math.abs(e.clientX-tapS.x)>Math.abs(e.clientY-tapS.y)){freeze();try{cv.setPointerCapture(e.pointerId)}catch(x){}lastMv=performance.now()}else return}
+ var dx=e.clientX-p.x,dy=e.clientY-p.y,now=performance.now();p.x=e.clientX;p.y=e.clientY;
+ if(Object.keys(P).length>=2){var d=pdist();if(pinch0>0){fr.tR=clampR(R0*d/pinch0);fr.R=fr.tR}dirty=true;kick();return}
+ var w=cv.getBoundingClientRect().width||300,k=(PX/w)/fr.R;fr.lon-=dx*k;fr.lat=Math.max(-1.35,Math.min(1.35,fr.lat+dy*k));vel=-dx*k/Math.max(.016,(now-lastMv)/1000);if(vel>.9)vel=.9;if(vel<-.9)vel=-.9;lastMv=now;dirty=true;kick()});
+function up(e){var had=P[e.pointerId];if(mode==='auto'&&had&&tapS&&e.type==='pointerup'&&performance.now()-tapS.t<600&&Math.hypot(e.clientX-tapS.x,e.clientY-tapS.y)<10)freeze();
+ tapS=null;delete P[e.pointerId];pn=Object.keys(P).length;if(pn<2)pinch0=0;cv.style.cursor=mode==='free'?'grab':'pointer'}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',function(e){if(mode!=='free')return;e.preventDefault();fr.tR=clampR(fr.tR*Math.exp(-e.deltaY*.0015));dirty=true;kick()},{passive:false});
+cv.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowDown'||k==='+'||k==='-'||k==='Enter'||k===' '){e.preventDefault();freeze();if(mode!=='free')return;
+ if(k==='ArrowLeft')fr.lon+=.12/(fr.R/BASE);if(k==='ArrowRight')fr.lon-=.12/(fr.R/BASE);if(k==='ArrowUp')fr.lat=Math.min(1.35,fr.lat+.1/(fr.R/BASE));if(k==='ArrowDown')fr.lat=Math.max(-1.35,fr.lat-.1/(fr.R/BASE));if(k==='+')fr.tR=clampR(fr.tR*1.4);if(k==='-')fr.tR=clampR(fr.tR/1.4);dirty=true;kick()}});
+/* buttons */
+$('gIn').addEventListener('click',function(){if(mode==='map'){say('Use the + on the map, or pinch it.');return}freeze();if(mode!=='free')return;if(fr.tR>=BASE*MAXZ*.97)openMapHere();else{fr.tR=clampR(fr.tR*1.6);dirty=true;kick()}});
+$('gOut').addEventListener('click',function(){if(mode==='map'){backToEarth();return}freeze();if(mode!=='free')return;fr.tR=clampR(fr.tR/1.6);dirty=true;kick()});
+$('gAgain').addEventListener('click',replay);
+try{new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&pending&&!reduce){pending=false;kick()}}).observe(cv)}catch(e){}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&pending&&!reduce){pending=false;kick()}});
 })();
 
 var LK='lvrr_look';function setLook(v){document.body.classList.toggle('lbrand',v==='brand');try{localStorage.setItem(LK,v)}catch(e){}}
