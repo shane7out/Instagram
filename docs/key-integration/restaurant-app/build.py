@@ -188,6 +188,7 @@ TEAM_DEFAULTS = {
 
 
 GIFT_DEFAULTS = {'amounts': [25, 50], 'min': 10, 'max': 500, 'staffBonusPct': 0,
+                 'bonus': {'per': 25, 'give': 5, 'until': '2027-01-31'},  # Shane 2026-12-27: every $25 in gift cards = a $5 bonus card, in every suite; the owner can change or switch it off ("bonus": null)
                  'expiryLine': 'This card does not expire.',
                  'noteLine': 'A gift card is credit toward a bill here. It has no cash value, cannot be replaced if lost, and is used for food and drinks. Questions? Please phone us.'}
 SHOW_DEFAULTS = {'maxSeconds': 90, 'maxMB': 80,
