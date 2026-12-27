@@ -30,16 +30,24 @@
  },
  {
   "id": "tt-terrace",
-  "name": "TT Terrace",
-  "kind": "Restaurant",
+  "name": "The Tea Terrace",
+  "kind": "Tea room, afternoon tea",
   "loc": "Las Vegas, Nevada",
-  "blurb": "Invited to join. Not a partner yet.",
+  "blurb": "Afternoon tea in a garden-like setting, per its Instagram bio. Invited to join. Not a partner yet.",
   "soon": true,
   "invited": true,
-  "b1": "#5a3022",
-  "b2": "#c47a53",
+  "b1": "#2f5a2c",
+  "b2": "#7a9a3a",
   "bdark": false,
-  "pat": "leaf"
+  "pat": "leaf",
+  "addr": [
+   "6830 S Rainbow Blvd #140, Las Vegas, NV 89118"
+  ],
+  "zips": [
+   "89118"
+  ],
+  "site": "https://the-tea-terrace.com",
+  "ig": "ttterrace"
  },
  {
   "id": "panevino",
@@ -146,21 +154,6 @@
   "b2": "#8b5e3c",
   "bdark": false,
   "pat": "dots"
- },
- {
-  "id": "ethos",
-  "name": "Ethos",
-  "kind": "Day spa or training studio",
-  "loc": "Las Vegas, Nevada",
-  "blurb": "Invited to join. Not a partner yet.",
-  "soon": true,
-  "invited": true,
-  "c1": "#1b7fa8",
-  "c2": "#0d3550",
-  "b1": "#27403b",
-  "b2": "#7fa196",
-  "bdark": false,
-  "pat": "leaf"
  },
  {
   "id": "poke-heaven",
@@ -287,5 +280,39 @@
   "b2": "#9fbf9a",
   "bdark": false,
   "pat": "leaf"
+ },
+ {
+  "id": "dona-maria",
+  "name": "Dona Maria Tamales",
+  "kind": "Tamales and Mexican food",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Tamales and margaritas since 1980, with online ordering for take-out and delivery, per its Instagram bio. Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "addr": [],
+  "zips": [],
+  "site": "https://donamariatamales.com",
+  "ig": "donamariatamales",
+  "b1": "#7a2418",
+  "b2": "#d08a3c",
+  "bdark": false,
+  "pat": "diamond"
+ },
+ {
+  "id": "baked-bear",
+  "name": "The Baked Bear",
+  "kind": "Cookies and ice cream sandwiches",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Handmade cookies and custom ice cream sandwiches, with delivery and pickup, per its Instagram bio. Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "addr": [],
+  "zips": [],
+  "site": "https://www.thebakedbear.com",
+  "ig": "thebakedbear",
+  "b1": "#16273f",
+  "b2": "#4a8fd0",
+  "bdark": false,
+  "pat": "dots"
  }
 ]

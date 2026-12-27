@@ -1,0 +1,17 @@
+[
+ {
+  "id": "ethos",
+  "name": "Ethos",
+  "kind": "Day spa or training studio",
+  "loc": "Las Vegas, Nevada",
+  "blurb": "Invited to join. Not a partner yet.",
+  "soon": true,
+  "invited": true,
+  "c1": "#1b7fa8",
+  "c2": "#0d3550",
+  "b1": "#27403b",
+  "b2": "#7fa196",
+  "bdark": false,
+  "pat": "leaf"
+ }
+]
