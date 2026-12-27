@@ -1,0 +1,18 @@
+[
+ {
+  "id": "lunch",
+  "title": "Lunch: $3 off",
+  "text": "$3 off your bill on weekday lunch. (Sample.)",
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "from": "11:00",
+  "to": "14:00",
+  "big": "$3 OFF",
+  "sub": "your bill"
+ }
+]

@@ -22,6 +22,17 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     const gb = await p.$eval('#globe', c => { const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } });
     const sA = await p.$eval('#globe', c => c.toDataURL()); await p.mouse.move(gb.x - 60, gb.y); await p.mouse.down(); await p.mouse.move(gb.x + 60, gb.y, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(300);
     ok(sA !== await p.$eval('#globe', c => c.toDataURL()), w + ' the Earth turns when you drag it left or right');
+    /* scratch ticket: 7 spots, scratch 3, highest wins */
+    await p.$eval('#tkHost', c => c.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
+    ok((await p.$$('#tkHost .tkspot')).length === 7, w + ' the ticket has 7 scratch spots');
+    const vals = await p.$$eval('#tkHost .tkval', a => a.map(e => parseInt(e.textContent.replace(/\D/g, ''), 10))); ok(vals.every(v => v >= 1 && v <= 20), w + ' every spot hides $1 to $20 (' + vals.join(',') + ')');
+    for (let s = 0; s < 4; s++) {
+      const bx = await p.$eval('#tkHost .tkspot:nth-child(' + (s + 1) + ') canvas', c => { const r = c.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height } }).catch(() => null); if (!bx) continue;
+      await p.mouse.move(bx.l + 3, bx.t + bx.h * .3); await p.mouse.down(); for (let k = 0; k < 4; k++) { await p.mouse.move(bx.l + bx.w - 3, bx.t + bx.h * (.2 + k * .2), { steps: 6 }); await p.mouse.move(bx.l + 3, bx.t + bx.h * (.3 + k * .2), { steps: 6 }) } await p.mouse.up(); await p.waitForTimeout(500) }
+    await p.waitForTimeout(900);
+    ok((await p.$$('#tkHost .tkspot.open')).length === 3 && (await p.$$('#tkHost .tkspot.lock')).length === 4, w + ' after 3 spots the other 4 are locked');
+    const shown = await p.$$eval('#tkHost .tkspot.open .tkval', a => a.map(e => parseInt(e.textContent.replace(/\D/g, ''), 10)));
+    ok(new RegExp('\\$' + Math.max(...shown) + '\\b').test(await p.textContent('#tkMsg')) && /demo/i.test(await p.textContent('#tkMsg')), w + ' the highest of the three wins (' + shown.join(',') + ') and the demo says nothing is kept');
     await p.$eval('#tryHost canvas', c => c.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300);
     const sb = await p.$eval('#tryHost canvas', c => { const r = c.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height } });
     ok(!(await p.$eval('#tryHost .scr', e => e.classList.contains('open'))), w + ' the sample scratch card starts covered');
@@ -183,7 +194,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
       small: [...document.querySelectorAll('main button,main a.btn,main input,main select')].filter(e => e.offsetParent && (e.getBoundingClientRect().height < 40) && e.type !== 'checkbox').map(e => e.id || e.className),
       caps: [...document.querySelectorAll('main *')].filter(e => getComputedStyle(e).textTransform === 'uppercase').length,
-      pill: [...document.querySelectorAll('main *')].filter(e => e.tagName !== 'IMG' && !e.closest('.hub,.coinb,.mini,.clk,#wheel') && !e.classList.contains('ic') && parseFloat(getComputedStyle(e).borderTopLeftRadius) >= 40 && e.getBoundingClientRect().width > 60).length,
+      pill: [...document.querySelectorAll('main *')].filter(e => e.tagName !== 'IMG' && !e.closest('.hub,.coinb,.mini,.clk,#wheel,#globe') && !e.classList.contains('ic') && parseFloat(getComputedStyle(e).borderTopLeftRadius) >= 40 && e.getBoundingClientRect().width > 60).length,
       bad: /\b(sell|sold|problem|frustration|free|claude)\b/i.test(document.body.innerText) }));
     ok(m.sw <= m.cw, w + ' no sideways scroll ' + m.sw + '/' + m.cw);
     ok(!m.small.length, w + ' tap targets: ' + m.small.join(','));

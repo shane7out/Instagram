@@ -1,0 +1,22 @@
+[
+ {
+  "id": "soda",
+  "title": "Free soft drink",
+  "cost": 20,
+  "text": "Any soft drink on us. (Sample.)"
+ },
+ {
+  "id": "rice",
+  "title": "Free fried rice",
+  "cost": 100,
+  "text": "A side of fried rice on us. (Sample.)"
+ },
+ {
+  "id": "meet",
+  "title": "Meet the chef",
+  "cost": 500,
+  "star": true,
+  "meet": true,
+  "text": "Meet the chef, get a photo and a signed card. (Sample.)"
+ }
+]

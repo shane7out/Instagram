@@ -1,0 +1,108 @@
+[
+ {
+  "id": "charleston",
+  "img": "img/loc-main.jpg",
+  "n": "Charleston",
+  "tag": "Las Vegas",
+  "a1": "6300 W Charleston Blvd Ste 170",
+  "a2": "Las Vegas, NV 89146",
+  "ph": "555-010-0188",
+  "tz": "America/Los_Angeles",
+  "order": true,
+  "hh": "",
+  "note": "Order here for pickup, or call. Catering by phone.",
+  "short": "Charleston",
+  "keys": [
+   "charleston"
+  ],
+  "h": [
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ]
+  ],
+  "ht": [
+   [
+    "Every day (sample hours)",
+    "11:00 AM – 9:00 PM"
+   ]
+  ]
+ },
+ {
+  "id": "flamingo",
+  "img": "img/loc-main.jpg",
+  "n": "Flamingo",
+  "tag": "Las Vegas",
+  "a1": "3654 E Flamingo Rd Ste 12",
+  "a2": "Las Vegas, NV",
+  "ph": "555-010-0189",
+  "tz": "America/Los_Angeles",
+  "order": true,
+  "hh": "",
+  "note": "Order here for pickup, or call. Catering by phone.",
+  "short": "Flamingo",
+  "keys": [
+   "flamingo"
+  ],
+  "h": [
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    11,
+    21
+   ]
+  ],
+  "ht": [
+   [
+    "Every day (sample hours)",
+    "11:00 AM – 9:00 PM"
+   ]
+  ]
+ }
+]

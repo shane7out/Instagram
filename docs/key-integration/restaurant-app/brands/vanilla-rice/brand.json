@@ -1,0 +1,124 @@
+{
+ "slug": "vanilla-rice",
+ "outDir": "vanilla-rice-demo",
+ "name": "Vanilla Rice Hibachi House",
+ "legalName": "Vanilla Rice Hibachi House",
+ "kind": "Hibachi catering and takeout",
+ "city": "Las Vegas",
+ "since": 2020,
+ "phone": "555-010-0188",
+ "instagram": "vanillaricelv",
+ "tagline": "Hibachi &bull; Catering &bull; Takeout",
+ "loc_summary": "Two locations in Las Vegas",
+ "defaultLocation": "charleston",
+ "timezone": "America/Los_Angeles",
+ "stateAbbr": "NV",
+ "helper": {
+  "name": "Chef",
+  "about": "the helper"
+ },
+ "theme": {
+  "primary": "#a8242b",
+  "accent": "#f0c987",
+  "primaryDark": "#0b3d1f",
+  "overrides": {}
+ },
+ "storage": {
+  "app": "vrh_rewards_demo_v1",
+  "owner": "vrh_owner_demo_v1",
+  "pending": "vrh_pending_v1",
+  "photolist": "vrh_photolist_v1"
+ },
+ "rewards": {
+  "backPct": 8,
+  "firstBillPct": 10,
+  "minAge": 18,
+  "expiryLine": "Rewards never expire and have no cash value."
+ },
+ "receipts": {
+  "maxAgeMin": 20,
+  "perDay": 2,
+  "maxTotalCents": 30000,
+  "minSharp": 60
+ },
+ "hero": {
+  "img": "img/hero.jpg",
+  "ratio": "1100/796",
+  "landscape": "img/hero-wide.jpg",
+  "plaque": null
+ },
+ "claim": null,
+ "map": null,
+ "weekly": null,
+ "printedMenu": null,
+ "daily": null,
+ "giftPromo": null,
+ "bot": {
+  "dishExamples": "like \"hibachi chicken\" or \"fried rice\"",
+  "specialsTail": "",
+  "cateringLine": "Catering and private parties: please call us and ask. A person will tell you what is possible and what it costs.",
+  "orderLine": "Order ahead on the Menu & Order tab, pick a location, and pay when you pick up."
+ },
+ "botFoodWords": [
+  "hibachi",
+  "chicken",
+  "steak",
+  "shrimp",
+  "fried rice",
+  "catering"
+ ],
+ "botWhereWords": [
+  "las vegas",
+  "charleston",
+  "flamingo"
+ ],
+ "ownerCsvName": "vanilla-rice-guests.csv",
+ "sample": {
+  "zip": "89146",
+  "zip2": "89121",
+  "farCity": "Henderson",
+  "farZip": "89015",
+  "receiptLines": [
+   "Hibachi Chicken   14.00",
+   "Fried Rice        5.00",
+   "Soda              3.00"
+  ]
+ },
+ "legal": {
+  "address": "6300 W Charleston Blvd Ste 170, Las Vegas, Nevada 89146",
+  "effective": "December 18, 2026",
+  "state": "Nevada",
+  "county": "Clark County, Nevada",
+  "alcohol": false,
+  "stateRightsHtml": "<li><b>Nevada residents:</b> SAMPLE TEXT ONLY. A Nevada attorney must write the real privacy-rights line before this restaurant launches.</li>"
+ },
+ "reservations": {
+  "minParty": 1,
+  "maxParty": 8,
+  "slotMinutes": 30,
+  "leadMinutes": 60,
+  "daysAhead": 30,
+  "seatsPerSlot": 24,
+  "holdMinutes": 15,
+  "lastSeatingMin": 60,
+  "botLine": "You can reserve a table right here. For a group larger than 8, please phone us."
+ },
+ "waitlist": {
+  "maxParty": 8,
+  "baseMinutes": 10,
+  "minutesPerParty": 6,
+  "maxWaiting": 25,
+  "closeCutoffMin": 45,
+  "holdMinutes": 10
+ },
+ "team": {},
+ "giftCards": {},
+ "show": {},
+ "play": {
+  "unit": "Points",
+  "gameTitle": "Shrimp Catch",
+  "gameText": "Catch as many falling shrimp as you can in 20 seconds."
+ },
+ "reviews": {},
+ "texting": {}
+}

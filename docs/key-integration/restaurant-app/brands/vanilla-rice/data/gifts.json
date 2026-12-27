@@ -1,0 +1,18 @@
+[
+ {
+  "id": "g0",
+  "g": "Sides",
+  "n": "Fried Rice",
+  "img": "img/dish.jpg"
+ },
+ {
+  "id": "g1",
+  "g": "Sides",
+  "n": "Grilled Vegetables"
+ },
+ {
+  "id": "g2",
+  "g": "Sides",
+  "n": "Soda"
+ }
+]

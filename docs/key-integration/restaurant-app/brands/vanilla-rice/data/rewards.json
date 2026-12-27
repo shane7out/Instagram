@@ -1,0 +1,16 @@
+[
+ {
+  "id": "r1",
+  "n": "Fried Rice",
+  "d": "A side, on us",
+  "c": 500,
+  "img": "img/dish.jpg"
+ },
+ {
+  "id": "r2",
+  "n": "Hibachi Chicken",
+  "d": "A full plate",
+  "c": 1400,
+  "img": "img/dish.jpg"
+ }
+]

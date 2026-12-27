@@ -1,0 +1,65 @@
+[
+ {
+  "c": "Hibachi plates",
+  "i": [
+   [
+    "h1",
+    "Hibachi Chicken",
+    "With fried rice and vegetables (sample)",
+    1400
+   ],
+   [
+    "h2",
+    "Hibachi Steak",
+    "With fried rice and vegetables (sample)",
+    1700
+   ],
+   [
+    "h3",
+    "Hibachi Shrimp",
+    "With fried rice and vegetables (sample)",
+    1700
+   ],
+   [
+    "h4",
+    "Chicken and Steak",
+    "With fried rice and vegetables (sample)",
+    1900
+   ]
+  ]
+ },
+ {
+  "c": "Sides",
+  "i": [
+   [
+    "s1",
+    "Fried Rice",
+    "",
+    500
+   ],
+   [
+    "s2",
+    "Grilled Vegetables",
+    "",
+    500
+   ],
+   [
+    "s3",
+    "Soda",
+    "",
+    300
+   ]
+  ]
+ },
+ {
+  "c": "Catering",
+  "i": [
+   [
+    "c1",
+    "Catering for a group",
+    "Call us and ask. A person will tell you what is possible.",
+    0
+   ]
+  ]
+ }
+]
