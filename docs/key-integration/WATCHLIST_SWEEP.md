@@ -38,3 +38,7 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Oscar's Steakhouse (Plaza Hotel, Vegas steakhouse bucket list) | @keytomyheartofficial (post) | 2026-12 | not checked | no |
 | Martha Stewart's Vegas restaurant (name to confirm) | @keytomyheartofficial (post) | 2026-12 | not checked | no |
 | Lucia's Cocina y Cantina | @thatssovegas (post) | 2026-12 | not checked | no |
+| Terminal 4 on Water St (cocktails) | @dinnertimelasvegas (post) | 2026-12 | not checked | no |
+| Holiday Hoagie (a hoagie special; restaurant name to confirm) | @dinnertimelasvegas (post) | 2026-12 | not checked | no |
+| Ugly Sweater Party pizza (restaurant name to confirm) | @dinnertimelasvegas (post) | 2026-12 | not checked | no |
+| An all you can eat sushi spot (name to confirm) | @dinnertimelasvegas (post) | 2026-12 | not checked | no |
