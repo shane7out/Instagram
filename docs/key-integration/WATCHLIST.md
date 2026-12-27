@@ -16,6 +16,7 @@ Remind Shane once a day (same line as the other daily reminders) to look at thes
 | @lydia.in.vegas | Lydia Penn · My Colorful Life in Vegas (Instagram creator, about 42,500 followers; also YouTube and TikTok; Las Vegas shows, views and new restaurants) | New restaurants and date-night spots she features: leads for Key Rewards and ideas for ads | 2026-12-27 |
 | @julzkimmm | Julie Kim Battaglia (verified Instagram creator, about 49,400 followers; Las Vegas eats and things to do, Korean food; she/her) | Which restaurants she visits and features: leads for Key Rewards and ideas for ads | 2026-12-27 |
 | @holagato | Toni Ryan (Instagram creator, about 46,500 followers; full-time content creator and social media manager for restaurants, eating all around Vegas; also on TikTok; she/her) | Which restaurants she features and manages social media for: leads for Key Rewards and ideas for ads | 2026-12-27 |
+| @hookedlv | Damian Ocampo (verified Instagram creator, about 473,000 followers; Las Vegas food features; the biggest account on the list so far) | Which restaurants they feature (a feature from this account is big): leads for Key Rewards and ideas for ads | 2026-12-27 |
 
 ## Restaurants and businesses to keep an eye on (from the screenshots Shane sent)
 Every profile screenshot Shane sends goes on this watch list (Shane 2026-12-26: "when I send you a screenshot, that means just add that to the list"). A restaurant or business also gets its card on the Key Rewards wallet page (platform/soon.json).
