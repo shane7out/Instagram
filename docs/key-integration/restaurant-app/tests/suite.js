@@ -199,6 +199,8 @@ if(brand.crm){const rows=data('crm_sample');ctx=await b.newContext({viewport:{wi
  await p.locator('.biz[data-num="'+num+'"] .btn-flagdm').click();await p.waitForTimeout(150);ok((await p.locator('.biz[data-num="'+num+'"]').textContent()).includes("DM'd"),"crm: Flag DM'd files it as DM'd");
  await p.click('#bReport');ok(await p.isVisible('#report')&&(await p.textContent('#repBody')).includes('In the list'),'crm: Build the report shows the numbers per location');
  await p.click('#bAdd');await p.fill('#aName','Sample New Place');await p.click('#aSave');ok((await p.$$eval('.biz',a=>a.length))===rows.length+1,'crm: Build more adds a business to the list');
+ await p.selectOption('#aLoc','boulder');await p.fill('#aName','');await p.click('#aSave');ok((await p.$$eval('.biz',a=>a.length))===rows.length+2&&(await p.textContent('#aMsg')).includes('Name not known yet'),'crm: a business can be added with the name left blank');
+ ok(await p.evaluate(()=>Object.keys(localStorage).filter(k=>/_crm_[a-z]+$/.test(k)&&!/_prefs$/.test(k)).length>=2),'crm: each location keeps its own saved list');
  const sw=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(sw<=0,'crm: no sideways scroll at 320');
  ok((await p.inputValue('#prev')).includes(brand.name.replace(/\u2019/g,"'").slice(0,5)),'crm: the message names the restaurant');await ctx.close()}
 if(brand.crm){ctx=await b.newContext({viewport:{width:390,height:844}});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL+'owner.html');await p.waitForTimeout(500);
@@ -238,7 +240,7 @@ if(brand.locationMaps){ctx=await b.newContext({viewport:{width:390,height:844}})
  await p.fill('#fmSearch','zzzzzz');await p.waitForTimeout(300);ok(await p.isVisible('#menuBox .nores'),'full menu: a search with no match says so');await p.fill('#fmSearch',term);await p.waitForTimeout(300);
  await p.click('#menuBox .it:has(.ac button) '+(brand.menuPictures===false?'.nmb':'.ith')+' >> nth=0');if(await p.isVisible('#ip')){await p.click('#ipX');await p.waitForTimeout(200)}await p.waitForTimeout(300);ok(!(await p.isVisible('#ip')),'menu: a dish opens its details and they close again');await p.fill('#fmSearch','');await p.waitForTimeout(200);}
  await p.evaluate(()=>window.scrollTo(0,0));
- const bg=await p.$eval('.hero',e=>getComputedStyle(e).backgroundColor);{const m=bg.match(/\d+/g).map(Number);ok(m[1]>m[2]&&m[0]<60&&m[1]<80,'home page: the picture area is dark green while it loads, never blue ('+bg+')')}
+ const bg=await p.$eval('.hero',e=>getComputedStyle(e).backgroundColor);{const m=bg.match(/\d+/g).map(Number);ok(m[2]<=Math.max(m[0],m[1])&&m[0]<60&&m[1]<80,'home page: the picture area is dark in the brand colors (green or maroon) while it loads, never blue ('+bg+')')}
  const ogt2=await (async()=>{const q=await ctx.newPage();await q.goto(URL+'rewards.html');const t=await q.$eval('meta[property="og:image"]',e=>e.content);await q.close();return t})();ok(/^https:\/\//.test(ogt2),'rewards page: its share card uses the storefront picture too');
  await ctx.close()}
 // ---------- the main page is always what people land on: the older rewards address sends a real visitor to index.html (keeping the ?query and #spin)

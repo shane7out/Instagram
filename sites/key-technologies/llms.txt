@@ -77,6 +77,9 @@ Key Technologies works worldwide and can communicate in any language using AI, i
 - [White hat, gray hat, black hat: what the terms mean, and why it matters for your business](https://keytechnologies.si/guides/white-hat-gray-hat-black-hat-explained.html): A plain guide to white hat, gray hat and black hat hackers, how attackers and defenders now use the same AI tool, and what to ask before anyone tests your security.
 - [Installable app or app store app? What a home-screen app can and cannot do](https://keytechnologies.si/guides/installable-app-vs-app-store-app.html): A plain guide to home-screen apps that install from the browser, how they differ from app-store apps, and how to choose.
 
+## Games we built
+- [Key Blaster](https://keytechnologies.si/key-blaster/): a phone camera game made by AI/SI tools at Key Technologies. Blast floating balloons and golden keys around you; it can be installed on a phone and played offline.
+
 ## Key Rewards (Las Vegas Restaurants)
 - [Key Rewards](https://keytechnologies.si/rewards.html): a rewards program for dining at participating Las Vegas restaurants. Rewards are used for free offers at participating restaurants; each reward is worth $1 in credit toward an offer and cannot be exchanged for cash.
 Note: the demos on this site are just some of the projects Key Technologies has built from scratch.
