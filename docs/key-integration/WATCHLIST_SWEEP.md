@@ -104,3 +104,5 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Bacchanal Buffet (Caesars Palace) | @explorevegas1 (reel) | 2026-12 | not checked | no |
 | Garden Buffet (Garden Buffet, Station Casinos area) | @explorevegas1 (reel) | 2026-12 | not checked | no |
 | South Point Buffet | @explorevegas1 (reel) | 2026-12 | not checked | no |
+| Xaaret Mexico (cheap margaritas and beers) | @bookmarklasvegas (reel) | 2026-12 | not checked | no |
+| The newest Vanderpump restaurant (name to confirm) | @bookmarklasvegas (post) | 2026-12 | not checked | no |
