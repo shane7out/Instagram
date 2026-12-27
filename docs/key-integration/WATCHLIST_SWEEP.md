@@ -58,3 +58,5 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Boba Master (name partly cut off; to confirm) | @vegaseatthis (story highlight) | 2026-12 | not checked | no |
 | 8 Ounce Steakhouse | @vegaseatthis (post) | 2026-12 | not checked | no |
 | Mercato della Pescheria (Brosway Italia) | @vegaseatthis (post) | 2026-12 | not checked | no |
+| Papi Steak (steak at home) | @lasvegasfill (post) | 2026-12 | not checked | no |
+| Red Leaf organic coffee | @lasvegasfill (post) | 2026-12 | not checked | no |
