@@ -72,3 +72,7 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | A dark fantasy realm bar (name to confirm) | @vegas_eats_702 (post) | 2026-12 | not checked | no |
 | Dark Sister (Arts District bar) | @ddoesvegas (reel) | 2026-12 | not checked | no |
 | A viral Japanese seafood buffet (name to confirm) | @tallzz_ (reel) | 2026-12 | not checked | no |
+| Villa's Tacos (second location at Red Rock food court, early 2027) | @wherevegaseats (post) | 2026-12 | not checked | no |
+| Kame Omakase (Chef Eric Kim, Durango Resort food hall) | @wherevegaseats (post) | 2026-12 | not checked | no |
+| A viral French cafe pop-up at Durango (name to confirm) | @wherevegaseats (post) | 2026-12 | not checked | no |
+| Friends (burgers and pizza in the same box; name to confirm) | @wherevegaseats (reel) | 2026-12 | not checked | no |
