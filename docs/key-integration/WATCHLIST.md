@@ -36,6 +36,8 @@ Remind Shane once a day (same line as the other daily reminders) to look at thes
 | @lasvegaslocally | Las Vegas Locally (Instagram local and travel website, about 300,000 followers; interesting, strange and useful stuff from the Vegas Valley; takes event promos by DM) | Mostly news, openings and events, not only food: which new places it covers, and a way to promote events. Shane has not followed this one | 2026-12-27 |
 | @bestoflasvegas702 | Best of Las Vegas (Instagram personal blog, about 79,400 followers; supports local businesses, takes collaborations and giveaways) | Local restaurants it features, new sushi and date night spots: leads for Key Rewards and a possible giveaway partner. Shane still follows this one | 2026-12-27 |
 | @sophiafoodphan | Sophia Phan (verified Instagram creator, about 19,700 followers; food, travel, fitness and experiences in Las Vegas; followed by the Nothing To Do LV Eats page) | Restaurants and bars she features (The Corner Store is in her grid): leads for Key Rewards and ideas for ads. Shane has not followed back | 2026-12-27 |
+| @antonio_loves_wings | Antonio · Las Vegas Creator (verified Instagram creator, about 33,000 followers; a guide to the best local eats in Vegas, wings, events, veteran; founder of @vegas_foodie_wars and @vegastastebuds, two more pages worth watching) | Local restaurants and food events he covers, plus the two pages he runs: leads for Key Rewards and ideas for ads. Shane has not followed back | 2026-12-27 |
+| @fun.sizer | Fun Sizer (verified Instagram creator, about 4,508 followers; Las Vegas food and opinions; also on Facebook) | Restaurants she features: leads for Key Rewards and ideas for ads. Shane has not followed back | 2026-12-27 |
 
 ## Restaurants and businesses to keep an eye on (from the screenshots Shane sent)
 Every profile screenshot Shane sends goes on this watch list (Shane 2026-12-26: "when I send you a screenshot, that means just add that to the list"). A restaurant or business also gets its card on the Key Rewards wallet page (platform/soon.json).
@@ -55,3 +57,5 @@ Every profile screenshot Shane sends goes on this watch list (Shane 2026-12-26: 
 | @ricksrsbbq | Rick's Rollin Smoke BBQ (BBQ bar and grill, weekly Wednesday comedy showcase) | 2026-12-26 |
 
 How to add one: Shane sends a screenshot of the profile, Claude adds a row at once (handle, what it is, why watch; a business also gets its wallet card). No question needed. Do not guess a handle.
+
+Related pages to add when Shane sends them: @vegas_foodie_wars and @vegastastebuds (both run by @antonio_loves_wings), @nothingtodolveats (follows several accounts on this list), @fantazticfood, @ak.lv.foodie, @socialsami.

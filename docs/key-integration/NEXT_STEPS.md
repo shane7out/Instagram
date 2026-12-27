@@ -2004,3 +2004,5 @@ LEGAL MAP for the attorney (Shane asked to stay inside the law; this is a list o
 1306. 2026-12-27 Hater list now 27 influencer accounts; the latest: @vegas.revealed, @lasvegasblogger, @vegaseatthis, @nauman_eatz, @ryusauce. Restaurants seen are in WATCHLIST_SWEEP.md.
 
 1307. 2026-12-27 Maddie's page: three more games (21 in all): memory match (3 pairs of animals), a rainbow picture puzzle (4 pieces), and feeding the animals (bone to the dog, fish to the cat, apple to the pig, a wrong food goes back). The game picker now scrolls clear of the corner buttons. Test: 180 passed, 0 failed. Hater list additions: @lasvegasfill, @lasvegaslocally, @bestoflasvegas702.
+
+1308. 2026-12-27 Maddie's page now has 30 games (Shane: "get her to 30"). New: ice cream cone, birthday cake (candles, then blow them out), big and small, find the color, drums, flower garden, vehicles with their sounds, peekaboo blankets, dress the teddy. Test: 231 passed, 0 failed at 390, 320 and 844 wide. Hater list now has @antonio_loves_wings and @fun.sizer too, plus a list of related pages to add when sent.

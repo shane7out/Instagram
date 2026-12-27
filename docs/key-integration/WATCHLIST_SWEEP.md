@@ -63,3 +63,5 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | A new date night sushi restaurant (name to confirm) | @bestoflasvegas702 (post) | 2026-12 | not checked | no |
 | A sushi spot with Strip views and an all you can drink beer and sake special (name to confirm) | @bestoflasvegas702 (post) | 2026-12 | not checked | no |
 | The Corner Store (Christmas reservation post) | @sophiafoodphan (post) | 2026-12 | not checked | no |
+| DeMarco's | @antonio_loves_wings (post) | 2026-12 | not checked | no |
+| Spice Drops (hot sauce product) | @antonio_loves_wings (post) | 2026-12 | not checked | no |
