@@ -46,3 +46,15 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Barbie Cafe (coming to Las Vegas) | @lasbucketlist (story highlight) | 2026-12 | not checked | no |
 | Holly Jolly Bar (new Christmas bar, name from highlight text; to confirm) | @lasbucketlist (story highlight) | 2026-12 | not checked | no |
 | An Emo Christmas bar (name to confirm) | @lasbucketlist (post) | 2026-12 | not checked | no |
+| Zeppola Cafe / Il Ristorante (Venetian) | @nauman_eatz (pinned post) | 2026-12 | not checked | no |
+| Jashn | @nauman_eatz (pinned post) | 2026-12 | not checked | no |
+| Maroon Caribbean Steakhouse | @nauman_eatz (pinned post) | 2026-12 | not checked | no |
+| Burger Wars (event or spot, name from story highlight) | @nauman_eatz (story highlight) | 2026-12 | not checked | no |
+| A New York celebrity-hotspot steakhouse now open in Las Vegas (name to confirm) | @lasvegasblogger (post) | 2026-12 | not checked | no |
+| Goong KKQ (Korean BBQ) | @vegaseatthis (story highlight) | 2026-12 | not checked | no |
+| Nukha | @vegaseatthis (story highlight) | 2026-12 | not checked | no |
+| Matiki Island BBQ | @vegaseatthis (story highlight) | 2026-12 | not checked | no |
+| Okinawa On... (name cut off; to confirm) | @vegaseatthis (story highlight) | 2026-12 | not checked | no |
+| Boba Master (name partly cut off; to confirm) | @vegaseatthis (story highlight) | 2026-12 | not checked | no |
+| 8 Ounce Steakhouse | @vegaseatthis (post) | 2026-12 | not checked | no |
+| Mercato della Pescheria (Brosway Italia) | @vegaseatthis (post) | 2026-12 | not checked | no |
