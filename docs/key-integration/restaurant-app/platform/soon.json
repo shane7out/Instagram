@@ -53,9 +53,9 @@
  {
   "id": "panevino",
   "name": "Panevino Italian Grille",
-  "kind": "Italian",
+  "kind": "Italian and plant-based cuisine",
   "loc": "Las Vegas, Nevada",
-  "blurb": "Invited to join. Not a partner yet.",
+  "blurb": "A Las Vegas destination restaurant with views of the Strip, per its Instagram bio. Invited to join. Not a partner yet.",
   "soon": true,
   "invited": true,
   "addr": [
@@ -73,7 +73,9 @@
   "b1": "#4a1626",
   "b2": "#8a2f45",
   "bdark": false,
-  "pat": "diamond"
+  "pat": "diamond",
+  "ig": "panevinolasvegas",
+  "site": "https://panevinolasvegas.com"
  },
  {
   "id": "milk-cow",

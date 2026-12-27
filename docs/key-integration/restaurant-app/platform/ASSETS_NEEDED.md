@@ -6,7 +6,7 @@ Rule: a logo or photo belongs to the business (or to the photographer). We use o
 | Johnny Mac's | own logo, own storefront photo (in use) | Toast food photos |
 | Vanilla Rice Hibachi House | name, two addresses | logo, a photo, website, Yelp link |
 | The Tea Terrace | name, address, website, @ttterrace (Instagram screenshot) | logo, photo (their OK) |
-| Panevino Italian Grille | name, address | logo, photo, website, Yelp link |
+| Panevino Italian Grille | name, address, website, @panevinolasvegas | logo, photo (their OK) |
 | Milkcow | name, Tivoli Village address (confirm) | logo, photo, website |
 | Ay Mexican Food | name only (no exact match found) | exact name, address, logo, photo |
 | Vito's Tacos | name, address, vitostacos.com, @vitostacos | logo, photo (their OK) |
