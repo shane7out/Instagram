@@ -8,6 +8,7 @@ Say "ideas" or "list" and Claude shows this, short. Add new ideas the moment Sha
 4. Keep up with the channels on the watch list (docs/key-integration/WATCHLIST.md): influencers Shane no longer follows but still wants to watch. Starting with @lvfoodiegang and @jbpublicrelations (a Las Vegas PR agency: see which restaurants they work with).
 
 ## Ideas, newest first
+- 2026-12-27 Johnny Mac's pricing: Shane decided a flat monthly fee per location (3 locations, each built out a little differently). The amount is kept private (not in this public repo, not on the website). Software stays ours; he keeps his own data; attorney reviews the agreement.
 - 2026-12-27 Own LLM: Shane gets his LLMs from https://bybetterhuman.com/ (link from an Instagram DM, tracking tags removed; the page was not opened from here). When we start sourcing LLMs, refer back to it first. Plan: eventually put his own LLM together.
 - 2026-12-26 Influencers to keep an eye on (no longer followed): see WATCHLIST.md, lives with the LVR, CRM and ads notes. First one: @lvfoodiegang (Las Vegas Foodie Community).
 - 2026-12-26 The business database belongs to us: restaurants only USE it and never get the CRM or the master list. Beware screenshots and screen recordings that people rebuild with AI (a trick many do not know), so show each restaurant only its own area, keep the master behind our sign-in, and put it in the agreement.
