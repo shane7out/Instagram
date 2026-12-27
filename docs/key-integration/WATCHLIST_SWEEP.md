@@ -90,3 +90,5 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Sugarcane | @fantazticfood (story highlight) | 2026-12 | not checked | no |
 | Nielsen's Frozen Custard | @fantazticfood (post) | 2026-12 | not checked | no |
 | Dark Moon Coffee Roasters | @fantazticfood (reel) | 2026-12 | not checked | no |
+| Momofuku | @dongkyuverymuch (story highlight) | 2026-12 | not checked | no |
+| Gaze by RL | @dongkyuverymuch (story highlight) | 2026-12 | not checked | no |
