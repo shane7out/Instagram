@@ -37,3 +37,4 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Mok Bar (Korean grub) | @keytomyheartofficial (pinned post) | 2026-12 | not checked | no |
 | Oscar's Steakhouse (Plaza Hotel, Vegas steakhouse bucket list) | @keytomyheartofficial (post) | 2026-12 | not checked | no |
 | Martha Stewart's Vegas restaurant (name to confirm) | @keytomyheartofficial (post) | 2026-12 | not checked | no |
+| Lucia's Cocina y Cantina | @thatssovegas (post) | 2026-12 | not checked | no |
