@@ -321,9 +321,11 @@ def derive(b):
         cr.update(b['crm'] or {})
         c['crm'] = cr
         c['crm_link'] = bool((b['crm'] or {}).get('link', True))
+        c['crm_live'] = bool((b['crm'] or {}).get('live', False))
     else:
         c['crm'] = None
         c['crm_link'] = False
+        c['crm_live'] = False
     mqb = b.get('mailqueue')
     if mqb is not None:
         mq = {'center': '', 'postal': '', 'miles': 10, 'daily': 10, 'templates': [
@@ -448,7 +450,7 @@ def derive(b):
     c['owner_v1_hide'] = ' class="hide"' if c['tables_ui'] else ''
     c['loc_names'] = {l['id']: l['n'] for l in d.get('locations', [])}
     c['multi_loc'] = len(d.get('locations', [])) > 1
-    c['loc_info'] = {l['id']: {'city': (l.get('a2','').split(',')[0].strip() or c.get('city','')), 'phone': l.get('ph',''), 'addr': (l.get('a1','') + ', ' + l.get('a2','')).strip(', ')} for l in d.get('locations', [])}
+    c['loc_info'] = {l['id']: {'city': (l.get('a2','').split(',')[0].strip() or c.get('city','')), 'phone': l.get('ph',''), 'lat': l.get('lat'), 'lng': l.get('lng'), 'addr': (l.get('a1','') + ', ' + l.get('a2','')).strip(', ')} for l in d.get('locations', [])}
     c.setdefault('bot', {}).setdefault('reserveLine', 'For a table, please call us and a person will help.')
     c['ovh_small'] = min(18.5, round(250 / ((len(name) + 13) * 0.54), 1))
     lg = c.setdefault('legal', {})

@@ -187,7 +187,7 @@ if(brand.play){const WHL=data('wheel'),PKS=data('perks').slice().sort((a,b)=>a.c
  await p.fill('#ay','2012');await p.click('#goBtn');await p.waitForTimeout(250);await p.click('#openLink');await p.waitForTimeout(400);await p.click('#tabRw');ok((await p.textContent('#sdays')).includes('2012'),'anniversary: the year is kept and shown');
  const o4=await ctx.newPage();await o4.goto(URL+'owner.html');await o4.waitForTimeout(400);await o4.click('#t2');ok((await o4.textContent('#v2')).includes('2012'),'anniversary: owner sees the year');await ctx.close()}
 // ---------- nearby-business CRM (sample)
-if(brand.crm){const rows=data('crm_sample');ctx=await b.newContext({viewport:{width:320,height:700}});await ctx.grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL+'crm.html');await p.waitForTimeout(400);
+if(brand.crm&&!brand.crm.live){const rows=data('crm_sample');ctx=await b.newContext({viewport:{width:320,height:700}});await ctx.grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL+'crm.html');await p.waitForTimeout(400);
  await p.evaluate(()=>{window.open=()=>null});
  const savedN=rows.filter(r=>r.status&&r.status!=='new').length;ok((await p.$$eval('.biz',a=>a.length))===savedN,'crm: the saved list starts with the '+savedN+' sample businesses already worked on');ok((await p.textContent('#sampleNote')).includes('made-up'),'crm: says it is a sample');
  ok((await p.$$eval('#loc option',a=>a.length))===1+new Set(rows.map(r=>r.loc)).size,'crm: every location with businesses is in the Near list (including Utah when the restaurant has one)');
@@ -215,6 +215,40 @@ if(brand.crm){const rows=data('crm_sample');ctx=await b.newContext({viewport:{wi
  ok(await p.evaluate(()=>Object.keys(localStorage).filter(k=>/_crm_[a-z]+$/.test(k)&&!/_prefs$/.test(k)).length>=2),'crm: each location keeps its own saved list');
  const sw=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(sw<=0,'crm: no sideways scroll at 320');
  ok((await p.inputValue('#prev')).includes(brand.name.replace(/\u2019/g,"'").slice(0,5)),'crm: the message names the restaurant');await ctx.close()}
+// ---------- nearby-business CRM (real businesses from OpenStreetMap, with the map services faked here)
+if(brand.crm&&brand.crm.live){ctx=await b.newContext({viewport:{width:320,height:700}});await ctx.grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{});const hosts=[];
+ await ctx.route('https://nominatim.openstreetmap.org/**',r=>{hosts.push('nominatim');r.fulfill({contentType:'application/json',body:JSON.stringify([{lat:'37.6775',lon:'-113.0619'}])})});
+ await ctx.route('https://overpass-api.de/**',r=>{const q=decodeURIComponent(new globalThis.URL(r.request().url()).searchParams.get('data'));const m=/around:(\d+),([\d.\-]+),([\d.\-]+)/.exec(q);hosts.push('overpass '+m[1]);const lat=+m[2],lon=+m[3],els=[];for(let i=0;i<14;i++)els.push({type:i%5===0?'way':'node',id:Math.round(lat*1000)*100+i,lat:lat+0.002*i,lon:lon,center:{lat:lat+0.002*i,lon:lon},tags:Object.assign({name:'Real Place '+i,shop:'hairdresser','addr:street':'Main St','addr:housenumber':String(100+i),'addr:city':'Henderson'},i%2?{phone:'702-555-01'+(10+i)}:{},i===3?{'contact:instagram':'https://www.instagram.com/real_place_3/',email:'hi@realplace3.example'}:{},i===2?{website:'https://realplace2.example'}:{})});r.fulfill({contentType:'application/json',body:JSON.stringify({elements:els})})});
+ p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL+'crm.html');await p.waitForTimeout(400);await p.evaluate(()=>{window.open=()=>null});
+ const cnt=()=>p.$$eval('.biz',a=>a.length),vn=async()=>+(/\((\d+)\)/.exec(await p.textContent('#vSav'))[1]);
+ ok(/OpenStreetMap/.test(await p.textContent('#sampleNote'))&&!/made-up/.test(await p.textContent('#sampleNote')),'crm: says the businesses come from OpenStreetMap, with credit');
+ ok((await p.$$eval('#loc option',a=>a.length))===1+data('locations').length,'crm: the Near list has every location, even before any business is saved');
+ ok(await cnt()===0&&await vn()===0,'crm: the saved list starts empty');
+ ok((await p.$$eval('#rad option',a=>a.map(o=>o.value))).join()==[...Array(50).keys()].map(i=>i+1).concat([60,70,80,90,100,150,200,250,300,400,500]).join(),'crm: the distance goes 1 to 50 one mile at a time, then up to 500');
+ await p.selectOption('#rad','5');await p.click('#radP');await p.click('#radP');ok(await p.inputValue('#rad')==='7','crm: the + button steps one mile at a time');await p.click('#radM');await p.click('#radM');await p.click('#radM');ok(await p.inputValue('#rad')==='4','crm: the \u2212 button steps back one mile at a time');
+ await p.selectOption('#loc','boulder');await p.selectOption('#rad','5');await p.click('#bSearch');await p.waitForSelector('.biz',{timeout:8000});
+ const nR=await cnt();ok(nR===14&&(await p.$$eval('.biz .btn-save',a=>a.length))===14,'crm: Search pulls in the real businesses near the location, each with a Save button ('+nR+')');
+ ok(hosts.some(h=>/^overpass 8047$/.test(h)),'crm: 5 miles is sent to the map service as 8047 metres');
+ ok((await p.textContent('#list')).includes('No phone listed')&&(await p.$$eval('#list a[href^="https://realplace2"]',a=>a.length))===1&&(await p.$$eval('#list a[href*="instagram.com/real_place_3"]',a=>a.length))===1,'crm: shows a missing phone honestly, a website link and an Instagram link when the map has them');
+ ok(await p.evaluate(()=>!/#4\d{9}/.test(document.querySelector('#list').textContent)),'crm: no long ID numbers show on the cards');
+ await p.locator('.btn-save').first().click();ok(await cnt()===nR-1&&await vn()===1,'crm: Save moves a business into the saved list');
+ await p.locator('#list .row .btn').first().click();await p.waitForTimeout(200);ok(await vn()===nR,'crm: Save all saves everything that came up, with no question asked');
+ await p.reload();await p.waitForTimeout(500);ok(await vn()===nR,'crm: saved businesses are still there after a reload');
+ await p.click('#vSav');ok(await cnt()===nR,'crm: the saved list shows them');
+ await p.click('#chips button:has-text("Needs to DM")');ok(await cnt()===nR,'crm: new ones are filed under Needs to DM');await p.click('#chips button[data-k=all]');
+ const card=p.locator('.biz:has-text("Real Place 3")');const num=await card.getAttribute('data-num');await card.locator('.btn-dm').click();await p.waitForTimeout(150);ok((await p.locator('.biz[data-num="'+num+'"]').textContent()).includes('DM clicked'),'crm: tapping DM shows the time it was clicked right away');
+ await p.reload();await p.waitForTimeout(500);ok((await p.locator('.biz[data-num="'+num+'"]').textContent()).includes('DM clicked'),'crm: the DM time is still there after the page reloads');
+ await p.locator('.biz[data-num="'+num+'"] .btn-flagdm').click();await p.waitForTimeout(150);ok((await p.locator('.biz[data-num="'+num+'"]').textContent()).includes("DM'd"),"crm: Flag DM'd files it as DM'd");
+ await p.click('#bReport');ok(await p.isVisible('#report')&&(await p.textContent('#repBody')).includes('In the list'),'crm: Build the report shows the numbers per location');
+ const sN=await cnt();p.once('dialog',d=>d.dismiss());await p.locator('.xdel').first().click();await p.waitForTimeout(150);ok(await cnt()===sN,'crm: the X asks first, and Cancel keeps the business');
+ p.once('dialog',d=>d.accept());await p.locator('.xdel').first().click();await p.waitForTimeout(250);ok(await cnt()===sN-1,'crm: the X deletes the business after you confirm');
+ await p.locator('.biz').first().scrollIntoViewIfNeeded();await p.waitForTimeout(150);const bb=await p.locator('.biz').first().boundingBox();p.once('dialog',d=>d.accept());await p.mouse.move(bb.x+bb.width-80,bb.y+bb.height/2);await p.mouse.down();await p.mouse.move(bb.x+5,bb.y+bb.height/2+2,{steps:8});await p.mouse.up();await p.waitForTimeout(400);ok(await cnt()===sN-2,'crm: swiping a saved business to the left deletes it after you confirm');
+ await p.reload();await p.waitForTimeout(500);ok(await cnt()===sN-2,'crm: deleted businesses stay deleted after a reload');
+ await p.selectOption('#loc','all');await p.click('#bSearch');await p.waitForTimeout(6500);ok(hosts.filter(h=>/^overpass/.test(h)).length>=4&&hosts.includes('nominatim'),'crm: All our locations searches each one (a location with no saved map spot is found by its address)');
+ ok(await cnt()>0&&(await p.$$eval('.biz .btn-save',a=>a.length))>0,'crm: the search of all locations shows new businesses to save');
+ await p.click('#bAdd');await p.fill('#aName','Sample New Place');await p.click('#aSave');await p.click('#vSav');ok((await p.textContent('#list')).includes('Sample New Place'),'crm: Build more adds a business to the list');
+ const sw=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(sw<=0,'crm: no sideways scroll at 320');
+ await ctx.close()}
 if(brand.crm&&brand.crm.link!==false){ctx=await b.newContext({viewport:{width:390,height:844}});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL+'owner.html');await p.waitForTimeout(500);
  ok(await p.isVisible('#nearTop')&&await p.isVisible('#nearReport')&&await p.isVisible('#nearMore'),'owner: the nearby businesses block shows Build the report and Build more');
  ok((await p.$eval('#nearTop',e=>e.getBoundingClientRect().top))<(await p.$eval('.tabs',e=>e.getBoundingClientRect().top)),'owner: that block sits at the top, above the tabs');await ctx.close()}
