@@ -23,3 +23,9 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Golden Steer | @foodiedhillon | 2026-12 | not checked | no |
 | The Corner Store (World Famous Wagyu French Dip) | @foodiedhillon | 2026-12 | not checked | no |
 | With Love Alva (dessert, ice cream cones) | @hookedlv | 2026-12 | not checked | no |
+| Melo Melo | @doseofvegas (story highlight) | 2026-12 | not checked | no |
+| Shinjuku | @doseofvegas (story highlight) | 2026-12 | not checked | no |
+| Happy Lamb | @doseofvegas (story highlight) | 2026-12 | not checked | no |
+| Hatoya | @doseofvegas (story highlight) | 2026-12 | not checked | no |
+| Maiko Matcha | @doseofvegas (story highlight, name partly cut off) | 2026-12 | not checked | no |
+| O Tea Bar | @doseofvegas (cup in a post) | 2026-12 | not checked | no |
