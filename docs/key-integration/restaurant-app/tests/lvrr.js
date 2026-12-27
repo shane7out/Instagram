@@ -98,6 +98,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.evaluate(() => { localStorage.removeItem('jm_rewards_demo_v8'); localStorage.removeItem('lvrr_demo_v1'); });
     await p.reload(); await joinFill(p, 'Lisa'); await p.check('#cagree'); await p.click('#jf .btn');
     ok(/Your name here/.test(await p.textContent('#ucard')) && /Key Rewards \$/.test(await p.textContent('#ucard')), w + ' universal card says Your name here until the guest types a name');
+    ok(!(await p.$$eval('#credits .gflip .back, #credits .gcard.back', a => a.some(n => /Expires\s+[A-Z][a-z]{2,8}\s+\d{1,2},/.test(n.textContent)))), w + ' no expiry shows a day number, only month and year');
     ok(/Expires\s*(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/.test(await p.textContent('#credits .gcard')), w + ' gift card shows the expiry month and year');
     ok((await p.$$eval('.gflip .front', a => a.every(n => /Expires\s*[A-Z][a-z]+ \d{4}/.test(n.textContent)))), w + ' every card shows its expiry month and year');
     ok(!!(await p.$('.gflip .front .gnm')) && /Your name here/.test(await p.textContent('.gflip .front .gnm')), w + ' every card has the Your name here line');

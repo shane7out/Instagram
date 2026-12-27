@@ -108,3 +108,23 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | The newest Vanderpump restaurant (name to confirm) | @bookmarklasvegas (post) | 2026-12 | not checked | no |
 | Burgundy French Bakery-Cafe | @lasvegasfoodievibes (pinned post) | 2026-12 | not checked | no |
 | The X Pot (all you can eat hot pot 2.0) | @lasvegasfoodievibes (pinned post) | 2026-12 | not checked | no |
+| Skyfall Rooftop Bar and Lounge | @allaboutvegas_ (reel) | 2026-12 | not checked | no |
+| Zeppola Cafe (The Venetian) | @allaboutvegas_ (reel) | 2026-12 | not checked | no |
+| Smash and Slice (Las Vegas, one year anniversary) | @eatwithvaughn (post) | 2026-12 | not checked | no |
+| Nukah (brunch, Town Square) | @latelywithmarie (post) | 2026-12 | not checked | no |
+| China Mama | @vegasbythebite (story highlight) | 2026-12 | not checked | no |
+| Other Mama | @vegasbythebite (story highlight) | 2026-12 | not checked | no |
+| Lullabar | @vegasbythebite (reel) | 2026-12 | not checked | no |
+| Lorenzo (California Italian, opening Nov 28) | @mckay.approved (reel) | 2026-12 | not checked | no |
+| Leticia's (Mexican, now open at Sunset Station) | @nadiainvegas (reel) | 2026-12 | not checked | no |
+| A retro gaming bar (name to confirm) | @sin_city_secrets (pinned post) | 2026-12 | not checked | no |
+| A speakeasy (name to confirm) | @sin_city_secrets (reel) | 2026-12 | not checked | no |
+| Bleau (story highlight) | @sin_city_secrets | 2026-12 | not checked | no |
+| Terminal 4 (Water Street cocktail lounge) | @zoiesfoodjournal (reel) | 2026-12 | not checked | no |
+| Lucino's Pizza (cheesesteak pretzel stromboli) | @zoiesfoodjournal (reel) | 2026-12 | not checked | no |
+| Sharky's Modern Mexican | @zoiesfoodjournal (reel) | 2026-12 | not checked | no |
+| Braseria by EDO | @zoiesfoodjournal (post) | 2026-12 | not checked | no |
+| A Mediterranean all you can eat buffet (name to confirm) | @vegasadventuresandbeyond (reel) | 2026-12 | not checked | no |
+| A Vegas all you can eat sushi spot (name to confirm) | @vegasadventuresandbeyond (reel) | 2026-12 | not checked | no |
+| Vic and Anthony's Steakhouse | @vegas (new post) | 2026-12 | not checked | no |
+| Torien at Tenshou Collection | @vegas (reel) | 2026-12 | not checked | no |

@@ -360,6 +360,7 @@ function usable(r){var e=S.exp[r.id];return e&&Date.now()>e?0:(S.credits[r.id]||
 function sharedOk(){var e=S.exp.shared;return e&&Date.now()>e?0:(S.shared||0)}
 function credit(r){return usable(r)+sharedOk()}
 var DAY=86400000;
+function mstr(ms){return new Date(ms).toLocaleDateString('en-US',{month:'long',year:'numeric'})}
 function dstr(ms){return new Date(ms).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
 function save(){if(S&&S.demo)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function own(r){try{var o=JSON.parse(localStorage.getItem(r.key)||'null');if(o&&o.on&&typeof o.pts==='number')return o.pts;if(o&&typeof o.pts==='number')return o.pts}catch(e){}return null}
@@ -464,13 +465,13 @@ function drawWallet(){
   var wc=usable(r),cr=own(r),dn=S.done[r.id],ex=S.exp[r.id],gone=ex&&Date.now()>ex;total+=wc+(cr||0);
   var g=face(r,'front'+((dn||gone||!wc)?' off':''));mark(g);
   var amt=dn?dn.amt:(gone?(S.credits[r.id]||0):wc);
-  var st=dn?'Opened '+dstr(dn.at):gone?'Expired '+dstr(ex):'Never expires';
+  var st=dn?'Opened '+dstr(dn.at):gone?'Expired '+mstr(ex):'Never expires';
   bot(g,usd(amt),st,(!dn&&!gone&&ex)?ex:0);
   var ctl=el('div','gctl');if(cr)ctl.appendChild(el('p',null,'Plus '+usd(cr)+' you earned in its app.'));
-  wrap(r,g,back(r,amt,ex?'Expires '+dstr(ex)+'.':'Never expires.',scratchBox(r,wc,dn,gone)),ctl,dn?'Tap the card to see your code again.':(gone||!wc)?'This card cannot be used.':'Tap the card to open it.')});
+  wrap(r,g,back(r,amt,ex?'Expires '+mstr(ex)+'.':'Never expires.',scratchBox(r,wc,dn,gone)),ctl,dn?'Tap the card to see your code again.':(gone||!wc)?'This card cannot be used.':'Tap the card to open it.')});
  R.filter(function(r){return r.soon}).forEach(function(r){var g=face(r,'front off');mark(g);bot(g,usd(r.welcome),'Never expires',S.exp[r.id]||0);var ctl=el('div','gctl');wrap(r,g,back(r,0,'Opens if the business joins.',null),ctl,'Tap the card for the address.')});
  applyOrder(false);INTRO=false;placeNames();
- if(sharedOk()>0){total+=sharedOk();var g2=face({name:'Key Rewards'},'front');g2.style.maxWidth='420px';g2.style.margin='0 auto 14px';mark(g2);bot(g2,usd(sharedOk()),S.exp.shared?'Expires '+dstr(S.exp.shared):'Never expires');SHC=g2;box.appendChild(g2)}
+ if(sharedOk()>0){total+=sharedOk();var g2=face({name:'Key Rewards'},'front');g2.style.maxWidth='420px';g2.style.margin='0 auto 14px';mark(g2);bot(g2,usd(sharedOk()),S.exp.shared?'Expires '+mstr(S.exp.shared):'Never expires');SHC=g2;box.appendChild(g2)}
  var un=$('uname');un.textContent=S.name||'Your name here';$('sortSel').value=S.sort||'soon';try{drawSpin()}catch(e){}$('usince').textContent='Key Rewards '+usd(sharedOk())+' work at every business'+' · Key Rewards included';(function(){var tt=$('tot'),nv=usd(total);if(tt.textContent!==nv){tt.textContent=nv;tt.classList.remove('pop');void tt.offsetWidth;tt.classList.add('pop')}})();
  var sel=$('us');if(!sel.options.length)R.forEach(function(r,i){if(r.soon)return;var o=document.createElement('option');o.value=i;o.textContent=r.name;sel.appendChild(o)});
  var A=$('act');A.textContent='';var acts=(S.act||[]).slice(0,6);$('actc').hidden=!acts.length;
