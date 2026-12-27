@@ -15,7 +15,7 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 |---|---|---|---|---|
 | Cebuchon Las Vegas | @ninser_the_foodie | 2026-12 | not checked | no |
 | Little Avalon (new location, North Decatur and 215) | @ninser_the_foodie | 2026-12 | not checked | no |
-| ITS Sushi (Henderson) | @ninser_the_foodie | 2026-12 | not checked | no |
+| ITS Sushi (Henderson; handle @itssushihenderson) | @ninser_the_foodie | 2026-12 | the database has ITs SUSHI @itssushivegas (likely the main one); Henderson handle not in it, STAGED to add | no |
 | Kyuramen | @ninser_the_foodie | 2026-12 | not checked | no |
 | Alinea at Bellagio | @jesteeicedtea | 2026-12 | not checked | no |
 | Bazaar Meat (grand re-opening) | @jesteeicedtea | 2026-12 | not checked | no |
@@ -84,7 +84,7 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Tacos Los Neri | @seema.eats (post) | 2026-12 | not checked | no |
 | The Las Vegas Bakery | @seema.eats (post) | 2026-12 | not checked | no |
 | The Sand Dollar (haunting spring mountain drink) | @seema.eats (post) | 2026-12 | not checked | no |
-| Itslapz BBQ (3401 Sammy Davis Jr Dr, popup Friday and Saturday) | @thatc0mpt0nf00die (reel) | 2026-12 | not checked | no |
+| Itslapz BBQ (3401 Sammy Davis Jr Dr, popup Friday and Saturday; handle @itslapz_bbq) | @thatc0mpt0nf00die (reel) | 2026-12 | not in Sept 2026 backup; STAGED to add (WATCHLIST_STAGED_ADDS.json) | no |
 | Snappy's (drive-in movie night burger) | @its.veliaa (reel) | 2026-12 | not checked | no |
 | A coffee shop with real trees inside (name to confirm) | @its.veliaa (reel) | 2026-12 | not checked | no |
 | Sugarcane | @fantazticfood (story highlight) | 2026-12 | not checked | no |
@@ -130,3 +130,6 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Torien at Tenshou Collection | @vegas (reel) | 2026-12 | not checked | no |
 | Jeff's Bagel Run (Henderson; handle @jeffsbagelrun as tagged in the caption) | @lvfoodiegang (collab post with @urvegasgems) | 2026-12 | YES, record 1326 (Sept 2026 backup, handle @jeffsbagelrun; live not checked) | no |
 | El Barba's Hotdogs Las Vegas (handle @el_barbas_hotdogs_lasvegas as tagged; bacon wrapped hotdogs) | @thatc0mpt0nf00die (post, 3 others tagged, seen in @lvfoodiegang's posts) | 2026-12 | not in Sept 2026 backup; STAGED to add (WATCHLIST_STAGED_ADDS.json), not live until the Mac step | no |
+| Tacos del Barrio (handle @tacosdelbarrio, partly cut off; sponsor on El Barba's Christmas outreach flyer) | @el_barbas_hotdogs_lasvegas (own profile, post) | 2026-12 | not checked | no |
+| Carne Seca El Compa (handle @carneseca_elcompa, tagged in Pollos El Belikin's bio) | @polloselbelikin (bio) | 2026-12 | not checked | no |
+| Seared Vegas (Las Vegas Cajun cuisine, handle @searedvegas) | @lvfoodiegang, @thatc0mpt0nf00die (collaborator on the same post) | 2026-12 | YES, in the Sept 2026 backup (@searedvegas; live not checked) | no |

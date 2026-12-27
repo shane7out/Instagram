@@ -7,6 +7,86 @@
   "phone": "",
   "email": "",
   "owner": "",
-  "notes": "Seen on @thatc0mpt0nf00die post (bacon wrapped hotdogs), 2026-12-27. Staged, not in the database yet."
+  "notes": "Seen on @thatc0mpt0nf00die post (bacon wrapped hotdogs), 2026-12-27. Staged, not in the database yet. Bio: bacon-wrapped hot dogs, late-night delivery, catering, DM to order. Address not shown."
+ },
+ {
+  "name": "Itslapz BBQ",
+  "instagram": "@itslapz_bbq",
+  "cuisine": "BBQ",
+  "address": "3401 Sammy Davis Jr Dr, Las Vegas (pop-up address on its flyer)",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "Own profile screenshot 2026-12-27; also seen on @thatc0mpt0nf00die. Not in the Sept 2026 backup. Staged, not in the database yet."
+ },
+ {
+  "name": "Piapan Bread",
+  "instagram": "@piamakingbread",
+  "cuisine": "Bakery (banana bread, cinnamon rolls)",
+  "address": "",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "Own profile screenshot 2026-12-27. Home baker with pop-ups; no home address recorded. Not in Sept 2026 backup. Staged."
+ },
+ {
+  "name": "Pier88 Boiling Seafood North Las Vegas",
+  "instagram": "@pier88northlasvegas",
+  "cuisine": "Seafood boils",
+  "address": "865 W Craig Road, North Las Vegas, NV",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "Own profile screenshot 2026-12-27. The database has Pier 88 (@pier88vegas); check if this is a second location before adding. Staged."
+ },
+ {
+  "name": "Saint Louis Que",
+  "instagram": "@stlouis_que_food_truck",
+  "cuisine": "BBQ food truck",
+  "address": "",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "Own profile screenshot 2026-12-27. Not in Sept 2026 backup. Staged."
+ },
+ {
+  "name": "Pollos El Belikin",
+  "instagram": "@polloselbelikin",
+  "cuisine": "Mexican, Sinaloa-style roasted chicken",
+  "address": "4530 E Charleston Blvd, Las Vegas, NV",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "Own profile screenshot 2026-12-27. Bio also tags @carneseca_elcompa (check). Also seen on @thatc0mpt0nf00die. Not in Sept 2026 backup. Staged."
+ },
+ {
+  "name": "ITs SUSHI Henderson",
+  "instagram": "@itssushihenderson",
+  "cuisine": "Sushi (all-you-can-eat)",
+  "address": "116 N Stephanie St, Henderson, NV",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "Own profile screenshot 2026-12-27; also seen on @ninser_the_foodie. Not in Sept 2026 backup. Staged."
+ },
+ {
+  "name": "Pop Caf\u00e9",
+  "instagram": "@popcafe.vegas",
+  "cuisine": "Cafe (matcha, coffee, pizza)",
+  "address": "Chinatown, Las Vegas",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "Own profile screenshot 2026-12-27. Open 24 hours per bio. Staged."
+ },
+ {
+  "name": "Kravee Kitchenz",
+  "instagram": "@kraveekitchenz",
+  "cuisine": "Chef-led kitchen, supper club",
+  "address": "",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "Own profile screenshot 2026-12-27 (Chef Sy). Location not stated in the screenshot; confirm it is Las Vegas before adding. Staged."
  }
 ]
