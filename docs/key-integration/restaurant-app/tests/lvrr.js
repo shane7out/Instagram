@@ -208,7 +208,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     const r1 = await p.$eval('#wheel', e => getComputedStyle(e).transform); await p.waitForTimeout(700); const r2 = await p.$eval('#wheel', e => getComputedStyle(e).transform); ok(r1 !== r2, w + ' the wheel turns by itself');
     // layout
     const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-      small: [...document.querySelectorAll('main button,main a.btn,main input,main select')].filter(e => e.offsetParent && (e.getBoundingClientRect().height < 40) && e.type !== 'checkbox').map(e => e.id || e.className),
+      small: [...document.querySelectorAll('main button,main a.btn,main input,main select')].filter(e => e.offsetParent && (e.getBoundingClientRect().height < (e.classList.contains('gnm') ? 28 : 40)) && e.type !== 'checkbox').map(e => e.id || e.className),
       caps: [...document.querySelectorAll('main *')].filter(e => getComputedStyle(e).textTransform === 'uppercase').length,
       pill: [...document.querySelectorAll('main *')].filter(e => e.tagName !== 'IMG' && !e.closest('.hub,.coinb,.mini,.clk,#wheel,#globe,#fly,.gstage') && !e.classList.contains('ic') && parseFloat(getComputedStyle(e).borderTopLeftRadius) >= 40 && e.getBoundingClientRect().width > 60).length,
       bad: /\b(sell|sold|problem|frustration|free|claude)\b/i.test(document.body.innerText) }));

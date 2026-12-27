@@ -188,12 +188,22 @@ if(brand.play){const WHL=data('wheel'),PKS=data('perks').slice().sort((a,b)=>a.c
  const o4=await ctx.newPage();await o4.goto(URL+'owner.html');await o4.waitForTimeout(400);await o4.click('#t2');ok((await o4.textContent('#v2')).includes('2012'),'anniversary: owner sees the year');await ctx.close()}
 // ---------- nearby-business CRM (sample)
 if(brand.crm){const rows=data('crm_sample');ctx=await b.newContext({viewport:{width:320,height:700}});await ctx.grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL+'crm.html');await p.waitForTimeout(400);
+ await p.evaluate(()=>{window.open=()=>null});
  ok((await p.$$eval('.biz',a=>a.length))===rows.length,'crm: '+rows.length+' sample businesses listed');ok((await p.textContent('#sampleNote')).includes('made-up'),'crm: says it is a sample');
- await p.click('#chips button:has-text("Replied")');const n1=await p.$$eval('.biz',a=>a.length);ok(n1>0&&n1<rows.length,'crm: the Replied filter narrows the list ('+n1+')');await p.click('#chips button:has-text("All")');
- await p.fill('#q','Dental');ok((await p.$$eval('.biz',a=>a.length))===1,'crm: search finds one business');await p.fill('#q','');
- await p.click('.biz >> nth=0 >> .sent');await p.waitForTimeout(150);ok((await p.textContent('.biz >> nth=0')).includes('DM sent'),'crm: Mark DM sent changes the status');
+ ok((await p.$$eval('#loc option',a=>a.length))===1+new Set(rows.map(r=>r.loc)).size,'crm: every location with businesses is in the Near list (including Utah when the restaurant has one)');
+ await p.click('#chips button:has-text("Replied")');const n1=await p.$$eval('.biz',a=>a.length);ok(n1>0&&n1<rows.length,'crm: the Replied filter narrows the list ('+n1+')');await p.click('#chips button[data-k=all]');
+ await p.fill('#q','Dental');ok((await p.$$eval('.biz',a=>a.length))>=1,'crm: search finds the dental offices');await p.fill('#q','');
+ const card=p.locator('.biz:has(.btn-flagdm) >> nth=0');const num=await card.getAttribute('data-num');await card.locator('.btn-dm').click();await p.waitForTimeout(150);
+ const c1=p.locator('.biz[data-num="'+num+'"]');ok((await c1.textContent()).includes('DM clicked'),'crm: tapping DM shows the time it was clicked right away');
+ await p.reload();await p.waitForTimeout(400);ok((await p.locator('.biz[data-num="'+num+'"]').textContent()).includes('DM clicked'),'crm: the DM time is still there after the page reloads');
+ await p.locator('.biz[data-num="'+num+'"] .btn-flagdm').click();await p.waitForTimeout(150);ok((await p.locator('.biz[data-num="'+num+'"]').textContent()).includes("DM'd"),"crm: Flag DM'd files it as DM'd");
+ await p.click('#bReport');ok(await p.isVisible('#report')&&(await p.textContent('#repBody')).includes('In the list'),'crm: Build the report shows the numbers per location');
+ await p.click('#bAdd');await p.fill('#aName','Sample New Place');await p.click('#aSave');ok((await p.$$eval('.biz',a=>a.length))===rows.length+1,'crm: Build more adds a business to the list');
  const sw=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(sw<=0,'crm: no sideways scroll at 320');
  ok((await p.inputValue('#prev')).includes(brand.name.replace(/\u2019/g,"'").slice(0,5)),'crm: the message names the restaurant');await ctx.close()}
+if(brand.crm){ctx=await b.newContext({viewport:{width:390,height:844}});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL+'owner.html');await p.waitForTimeout(500);
+ ok(await p.isVisible('#nearTop')&&await p.isVisible('#nearReport')&&await p.isVisible('#nearMore'),'owner: the nearby businesses block shows Build the report and Build more');
+ ok((await p.$eval('#nearTop',e=>e.getBoundingClientRect().top))<(await p.$eval('.tabs',e=>e.getBoundingClientRect().top)),'owner: that block sits at the top, above the tabs');await ctx.close()}
 // ---------- location maps
 if(brand.locationMaps){ctx=await b.newContext({viewport:{width:390,height:844}});p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL+'rewards.html');await p.waitForTimeout(400);
  const n=await p.$$eval('iframe.lmap',a=>a.map(f=>f.src));ok(n.length===data('locations').length,'maps: one map under each address ('+n.length+')');ok(n.every(u=>/^https:\/\/www\.google\.com\/maps\?q=.*output=embed/.test(u)),'maps: each map uses the approved map host and the address');

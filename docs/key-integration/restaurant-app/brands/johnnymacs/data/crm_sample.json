@@ -186,5 +186,100 @@
   "addr": "729 Sample St, Henderson, NV",
   "ph": "(702) 555-0321",
   "ig": "sample_warehouse"
+ },
+ {
+  "num": 20300,
+  "name": "Sample Bank Branch",
+  "type": "Bank Branch",
+  "loc": "cedar",
+  "miles": 0.4,
+  "addr": "120 Sample St, Cedar City, UT",
+  "ph": "(435) 555-0100",
+  "ig": "sample_bank_branch_cedar",
+  "status": "dm"
+ },
+ {
+  "num": 20307,
+  "name": "Sample Gym",
+  "type": "Gym",
+  "loc": "cedar",
+  "miles": 0.8,
+  "addr": "173 Sample St, Cedar City, UT",
+  "ph": "(435) 555-0117",
+  "ig": "sample_gym_cedar",
+  "status": "replied",
+  "note": "Sample note: owner said stop by Friday."
+ },
+ {
+  "num": 20314,
+  "name": "Sample Hotel",
+  "type": "Hotel",
+  "loc": "cedar",
+  "miles": 1.1,
+  "addr": "226 Sample St, Cedar City, UT",
+  "ph": "(435) 555-0134",
+  "ig": "sample_hotel_cedar"
+ },
+ {
+  "num": 20321,
+  "name": "Sample Print Shop",
+  "type": "Print Shop",
+  "loc": "cedar",
+  "miles": 1.6,
+  "addr": "279 Sample St, Cedar City, UT",
+  "ph": "(435) 555-0151",
+  "ig": "sample_print_shop_cedar",
+  "status": "interested"
+ },
+ {
+  "num": 20328,
+  "name": "Sample Dental Office",
+  "type": "Dental Office",
+  "loc": "cedar",
+  "miles": 2.2,
+  "addr": "332 Sample St, Cedar City, UT",
+  "ph": "(435) 555-0168",
+  "ig": "sample_dental_office_cedar"
+ },
+ {
+  "num": 20335,
+  "name": "Sample Salon",
+  "type": "Hair Salon",
+  "loc": "cedar",
+  "miles": 2.9,
+  "addr": "385 Sample St, Cedar City, UT",
+  "ph": "(435) 555-0185",
+  "ig": "sample_hair_salon_cedar",
+  "status": "dm"
+ },
+ {
+  "num": 20342,
+  "name": "Sample Auto Shop",
+  "type": "Auto Shop",
+  "loc": "cedar",
+  "miles": 3.6,
+  "addr": "438 Sample St, Cedar City, UT",
+  "ph": "(435) 555-0202",
+  "ig": "sample_auto_shop_cedar"
+ },
+ {
+  "num": 20349,
+  "name": "Sample Warehouse",
+  "type": "Warehouse",
+  "loc": "cedar",
+  "miles": 4.4,
+  "addr": "491 Sample St, Cedar City, UT",
+  "ph": "(435) 555-0219",
+  "ig": "sample_warehouse_cedar"
+ },
+ {
+  "num": 20356,
+  "name": "Sample Realty Office",
+  "type": "Real Estate Office",
+  "loc": "cedar",
+  "miles": 4.8,
+  "addr": "544 Sample St, Cedar City, UT",
+  "ph": "(435) 555-0236",
+  "ig": "sample_real_estate_office_cedar"
  }
 ]
