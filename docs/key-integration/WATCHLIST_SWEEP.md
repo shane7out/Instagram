@@ -43,3 +43,6 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | Ugly Sweater Party pizza (restaurant name to confirm) | @dinnertimelasvegas (post) | 2026-12 | not checked | no |
 | An all you can eat sushi spot (name to confirm) | @dinnertimelasvegas (post) | 2026-12 | not checked | no |
 | The Butcher Block | @brandonfromvegas (post) | 2026-12 | not checked | no |
+| Barbie Cafe (coming to Las Vegas) | @lasbucketlist (story highlight) | 2026-12 | not checked | no |
+| Holly Jolly Bar (new Christmas bar, name from highlight text; to confirm) | @lasbucketlist (story highlight) | 2026-12 | not checked | no |
+| An Emo Christmas bar (name to confirm) | @lasbucketlist (post) | 2026-12 | not checked | no |

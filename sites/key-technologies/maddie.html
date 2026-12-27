@@ -23,8 +23,8 @@ h1{margin:0;font-size:clamp(20px,6.4vw,40px);line-height:1;color:#ff5fa2;text-sh
 .mode{width:100%;aspect-ratio:1;flex:none;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:0 6px 14px rgba(120,60,160,.25);padding:10px;cursor:pointer;transition:transform .15s}
 .mode[aria-pressed=true]{border-color:#ff5fa2;transform:scale(1.1)}.mode{position:relative;overflow:hidden}.mode svg{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);display:block;pointer-events:none}.menub svg{pointer-events:none}
 main{flex:1;position:relative;min-height:0}
-#stage{position:absolute;inset:0 0 150px 0;display:flex;align-items:center;justify-content:center;padding:6px 8px}
-#tray{position:absolute;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));height:130px;border-radius:28px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:space-evenly;padding:0 8px;box-shadow:inset 0 0 0 4px #fff}
+#stage{position:absolute;inset:0 0 164px 0;display:flex;align-items:center;justify-content:center;padding:6px 8px}
+#tray{position:absolute;left:10px;right:10px;bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px));height:130px;border-radius:28px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:space-evenly;padding:0 8px;box-shadow:inset 0 0 0 4px #fff}
 .slot{width:104px;height:104px;border-radius:24px;background:rgba(255,214,234,.55);display:flex;align-items:center;justify-content:center;position:relative}
 .item{position:absolute;inset:0;touch-action:none;cursor:grab;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .item.drag{transition:none;z-index:50;filter:drop-shadow(0 12px 12px rgba(0,0,0,.25));cursor:grabbing}.item svg{width:96px;height:96px;pointer-events:none;display:block}
@@ -33,7 +33,7 @@ main{flex:1;position:relative;min-height:0}
 #doll{position:relative;height:100%;max-width:92vw;max-height:520px;display:flex;justify-content:center;touch-action:none}#doll svg{height:100%;width:auto;max-width:100%;display:block;overflow:visible}
 .twirl{animation:twirl 1.6s ease-in-out 2}@keyframes twirl{0%{transform:scaleX(1)}25%{transform:scaleX(-1)}50%{transform:scaleX(1)}75%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
 .bounce{animation:bn .9s ease-in-out infinite}@keyframes bn{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-#again{position:absolute;right:18px;bottom:152px;width:96px;height:96px;border-radius:50%;border:6px solid #fff;background:#ff5fa2;box-shadow:0 8px 18px rgba(120,60,160,.35);display:none;align-items:center;justify-content:center;cursor:pointer;z-index:60;animation:bn .9s ease-in-out infinite}
+#again{position:absolute;right:18px;bottom:166px;width:96px;height:96px;border-radius:50%;border:6px solid #fff;background:#ff5fa2;box-shadow:0 8px 18px rgba(120,60,160,.35);display:none;align-items:center;justify-content:center;cursor:pointer;z-index:60;animation:bn .9s ease-in-out infinite}
 #again svg{width:56px;height:56px}
 .pop{position:fixed;pointer-events:none;z-index:80;animation:fly 1.1s ease-out forwards}@keyframes fly{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
 .bln{position:absolute;bottom:-130px;width:92px;height:128px;cursor:pointer;touch-action:none;animation:up linear forwards}.bln svg{width:100%;height:100%;display:block;pointer-events:none}
