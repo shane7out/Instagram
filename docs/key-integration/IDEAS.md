@@ -5,8 +5,10 @@ Say "ideas" or "list" and Claude shows this, short. Add new ideas the moment Sha
 1. Send the Johnny Mac videos here in chat.
 2. Reach out to restaurant owners AND the people who supply them (produce, food distributors, wholesalers, beverage, paper goods). Shane saw a California wholesale produce truck in Las Vegas (2026-12-26): they deliver to restaurants. Yan International (European and Mediterranean food distributor and catering) is the first one.
 3. Lease the LVR database (about 1,800 restaurant contacts) to suppliers like these, and grow the business directory ("huge"). Attorney first; no blasts without his go-ahead.
+4. Keep up with the channels on the watch list (docs/key-integration/WATCHLIST.md): influencers Shane no longer follows but still wants to watch. Starting with @lvfoodiegang.
 
 ## Ideas, newest first
+- 2026-12-26 Influencers to keep an eye on (no longer followed): see WATCHLIST.md, lives with the LVR, CRM and ads notes. First one: @lvfoodiegang (Las Vegas Foodie Community).
 - 2026-12-26 The business database belongs to us: restaurants only USE it and never get the CRM or the master list. Beware screenshots and screen recordings that people rebuild with AI (a trick many do not know), so show each restaurant only its own area, keep the master behind our sign-in, and put it in the agreement.
 - 2026-12-26 Street traffic is Shane's private tool only (street-traffic.html, PIN): type a restaurant's address and build it out. Not offered as a service. Attorney review before real use.
 - 2026-12-26 Street traffic service for restaurants: park a camera car on a busy street, count the traffic and note the company names on passing commercial vehicles (vans, trucks), build a list of nearby businesses, and send them a lunch offer. Safe version: company names and logos only, never license plates, never people; B2B email with unsubscribe and a postal address. Plate-to-owner lookups are off the table (see NEXT_STEPS 1285). Plan: docs/key-integration/STREET_TRAFFIC_PLAN.md (hand pilot first).
