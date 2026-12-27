@@ -1,0 +1,540 @@
+{
+ "lvr_points": {
+  ".read": "(auth != null && auth.uid == '__OWNER_UID__')",
+  "receipts": {
+   ".indexOn": [
+    "token",
+    "slug",
+    "receiptNo",
+    "memberKey",
+    "postUrl"
+   ],
+   "$id": {
+    ".write": "newData.exists() && (data.exists() ? ((auth != null && auth.uid == '__OWNER_UID__') && newData.child('slug').val() == data.child('slug').val() && newData.child('memberKey').val() == data.child('memberKey').val() && newData.child('token').val() == data.child('token').val() && newData.child('receiptNo').val() == data.child('receiptNo').val() && newData.child('amount').val() == data.child('amount').val() && newData.child('receiptDate').val() == data.child('receiptDate').val() && newData.child('submittedAt').val() == data.child('submittedAt').val() && (data.child('status').val() == 'pending' || newData.child('status').val() == data.child('status').val()) && (!data.child('pointsAwarded').exists() || newData.child('pointsAwarded').val() == data.child('pointsAwarded').val()) && (!data.child('decidedAt').exists() || newData.child('decidedAt').val() == data.child('decidedAt').val())) : (newData.child('status').val() == 'pending' && !newData.child('pointsAwarded').exists() && !newData.child('pointsApplied').exists() && !newData.child('referralDone').exists() && !newData.child('welcomeAwarded').exists() && !newData.child('refL1Done').exists() && !newData.child('refL1Points').exists() && !newData.child('refL2Done').exists() && !newData.child('refL2Points').exists() && !newData.child('decidedAt').exists() && !newData.child('restFlag').exists()))",
+    ".validate": "newData.hasChildren(['slug', 'memberKey', 'token', 'receiptNo', 'amount', 'status', 'submittedAt']) && newData.child('amount').isNumber() && newData.child('amount').val() > 0 && newData.child('amount').val() <= 5000 && newData.child('receiptNo').isString() && newData.child('receiptNo').val().length <= 40 && (newData.child('status').val() == 'pending' || newData.child('status').val() == 'approved' || newData.child('status').val() == 'rejected')",
+    "restFlag": {
+     ".write": "newData.exists() && data.parent().exists() && ((auth != null && root.child('lvr_points/restaurant_auth/'+auth.uid).val() == data.parent().child('slug').val()) || (auth != null && auth.uid == '__OWNER_UID__'))"
+    },
+    "status": {
+     ".write": "data.val() == 'pending' && newData.val() == 'rejected' && data.parent().child('submittedAt').val() > now - 600000"
+    },
+    "decidedAt": {
+     ".write": "!data.exists() && newData.isNumber() && data.parent().child('status').val() == 'pending' && newData.parent().child('status').val() == 'rejected' && data.parent().child('submittedAt').val() > now - 600000"
+    },
+    ".read": true
+   },
+   ".read": "(auth != null && auth.uid == '__OWNER_UID__') || (query.orderByChild == 'token' && query.equalTo != null && query.equalTo.length >= 16) || (query.orderByChild == 'memberKey' && query.equalTo != null && query.equalTo.length >= 12) || (query.orderByChild == 'postUrl' && query.equalTo != null) || (query.orderByChild == 'receiptNo' && query.equalTo != null) || (query.orderByChild == 'slug' && query.equalTo != null && (auth != null && root.child('lvr_points/restaurant_auth/'+auth.uid).val() == query.equalTo))"
+  },
+  "receipt_photos": {
+   "$id": {
+    ".write": "newData.exists() && !data.exists()",
+    ".validate": "newData.child('wide').exists() || newData.child('data').exists()",
+    "wide": {
+     ".validate": "newData.isString() && newData.val().length < 2500000"
+    },
+    "close": {
+     ".validate": "newData.isString() && newData.val().length < 2500000"
+    },
+    "data": {
+     ".validate": "newData.isString() && newData.val().length < 2500000"
+    },
+    "$other": {
+     ".validate": false
+    },
+    ".read": true
+   }
+  },
+  "redemptions": {
+   "$slug": {
+    "$id": {
+     ".write": "(newData.exists() && (data.exists() ? (newData.child('token').val() == data.child('token').val() && newData.child('itemId').val() == data.child('itemId').val() && newData.child('pointCost').val() == data.child('pointCost').val() && newData.child('code').val() == data.child('code').val() && newData.child('redeemedAt').val() == data.child('redeemedAt').val() && newData.child('useBy').val() == data.child('useBy').val() && (!data.child('usedAt').exists() || newData.child('usedAt').val() == data.child('usedAt').val())) : !newData.child('usedAt').exists())) && (!newData.child('usedAt').exists() || data.child('usedAt').exists() || (auth != null && root.child('lvr_points/restaurant_auth/'+auth.uid).val() == $slug) || (auth != null && auth.uid == '__OWNER_UID__'))",
+     ".validate": "newData.hasChildren(['token', 'itemId', 'pointCost', 'code']) && newData.child('pointCost').isNumber() && newData.child('pointCost').val() > 0 && newData.child('pointCost').val() <= 100000",
+     ".read": true
+    },
+    ".read": "(auth != null && auth.uid == '__OWNER_UID__') || (auth != null && root.child('lvr_points/restaurant_auth/'+auth.uid).val() == $slug)"
+   }
+  },
+  "fundings": {
+   "$slug": {
+    "$id": {
+     ".write": "newData.exists() && !data.exists() && (auth != null && auth.uid == '__OWNER_UID__')",
+     ".validate": "newData.child('amount').isNumber() && newData.child('amount').val() > 0"
+    },
+    ".read": "(auth != null && auth.uid == '__OWNER_UID__') || (auth != null && root.child('lvr_points/restaurant_auth/'+auth.uid).val() == $slug)"
+   }
+  },
+  "catalog": {
+   "$slug": {
+    "$itemId": {
+     ".write": "(auth != null && auth.uid == '__OWNER_UID__')",
+     ".validate": "newData.child('pointCost').isNumber() && newData.child('pointCost').val() >= 15 && newData.child('pointCost').val() <= 1000000 && (!newData.child('itemName').exists() || (newData.child('itemName').isString() && newData.child('itemName').val().length <= 120))"
+    }
+   },
+   ".read": true
+  },
+  "restaurants": {
+   "$slug": {
+    ".write": "(auth != null && auth.uid == '__OWNER_UID__')",
+    ".validate": "(!newData.child('bizName').exists() || (newData.child('bizName').isString() && newData.child('bizName').val().length <= 120)) && (!newData.child('pin').exists() || (newData.child('pin').isString() && newData.child('pin').val().length >= 4 && newData.child('pin').val().length <= 12)) && (!newData.child('commissionPct').exists() || (newData.child('commissionPct').isNumber() && newData.child('commissionPct').val() >= 0 && newData.child('commissionPct').val() <= 100))",
+    ".read": "(auth != null && root.child('lvr_points/restaurant_auth/'+auth.uid).val() == $slug)"
+   },
+   ".read": "(auth != null && auth.uid == '__OWNER_UID__')"
+  },
+  "directory": {
+   "$slug": {
+    ".write": "(auth != null && auth.uid == '__OWNER_UID__')",
+    "creditRemaining": {
+     ".write": "(auth != null && auth.uid == '__OWNER_UID__') || (data.isNumber() && newData.isNumber() && newData.val() < data.val())",
+     ".validate": "newData.isNumber()"
+    }
+   },
+   ".read": true
+  },
+  "settings": {
+   ".write": "(auth != null && auth.uid == '__OWNER_UID__')",
+   "welcome": {
+    "enabled": {
+     ".validate": "newData.isBoolean()"
+    },
+    "amount": {
+     ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 50"
+    },
+    "when": {
+     ".validate": "newData.val() == 'signup' || newData.val() == 'receipt'"
+    }
+   },
+   "chest": {
+    "waitDays": {
+     ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 365"
+    },
+    "bonus": {
+     ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50"
+    },
+    "prizeMin": {
+     ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50"
+    },
+    "prizeMax": {
+     ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50"
+    },
+    "claimHours": {
+     ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 720"
+    },
+    "repeat": {
+     ".validate": "newData.isBoolean()"
+    }
+   },
+   "decay": {
+    "enabled": {
+     ".validate": "newData.isBoolean()"
+    },
+    "percent": {
+     ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 50"
+    },
+    "graceDays": {
+     ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 365"
+    }
+   },
+   "tagBonus": {
+    "enabled": {
+     ".validate": "newData.isBoolean()"
+    },
+    "points": {
+     ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 50"
+    }
+   },
+   "launch": {
+    "enabled": {
+     ".validate": "newData.isBoolean()"
+    },
+    "limit": {
+     ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100000"
+    },
+    "invites": {
+     ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50"
+    },
+    "approval": {
+     ".validate": "newData.isBoolean()"
+    }
+   },
+   "defaultCommissionPct": {
+    ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+   },
+   "hiddenRestaurants": {
+    ".write": true
+   },
+   "serviceModes": {
+    ".write": true
+   },
+   ".read": true
+  },
+  "bonuses": {
+   "$id": {
+    ".write": "newData.exists() && !data.exists() && (auth != null && auth.uid == '__OWNER_UID__')",
+    ".validate": "newData.child('memberKey').isString() && newData.child('points').isNumber() && newData.child('points').val() > 0 && newData.child('points').val() <= 1000 && newData.child('reason').isString() && newData.child('reason').val().length >= 3 && newData.child('reason').val().length <= 200"
+   },
+   ".read": true
+  },
+  "decay_by_member": {
+   "$mk": {
+    "$run": {
+     ".write": "newData.exists() && !data.exists() && (auth != null && auth.uid == '__OWNER_UID__')",
+     ".validate": "newData.child('amount').isNumber() && newData.child('amount').val() > 0 && newData.child('before').isNumber() && newData.child('percent').isNumber()"
+    }
+   },
+   ".read": true
+  },
+  "decay_runs": {
+   "$run": {
+    ".write": "newData.exists() && !data.exists() && (auth != null && auth.uid == '__OWNER_UID__')"
+   },
+   ".read": true
+  },
+  "pool": {
+   "total": {
+    ".write": "(auth != null && auth.uid == '__OWNER_UID__')",
+    ".validate": "newData.isNumber() && newData.val() >= 0"
+   },
+   ".read": true
+  },
+  "tag_claims": {
+   ".indexOn": [
+    "memberKey",
+    "postUrl",
+    "status"
+   ],
+   "$id": {
+    ".write": "newData.exists() && (data.exists() ? ((auth != null && auth.uid == '__OWNER_UID__') && newData.child('memberKey').val() == data.child('memberKey').val() && newData.child('token').val() == data.child('token').val() && newData.child('postUrl').val() == data.child('postUrl').val() && newData.child('submittedAt').val() == data.child('submittedAt').val() && (data.child('status').val() == 'pending' || newData.child('status').val() == data.child('status').val()) && (!data.child('pointsAwarded').exists() || newData.child('pointsAwarded').val() == data.child('pointsAwarded').val()) && (!data.child('decidedAt').exists() || newData.child('decidedAt').val() == data.child('decidedAt').val())) : (newData.child('status').val() == 'pending' && !newData.child('pointsAwarded').exists() && !newData.child('pointsApplied').exists() && !newData.child('decidedAt').exists()))",
+    ".validate": "newData.hasChildren(['memberKey', 'token', 'postUrl', 'status', 'submittedAt']) && newData.child('postUrl').isString() && newData.child('postUrl').val().length <= 300 && newData.child('postUrl').val().matches(/^https:\\/\\/(www\\.)?instagram\\.com\\/.*/) && (newData.child('status').val() == 'pending' || newData.child('status').val() == 'approved' || newData.child('status').val() == 'rejected') && (!newData.child('pointsAwarded').exists() || (newData.child('pointsAwarded').isNumber() && newData.child('pointsAwarded').val() >= 0 && newData.child('pointsAwarded').val() <= 50))"
+   },
+   ".read": true
+  },
+  "transactions": {
+   "$mk": {
+    "$id": {
+     ".write": "newData.exists() && !data.exists() && ((auth != null && auth.uid == '__OWNER_UID__') || newData.child('type').val() == 'spin' || newData.child('type').val() == 'redeem')",
+     ".validate": "newData.hasChildren(['type', 'amount', 'at']) && (newData.child('type').val() == 'welcome' || newData.child('type').val() == 'receipt' || newData.child('type').val() == 'spin' || newData.child('type').val() == 'redeem' || newData.child('type').val() == 'bonus' || newData.child('type').val() == 'referral' || newData.child('type').val() == 'opening' || newData.child('type').val() == 'adjustment') && newData.child('amount').isNumber() && newData.child('amount').val() != 0 && newData.child('amount').val() >= -100000 && newData.child('amount').val() <= 100000 && newData.child('at').val() <= now && newData.child('at').val() > now - 120000",
+     "type": {
+      ".validate": "newData.isString()"
+     },
+     "amount": {
+      ".validate": "newData.isNumber()"
+     },
+     "at": {
+      ".validate": "newData.isNumber()"
+     },
+     "ref": {
+      ".validate": "newData.isString() && newData.val().length <= 300"
+     },
+     "by": {
+      ".validate": "newData.isString() && newData.val().length <= 20"
+     },
+     "$other": {
+      ".validate": false
+     }
+    }
+   },
+   ".read": true
+  },
+  "chest_log": {
+   "$mk": {
+    "$n": {
+     ".write": "newData.exists() && !data.exists()",
+     ".validate": "newData.child('amount').isNumber() && newData.child('amount').val() > 0 && newData.child('amount').val() <= 50"
+    }
+   },
+   ".read": true
+  },
+  "round1": {
+   "$mk": {
+    ".write": "newData.exists() && (data.exists() ? ((auth != null && auth.uid == '__OWNER_UID__') && newData.child('name').val() == data.child('name').val() && newData.child('at').val() == data.child('at').val()) : (newData.child('status').val() == 'pending' || newData.child('status').val() == 'approved'))",
+    ".validate": "newData.hasChildren(['name', 'at', 'status']) && newData.child('name').isString() && newData.child('name').val().length <= 40 && newData.child('at').isNumber() && newData.child('at').val() <= now && (newData.child('status').val() == 'pending' || newData.child('status').val() == 'approved' || newData.child('status').val() == 'rejected')",
+    "name": {
+     ".validate": "newData.isString()"
+    },
+    "at": {
+     ".validate": "newData.isNumber()"
+    },
+    "status": {
+     ".validate": "newData.isString()"
+    },
+    "$other": {
+     ".validate": "false"
+    }
+   },
+   ".read": true
+  },
+  "pool_drops": {
+   "$mk": {
+    "$run": {
+     ".write": "newData.exists() && !data.exists() && (auth != null && auth.uid == '__OWNER_UID__')",
+     ".validate": "newData.hasChildren(['amount', 'at']) && newData.child('amount').isNumber() && newData.child('amount').val() >= 1 && newData.child('amount').val() <= 50 && newData.child('at').isNumber()",
+     "amount": {
+      ".validate": "newData.isNumber()"
+     },
+     "at": {
+      ".validate": "newData.isNumber()"
+     },
+     "$other": {
+      ".validate": "false"
+     }
+    }
+   },
+   ".read": true
+  },
+  "pool_drop_runs": {
+   "$run": {
+    ".write": "newData.exists() && !data.exists() && (auth != null && auth.uid == '__OWNER_UID__')",
+    ".validate": "newData.hasChildren(['members', 'points', 'at']) && newData.child('members').isNumber() && newData.child('points').isNumber() && newData.child('at').isNumber()"
+   },
+   ".read": true
+  },
+  "restaurant_auth": {
+   ".read": "(auth != null && auth.uid == '__OWNER_UID__')",
+   "$uid": {
+    ".read": "auth != null && auth.uid == $uid",
+    ".write": "(auth != null && auth.uid == '__OWNER_UID__')",
+    ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9-]{1,60}$/)"
+   }
+  }
+ },
+ "lvr_rewards": {
+  ".read": true,
+  ".indexOn": [
+   "token",
+   "refCode",
+   "referredBy",
+   "status"
+  ],
+  "$k": {
+   ".write": "newData.exists() ? (data.exists() ? ((!data.child('token').exists() || newData.child('token').val() == data.child('token').val()) && (!data.child('refCode').exists() || newData.child('refCode').val() == data.child('refCode').val()) && newData.child('referredBy').val() == data.child('referredBy').val() && (!data.child('chestState').exists() || (newData.child('chestState/n').val() >= data.child('chestState/n').val() && newData.child('chestState/at').val() >= data.child('chestState/at').val())) && (!data.child('joinedAt').exists() || newData.child('joinedAt').val() == data.child('joinedAt').val()) && ((auth != null && auth.uid == '__OWNER_UID__') || (newData.child('status').val() == data.child('status').val() && newData.child('approvedAt').val() == data.child('approvedAt').val() && newData.child('decidedAt').val() == data.child('decidedAt').val() && newData.child('welcomeGiven').exists() == data.child('welcomeGiven').exists() && newData.child('welcomeGiven/amount').val() == data.child('welcomeGiven/amount').val() && newData.child('welcomeGiven/via').val() == data.child('welcomeGiven/via').val() && newData.child('welcomeGiven/receiptId').val() == data.child('welcomeGiven/receiptId').val() && newData.child('welcomeGiven/at').val() == data.child('welcomeGiven/at').val()))) : (newData.child('name').isString() && ((auth != null && auth.uid == '__OWNER_UID__') || (newData.child('points').val() == 0 && !newData.child('welcomeGiven').exists() && !newData.child('approvedAt').exists() && !newData.child('decidedAt').exists() && (!newData.child('status').exists() || newData.child('status').val() == 'pending'))))) : (auth != null && auth.uid == '__OWNER_UID__')",
+   "points": {
+    ".validate": "newData.isNumber() && newData.val() >= 0"
+   },
+   "refBonusTotal": {
+    ".validate": "newData.isNumber() && newData.val() >= 0"
+   },
+   "refCarry": {
+    ".validate": "newData.isNumber() && newData.val() >= 0"
+   },
+   "token": {
+    ".validate": "newData.isString() && newData.val().length >= 16 && newData.val().length <= 64"
+   },
+   "refCode": {
+    ".validate": "newData.isString() && newData.val().length >= 4 && newData.val().length <= 12"
+   },
+   "chestState": {
+    ".validate": "newData.hasChildren(['n','amount','at']) && newData.child('n').isNumber() && newData.child('amount').isNumber() && newData.child('at').isNumber() && newData.child('n').val() == (data.child('n').exists() ? data.child('n').val() + 1 : 1) && (newData.child('n').val() == 1 || root.child('lvr_points/settings/chest/repeat').val() == true) && root.child('lvr_points/settings/chest/prizeMax').val() > 0 && newData.child('amount').val() > 0 && newData.child('amount').val() >= root.child('lvr_points/settings/chest/prizeMin').val() && newData.child('amount').val() <= root.child('lvr_points/settings/chest/prizeMax').val() && (newData.child('at').val() - (data.child('at').exists() ? data.child('at').val() : newData.parent().child('joinedAt').val())) % (86400000 * root.child('lvr_points/settings/chest/waitDays').val() + 3600000 * (root.child('lvr_points/settings/chest/claimHours').exists() ? root.child('lvr_points/settings/chest/claimHours').val() : 48)) >= 86400000 * root.child('lvr_points/settings/chest/waitDays').val()"
+   },
+   "status": {
+    ".validate": "newData.val() == 'pending' || newData.val() == 'approved' || newData.val() == 'rejected'"
+   }
+  }
+ },
+ "lvr_instagram_index": {
+  ".read": true,
+  "$k": {
+   ".write": "(!data.exists() && newData.exists()) || (auth != null && auth.uid == '__OWNER_UID__')",
+   ".validate": "newData.isBoolean()"
+  }
+ },
+ "lvr_coupons": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  ".write": "auth != null && auth.uid == '__OWNER_UID__'",
+  "programs": {
+   "$slug": {
+    ".read": true,
+    ".write": "auth != null && auth.uid == '__OWNER_UID__'",
+    ".validate": "!newData.exists() || ((newData.child('validDays').exists() && newData.child('validDays').isNumber() && newData.child('validDays').val() >= 0 && newData.child('validDays').val() <= 30) && (!newData.child('usedKeys').exists() || (newData.child('usedKeys').isNumber() && newData.child('usedKeys').val() >= 0 && newData.child('usedKeys').val() <= 100)))"
+   }
+  },
+  "counts": {
+   "$slug": {
+    ".read": true,
+    ".write": "auth != null && auth.uid == '__OWNER_UID__' || (newData.isNumber() && newData.val() >= 1 && newData.val() % 1 == 0 && newData.val() == (data.exists() ? data.val() : 0) + 1 && root.child('lvr_coupons').child('programs').child($slug).exists() && root.child('lvr_coupons').child('programs').child($slug).child('active').val() != false && (!root.child('lvr_coupons').child('programs').child($slug).child('maxClaims').exists() || newData.val() <= root.child('lvr_coupons').child('programs').child($slug).child('maxClaims').val()))"
+   }
+  },
+  "claims": {
+   "$slug": {
+    "$id": {
+     ".write": "auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.exists() && root.child('lvr_coupons').child('programs').child($slug).exists() && root.child('lvr_coupons').child('programs').child($slug).child('active').val() != false)",
+     ".validate": "data.exists() || (newData.hasChildren(['biz','name','email','phone','code','createdAt','ek','pk','marketingOptIn','smsOptIn','consentVer','wt']) && newData.child('biz').isString() && newData.child('biz').val() == $slug && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 80 && newData.child('email').isString() && newData.child('email').val().length >= 5 && newData.child('email').val().length <= 254 && newData.child('email').val().matches(/^[^ @]+@[^ @]+[.][^ @]+$/) && newData.child('code').isString() && newData.child('code').val().length >= 4 && newData.child('code').val().length <= 24 && newData.child('createdAt').isNumber() && newData.child('createdAt').val() == now && newData.child('ek').isString() && newData.child('ek').val().matches(/^[0-9a-f]{32}$/) && newData.child('phone').isString() && newData.child('phone').val().length >= 10 && newData.child('phone').val().length <= 30 && newData.child('pk').isString() && newData.child('pk').val().matches(/^[0-9a-f]{32}$/) && newData.child('pk').val() != newData.child('ek').val() && (!newData.child('ig').exists() || (newData.child('ig').isString() && newData.child('ig').val().matches(/^[A-Za-z0-9._]{1,30}$/))) && (!newData.child('ref').exists() || (newData.child('ref').isString() && (root.child('lvr_coupons').child('staff').child($slug).child(newData.child('ref').val()).exists() || (newData.child('ref').val().matches(/^g-[a-z0-9]{8,40}$/) && root.child('lvr_coupons').child('claims').child($slug).child(newData.child('ref').val().replace('g-','')).exists())))) && (!newData.child('welcomePaid').exists() || newData.child('welcomePaid').isBoolean()) && (!newData.child('staffPaid').exists() || newData.child('staffPaid').isBoolean()) && (!newData.child('usedPaid').exists() || newData.child('usedPaid').isBoolean()) && (!newData.child('redeemed').exists() || newData.child('redeemed').val() == false) && newData.child('marketingOptIn').isBoolean() && (newData.child('marketingOptIn').val() == false || (newData.child('mailConsentText').exists() && newData.child('mailConsentText').isString() && newData.child('mailConsentText').val().length <= 900)) && newData.child('smsOptIn').isBoolean() && (!newData.child('smsOptIn').exists() || newData.child('smsOptIn').val() == false || (newData.child('phone').exists() && newData.child('consentText').exists())) && (!newData.child('consentText').exists() || (newData.child('consentText').isString() && newData.child('consentText').val().length <= 900)) && (newData.child('consentVer').isString() && newData.child('consentVer').val().length >= 1 && newData.child('consentVer').val().length <= 20) && newData.parent().parent().parent().child('idx').child($slug).child(newData.child('ek').val()).child('id').val() == $id && newData.parent().parent().parent().child('idx').child($slug).child(newData.child('pk').val()).child('id').val() == $id) && newData.child('wt').isString() && newData.child('wt').val().matches(/^[a-z0-9]{32}$/) && newData.parent().parent().parent().child('wallets').child(newData.child('wt').val()).child('id').val() == $id",
+     "biz": {},
+     "name": {},
+     "email": {},
+     "phone": {},
+     "marketingOptIn": {},
+     "smsOptIn": {},
+     "consentText": {},
+     "consentVer": {},
+     "code": {},
+     "redeemed": {},
+     "createdAt": {},
+     "ek": {},
+     "redeemedAt": {},
+     "fixedCode": {},
+     "$other": {
+      ".validate": false
+     },
+     "ig": {},
+     "ref": {},
+     "pk": {},
+     "welcomePaid": {},
+     "staffPaid": {},
+     "staffPaidAt": {},
+     "welcomePaidAt": {},
+     "mailConsentText": {},
+     "usedPaid": {},
+     "wt": {}
+    }
+   }
+  },
+  "idx": {
+   "$slug": {
+    "$key": {
+     ".read": true,
+     ".write": "auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.exists() && root.child('lvr_coupons').child('programs').child($slug).exists() && root.child('lvr_coupons').child('programs').child($slug).child('active').val() != false)",
+     ".validate": "$key.matches(/^[0-9a-f]{32}$/) && newData.hasChildren(['code','id']) && newData.child('code').isString() && newData.child('code').val().length >= 4 && newData.child('code').val().length <= 24 && newData.child('id').isString() && newData.child('id').val().length >= 8 && newData.child('id').val().length <= 40 && newData.parent().parent().parent().child('claims').child($slug).child(newData.child('id').val()).child('code').val() == newData.child('code').val() && (!newData.child('t').exists() || (newData.child('t').isNumber() && newData.child('t').val() == now))",
+     "code": {},
+     "id": {},
+     "$other": {
+      ".validate": false
+     },
+     "t": {}
+    }
+   }
+  },
+  "staff": {
+   "$slug": {
+    "$sid": {
+     ".read": true,
+     ".write": "auth != null && auth.uid == '__OWNER_UID__'",
+     ".validate": "newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 60 && $sid.matches(/^[a-z0-9-]{3,40}$/)",
+     "name": {},
+     "active": {},
+     "createdAt": {},
+     "$other": {
+      ".validate": false
+     },
+     "joined": {
+      ".write": "auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.val() == true && newData.parent().parent().parent().parent().child('staffContact').child($slug).child($sid).exists())",
+      ".validate": "newData.isBoolean()"
+     }
+    }
+   }
+  },
+  "staffLog": {
+   "$slug": {
+    "$sid": {
+     ".read": true,
+     "$id": {
+      ".write": "auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.exists() && root.child('lvr_coupons').child('staff').child($slug).child($sid).exists() && root.child('lvr_coupons').child('programs').child($slug).child('active').val() != false && newData.parent().parent().parent().parent().child('claims').child($slug).child($id).child('ref').val() == $sid)",
+      ".validate": "$id.length >= 8 && $id.length <= 40 && newData.hasChildren(['t','k']) && newData.child('t').isNumber() && newData.child('t').val() == now && newData.child('k').isNumber() && newData.child('k').val() >= 0 && newData.child('k').val() <= 100 && newData.child('k').val() == (root.child('lvr_coupons').child('programs').child($slug).child('staffKeys').exists() ? root.child('lvr_coupons').child('programs').child($slug).child('staffKeys').val() : 0)",
+      "t": {},
+      "k": {},
+      "$other": {
+       ".validate": false
+      }
+     }
+    }
+   }
+  },
+  "codes": {
+   "$slug": {
+    "$code": {
+     ".read": true,
+     ".write": "auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.exists() && root.child('lvr_coupons').child('programs').child($slug).exists() && root.child('lvr_coupons').child('programs').child($slug).child('active').val() != false)",
+     ".validate": "$code.length >= 4 && $code.length <= 24 && newData.hasChildren(['t','id']) && newData.child('t').isNumber() && newData.child('id').isString() && newData.child('id').val().length >= 8 && newData.child('id').val().length <= 40 && newData.child('t').val() <= now + 1000 && newData.parent().parent().parent().child('claims').child($slug).child(newData.child('id').val()).child('code').val() == $code && (data.exists() ? newData.child('t').val() == data.child('t').val() : newData.child('t').val() == now)",
+     "t": {},
+     "id": {},
+     "used": {
+      ".write": "auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.isNumber() && newData.val() == now && data.parent().child('t').exists() && now <= data.parent().child('t').val() + (root.child('lvr_coupons').child('programs').child($slug).child('validDays').exists() && root.child('lvr_coupons').child('programs').child($slug).child('validDays').val() < 30 ? root.child('lvr_coupons').child('programs').child($slug).child('validDays').val() : 30) * 86400000)",
+      ".validate": "newData.isNumber()"
+     },
+     "$other": {
+      ".validate": false
+     }
+    }
+   }
+  },
+  "wallet": {
+   "$slug": {
+    "deposits": {
+     "$id": {
+      ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+      ".write": "auth != null && auth.uid == '__OWNER_UID__'",
+      ".validate": "newData.hasChildren(['amount','t']) && newData.child('amount').isNumber() && newData.child('amount').val() > 0 && newData.child('amount').val() <= 1000000 && newData.child('t').isNumber() && (!newData.child('note').exists() || (newData.child('note').isString() && newData.child('note').val().length <= 200))",
+      "amount": {},
+      "t": {},
+      "note": {},
+      "$other": {
+       ".validate": false
+      }
+     }
+    }
+   }
+  },
+  "optout": {
+   "$key": {
+    ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+    ".write": "auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.exists())",
+    ".validate": "$key.matches(/^[0-9a-f]{32}$/) && newData.hasChildren(['t']) && newData.child('t').isNumber() && newData.child('t').val() == now",
+    "t": {},
+    "$other": {
+     ".validate": false
+    }
+   }
+  },
+  "staffContact": {
+   "$slug": {
+    "$sid": {
+     ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+     ".write": "auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.exists() && root.child('lvr_coupons').child('staff').child($slug).child($sid).exists())",
+     ".validate": "newData.hasChildren(['email','phone','t','ek','pk','mailOptIn','smsOptIn','consentVer']) && newData.child('email').isString() && newData.child('email').val().length >= 5 && newData.child('email').val().length <= 254 && newData.child('email').val().matches(/^[^ @]+@[^ @]+[.][^ @]+$/) && newData.child('phone').isString() && newData.child('phone').val().length >= 10 && newData.child('phone').val().length <= 30 && newData.child('t').isNumber() && newData.child('t').val() == now && (!newData.child('ig').exists() || (newData.child('ig').isString() && newData.child('ig').val().matches(/^[A-Za-z0-9._]{1,30}$/))) && newData.child('mailOptIn').isBoolean() && (newData.child('mailOptIn').val() == false || (newData.child('mailConsentText').exists() && newData.child('mailConsentText').isString() && newData.child('mailConsentText').val().length <= 900)) && newData.child('smsOptIn').isBoolean() && (!newData.child('smsOptIn').exists() || newData.child('smsOptIn').val() == false || newData.child('consentText').exists()) && (!newData.child('consentText').exists() || (newData.child('consentText').isString() && newData.child('consentText').val().length <= 900)) && (newData.child('consentVer').isString() && newData.child('consentVer').val().length >= 1 && newData.child('consentVer').val().length <= 20) && newData.child('ek').isString() && newData.child('ek').val().matches(/^[0-9a-f]{32}$/) && newData.child('pk').isString() && newData.child('pk').val().matches(/^[0-9a-f]{32}$/)",
+     "email": {},
+     "phone": {},
+     "ig": {},
+     "mailOptIn": {},
+     "smsOptIn": {},
+     "consentText": {},
+     "consentVer": {},
+     "t": {},
+     "$other": {
+      ".validate": false
+     },
+     "ek": {},
+     "pk": {},
+     "mailConsentText": {}
+    }
+   }
+  },
+  "wallets": {
+   "$token": {
+    ".read": true,
+    ".write": "auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.exists() && root.child('lvr_coupons').child('programs').child(newData.child('biz').val()).exists())",
+    ".validate": "$token.matches(/^[a-z0-9]{32}$/) && newData.hasChildren(['biz','id','code','t']) && newData.child('biz').isString() && newData.child('id').isString() && newData.child('id').val().length >= 8 && newData.child('id').val().length <= 40 && newData.child('code').isString() && newData.child('code').val().length >= 4 && newData.child('code').val().length <= 24 && newData.child('t').isNumber() && newData.child('t').val() == now && newData.parent().parent().child('claims').child(newData.child('biz').val()).child(newData.child('id').val()).child('wt').val() == $token && newData.parent().parent().child('claims').child(newData.child('biz').val()).child(newData.child('id').val()).child('code').val() == newData.child('code').val()",
+    "biz": {},
+    "id": {},
+    "code": {},
+    "t": {},
+    "$other": {
+     ".validate": false
+    }
+   }
+  },
+  "guestLog": {
+   "$slug": {
+    "$gid": {
+     ".read": true,
+     "$id": {
+      ".write": "auth != null && auth.uid == '__OWNER_UID__' || (!data.exists() && newData.exists() && root.child('lvr_coupons').child('programs').child($slug).exists() && root.child('lvr_coupons').child('programs').child($slug).child('active').val() != false && newData.parent().parent().parent().parent().child('claims').child($slug).child($id).child('ref').val() == 'g-' + $gid)",
+      ".validate": "$id.length >= 8 && $id.length <= 40 && newData.hasChildren(['t']) && newData.child('t').isNumber() && newData.child('t').val() == now",
+      "t": {},
+      "$other": {
+       ".validate": false
+      }
+     }
+    }
+   }
+  }
+ }
+}

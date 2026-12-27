@@ -8,7 +8,7 @@
 @media print{body *{visibility:hidden}#printSheet,#printSheet *{visibility:visible}#printSheet{position:absolute;left:0;top:0;width:100%}.top,.tabs,.note{display:none!important}}
 .otab>h3{margin:4px 0 0;font:900 20px Lato,sans-serif;color:var(--cream)}
 </style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ObETEVDE8REF7U7YqLEfUS7y8ErNhKgOMnWqxk1UaXk=' 'sha256-eqI63ILeaeFt/GcYaiLX1fuuWs+jTlt6QFzkWxkhnRg=' 'sha256-bYhrW0dXI8uCoHXww57tF0upAYzs+Tzyxa1xYQXlPKQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ObETEVDE8REF7U7YqLEfUS7y8ErNhKgOMnWqxk1UaXk=' 'sha256-iT0KOY8abUqfotLAEjX7eJc1+8xgI3MY4FKrIBv9gWY=' 'sha256-qvfqXYi1ILQ4uGJ5nb3KxSvM+PRX9/uqjjfqoXtT96k=' 'sha256-bYhrW0dXI8uCoHXww57tF0upAYzs+Tzyxa1xYQXlPKQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none';">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Vanilla Rice Hibachi House Owner | KeyTechnologies.si</title>
@@ -42,6 +42,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="top"><img src="img/logo-round.png" alt="" width="38" height="38"><b>Vanilla Rice Hibachi House<small>Owner screen</small></b><a href="index.html">Open the app</a></div>
 <main>
 <div class="note" id="demoNote"><b>How receipts work</b><p>Receipts are approved automatically when the checks pass. If something looks wrong, you can take one back.</p><p class="fine">Demo: this screen shows what is saved on this device. Send a receipt in the app, in the same browser, and it appears here.</p></div>
+
 
 <div class="tabs" role="tablist"><button id="t5" role="tab" aria-selected="true">Tables<i id="n5" class="hide">0</i></button><button id="t1" role="tab" aria-selected="false">Receipts<i id="n1" class="hide">0</i></button><button id="t2" role="tab" aria-selected="false">Guests</button><button id="t3" role="tab" aria-selected="false">Today</button><button id="t4" role="tab" aria-selected="false">Settings</button><button id="t8" role="tab" aria-selected="false">Insights</button><button id="t6" role="tab" aria-selected="false">Team<i id="n6" class="hide">0</i></button><button id="t7" role="tab" aria-selected="false">Orders<i id="n7" class="hide">0</i></button></div>
 <section id="v5"></section><section id="v1" class="hide"></section><section id="v2" class="hide"></section><section id="v3" class="hide"></section><section id="v4" class="hide"></section><section id="v8" class="hide"></section><section id="v6" class="hide"></section><section id="v7" class="hide"></section>
@@ -125,6 +126,8 @@ var SHW=(function(){
 var OKEY='vrh_owner_demo_v1',$=function(i){return document.getElementById(i)};
 function usd(c){return '$'+(c/100).toFixed(2)}
 function ost(){try{var o=JSON.parse(localStorage.getItem(OKEY)||'null');if(o&&o.receipts)return o}catch(e){}return{members:{},receipts:[],settings:{auto:false}}}
+var LOCN={"flamingo":"Flamingo"},LOC=(function(){try{var v=localStorage.getItem(OKEY+'_loc')||'all';return (v==='all'||LOCN[v])?v:'all'}catch(e){return 'all'}})();
+function locName(){return LOC==='all'?'All locations':LOCN[LOC]}
 function osv(o){try{localStorage.setItem(OKEY,JSON.stringify(o))}catch(e){}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -135,7 +138,7 @@ function show(n){KS.forEach(function(k){$('v'+k).classList.toggle('hide',k!==Str
 KS.forEach(function(k){$('t'+k).addEventListener('click',function(){show(k)})});
 $('lbx').addEventListener('click',function(){$('lb').classList.add('hide')});$('lb').addEventListener('click',function(e){if(e.target===$('lb'))$('lb').classList.add('hide')});
 function voidIt(id){var o=ost();o.receipts.forEach(function(x){if(x.id===id&&x.status==='approved'){x.status='voided';x.decidedAt=Date.now();x.by='owner'}});osv(o);draw()}
-function drawReceipts(){var V=$('v1');V.textContent='';var o=ost(),all=o.receipts.slice().sort(function(a,b){return (b.at||0)-(a.at||0)}).slice(0,30);
+function drawReceipts(){var V=$('v1');V.textContent='';var o=ost(),all=o.receipts.filter(function(r){return LOC==='all'||r.loc===LOC}).sort(function(a,b){return (b.at||0)-(a.at||0)}).slice(0,30);
  var n=$('n1');n.classList.add('hide');
  if(!all.length){V.appendChild(el('div','card empty','No receipts yet. When a guest sends one, it shows here.'));return}
  all.forEach(function(r){var c=el('div','card rcard'),im=el('img');im.src=r.photo||'';im.alt='Receipt photo from '+r.name;im.addEventListener('click',function(){if(r.photo){$('lbi').src=r.photo;$('lb').classList.remove('hide')}});c.appendChild(im);var d=el('div','r2');d.appendChild(el('h3',null,r.name||'Guest'));
@@ -401,6 +404,15 @@ function drawPlayToday(){var V=$('v3');if(!V)return;var o=ost(),sp=(o.spins||[])
 function draw(){drawTables();drawInsights();drawTeam();drawOrders();drawReceipts();drawGuests();drawToday();drawCpnToday();drawPlayToday();drawTxtToday();drawRevToday();drawSettings()}
 window.addEventListener('storage',function(e){if(e.key===OKEY)draw()});window.addEventListener('focus',draw);draw();
 })();
+</script>
+<script>
+(function(){var sel=document.getElementById('locSel');if(!sel)return;
+ function opt(v,t){var o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)}
+ opt('all','All locations');Object.keys(LOCN).forEach(function(k){opt(k,LOCN[k])});sel.value=LOC;
+ sel.addEventListener('change',function(){LOC=sel.value;try{localStorage.setItem(OKEY+'_loc',LOC)}catch(e){}if(typeof draw==='function')draw()});
+ document.getElementById('locCsv').addEventListener('click',function(){var o=ost(),rows=[['receipt','location','date','claimed','total','status','guest']];function q(x){x=String(x==null?'':x);return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}
+  o.receipts.filter(function(r){return LOC==='all'||r.loc===LOC}).forEach(function(r){rows.push([r.id,r.loc?(LOCN[r.loc]||r.loc):'',r.at?new Date(r.at).toISOString():'',(r.claimed||0)/100,(r.total||0)/100,r.status||'',r.name||''])});
+  var txt=rows.map(function(r){return r.map(q).join(',')}).join('\n'),b=new Blob([txt],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(LOC==='all'?'all-locations':LOC)+'-receipts.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)})})();
 </script>
 <script>/* Shane 2026-12-26: "everything should end a sentence with at least 3 or 4 words ... it looks funny with just 1 word". The last words of each text block are joined with non-breaking spaces so a line never ends with one or two words. Runs again whenever the page draws new text. */
 (function(){var SEL='p,.muted,.sub,label,small,h3,h4,.stat span,.fine,.empty,.dh,.rn';

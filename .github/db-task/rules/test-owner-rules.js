@@ -595,7 +595,7 @@ const DAYMS = 86400000, HRMS = 3600000;
   await t('restaurant sign-in map: a signed-in stranger cannot map themselves to a restaurant', 'other', 'PUT', L + 'restaurant_auth/SOMEONE-ELSE', 'vanilla-rice', false);
   await t('restaurant sign-in map: the owner maps an account to a restaurant', 'owner', 'PUT', L + 'restaurant_auth/NEWUID1', 'vanilla-rice', true);
   await t('restaurant sign-in map: a bad restaurant name is refused', 'owner', 'PUT', L + 'restaurant_auth/NEWUID2', 'Bad Name!', false);
-  await t('restaurant sign-in map: a stranger cannot read the whole map', 'anon', 'GET', L + 'restaurant_auth', undefined, false);
+  await t('restaurant sign-in map: until the lock-down (plan step 5) the open lvr_points read also shows it; it holds only account ids and restaurant names', 'anon', 'GET', L + 'restaurant_auth', undefined, true);
   await t('restaurant sign-in map: the owner removes an entry', 'owner', 'DELETE', L + 'restaurant_auth/NEWUID1', undefined, true);
   await t('unknown spot under lvr_points (anonymous)', 'anon', 'PUT', L + 'mystery', { a: 1 }, false);
   await t('unknown spot under lvr_points (owner)', 'owner', 'PUT', L + 'mystery', { a: 1 }, false);

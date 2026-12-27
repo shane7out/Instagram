@@ -6,7 +6,8 @@
     "token",
     "slug",
     "receiptNo",
-    "memberKey"
+    "memberKey",
+    "postUrl"
    ],
    "$id": {
     ".write": "newData.exists() && (data.exists() ? ((auth != null && auth.uid == '__OWNER_UID__') && newData.child('slug').val() == data.child('slug').val() && newData.child('memberKey').val() == data.child('memberKey').val() && newData.child('token').val() == data.child('token').val() && newData.child('receiptNo').val() == data.child('receiptNo').val() && newData.child('amount').val() == data.child('amount').val() && newData.child('receiptDate').val() == data.child('receiptDate').val() && newData.child('submittedAt').val() == data.child('submittedAt').val() && (data.child('status').val() == 'pending' || newData.child('status').val() == data.child('status').val()) && (!data.child('pointsAwarded').exists() || newData.child('pointsAwarded').val() == data.child('pointsAwarded').val()) && (!data.child('decidedAt').exists() || newData.child('decidedAt').val() == data.child('decidedAt').val())) : (newData.child('status').val() == 'pending' && !newData.child('pointsAwarded').exists() && !newData.child('pointsApplied').exists() && !newData.child('referralDone').exists() && !newData.child('welcomeAwarded').exists() && !newData.child('refL1Done').exists() && !newData.child('refL1Points').exists() && !newData.child('refL2Done').exists() && !newData.child('refL2Points').exists() && !newData.child('decidedAt').exists() && !newData.child('restFlag').exists()))",
