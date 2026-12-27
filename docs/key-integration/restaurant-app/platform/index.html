@@ -681,11 +681,11 @@ function sm(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
 function eo(v){v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3)}
 fetch('/brand/lv-map.json').then(function(r){return r.json()}).then(function(j){D=j;D.states.forEach(function(s){s.bb=s.r.map(function(r){var a=1e9,b=-1e9,c=1e9,d=-1e9;r.forEach(function(p){a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])});return[a,b,c,d]})});plan()}).catch(function(){});
 function shot(lon,lat,S,dur,kind,stop){return{lon:lon,lat:lat,S:S,dur:dur,kind:kind,stop:stop}}
-function plan(){SH=[shot(-97,38.4,330,2.8,'us'),shot(-115.16,36.12,255000,5.2,'strip')];
- D.stops.forEach(function(s,i){var strip=Math.abs(s.p[1]+115.165)<.03&&Math.abs(s.p[0]-36.12)<.06;SH.push(shot(s.p[1],s.p[0],strip?330000:150000,4.8,'stop',i))});
+function plan(){SH=[shot(-97,38.4,330,1.2,'us'),shot(-115.16,36.12,255000,2.2,'strip')];
+ D.stops.forEach(function(s,i){var strip=Math.abs(s.p[1]+115.165)<.03&&Math.abs(s.p[0]-36.12)<.06;SH.push(shot(s.p[1],s.p[0],strip?330000:150000,2.0,'stop',i))});
  var t=0;stopT=[];SH.forEach(function(h,i){h.t0=t;t+=h.dur;if(h.kind==='stop')stopT.push(h.t0)});TOT=t;
  if(reduce){tNow=SH[2].t0+1.2}}
-function cam(t){var i=0;while(i<SH.length-1&&t>=SH[i].t0+SH[i].dur)i++;var h=SH[i],p=i?SH[i-1]:h,e=i?sm((t-h.t0)/Math.min(h.dur*.62,h.kind==='strip'?3.4:2.0)):1,
+function cam(t){var i=0;while(i<SH.length-1&&t>=SH[i].t0+SH[i].dur)i++;var h=SH[i],p=i?SH[i-1]:h,e=i?sm((t-h.t0)/Math.min(h.dur*.62,h.kind==='strip'?1.4:.9)):1,
  la=Math.log(p.S),lb=Math.log(h.S),m0=M(p.lat),m1=M(h.lat),dl=(h.lon-p.lon)*RAD,dm=m1-m0,d=Math.hypot(dl,dm),Sfit=d>0?.62*PX/d:1e9,out=Math.max(0,Math.min(la,lb)-Math.log(Sfit));
  var ls=la+(lb-la)*e-out*Math.sin(Math.PI*e);var lon=p.lon+(h.lon-p.lon)*e,mm=m0+dm*e,S2=Math.exp(ls);mm+=PX*.15*((p.kind==='stop'?1-e:0)+(h.kind==='stop'?e:0))/S2;
  return{lon:lon,m:mm,S:S2,i:i,h:h,loc:t-h.t0,e:e}}
@@ -763,7 +763,7 @@ function render(l0,cs,R,lat0){lut(R,lat0);var U=1/TAU;
   buf[o]=r>255?255:r;buf[o+1]=g>255?255:g;buf[o+2]=b>255?255:b;buf[o+3]=a*255}
  ox.putImageData(img,0,0)}
 /* timeline */
-var BASE=118*K,L0=-8,LNV=LV[1],LAT_A=16,LAT_B=33,SPIN_T=13,ZOOM_A=11.5,ZOOM_B=19,ZOOM_X=2.45,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var BASE=118*K,L0=-8,LNV=LV[1],LAT_A=16,LAT_B=33,SPIN_T=5,ZOOM_A=4.2,ZOOM_B=7.4,ZOOM_X=2.45,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
 var t0=0,vis=true,pending=false,drag=null,off=0,vel=0,lastF=0,spinPaused=0,cs=0,lastTs=0,fin=false;window.__lvGlobeReplay=function(){t0=0;off=0;vel=0;lastTs=0;lastF=0;pending=false;setTimeout(function(){if(window.__lvFlyStart)setTimeout(window.__lvFlyStart,(ZOOM_B+.6)*1000)},0);requestAnimationFrame(frame)};
 function state(t){var spin=sm(t/SPIN_T),lon=L0+(LNV-L0)*spin,z=sm((t-ZOOM_A)/(ZOOM_B-ZOOM_A));return{lon:lon,R:BASE*(1+(ZOOM_X-1)*z),lat:(LAT_A+(LAT_B-LAT_A)*z)*RAD,z:z}}
