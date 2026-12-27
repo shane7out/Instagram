@@ -31,5 +31,8 @@ Shane asked for this plan after the security check. NOT BUILT, nothing live. Goa
 - **Credentials handling:** passwords are shown once on Shane's Mac and handed to the restaurant by Shane; never sent through chat, the repo, or a link.
 - **Johnny Mac's template apps** (the generated restaurant apps) have their own live plan (SECURITY_REVIEW.md); this plan is for the LVR points system and the portal. They should share the same accounts later.
 
+## Pilot (Shane, 2026-12-27): VANILLA RICE
+Vanilla Rice is the first restaurant to move to its own sign-in. Its slug in `lvr_points` is `vanilla-rice` (as used by the coupon page `?biz=vanilla-rice`); confirm on the Mac before step 2. Step 0 (the page-by-page inventory) is in RESTAURANT_SIGN_IN_INVENTORY.md.
+
 ## What Shane has to do
 Nothing now. Later: say go; pick the pilot restaurant; run the Mac command at each release; hand each restaurant its password. The owner login (the Firebase console click) is the first prerequisite for everything.
