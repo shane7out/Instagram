@@ -98,3 +98,9 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | A Filipino happy hour spot (name to confirm) | @detdetdaily (reel) | 2026-12 | not checked | no |
 | A Summerlin BBQ spot (name to confirm) | @detdetdaily (post) | 2026-12 | not checked | no |
 | The Pottery Shop | @detdetdaily (reel) | 2026-12 | not checked | no |
+| Kase Sake and Sushi (tuna carving omakase) | @ifindfood (reel) | 2026-12 | not checked | no |
+| Waffle University (Korean waffle) | @ifindfood (reel) | 2026-12 | not checked | no |
+| Bar Centifolia (new bar) | @ifindfood (reel) | 2026-12 | not checked | no |
+| Bacchanal Buffet (Caesars Palace) | @explorevegas1 (reel) | 2026-12 | not checked | no |
+| Garden Buffet (Garden Buffet, Station Casinos area) | @explorevegas1 (reel) | 2026-12 | not checked | no |
+| South Point Buffet | @explorevegas1 (reel) | 2026-12 | not checked | no |

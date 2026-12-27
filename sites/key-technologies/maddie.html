@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffd6ea">
 <title>Maddie Tolen's game</title>
 <style>
@@ -102,7 +102,10 @@ function stopVoice(){try{if(curAudio){curAudio.pause();curAudio=null}}catch(e){}
 function tts(t){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();if(!VOICE)VOICE=pickVoice();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}u.pitch=1.08;u.rate=.9;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
 function say(t){if(!voiceOn)return;var sl=slug(t);if(VOICEPACK[sl]){try{stopVoice();curAudio=new Audio('/audio/maddie/'+sl+'.m4a');var pr=curAudio.play();if(pr&&pr.catch)pr.catch(function(){tts(t)});return}catch(e){}}tts(t)}
 /* ---------- soft sounds, only when she plays (a drop, a pop) ---------- */
-function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+var SILENT=null;
+function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{if(!SILENT){SILENT=new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');SILENT.loop=true;SILENT.volume=.01}var pr=SILENT.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}var a=ctx();if(a){try{var b=a.createBuffer(1,1,22050),sr=a.createBufferSource();sr.buffer=b;sr.connect(a.destination);sr.start(0)}catch(e){}}}
+['touchend','click','pointerup'].forEach(function(ev){document.addEventListener(ev,function(){if(!AC||AC.state!=='running'||!SILENT||SILENT.paused)unlockAudio()},true)});
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'||AC.state==='interrupted'){try{AC.resume()}catch(e){}}return AC}
 function note(f,t0,d,v){var a=ctx();if(!a)return;var o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;var t=a.currentTime+(t0||0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.16,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+(d||.5));o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+(d||.5)+.05)}
 function chime(){[659,784,988].forEach(function(f,i){note(f,i*.09,.5,.14)})}
 function yay(){[523,659,784,1046,1318].forEach(function(f,i){note(f,i*.12,.7,.15)})}
