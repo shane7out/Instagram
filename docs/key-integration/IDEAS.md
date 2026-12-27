@@ -5,7 +5,7 @@ Say "ideas" or "list" and Claude shows this, short. Add new ideas the moment Sha
 1. Send the Johnny Mac videos here in chat.
 2. Reach out to restaurant owners AND the people who supply them (produce, food distributors, wholesalers, beverage, paper goods). Shane saw a California wholesale produce truck in Las Vegas (2026-12-26): they deliver to restaurants. Yan International (European and Mediterranean food distributor and catering) is the first one.
 3. Lease the LVR database (about 1,800 restaurant contacts) to suppliers like these, and grow the business directory ("huge"). Attorney first; no blasts without his go-ahead.
-4. Keep up with the channels on the watch list (docs/key-integration/WATCHLIST.md): influencers Shane no longer follows but still wants to watch. Starting with @lvfoodiegang.
+4. Keep up with the channels on the watch list (docs/key-integration/WATCHLIST.md): influencers Shane no longer follows but still wants to watch. Starting with @lvfoodiegang and @jbpublicrelations (a Las Vegas PR agency: see which restaurants they work with).
 
 ## Ideas, newest first
 - 2026-12-26 Influencers to keep an eye on (no longer followed): see WATCHLIST.md, lives with the LVR, CRM and ads notes. First one: @lvfoodiegang (Las Vegas Foodie Community).
