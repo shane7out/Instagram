@@ -90,3 +90,5 @@ Say "ideas" or "list" and Claude shows this, short. Add new ideas the moment Sha
 - 2026-12-28 (Shane): Las Vegas Phil's list loaded: 580 accounts read from the first 2 minutes of @lasvegasfill's Following list (he follows 3,617; 524K followers). 123 look like restaurants or food businesses. More recordings of the rest of his list can be added; duplicates across lists are merged (a person can be on several lists).
 
 - 2026-12-28 (Shane): second recording of @lasvegasfill's Following list added (398 more; Las Vegas Phil's list is now 978 of his 3,617). Celebrity, news and media accounts were left out. Restaurant detection widened (steakhouse, sushi, ramen, bakery, taqueria and more).
+
+- 2026-12-28 (Shane): third recording of @lasvegasfill's Following list (239 more; Las Vegas Phil's list now 1,217 of 3,617). Celebrity and media accounts left out.
