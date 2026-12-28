@@ -471,7 +471,7 @@ def derive(b):
         q = re.sub(r'\s*#\S+', '', addr)
         maps = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(q)
         tel = '+1' + re.sub(r'\D', '', l['ph'])[-10:]
-        pic = ('<img class="limg" src="%s" alt="%s storefront" width="480" height="192" loading="lazy">' % (_esc(l['img']), _esc(l['n']))) if l.get('img') else ''
+        pic = ('<img class="limg" src="%s" alt="Illustration of the %s storefront" width="480" height="192" loading="lazy">' % (_esc(l['img']), _esc(l['n']))) if l.get('img') else ''
         rows.append('<div class="lrow">' + pic + '<b>%s</b><a class="laddr" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s, %s. Opens the map."><address>%s<br>%s</address></a><a class="lph" href="tel:%s" aria-label="Call %s at %s">%s</a></div>' % (
             _esc(l['n']), maps, _esc(l['n']), _esc(addr), _esc(l['a1']), _esc(l['a2']), tel, _esc(l['n']), _esc(l['ph']), _esc(l['ph'])))
     c['loc_block'] = '<div class="lblk">' + ''.join(rows) + '</div>' if rows else ''

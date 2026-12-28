@@ -110,7 +110,7 @@ def build_pages(b, ctx, out, render, apply_theme, check_words, harden_csp, tdir)
         order = l.get('order', True) is not False
         h = '<h1>%s</h1><p class="lead">%s, %s, %s</p>' % (_e(l['n']), _e(legal), _e(town), _e(st))
         if l.get('img'):
-            h += '<img class="phero" src="%s" alt="%s storefront, %s" width="480" height="192">' % (_e(l['img']), _e(l['n']), _e(l['a1']))
+            h += '<img class="phero" src="%s" alt="Illustration of the %s storefront, %s" width="480" height="192">' % (_e(l['img']), _e(l['n']), _e(l['a1']))
         h += '<h2>Address and phone</h2><p><a href="%s" target="_blank" rel="noopener noreferrer"><b>%s, %s</b></a><br><a href="tel:%s"><b>%s</b></a></p>' % (maps, _e(l['a1']), _e(l['a2']), tel, _e(l['ph']))
         h += '<h2>Hours</h2>' + hours_table(l) + ('<p>%s</p>' % _e(l['hh']) if l.get('hh') else '')
         if l.get('note'):

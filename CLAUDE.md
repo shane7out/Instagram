@@ -350,3 +350,5 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 - 2026-12-28 (Shane: "People have a really small time span... anything that's slow will get them to fall off"): every animation, intro, zoom, load and transition people watch must be QUICK: a few seconds in total, the point first, nothing to wait through. The Key Rewards Earth now dives from space to the Las Vegas Strip in about 6 seconds. Apply the same speed to every new animation, video intro and screen.
 
+- 2026-12-28 (Shane, and Johnny Mac's agrees): the illustrated storefront picture (img/store-full*.jpg, not a real photo, AI-style art) STAYS for the location pages and banners ("It's not a real photo, but I like using it. So does he."). This is the one exception to "his real pictures only" and it is for the STOREFRONT only, never for food: food pictures stay his own. Its alt text says "Illustration of the ... storefront" so nobody is led to think it is a photograph. Keep it listed in the compliance register as an illustration.
+
