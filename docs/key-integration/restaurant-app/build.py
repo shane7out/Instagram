@@ -315,9 +315,9 @@ def derive(b):
     c['d_crm_sample'] = b.get('data', {}).get('crm_sample', [])
     if b.get('crm') is not None and c['d_crm_sample']:
         cr = {'templates': [
-            {'name': 'Say hello', 'text': "Hi {business}! We are {restaurant}, a {location} neighbor about {miles} miles from you in {city}. We would love to meet your team. Stop by for lunch or a game day, or call us at {phone}."},
-            {'name': 'Team lunch', 'text': "Hi {business}, this is {restaurant} in {city}. If your team ever needs a quick lunch or a place to get together, we are about {miles} miles away. Call us at {phone} and we will take care of you."},
-            {'name': 'Following up', 'text': "Hi {business}, following up from {restaurant}. We would still love to have your team in. Call us at {phone} any time."}]}
+            {'name': 'Say hello', 'text': "Hi {business}!\n\nWe are {restaurant}, a {location} neighbor {distance} from you in {city}.\n\nWe would love to meet your team. Stop by for lunch or a game day.\n\nCall us any time:\n{phone}"},
+            {'name': 'Team lunch', 'text': "Hi {business},\n\nThis is {restaurant} in {city}.\n\nIf your team ever needs a quick lunch or a place to get together, we are {distance} away.\n\nCall us and we will take care of you:\n{phone}"},
+            {'name': 'Following up', 'text': "Hi {business},\n\nFollowing up from {restaurant}.\n\nWe would still love to have your team in.\n\nCall us any time:\n{phone}"}]}
         cr.update(b['crm'] or {})
         c['crm'] = cr
         c['crm_link'] = bool((b['crm'] or {}).get('link', True))
