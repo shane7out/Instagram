@@ -136,3 +136,53 @@ What Shane wants: pull up everyone on WATCHLIST.md, look at what they posted in 
 | GEN X Korean BBQ House, Sahara (5125 W Sahara Ave, Las Vegas, NV 89146; hosting dates Dec 23 and Dec 26-27) | DM to Shane's account from Chubby Group (screenshot 2026-12-27) | 2026-12 | not checked | no |
 | GEN X Korean BBQ House, Miracle Mile (3663 S Las Vegas Blvd Ste 580, Las Vegas, NV 89109; opening expected Dec 29) | DM to Shane's account from Chubby Group (screenshot 2026-12-27) | 2026-12 | not checked | no |
 | Chubby Cattle (Chubby Group; Instagram handle begins chubbycattlebb, cut off in the screenshot, handle not guessed) | DM to Shane's account from Chubby Group (screenshot 2026-12-27) | 2026-12 | not checked | no |
+| Battista's Hole in the Wall (#1, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| The Bootlegger Italian Bistro (#2, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Nora's Italian Cuisine (#3, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Esther's Kitchen (#4, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Capo's Restaurant and Speakeasy (#5, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Buddy V's Ristorante (#6, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Mercato Della Pescheria (#7, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| GIADA (#8, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Casa Di Amore (#9, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Ferraro's Ristorante (#10, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Sinatra (#11, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Ventano Italian Grill & Seafood (#12, Henderson) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Piero's Italian Cuisine (#13, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Amore Taste of Chicago (#14, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Marsigliano's Pizzeria & More (#15, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Siena Italian Authentic Trattoria and Deli (#16, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Italian American Club Restaurant (#17, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Giuseppe's Bar & Grille (#18, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Amalfi by Bobby Flay (#19, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| La Strada (#20, Reno) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | outside Las Vegas, skipped (Las Vegas only) | no |
+| Giuseppe's Bar & Grille (#21, Henderson) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Monzú Italian Oven + Bar (#22, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| BRERA Osteria (#23, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Al Solito Posto (#24, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Chicago Joe's Restaurant (#25, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Amore Taste of Chicago (#26, Henderson) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Matteo's Ristorante Italiano (#27, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Novella Italian Kitchen (#28, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Bottiglia Cucina & Enoteca (#29, Henderson) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Casale's Halfway Club (#30, Reno) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | outside Las Vegas, skipped (Las Vegas only) | no |
+| Prosecco Fresh Italian Kitchen (#31, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Anna Marie's Italian Cuisine (#32, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Roma Deli & Restaurant II (#33, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Pasta Mia West (#34, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| La Cucina (#35, Reno) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | outside Las Vegas, skipped (Las Vegas only) | no |
+| Los Olivos Ristorante (#36, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Mastrioni's (#37, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Trattoria Italia (#38, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Sicilian Ristorante (#39, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Trattoria Reggiano (#40, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Milano Restaurant & Bar (#41, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Luciano's (#42, Elko) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | outside Las Vegas, skipped (Las Vegas only) | no |
+| Grape Vine Cafe and Wine Bar (#43, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| La Strega (#44, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Cucina Italiana (#45, Mesquite) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | outside Las Vegas, skipped (Las Vegas only) | no |
+| Johnny's Ristorante Italiano (#46, Reno) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | outside Las Vegas, skipped (Las Vegas only) | no |
+| Gaetano's Ristorante (#47, Henderson) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Mario's Portofino (#48, Reno) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | outside Las Vegas, skipped (Las Vegas only) | no |
+| Luna Rossa (#49, Henderson) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |
+| Fresco Italiano (#50, Las Vegas) | @discovery_matt (post: 50 Best Italian Restaurants in Nevada) | 2026-12 | not checked (the live database cannot be read from here) | no |

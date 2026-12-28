@@ -111,6 +111,7 @@ Every profile screenshot Shane sends goes on this watch list (Shane 2026-12-26: 
 | [@smkdbbqlv](https://www.instagram.com/smkdbbqlv/) | SMKD, Smoked Meats Killer Drinks (barbecue, Henderson; about 9,000 followers; found by search 2026-12-27) | 2026-12-27 |
 | [@hayworthlv](https://www.instagram.com/hayworthlv/) | Hayworth Steakhouse (Henderson, Horizon Ridge; about 19,000 followers; found by search 2026-12-27) | 2026-12-27 |
 | [@thegrandtiki](https://www.instagram.com/thegrandtiki/) | Grand Tiki (Las Vegas bar and restaurant; opening reported for Dec 28, 2026, location to confirm; found by search) | 2026-12-27 |
+| [@discovery_matt](https://www.instagram.com/discovery_matt/) | discovery_matt (verified Instagram creator; posts ranked lists of restaurants, for example the 50 Best Italian Restaurants in Nevada, 2026) | Lists like this show which restaurants are getting attention; the Las Vegas and Henderson ones are in WATCHLIST_SWEEP.md | 2026-12-28 |
 
 How to add one: Shane sends a screenshot of the profile, Claude adds a row at once (handle, what it is, why watch; a business also gets its wallet card). No question needed. Do not guess a handle.
 
