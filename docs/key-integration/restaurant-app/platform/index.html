@@ -282,6 +282,7 @@ h1{font-size:clamp(22px,6vw,25px)!important}.dek{font-size:14px!important}.khl l
 .krredeem{background:linear-gradient(180deg,rgba(255,250,215,.55),rgba(255,235,160,.25))!important;color:#3a2a05!important;border:1.5px solid rgba(90,61,0,.55)!important;border-radius:10px;padding:0 16px!important;min-height:44px;font-weight:700!important;font-size:14px!important;text-shadow:0 1px 0 rgba(255,250,215,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 1px 3px rgba(60,40,0,.25)!important;bottom:60px!important}
 .redbox{display:flex;align-items:center;justify-content:center;height:auto!important;min-height:50px;border:0!important;box-shadow:none!important;background:none!important}.krredeem2{min-height:44px;padding:0 28px;border-radius:10px;border:1.5px solid rgba(15,26,36,.55);background:linear-gradient(180deg,rgba(255,250,215,.7),rgba(255,235,160,.3));color:#14202b;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 1px 3px rgba(40,30,0,.25)}
 .rdm .rrange{width:100%;margin:6px 0 10px;accent-color:#22c0f7}.rdm .rrow{display:flex;align-items:center;justify-content:center;gap:6px;font-size:28px;font-weight:700;color:#fff;margin:0 0 6px}.rdm .rrow input{width:140px;min-height:48px;text-align:center;font-size:26px;font-weight:700;border-radius:10px;border:1.5px solid #2a4a60;background:#0a1824;color:#fff}.rback{color:#f6e3a0!important;font-weight:600}.rmap .rmf{width:100%;height:300px;border:0;border-radius:12px;margin:6px 0 10px;background:#0a1824}.rmap h3{font-size:15px}.glrow{display:block;width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.gcard.gold::after,.ucard::after,.lbrand .gcard.gold.brandc::after{display:none!important}
 </style>
 </head>
 <body>
@@ -323,7 +324,7 @@ h1{font-size:clamp(22px,6vw,25px)!important}.dek{font-size:14px!important}.khl l
 <div class="tctl"><button class="btn alt" id="tPrev" type="button">Back</button><button class="btn alt" id="tPlay" type="button">Pause</button><button class="btn alt" id="tNext" type="button">Next</button></div><div class="tdots" id="tDots"></div>
 <p class="fine2">Maps by Google Maps. Positions come from each business&rsquo;s address.</p></div></div>
 <div class="roll" id="tkt"><h2>Your scratch ticket</h2><p class="spon">Sponsored by Las Vegas Restaurants</p><p>Everybody gets a chance to scratch. Scratch 2 spots. If they match, you win that many keys. You can also spin the wheel below. Both are sponsored by Las Vegas Restaurants.</p><div id="tkHost"></div><p class="trymsg" id="tkMsg" role="status"></p></div>
-<div class="roll" id="tryscr"><h2>Try the scratch card</h2><p>Swipe your finger over the silver to reveal the code. This one is a sample.</p><div id="tryHost"></div><p class="trymsg" id="tryMsg" role="status"></p></div>
+<div class="roll" id="tryscr"><h2>Try the scratch card</h2><p>Scratch the silver to reveal the code. This one is a sample.</p><div id="tryHost"></div><p class="trymsg" id="tryMsg" role="status"></p></div>
 <div class="roll" id="buyg"><h2>Send a gift card</h2><p>Pick a business and an amount. The person you send it to scratches the card to open it. This is a demo: no card is charged and nothing is sent.</p><div id="buyForm" class="bform"></div></div>
 <div class="roll" id="roll"><h2>Worldwide soon</h2>
  <p>We are starting in Las Vegas and rolling this out to other cities, states and countries. Soon you will be able to use your Key Rewards worldwide, with businesses, events, <b>parties</b> and more.</p>
@@ -713,10 +714,10 @@ var lastT=0;function idle(ts){if(!SPINNING&&!document.hidden){var dt=lastT?Math.
 if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))requestAnimationFrame(idle);
 $('spinBtn').addEventListener('click',doSpin);$('rollJoin').addEventListener('click',function(){var j=$('join');if(joined()){j=$('wallet')}if(j)j.scrollIntoView({behavior:'smooth',block:'start'});if(!joined()){setTimeout(function(){var f=$('nm');if(f)try{f.focus({preventScroll:true})}catch(e){}},500)}});$('hub').addEventListener('click',doSpin);
 (function(){
-/* A soft scratch sound, only while the person is scratching (Shane 2026-12-27): short bursts of filtered noise, quiet. Never plays by itself. */
+/* Scratch sound is OFF (Shane 2026-12-28). It was: a soft scratch sound, only while the person is scratching (Shane 2026-12-27): short bursts of filtered noise, quiet. Never plays by itself. */
 var AC=null,last=0,buf=null;
 function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
-window.__lvScratch=function(){var a=ctx();if(!a)return;var t=performance.now();if(t-last<50)return;last=t;
+window.__lvScratch=function(){return;/* Silent since 2026-12-28 (Shane: 'it's a horrible sound'). Ask him before bringing any scratch sound back. */var a=ctx();if(!a)return;var t=performance.now();if(t-last<50)return;last=t;
  if(!buf){var n=Math.floor(a.sampleRate*.13),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.5);buf=b}
  var s=a.createBufferSource();s.buffer=buf;var f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=2600+Math.random()*2400;f.Q.value=.8;var g=a.createGain();g.gain.value=.11;s.connect(f);f.connect(g);g.connect(a.destination);s.start()};
 })();
@@ -728,7 +729,7 @@ function card(name,amt,sub,cls){var g=el('div','gcard gold '+(cls||''));g.append
 /* 1. the scratch card */
 var host=$('tryHost');
 function drawTry(){host.textContent='';var biz=live0[0]||{name:'Your business'},code=code6(),g=el('div','gcard gold back'),sc=el('div','scr'),W=300,H=64;g.appendChild(el('div','gin'));g.appendChild(el('h3',null,'KeyTechnologies.si'));g.appendChild(el('p',null,'Tap Redeem at the business, then scratch to show your code.'));g.appendChild(el('p','rul','Worth '+usd(500)+'. Used once. Never expires. No cash value.'));
- sc.appendChild(el('div','scode',code));var c=document.createElement('canvas');c.width=W;c.height=H;c.setAttribute('aria-label','Scratch panel. Swipe your finger over it to reveal the sample code.');sc.appendChild(c);g.appendChild(sc);host.appendChild(g);
+ sc.appendChild(el('div','scode',code));var c=document.createElement('canvas');c.width=W;c.height=H;c.setAttribute('aria-label','Scratch panel. Scratch it to reveal the sample code.');sc.appendChild(c);g.appendChild(sc);host.appendChild(g);
  var x=c.getContext('2d');window.foilPaint(x,W,H,'Scratch here');var demoOn=true,demoT=0;function hideHow(){demoOn=false;clearTimeout(demoT)}
  function paintFoil(){x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);window.foilPaint(x,W,H,'Try it yourself\nScratch here')}
  function runDemo(){if(!demoOn||done)return;var t0=performance.now(),dur=1500,pts=[];for(var r=0;r<3;r++){for(var k=0;k<=10;k++){var fx=r%2?1-k/10:k/10;pts.push([30+fx*(W-60),12+r*(H-24)/2.2])}}var last=0;
@@ -800,7 +801,7 @@ function paint(){host.textContent='';
 function status(){var k=rev.length,w=win();
  if(finished){if(w){msg.className='trymsg tkwin';msg.textContent=joined()?'It is a match. You win '+w+(w===1?' key':' keys')+', '+usd(w*KEY_CENTS)+' in Key Rewards. It is in your wallet now.':'It is a match. Demo ticket: you would have won '+w+(w===1?' key':' keys')+' ('+usd(w*KEY_CENTS)+'). Join and your next ticket is for real.'}
   else{msg.className='trymsg tkwin';msg.textContent='Sorry, you did not win this time.'+(joined()?' Your next ticket comes in '+fmtWait(Math.max(0,waitLeft()))+'.':'')}return}
- msg.className='trymsg';msg.textContent=k?('Pick '+(k+1)+': scratch one more spot.'):(joined()?'Swipe your finger over a spot. That is your pick 1.':'Swipe your finger over a spot. That is your pick 1. This is a demo ticket, so nothing is kept.')}
+ msg.className='trymsg';msg.textContent=k?('Pick '+(k+1)+': scratch one more spot.'):(joined()?'Scratch a spot. That is your pick 1.':'Scratch a spot. That is your pick 1. This is a demo ticket, so nothing is kept.')}
 function picks(){var r=el('div','tkpicks'),w=win();for(var k=0;k<PICK;k++){var b=el('div','tkpick');b.appendChild(el('b',null,'Pick '+(k+1)));var v=el('div','tkpv');if(rev[k]!==undefined){var n=T[rev[k]];for(var q=0;q<n;q++){var ke=el('span','tkkey2');ke.innerHTML=keyIcon();v.appendChild(ke)}v.setAttribute('aria-label',n+(n===1?' key':' keys'));v.setAttribute('role','img');b.classList.add('filled');if(w)b.classList.add('match');else if(finished)b.classList.add('miss')}else v.appendChild(el('span','tkq','?'));b.appendChild(v);r.appendChild(b)}var mid=el('div','tkvs',finished?(w?'Match':'No match'):'');r.insertBefore(mid,r.children[1]);return r}
 function spot(i){var w=el('div','tkspot');w.appendChild(keysEl(T[i]));
  var isOpen=rev.indexOf(i)>-1;
