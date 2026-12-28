@@ -3,7 +3,7 @@
   ".read": "auth != null && auth.uid == '__OWNER_UID__'",
   ".write": "auth != null && auth.uid == '__OWNER_UID__'",
   "$h": {
-   ".validate": "newData.hasChildren(['k','d']) && newData.child('k').isString() && newData.child('k').val().length <= 12 && newData.child('d').isNumber() && (!newData.child('n').exists() || (newData.child('n').isString() && newData.child('n').val().length <= 200)) && (!newData.child('m').exists() || newData.child('m').isNumber()) && (!newData.child('f').exists() || newData.child('f').isNumber()) && (!newData.child('fo').exists() || newData.child('fo').isNumber()) && (!newData.child('fg').exists() || newData.child('fg').isNumber()) && (!newData.child('po').exists() || newData.child('po').isNumber()) && (!newData.child('s').exists() || (newData.child('s').isString() && newData.child('s').val().length <= 5000)) && (!newData.child('w').exists() || newData.child('w').isNumber()) && (!newData.child('t').exists() || (newData.child('t').isString() && newData.child('t').val().length <= 1))",
+   ".validate": "newData.hasChildren(['k','d']) && newData.child('k').isString() && newData.child('k').val().length <= 12 && newData.child('d').isNumber() && (!newData.child('n').exists() || (newData.child('n').isString() && newData.child('n').val().length <= 200)) && (!newData.child('m').exists() || newData.child('m').isNumber()) && (!newData.child('f').exists() || newData.child('f').isNumber()) && (!newData.child('fo').exists() || newData.child('fo').isNumber()) && (!newData.child('fg').exists() || newData.child('fg').isNumber()) && (!newData.child('po').exists() || newData.child('po').isNumber()) && (!newData.child('s').exists() || (newData.child('s').isString() && newData.child('s').val().length <= 5000)) && (!newData.child('c').exists() || (newData.child('c').isString() && newData.child('c').val().length <= 40)) && (!newData.child('j').exists() || newData.child('j').isNumber()) && (!newData.child('w').exists() || newData.child('w').isNumber()) && (!newData.child('t').exists() || (newData.child('t').isString() && newData.child('t').val().length <= 1))",
    "k": {},
    "d": {},
    "n": {},
@@ -15,6 +15,8 @@
    "t": {},
    "s": {},
    "w": {},
+   "c": {},
+   "j": {},
    "$other": {
     ".validate": false
    }
