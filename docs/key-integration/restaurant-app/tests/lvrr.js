@@ -13,10 +13,14 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     const p = await ctx.newPage(); const errs = [];
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(base); await p.waitForSelector('h1');
+    ok(await p.$eval('#bizList', e => e.hidden), w + ' the Businesses on the list section is not shown');
+    const showList = () => p.evaluate(() => { const e = document.getElementById('bizList'); if (e) e.hidden = false });
     ok(await p.$eval('#join', e => !e.hidden), w + ' join form shown first');
     ok(await p.$eval('#wallet', e => !e.hidden) && await p.$eval('#demoBanner', e => !e.hidden) && (await p.$$('#credits .gwrap:not(.kr) .gflip')).length === NB, w + ' visitors see a demo wallet with every card before they join');
+    await showList();
     ok((await p.$$('#list .card')).length === NB, w + ' every business listed (two open, the rest invited)');
     ok(JSON.stringify((await p.$$eval('#credits .gwrap:not(.kr)', a => a.map(n => n.getAttribute('data-r')))).slice(0, 2)) === JSON.stringify(['vanilla-rice', 'johnnymacs']), w + ' the first cards are Vanilla Rice, then Johnny Mac\'s')
+    await showList();
     ok(await p.$eval('#list', e => /Johnny Mac/.test(e.textContent) && /Vanilla Rice/.test(e.textContent) && /Gift card only/.test(e.textContent) && /Panevino/.test(e.textContent) && /Invited/.test(e.textContent)), w + ' names and example label');
     const clash = await p.evaluate(() => [...document.querySelectorAll('.gwrap')].map(g => { const c = g.querySelector('.gflip .gcard.front, .gflip>.gcard'); const tp = c.querySelector('.gtop'), nm = c.querySelector('.gnm'), bt = c.querySelector('.gbot'); if (!tp || !nm || !bt) return null; const a = tp.getBoundingClientRect(), n = nm.getBoundingClientRect(), z = bt.getBoundingClientRect(); return (n.top < a.bottom - 1 || n.bottom > z.top + 1) ? g.getAttribute('data-r') : null }).filter(Boolean));
     /* globe, scratch card, gift card and tour */
@@ -69,6 +73,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.click('#hub'); await p.waitForFunction(() => !document.getElementById('winpop').hidden, null, { timeout: 9000 });
     ok(/would have won/.test(await p.textContent('#winpop')) && !!(await p.$('#winpop .wcard')) && !!(await p.$('#winpop .confetti i')) && (await p.evaluate(() => localStorage.getItem('lvrr_demo_v1'))) === null, w + ' tapping the key spins a demo wheel and pops up what would have been won, saving nothing');
     ok(/Worldwide\ssoon/.test(await p.textContent('#roll')) && /parties/.test(await p.textContent('#roll')) && /sign\sup\snow/i.test(await p.textContent('#roll')) && /may\searn\sbonus/.test(await p.textContent('#roll')), w + ' the page says worldwide soon, for businesses, events and parties, and asks people to sign up now (bonus wording hedged)');
+    await showList();
     const hts = await p.$$eval('#list .yrow', a => a.map(n => Math.round(n.getBoundingClientRect().height))); ok(hts.length >= NB && Math.max(...hts) - Math.min(...hts) <= 40, w + ' every restaurant row is about the same size: ' + Math.min(...hts) + ' to ' + Math.max(...hts));
     const g1 = await p.$eval('#globe', c => { const x = c.getContext('2d'); const d = x.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 40) if (d[i] > 0) n++; return n; }); ok(g1 > 500, w + ' the globe is drawn');
     await p.$eval('#globe', c => c.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300); await p.click('#gAgain'); await p.waitForTimeout(200); const gA = await p.$eval('#globe', c => c.toDataURL()); await p.waitForTimeout(500); const gB = await p.$eval('#globe', c => c.toDataURL()); ok(gA !== gB, w + ' the globe is turning');
@@ -160,25 +165,39 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok(await p.$eval('.gflip[data-r=johnnymacs] .back a', a => /johnnymacswings\.com/.test(a.href)), w + ' the back links to the website');
     await p.click('.gflip[data-r=johnnymacs] [data-unflip]'); await p.waitForTimeout(700);
     ok(!(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped'))), w + ' Back to the card flips it again');
+    await showList();
         ok(/842 S Boulder Hwy/.test(await p.textContent('#list')) && !!(await p.$('#list a[href*="johnnymacswings"]')) && !!(await p.$('#list .yth img')), w + ' the directory shows the picture, address and website');
     ok((await p.$$('.gwrap .gmap')).length === 0 && /842/.test(await p.$eval('.gwrap[data-r=johnnymacs] .gflip .gcard.front', e => e.textContent)), w + ' no map under the cards; the address is printed on the front of the card')
     ok(await p.evaluate(() => { const g = [...document.querySelectorAll('#credits .gwrap:not(.kr)')]; const a = g[0].getBoundingClientRect(), b = g[1].getBoundingClientRect(); const gap = b.top - a.bottom; return gap >= 6 && gap <= 18 }), w + ' the gold cards sit close together with a small, even gap');
+    await showList();
     ok(!/yelp|stars|reviews/i.test(await p.textContent('main')) && !(await p.$('#list .ylog, #list .ystars')) && !(await p.$('a[href*="yelp"]')), w + ' no Yelp, stars or reviews anywhere on the page');
+    await showList();
     ok(await p.$eval('#list .yini', e => !/(243|201|75)/.test(getComputedStyle(e).backgroundImage.replace(/\s/g,'')) && !/f3c94b|fff3ae/i.test(getComputedStyle(e).backgroundImage)), w + ' no gold on the restaurant rows, gold stays on the cards');
     await p.context().route(/yelp\.to|johnnymacswings/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>ok</p>' }));
+    await showList();
     await p.fill('#fq', 'johnny');
+    await showList();
     const [pop] = await Promise.all([p.context().waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('#list .yrow .ytx h3')]);
     ok(!!pop && /johnnymacswings\.com/.test(pop.url()), w + ' tapping a restaurant opens its page' + (pop ? ' ' + pop.url() : ''));
     if (pop) await pop.close();
+    await showList();
     await p.fill('#fq', 'vito'); ok((await p.$$('#list .card')).length === 1 && /Vito/.test(await p.textContent('#list')), w + ' search by name');
+    await showList();
     await p.fill('#fq', '89015'); ok((await p.$$('#list .card')).length === 1 && /Johnny/.test(await p.textContent('#list')), w + ' search by zip code');
+    await showList();
     await p.fill('#fq', 'zzzz'); ok(/No businesses match/.test(await p.textContent('#list')), w + ' search with no match says so');
+    await showList();
     await p.fill('#fq', ''); ok((await p.$$('#list .card')).length === NB, w + ' clearing the search brings every business back');
+    await showList();
     await p.context().grantPermissions(['geolocation']); await p.context().setGeolocation({ latitude: 36.0267, longitude: -114.9649 }); await p.fill('#fq', ''); await p.selectOption('#fr', '5'); await p.click('#fwhere'); await p.waitForTimeout(600);
+    await showList();
     ok(/About 0(\.\d)? miles/.test(await p.textContent('#list')) && /Johnny/.test(await p.textContent('#list')), w + ' standing at Johnny Mac\'s shows it about 0 miles away');
+    await showList();
     ok(!/Aspire/.test(await p.textContent('#list')) && !/Panevino/.test(await p.textContent('#list')), w + ' the 5 mile filter hides places that are far away');
+    await showList();
     await p.selectOption('#fr', '0'); await p.waitForTimeout(200);
     await p.context().grantPermissions(['geolocation']); await p.context().setGeolocation({ latitude: 36.1, longitude: -115.1 });
+    await showList();
     await p.click('#fwhere'); await p.waitForTimeout(500); ok(/Using (where|your location)/.test(await p.textContent('#fmsg')), w + ' use where I am works');
     ok(!(await p.$eval('body', e => e.classList.contains('lbrand'))), w + ' cards start in the gold look');
     ok(!(await p.$('#look')) && !(await p.$('.gcard.brandc')), w + ' there is no look switch; every card stays gold')
