@@ -41,3 +41,5 @@ curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --spe
 - The page is https://keytechnologies.si/story-viewers.html (PIN). It is linked in your control center (key-owner) as "Stories and reels". Until the Mac step it saves on your phone only.
 - Mac command (after owner-login is done and you say go): `curl -fsSL "https://raw.githubusercontent.com/shane7out/Instagram/claude/master-file-e6ofy0/.github/db-task/mac/deploy-ig-viewers.sh?cb=$(date +%s)" | bash`
 - It adds one section (ig_viewers) that only you can read or write. The names are never put in the public repo.
+
+- 2026-12-28: re-run deploy-ig-viewers.sh (the Stories and reels rules gained the fields fo, fg, po, t, s, w: numbers, type, days seen, follow date). Until then those extras stay on the phone only.
