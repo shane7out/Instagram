@@ -235,6 +235,11 @@ if(brand.crm&&brand.crm.live){ctx=await b.newContext({viewport:{width:320,height
  ok(hosts.some(h=>/^overpass 8047$/.test(h)),'crm: 5 miles is sent to the map service as 8047 metres');
  ok((await p.textContent('#list')).includes('No phone listed')&&(await p.$$eval('#list a[href^="https://realplace2"]',a=>a.length))===1&&(await p.$$eval('#list a[href*="instagram.com/real_place_3"]',a=>a.length))===1,'crm: shows a missing phone honestly, a website link and an Instagram link when the map has them');
  ok(await p.evaluate(()=>!/#4\d{9}/.test(document.querySelector('#list').textContent)),'crm: no long ID numbers show on the cards');
+ await p.click('#fP');ok(await cnt()===7&&await p.getAttribute('#fP','aria-pressed')==='true','crm: the Phone number filter keeps only businesses with a phone ('+await cnt()+' of 14)');
+ await p.click('#fI');ok(await cnt()===1&&(await p.textContent('#list')).includes('@real_place_3'),'crm: adding the Instagram filter keeps only the one with a phone and an Instagram handle');
+ await p.click('#fP');await p.click('#fW');ok(await cnt()===0&&/No businesses match these filters/.test(await p.textContent('#list')),'crm: filters with no match say so, and tell you to turn one off');
+ await p.click('#fW');await p.click('#fI');ok(await cnt()===14,'crm: turning the filters off shows everything again');
+ await p.click('#fW');ok(await cnt()===1&&(await p.$$eval('#list a[href^="https://realplace2"]',a=>a.length))===1,'crm: the Website filter keeps only the business with a website');await p.click('#fW');
  await p.locator('.btn-save').first().click();ok(await cnt()===nR-1&&await vn()===1,'crm: Save moves a business into the saved list');
  await p.locator('#list .row .btn').first().click();await p.waitForTimeout(200);ok(await vn()===nR,'crm: Save all saves everything that came up, with no question asked');
  await p.reload();await p.waitForTimeout(500);ok(await vn()===nR,'crm: saved businesses are still there after a reload');
