@@ -216,6 +216,18 @@ TEXTING_DEFAULTS = {'windows': [{'days': [1, 2, 3, 4, 5], 'from': 12, 'to': 17},
 TZ_NAMES = {'America/Los_Angeles': 'Pacific time', 'America/Denver': 'Mountain time', 'America/Chicago': 'Central time', 'America/New_York': 'Eastern time'}
 
 
+KTCREDIT = ('<p class="ktcredit" style="text-align:center;margin:0;padding:18px 16px 26px;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif;color:inherit;opacity:.8">'
+            'Built by <a href="https://keytechnologies.si/" style="color:inherit;text-decoration:underline">KeyTechnologies.si</a></p>')
+CREDIT_PAGES = ('terms.html', 'privacy.html', 'accessibility.html', 'appetizers.html')
+
+
+def add_credit(text):
+    """Shane 2026-12-28: everything we build gives credit to KeyTechnologies.si at the bottom."""
+    if 'ktcredit' in text or '</body>' not in text:
+        return text
+    return text.replace('</body>', KTCREDIT + '</body>', 1)
+
+
 def harden_csp(html):
     """Security (2026-12-18): no 'unsafe-inline' for scripts. Every inline <script> is allowed by its own SHA-256 hash, so a script an attacker
     injects into the page cannot run. Unused outside hosts (analytics, tag manager, form handlers, PageSpeed) are taken out of the policy."""
@@ -541,6 +553,8 @@ def build(slug):
         if tf.endswith('.html'):
             check_words(slug + '/' + tf, text)
             text = harden_csp(text)
+            if tf in CREDIT_PAGES:
+                text = add_credit(text)
         open(os.path.join(dest, tf), 'w', encoding='utf-8').write(text)
         made.append(tf)
         if tf == 'rewards.html':
@@ -556,7 +570,7 @@ def build(slug):
             made.append('index.html')
     if b.get('sitePages', True) and ctx['d_locations']:
         import pages as _pages
-        made += _pages.build_pages(b, ctx, out, render, apply_theme, check_words, harden_csp, tdir)
+        made += _pages.build_pages(b, ctx, out, render, apply_theme, check_words, lambda _t: add_credit(harden_csp(_t)), tdir)
     # web-app manifest ("Add to Home Screen")
     man = {'name': b['name'] + ' Rewards', 'short_name': b['name'], 'description': 'Order ahead, send your receipt and earn rewards at ' + b['legalName'] + '.',
            'start_url': 'index.html', 'scope': './', 'display': 'standalone', 'orientation': 'portrait',
