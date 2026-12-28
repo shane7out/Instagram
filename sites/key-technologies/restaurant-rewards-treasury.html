@@ -377,6 +377,15 @@ body:has(#pres:not(.hide)) > .tclose,body:has(#rdm:not(.hide)) > .tclose,body:ha
  <div class="stat"><small>In other wallets</small><b id="sWal"></b></div>
 </div>
 <div class="check" id="check" role="status"></div>
+<div class="panel" id="rdPanel" hidden style="margin:14px 0"><h2 style="margin:0 0 6px;font-size:18px">Redeemed at restaurants</h2><p class="fine" id="rdNote" style="margin:0 0 8px">Every time a guest taps Redeem, the credit moves to that restaurant&rsquo;s wallet. This list fills in by itself.</p><div id="rdTot"></div><div id="rdList"></div></div>
+<script>(function(){function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nm(id){return String(id).replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})}
+function usd(c){return '$'+(c/100).toFixed(2)}
+function load(){if(!window.RR||!RR.signedIn||!RR.signedIn())return;RR.db('GET','kr_redeems').then(function(r){var p=document.getElementById('rdPanel');if(r.status!==200){return}p.hidden=false;var j=r.json||{},ids=Object.keys(j),tot={},rows=[];ids.forEach(function(i){var x=j[i];if(!x||typeof x.a!=='number')return;tot[x.r]=(tot[x.r]||0)+x.a;rows.push(x)});rows.sort(function(a,b){return b.t-a.t});
+ var th='';Object.keys(tot).sort(function(a,b){return tot[b]-tot[a]}).forEach(function(k){th+='<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.1)"><b>'+esc(nm(k))+' wallet</b><b>'+usd(tot[k])+'</b></div>'});document.getElementById('rdTot').innerHTML=th||'<p class="fine">No redemptions yet.</p>';
+ document.getElementById('rdList').innerHTML=rows.slice(0,25).map(function(x){return '<div class="fine" style="padding:4px 0">'+esc(new Date(x.t).toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' &middot; '+usd(x.a)+' to '+esc(nm(x.r))+' &middot; code '+esc(x.c)+'</div>'}).join('')}).catch(function(){})}
+setInterval(load,15000);setTimeout(load,4000)})();</script>
+
 <p class="fine" id="expnote"></p>
 
 <h2>Wallets</h2>

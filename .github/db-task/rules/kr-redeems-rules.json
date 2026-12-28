@@ -1,0 +1,16 @@
+{
+ "kr_redeems": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  "$id": {
+   ".write": "(!data.exists() && newData.exists()) || (auth != null && auth.uid == '__OWNER_UID__')",
+   ".validate": "newData.hasChildren(['r','a','c','t']) && newData.child('r').isString() && newData.child('r').val().length >= 1 && newData.child('r').val().length <= 40 && newData.child('a').isNumber() && newData.child('a').val() >= 1 && newData.child('a').val() <= 1000000 && newData.child('a').val() % 1 == 0 && newData.child('c').isString() && newData.child('c').val().length == 6 && newData.child('t').isNumber()",
+   "r": {},
+   "a": {},
+   "c": {},
+   "t": {},
+   "$other": {
+    ".validate": false
+   }
+  }
+ }
+}
