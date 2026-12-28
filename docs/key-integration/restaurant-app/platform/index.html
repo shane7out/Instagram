@@ -284,6 +284,7 @@ h1{font-size:clamp(22px,6vw,25px)!important}.dek{font-size:14px!important}.khl l
 .rdm .rrange{width:100%;margin:6px 0 10px;accent-color:#22c0f7}.rdm .rrow{display:flex;align-items:center;justify-content:center;gap:6px;font-size:28px;font-weight:700;color:#fff;margin:0 0 6px}.rdm .rrow input{width:140px;min-height:48px;text-align:center;font-size:26px;font-weight:700;border-radius:10px;border:1.5px solid #2a4a60;background:#0a1824;color:#fff}.rback{color:#f6e3a0!important;font-weight:600}.rmap .rmf{width:100%;height:300px;border:0;border-radius:12px;margin:6px 0 10px;background:#0a1824}.rmap h3{font-size:15px}.glrow{display:block;width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;cursor:pointer;min-height:44px}
 .gcard.gold::after,.ucard::after,.lbrand .gcard.gold.brandc::after{display:none!important}
 #tryHost .gcard.back{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.scr{position:relative}.hand{position:absolute;width:56px;height:72px;margin:-5px 0 0 -25px;transform-origin:25px 5px;transform:rotate(-32deg);pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35));z-index:3;transition:opacity .1s}
 </style>
 </head>
 <body>
@@ -615,7 +616,7 @@ function drawWallet(){
    cx.fillStyle='rgba(255,255,255,.55)';cx.font='800 30px -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('Scratch here',W/2,H/2+2);cx.fillStyle='rgba(55,62,70,.82)';cx.fillText('Scratch here',W/2,H/2);
    
    var down=false,moves=0,done=false;function pt(e){var rc=cv.getBoundingClientRect();return{x:(e.clientX-rc.left)*W/rc.width,y:(e.clientY-rc.top)*H/rc.height}}
-   function scr(e){try{window.__lvScratch()}catch(z){}var q=pt(e);cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(q.x,q.y,24,0,7);cx.fill();moves++;if(moves%6===0)chk()}
+   function scr(e){try{window.__lvScratch()}catch(z){}var q=pt(e);window.__stroke(cx,q.x,q.y,24);moves++;if(moves%6===0)chk()}
    function chk(){if(done)return;var d=cx.getImageData(0,0,W,H).data,c=0,n=0;for(var i=3;i<d.length;i+=64){n++;if(d[i]<40)c++}if(c/n>.42){done=true;S.inviteOpen=true;save();cv.remove();b.classList.add('open');mail.hidden=false;lab.hidden=true}}
    cv.addEventListener('pointerdown',function(e){down=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}e.stopPropagation();scr(e)});
    cv.addEventListener('pointermove',function(e){if(down){e.preventDefault();scr(e)}});
@@ -715,12 +716,15 @@ var lastT=0;function idle(ts){if(!SPINNING&&!document.hidden){var dt=lastT?Math.
 if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))requestAnimationFrame(idle);
 $('spinBtn').addEventListener('click',doSpin);$('rollJoin').addEventListener('click',function(){var j=$('join');if(joined()){j=$('wallet')}if(j)j.scrollIntoView({behavior:'smooth',block:'start'});if(!joined()){setTimeout(function(){var f=$('nm');if(f)try{f.focus({preventScroll:true})}catch(e){}},500)}});$('hub').addEventListener('click',doSpin);
 (function(){
-/* Scratch sound is OFF (Shane 2026-12-28). It was: a soft scratch sound, only while the person is scratching (Shane 2026-12-27): short bursts of filtered noise, quiet. Never plays by itself. */
+/* Scratch sound (Shane 2026-12-28: a real scratch-off sound, only under the person's own finger; the first version was 'horrible', this one is gritty noise that follows the finger): short bursts of filtered noise, quiet. Never plays by itself. */
 var AC=null,last=0,buf=null;
 function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
-window.__lvScratch=function(){return;/* Silent since 2026-12-28 (Shane: 'it's a horrible sound'). Ask him before bringing any scratch sound back. */var a=ctx();if(!a)return;var t=performance.now();if(t-last<50)return;last=t;
- if(!buf){var n=Math.floor(a.sampleRate*.13),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.5);buf=b}
- var s=a.createBufferSource();s.buffer=buf;var f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=2600+Math.random()*2400;f.Q.value=.8;var g=a.createGain();g.gain.value=.11;s.connect(f);f.connect(g);g.connect(a.destination);s.start()};
+var SN=null;
+function scratchNoise(a){if(SN)return SN;var sr=a.sampleRate,n=Math.floor(sr*1.2),b=a.createBuffer(1,n,sr),d=b.getChannelData(0),env=.6,step=Math.floor(sr*.011);for(var i=0;i<n;i++){if(i%step===0)env=.3+Math.random()*.7;d[i]=(Math.random()*2-1)*env*(Math.random()<.07?1.7:.65)}
+ var s=a.createBufferSource();s.buffer=b;s.loop=true;var hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=1700;var bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=4200;bp.Q.value=.6;var g=a.createGain();g.gain.value=0;s.connect(hp);hp.connect(bp);bp.connect(g);g.connect(a.destination);s.start();SN={g:g,bp:bp};return SN}
+/* Sound of a scratch-off: gritty noise that plays only while a finger is moving on the card, and fades out the moment it stops. It never starts by itself (the sample's finger demo is silent). */
+window.__lvScratch=function(){var a=ctx();if(!a)return;var n=scratchNoise(a),t=a.currentTime;n.bp.frequency.setTargetAtTime(3300+Math.random()*1900,t,.02);n.g.gain.cancelScheduledValues(t);n.g.gain.setTargetAtTime(.07,t,.015);n.g.gain.setTargetAtTime(0,t+.07,.05)};
+window.__stroke=function(x,px,py,r){var t=performance.now(),lx=x.__lx,ly=x.__ly;x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineJoin='round';x.lineWidth=r*2;if(lx!=null&&t-x.__lt<120&&Math.hypot(px-lx,py-ly)<140){x.beginPath();x.moveTo(lx,ly);x.lineTo(px,py);x.stroke()}else{x.beginPath();x.arc(px,py,r,0,7);x.fill()}x.__lx=px;x.__ly=py;x.__lt=t};
 })();
 (function(){
 /* Two demos on the main page: scratch a sample card, and see how a gift card is sent. Nothing is saved and no payment is taken. */
@@ -733,12 +737,13 @@ function drawTry(){host.textContent='';var biz=live0[0]||{name:'Your business'},
  sc.appendChild(el('div','scode',code));var c=document.createElement('canvas');c.width=W;c.height=H;c.setAttribute('aria-label','Scratch panel. Scratch it to reveal the sample code.');sc.appendChild(c);g.appendChild(sc);host.appendChild(g);
  var x=c.getContext('2d');window.foilPaint(x,W,H,'Scratch here');var demoOn=true,demoT=0;function hideHow(){demoOn=false;clearTimeout(demoT)}
  function paintFoil(){x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);window.foilPaint(x,W,H,'Try it yourself\nScratch here')}
- function runDemo(){if(!demoOn||done)return;var t0=performance.now(),dur=1500,pts=[];for(var r=0;r<3;r++){for(var k=0;k<=10;k++){var fx=r%2?1-k/10:k/10;pts.push([30+fx*(W-60),12+r*(H-24)/2.2])}}var last=0;
-  (function stepD(now){if(!demoOn||done)return;var u=Math.min(1,(now-t0)/dur),upto=Math.floor(u*(pts.length-1));x.globalCompositeOperation='destination-out';for(var i=last;i<=upto;i++){x.beginPath();x.arc(pts[i][0],pts[i][1],14,0,7);x.fill()}last=upto;if(u<1)requestAnimationFrame(stepD);else demoT=setTimeout(function(){if(demoOn&&!done)paintFoil()},900)})(t0)}
+ function runDemo(){if(!demoOn||done)return;var t0=performance.now(),dur=2200,pts=[];for(var r=0;r<3;r++){for(var k=0;k<=10;k++){var fx=r%2?1-k/10:k/10;pts.push([30+fx*(W-60),12+r*(H-24)/2.2])}}
+  var hand=document.createElement('div');hand.className='hand';hand.setAttribute('aria-hidden','true');hand.innerHTML='<svg viewBox="0 0 56 72" width="56" height="72"><defs><linearGradient id="skn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6dcc8"/><stop offset="1" stop-color="#e0a98a"/></linearGradient></defs><path d="M12 40c-6-4-8-12-3-14 3-1 6 2 9 6" fill="url(#skn)" stroke="#b77a5c" stroke-width="1.2" stroke-linejoin="round"/><path d="M19 5a6.5 6.5 0 0 1 13 0v24h-13z" fill="url(#skn)" stroke="#b77a5c" stroke-width="1.2"/><path d="M13 36c0-5 4-8 9-7h20c6 0 9 4 9 9v14c0 9-7 16-16 16h-7c-9 0-15-6-15-15z" fill="url(#skn)" stroke="#b77a5c" stroke-width="1.2"/><path d="M32 33v-4M40 34v-3M47 36v-3" stroke="#c88f72" stroke-width="1" stroke-linecap="round" opacity=".55"/><ellipse cx="25.5" cy="9" rx="3.2" ry="2.4" fill="#fff" opacity=".4"/></svg>';g.appendChild(hand);
+  (function stepD(now){if(!demoOn||done){hand.remove();return}var u=Math.min(1,(now-t0)/dur),f=u*(pts.length-1),i0=Math.min(pts.length-2,Math.floor(f)),w=f-i0,px=pts[i0][0]+(pts[i0+1][0]-pts[i0][0])*w,py=pts[i0][1]+(pts[i0+1][1]-pts[i0][1])*w;window.__stroke(x,px,py,14);var rc=c.getBoundingClientRect(),gr=g.getBoundingClientRect();hand.style.left=(rc.left-gr.left+px*rc.width/W)+'px';hand.style.top=(rc.top-gr.top+py*rc.height/H)+'px';hand.style.opacity=u<.06?u/.06:u>.94?(1-u)/.06:1;if(u<1)requestAnimationFrame(stepD);else{hand.remove();x.__lx=null;demoT=setTimeout(function(){if(demoOn&&!done)paintFoil()},900)}})(t0)}
  try{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();demoT=setTimeout(runDemo,500)}},{threshold:.7});io.observe(sc)}catch(e){}
  var down=false,n=0,done=false,msg=$('tryMsg');
  function pt(e){var r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
- function sc2(e){try{window.__lvScratch()}catch(z){}var q=pt(e);x.globalCompositeOperation='destination-out';x.beginPath();x.arc(q.x,q.y,15,0,7);x.fill();if(++n%5===0)chk()}
+ function sc2(e){try{window.__lvScratch()}catch(z){}var q=pt(e);window.__stroke(x,q.x,q.y,15);if(++n%5===0)chk()}
  function chk(){if(done)return;var d=x.getImageData(0,0,W,H).data,k=0,m=0;for(var i=3;i<d.length;i+=64){m++;if(d[i]<40)k++}if(k/m>.4){done=true;sc.classList.add('open');c.style.transition='opacity .4s';c.style.opacity='0';setTimeout(function(){c.style.display='none'},450);msg.textContent='Your sample code is '+code+'. A real card has its own code that works once.';var b=el('button','btn alt','Try another card');b.type='button';b.style.marginTop='10px';b.addEventListener('click',function(){msg.textContent='';drawTry()});host.appendChild(b)}}
  c.addEventListener('pointerdown',function(e){down=true;hideHow();try{c.setPointerCapture(e.pointerId)}catch(z){}e.preventDefault();sc2(e)});
  c.addEventListener('pointermove',function(e){if(down){e.preventDefault();sc2(e)}});
@@ -813,7 +818,7 @@ function spot(i){var w=el('div','tkspot');w.appendChild(keysEl(T[i]));
  x.fillStyle='#262c33';x.font='700 19px -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Scratch',S2/2,S2/2+1);
  var down=false,n=0,done=false;
  function pt(e){var r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*S2/r.width,y:(e.clientY-r.top)*S2/r.height}}
- function sc(e){try{window.__lvScratch()}catch(z){}var p=pt(e);x.globalCompositeOperation='destination-out';x.beginPath();x.arc(p.x,p.y,16,0,7);x.fill();if(++n%3===0)chk()}
+ function sc(e){try{window.__lvScratch()}catch(z){}var p=pt(e);window.__stroke(x,p.x,p.y,16);if(++n%3===0)chk()}
  function chk(){if(done)return;var d=x.getImageData(0,0,S2,S2).data,k=0,m=0;for(var j=3;j<d.length;j+=16){m++;if(d[j]<40)k++}if(k/m>.28){done=true;reveal(i,w,c)}}
  c.addEventListener('pointerdown',function(e){if(finished&&!fun)return;down=true;try{c.setPointerCapture(e.pointerId)}catch(z){}e.preventDefault();sc(e)});
  c.addEventListener('pointermove',function(e){if(down){e.preventDefault();sc(e)}});c.addEventListener('pointerup',function(){down=false;chk()});c.addEventListener('pointercancel',function(){down=false});
