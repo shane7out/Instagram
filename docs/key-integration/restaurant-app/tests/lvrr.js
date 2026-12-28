@@ -128,7 +128,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); await p.waitForTimeout(400);
     ok(JSON.stringify(await ids0()) === JSON.stringify(o2), w + ' the order you chose stays after you come back');
     await p.selectOption('#sortSel', 'soon'); await p.waitForTimeout(500);
-    const exps = await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('lvrr_demo_v1')).exp).sort((a, b) => a - b));
+    const exps = await p.evaluate(() => Object.entries(JSON.parse(localStorage.getItem('lvrr_demo_v1')).exp).filter(e => e[0] !== 'shared').map(e => e[1]).sort((a, b) => a - b));
     let gap = 1e18; for (let k = 1; k < exps.length; k++) gap = Math.min(gap, exps[k] - exps[k - 1]);
     ok(exps.length >= NB && gap >= 864e5 - 5, w + ' every business expires on a different day, at least a day apart (' + exps.length + ' cards, smallest gap ' + Math.round(gap / 36e5) + ' hours)');
     await p.click('.gflip[data-r=johnnymacs] .ga'); await p.waitForTimeout(700);
@@ -161,7 +161,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.click('.gflip[data-r=johnnymacs] [data-unflip]'); await p.waitForTimeout(700);
     ok(!(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped'))), w + ' Back to the card flips it again');
         ok(/842 S Boulder Hwy/.test(await p.textContent('#list')) && !!(await p.$('#list a[href*="johnnymacswings"]')) && !!(await p.$('#list .yth img')), w + ' the directory shows the picture, address and website');
-    ok((await p.$$('.gwrap .gmap')).length === 0 && /842/.test(await p.$eval('.gwrap[data-r=johnnymacs] .gflip .gcard.front .gad', e => e.textContent)), w + ' no map under the cards; the address is printed on the front of the card')
+    ok((await p.$$('.gwrap .gmap')).length === 0 && /842/.test(await p.$eval('.gwrap[data-r=johnnymacs] .gflip .gcard.front', e => e.textContent)), w + ' no map under the cards; the address is printed on the front of the card')
     ok(await p.evaluate(() => { const g = [...document.querySelectorAll('#credits .gwrap:not(.kr)')]; const a = g[0].getBoundingClientRect(), b = g[1].getBoundingClientRect(); const gap = b.top - a.bottom; return gap >= 6 && gap <= 18 }), w + ' the gold cards sit close together with a small, even gap');
     ok(!/yelp|stars|reviews/i.test(await p.textContent('main')) && !(await p.$('#list .ylog, #list .ystars')) && !(await p.$('a[href*="yelp"]')), w + ' no Yelp, stars or reviews anywhere on the page');
     ok(await p.$eval('#list .yini', e => !/(243|201|75)/.test(getComputedStyle(e).backgroundImage.replace(/\s/g,'')) && !/f3c94b|fff3ae/i.test(getComputedStyle(e).backgroundImage)), w + ' no gold on the restaurant rows, gold stays on the cards');
@@ -224,6 +224,21 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
       const r = document.createRange(); r.selectNodeContents(n); const rs = [...r.getClientRects()]; if (rs.length < 2) return;
       const ys = [...new Set(rs.map(x => Math.round(x.top)))].sort((a, b) => a - b); const last = rs.filter(x => Math.round(x.top) === ys[ys.length - 1]);
       const lw = last.reduce((a, x) => a + x.width, 0); if (lw < n.getBoundingClientRect().width * 0.14) out.push(n.textContent.slice(-40)); }); return out; });
+    await ctx.grantPermissions(['geolocation']); await ctx.setGeolocation({ latitude: 36.0560508, longitude: -115.1164163 });
+    const allN = (await p.$$('#credits .gwrap:not(.kr)')).length;
+    await p.click('#nearMe'); await p.waitForSelector('#nearCtl:not([hidden])'); await p.fill('#cardMi', '1'); await p.evaluate(() => document.getElementById('cardMi').dispatchEvent(new Event('input', { bubbles: true }))); await p.waitForTimeout(200);
+    const nearN = (await p.$$eval('#credits .gwrap:not(.kr)', a => a.filter(n => !n.hidden).length));
+    ok(nearN >= 1 && nearN < allN && !(await p.$eval('#credits .gwrap[data-r=vitos-tacos]', e => e.hidden)), w + ' Cards near me with 1 mile keeps Vito\'s Tacos and hides the far ones (' + nearN + ' of ' + allN + ')');
+    await p.click('#nearAll'); await p.waitForTimeout(300);
+    ok((await p.$$eval('#credits .gwrap:not(.kr)', a => a.filter(n => !n.hidden).length)) === allN && !(await p.$eval('#nearBar #nearMe', e => e.hidden)), w + ' Show all cards brings every card back');
+    await p.evaluate(() => window.scrollTo(0, 0));
+    ok(!!(await p.$('#credits .gwrap.kr .krredeem')), w + ' the Key Rewards card has a Tap to redeem button');
+    await p.click('#credits .gwrap.kr .krredeem'); await p.waitForSelector('.rov .rbtn');
+    ok((await p.$$('.rov .rbtn')).length === 3 && !(await p.$eval('#credits .gwrap.kr .gflip', e => e.classList.contains('flipped'))), w + ' tapping it lists the businesses (and does not flip the card)');
+    await p.click('.rov .rbtn'); await p.waitForSelector('.rov .rcode');
+    ok(/^\d{6}$/.test((await p.textContent('.rov .rcode')).trim()) && /moved to/.test(await p.textContent('.rov')), w + ' choosing a business shows a one-time code and says the credit moved to its wallet');
+    await p.click('.rov .rbtn'); await p.waitForTimeout(300);
+    ok(/\$0\.00/.test(await p.textContent('#credits .gwrap.kr .front')) && !(await p.$('.rov')), w + ' the Key Rewards card is at $0.00 after redeeming');
     ok(!lone.length, w + ' short last lines: ' + lone.join(' | '));
     ok(!errs.length, w + ' no script errors ' + errs.join(';'));
     if (w === 390) await p.screenshot({ path: process.env.SHOT || '/tmp/lvrr_390.png', fullPage: true });

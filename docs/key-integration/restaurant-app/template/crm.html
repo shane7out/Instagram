@@ -200,7 +200,7 @@ function drawSaved(r,L){var c=el('div','card biz');c.dataset.num=r.num;var nm=na
   r1.appendChild(btn('btn-edit','Edit Name',function(){var v=prompt('Business name',nm);if(v&&v.trim()){put(r,'name',v.trim().slice(0,80));refresh()}}));
   r1.appendChild(btn('btn-editig','Edit IG',function(){var v=prompt('Instagram handle (no @)',ig);if(v!==null){put(r,'ig',v.replace(/^@/,'').replace(/[^A-Za-z0-9._]/g,''));refresh()}}));
   if(s==='dm'||s==='replied'||s==='interested'||s==='followup'){var when=x.dmAt?' '+x.dmAt:'';r1.appendChild(btn('btn-dm marked sent','\u2713 DM\'d'+when,function(){put(r,'status','new');delete SL(r.loc)[r.num].dmAt;sv(SL(r.loc));refresh()},'Tap to remove the DM stamp'))}
-  else{r1.appendChild(btn('btn-dm','DM',function(){if(!ig||s==='bad'){toast(s==='bad'?'Bad IG flagged: fix the handle first':'No Instagram handle: use Edit IG');return}copy(msg(r));put(r,'draft',nowStr());window.open('https://ig.me/m/'+encodeURIComponent(ig),'_blank');refresh();toast('Timestamped. Tap \u2713 Flag DM\'d to file it')}));
+  else{r1.appendChild(btn('btn-dm','DM',function(){if(!ig||s==='bad'){toast(s==='bad'?'Bad IG flagged: fix the handle first':'No Instagram handle: use Edit IG');return}copy(msg(r));put(r,'draft',nowStr());window.open('https://ig.me/m/'+encodeURIComponent(ig),'_blank');refresh();toast('Message copied and timestamped. If Instagram only opens the app, tap Profile, press Message, and paste.')}));r1.appendChild(btn('btn-prof','Profile',function(){if(!ig){toast('No Instagram handle: use Edit IG');return}window.open('https://www.instagram.com/'+encodeURIComponent(ig)+'/','_blank')}));
    var dr=x.draft;r1.appendChild(btn('btn-flagdm'+(dr?' ready':''),'\u2713 Flag DM\'d'+(dr?' \u00b7 '+dr:''),function(){put(r,'dmAt',x.draft||nowStr());put(r,'status','dm');delete SL(r.loc)[r.num].draft;sv(SL(r.loc));refresh();toast('Flagged DM\'d')},'Mark DM sent'))}
   var li=LINFO[r.loc]||{},digits=(r.ph||'').replace(/\D/g,'');
   r1.appendChild(btn('btn-text','Text',function(){if(!digits){toast('No phone number listed');return}var body=msg(r)+'\n\nReply STOP and we will not text again.';put(r,'txtAt',nowStr());try{copy(body)}catch(e){}location.href='sms:'+digits+'?&body='+encodeURIComponent(body);refresh();toast('Your Messages app opens: you press send')},'Opens your Messages app with the words ready'));
@@ -265,9 +265,6 @@ if(location.hash==='#report')report();else if(location.hash==='#add')openAdd();
 t.addEventListener('change',prev);window.addEventListener('resize',prev);window.addEventListener('load',prev);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(prev);$('q').addEventListener('input',function(){SHOWN=PAGE;draw()});function stepRad(d){var k=RADS.indexOf(parseFloat(rs.value));if(k<0)k=5;k=Math.max(0,Math.min(RADS.length-1,k+d));setRad(RADS[k])}$('radM').addEventListener('click',function(){stepRad(-1)});$('radP').addEventListener('click',function(){stepRad(1)});
 [].forEach.call(document.querySelectorAll('#fltr button'),function(b){b.addEventListener('click',function(){FL[b.dataset.f]=!FL[b.dataset.f];pref('flt',FL);SHOWN=PAGE;draw()})});
 $('bSearch').addEventListener('click',function(){if(LIVE){osmGo();return}searched=true;view='results';draw();$('vRes').scrollIntoView({block:'start'})});$('vRes').addEventListener('click',function(){if(!searched){searched=true}view='results';SHOWN=PAGE;draw()});$('vSav').addEventListener('click',function(){view='saved';SHOWN=PAGE;draw()});lc.addEventListener('change',function(){pref('loc',lc.value);SHOWN=PAGE;refresh()});$('rad').addEventListener('change',function(){pref('rad',$('rad').value);draw()});if(pref('rad'))$('rad').value=pref('rad');var pl=pref('loc');if(pl&&[].some.call(lc.options,function(o){return o.value===pl}))lc.value=pl;prev();stats();chips();draw();if(signed())dbStart();
-})();
-</script>
-<script><!--INCLUDE lastwords.js-->
 var NEAR=parseFloat(pref('near'))||0;
 function openWheel(title,vals,cur,fmt,onPick,typed){var ov=document.createElement('div');ov.className='wov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',title);var sh=el('div','wsh');sh.appendChild(el('h3',null,title));var wh=el('div','wwheel'),ls=el('div','wlist');ls.tabIndex=0;vals.forEach(function(v,i){var it=el('div','wit',fmt(v));it.dataset.i=i;it.addEventListener('click',function(){ls.scrollTo({top:i*44,behavior:'smooth'})});ls.appendChild(it)});wh.appendChild(ls);wh.appendChild(el('div','wband'));sh.appendChild(wh);
  var inp=null;if(typed){var tr=el('div','wtype');inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.placeholder='Or type a number of miles (up to 25)';inp.setAttribute('aria-label','Type a number of miles');tr.appendChild(inp);sh.appendChild(tr)}
@@ -281,6 +278,8 @@ function setNear(v){NEAR=v||0;pref('near',String(NEAR));$('nearBtn').textContent
 $('radBtn').addEventListener('click',function(){openWheel('How far to look',RADS,parseFloat(rs.value)||5,miTxt,setRad,true)});
 $('nearBtn').addEventListener('click',function(){openWheel('Show businesses within',[0].concat(RADS),NEAR,function(v){return v?miTxt(v):'Any distance'},setNear,true)});
 (function(){var v=parseFloat(rs.value)||5;$('radBtn').textContent=miTxt(v);$('nearBtn').textContent=NEAR?'Within '+miTxt(NEAR):'Any distance'})();
+})();
 </script>
+<script><!--INCLUDE lastwords.js--></script>
 </body>
 </html>
