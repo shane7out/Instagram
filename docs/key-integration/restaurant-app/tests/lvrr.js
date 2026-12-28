@@ -14,9 +14,9 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(base); await p.waitForSelector('h1');
     ok(await p.$eval('#join', e => !e.hidden), w + ' join form shown first');
-    ok(await p.$eval('#wallet', e => !e.hidden) && await p.$eval('#demoBanner', e => !e.hidden) && (await p.$$('#credits .gflip')).length === NB, w + ' visitors see a demo wallet with every card before they join');
+    ok(await p.$eval('#wallet', e => !e.hidden) && await p.$eval('#demoBanner', e => !e.hidden) && (await p.$$('#credits .gwrap:not(.kr) .gflip')).length === NB, w + ' visitors see a demo wallet with every card before they join');
     ok((await p.$$('#list .card')).length === NB, w + ' every business listed (two open, the rest invited)');
-    ok(JSON.stringify((await p.$$eval('#credits .gwrap', a => a.map(n => n.getAttribute('data-r')))).slice(0, 2)) === JSON.stringify(['vanilla-rice', 'johnnymacs']), w + ' the first cards are Vanilla Rice, then Johnny Mac\'s')
+    ok(JSON.stringify((await p.$$eval('#credits .gwrap:not(.kr)', a => a.map(n => n.getAttribute('data-r')))).slice(0, 2)) === JSON.stringify(['vanilla-rice', 'johnnymacs']), w + ' the first cards are Vanilla Rice, then Johnny Mac\'s')
     ok(await p.$eval('#list', e => /Johnny Mac/.test(e.textContent) && /Vanilla Rice/.test(e.textContent) && /Gift card only/.test(e.textContent) && /Panevino/.test(e.textContent) && /Invited/.test(e.textContent)), w + ' names and example label');
     const clash = await p.evaluate(() => [...document.querySelectorAll('.gwrap')].map(g => { const c = g.querySelector('.gflip .gcard.front, .gflip>.gcard'); const tp = c.querySelector('.gtop'), nm = c.querySelector('.gnm'), bt = c.querySelector('.gbot'); if (!tp || !nm || !bt) return null; const a = tp.getBoundingClientRect(), n = nm.getBoundingClientRect(), z = bt.getBoundingClientRect(); return (n.top < a.bottom - 1 || n.bottom > z.top + 1) ? g.getAttribute('data-r') : null }).filter(Boolean));
     /* globe, scratch card, gift card and tour */
@@ -79,13 +79,13 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok(!(await p.$('#jc2')) && !/Key Technologies marketing|news and offers/.test(await p.textContent('#join')), w + ' no marketing sign-up on the join form');
     await p.check('#cagree'); await p.click('#jf .btn');
     ok(await p.$eval('#wallet', e => !e.hidden), w + ' wallet shown after join');
-    ok((await p.textContent('#tot')) === '$10.00', w + ' starts with $10.00 ($5 gift card at each of two businesses): ' + await p.textContent('#tot'));
-    ok((await p.$$('#credits .gflip')).length === NB, w + ' every gift card listed: two open, the rest not open yet');
+    ok((await p.textContent('#tot')) === '$15.00', w + ' starts with $15.00 ($5 Key Rewards plus a $5 gift card at each of two businesses): ' + await p.textContent('#tot'));
+    ok((await p.$$('#credits .gwrap:not(.kr) .gflip')).length === NB, w + ' every gift card listed: two open, the rest not open yet');
     // use credit
     await p.fill('#ub', '1.25'); await p.click('#ugo');
-    ok((await p.textContent('#tot')) === '$8.75', w + ' total after using $1.25: ' + await p.textContent('#tot'));
+    ok((await p.textContent('#tot')) === '$13.75', w + ' total after using $1.25: ' + await p.textContent('#tot'));
     await p.fill('#ub', '10'); await p.click('#ugo');
-    ok((await p.textContent('#tot')) === '$5.00', w + ' Johnny Mac card used up, Vanilla Rice card left');
+    ok((await p.textContent('#tot')) === '$5.00', w + ' Johnny Mac card and Key Rewards used up, Vanilla Rice card left: ' + await p.textContent('#tot'));
     await p.fill('#ub', '5'); await p.click('#ugo'); ok(/no credit left/.test(await p.textContent('#ue')), w + ' says when credit is gone');
     ok((await p.$$('#act li')).length === 3, w + ' activity list');
     // reload keeps it
@@ -98,16 +98,15 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.evaluate(() => { localStorage.removeItem('jm_rewards_demo_v8'); localStorage.removeItem('lvrr_demo_v1'); });
     await p.reload(); await joinFill(p, 'Lisa'); await p.check('#cagree'); await p.click('#jf .btn');
     ok(/Your name here/.test(await p.textContent('#ucard')) && /Key Rewards \$/.test(await p.textContent('#ucard')), w + ' universal card says Your name here until the guest types a name');
-    ok(!(await p.$$eval('#credits .gflip .back, #credits .gcard.back', a => a.some(n => /Expires\s+[A-Z][a-z]{2,8}\s+\d{1,2},/.test(n.textContent)))), w + ' no expiry shows a day number, only month and year');
-    ok(/Expires\s*(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/.test(await p.textContent('#credits .gcard')), w + ' gift card shows the expiry month and year');
-    ok((await p.$$eval('.gflip .front', a => a.every(n => /Expires\s*[A-Z][a-z]+ \d{4}/.test(n.textContent)))), w + ' every card shows its expiry month and year');
-    ok(!!(await p.$('.gflip .front .gnm')) && /Your name here/.test(await p.textContent('.gflip .front .gnm')), w + ' every card has the Your name here line');
+    ok(!(await p.$$eval('#credits .gwrap:not(.kr) .gflip .back, #credits .gwrap:not(.kr) .gcard.back', a => a.some(n => /Expires\s+[A-Z][a-z]{2,8}\s+\d{1,2},/.test(n.textContent)))), w + ' no expiry shows a day number, only month and year');
+    ok(/Expires\s*(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/.test(await p.textContent('#credits .gwrap:not(.kr) .gcard')), w + ' gift card shows the expiry month and year');
+    ok((await p.$$eval('#credits .gwrap:not(.kr) .gflip .front', a => a.every(n => /Expires\s*[A-Z][a-z]+ \d{4}/.test(n.textContent)))), w + ' every card shows its expiry month and year');
+    ok(!!(await p.$('.gflip .front .gnm')) && /Your name here/.test(await p.textContent('.gflip .front .gnm')), w + ' every card has the embossed Your name here line until the guest types theirs');
     ok(!(await p.$$eval('.gflip .front', a => a.some(n => /soon/i.test(n.textContent)))), w + ' no soon label on the front of the cards');
-    const ids0 = async () => p.$$eval('#credits .gwrap', a => a.map(n => n.getAttribute('data-r')));
-    const expMap = await p.evaluate(() => JSON.parse(localStorage.getItem('lvrr_demo_v1')).exp);
-    const byExp = Object.keys(expMap).sort((a, b) => expMap[a] - expMap[b]);
-    const feat = ['vanilla-rice', 'johnnymacs'], byStart = feat.concat(byExp.filter(i => !feat.includes(i)));
-    ok(JSON.stringify(await ids0()) === JSON.stringify(byStart), w + ' cards start with Vanilla Rice, then Johnny Mac\'s, then the soonest to expire');
+    const ids0 = async () => p.$$eval('#credits .gwrap:not(.kr)', a => a.map(n => n.getAttribute('data-r')));
+    const baseIds = await p.evaluate(() => window.__lvBase), feat = ['vanilla-rice', 'johnnymacs'], byNew = feat.concat(baseIds.filter(i => !feat.includes(i)).reverse());
+    ok(JSON.stringify(await ids0()) === JSON.stringify(byNew) && (await p.$eval('#sortSel', e => e.value)) === 'new', w + ' cards start newest first (Vanilla Rice and Johnny Mac\'s, who are open, lead)');
+    ok(!(await p.$('#cardsTop .sortbar label')), w + ' there is no Order your cards label');
     await p.click('#uname'); await p.fill('.unin', 'Sam Test'); await p.keyboard.press('Enter'); await p.waitForTimeout(300);
     ok((await p.$$eval('.gflip .front .gnm', a => a.every(n => n.textContent === 'Sam Test'))) && (await p.textContent('#uname')) === 'Sam Test', w + ' typing the name once puts it on every card');
     await p.click('.gflip .front .gnm'); await p.fill('.gnmin', 'Pat'); await p.keyboard.press('Enter'); await p.waitForTimeout(300);
@@ -117,12 +116,13 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.selectOption('#sortSel', 'soon'); await p.waitForTimeout(600);
     const o1 = await ids0();
     ok((await p.$$('[data-move]')).length === 0, w + ' there are no Move up or Move down buttons');
-    await p.evaluate(() => window.scrollTo(0, document.querySelector('#credits .gwrap').getBoundingClientRect().top + window.scrollY - 10));
-    const g2 = await p.$('#credits .gwrap:nth-of-type(2) [data-grip]'); await g2.scrollIntoViewIfNeeded(); const bx = await g2.boundingBox();
-    const hh = await p.evaluate(() => { const a = document.querySelectorAll('#credits .gwrap'); return a[1].getBoundingClientRect().top - a[0].getBoundingClientRect().top });
-    await p.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); await p.mouse.down(); await p.mouse.move(bx.x + bx.width / 2, Math.max(5, bx.y + bx.height / 2 - hh - 20), {steps: 12}); await p.mouse.up(); await p.waitForTimeout(700);
-    const o2 = await ids0(); ok(o2[0] === o1[1] && o2[1] === o1[0] && (await p.$eval('#sortSel', e => e.value)) === 'mine', w + ' dragging a card by its grip moves it and keeps it');
-    const g3 = await p.$('#credits .gwrap:nth-of-type(1) [data-grip]'); await g3.focus(); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(700);
+    await p.evaluate(() => window.scrollTo(0, document.querySelector('#credits .gwrap:not(.kr)').getBoundingClientRect().top + window.scrollY - 10));
+    const g2 = await p.$('#credits .gwrap:nth-of-type(3) .gflip'); await g2.scrollIntoViewIfNeeded(); const bb0 = await g2.boundingBox(); const bx = { x: bb0.x + bb0.width * 0.5, y: bb0.y + bb0.height * 0.55, width: 0, height: 0 };
+    ok(await p.$eval('#credits .gwrap:not(.kr) .mv', e => e.getBoundingClientRect().width <= 2), w + ' no handle chip shows on the cards');
+    const hh = await p.evaluate(() => { const a = document.querySelectorAll('#credits .gwrap:not(.kr)'); return a[1].getBoundingClientRect().top - a[0].getBoundingClientRect().top });
+    await p.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); await p.mouse.down(); await p.waitForTimeout(520); await p.mouse.move(bx.x + bx.width / 2, Math.max(5, bx.y + bx.height / 2 - hh - 20), {steps: 12}); await p.mouse.up(); await p.waitForTimeout(700);
+    const o2 = await ids0(); ok(o2[0] === o1[1] && o2[1] === o1[0] && (await p.$eval('#sortSel', e => e.value)) === 'mine', w + ' pressing and holding a card, then dragging, moves it and keeps it');
+    const g3 = await p.$('#credits .gwrap:nth-of-type(2) [data-grip]'); await g3.focus(); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(700);
     const o3 = await ids0(); ok(o3[1] === o2[0] && o3[0] === o2[1], w + ' the arrow keys also move a card');
     await p.keyboard.press('ArrowUp'); await p.waitForTimeout(700);
     await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); await p.waitForTimeout(400);
@@ -133,19 +133,22 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok(exps.length >= NB && gap >= 864e5 - 5, w + ' every business expires on a different day, at least a day apart (' + exps.length + ' cards, smallest gap ' + Math.round(gap / 36e5) + ' hours)');
     await p.click('.gflip[data-r=johnnymacs] .ga'); await p.waitForTimeout(700);
     ok(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped')) && !!(await p.$('.gwrap[data-r=johnnymacs] canvas')), w + ' tapping the card turns it over to a scratch panel');
-    ok((await p.textContent('#tot')) === '$10.00', w + ' nothing is used until the card is scratched');
+    ok((await p.textContent('#tot')) === '$15.00', w + ' nothing is used until the card is scratched');
     ok(!(await p.$('[data-redeem]')), w + ' there is no Redeem button');
     const cvh = await p.$('.gwrap[data-r=johnnymacs] canvas'); await cvh.scrollIntoViewIfNeeded(); await p.waitForTimeout(200); const cb = await cvh.boundingBox();
     await p.mouse.move(cb.x + 5, cb.y + 10); await p.mouse.down();
     for (let k = 0; k * 8 < cb.height; k++) { await p.mouse.move(cb.x + cb.width - 5, cb.y + 4 + k * 8, { steps: 16 }); await p.mouse.move(cb.x + 5, cb.y + 8 + k * 8, { steps: 16 }); }
     await p.mouse.up(); await p.waitForTimeout(800);
     ok(/^\d{6}$/.test((await p.textContent('.gwrap[data-r=johnnymacs] .scode')).trim()), w + ' scratching reveals a 6 digit code');
-    ok(!(await p.$('.gwrap[data-r=johnnymacs] canvas')) && (await p.textContent('#tot')) === '$5.50', w + ' a scratched card cannot be opened again; the total drops by the card and gains 10% in Key Rewards');
-    ok(/Key Rewards \$0\.50/.test(await p.textContent('#ucard')) && /Key Rewards/.test(await p.textContent('#credits')), w + ' opening a card earns $0.50 in Key Rewards (a Key Rewards card appears)');
+    ok(!(await p.$('.gwrap[data-r=johnnymacs] canvas')) && (await p.textContent('#tot')) === '$10.50', w + ' a scratched card cannot be opened again; the total drops by the card and gains 10% in Key Rewards');
+    await p.click('#credits .gwrap.kr .gflip'); await p.waitForTimeout(300);
+    ok(!!(await p.$('.krb .krs canvas')) && /you get one/i.test(await p.textContent(".krb .krl")) && !!(await p.$('.krb .krf')), w + ' the Key Rewards card back has a Scratch here strip with the little finger showing how, and says it is one invite only');
+    ok((await p.$eval('.krb .krm', e => e.hidden)), w + ' the invite cannot be sent before scratching');
+    ok(/Key Rewards \$5\.50/.test(await p.textContent('#ucard')) && /Key Rewards/.test(await p.textContent('#credits')), w + ' opening a card earns $0.50 in Key Rewards (a Key Rewards card appears)');
     await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); ok(!(await p.$('.gwrap[data-r=johnnymacs] canvas')) && /^\d{6}$/.test((await p.textContent('.gwrap[data-r=johnnymacs] .scode')).trim()), w + ' an opened card stays opened after a reload');
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); s.done = {}; s.credits.johnnymacs = 200; s.exp.johnnymacs = Date.now() - 1000; localStorage.setItem('lvrr_demo_v1', JSON.stringify(s)); });
     await p.reload(); await p.waitForSelector('#wallet:not([hidden])');
-    ok(/Expired/.test(await p.textContent('#credits .gcard')) && !(await p.$('.gwrap[data-r=johnnymacs] canvas')) && (await p.textContent('#tot')) === '$5.50', w + ' an expired card cannot be used');
+    ok(/Expired/.test(await p.textContent('#credits .gwrap:not(.kr) .gcard')) && !(await p.$('.gwrap[data-r=johnnymacs] canvas')) && (await p.textContent('#tot')) === '$10.50', w + ' an expired card cannot be used');
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); s.credits.johnnymacs = 500; s.exp.johnnymacs = Date.now() + 100 * 864e5; s.done = {}; localStorage.setItem('lvrr_demo_v1', JSON.stringify(s)); });
     await p.reload(); await p.waitForSelector('#wallet:not([hidden])');
     ok(/\$5\.00/.test(await p.textContent('.gflip[data-r=johnnymacs] .front')), w + ' the Johnny Mac card is worth $5.00');
@@ -159,7 +162,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok(!(await p.$eval('.gflip[data-r=johnnymacs]', e => e.classList.contains('flipped'))), w + ' Back to the card flips it again');
         ok(/842 S Boulder Hwy/.test(await p.textContent('#list')) && !!(await p.$('#list a[href*="johnnymacswings"]')) && !!(await p.$('#list .yth img')), w + ' the directory shows the picture, address and website');
     ok((await p.$$('.gwrap .gmap')).length === 0 && /842/.test(await p.$eval('.gwrap[data-r=johnnymacs] .gflip .gcard.front .gad', e => e.textContent)), w + ' no map under the cards; the address is printed on the front of the card')
-    ok(await p.evaluate(() => { const g = [...document.querySelectorAll('#credits .gwrap')]; const a = g[0].getBoundingClientRect(), b = g[1].getBoundingClientRect(); const gap = b.top - a.bottom; return gap >= 6 && gap <= 18 }), w + ' the gold cards sit close together with a small, even gap');
+    ok(await p.evaluate(() => { const g = [...document.querySelectorAll('#credits .gwrap:not(.kr)')]; const a = g[0].getBoundingClientRect(), b = g[1].getBoundingClientRect(); const gap = b.top - a.bottom; return gap >= 6 && gap <= 18 }), w + ' the gold cards sit close together with a small, even gap');
     ok(!/yelp|stars|reviews/i.test(await p.textContent('main')) && !(await p.$('#list .ylog, #list .ystars')) && !(await p.$('a[href*="yelp"]')), w + ' no Yelp, stars or reviews anywhere on the page');
     ok(await p.$eval('#list .yini', e => !/(243|201|75)/.test(getComputedStyle(e).backgroundImage.replace(/\s/g,'')) && !/f3c94b|fff3ae/i.test(getComputedStyle(e).backgroundImage)), w + ' no gold on the restaurant rows, gold stays on the cards');
     await p.context().route(/yelp\.to|johnnymacswings/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>ok</p>' }));
@@ -201,7 +204,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); await p.click('#spinBtn'); await p.waitForFunction(() => /You won/.test(document.getElementById('spinMsg').textContent), null, { timeout: 9000 });
     const wait3 = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('lvrr_demo_v1')); return Math.round((s.nextSpin - Date.now()) / 36e5); });
     ok(wait3 >= 167 && wait3 <= 168, w + ' the third wait is 7 days (' + wait3 + ' hours)');
-    ok(/every\s+business\s+we\s+collaborate\s+with/.test(await p.textContent('body')) && /<h1>Key Rewards<\/h1>/.test(await p.content()) && !!(await p.$('img.herokey[src="/brand/key-bar.svg"]')), w + ' the page is called Key Rewards, shows the Key Technologies key, and says it works at every business we collaborate with');
+    ok(/any\s+business\s+we\s+work\s+with/.test(await p.textContent('body')) && /<h1>Key Rewards<\/h1>/.test(await p.content()) && !!(await p.$('img.herokey[src="/brand/key-bar.svg"]')), w + ' the page is called Key Rewards, shows the Key Technologies key, and says it works at every business we collaborate with');
     // (the wheel and its odds are checked after joining below)
     ok(/same\schance,\s1\sin\s10/.test(await p.textContent('#odds')), w + ' the odds are stated: every prize 1 in 10');
     const wb = await p.$eval('.wheelbox', e => e.getBoundingClientRect().width); ok(wb <= 230, w + ' the wheel is smaller (' + Math.round(wb) + ' px)');

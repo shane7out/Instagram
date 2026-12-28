@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 OUT = os.path.join(ROOT, 'sites', 'key-technologies', 'lv-restaurant-rewards-demo')
 SPIN_WAITS = [24, 72, 168]  # hours to wait after the first, second and later spins (Shane 2026-12-26: 24 hours, then 3 days, then 7 days; he can change them)
-SHARED_WELCOME = 0  # cents of Las Vegas Restaurant Rewards coins every guest starts with (Shane 2026-12-26: "say $5")
+SHARED_WELCOME = 500  # cents of Key Rewards every guest starts with (Shane 2026-12-28: first $10, then "let everybody start with $5 Key Rewards")
 WELCOME = 500  # cents of shared credit when a guest joins (the launch offer, Shane 2026-12-26)
 
 def load(slug):
