@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Street invite preview</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;background:#06170c;overflow:hidden;font-family:Inter,-apple-system,system-ui,Helvetica,Arial,sans-serif;color:#fff}
+#st{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 0%,#0d4a25,#06170c 70%)}
+.a{position:absolute;opacity:0;will-change:transform,opacity}
+#bgp{left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover;filter:blur(50px) brightness(.45)}#photo{left:0;top:394px;width:1080px;height:1131px;object-fit:cover;transform-origin:50% 40%}
+#shade{display:none}
+.t1{left:90px;right:90px;text-align:center;font-weight:800;font-size:82px;line-height:1.14;text-wrap:balance}
+.t2{text-wrap:balance;left:90px;right:90px;text-align:center;font-weight:600;font-size:46px;line-height:1.3;color:#c9deeb;text-wrap:balance}
+#cam{left:90px;top:430px;width:900px;height:900px;border-radius:26px;overflow:hidden;border:3px solid #1b6a3d;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#cam img{position:absolute;width:1000px;height:1048px;left:-40px;top:-60px;transform-origin:30% 30%}
+#box{left:218px;top:628px;width:640px;height:300px;border:7px solid #6fd9ce;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,16,24,.0)}
+#tag{left:218px;top:960px;width:640px;padding:20px 26px;border-radius:14px;background:#6fd9ce;color:#04210f;font-weight:800;font-size:44px;text-align:center}
+.card{left:90px;width:900px;height:300px;border-radius:24px;background:linear-gradient(180deg,#0f3a20,#0b2c18);border:2px solid #1b6a3d;padding:34px 40px;display:flex;gap:34px;align-items:center}
+.ico{flex:0 0 120px;width:120px;height:120px;border-radius:26px;background:#0a4a28;display:flex;align-items:center;justify-content:center}
+.ico svg{width:70px;height:70px;stroke:#6fd9ce;fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.card b{display:block;font-size:50px;margin-bottom:10px}.card span{display:block;font-size:37px;line-height:1.3;color:#c9deeb;text-wrap:balance}
+#bar{left:90px;top:1710px;width:900px;height:14px;border-radius:7px;background:#123a22;overflow:hidden}#barf{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,#078339,#6fd9ce)}
+#bl{left:90px;top:1650px;width:900px;font-size:40px;font-weight:700;color:#c9deeb}
+.brand{left:0;right:0;text-align:center;font-weight:800;font-size:62px}.brand i{font-style:normal;color:#6fd9ce}
+.note{left:120px;right:120px;text-wrap:balance;text-align:center;font-weight:600;font-size:36px;line-height:1.35;color:#9fb6c6}
+</style></head><body><div id="st">
+<img id="bgp" class="a" src="truck.jpg"><img id="photo" class="a" src="truck.jpg"><div id="shade" class="a"></div>
+<div id="c1" class="a t1" style="top:170px">A business truck drives by.</div>
+<div id="c2" class="a t1" style="top:1640px">How cool is that?</div>
+<div id="d1" class="a t1" style="top:210px">A camera reads the company name.</div>
+<div id="cam" class="a"><img id="camimg" src="truck.jpg"><div id="box" class="a" style="left:14px;top:96px;width:840px;height:350px"></div></div>
+<div id="tag" class="a" style="left:150px;top:1370px;width:780px">Name read from the van</div>
+<div id="d3" class="a t2" style="top:1500px">Company names and logos only.<br>Never plates. Never people.</div>
+<div id="e1" class="a t1" style="top:150px">Within 60 seconds</div>
+<div id="k1" class="a card" style="top:380px"><div class="ico"><svg viewBox="0 0 64 64"><path d="M8 14h48v32H30L16 56V46H8z"/></svg></div><div><b>A text</b><span>You just passed Johnny Mac's. Come in for pizza, wings or pasta. Reply STOP to opt out.</span></div></div>
+<div id="k2" class="a card" style="top:720px"><div class="ico"><svg viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="40" rx="6"/><path d="M8 16l24 20 24-20"/></svg></div><div><b>An email</b><span>A short invite with a map to Johnny Mac's. An unsubscribe link inside.</span></div></div>
+<div id="k3" class="a card" style="top:1060px"><div class="ico"><svg viewBox="0 0 64 64"><path d="M58 8L6 28l20 8 8 20z"/><path d="M26 36L58 8"/></svg></div><div><b>A direct message</b><span>A friendly hello from Johnny Mac's, sent by a person.</span></div></div>
+<div id="bl" class="a">Invited in about a minute</div><div id="bar" class="a"><div id="barf"></div></div>
+<div id="f1" class="a t1" style="top:380px">They come to Johnny Mac's, the place they just passed.</div>
+<div id="f2" class="a t2" style="top:900px">AI/SI tools help Johnny Mac's say hello at the right moment.</div>
+<div id="f3" class="a note" style="top:1180px">An idea preview. Nothing is sent. Real messages need consent, a way to opt out, and a person checking them.</div>
+<div id="f4" class="a brand" style="top:1500px;line-height:1.2">Johnny Mac's<div style="font-size:38px;font-weight:600;color:#9fd4c4;margin-top:18px">Built by <span style="color:#fff"><i>Key</i>Technologies<i>.si</i></span></div></div>
+</div><script>
+function cl(x){return Math.max(0,Math.min(1,x))}function ez(x){return 1-Math.pow(1-x,3)}
+function vis(id,t,a,b,dy,sc){var e=document.getElementById(id);if(!e)return;var i=ez(cl((t-a)/.6)),o=b>=99?1:ez(cl((b-t)/.5));var v=Math.min(i,o);e.style.opacity=v;e.style.transform='translateY('+((1-i)*(dy||0)+(1-o)*-(dy||0)*.4)+'px)'+(sc?' scale('+(0.94+0.06*i)+')':'')}
+window.setT=function(t){
+ // scene 1 (0-6.2): photo full, slow zoom
+ var z=1+0.06*cl(t/6.5);var p=document.getElementById('photo'),bgp=document.getElementById('bgp'),pv=t<0.01?0:(t<6.2?ez(cl(t/.5)):ez(cl((6.8-t)/.6)));p.style.transform='scale('+z+')';p.style.opacity=pv;bgp.style.opacity=pv;
+ 
+ vis('c1',t,.4,6.0,30);vis('c2',t,2.2,6.0,30);
+ // scene 2 (6.4-13.2): camera view
+ vis('d1',t,6.6,13.0,30);vis('cam',t,6.4,13.0,40,1);
+ document.getElementById('camimg').style.transform='scale('+(1+0.05*cl((t-6.4)/6))+')';
+ vis('box',t,8.4,13.0,0,1);vis('tag',t,9.2,13.0,30);vis('d3',t,10.4,13.0,30);
+ // scene 3 (13.4-23.4): three messages
+ vis('e1',t,13.6,23.6,30);vis('k1',t,16.0,23.6,50);vis('k2',t,18.6,23.6,50);vis('k3',t,21.0,23.6,50);
+ vis('bl',t,14.6,23.6,20);vis('bar',t,14.6,23.6,20);document.getElementById('barf').style.width=(900*cl((t-14.8)/8))+'px';
+ // scene 4 (23.4-31): end card, stays
+ vis('f1',t,24.2,99,30);vis('f2',t,27.4,99,30);vis('f3',t,30.6,99,20);vis('f4',t,32.2,99,20);
+}
+window.setT(0);
+</script></body></html>

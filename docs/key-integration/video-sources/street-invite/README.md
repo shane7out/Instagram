@@ -1,4 +1,5 @@
-# Street invite preview video (Shane 2026-12-28)
-Idea video: a business truck passes, a camera reads the company name, a text, an email and a direct message invite them in about a minute. Private, for Shane to post himself.
-Needs truck.jpg (Shane's own photo, not kept in the repo) next to video.html. Render: `node render.js` (Playwright, 1080x1920, 24 fps, 31 s), then ffmpeg to H.264.
-Wording is an idea preview: nothing is sent; company names and logos only, never plates or people; real messages need consent, opt-out and a person checking (attorney first: texting rules, email rules).
+# Street invite preview videos (Shane 2026-12-28)
+Idea video: a business truck passes, a camera reads the company name, then a text, an email and a call (or direct message) invite them to the restaurant in about a minute. Private, for Shane to post himself. Not on the website.
+Versions: video_generic.html (Your Restaurant, direct message), video_jm.html (Johnny Mac's, green look, "Built by KeyTechnologies.si"), video_vr.html (Vanilla Rice Hibachi House mock-up: text, email, phone call; says it is a mock-up and the restaurant has not agreed).
+Needs truck.jpg (Shane's own photo of the van, not kept in the repo) next to the html. Render: `node render.js video_vr.html frames_dir` (Playwright, 1080x1920, 24 fps, 36 s), ffmpeg to H.264, then narrate_video.py with the matching lines_*.json (voice af_heart:0.6+af_bella:0.4, --pitch=1.05 --fill=0.7; models in the scratchpad voice folder).
+Wording is an idea preview: nothing is sent; company names and logos only, never plates or people; real texts, emails and calls need consent, an opt-out and a person checking them (attorney first: texting, email, automated or recorded calls).
