@@ -4,19 +4,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <title>Stories and reels | KeyTechnologies.si</title><meta name="theme-color" content="#0f171e">
 <style>
-:root{--bg:#0f171e;--card:#13222e;--line:#23475f;--ink:#e8f2f8;--mute:#9fb6c6;--blue:#22c0f7}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif;padding-bottom:60px}
-main{max-width:560px;margin:0 auto;padding:18px 16px 0}h1{margin:0 0 4px;font-size:28px}h2{margin:0 0 8px;font-size:18px}.sub{margin:0 0 16px;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
-label{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:#cfe0ec}textarea,input[type=text],input[type=search],select{width:100%;min-height:44px;padding:9px 10px;border-radius:10px;border:1.5px solid #2a4a60;background:#0a1824;color:#fff;font:inherit}textarea{min-height:110px}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #fff;background:#fff;color:#0f171e;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}.btn.alt{background:transparent;color:#fff}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row .btn{flex:1 1 auto}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 14px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}.stats small{display:block;color:var(--mute);font-size:12px}.stats b{font-size:24px}
-.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px}.chips button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:#fff;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer}.chips button[aria-pressed=true]{border-color:#fff;background:#122a3b}
-.p{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #1d3a50}.p:first-child{border-top:0}.p a{color:var(--blue);font-weight:700;text-decoration:none;word-break:break-all}.p small{display:block;color:var(--mute);font-size:12px}.p .x{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:#fff;font-size:20px;cursor:pointer}.bt{display:grid;gap:6px}.p .m{min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:#fff;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer}.p .m.on{background:#fff;color:#0f171e}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}.tabs button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:#fff;font-weight:600;font-size:13.5px;font-family:inherit;cursor:pointer;padding:0 6px}.tabs button[aria-pressed=true]{border-color:#fff;background:#122a3b}
-.chart{background:#0a1824;border:1px solid var(--line);border-radius:12px;padding:12px 10px 8px;margin:0 0 12px}.chart h3{margin:0 0 6px;font-size:14px;color:#cfe0ec}.chart svg{display:block;width:100%;height:auto}.chart .none{margin:10px 0;color:var(--mute);font-size:13.5px}
-.rk{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #1d3a50}.rk:first-child{border-top:0}.rk .n{font-size:20px;font-weight:700;color:var(--blue);text-align:center}.rk a{color:#fff;font-weight:700;text-decoration:none;word-break:break-all}.rk small{display:block;color:var(--mute);font-size:12.5px}.rk .sc{text-align:right;min-width:62px}.rk .sc b{font-size:22px;display:block;line-height:1}.rk .sc i{font-style:normal;font-size:11.5px;color:var(--mute)}.bar{height:6px;border-radius:3px;background:#1a3447;margin-top:6px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#1b7fb0,#22c0f7)}.ty{margin-top:6px;min-height:34px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:#cfe0ec;font-size:12.5px;font-family:inherit;cursor:pointer}
-.msg{min-height:20px;color:#7fd8fb;font-size:14px;margin:8px 0 0}.fine{color:var(--mute);font-size:12.5px}
+:root{--bg:#0f171e;--card:#13222e;--card2:#0e1c27;--line:#23475f;--ink:#e8f2f8;--mute:#9fb6c6;--blue:#22c0f7;--blue2:#1b7fb0}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif;padding-bottom:70px}
+main{max-width:720px;margin:0 auto;padding:22px 16px 0}
+h1{margin:0 0 6px;font-size:32px;letter-spacing:-.01em}h2{margin:0 0 10px;font-size:19px}.sub{margin:0 0 20px;color:var(--mute);max-width:520px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+label{display:block;margin:12px 0 5px;font-size:13px;font-weight:700;color:#cfe0ec}
+textarea,input[type=text],input[type=search],select{width:100%;min-height:46px;padding:10px 12px;border-radius:11px;border:1.5px solid #2a4a60;background:#0a1824;color:#fff;font:inherit}textarea{min-height:120px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn{min-height:46px;padding:0 16px;border-radius:11px;border:1.5px solid #fff;background:#fff;color:#0f171e;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.btn.alt{background:transparent;color:#fff}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row .btn{flex:1 1 auto}
+.top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}.top button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}.top button[aria-pressed=true]{border-color:var(--blue);background:linear-gradient(180deg,#143349,#10293b);box-shadow:0 0 0 1px rgba(34,192,247,.25) inset}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 16px}@media(min-width:560px){.stats.four{grid-template-columns:repeat(4,1fr)}}
+.stats>div{background:linear-gradient(180deg,#15293a,#112332);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.stats small{display:block;color:var(--mute);font-size:12.5px}.stats b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.chips button,.tabs button{min-height:44px;border-radius:11px;border:1.5px solid var(--line);background:transparent;color:#fff;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;padding:0 6px}.chips button[aria-pressed=true],.tabs button[aria-pressed=true]{border-color:#fff;background:#122a3b}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.chart{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 12px 8px;margin:0 0 16px}.chart h3{margin:0 0 8px;font-size:15px;color:#cfe0ec}.chart svg{display:block;width:100%;height:auto}.none{margin:10px 0;color:var(--mute);font-size:14px}
+.ppl{border-top:1px solid #1d3a50}.ppl:first-child{border-top:0}
+.rh{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;width:100%;padding:12px 2px;background:transparent;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:64px}
+.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.hn{display:block;font-weight:700;font-size:16px;word-break:break-all}.sm{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.dots{display:flex;gap:2px;margin-top:7px;max-width:100%}.dots i{flex:0 0 auto;width:5px;height:13px;border-radius:2px;background:#1a3447}.dots i.on{background:var(--blue)}.dots i.td{box-shadow:0 0 0 1px #fff inset}
+.cn{text-align:right;min-width:48px}.cn b{display:block;font-size:22px;line-height:1;font-variant-numeric:tabular-nums}.cn i{font-style:normal;font-size:11.5px;color:var(--mute)}
+.dt{padding:2px 2px 16px;display:grid;gap:12px}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.facts div{background:var(--card2);border:1px solid #1d3a50;border-radius:11px;padding:9px 11px}.facts small{display:block;color:var(--mute);font-size:12px}.facts b{font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nums label{margin:0 0 4px;font-size:12px}.dt .acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.dt .acts .btn{min-height:44px;font-size:14px;padding:0 8px}.dt .acts .btn.on{background:#fff;color:#0f171e}
+.sec{margin:0 0 6px;font-size:13px;color:var(--mute)}
+.rk{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #1d3a50}.rk:first-child{border-top:0}.rk .n{font-size:20px;font-weight:700;color:var(--blue);text-align:center}.rk a{color:#fff;font-weight:700;text-decoration:none;word-break:break-all}.rk small{display:block;color:var(--mute);font-size:12.5px}.rk .sc{text-align:right;min-width:62px}.rk .sc b{font-size:22px;display:block;line-height:1}.rk .sc i{font-style:normal;font-size:11.5px;color:var(--mute)}.bar{height:6px;border-radius:3px;background:#1a3447;margin-top:6px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#1b7fb0,#22c0f7)}.ty{margin-top:6px;min-height:34px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:#cfe0ec;font-size:12.5px;font-family:inherit;cursor:pointer}
+.msg{min-height:20px;color:#7fd8fb;font-size:14px;margin:10px 0 0}.fine{color:var(--mute);font-size:13px}
 html.ktgate body>*:not(#rrGate){visibility:hidden!important}
 </style>
 <script src="/key-platform/rr-auth.js?v=faceid2"></script>
@@ -28,84 +41,114 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 </head><body>
 <main>
-<h1>Stories and reels</h1>
-<p class="sub">People who follow you and people who watch your stories and reels. Private: only you can open this page.</p>
-<div class="stats" role="status"><div><small>Total</small><b id="nT">0</b></div><div><small>Seen today</small><b id="nS">0</b></div><div><small>Not messaged yet</small><b id="nN">0</b></div><div><small>Not followed yet</small><b id="nF">0</b></div></div>
-<div class="card"><h2>Add people</h2>
-<label for="paste">Paste Instagram names, one per line (a list or a link is fine)</label><textarea id="paste" placeholder="gaxys&#10;thinblue702&#10;@luxeteakco"></textarea>
-<label for="kind">What are they</label><select id="kind"><option value="story">Story viewer</option><option value="reel">Reel viewer</option><option value="follower">Follower</option></select>
-<label for="note">Note (optional)</label><input id="note" type="text" maxlength="120" placeholder="Example: viewed the Las Vegas story">
-<div class="row"><button class="btn" id="add" type="button">Add to my list</button><label class="btn alt" style="display:flex;align-items:center;justify-content:center;margin:0;cursor:pointer">Import a file<input id="file" type="file" accept=".txt,.csv,text/plain,text/csv" hidden></label></div>
-<p class="msg" id="msg" role="status"></p></div>
+<h1>Audience</h1>
+<p class="sub">Everyone who watches your stories and reels and everyone who follows you, dated, so you can see who keeps coming back. Private: only you can open this page.</p>
+<div class="top" role="group" aria-label="Pages"><button type="button" data-t="aud" aria-pressed="true">Audience</button><button type="button" data-t="rank" aria-pressed="false">Ranking</button><button type="button" data-t="add" aria-pressed="false">Add people</button></div>
+
+<section id="t-aud">
+<div class="stats four" role="status"><div><small>People</small><b id="nT">0</b></div><div><small>Seen today</small><b id="nS">0</b></div><div><small>Regulars (3+ days)</small><b id="nG">0</b></div><div><small>New this week</small><b id="nW7">0</b></div></div>
+<div class="chart"><h3>People seen each day, last 30 days</h3><div id="dc"></div></div>
+<div class="card"><h2>Everyone</h2>
+<label for="q">Search</label><input id="q" type="search" placeholder="Search a name or note" autocomplete="off">
+<label for="sort">Sort by</label><select id="sort"><option value="active">Watching most</option><option value="recent">Seen most recently</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="big">Biggest account</option><option value="strong">Strongest account</option><option value="az">Name A to Z</option></select>
+<div class="chips" id="chips"></div>
+<p class="fine" id="count" role="status"></p>
+<div id="list"></div>
+</div>
+</section>
+
+<section id="t-rank" hidden>
+<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div><small>With numbers</small><b id="nW">0</b></div><div><small>Restaurants</small><b id="nR">0</b></div><div><small>Need numbers</small><b id="nX">0</b></div></div>
 <div class="card"><h2>Ranking</h2>
-<p class="fine" style="margin:0 0 4px">Rank people by how strong their account is. Add each person's numbers below. Restaurants are kept on their own list and their own spreadsheet.</p>
-<div class="stats" style="margin:10px 0 0;grid-template-columns:repeat(3,1fr)"><div><small>With numbers</small><b id="nW">0</b></div><div><small>Restaurants</small><b id="nR">0</b></div><div><small>Need numbers</small><b id="nX">0</b></div></div>
+<p class="fine" style="margin:0">Strongest accounts first. Restaurants have their own list.</p>
 <div class="tabs" id="tabs" role="group" aria-label="Which ranking"></div>
 <div class="chart"><h3 id="c1t">Strongest accounts</h3><div id="c1"></div></div>
 <div class="chart"><h3>How big are the accounts</h3><div id="c2"></div></div>
 <div id="rank"></div>
-<div class="row"><button class="btn" id="dlP" type="button">Download people and businesses</button><button class="btn" id="dlR" type="button">Download restaurants</button></div>
-<p class="fine" id="how">Strength score (0 to 100): up to 50 for followers (1 million is the top), up to 30 for followers compared with how many they follow, up to 20 for how many posts. It is a rough score from public numbers. It does not measure how many people like or comment.</p></div>
+<p class="fine" id="how" style="margin-top:12px">Strength score (0 to 100): up to 50 for followers (1 million is the top), up to 30 for followers compared with how many they follow, up to 20 for how many posts. It is a rough score from public numbers and does not measure likes or comments.</p></div>
+</section>
+
+<section id="t-add" hidden>
+<div class="card"><h2>Add people</h2>
+<label for="paste">Paste Instagram names, one per line (a list or a link is fine)</label><textarea id="paste" placeholder="gaxys&#10;thinblue702&#10;@luxeteakco"></textarea>
+<label for="kind">What are they</label><select id="kind"><option value="story">Story viewer</option><option value="reel">Reel viewer</option><option value="follower">Follower</option></select>
+<label for="note">Note (optional)</label><input id="note" type="text" maxlength="120" placeholder="Example: viewed the Las Vegas story">
+<div class="row"><button class="btn" id="add" type="button">Add to my list</button><label class="btn alt" style="margin:0;cursor:pointer">Import a file<input id="file" type="file" accept=".txt,.csv,.json,.html,text/plain,text/csv,application/json,text/html" hidden></label></div>
+<p class="msg" id="msg" role="status"></p>
+<p class="fine">Every time you add a name that is already here, today is added to their record. That is how the page knows how often each person watches. An Instagram followers file (from your own data download) works in Import a file and keeps each follow date.</p></div>
 <div class="card"><h2>Add their numbers</h2>
 <label for="nums">One person per line: name, followers, following, posts, and optionally restaurant, business or person</label><textarea id="nums" placeholder="luxeteakco 12.4K 380 210 restaurant&#10;thinblue702 3,100 540 96"></textarea>
 <div class="row"><button class="btn" id="addn" type="button">Save the numbers</button></div>
 <p class="msg" id="msg2" role="status"></p>
-<p class="fine">Open a profile (tap the name), read the followers, following and posts at the top, and type them here. 12.4K and 1.2M work. I cannot read these from here: Instagram does not show them in the viewer list.</p></div>
-<div class="card"><h2>Your list</h2>
-<label for="q">Search</label><input id="q" type="search" placeholder="Search a name" autocomplete="off">
-<div class="chips" id="chips" style="margin-top:10px"></div>
-<div id="list"></div>
-<p class="fine" id="where"></p></div>
+<p class="fine">You can also open any person in the Audience tab and type their numbers there. Instagram does not show these in the viewer list, so they are typed in from each profile.</p></div>
+<p class="fine" id="where"></p>
 <p class="fine">Public Instagram names only. Instagram does not allow sending messages automatically, so you send each message yourself. Never message someone who asked you to stop.</p>
+</section>
 </main>
 <script>(function(){
-var K='ig_viewers_v1',DB='https://lvr-data-a60c1-default-rtdb.firebaseio.com',KINDS={story:'Story viewer',reel:'Reel viewer',follower:'Follower'},S={},filt='all',DBOK=false;
+var K='ig_viewers_v1',DB='https://lvr-data-a60c1-default-rtdb.firebaseio.com',KINDS={story:'Story viewer',reel:'Reel viewer',follower:'Follower'},S={},filt='all',sortBy='active',openH='',lim=40,rk='people',rkN=25,tab='aud',DBOK=false,NS='http://www.w3.org/2000/svg',TN={r:'Restaurant',b:'Business',p:'Person'};
 function $(i){return document.getElementById(i)}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function load(){try{S=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){S={}}}function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function load(){try{S=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){S={}}}function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){status('This phone is full, so the newest changes are only in your database.')}}
 function fk(h){return h.replace(/\./g,',')}function uk(k){return k.replace(/,/g,'.')}
-function clean(x){x=String(x||'').trim().toLowerCase().replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[\/?#].*$/,'').replace(/^@+/,'');return /^[a-z0-9._]{1,30}$/.test(x)?x:''}
-function today(){return new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})}
-function put(h){if(!DBOK||!window.RR||!RR.signedIn())return;var v=S[h];RR.db('PUT','ig_viewers/'+fk(h),v?pack(v):null).then(function(r){if(r.status!==200&&r.status!==401)DBOK=DBOK}).catch(function(){})}
-
-function dayOf(ms){return new Date(ms).toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})}
+function clean(x){x=String(x||'').trim().toLowerCase().replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/^_u\//,'').replace(/[\/?#].*$/,'').replace(/^@+/,'');return /^[a-z0-9._]{1,30}$/.test(x)?x:''}
+function dayOf(ms){return new Date(ms).toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})}function today(){return dayOf(Date.now())}
+function fd(ymd){return new Date(ymd+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+function fdm(ms){return new Date(ms).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
 function days(v){return v.s?v.s:(v.k==='follower'?[]:[dayOf(v.d)])}
-function watchTxt(v){var a=days(v);if(!a.length)return '';var last=a[a.length-1],c=a.length,cut=dayOf(Date.now()-29*864e5),r=a.filter(function(x){return x>=cut}).length;return ' \u00b7 watched '+c+(c===1?' day':' days')+' (last '+new Date(last+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})+(c>1?', '+r+' in the last 30':'')+')'}
-function sight(h,kind,note,watch,w){var t=today(),v=S[h];if(!v){S[h]={k:kind,d:Date.now(),n:note||'',m:0,f:0};v=S[h];if(!watch)v.s=[];if(w)v.w=w;put(h);return 'new'}var ch=false;if(w&&!v.w){v.w=w;ch=true}if(watch){var a=days(v).slice();if(a.indexOf(t)<0){a.push(t);if(a.length>400)a=a.slice(-400);v.s=a;put(h);return 'again'}}if(ch)put(h);return 'same'}
-function status(t){$('where').textContent=t}
-function add(text,kind,note){var seen=0,n=0,again=0,parts=String(text).split(/[\s,;]+/);parts.forEach(function(p){var h=clean(p);if(!h)return;var r=sight(h,kind,note,kind!=='follower');if(r==='new')n++;else if(r==='again')again++;else seen++});save();draw();return{n:n,seen:seen,again:again}}
-function draw(){var q=$('q').value.trim().toLowerCase(),L=$('list');L.textContent='';var t0=today(),keys=Object.keys(S).sort(function(a,b){if(filt==='active'){var d=days(S[b]).length-days(S[a]).length;if(d)return d}return S[b].d-S[a].d||(a<b?-1:1)}),tot=keys.length,nn=0,td=0;var nf=0;keys.forEach(function(h){if(!S[h].f)nf++;if(!S[h].m)nn++;if(days(S[h]).indexOf(t0)>=0)td++});
- $('nT').textContent=tot;$('nS').textContent=td;$('nN').textContent=nn;$('nF').textContent=nf;
- var shown=keys.filter(function(h){var v=S[h];if(q&&h.indexOf(q)<0&&String(v.n||'').toLowerCase().indexOf(q)<0)return false;if(filt==='today')return days(v).indexOf(t0)>=0;if(filt==='active')return days(v).length>1;if(filt==='rest')return typeOf(h).t==='r';if(filt==='needs')return typeof v.fo!=='number';if(filt==='new')return !v.m;if(filt==='nofollow')return !v.f;if(filt!=='all')return v.k===filt;return true});
- var cap=shown.slice(0,60);cap.forEach(function(h){var v=S[h],r=el('div','p'),bx=el('div'),a=el('a',null,'@'+h);a.href='https://www.instagram.com/'+h+'/';a.target='_blank';a.rel='noopener noreferrer';bx.appendChild(a);bx.appendChild(el('small',null,KINDS[v.k]+(typeof v.fo==='number'?' \u00b7 '+fmt(v.fo)+' followers':'')+' \u00b7 first added '+new Date(v.d).toLocaleDateString('en-US',{month:'short',day:'numeric'})+watchTxt(v)+(v.w?' \u00b7 followed you '+new Date(v.w).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'')+(v.n?' \u00b7 '+v.n:'')+(v.f?' \u00b7 followed '+new Date(v.f).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'')+(v.m?' \u00b7 messaged '+new Date(v.m).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'')));r.appendChild(bx);
-  var fb=el('button','m'+(v.f?' on':''),v.f?'Followed':'Mark followed');fb.type='button';fb.addEventListener('click',function(){v.f=v.f?0:Date.now();save();put(h);draw()});var m=el('button','m'+(v.m?' on':''),v.m?'Messaged':'Mark messaged');m.type='button';m.addEventListener('click',function(){v.m=v.m?0:Date.now();save();put(h);draw()});var bt=el('div','bt');bt.appendChild(fb);bt.appendChild(m);r.appendChild(bt);
-  var x=el('button','x','\u00d7');x.type='button';x.setAttribute('aria-label','Remove @'+h);x.addEventListener('click',function(){if(!x.dataset.c){x.dataset.c='1';x.textContent='Sure?';x.style.fontSize='13px';setTimeout(function(){if(x.isConnected){delete x.dataset.c;x.textContent='\u00d7';x.style.fontSize=''}},3000);return}delete S[h];save();put(h);draw()});r.appendChild(x);L.appendChild(r)});
- if(!shown.length)L.appendChild(el('p','fine',tot?'No one matches.':'Nobody here yet. Paste some names above.'));else if(shown.length>cap.length)L.appendChild(el('p','fine','Showing the first '+cap.length+' of '+shown.length+'. Search to narrow it down.'));drawRank()}
-var CH=[['all','Everyone'],['new','Not messaged yet'],['nofollow','Not followed yet'],['story','Story viewers'],['reel','Reel viewers'],['follower','Followers'],['active','Watching most'],['today','Seen today'],['rest','Restaurants'],['needs','Need numbers']];
-function chips(){var c=$('chips');c.textContent='';CH.forEach(function(x){var b=el('button',null,x[1]);b.type='button';b.setAttribute('aria-pressed',filt===x[0]?'true':'false');b.addEventListener('click',function(){filt=x[0];chips();draw()});c.appendChild(b)})}
-$('add').addEventListener('click',function(){var r=add($('paste').value,$('kind').value,$('note').value.trim());$('msg').textContent=(r.n||r.again||r.seen)?('Today: '+r.n+' new, '+r.again+' seen again (date added to their record)'+(r.seen?', '+r.seen+' already counted today':'')+'.'):'I did not find any Instagram names there.';if(r.n||r.again||r.seen){$('paste').value=''}});
-$('file').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var txt=String(rd.result),n=0,again=0,seen=0,LIM=20000,cut=false,tr=txt.trim();
- function one(h,kind,note,watch,w){if(n+again+seen>=LIM){cut=true;return}var r=sight(h,kind,note,watch,w);if(r==='new')n++;else if(r==='again')again++;else seen++}
- if(/^[\[{]/.test(tr)){var j;try{j=JSON.parse(tr)}catch(e){j=null}var out=[];(function walk(o){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(walk);return}if(Array.isArray(o.string_list_data)){o.string_list_data.forEach(function(x){var h=clean(x.value||o.title||String(x.href||'').replace(/^.*instagram\.com\/(_u\/)?/,''));if(h)out.push([h,x.timestamp?x.timestamp*1000:0])})}Object.keys(o).forEach(function(k){if(k!=='string_list_data')walk(o[k])})})(j);out.forEach(function(x){one(x[0],'follower','',false,x[1])});$('msg').textContent='Instagram file: '+n+' new followers'+(seen?', '+seen+' already on the list':'')+'. Their follow dates were kept.'+(cut?' Stopped at '+LIM+' for this page: the full follower database is the next build.':'')}
- else if(/instagram\.com\//.test(tr)&&/<a /i.test(tr)){var re=/instagram\.com\/(?:_u\/)?([A-Za-z0-9._]{1,30})/g,m;while((m=re.exec(tr))){var h=clean(m[1]);if(h)one(h,'follower','',false,0)}$('msg').textContent='Instagram file: '+n+' new followers'+(seen?', '+seen+' already on the list':'')+'.'+(cut?' Stopped at '+LIM+'.':'')}
- else{txt.split(/\r?\n/).forEach(function(l){var c=l.split(',');var h=clean(c[0]);if(!h)return;var kind=KINDS[c[1]]?c[1]:$('kind').value;var note=(c.slice(2).join(',')||'').trim().slice(0,120);one(h,kind,note,kind!=='follower',0)});$('msg').textContent='Today: '+n+' new, '+again+' seen again'+(seen?', '+seen+' already counted today':'')+'.'}
- save();draw()};rd.readAsText(f);this.value=''});
-$('q').addEventListener('input',draw);
-function pull(){if(!window.RR||!RR.signedIn())return;RR.db('GET','ig_viewers').then(function(r){if(r.status===200){DBOK=true;var j=r.json||{};Object.keys(j).forEach(function(k){var h=uk(k),v=j[k];if(v&&v.k&&!S[h])S[h]=unpack(v)});save();Object.keys(S).forEach(function(h){if(!(fk(h) in j))put(h)});draw();status('Saved in your database.')}else{status('Saved on this phone. The database step is not done yet, so it is not in your database.')}}).catch(function(){status('Saved on this phone.')})}
-
-var rk='people',rkN=25,NS='http://www.w3.org/2000/svg';
-var RESTO=/pizza|taco|grill|cafe|coffee|bbq|sushi|ramen|burger|wings|kitchen|eats|bistro|bakery|steakhouse|restaurant|diner|noodle|cantina|pasta|trattoria|osteria|pho|brew|tavern|deli|chophouse|seafood|bbq|kitchen|dining/;
+var RESTO=/pizza|taco|grill|cafe|coffee|bbq|sushi|ramen|burger|wings|kitchen|eats|bistro|bakery|steakhouse|restaurant|diner|noodle|cantina|pasta|trattoria|osteria|pho|brew|tavern|deli|chophouse|seafood|dining/;
 function typeOf(h){var v=S[h]||{};if(v.t==='r'||v.t==='b'||v.t==='p')return{t:v.t,g:0};return{t:RESTO.test(h)?'r':'p',g:1}}
-var TN={r:'Restaurant',b:'Business',p:'Person'};
 function pack(v){var o={k:v.k,d:v.d,n:v.n||'',m:v.m||0,f:v.f||0};if(typeof v.fo==='number')o.fo=v.fo;if(typeof v.fg==='number')o.fg=v.fg;if(typeof v.po==='number')o.po=v.po;if(v.t)o.t=v.t;if(v.s&&v.s.join(',')!==days({k:v.k,d:v.d}).join(','))o.s=v.s.join(',');if(v.w)o.w=v.w;return o}
-function unpack(v){var o={k:v.k,d:v.d,n:v.n||'',m:v.m||0,f:v.f||0};if(typeof v.fo==='number')o.fo=v.fo;if(typeof v.fg==='number')o.fg=v.fg;if(typeof v.po==='number')o.po=v.po;if(v.t)o.t=v.t;if(typeof v.s==='string'&&v.s)o.s=v.s.split(',');else if(v.k==='follower'&&v.s==='')o.s=[];if(v.w)o.w=v.w;return o}
+function unpack(v){var o={k:v.k,d:v.d,n:v.n||'',m:v.m||0,f:v.f||0};if(typeof v.fo==='number')o.fo=v.fo;if(typeof v.fg==='number')o.fg=v.fg;if(typeof v.po==='number')o.po=v.po;if(v.t)o.t=v.t;if(typeof v.s==='string'&&v.s)o.s=v.s.split(',');if(v.w)o.w=v.w;return o}
+function put(h){if(!DBOK||!window.RR||!RR.signedIn())return;var v=S[h];RR.db('PUT','ig_viewers/'+fk(h),v?pack(v):null).catch(function(){})}
+function status(t){$('where').textContent=t}
 function fmt(n){if(n>=1e6)return (n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M';if(n>=1e4)return Math.round(n/1e3)+'K';if(n>=1e3)return (n/1e3).toFixed(1).replace(/\.0$/,'')+'K';return String(n)}
 function pn(s){var m=/^([0-9][0-9,]*\.?[0-9]*|\.[0-9]+)\s*([km])?$/i.exec(String(s||'').trim());if(!m)return null;var x=parseFloat(m[1].replace(/,/g,''));if(isNaN(x))return null;if(m[2]){x*=m[2].toLowerCase()==='k'?1e3:1e6}return Math.round(x)}
 function score(v){var fo=v.fo,fg=v.fg,po=v.po;if(typeof fo!=='number')return null;var reach=Math.min(1,Math.log10(Math.max(fo,1))/6)*50,act=typeof po==='number'?Math.min(1,po/500)*20:10,ratio=typeof fg==='number'?fo/Math.max(fg,1):1,inf=Math.max(0,Math.min(1,(Math.log10(Math.max(ratio,0.01))+1)/3))*30;return Math.round(reach+act+inf)}
 function lab(s){return s>=80?'Very strong':s>=60?'Strong':s>=40?'Solid':s>=20?'Growing':'Small'}
-function ranked(kind){var a=[];Object.keys(S).forEach(function(h){var v=S[h],sc=score(v);if(sc===null)return;var isR=typeOf(h).t==='r';if(kind==='rest'?!isR:isR)return;a.push({h:h,v:v,s:sc})});a.sort(function(x,y){return y.s-x.s||y.v.fo-x.v.fo||(x.h<y.h?-1:1)});return a}
+function sight(h,kind,note,watch,w){var t=today(),v=S[h];if(!v){S[h]={k:kind,d:Date.now(),n:note||'',m:0,f:0};v=S[h];if(!watch)v.s=[];if(w)v.w=w;put(h);return 'new'}var ch=false;if(w&&!v.w){v.w=w;ch=true}if(watch){var a=days(v).slice();if(a.indexOf(t)<0){a.push(t);if(a.length>400)a=a.slice(-400);v.s=a;put(h);return 'again'}}if(ch)put(h);return 'same'}
+function last(v){var a=days(v);return a.length?a[a.length-1]:''}
+var BL=['#1b7fb0','#1f9ad0','#2a66c9','#3b84e0','#178fb5'];function bg(h){var x=0;for(var i=0;i<h.length;i++)x=(x*31+h.charCodeAt(i))>>>0;return 'linear-gradient(135deg,'+BL[x%5]+',#0f3a57)'}
 function svg(w,h){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 '+w+' '+h);s.setAttribute('role','img');return s}
 function se(p,t,at,tx){var e=document.createElementNS(NS,t);for(var k in at)e.setAttribute(k,at[k]);if(tx!=null)e.textContent=tx;p.appendChild(e);return e}
-function chartTop(list){var host=$('c1');host.textContent='';var top=list.slice(0,10);if(!top.length){host.appendChild(el('p','none','Nothing to chart yet. Add numbers below and the strongest accounts appear here.'));return}
+
+/* ---------- Audience ---------- */
+function drawDays(){var host=$('dc');host.textContent='';var N=30,ds=[],c={};for(var i=N-1;i>=0;i--)ds.push(dayOf(Date.now()-i*864e5));ds.forEach(function(d){c[d]=0});Object.keys(S).forEach(function(h){days(S[h]).forEach(function(d){if(d in c)c[d]++})});var vals=ds.map(function(d){return c[d]}),mx=Math.max.apply(null,vals);
+ if(!mx){host.appendChild(el('p','none','Nothing yet. Each day you add the people who watched, this fills in.'));return}
+ var W=420,H=180,B=140,s=svg(W,H);s.setAttribute('aria-label','People seen each day');
+ [0,.5,1].forEach(function(f){var y=B-f*100;se(s,'line',{x1:6,x2:W-6,y1:y,y2:y,stroke:'#1d3a50','stroke-width':1})});
+ vals.forEach(function(v,i){var x=8+i*13.5,h=v/mx*100,t=i===N-1;se(s,'rect',{x:x,y:B-Math.max(h,v?3:1),width:10,height:Math.max(h,v?3:1),rx:3,fill:t?'#ffffff':(v?'#22c0f7':'#1a3447')});if(v&&(v===mx||t))se(s,'text',{x:x+5,y:B-h-7,fill:'#e8f2f8','font-size':13,'font-weight':700,'text-anchor':i<2?'start':(i>N-3?'end':'middle')},String(v))});
+ [[0,'start'],[14,'middle'],[29,'end']].forEach(function(p){se(s,'text',{x:8+p[0]*13.5+(p[1]==='start'?0:p[1]==='end'?10:5),y:166,fill:'#9fb6c6','font-size':13,'text-anchor':p[1]},fd(ds[p[0]]))});
+ host.appendChild(s)}
+function sorter(){var m=sortBy;return function(a,b){var x=S[a],y=S[b],d=0;if(m==='active')d=days(y).length-days(x).length||(last(y)>last(x)?1:last(y)<last(x)?-1:0);else if(m==='recent')d=last(y)>last(x)?1:last(y)<last(x)?-1:0;else if(m==='old')d=x.d-y.d;else if(m==='big')d=(typeof y.fo==='number'?y.fo:-1)-(typeof x.fo==='number'?x.fo:-1);else if(m==='strong')d=(score(y)===null?-1:score(y))-(score(x)===null?-1:score(x));else if(m==='az')d=a<b?-1:a>b?1:0;else d=y.d-x.d;return d||y.d-x.d||(a<b?-1:1)}}
+function strip(v){var t=today(),set={};days(v).forEach(function(d){set[d]=1});var w=el('div','dots');w.setAttribute('aria-hidden','true');for(var i=29;i>=0;i--){var d=dayOf(Date.now()-i*864e5),b=el('i',(set[d]?'on':'')+(i===0?' td':''));w.appendChild(b)}return w}
+function detail(h){var v=S[h],bx=el('div','dt'),a=days(v),sc=score(v);
+ var f=el('div','facts');[['First added',fdm(v.d)],['Last seen',a.length?fd(a[a.length-1]):'Not yet'],['Days watched',String(a.length)],['Followed you',v.w?fdm(v.w):'Not known'],['Followers',typeof v.fo==='number'?fmt(v.fo):'Not added'],['Strength',sc===null?'Not added':sc+' ('+lab(sc)+')']].forEach(function(x){var d=el('div');d.appendChild(el('small',null,x[0]));d.appendChild(el('b',null,x[1]));f.appendChild(d)});bx.appendChild(f);
+ if(a.length){bx.appendChild(el('p','sec','Days watched: '+a.slice(-14).reverse().map(fd).join(', ')+(a.length>14?' and '+(a.length-14)+' earlier':'')))}
+ var nm=el('div','nums'),ins={};[['fo','Followers',v.fo],['fg','Following',v.fg],['po','Posts',v.po]].forEach(function(x){var w=el('div'),l=el('label',null,x[1]);l.setAttribute('for','in_'+x[0]);var i=el('input');i.type='text';i.id='in_'+x[0];i.setAttribute('inputmode','text');i.placeholder='e.g. 12.4K';if(typeof x[2]==='number')i.value=String(x[2]);ins[x[0]]=i;w.appendChild(l);w.appendChild(i);nm.appendChild(w)});bx.appendChild(nm);
+ var tw=el('div'),tl=el('label',null,'Type');tl.setAttribute('for','in_t');var ts=el('select');ts.id='in_t';[['p','Person'],['b','Business'],['r','Restaurant']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(typeOf(h).t===o[0])op.selected=true;ts.appendChild(op)});tw.appendChild(tl);tw.appendChild(ts);bx.appendChild(tw);
+ var sv=el('button','btn','Save numbers');sv.type='button';sv.addEventListener('click',function(){['fo','fg','po'].forEach(function(k){var x=pn(ins[k].value);if(x!==null)v[k]=x});v.t=ts.value;save();put(h);drawAll()});bx.appendChild(sv);
+ var ac=el('div','acts');var ig=el('a','btn alt','Open Instagram');ig.href='https://www.instagram.com/'+h+'/';ig.target='_blank';ig.rel='noopener noreferrer';ac.appendChild(ig);
+ var fb=el('button','btn alt'+(v.f?' on':''),v.f?'Followed':'Mark followed');fb.type='button';fb.addEventListener('click',function(){v.f=v.f?0:Date.now();save();put(h);drawAll()});ac.appendChild(fb);
+ var mb=el('button','btn alt'+(v.m?' on':''),v.m?'Messaged':'Mark messaged');mb.type='button';mb.addEventListener('click',function(){v.m=v.m?0:Date.now();save();put(h);drawAll()});ac.appendChild(mb);
+ var x=el('button','btn alt','Remove');x.type='button';x.addEventListener('click',function(){if(!x.dataset.c){x.dataset.c='1';x.textContent='Tap again to remove';setTimeout(function(){if(x.isConnected){delete x.dataset.c;x.textContent='Remove'}},3000);return}delete S[h];openH='';save();put(h);drawAll()});ac.appendChild(x);bx.appendChild(ac);return bx}
+var CH=[['all','Everyone'],['today','Seen today'],['active','Regulars'],['story','Story viewers'],['reel','Reel viewers'],['follower','Followers'],['new','Not messaged yet'],['nofollow','Not followed yet'],['rest','Restaurants'],['needs','Need numbers']];
+function chips(){var c=$('chips');c.textContent='';CH.forEach(function(x){var b=el('button',null,x[1]);b.type='button';b.setAttribute('aria-pressed',filt===x[0]?'true':'false');b.addEventListener('click',function(){filt=x[0];lim=40;chips();drawAud()});c.appendChild(b)})}
+function drawAud(){var q=$('q').value.trim().toLowerCase(),L=$('list'),t0=today();L.textContent='';var keys=Object.keys(S),tot=keys.length,td=0,reg=0,nw=0,wk=dayOf(Date.now()-6*864e5);
+ keys.forEach(function(h){var v=S[h],a=days(v);if(a.indexOf(t0)>=0)td++;if(a.length>=3)reg++;if(dayOf(v.d)>=wk)nw++});
+ $('nT').textContent=tot;$('nS').textContent=td;$('nG').textContent=reg;$('nW7').textContent=nw;drawDays();
+ var shown=keys.filter(function(h){var v=S[h];if(q&&h.indexOf(q)<0&&String(v.n||'').toLowerCase().indexOf(q)<0)return false;if(filt==='today')return days(v).indexOf(t0)>=0;if(filt==='active')return days(v).length>=3;if(filt==='rest')return typeOf(h).t==='r';if(filt==='needs')return typeof v.fo!=='number';if(filt==='new')return !v.m;if(filt==='nofollow')return !v.f;if(filt!=='all')return v.k===filt;return true}).sort(sorter());
+ $('count').textContent=tot?(shown.length===tot?tot+' people':shown.length+' of '+tot+' people'):'';
+ if(!shown.length){L.appendChild(el('p','none',tot?'No one matches.':'Nobody here yet. Open Add people and paste names, or import your list.'));return}
+ shown.slice(0,lim).forEach(function(h){var v=S[h],a=days(v),w=el('div','ppl'),b=el('button','rh');b.type='button';b.setAttribute('aria-expanded',openH===h?'true':'false');
+  var av=el('span','av',h.replace(/[^a-z0-9]/g,'').charAt(0).toUpperCase()||'?');av.style.background=bg(h);b.appendChild(av);
+  var mid=el('span');mid.style.minWidth='0';mid.appendChild(el('span','hn','@'+h));var info=KINDS[v.k]+(a.length?' \u00b7 last seen '+fd(a[a.length-1]):' \u00b7 added '+fd(dayOf(v.d)))+(typeof v.fo==='number'?' \u00b7 '+fmt(v.fo)+' followers':'');mid.appendChild(el('span','sm',info));if(v.k!=='follower'||a.length)mid.appendChild(strip(v));b.appendChild(mid);
+  var cn=el('span','cn');cn.appendChild(el('b',null,a.length?String(a.length):'\u2013'));cn.appendChild(el('i',null,a.length===1?'day':'days'));b.appendChild(cn);
+  b.addEventListener('click',function(){openH=openH===h?'':h;drawAud();var n=document.querySelector('.rh[aria-expanded=true]');if(n&&n.scrollIntoView)n.scrollIntoView({block:'nearest'})});w.appendChild(b);if(openH===h)w.appendChild(detail(h));L.appendChild(w)});
+ if(shown.length>lim){var mb=el('button','btn alt','Show more ('+(shown.length-lim)+' left)');mb.type='button';mb.style.width='100%';mb.style.marginTop='12px';mb.addEventListener('click',function(){lim+=40;drawAud()});L.appendChild(mb)}}
+
+/* ---------- Ranking ---------- */
+function ranked(kind){var a=[];Object.keys(S).forEach(function(h){var v=S[h],sc=score(v);if(sc===null)return;var isR=typeOf(h).t==='r';if(kind==='rest'?!isR:isR)return;a.push({h:h,v:v,s:sc})});a.sort(function(x,y){return y.s-x.s||y.v.fo-x.v.fo||(x.h<y.h?-1:1)});return a}
+function chartTop(list){var host=$('c1');host.textContent='';var top=list.slice(0,10);if(!top.length){host.appendChild(el('p','none','Nothing to chart yet. Add numbers and the strongest accounts appear here.'));return}
  var RH=38,W=420,H=top.length*RH+8,s=svg(W,H);s.setAttribute('aria-label','Strongest accounts by score');
  se(s,'defs',{}).innerHTML='<linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#1b7fb0"/><stop offset="1" stop-color="#22c0f7"/></linearGradient>';
  [0,25,50,75,100].forEach(function(t){var x=150+t*2.2;se(s,'line',{x1:x,x2:x,y1:0,y2:H-4,stroke:'#1d3a50','stroke-width':1})});
@@ -117,24 +160,34 @@ function chartSize(){var host=$('c2');host.textContent='';var B=[['Under 1K',0,1
  [0,.5,1].forEach(function(f){var y=150-f*110;se(s,'line',{x1:10,x2:W-10,y1:y,y2:y,stroke:'#1d3a50','stroke-width':1})});
  c.forEach(function(n,i){var bw=84,x=10+i*100,bh=mx?n/mx*110:0;se(s,'rect',{x:x,y:150-bh,width:bw,height:Math.max(bh,2),rx:6,fill:'#22c0f7'});se(s,'text',{x:x+bw/2,y:150-bh-8,fill:'#e8f2f8','font-size':17,'font-weight':700,'text-anchor':'middle'},String(n));se(s,'text',{x:x+bw/2,y:174,fill:'#9fb6c6','font-size':13,'text-anchor':'middle'},B[i][0])});
  host.appendChild(s)}
-function tabs(){var t=$('tabs');t.textContent='';[['people','People and businesses'],['rest','Restaurants'],['needs','Need numbers']].forEach(function(x){var b=el('button',null,x[1]);b.type='button';b.setAttribute('aria-pressed',rk===x[0]?'true':'false');b.addEventListener('click',function(){rk=x[0];rkN=25;drawRank()});t.appendChild(b)})}
-function drawRank(){var all=Object.keys(S),withN=0,rest=0,need=0;all.forEach(function(h){if(typeof S[h].fo==='number')withN++;else need++;if(typeOf(h).t==='r')rest++});$('nW').textContent=withN;$('nR').textContent=rest;$('nX').textContent=need;tabs();
- var R=$('rank');R.textContent='';var kind=rk==='rest'?'rest':'people';
- $('c1t').textContent=rk==='rest'?'Strongest restaurants':'Strongest accounts';
+function rtabs(){var t=$('tabs');t.textContent='';[['people','People and businesses'],['rest','Restaurants'],['needs','Need numbers']].forEach(function(x){var b=el('button',null,x[1]);b.type='button';b.setAttribute('aria-pressed',rk===x[0]?'true':'false');b.addEventListener('click',function(){rk=x[0];rkN=25;drawRank()});t.appendChild(b)})}
+function drawRank(){var all=Object.keys(S),withN=0,rest=0,need=0;all.forEach(function(h){if(typeof S[h].fo==='number')withN++;else need++;if(typeOf(h).t==='r')rest++});$('nW').textContent=withN;$('nR').textContent=rest;$('nX').textContent=need;rtabs();
+ var R=$('rank');R.textContent='';var kind=rk==='rest'?'rest':'people';$('c1t').textContent=rk==='rest'?'Strongest restaurants':'Strongest accounts';
  var list=ranked(kind);chartTop(list);chartSize();
- if(rk==='needs'){var n=all.filter(function(h){return typeof S[h].fo!=='number'}).sort();n.slice(0,rkN).forEach(function(h){var r=el('div','rk'),a=el('div','n','\u2013');r.appendChild(a);var bx=el('div'),l=el('a',null,'@'+h);l.href='https://www.instagram.com/'+h+'/';l.target='_blank';l.rel='noopener noreferrer';bx.appendChild(l);bx.appendChild(el('small',null,'Open the profile and add the numbers below.'));r.appendChild(bx);R.appendChild(r)});if(n.length>rkN){var mb=el('button','btn alt','Show more ('+(n.length-rkN)+' left)');mb.type='button';mb.style.width='100%';mb.addEventListener('click',function(){rkN+=25;drawRank()});R.appendChild(mb)}if(!n.length)R.appendChild(el('p','fine','Everyone has numbers.'));return}
- if(!list.length){R.appendChild(el('p','fine',rk==='rest'?'No restaurants have numbers yet.':'Nobody has numbers yet. Add them in the box below.'));return}
+ function more(n){var mb=el('button','btn alt','Show more ('+(n-rkN)+' left)');mb.type='button';mb.style.width='100%';mb.addEventListener('click',function(){rkN+=25;drawRank()});R.appendChild(mb)}
+ if(rk==='needs'){var n=all.filter(function(h){return typeof S[h].fo!=='number'}).sort();n.slice(0,rkN).forEach(function(h){var r=el('div','rk');r.appendChild(el('div','n','\u2013'));var bx=el('div'),l=el('a',null,'@'+h);l.href='https://www.instagram.com/'+h+'/';l.target='_blank';l.rel='noopener noreferrer';bx.appendChild(l);bx.appendChild(el('small',null,'Open the profile, then add the numbers in the Audience tab.'));r.appendChild(bx);R.appendChild(r)});if(n.length>rkN)more(n.length);if(!n.length)R.appendChild(el('p','fine','Everyone has numbers.'));return}
+ if(!list.length){R.appendChild(el('p','fine',rk==='rest'?'No restaurants have numbers yet.':'Nobody has numbers yet. Open a person in the Audience tab to add them.'));return}
  list.slice(0,rkN).forEach(function(o,i){var h=o.h,v=o.v,r=el('div','rk');r.appendChild(el('div','n',String(i+1)));var bx=el('div'),a=el('a',null,'@'+h);a.href='https://www.instagram.com/'+h+'/';a.target='_blank';a.rel='noopener noreferrer';bx.appendChild(a);bx.appendChild(el('small',null,fmt(v.fo)+' followers'+(typeof v.po==='number'?' \u00b7 '+fmt(v.po)+' posts':'')+(typeof v.fg==='number'?' \u00b7 follows '+fmt(v.fg):'')));var br=el('div','bar'),sp=el('span');sp.style.width=o.s+'%';br.appendChild(sp);bx.appendChild(br);
-  var tb=el('button','ty',TN[typeOf(h).t]+(typeOf(h).g?' (guess)':''));tb.type='button';tb.setAttribute('aria-label','Change type of @'+h);tb.addEventListener('click',function(){var o2={p:'b',b:'r',r:'p'};v.t=o2[typeOf(h).t];save();put(h);draw()});bx.appendChild(tb);r.appendChild(bx);var sc=el('div','sc');sc.appendChild(el('b',null,String(o.s)));sc.appendChild(el('i',null,lab(o.s)));r.appendChild(sc);R.appendChild(r)});
- if(list.length>rkN){var mb2=el('button','btn alt','Show more ('+(list.length-rkN)+' left)');mb2.type='button';mb2.style.width='100%';mb2.addEventListener('click',function(){rkN+=25;drawRank()});R.appendChild(mb2)}}
-function q2(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"'}
-function dl(kind,name){var L=ranked(kind),out=['rank,handle,instagram,type,followers,following,posts,strength_0_to_100,strength,source,followed,messaged,note'];L.forEach(function(o,i){var v=o.v;out.push([i+1,o.h,'https://www.instagram.com/'+o.h+'/',TN[typeOf(o.h).t],v.fo,typeof v.fg==='number'?v.fg:'',typeof v.po==='number'?v.po:'',o.s,lab(o.s),KINDS[v.k],v.f?new Date(v.f).toISOString().slice(0,10):'',v.m?new Date(v.m).toISOString().slice(0,10):'',q2(v.n)].join(','))});
- if(!L.length){$('msg2').textContent='Nothing to download yet: add numbers first.';return}
- var b=new Blob(['\ufeff'+out.join('\r\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
-$('dlP').addEventListener('click',function(){dl('people','ranked-people-and-businesses.csv')});
-$('dlR').addEventListener('click',function(){dl('rest','ranked-restaurants.csv')});
-$('addn').addEventListener('click',function(){var n=0,bad=0,fresh=0;String($('nums').value).split(/\r?\n/).forEach(function(l){l=l.trim();if(!l)return;var tk=l.replace(/(\d),(?=\d{3}(?!\d))/g,'$1').split(/[\s,;|]+/).filter(Boolean),h=clean(tk[0]);if(!h){bad++;return}var nums=[],ty='';tk.slice(1).forEach(function(t){var x=pn(t);if(x!==null)nums.push(x);else{var w=t.toLowerCase();if(/^rest/.test(w)||w==='r')ty='r';else if(/^bus/.test(w)||w==='b')ty='b';else if(/^pers|^people/.test(w)||w==='p')ty='p'}});if(!nums.length){bad++;return}if(!S[h]){S[h]={k:'story',d:Date.now(),n:'',m:0,f:0};fresh++}var v=S[h];v.fo=nums[0];if(nums.length>1)v.fg=nums[1];if(nums.length>2)v.po=nums[2];if(ty)v.t=ty;n++;put(h)});save();draw();$('msg2').textContent=n?('Saved numbers for '+n+(fresh?' ('+fresh+' were new to the list)':'')+(bad?'. '+bad+' lines did not have a name and a number.':'.')):'I did not find a name with a number. Example: luxeteakco 12.4K 380 210';if(n)$('nums').value=''});
-load();chips();draw();status('Saved on this phone.');setTimeout(pull,600);setTimeout(pull,4000);
+  var tb=el('button','ty',TN[typeOf(h).t]+(typeOf(h).g?' (guess)':''));tb.type='button';tb.setAttribute('aria-label','Change type of @'+h);tb.addEventListener('click',function(){var o2={p:'b',b:'r',r:'p'};v.t=o2[typeOf(h).t];save();put(h);drawAll()});bx.appendChild(tb);r.appendChild(bx);var sc=el('div','sc');sc.appendChild(el('b',null,String(o.s)));sc.appendChild(el('i',null,lab(o.s)));r.appendChild(sc);R.appendChild(r)});
+ if(list.length>rkN)more(list.length)}
+
+function drawAll(){if(tab==='aud')drawAud();else if(tab==='rank')drawRank()}
+function showTab(t){tab=t;['aud','rank','add'].forEach(function(k){$('t-'+k).hidden=k!==t});document.querySelectorAll('.top button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t?'true':'false')});drawAll();window.scrollTo(0,0)}
+document.querySelectorAll('.top button').forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.t)})});
+
+/* ---------- Add ---------- */
+function add(text,kind,note){var seen=0,n=0,again=0;String(text).split(/[\s,;]+/).forEach(function(p){var h=clean(p);if(!h)return;var r=sight(h,kind,note,kind!=='follower');if(r==='new')n++;else if(r==='again')again++;else seen++});save();return{n:n,seen:seen,again:again}}
+$('add').addEventListener('click',function(){var r=add($('paste').value,$('kind').value,$('note').value.trim());$('msg').textContent=(r.n||r.again||r.seen)?('Today: '+r.n+' new, '+r.again+' seen again (today added to their record)'+(r.seen?', '+r.seen+' already counted today':'')+'.'):'I did not find any Instagram names there.';if(r.n||r.again||r.seen)$('paste').value=''});
+$('file').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var txt=String(rd.result),n=0,again=0,seen=0,LIM=20000,cut=false,tr=txt.trim();
+ function one(h,kind,note,watch,w){if(n+again+seen>=LIM){cut=true;return}var r=sight(h,kind,note,watch,w);if(r==='new')n++;else if(r==='again')again++;else seen++}
+ if(/^[\[{]/.test(tr)){var j;try{j=JSON.parse(tr)}catch(e){j=null}var out=[];(function walk(o){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(walk);return}if(Array.isArray(o.string_list_data)){o.string_list_data.forEach(function(x){var h=clean(x.value||o.title||String(x.href||''));if(h)out.push([h,x.timestamp?x.timestamp*1000:0])})}Object.keys(o).forEach(function(k){if(k!=='string_list_data')walk(o[k])})})(j);out.forEach(function(x){one(x[0],'follower','',false,x[1])});$('msg').textContent='Instagram file: '+n+' new followers'+(seen?', '+seen+' already on the list':'')+'. Follow dates kept.'+(cut?' Stopped at '+LIM+' for this page: the full follower database is the next build.':'')}
+ else if(/instagram\.com\//.test(tr)&&/<a /i.test(tr)){var re=/instagram\.com\/(?:_u\/)?([A-Za-z0-9._]{1,30})/g,m;while((m=re.exec(tr))){var h=clean(m[1]);if(h)one(h,'follower','',false,0)}$('msg').textContent='Instagram file: '+n+' new followers'+(seen?', '+seen+' already on the list':'')+'.'+(cut?' Stopped at '+LIM+'.':'')}
+ else{txt.split(/\r?\n/).forEach(function(l){var c=l.split(',');var h=clean(c[0]);if(!h)return;var kind=KINDS[c[1]]?c[1]:$('kind').value;var note=(c.slice(2).join(',')||'').trim().slice(0,120);one(h,kind,note,kind!=='follower',0)});$('msg').textContent='Today: '+n+' new, '+again+' seen again'+(seen?', '+seen+' already counted today':'')+'.'}
+ save()};rd.readAsText(f);this.value=''});
+$('addn').addEventListener('click',function(){var n=0,bad=0,fresh=0;String($('nums').value).split(/\r?\n/).forEach(function(l){l=l.trim();if(!l)return;var tk=l.replace(/(\d),(?=\d{3}(?!\d))/g,'$1').split(/[\s,;|]+/).filter(Boolean),h=clean(tk[0]);if(!h){bad++;return}var nums=[],ty='';tk.slice(1).forEach(function(t){var x=pn(t);if(x!==null)nums.push(x);else{var w=t.toLowerCase();if(/^rest/.test(w)||w==='r')ty='r';else if(/^bus/.test(w)||w==='b')ty='b';else if(/^pers|^people/.test(w)||w==='p')ty='p'}});if(!nums.length){bad++;return}if(!S[h]){S[h]={k:'story',d:Date.now(),n:'',m:0,f:0};fresh++}var v=S[h];v.fo=nums[0];if(nums.length>1)v.fg=nums[1];if(nums.length>2)v.po=nums[2];if(ty)v.t=ty;n++;put(h)});save();$('msg2').textContent=n?('Saved numbers for '+n+(fresh?' ('+fresh+' were new to the list)':'')+(bad?'. '+bad+' lines did not have a name and a number.':'.')):'I did not find a name with a number. Example: luxeteakco 12.4K 380 210';if(n)$('nums').value=''});
+$('q').addEventListener('input',function(){lim=40;drawAud()});$('sort').addEventListener('change',function(){sortBy=this.value;lim=40;drawAud()});
+function pull(){if(!window.RR||!RR.signedIn())return;RR.db('GET','ig_viewers').then(function(r){if(r.status===200){DBOK=true;var j=r.json||{};Object.keys(j).forEach(function(k){var h=uk(k),v=j[k];if(v&&v.k&&!S[h])S[h]=unpack(v)});save();Object.keys(S).forEach(function(h){if(!(fk(h) in j))put(h)});drawAll();status('Saved in your database.')}else{status('Saved on this phone. The database step is not done yet, so it is not in your database.')}}).catch(function(){status('Saved on this phone.')})}
+load();chips();showTab('aud');status('Saved on this phone.');setTimeout(pull,600);setTimeout(pull,4000);
 })();</script>
 <script src="/key-platform/brandbar.js" defer></script>
 </body></html>
