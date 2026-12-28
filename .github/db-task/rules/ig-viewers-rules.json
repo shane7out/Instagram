@@ -1,0 +1,16 @@
+{
+ "ig_viewers": {
+  ".read": "auth != null && auth.uid == '__OWNER_UID__'",
+  ".write": "auth != null && auth.uid == '__OWNER_UID__'",
+  "$h": {
+   ".validate": "newData.hasChildren(['k','d']) && newData.child('k').isString() && newData.child('k').val().length <= 12 && newData.child('d').isNumber() && (!newData.child('n').exists() || (newData.child('n').isString() && newData.child('n').val().length <= 200)) && (!newData.child('m').exists() || newData.child('m').isNumber())",
+   "k": {},
+   "d": {},
+   "n": {},
+   "m": {},
+   "$other": {
+    ".validate": false
+   }
+  }
+ }
+}

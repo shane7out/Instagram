@@ -36,3 +36,8 @@ curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --spe
 - Run on the Mac (after owner-login is done and you say go): `curl -fsSL "https://raw.githubusercontent.com/shane7out/Instagram/claude/master-file-e6ofy0/.github/db-task/mac/deploy-kr-redeems.sh?cb=$(date +%s)" | bash`
 - It adds one small section (kr_redeems): anyone can add a redeem record (6 digit code, amount, business, time; no name or email), only you can read them. It checks itself and puts your old rules back if anything fails.
 - After that, each time a signed-in guest taps Redeem, the Treasury page (PIN) shows the business wallet totals and the latest redeems.
+
+## Added 2026-12-28: Stories and reels list (people who follow you or watch your stories and reels)
+- The page is https://keytechnologies.si/story-viewers.html (PIN). It is linked in your control center (key-owner) as "Stories and reels". Until the Mac step it saves on your phone only.
+- Mac command (after owner-login is done and you say go): `curl -fsSL "https://raw.githubusercontent.com/shane7out/Instagram/claude/master-file-e6ofy0/.github/db-task/mac/deploy-ig-viewers.sh?cb=$(date +%s)" | bash`
+- It adds one section (ig_viewers) that only you can read or write. The names are never put in the public repo.
