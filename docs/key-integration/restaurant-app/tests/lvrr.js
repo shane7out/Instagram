@@ -231,6 +231,18 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok(nearN >= 1 && nearN < allN && !(await p.$eval('#credits .gwrap[data-r=vitos-tacos]', e => e.hidden)), w + ' Cards near me with 1 mile keeps Vito\'s Tacos and hides the far ones (' + nearN + ' of ' + allN + ')');
     await p.click('#nearAll'); await p.waitForTimeout(300);
     ok((await p.$$eval('#credits .gwrap:not(.kr)', a => a.filter(n => !n.hidden).length)) === allN && !(await p.$eval('#nearBar #nearMe', e => e.hidden)), w + ' Show all cards brings every card back');
+    // receipt upload: mocked database and email alert
+    let rcpBody = null;
+    await p.route('**/key_leads/leads.json', async r => { rcpBody = r.request().postData(); await r.fulfill({ status: 200, contentType: 'application/json', body: '{"name":"x"}' }) });
+    await p.route('https://formspree.io/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
+    await p.click('#rcpBtn'); await p.waitForSelector('.rcp #rcA');
+    await p.click('.rcp .rbtn'); ok(/total on the receipt/i.test(await p.textContent('.rcp .rcst')), w + ' receipt upload asks for the total first');
+    await p.fill('#rcA', '100'); await p.fill('#rcC', 'guest@example.com'); await p.click('.rcp .rbtn'); ok(/add the receipt/i.test(await p.textContent('.rcp .rcst')), w + ' receipt upload asks for the receipt file');
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64');
+    await p.setInputFiles('#rcF', { name: 'receipt.png', mimeType: 'image/png', buffer: png }); await p.waitForFunction(() => /Ready/.test(document.querySelector('.rcp .rcst').textContent));
+    await p.click('.rcp .rbtn'); await p.waitForSelector('.rcp', { state: 'detached', timeout: 8000 });
+    ok(!!rcpBody && /kr-receipt/.test(rcpBody) && /"amount":10000/.test(rcpBody) && /receiptImage/.test(rcpBody), w + ' sending a receipt saves a kr-receipt lead with the amount and the picture');
+    await p.waitForSelector('#ktThanks', { timeout: 4000 }).catch(() => {}); if (await p.$('#ktThanks')) await p.click('#ktThanks .ktc');
     await p.evaluate(() => window.scrollTo(0, 0));
     ok(!!(await p.$('#credits .gwrap.kr .krredeem')), w + ' the Key Rewards card has a Tap to redeem button');
     await p.click('#credits .gwrap.kr .krredeem'); await p.waitForSelector('.rov .rbtn');

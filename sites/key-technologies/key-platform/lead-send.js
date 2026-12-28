@@ -55,7 +55,7 @@
       // drop Firebase server-timestamp placeholders, e.g. {".sv":"timestamp"}
       if (v && typeof v === 'object' && !Array.isArray(v) && v['.sv']) continue;
       // a resume photo is kept in the private lead list only; the alert email just says it came with one
-      if (k === 'resumeImage') { m.resumeAttached = 'yes, open the lead in the lead list to see it'; continue; }
+      if (k === 'resumeImage' || k === 'receiptImage') { m.resumeAttached = 'yes, open the lead in the lead list to see it'; continue; }
       m[k] = v;
     }
     if (extra) for (k in extra) m[k] = extra[k];
