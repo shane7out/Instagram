@@ -231,7 +231,10 @@ $('addn').addEventListener('click',function(){var n=0,bad=0,fresh=0;String($('nu
 ['fol','where','age','posts','rate','fw'].forEach(function(k){$('f_'+k).addEventListener('change',function(){F[k]=this.value;lim=40;drawAud()})});$('demoOn').addEventListener('click',function(){setDemo(true)});$('demoOff').addEventListener('click',function(){setDemo(false)});
 $('q').addEventListener('input',function(){lim=40;drawAud()});$('sort').addEventListener('change',function(){sortBy=this.value;lim=40;drawAud()});
 function pull(){if(DEMO||!window.RR||!RR.signedIn())return;RR.db('GET','ig_viewers').then(function(r){if(r.status===200){DBOK=true;var j=r.json||{};Object.keys(j).forEach(function(k){var h=uk(k),v=j[k];if(v&&v.k&&!S[h])S[h]=unpack(v)});save();Object.keys(S).forEach(function(h){if(!(fk(h) in j))put(h)});drawAll();status('Saved in your database.')}else{status('Saved on this phone. The database step is not done yet, so it is not in your database.')}}).catch(function(){status('Saved on this phone.')})}
-load();chips();showTab('aud');status('Saved on this phone.');setTimeout(pull,600);setTimeout(pull,4000);if(/[?&]demo=1/.test(location.search))setDemo(true);
+function seedLoad(){if(DEMO)return;var KEY='ig_seed_v1';try{if(localStorage.getItem(KEY))return}catch(e){}
+ fetch('/key-platform/ig-seed-b4bfdb4db5b6e67669f32c1f.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.names)return;var d=Date.parse(j.day+'T12:00:00-08:00')||Date.now(),n=0;j.names.forEach(function(h){h=clean(h);if(h&&!S[h]){S[h]={k:'story',d:d,n:'',m:0,f:0};n++;put(h)}});save();try{localStorage.setItem(KEY,'1')}catch(e){}
+  if(n){status('Loaded '+n+' people automatically. Saved on this phone'+(DBOK?' and in your database.':'.'));}drawAll()}).catch(function(){})}
+load();chips();showTab('aud');seedLoad();status('Saved on this phone.');setTimeout(pull,600);setTimeout(pull,4000);if(/[?&]demo=1/.test(location.search))setDemo(true);
 })();</script>
 <script src="/key-platform/brandbar.js" defer></script>
 </body></html>
