@@ -176,7 +176,7 @@ button.hub{cursor:pointer;padding:0;transition:transform .15s ease}button.hub:ho
 .cmpcol .gkey,.cmpcol .gsub,.cmpcol .gx{display:none!important}
 .cmpcol .gcard.gold .gbot{left:12px!important;right:10px!important;bottom:8px!important}.cmpcol .gbot .ga{font-size:19px!important}
 .cmpcol .gin{inset:5px}
-.scr{position:relative;height:56px;margin:6px 0;border-radius:8px;border:1.5px dashed currentColor;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.scr{position:relative;height:56px;margin:6px 0;border-radius:10px;border:1px solid rgba(40,30,0,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 3px rgba(40,30,0,.2);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .scr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:6px;cursor:grab}
 .scode{font:700 28px/1 -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif;letter-spacing:.08em}.scode.sm{font-size:16px;letter-spacing:0}
 .scr.open{border-style:solid}
@@ -294,6 +294,19 @@ h1{font-size:clamp(22px,6vw,25px)!important}.dek{font-size:14px!important}.khl l
 <div class="sortbar"><select id="sortSel" aria-label="Order your cards"><option value="new">Newest first</option><option value="soon">Soonest to expire</option><option value="late">Latest to expire</option><option value="high">Highest value</option><option value="name">Name, A to Z</option><option value="zname">Name, Z to A</option><option value="mine">My own order</option></select></div>
  <div class="nearbar" id="nearBar"><button type="button" class="btn alt" id="nearMe">Cards near me</button><div id="nearCtl" hidden><label for="cardMi" id="cardMiL">Within 10 miles of me</label><input type="range" id="cardMi" min="1" max="50" value="10" step="1" aria-label="Miles from me"><button type="button" class="lnk sml" id="nearAll">Show all cards</button></div><p class="nearmsg" id="nearMsg" role="status"></p></div>
  <p class="walhint">Tap a card to open it. Press and hold to move it.</p><div id="credits" class="cards"></div>
+<section class="card spin" id="spin" aria-labelledby="sph">
+ <h2 id="sph">Spin to win more Key Rewards</h2>
+ <p class="spon">Sponsored by Las Vegas Restaurants</p>
+ <p class="subx">Spin the wheel to add to your Key Rewards, from $1 to $50. Come back and spin again: the first wait is 24 hours, then 3 days, then 7 days.</p>
+ <p class="odds" id="odds"></p>
+ <div class="steps" aria-hidden="true"><div class="step"><div class="ill"><div class="mini"></div></div>Spin</div><div class="step"><div class="ill"><div class="coinb"><img src="/brand/key-bar.svg" alt="" aria-hidden="true" style="display:block;width:30px;height:auto"></div></div>Win Key Rewards</div><div class="step"><div class="ill"><div class="clk"></div></div>Come back</div></div>
+ <div class="wheelbox"><div class="ptr"></div><svg id="wheel" viewBox="0 0 300 300" role="img" aria-label="Prize wheel"></svg><button type="button" class="hub" id="hub" aria-label="Spin the wheel"><img src="/brand/key-bar.svg" alt="" aria-hidden="true" style="display:block;width:30px;height:auto"></button></div>
+ <button class="btn" id="spinBtn" type="button">Spin the wheel</button>
+ <p class="spinmsg" id="spinMsg" role="status"></p>
+ <div id="winpop" hidden></div>
+ <p class="fine">No purchase needed to play. Key Rewards have no cash value. The prizes and odds here are for the demo.</p>
+</section>
+
 <section class="krwild krearn" aria-label="How to earn Key Rewards"><h2>How to earn more Key Rewards</h2><ul class="kre"><li><b>Show up.</b> Come to the events we invite you to.</li><li><b>Upload your receipts.</b> Send a photo, a screenshot or a PDF. We check each one, then add your Key Rewards. The more you spend, the more you get.</li><li><b>Redeem.</b> Tap Redeem at a business and show the code.</li></ul><button type="button" class="btn alt rcpBtn" id="rcpBtn">Upload a receipt</button><p class="krex">Example: spend $100 at a business that takes part, and you get $10 back in Key Rewards.</p></section>
 <section class="krwild" aria-label="Your wild card"><h2>Your wild card</h2><p>Key Rewards work at any business that takes part, not just restaurants, so use them wisely. Use them together with a business&rsquo;s own card when you visit.</p><p>Holding Key Rewards makes you part of the Las Vegas restaurant community.</p><p>We are planning giveaways, parties, VIP and special events, and restaurant meetups where you can use them too.</p><p>You can also shop with your Key Rewards at the <a href="/key-rewards-marketplace.html">Key Rewards Marketplace</a>. We are building it out, and we plan to let other people list their own items there too.</p><p>You can also use Key Rewards in <a href="/key-game.html">the Key Game</a>, our virtual world. It starts in Las Vegas, and you can unlock more places and claim virtual restaurants. Try the demo.</p><p>An auction site is planned as well, where you will be able to bid with your Key Rewards on items other people list.</p><p>Want to be part of it, or have an idea? <a href="/index.html#contact">Share it with us</a>. We are looking forward to building this into something really big.</p></section>
 <p class="krjoin">Your business here? <a href="/index.html#contact">Contact us</a>. We would love to work with you.</p>
@@ -348,7 +361,7 @@ h1{font-size:clamp(22px,6vw,25px)!important}.dek{font-size:14px!important}.khl l
 <section id="wallet" aria-labelledby="wh">
  <p class="demob" id="demoBanner"><b>This is a demo.</b> Tap a card to turn it over, scratch the panel to see how it works, then join to keep your own cards.</p>
  <div class="ucard" id="ucard" role="group" aria-label="Your Key Rewards card">
-  <div class="gin"></div><div class="shine"></div><div class="ut"><span class="wk">Key Rewards</span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></div>
+  <div class="gin"></div><div class="shine"></div><div class="ut"><span class="wk">Key Rewards</span><img class="gkimg" src="/brand/key-bar.svg" alt="" aria-hidden="true"></div>
   <button type="button" class="un" id="uname">Your name here</button>
   <div class="uany">Works at any business or event</div>
   <div class="ub2"><small>Your credit</small><b id="tot">$0.00</b></div>
@@ -387,18 +400,7 @@ h1{font-size:clamp(22px,6vw,25px)!important}.dek{font-size:14px!important}.khl l
 </div>
 <div id="list" class="ylist"></div>
 
-<section class="card spin" id="spin" aria-labelledby="sph">
- <h2 id="sph">Spin to win more Key Rewards</h2>
- <p class="spon">Sponsored by Las Vegas Restaurants</p>
- <p class="subx">Spin the wheel to add to your Key Rewards, from $1 to $50. Come back and spin again: the first wait is 24 hours, then 3 days, then 7 days.</p>
- <p class="odds" id="odds"></p>
- <div class="steps" aria-hidden="true"><div class="step"><div class="ill"><div class="mini"></div></div>Spin</div><div class="step"><div class="ill"><div class="coinb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></div></div>Win Key Rewards</div><div class="step"><div class="ill"><div class="clk"></div></div>Come back</div></div>
- <div class="wheelbox"><div class="ptr"></div><svg id="wheel" viewBox="0 0 300 300" role="img" aria-label="Prize wheel"></svg><button type="button" class="hub" id="hub" aria-label="Spin the wheel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f3c94b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg></button></div>
- <button class="btn" id="spinBtn" type="button">Spin the wheel</button>
- <p class="spinmsg" id="spinMsg" role="status"></p>
- <div id="winpop" hidden></div>
- <p class="fine">No purchase needed to play. Key Rewards have no cash value. The prizes and odds here are for the demo.</p>
-</section>
+
 
 <div class="card" id="joinus">
  <h2>Own a business?</h2>
@@ -422,6 +424,8 @@ function usd(c){return '$'+(c/100).toFixed(2)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var S=null;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 if(!S||!S.joined)S=null;
+window.foilPaint=function foilPaint(cx,W,H,label){var gr=cx.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#aeb4bb');gr.addColorStop(.22,'#e9ecef');gr.addColorStop(.5,'#c3c8ce');gr.addColorStop(.78,'#eef0f2');gr.addColorStop(1,'#a3a9b0');cx.fillStyle=gr;cx.fillRect(0,0,W,H);cx.save();cx.globalAlpha=.16;cx.strokeStyle='#fff';cx.lineWidth=1.2;for(var x0=-H;x0<W;x0+=10){cx.beginPath();cx.moveTo(x0,H);cx.lineTo(x0+H,0);cx.stroke()}cx.restore();
+  var ls=String(label).split('\n'),fs=Math.round(H*(ls.length>1?.27:.34));cx.font='800 '+fs+'px -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif';cx.textAlign='center';cx.textBaseline='middle';ls.forEach(function(t,i){var y=H/2+(i-(ls.length-1)/2)*fs*1.15;cx.fillStyle='rgba(255,255,255,.6)';cx.fillText(t,W/2,y+1);cx.fillStyle='rgba(55,62,70,.82)';cx.fillText(t,W/2,y)})};
 function demoState(){var cr={},ex={},now=Date.now(),offs=(function(){var a=[0],k=1;while(a.length<60){a.push(k,-k);k++}return a})();R.forEach(function(r,i){if(!r.soon)cr[r.id]=r.welcome;ex[r.id]=now+((r.expiryDays||182)+offs[i%offs.length])*86400000});ex.shared=now+182*86400000;return{demo:true,name:'',joined:now,shared:SHARED0,credits:cr,exp:ex,done:{},act:[]}}
 function joined(){return !!S&&!S.demo}
 if(!S)S=demoState();S.shared=S.shared||0;S.credits=S.credits||{};S.exp=S.exp||{};S.done=S.done||{};S.act=S.act||[]
@@ -532,6 +536,7 @@ function drawWallet(){
  function mark(g){window.__mark=mark;window.__face=face;window.__bot=bot;var m=el('div','gkey');m.innerHTML='<img class="gkimg" src="/brand/key-bar.svg" alt="" aria-hidden="true">';g.appendChild(m)}
  function bot(g,amt,txt,exp){var b=el('div','gbot');b.appendChild(el('div','ga',amt));var x=el('div','gx');
   if(exp){x.appendChild(el('span','cdl','Expires'));x.appendChild(el('span','cd',new Date(exp).toLocaleDateString('en-US',{month:'long',year:'numeric'})))}else x.appendChild(el('span',null,txt));b.appendChild(x);g.appendChild(b)}
+ 
  function rnd6(){var a=new Uint32Array(1);try{crypto.getRandomValues(a)}catch(e){a[0]=Date.now()}return String(100000+(a[0]%900000))}
  function activate(r,wc,code){S.done[r.id]={at:Date.now(),amt:wc,code:code};S.credits[r.id]=0;var ern=Math.round(wc*EARN_PCT/100);S.shared=(S.shared||0)+ern;S.act.unshift({t:'Opened the '+usd(wc)+' card at '+r.name+' and earned '+usd(ern)+' in Key Rewards',d:when()});S.act=S.act.slice(0,20);save();try{if(joined())window.KTTrack&&KTTrack.event('lvrr:card-opened:'+r.id)}catch(e){}KEEP=r.id;drawWallet();KEEP=null}
  function scratchBox(r,wc,dn,gone){var b=el('div','scr');
@@ -539,8 +544,7 @@ function drawWallet(){
   if(gone||!wc){b.appendChild(el('div','scode sm',gone?'Expired':'Used'));return b}
   var code=rnd6();b.appendChild(el('div','scode',code));
   var W=300,H=56,cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.setAttribute('aria-hidden','true');b.appendChild(cv);var cx=cv.getContext('2d');
-  var gr=cx.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#b9bec4');gr.addColorStop(.5,'#e4e7ea');gr.addColorStop(1,'#9aa0a6');cx.fillStyle=gr;cx.fillRect(0,0,W,H);
-  cx.fillStyle='rgba(60,66,72,.75)';cx.font='700 15px -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('Scratch here to open your card',W/2,H/2);
+  window.foilPaint(cx,W,H,'Scratch here');
   var down=false,moves=0,done=false;
   function pt(e){var rc=cv.getBoundingClientRect();return{x:(e.clientX-rc.left)*W/rc.width,y:(e.clientY-rc.top)*H/rc.height}}
   function scr(e){try{window.__lvScratch()}catch(z){}var q=pt(e);cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(q.x,q.y,13,0,7);cx.fill();moves++;if(moves%6===0)check()}
@@ -603,9 +607,9 @@ function drawWallet(){
    var gr=cx.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#aeb4bb');gr.addColorStop(.22,'#e9ecef');gr.addColorStop(.5,'#c3c8ce');gr.addColorStop(.78,'#eef0f2');gr.addColorStop(1,'#a3a9b0');cx.fillStyle=gr;cx.fillRect(0,0,W,H);
    cx.globalAlpha=.16;cx.strokeStyle='#fff';cx.lineWidth=2;for(var x0=-H;x0<W;x0+=18){cx.beginPath();cx.moveTo(x0,H);cx.lineTo(x0+H,0);cx.stroke()}cx.globalAlpha=1;
    cx.fillStyle='rgba(255,255,255,.55)';cx.font='800 30px -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('Scratch here',W/2,H/2+2);cx.fillStyle='rgba(55,62,70,.82)';cx.fillText('Scratch here',W/2,H/2);
-   var tr=el('div','krt'),fg=el('div','krf');tr.setAttribute('aria-hidden','true');fg.setAttribute('aria-hidden','true');b.appendChild(tr);b.appendChild(fg);
+   
    var down=false,moves=0,done=false;function pt(e){var rc=cv.getBoundingClientRect();return{x:(e.clientX-rc.left)*W/rc.width,y:(e.clientY-rc.top)*H/rc.height}}
-   function scr(e){tr.remove();fg.remove();try{window.__lvScratch()}catch(z){}var q=pt(e);cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(q.x,q.y,24,0,7);cx.fill();moves++;if(moves%6===0)chk()}
+   function scr(e){try{window.__lvScratch()}catch(z){}var q=pt(e);cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(q.x,q.y,24,0,7);cx.fill();moves++;if(moves%6===0)chk()}
    function chk(){if(done)return;var d=cx.getImageData(0,0,W,H).data,c=0,n=0;for(var i=3;i<d.length;i+=64){n++;if(d[i]<40)c++}if(c/n>.42){done=true;S.inviteOpen=true;save();cv.remove();b.classList.add('open');mail.hidden=false;lab.hidden=true}}
    cv.addEventListener('pointerdown',function(e){down=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}e.stopPropagation();scr(e)});
    cv.addEventListener('pointermove',function(e){if(down){e.preventDefault();scr(e)}});
@@ -714,25 +718,27 @@ window.__lvScratch=function(){var a=ctx();if(!a)return;var t=performance.now();i
 })();
 (function(){
 /* Two demos on the main page: scratch a sample card, and see how a gift card is sent. Nothing is saved and no payment is taken. */
-var live0=live(),KEYSVG='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg>';
+var live0=live(),KEYSVG='<img class="gkimg" src="/brand/key-bar.svg" alt="" aria-hidden="true">';
 function code6(){var a=new Uint32Array(1);try{crypto.getRandomValues(a)}catch(e){a[0]=Date.now()}return String(100000+(a[0]%900000))}
 function card(name,amt,sub,cls){var g=el('div','gcard gold '+(cls||''));g.appendChild(el('div','gin'));var tp=el('div','gtop');tp.appendChild(el('b',null,name));g.appendChild(tp);var k=el('div','gkey');k.innerHTML=KEYSVG;g.appendChild(k);if(sub){var s=el('div','gsub2',sub);g.appendChild(s)}var bt=el('div','gbot');bt.appendChild(el('div','ga',amt));bt.appendChild(el('div','gx','Never expires'));g.appendChild(bt);return g}
 /* 1. the scratch card */
 var host=$('tryHost');
-function drawTry(){host.textContent='';var biz=live0[0]||{name:'Your business'},code=code6(),g=card(biz.name,usd(500),'','try'),sc=el('div','scr'),W=300,H=64;
+function drawTry(){host.textContent='';var biz=live0[0]||{name:'Your business'},code=code6(),g=el('div','gcard gold back'),sc=el('div','scr'),W=300,H=64;g.appendChild(el('div','gin'));g.appendChild(el('h3',null,'KeyTechnologies.si'));g.appendChild(el('p',null,'Tap Redeem at the business, then scratch to show your code.'));g.appendChild(el('p','rul','Worth '+usd(500)+'. Used once. Never expires. No cash value.'));
  sc.appendChild(el('div','scode',code));var c=document.createElement('canvas');c.width=W;c.height=H;c.setAttribute('aria-label','Scratch panel. Swipe your finger over it to reveal the sample code.');sc.appendChild(c);g.appendChild(sc);host.appendChild(g);
- var x=c.getContext('2d'),gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#b9bec4');gr.addColorStop(.5,'#e8ebee');gr.addColorStop(1,'#9aa0a6');x.fillStyle=gr;x.fillRect(0,0,W,H);
- for(var i=0;i<140;i++){x.fillStyle='rgba(255,255,255,'+(.1+Math.random()*.25)+')';x.fillRect(Math.random()*W,Math.random()*H,2+Math.random()*10,1)}
- x.fillStyle='rgba(60,66,72,.8)';x.font='700 16px -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Scratch here with your finger',W/2,H/2);
+ var x=c.getContext('2d');window.foilPaint(x,W,H,'Scratch here');var demoOn=true,demoT=0;function hideHow(){demoOn=false;clearTimeout(demoT)}
+ function paintFoil(){x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);window.foilPaint(x,W,H,'Try it yourself\nScratch here')}
+ function runDemo(){if(!demoOn||done)return;var t0=performance.now(),dur=1500,pts=[];for(var r=0;r<3;r++){for(var k=0;k<=10;k++){var fx=r%2?1-k/10:k/10;pts.push([30+fx*(W-60),12+r*(H-24)/2.2])}}var last=0;
+  (function stepD(now){if(!demoOn||done)return;var u=Math.min(1,(now-t0)/dur),upto=Math.floor(u*(pts.length-1));x.globalCompositeOperation='destination-out';for(var i=last;i<=upto;i++){x.beginPath();x.arc(pts[i][0],pts[i][1],14,0,7);x.fill()}last=upto;if(u<1)requestAnimationFrame(stepD);else demoT=setTimeout(function(){if(demoOn&&!done)paintFoil()},900)})(t0)}
+ try{var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();demoT=setTimeout(runDemo,500)}},{threshold:.7});io.observe(sc)}catch(e){}
  var down=false,n=0,done=false,msg=$('tryMsg');
  function pt(e){var r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
  function sc2(e){try{window.__lvScratch()}catch(z){}var q=pt(e);x.globalCompositeOperation='destination-out';x.beginPath();x.arc(q.x,q.y,15,0,7);x.fill();if(++n%5===0)chk()}
  function chk(){if(done)return;var d=x.getImageData(0,0,W,H).data,k=0,m=0;for(var i=3;i<d.length;i+=64){m++;if(d[i]<40)k++}if(k/m>.4){done=true;sc.classList.add('open');c.style.transition='opacity .4s';c.style.opacity='0';setTimeout(function(){c.style.display='none'},450);msg.textContent='Your sample code is '+code+'. A real card has its own code that works once.';var b=el('button','btn alt','Try another card');b.type='button';b.style.marginTop='10px';b.addEventListener('click',function(){msg.textContent='';drawTry()});host.appendChild(b)}}
- c.addEventListener('pointerdown',function(e){down=true;try{c.setPointerCapture(e.pointerId)}catch(z){}e.preventDefault();sc2(e)});
+ c.addEventListener('pointerdown',function(e){down=true;hideHow();try{c.setPointerCapture(e.pointerId)}catch(z){}e.preventDefault();sc2(e)});
  c.addEventListener('pointermove',function(e){if(down){e.preventDefault();sc2(e)}});
  c.addEventListener('pointerup',function(){down=false;chk()});c.addEventListener('pointercancel',function(){down=false});
  c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();x.globalCompositeOperation='destination-out';x.fillRect(0,0,W,H);done=false;chk()}});c.tabIndex=0}
-if(host)drawTry();
+if(host){drawTry();var again=el('button','btn alt rcpBtn','Try it again');again.type='button';again.addEventListener('click',function(){drawTry();var m=$('tryMsg');if(m)m.textContent=''});host.parentNode.insertBefore(again,host.nextSibling)}
 /* 2. send a gift card */
 var form=$('buyForm');if(form){var AM=[1000,2500,5000,10000],amt=2500,sel=el('select');sel.id='bgBiz';sel.setAttribute('aria-label','Business');live0.forEach(function(r){var o=el('option',null,r.name);o.value=r.id;sel.appendChild(o)});
  var l1=el('label',null,'Business');l1.setAttribute('for','bgBiz');form.appendChild(l1);form.appendChild(sel);

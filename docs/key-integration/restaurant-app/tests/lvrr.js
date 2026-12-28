@@ -142,7 +142,7 @@ const joinFill = async (p, first) => { await p.fill('#nm', first); await p.fill(
     ok(/^\d{6}$/.test((await p.textContent('.gwrap[data-r=johnnymacs] .scode')).trim()), w + ' scratching reveals a 6 digit code');
     ok(!(await p.$('.gwrap[data-r=johnnymacs] canvas')) && (await p.textContent('#tot')) === '$10.50', w + ' a scratched card cannot be opened again; the total drops by the card and gains 10% in Key Rewards');
     await p.click('#credits .gwrap.kr .gflip'); await p.waitForTimeout(300);
-    ok(!!(await p.$('.krb .krs canvas')) && /you get one/i.test(await p.textContent(".krb .krl")) && !!(await p.$('.krb .krf')), w + ' the Key Rewards card back has a Scratch here strip with the little finger showing how, and says it is one invite only');
+    ok(!!(await p.$('.krb .krs canvas')) && /you get one/i.test(await p.textContent(".krb .krl")), w + ' the Key Rewards card back has a Scratch here strip, and says it is one invite only');
     ok((await p.$eval('.krb .krm', e => e.hidden)), w + ' the invite cannot be sent before scratching');
     ok(/Key Rewards \$5\.50/.test(await p.textContent('#ucard')) && /Key Rewards/.test(await p.textContent('#credits')), w + ' opening a card earns $0.50 in Key Rewards (a Key Rewards card appears)');
     await p.reload(); await p.waitForSelector('#wallet:not([hidden])'); ok(!(await p.$('.gwrap[data-r=johnnymacs] canvas')) && /^\d{6}$/.test((await p.textContent('.gwrap[data-r=johnnymacs] .scode')).trim()), w + ' an opened card stays opened after a reload');
