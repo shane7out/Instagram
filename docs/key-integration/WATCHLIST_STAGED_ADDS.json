@@ -70,7 +70,7 @@
   "notes": "Own profile screenshot 2026-12-27; also seen on @ninser_the_foodie. Not in Sept 2026 backup. Staged."
  },
  {
-  "name": "Pop Caf\u00e9",
+  "name": "Pop Café",
   "instagram": "@popcafe.vegas",
   "cuisine": "Cafe (matcha, coffee, pizza)",
   "address": "Chinatown, Las Vegas",
@@ -98,5 +98,15 @@
   "email": "",
   "owner": "",
   "notes": "Own profile screenshot 2026-12-27. Not in Sept 2026 backup. Their hiring post lists a business email; not copied. Staged."
+ },
+ {
+  "name": "Horizon Shine Coffee Co",
+  "instagram": "@horizonshinecoffee",
+  "cuisine": "Coffee shop (breakfast sandwiches, handcrafted coffee)",
+  "address": "709 E Horizon Dr, Henderson, NV",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "Own profile screenshot 2026-12-27. Also found by the nearby businesses search as The Coffee Class (725-214-4191 per the map data, not copied here). Check it against the database before adding. Staged."
  }
 ]

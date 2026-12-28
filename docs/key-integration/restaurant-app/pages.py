@@ -236,6 +236,8 @@ def build_pages(b, ctx, out, render, apply_theme, check_words, harden_csp, tdir)
         dd = det.get(x['id'], {}).get('d', '')
         ttl = '%s, %s | %s' % (x['name'], town0.replace(', ', ' '), name)
         ds = ('%s at %s in %s: %s. %s Order ahead or call %s.' % (x['name'], legal, town0, _price(x['cents']), (dd.rstrip('.') + '.') if dd else '', b['phone'])).replace('  ', ' ')
+        ttl = ttl.replace('"', '\u201d')  # an inch mark (6") must not close the quote of the page title and description tags
+        ds = ds.replace('"', '\u201d')
         spec.append((x['slug'] + '.html', x['name'], 'dish', (lambda x=x: dish_body(x)), ttl, ds[:300]))
     spec += [('events.html', 'Events', 'events', events_body, 'Events, specials and happy hour | %s' % legal, 'Weekly specials, happy hour and live music at %s.' % legal),
              ('catering.html', 'Catering', 'catering', catering_body, 'Catering and big groups | %s' % legal, 'Plan catering or a big group with %s. Tell us about your event and a person will call you.' % legal),

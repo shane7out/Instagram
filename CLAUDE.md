@@ -348,3 +348,5 @@ every coupon expires within 30 days, no PIN changes, and nothing live in the dat
 
 - 2026-12-27 (Shane): the NEARBY BUSINESSES tool (johnny-macs-demo/crm.html) is INTERNAL for Shane only and pulls real businesses from OpenStreetMap (overpass-api.de and nominatim, both approved; credit "OpenStreetMap contributors"). Do NOT use Google Places for anything that is saved: Google's policy allows storing only the place ID, not names, phones or addresses, so saved lists, a database or texting/email lists cannot come from it. Never put a key in the repo. Competitor screenshots Shane sends are reference data: write our own offers, never copy theirs.
 
+- 2026-12-28 (Shane: "People have a really small time span... anything that's slow will get them to fall off"): every animation, intro, zoom, load and transition people watch must be QUICK: a few seconds in total, the point first, nothing to wait through. The Key Rewards Earth now dives from space to the Las Vegas Strip in about 6 seconds. Apply the same speed to every new animation, video intro and screen.
+

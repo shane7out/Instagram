@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><style>html,body{background:#e9f3ed}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0boFl8gWHpRPVHkAythR3y9OUH2EpYhRcTtPcptOoCM=' 'sha256-KlpMoSi+noHsM4jhUc5gyV53pANKilr5oInSx79M5+w=' 'sha256-bYhrW0dXI8uCoHXww57tF0upAYzs+Tzyxa1xYQXlPKQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://overpass-api.de https://nominatim.openstreetmap.org; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1me+AXAg+3n6Witenvi/cpXNQnllqxN1MnteqPihTcQ=' 'sha256-gRszBdOFZXRZBRXfLSc6Ogn1IAdI0tlNOKlUYJ9zXY0=' 'sha256-bYhrW0dXI8uCoHXww57tF0upAYzs+Tzyxa1xYQXlPKQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://overpass-api.de https://nominatim.openstreetmap.org; base-uri 'none'; form-action 'none';">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Johnny Mac's Nearby businesses | KeyTechnologies.si</title>
@@ -48,7 +48,8 @@ select{font-size:15px!important;padding-right:6px!important}input,select,textare
 @media (max-width:380px){.two{grid-template-columns:1fr}}
 </style>
 <script src="/key-platform/rr-auth.js?v=faceid2"></script><script>/* Owner pages ask for the PIN first (Shane 2026-12-25: "I don't want anybody to just stumble across it"). The page stays hidden until the PIN is right; the session lives in this tab only. The PIN is the same master PIN as the other owner pages (rr-auth.js). NOTE: this keeps people from wandering in; the real protection of live data is the database rules plus the PIN account. */
-(function(){var NAME="Johnny Mac's";document.documentElement.classList.add('ktgate');var st=document.createElement('style');st.textContent='html.ktgate body>*:not(#rrGate){visibility:hidden!important}html.ktgate{background:#0c3a20}';document.head.appendChild(st);
+(function(){/* Security (2026-12-28): a private page must never be shown inside someone else's page (clickjacking): if it is framed, it takes over the whole window. */try{if(window.top!==window.self)window.top.location=window.self.location}catch(e){document.documentElement.style.display='none'}
+var NAME="Johnny Mac's";document.documentElement.classList.add('ktgate');var st=document.createElement('style');st.textContent='html.ktgate body>*:not(#rrGate){visibility:hidden!important}html.ktgate{background:#0c3a20}';document.head.appendChild(st);
 function openUp(){document.documentElement.classList.remove('ktgate');try{window.dispatchEvent(new Event('ktpin-ok'))}catch(e){}}
 function start(){if(!window.RR){setTimeout(start,100);return}if(RR.signedIn()){openUp();return}RR.gate({title:NAME+' owner',sub:'Type your PIN.',email:RR.TREASURER.email,salt:RR.TREASURER.salt,onOK:openUp})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
@@ -110,10 +111,10 @@ function dbFlush(){if(!signed())return;if(flushing){again=true;return}var p=pend
 function flushSoon(){clearTimeout(flT);flT=setTimeout(dbFlush,400)}
 function dbSave(r){if(r.g){var Ls=SL(r.loc),ex=Ls._extra||[];if(!ex.some(function(e){return e.num===r.num})){ex.push(r);Ls._extra=ex;sv(Ls)}}markPend(r);flushSoon()}
 function dbDelete(r){markPend(r);flushSoon()}
-function dbPull(){if(pulled||!signed())return;pulled=true;RR.db('GET',DBP).then(function(res){if(res.status!==200){showDb(dbMsg(res));return}var all=res.json||{},n=0;
+function dbPull(){if(pulled||!signed())return;pulled=true;RR.db('GET',DBP).then(function(res){if(res.status!==200){showDb(dbMsg(res));return}var all=res.json||{},n=0,pend=pendGet();
  Object.keys(all).forEach(function(l){if(!LOCS[l])return;var o=SL(l);Object.keys(all[l]||{}).forEach(function(k){var d=all[l][k];if(!d||!d.r)return;var r=d.r,row=rowBy(l,k);
    if(!row){r.num=+r.num;if(r.g)r.g=true;else delete r.g;(o._extra=o._extra||[]).push(r);DATA.push(r);o[r.num]=d.x||{};n++}
-   else if((d.up||0)>((o[row.num]||{}).up||0)){o[row.num]=d.x||{};n++}});sv(o)});
+   else if(!(pend[l]&&pend[l][k])&&(d.up||0)>((o[row.num]||{}).up||0)){o[row.num]=d.x||{};n++}});sv(o)});
  try{dbFlush()}catch(e){}if(n){refresh();toast('Loaded '+n+' from the database')}var sn=$('dbSt');if(sn&&!sn.textContent)sn.textContent='Connected to the database.'})}
 function dbStart(){dbPull();dbFlush()}
 window.addEventListener('ktpin-ok',dbStart);
@@ -148,10 +149,19 @@ function draw(){var L=$('list');L.textContent='';var q=$('q').value.trim().toLow
  if(res){$('found').textContent=rows.length+(rows.length===1?' business':' businesses')+(ZM?' in ZIP '+ZIPQ+' (saved to the '+(LOCS[lc]||'')+' list when you press Save)':' within '+rad+(rad===1?' mile':' miles')+where)+'. Press Save on the ones you want.';
   if(!rows.length)L.appendChild(el('div','card muted',fOn()?'No businesses match these filters. Turn one off to see more.':(ZM?'Nothing new in this ZIP code. Try a different ZIP code or kind of business.':'Nothing new within '+rad+(rad===1?' mile':' miles')+'. Try a bigger distance.')));
   else{var ra=el('div','row'),sb=btn('','Save all '+rows.length,function(){bulkSave(rows,sb)});if(SAVING)sb.disabled=true;ra.appendChild(sb);L.appendChild(ra)}
-  rows.slice(0,SHOWN).forEach(function(r){drawResult(r,L)});moreBtn(L,rows.length);return}
+  rows.slice(0,SHOWN).forEach(function(r){drawResult(r,L)});moreBtn(L,rows.length);revKick(rows.slice(0,SHOWN));return}
  $('found').textContent=rows.length+(rows.length===1?' saved business':' saved businesses')+(lc==='all'?'':' near '+(LOCS[lc]||''));if(!rows.length)L.appendChild(el('div','card muted',fOn()?'No saved businesses match these filters. Turn one off to see more.':'Nothing saved here yet. Press Search, then Save the businesses you want.'));
  if(rows.length){var rx=el('div','row');var cur=filt!=='all'||fOn()||!!q;rx.appendChild(btn('alt',cur?'Download this list ('+rows.length+')':'Download a copy ('+SAVED().length+')',function(){exportCsv(cur?rows:null)}));L.insertBefore(rx,L.firstChild)}
- rows.slice(0,SHOWN).forEach(function(r){drawSaved(r,L)});moreBtn(L,rows.length)}
+ rows.slice(0,SHOWN).forEach(function(r){drawSaved(r,L)});moreBtn(L,rows.length);revKick(rows.slice(0,SHOWN))}
+/* Full addresses (Shane 2026-12-27: 'I want the full address, I don't want to say show on the map'): when the map has no street address for a business, its spot is turned into an address by Nominatim (already approved), one lookup a second, only for the cards showing, remembered for next time. */
+var REVQ=[],REVBUSY=false,STATES={'US-NV':'NV','US-UT':'UT'};
+function needAddr(r){return r.g&&(!r.addr||r.addr==='Address not listed')&&r.la!=null&&r.lo!=null&&!r.revTried}
+function fmtRev(a){if(!a)return '';var st=((a['ISO3166-2-lvl4']||'').split('-')[1])||'',c=a.city||a.town||a.village||a.suburb||a.hamlet||a.county||'',st1=[a.house_number,a.road].filter(Boolean).join(' '),z=[st,a.postcode].filter(Boolean).join(' ');return [st1,c,z].filter(Boolean).join(', ')}
+function revKick(rows){rows.forEach(function(r){if(needAddr(r)&&REVQ.indexOf(r)<0)REVQ.push(r)});if(!REVBUSY&&REVQ.length)revRun()}
+async function revRun(){REVBUSY=true;try{while(REVQ.length){var r=REVQ.shift();if(!needAddr(r))continue;var key=r.la+','+r.lo,c=rd(K+'_rev'),ad=c[key];
+  if(!ad){try{var g=await fetch('https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&addressdetails=1&lat='+r.la+'&lon='+r.lo,{headers:{'Accept':'application/json'}});if(g.ok){var j=await g.json();ad=fmtRev(j&&j.address);if(ad){c[key]=ad;try{localStorage.setItem(K+'_rev',JSON.stringify(c))}catch(e){}}}}catch(e){}await new Promise(function(z){setTimeout(z,1100)})}
+  if(ad){r.addr=ad;var zz=/\b(\d{5})\b/.exec(ad);if(zz&&!r.zp)r.zp=zz[1];if(savedOf(r)){markPend(r);sv(SL(r.loc));flushSoon()}}else r.revTried=1;
+  [].forEach.call(document.querySelectorAll('.biz[data-num="'+r.num+'"] a[data-rev]'),function(a){if(ad){a.textContent=ad;a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(nameOf(r)+', '+ad)}else a.textContent='Show on the map'})}}catch(e){}REVBUSY=false}
 /* Save all (Shane 2026-12-27: it must be instant, and never crash with thousands): the numbers and the Saved list change the moment you press it (a quick pass in memory), and only then are the businesses written to the phone and sent to the database, in slices, so the page never freezes. 2,500 at once used to crash because every business was written and sent on its own. */
 function bulkSave(rows,btnEl){if(SAVING)return;SAVING=true;if(btnEl)btnEl.disabled=true;var N=rows.length,p=pendGet(),touched={},seen={};
  try{rows.forEach(function(r){var o=SL(r.loc);if(!seen[r.loc]){seen[r.loc]={};(o._extra||[]).forEach(function(e){seen[r.loc][e.num]=1})}
@@ -161,14 +171,14 @@ function bulkSave(rows,btnEl){if(SAVING)return;SAVING=true;if(btnEl)btnEl.disabl
  setTimeout(function(){try{Object.keys(touched).forEach(function(l){sv(touched[l])});pendSet(p)}catch(e){}SAVING=false;flushSoon()},30)}
 function csvCell(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
 function exportCsv(list){var lc=$('loc').value,rows=(list||SAVED()).slice().sort(function(a,b){return a.loc===b.loc?a.miles-b.miles:(a.loc<b.loc?-1:1)}),H=['Location','Name','Kind','Address','Phone','Website','Instagram','Email','Status','DM sent','Texted','Emailed','Notes','Miles from location'],out=[H.map(csvCell).join(',')];
- rows.forEach(function(r){var x=SL(r.loc)[r.num]||{};out.push([LOCS[r.loc]||r.loc,nameOf(r),r.type,r.addr,r.ph||'',r.site||'',igOf(r)?'https://www.instagram.com/'+igOf(r)+'/':'',x.email||r.email||'',stOf(r),x.dmAt||x.draft||'',x.txtAt||'',x.emAt||'',noteOf(r),r.miles].map(csvCell).join(','))});
+ rows.forEach(function(r){var x=SL(r.loc)[r.num]||{};out.push([LOCS[r.loc]||r.loc,nameOf(r),r.type,(r.addr==='Address not listed'?'':r.addr),r.ph||'',r.site||'',igOf(r)?'https://www.instagram.com/'+igOf(r)+'/':'',x.email||r.email||'',stOf(r),x.dmAt||x.draft||'',x.txtAt||'',x.emAt||'',noteOf(r),r.miles].map(csvCell).join(','))});
  var txt='\ufeff'+out.join('\r\n'),d=new Date(),ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),fn=NAME.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+(lc==='all'?'all-locations':lc)+(list&&filt!=='all'?'-'+filt:'')+'-'+ds+'.csv';
  try{var b=new Blob([txt],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1500);toast('Downloading '+rows.length+' businesses')}catch(e){copy(txt);toast('Copied as text: paste it into a note or sheet')}}
 function detBlock(r,ig,save){var x=SL(r.loc)[r.num]||{},em=(x.email||r.email||'').trim(),d=el('div','det');
  function row(l,node){var a=el('div','dr');a.appendChild(el('span','dl',l));var v=el('span','dv');v.appendChild(node);a.appendChild(v);d.appendChild(a);return v}
  function tx(t){return document.createTextNode(t)}function nl(){return el('span','nl','Not listed')}
  var hasA=r.addr&&r.addr!=='Address not listed',mq=hasA?(nameOf(r)+', '+r.addr):(r.la!=null&&r.lo!=null?r.la+','+r.lo:'');
- if(mq){var ma=el('a',null,hasA?r.addr:'Show on the map');ma.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mq);ma.target='_blank';ma.rel='noopener noreferrer';ma.title='Open the map';row('Address',ma)}else row('Address',nl());
+ if(mq){var ma=el('a',null,hasA?r.addr:(r.revTried?'Show on the map':'Finding the address\u2026'));ma.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mq);ma.target='_blank';ma.rel='noopener noreferrer';ma.title='Open the map';if(!hasA)ma.dataset.rev=r.num;row('Address',ma)}else row('Address',nl());
  var ph=(r.ph||'').trim();if(ph){var a=el('a',null,ph);a.href='tel:'+ph.replace(/[^0-9+]/g,'');row('Phone',a)}else row('Phone',nl());
  if(ig){var ia=el('a',null,'@'+ig);ia.href='https://www.instagram.com/'+ig+'/';ia.target='_blank';ia.rel='noopener noreferrer';row('Instagram',ia)}else row('Instagram',nl());
  var ev;if(em){var ea=el('a',null,em);ea.href='mailto:'+em.replace(/[\s?&#,;<>"']/g,'');ev=row('Email',ea)}else ev=row('Email',nl());

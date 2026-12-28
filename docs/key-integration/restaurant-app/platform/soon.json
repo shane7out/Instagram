@@ -592,5 +592,24 @@
   "b2": "#b8322a",
   "bdark": false,
   "pat": "leaf"
+ },
+ {
+  "id": "horizon-shine",
+  "name": "Horizon Shine Coffee Co",
+  "kind": "Coffee shop, breakfast sandwiches",
+  "loc": "Henderson, Nevada",
+  "blurb": "A neighborhood coffee shop with breakfast sandwiches and handcrafted coffee, per its Instagram. Not a partner yet.",
+  "soon": true,
+  "invited": false,
+  "addr": [
+   "709 E Horizon Dr, Henderson, NV"
+  ],
+  "zips": [],
+  "site": "",
+  "ig": "horizonshinecoffee",
+  "b1": "#0f4c5c",
+  "b2": "#1f8a9e",
+  "bdark": false,
+  "pat": "leaf"
  }
 ]
