@@ -64,3 +64,5 @@ Say "ideas" or "list" and Claude shows this, short. Add new ideas the moment Sha
 - 2026-12-26 Guest sign-up "use my location" button (privacy line first).
 - 2026-12-26 HH Happy Holidays DM to the whole LVR list (built; Mac command not run yet).
 - Earlier: certification tests and level pricing (wait for his go), free look-alike font for the logo name, Mac database step for the news items.
+
+- 2026-12-28 (Shane): rank the story and reel viewers by how strong their Instagram account is (followers, posts, following), restaurants on their own list and spreadsheet, with a chart. Built into the private Stories and reels page (Ranking card: numbers box, strength score 0 to 100, two charts, two CSV downloads). The numbers must be typed in from each profile: Instagram does not show them in the viewer list and they cannot be read from here. Ask before using any outside tool or service that collects them (new host, Instagram terms, account risk).
