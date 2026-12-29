@@ -84,13 +84,16 @@ async function get(p, ID) { const r = await fetch(`${DB}/${p}.json?auth=${encode
   log('Saved a backup copy of LVR2 on this Mac (~/lvr-rules-backups/).');
   const yes = ask('Type YES to add these ' + total + ' changes to LVR2 (anything else cancels): ', false).trim();
   if (yes.toUpperCase() !== 'YES') { log('Cancelled. Nothing changed.'); return; }
-  const keys = Object.keys(writes); let ok = 0, failed = 0;
-  for (let i = 0; i < keys.length; i += 100) {
-    const body = {}; keys.slice(i, i + 100).forEach(k => body[k] = writes[k]);
-    const r = await fetch(`${DB}/ig_viewers.json?auth=${encodeURIComponent(ID)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    if (r.status === 200) ok += Object.keys(body).length; else { failed += Object.keys(body).length; log('A batch was rejected (HTTP ' + r.status + '): ' + mask(await r.text()).slice(0, 200)); }
-  }
-  log('Done. Added ' + ok + ' changes' + (failed ? ', ' + failed + ' were rejected (tell Claude)' : '') + '. Reload LVR2 on your phone once.');
+  const keys = Object.keys(writes); let okUpd = 0, okNew = 0, nRej = 0; const fails = [];
+  const one = async (k) => {
+    const isNew = !have[k];
+    const r = await fetch(`${DB}/ig_viewers/${encodeURIComponent(k)}.json?auth=${encodeURIComponent(ID)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(writes[k]) });
+    if (r.status === 200) { if (isNew) okNew++; else okUpd++; }
+    else { nRej++; if (fails.length < 4) fails.push('  ' + (isNew ? 'NEW ' : 'UPDATE ') + k + ' -> HTTP ' + r.status + ' ' + JSON.stringify(writes[k]).slice(0, 220)); }
+  };
+  for (let i = 0; i < keys.length; i += 8) await Promise.all(keys.slice(i, i + 8).map(one));
+  log('Done. Updated ' + okUpd + ' existing records and added ' + okNew + ' new ones' + (nRej ? '; ' + nRej + ' were rejected (tell Claude, with these lines):' : '.') + ' Reload LVR2 on your phone once.');
+  fails.forEach(log);
 })();
 NODE
 node /tmp/import-lvr-dms.js
