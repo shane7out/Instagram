@@ -17,7 +17,7 @@ curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --spe
 This creates your owner login and installs the owner-only rules, including the new tighter ones (restaurants, directory, offers, Instagram sign-up list). After it, sign in on the Points admin page before editing restaurants or offers. Details: DB_RULES_TIGHTER_2026-12-27.md.
 
 ## 3. After step 2: add the restaurants staged from the hater-list sweep
-They are waiting in `docs/key-integration/WATCHLIST_STAGED_ADDS.json` (El Barba's Hotdogs, Itslapz BBQ, Piapan Bread, Pier88 North Las Vegas, Saint Louis Que, Pollos El Belikin, ITs SUSHI Henderson, Pop Café, Kravee Kitchenz). Adding needs the owner login from step 2, so the add script comes after it; tell me and I will write it. Before adding: check Pier88 and ITs SUSHI against the existing records (the database may already have another location).
+They are waiting in `docs/key-integration/WATCHLIST_STAGED_ADDS.json` (El Barba's Hotdogs, Itslapz BBQ, Piapan Bread, Pier88 North Las Vegas, Saint Louis Que, Pollos El Belikin, ITs SUSHI Henderson, Pop Café, Kravee Kitchenz), plus Key'z Kitchen and Monroe's Kitchen (added 2026-12-29). Adding needs the owner login from step 2, so the add script comes after it; tell me and I will write it. Before adding: check Pier88 and ITs SUSHI against the existing records (the database may already have another location).
 
 ## 4. Per-restaurant sign-in, pilot Vanilla Rice (later)
 Plan: RESTAURANT_SIGN_IN_PLAN.md. Step 1 (the new rules, tested) is in progress; it needs step 2 first.
