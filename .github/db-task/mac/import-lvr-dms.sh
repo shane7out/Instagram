@@ -33,6 +33,7 @@ function parseWhen(v) {
 }
 async function get(p, ID) { const r = await fetch(`${DB}/${p}.json?auth=${encodeURIComponent(ID)}`); if (r.status !== 200) return { status: r.status }; return { status: 200, json: await r.json() }; }
 (async () => {
+  log('LVR DM import, version C (one record at a time)');
   const apiKey = await (await fetch(DB + '/ownerAuth/apiKey.json')).json();
   if (!apiKey) { log('The admin sign-in key is not stored yet - nothing changed.'); return; }
   const email = ask('Owner email: ', false).trim().toLowerCase(), pw = ask('Owner password (hidden): ', true);
