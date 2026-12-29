@@ -51,6 +51,9 @@ const status = async (url, opts) => { try { return (await fetch(url, opts)).stat
   let fragText = await (await fetch(FRAG)).text();
   if (fragText.indexOf('__OWNER_UID__') < 0) { log('The owner rules file has no owner placeholder - nothing changed.'); return report(); }
   fragText = fragText.split('__OWNER_UID__').join(UID);
+  // the PIN account the LVR2 page signs in with (the Treasury PIN account, made by rr-pin-setup.sh); it must be allowed too, or the page can never reach the database
+  let TUID = 'NOTREASURER'; try { const tf = path.join(os.homedir(), '.lvr', 'treasurer-uid'); if (fs.existsSync(tf)) { const v = fs.readFileSync(tf, 'utf8').trim(); if (/^[A-Za-z0-9]{20,40}$/.test(v)) TUID = v; } } catch (e) {}
+  fragText = fragText.split('__TREASURER_UID__').join(TUID); log(TUID === 'NOTREASURER' ? 'WARNING: no Treasury PIN account found, so the LVR2 page on your phone still cannot reach the database. Tell Claude.' : 'Treasury PIN account found: the LVR2 page (PIN) may use the list.');
   let frag; try { frag = JSON.parse(fragText); } catch (e) { log('Could not read the owner rules file - nothing changed.'); return report(); }
   for (const k of SECTIONS) if (!frag[k]) { log('Owner rules file is missing section ' + k + ' - nothing changed.'); return report(); }
   const merged = JSON.parse(liveText); for (const k of SECTIONS) merged.rules[k] = frag[k];
