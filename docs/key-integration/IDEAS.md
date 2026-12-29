@@ -98,3 +98,5 @@ Say "ideas" or "list" and Claude shows this, short. Add new ideas the moment Sha
 - 2026-12-28 (Shane): fifth recording of @lasvegasfill's Following list (367 more; Las Vegas Phil's list now 2,001 of 3,617). This stretch was mostly food creators from other cities and Japan; celebrities, news and sports left out.
 
 - 2026-12-28 (Shane): sixth recording of @lasvegasfill's Following list. It was almost all food creators from other cities and countries (Japan, Korea, NYC, Boston), so only the 53 Las Vegas and local-food accounts were added (list now 2,054 of 3,617). The rest are not local prospects. About 1,500 of his accounts remain.
+
+- 2026-12-28 (Shane: "I don't want you skipping anybody. I want everybody."): every list now keeps EVERY account read from the recordings, including celebrities, news, sports and out-of-town creators (nothing is filtered out). All four lists were rebuilt from the raw reads: Vanilla Rice 355, Johnny Mac's 241, Las Vegas Phil's 2,790 (of his 3,617). Only lasvegasfill himself is not on his own list. Names in the sixth Phil recording have handles only (no display name). Handles are read off a screen recording and can be off by a letter.
