@@ -47,3 +47,5 @@ curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --spe
 - It adds one section (ig_viewers) that only you can read or write. The names are never put in the public repo.
 
 - 2026-12-28: re-run deploy-ig-viewers.sh (the Stories and reels rules gained the fields fo, fg, po, t, s, w: numbers, type, days seen, follow date). Until then those extras stay on the phone only.
+
+- 2026-12-29 (LVR2 DM tomorrow and clean up): two new record fields (lt = put at the back of the line, sn = checked in clean-up). Re-run the same rules step: `curl -sL -o /tmp/igv.sh "https://raw.githubusercontent.com/shane7out/Instagram/<commit>/.github/db-task/mac/deploy-ig-viewers.sh" && bash /tmp/igv.sh`. Until it is run, those two marks live only on the phone (the page still works).
