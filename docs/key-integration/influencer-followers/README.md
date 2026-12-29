@@ -1,0 +1,6 @@
+# Influencer followers: lists to DM
+
+Shane's plan (2026-12-29): follow the followers of the influencers on the watch list, and send a Happy New Year DM to every one of them. Each influencer gets a folder here and an empty list in LVR2 (the "Which list" menu), ready for the handles.
+Public handles only. The follower videos or screenshots themselves stay out of the public repository.
+
+- `vegasbyhelena/`: @vegasbyhelena (Las vegas foodie, about 12.8K followers; her personal account is @hellenapadilla).
