@@ -289,12 +289,13 @@ function drawReach(){updRst();var host=$('rc');host.textContent='';var tt=sentTo
   function bt(t,fn,pri){var x=el('button',pri?'btn':'btn alt',t);x.type='button';x.style.cssText='min-height:48px;font-size:15px;padding:0 8px';x.addEventListener('click',fn);grid.appendChild(x);return x}
   bt('Yes, sent',function(){v.m=Date.now();save();put(h);LASTH=h;drop();drawReach()},true);
   bt('Not sent',function(){var ix=RQ.indexOf(h);delete PENDS[h];savePend();if(!pend&&ix>=0)RQ.push(RQ.splice(ix,1)[0]);drawReach()});
-  bt('Personal',function(){v.t='p';save();put(h);drop();drawReach()});
+  bt('Restaurant',function(){v.t='r';save();put(h);if($('rwho').value==='r'){drawReach()}else{drop();drawReach()}});
   bt('Business',function(){v.t='b';save();put(h);drop();drawReach()});
+  bt('Personal',function(){v.t='p';save();put(h);drop();drawReach()});
   bt('Bad IG',function(){v.x=Date.now();save();put(h);drop();drawReach()});
   var dl=bt('Delete',function(){if(!dl.dataset.c){dl.dataset.c='1';dl.textContent='Tap again to delete';setTimeout(function(){if(dl.isConnected){delete dl.dataset.c;dl.textContent='Delete'}},3000);return}delRec(h);drop();drawReach()});
   var det=el('details');var sm=el('summary','btn alt','Message');sm.style.cssText='min-height:48px;font-size:15px;display:flex;align-items:center;justify-content:center;list-style:none;cursor:pointer';det.appendChild(sm);
-  det.style.gridColumn='1/-1';grid.appendChild(det);c.appendChild(grid);
+  grid.appendChild(det);c.appendChild(grid);
   var pane=el('div');pane.style.cssText='grid-column:1/-1';
   var inner=el('div');inner.style.cssText='margin-top:12px';inner.appendChild(el('label',null,'Message (you can change it)'));ta.style.minHeight='180px';inner.appendChild(ta);var ms=el('p','msg');ms.setAttribute('role','status');
   var sv=el('button','btn alt','Save this wording for this list');sv.type='button';sv.style.cssText='width:100%;margin-top:10px;min-height:44px;font-size:14px';sv.addEventListener('click',function(){var k=tkey(h),nm2=(listsOf(v).length?String(v.n||'').split(' | from')[0].trim():'')||('@'+h),t=ta.value;if(nm2&&t.indexOf(nm2)>=0)t=t.split(nm2).join('{name}');try{localStorage.setItem('ig_dmt2_'+k,t);ms.textContent='Saved. Every message on this list will start from this wording.'}catch(e){ms.textContent='Could not save on this phone.'}});inner.appendChild(sv);inner.appendChild(ms);
