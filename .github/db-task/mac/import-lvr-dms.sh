@@ -83,7 +83,7 @@ async function get(p, ID) { const r = await fetch(`${DB}/${p}.json?auth=${encode
   fs.writeFileSync(path.join(dir, 'ig_viewers-before-lvrdm-' + stamp + '.json'), JSON.stringify(have));
   log('Saved a backup copy of LVR2 on this Mac (~/lvr-rules-backups/).');
   const yes = ask('Type YES to add these ' + total + ' changes to LVR2 (anything else cancels): ', false).trim();
-  if (yes !== 'YES') { log('Cancelled. Nothing changed.'); return; }
+  if (yes.toUpperCase() !== 'YES') { log('Cancelled. Nothing changed.'); return; }
   const keys = Object.keys(writes); let ok = 0, failed = 0;
   for (let i = 0; i < keys.length; i += 100) {
     const body = {}; keys.slice(i, i + 100).forEach(k => body[k] = writes[k]);
