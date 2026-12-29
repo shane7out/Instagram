@@ -699,7 +699,7 @@
       <div class="bar">
         <a class="ttl" href="index.html" aria-label="Visitors. Back to the Key Technologies website"><img src="brand/key-gold.svg" alt="" width="32" height="15" style="display:inline-block;vertical-align:middle;margin-right:2px"><h1 style="font:inherit;margin:0;line-height:1.2">Visitors</h1></a>
         <label class="sr" for="site">Which website</label>
-        <select id="site"><option value="all" selected>Both websites</option><option value="kt">KeyTechnologies.si</option><option value="jm">Johnny Mac's</option></select>
+        <select id="site"><option value="all" selected>All websites</option><option value="kt">KeyTechnologies.si</option><option value="jm">Johnny Mac's</option><option value="maddie">Maddie's game</option></select>
         <label class="sr" for="range">Time range</label>
         <select id="range">
           <option value="1" selected>24 hours</option>
@@ -1032,7 +1032,7 @@ function loadData() {
     if (!FRAMED && !window.__hashDone && location.hash) {
       window.__hashDone = true; var hh = location.hash;
       try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
-      setTimeout(function () { try { if (hh === "#map") openMapPop(); else if (hh === "#live") openLive(); else if (/^#v=/.test(hh)) openVisitor(decodeURIComponent(hh.slice(3))); } catch (e) {} }, 300);
+      setTimeout(function () { try { if (hh === "#maddie") { $("site").value = "maddie"; if ($("range").querySelector('option[value="30"]')) $("range").value = "30"; render(); } else if (hh === "#map") openMapPop(); else if (hh === "#live") openLive(); else if (/^#v=/.test(hh)) openVisitor(decodeURIComponent(hh.slice(3))); } catch (e) {} }, 300);
     }
   }).catch(function (err) {
     $("status").textContent = "";
@@ -1507,8 +1507,8 @@ function renderVideos(ve) {
 function render() {
   var days = Number($("range").value), cutoff = Math.max(days > 0 ? Date.now() - days * 86400000 : 0, LAUNCH);
   var keep = function (r) { return days === -1 ? r.t < LAUNCH : r.t >= cutoff; };
-  var siteSel = $("site") ? $("site").value : "all", isJM = function (p) { return /^johnny-macs-demo__/.test(String(p || "")); };
-  var siteOK = function (p) { return siteSel === "all" || (siteSel === "jm") === isJM(p); };
+  var siteSel = $("site") ? $("site").value : "all", isJM = function (p) { return /^johnny-macs-demo__/.test(String(p || "")); }, isMad = function (p) { return /^maddie_html$/.test(String(p || "")); };
+  var siteOK = function (p) { return siteSel === "all" || (siteSel === "jm" ? isJM(p) : siteSel === "maddie" ? isMad(p) : !isJM(p) && !isMad(p)); };
   var views = RAW.views.filter(keep).filter(function (v) { return siteOK(v.page) && !isMe(v); });
   var events = RAW.events.filter(keep).filter(function (e) { return siteOK(e.p) && !isMe(e); });
   // time on page and scroll depth, matched to a view by its code (keep the biggest value per view)
