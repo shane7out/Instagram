@@ -290,6 +290,7 @@ function drawReach(){updRst();var host=$('rc');host.textContent='';var tt=sentTo
   var ta=el('textarea');ta.value=dmText(h);
   var go=el('button','btn','DM');go.type='button';go.style.cssText='width:100%;min-height:54px;margin-top:14px;font-size:17px';go.addEventListener('click',function(){try{navigator.clipboard.writeText(ta.value)}catch(e){}window.open('https://ig.me/m/'+h,'_blank','noopener');PENDS[h]=Date.now();savePend();drawReach()});c.appendChild(go);
   c.appendChild(el('p','sm',pend?'Waiting: open Instagram to check, then tap Yes, sent or Not sent.':'Tap DM to copy the message and open Instagram.')).style.cssText='margin:8px 2px 12px;font-size:13px;color:'+(pend?'#22c0f7':'#9fb6c6');
+  var op=el('button','btn alt','Open profile instead');op.type='button';op.style.cssText='width:100%;min-height:44px;font-size:14px;margin:0 0 12px';op.addEventListener('click',function(){try{navigator.clipboard.writeText(ta.value)}catch(e){}window.open('https://www.instagram.com/'+h+'/','_blank','noopener');PENDS[h]=Date.now();savePend();drawReach()});c.appendChild(op);
   var grid=el('div');grid.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px';
   function bt(t,fn,pri){var x=el('button',pri?'btn':'btn alt',t);x.type='button';x.style.cssText='min-height:48px;font-size:15px;padding:0 8px';x.addEventListener('click',fn);grid.appendChild(x);return x}
   bt('Yes, sent',function(){v.m=Date.now();save();put(h);LASTH=h;drop();drawReach()},true);
