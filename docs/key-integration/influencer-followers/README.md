@@ -4,3 +4,4 @@ Shane's plan (2026-12-29): follow the followers of the influencers on the watch 
 Public handles only. The follower videos or screenshots themselves stay out of the public repository.
 
 - `vegasbyhelena/`: @vegasbyhelena (Las vegas foodie, about 12.8K followers; her personal account is @hellenapadilla).
+- `lasvegasreview/`: @lasvegasreview, Cindy Leticia West (Shane, 2026-12-29).
