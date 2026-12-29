@@ -92,3 +92,5 @@ Say "ideas" or "list" and Claude shows this, short. Add new ideas the moment Sha
 - 2026-12-28 (Shane): second recording of @lasvegasfill's Following list added (398 more; Las Vegas Phil's list is now 978 of his 3,617). Celebrity, news and media accounts were left out. Restaurant detection widened (steakhouse, sushi, ramen, bakery, taqueria and more).
 
 - 2026-12-28 (Shane): third recording of @lasvegasfill's Following list (239 more; Las Vegas Phil's list now 1,217 of 3,617). Celebrity and media accounts left out.
+
+- 2026-12-28 (Shane): fourth recording of @lasvegasfill's Following list (417 more; Las Vegas Phil's list now 1,634 of 3,617). Celebrity, sports and media accounts left out.
