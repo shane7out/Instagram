@@ -156,3 +156,20 @@ window.addEventListener('load',function(){run();setTimeout(run,1200);setTimeout(
     var s = document.createElement('script'); s.id = 'ktChatLoader'; s.src = src.replace(/kp-sound\.js[^\/]*$/, 'kt-chat.js?v=20261207a'); s.defer = true; document.head.appendChild(s);
   } catch (e) {}
 })();
+
+/* Shane 2026-12-29: the drop-down menu must not take over the whole screen: a narrow panel on the right, the page stays visible beside it. A tap outside closes it. */
+(function(){
+ try{
+  var st=document.createElement('style');
+  st.textContent='.mobile-menu{left:auto!important;right:0!important;bottom:auto!important;width:clamp(230px,56vw,320px)!important;max-height:calc(100vh - 56px - 24px);max-height:calc(100dvh - 80px);border-left:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0 0 0 14px;box-shadow:-8px 12px 30px rgba(0,0,0,.45);padding:12px 14px 18px!important}'
+   +'.mobile-menu a{font-size:16px!important;padding:12px 4px!important}'
+   +'.mobile-menu .mm-cta-row{flex-direction:column;margin-bottom:18px}'
+   +'.mobile-menu .mm-account{flex-wrap:wrap;margin-bottom:12px}';
+  (document.head||document.documentElement).appendChild(st);
+  document.addEventListener('click',function(e){
+   var m=document.querySelector('.mobile-menu.open');if(!m)return;
+   var t=e.target;if(m.contains(t)||(t.closest&&t.closest('.burger,#hamb,.menu-btn,header button')))return;
+   var b=document.querySelector('.burger[aria-expanded="true"]');if(b)b.click();
+  },true);
+ }catch(e){}
+})();

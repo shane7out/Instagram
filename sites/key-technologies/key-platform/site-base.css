@@ -152,7 +152,7 @@
   .mm-cta-row .btn{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding-left:10px;padding-right:10px;}
   .mobile-menu a.btn-primary{color:#0f171e;}
   .mm-group-label{
-    font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    font-size:12px;font-weight:800;letter-spacing:0;font-size:14px;
     color:var(--ink-dim);margin:0 0 8px;
   }
 
