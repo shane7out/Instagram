@@ -6,3 +6,7 @@ Public handles only. The follower videos or screenshots themselves stay out of t
 - `vegasbyhelena/`: @vegasbyhelena (Las vegas foodie, about 12.8K followers; her personal account is @hellenapadilla).
 - `lasvegasreview/`: @lasvegasreview, Cindy Leticia West (Shane, 2026-12-29).
 - `detdetdaily/`: @detdetdaily, Bernadette Sipple (Shane, 2026-12-29).
+- `ryanpineda/`: @ryanpineda, Ryan Pineda (Shane, 2026-12-29).
+- `jt-takes-a-bite/`: JT Takes a Bite, the Las Vegas food creator (handle to confirm).
+- `drew/`: Drew (handle to confirm).
+- Las Vegas foodie = @vegasbyhelena, already has its folder above.
