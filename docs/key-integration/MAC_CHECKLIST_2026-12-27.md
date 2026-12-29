@@ -2,6 +2,8 @@
 
 Every step is its own one-line Terminal command. Each saves a backup first and undoes itself if a check fails. Nothing here runs by itself. Do them in this order; stop any time.
 
+**Most important for LVR2 (2026-12-29): the `deploy-ig-viewers.sh` step.** Until it is run, who Shane has sent a DM to is saved only on his phone (and now also in a second copy in the phone's browser). That step puts it in the database too, so it can never be lost.
+
 ## 1. Dashboard fixes (ready now)
 Two fixes in one deploy: the DM button shows its click time right away and keeps it (fixes "it doesn't show a timestamp"), and the DM wording always ends with your cell number.
 ```
