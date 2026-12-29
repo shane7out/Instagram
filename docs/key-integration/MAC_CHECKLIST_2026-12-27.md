@@ -2,6 +2,8 @@
 
 Every step is its own one-line Terminal command. Each saves a backup first and undoes itself if a check fails. Nothing here runs by itself. Do them in this order; stop any time.
 
+**Done 2026-12-29: `deploy-ig-viewers.sh` (LVR2 now saves in the database). Next: `import-lvr-dms.sh`** brings the old LVR dashboard's DM history (and Bad IG flags) into LVR2 so restaurants DM'd there never come up again. It only reads LVR and only adds to LVR2; it asks for YES before writing.
+
 **Most important for LVR2 (2026-12-29): the `deploy-ig-viewers.sh` step.** Until it is run, who Shane has sent a DM to is saved only on his phone (and now also in a second copy in the phone's browser). That step puts it in the database too, so it can never be lost.
 
 ## 1. Dashboard fixes (ready now)
