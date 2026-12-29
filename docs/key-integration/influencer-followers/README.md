@@ -5,3 +5,4 @@ Public handles only. The follower videos or screenshots themselves stay out of t
 
 - `vegasbyhelena/`: @vegasbyhelena (Las vegas foodie, about 12.8K followers; her personal account is @hellenapadilla).
 - `lasvegasreview/`: @lasvegasreview, Cindy Leticia West (Shane, 2026-12-29).
+- `detdetdaily/`: @detdetdaily, Bernadette Sipple (Shane, 2026-12-29).
