@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; connect-src https://lvr-data-a60c1-default-rtdb.firebaseio.com https://ipwho.is; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffd6ea">
 <title>Maddie Tolen's game</title>
 <style>
@@ -125,9 +125,9 @@ function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type
 function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}if(AC.state==='suspended'||AC.state==='interrupted'){try{AC.resume()}catch(e){}}return AC}
 function note(f,t0,d,v){var a=ctx();if(!a)return;var o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;var t=a.currentTime+(t0||0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.16,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+(d||.5));o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+(d||.5)+.05)}
 function chime(){[659,784,988].forEach(function(f,i){note(f,i*.09,.5,.14)})}
-var START_STARS=7,STARS=START_STARS;try{var sv=localStorage.getItem('maddieStars');if(sv===null)localStorage.setItem('maddieStars',String(START_STARS));else STARS=parseInt(sv,10)||0}catch(e){}
+var START_STARS=0,STARS=START_STARS;try{var sv=localStorage.getItem('maddieStars');if(sv===null)localStorage.setItem('maddieStars',String(START_STARS));else STARS=parseInt(sv,10)||0}catch(e){}
 function showStars(pop){document.querySelectorAll('.tn').forEach(function(n){n.textContent=STARS});document.querySelectorAll('.tot').forEach(function(t){if(pop){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}})}
-function addStar(k){STARS+=k||1;try{localStorage.setItem('maddieStars',String(STARS))}catch(e){}showStars(true)}
+function addStar(k){STARS+=k||1;try{if(window.KTTrack&&(STARS%5===0||STARS<=3))KTTrack.event('maddie-stars:'+STARS)}catch(e){}try{localStorage.setItem('maddieStars',String(STARS))}catch(e){}showStars(true)}
 showStars(false);
 function yay(){[523,659,784,1046,1318].forEach(function(f,i){note(f,i*.12,.7,.15)})}
 function lullaby(){[659,587,523,587,659,659,659].forEach(function(f,i){note(f,i*.32,.55,.1)})}
@@ -487,5 +487,6 @@ $('vbtn').addEventListener('click',function(){var r=rankedVoices().slice(0,10);i
 go(0);
 })();
 </script>
+<script src="key-platform/pv.js" defer></script>
 </body>
 </html>
