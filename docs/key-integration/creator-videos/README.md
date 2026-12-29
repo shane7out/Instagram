@@ -6,5 +6,6 @@ Standing rule (2026-12-05): other people's videos, creator credit cards and phot
 - `fun.sizer/`: videos and notes for @fun.sizer (Shane, 2026-12-29: video coming soon).
 - `antonio-loves-wings/`: videos and notes for Antonio Loves Wings (Shane, 2026-12-29: video coming soon). Handle to be confirmed when he sends it.
 - `lip-smacking-foodie/`: videos and notes for @lipsmackingfoodie, Lip Smacking Foodie Tours (Shane, 2026-12-29).
+- `one-bite-pizza-fest/`: notes and the list of who @onebitepizzafest follows (from Shane's screen recording, 2026-12-29).
 
 When a video arrives: watch it, note what is said (captions), check the facts, and keep the notes in that creator's folder.
