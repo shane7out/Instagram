@@ -6,3 +6,5 @@
 - `sauceyvegas/`: @sauceyvegas (Shane 2026-12-30).
 - `sauceyscreatorclub/`: @sauceyscreatorclub (Shane 2026-12-30).
 - `sauceytv_/`: @sauceytv_ (Shane 2026-12-30).
+- `andythenguyen/`: @andythenguyen (Shane 2026-12-30).
+- `eatsensei/`: @eatsensei (Shane 2026-12-30).

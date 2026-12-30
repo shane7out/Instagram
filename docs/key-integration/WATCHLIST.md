@@ -5,6 +5,8 @@ Remind Shane once a day (same line as the other daily reminders) to look at thes
 
 | Channel | What it is | Why watch it | Added |
 |---|---|---|---|
+| [@andythenguyen](https://www.instagram.com/andythenguyen/) | Andy Nguyen (verified Instagram account; follower count not seen yet; Shane follows them back) | Added as an influencer from Shane's screenshot of a Collaborators list (2026-12-30), with a Happy New Year DM. | 2026-12-30 |
+| [@eatsensei](https://www.instagram.com/eatsensei/) | Eat Sensei (Instagram food creator, bio: Connecting Cultures Thru Food; follower count not seen yet; Shane follows them back) | Added as an influencer from the same screenshot (2026-12-30), with a Happy New Year DM. | 2026-12-30 |
 | [@amandaontap](https://www.instagram.com/amandaontap/) | Amanda (Las Vegas content creator found in Shane's LVR2 lists; follower count not seen yet) [no folder] | Added 2026-12-30 when Shane asked for every content creator to be on the list and sent a Happy New Year DM. | 2026-12-30 |
 | [@annewright.official](https://www.instagram.com/annewright.official/) | Anne Wright (Las Vegas content creator found in Shane's LVR2 lists; follower count not seen yet) [no folder] | Added 2026-12-30 when Shane asked for every content creator to be on the list and sent a Happy New Year DM. | 2026-12-30 |
 | [@dear_bob_cx](https://www.instagram.com/dear_bob_cx/) | Analy (Las Vegas content creator found in Shane's LVR2 lists; follower count not seen yet) [no folder] | Added 2026-12-30 when Shane asked for every content creator to be on the list and sent a Happy New Year DM. | 2026-12-30 |
