@@ -1,68 +1,33 @@
 #!/bin/bash
-# One-shot: add Mariscos El Ancla / @mariscoselancla_lv (Instagram screenshot from Shane, 2026-12-30, he asked for it to be added to the database). Dedup first, atomic num, add-only, status pending (never contacted), no phone or email copied.
+# READ-ONLY (2026-12-30, Shane: check these 30 Las Vegas Foodie Challenge restaurants against the LVR database). Prints, for each name, the closest records. Writes nothing.
 set +e
-cat > /tmp/add-restaurants.js <<'NODE'
+cat > /tmp/chk.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
-const J = { 'Content-Type': 'application/json' };
 const TK = process.env.LVR_TOKEN ? '?auth=' + encodeURIComponent(process.env.LVR_TOKEN) : '';
-async function get(p) {
-  const r = await fetch(DB + p + '.json' + TK, { signal: AbortSignal.timeout(30000) });
-  if (!r.ok) throw new Error('GET ' + p + ' -> HTTP ' + r.status);
-  return r.json();
-}
-async function put(p, body, onlyIfEmpty) {
-  const h = Object.assign({}, J); if (onlyIfEmpty) h['if-match'] = 'null_etag';
-  const r = await fetch(DB + p + '.json' + TK, { method: 'PUT', headers: h, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
-  return r.status;
-}
-const NEW = [
-  {
-    key: 'mariscoselancla', match: n => /mariscos\s*el\s*ancla/i.test(String(n).trim()), handle: 'mariscoselancla_lv',
-    record: {
-      name: 'Mariscos El Ancla', instagram: '@mariscoselancla_lv', cuisine: 'Mexican seafood restaurant (family owned)',
-      address: '3960 W Craig Rd, Suite 117, Las Vegas, NV', phone: '', email: '', owner: '', website: '',
-      notes: "Added from Shane's Instagram screenshot 2026-12-30 (his request: add to the database). 1,399 followers, 511 posts, follows 42. Open 10am to 9pm Mon to Thu, 9am to 9pm Sunday. Helena's location (Shane). Never contacted."
-    }
-  }
-];
-
+const NAMES = ["Johnny Mac's","Smash & Slice","Humo BBQ","La Famosa","Lucino's","Black Label Burger Co.","303 in the Cut","CJ's Custard","Above the Crust","Chino's Mexican Kitchen","Proper Sandwich","Burger Was the Case","Nevada Brew Works","Crazy D's Hot Chicken","The Raider Claw","Fast Eddie's","Bake the Cookie Shoppe","Black Mountain Griddle","Carmine's","Stay Tuned","Jesse Rae's BBQ","Biggie's","Carolina's","Nico's Eats Street Food","Chocolate Chip Company","Smoked Stupid","Rebellion Pizza","Volcano Grille","Handel's","Puff Corn LV"];
+const norm = t => String(t || '').toLowerCase().replace(/&/g, 'and').replace(/['’`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const STOP = new Set(['the', 'and', 'of', 'co', 'company', 'las', 'vegas', 'lv', 'restaurant', 'grill', 'grille', 'bbq', 'cafe', 'pizza', 'burger', 'kitchen']);
+const toks = t => norm(t).split(' ').filter(w => w && !STOP.has(w));
+async function get(p) { const r = await fetch(DB + p + '.json' + TK, { signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('GET ' + p + ' HTTP ' + r.status); return r.json(); }
 (async () => {
-  let crec, custom, stg, deleted;
-  try {
-    crec = await get('/dashboard_crec'); custom = await get('/dashboard/customrecords');
-    stg = await get('/dashboard_rest_stg_crec'); deleted = await get('/dashboard/deleted');
-  } catch (e) { console.log('ABORT (could not read live data, nothing written): ' + e.message); process.exit(0); }
-  if (!crec || typeof crec !== 'object') { console.log('ABORT (dashboard_crec empty/unreadable, nothing written)'); process.exit(0); }
-  let max = 59999;
-  const scan = obj => {
-    if (!obj || typeof obj !== 'object') return;
-    for (const [k, v] of Object.entries(obj)) {
-      if (/^\d+$/.test(k) && Number(k) > max) max = Number(k);
-      if (v && typeof v === 'object' && typeof v.num === 'number' && v.num > max) max = v.num;
+  let crec, custom, stg;
+  try { crec = await get('/dashboard_crec'); custom = await get('/dashboard/customrecords'); stg = await get('/dashboard_rest_stg_crec'); } catch (e) { console.log('ABORT ' + e.message); return; }
+  const recs = [crec, custom, stg].flatMap(o => Object.values(o || {})).filter(r => r && typeof r === 'object' && r.name);
+  console.log('RECORDS ' + recs.length);
+  for (const n of NAMES) {
+    const a = toks(n), k = norm(n).replace(/ /g, '');
+    const hits = [];
+    for (const r of recs) {
+      const b = toks(r.name), kn = norm(r.name).replace(/ /g, '');
+      let score = 0;
+      if (kn === k) score = 100;
+      else if (k.length > 4 && (kn.includes(k) || k.includes(kn) && kn.length > 5)) score = 80;
+      else if (a.length && b.length) { const common = a.filter(w => b.includes(w)).length; if (common === a.length || (common >= 2 && common >= Math.max(a.length, b.length) - 1)) score = 60; else if (common >= 1 && a.length === 1 && b.includes(a[0])) score = 50; }
+      if (score) hits.push({ s: score, num: r.num, name: r.name, ig: String(r.instagram || '') });
     }
-  };
-  [crec, custom, stg, deleted].forEach(scan);
-  const existing = [crec, custom, stg].flatMap(o => Object.values(o || {})).filter(r => r && typeof r === 'object');
-  console.log('live restaurant records scanned: ' + existing.length + ', highest num in use: ' + max);
-  let next = max;
-  for (const item of NEW) {
-    const dup = existing.find(r => String(r.instagram || '').toLowerCase().replace('@', '') === item.handle || item.match(String(r.name || '')));
-    if (dup) { console.log('SKIP ' + item.key + ': already in the database -> ' + JSON.stringify({ num: dup.num, name: dup.name, instagram: dup.instagram })); continue; }
-    let num = 0, s1 = 0;
-    for (let tries = 0; tries < 8; tries++) {
-      next += 1;
-      s1 = await put('/dashboard_crec/' + next, Object.assign({ num: next }, item.record), true); // only if that num is still empty
-      if (s1 === 200) { num = next; break; }
-      console.log('num ' + next + ' was taken (HTTP ' + s1 + '), trying the next one');
-    }
-    if (!num) { console.log('FAILED ' + item.key + ': could not claim a free num, nothing else written'); continue; }
-    const s2 = await put('/dashboard/status/' + num, 'pending');
-    const s3 = await put('/dashboard/attempts/' + num, [{ email: '', status: 'pending', date: null, note: '' }]);
-    console.log('WRITE ' + item.key + ' num=' + num + ' -> record HTTP ' + s1 + ', status HTTP ' + s2 + ', attempts HTTP ' + s3);
-    const back = await get('/dashboard_crec/' + num), st = await get('/dashboard/status/' + num), at = await get('/dashboard/attempts/' + num);
-    const ok = back && back.num === num && back.instagram === item.record.instagram && st === 'pending' && Array.isArray(at) && at.length === 1;
-    console.log((ok ? 'VERIFIED ' : 'VERIFY FAILED ') + item.key + ': ' + JSON.stringify(back));
+    hits.sort((x, y) => y.s - x.s);
+    console.log('CHK ' + JSON.stringify({ n, hits: hits.slice(0, 3) }));
   }
-})().catch(e => console.log('ERROR: ' + e.message));
+})();
 NODE
-node /tmp/add-restaurants.js
+node /tmp/chk.js
