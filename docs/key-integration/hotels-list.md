@@ -1,0 +1,4 @@
+# Las Vegas hotels (LVR2 folder "Las Vegas hotels", 2026-12-30)
+Handles taken from real instagram.com profile pages found by search (Shane: every hotel with an Instagram handle that posted in the last 72 hours; I cannot see posts, so "posted in 72 hours" is NOT checked).
+Included (22): bellagio, caesarspalace, wynnlasvegas, venetianvegas, palazzovegas, cosmopolitan_lv, mandalaybay, luxorlv, fontainebleaulasvegas, resortsworldlv, circalasvegas, goldennuggetlv, saharalasvegas, parkmgm, parisvegas, phvegas, tivegas, redrockcasino, thelinq, riovegas, goldengatevegas, mresortspacasino.
+Not confirmed (need a handle or a profile screenshot from Shane; never guessed): ARIA, MGM Grand, Flamingo, Excalibur, Harrah's, New York-New York, Hard Rock (Virgin), Palms, Encore, The STRAT, Orleans, Gold Coast, Green Valley Ranch, El Cortez, Plaza, Fremont, Four Queens, Westgate, South Point, Silverton.
