@@ -1362,5 +1362,16 @@
   "email": "",
   "owner": "",
   "notes": "Shane sent the Instagram profile 2026-12-30 (verified, 7,168 followers, 739 posts, follows 4,722). In Nevada but in the Reno and Tahoe area, not Las Vegas: confirm Shane wants it on the list."
+ },
+ {
+  "name": "Eat Your Heart Out",
+  "instagram": "eatyourheartoutlv",
+  "cuisine": "",
+  "address": "",
+  "website": "",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "HANDLE CORRECTION (Shane 2026-12-30): the LVR database record has the misspelled handle eatyiurheartoutlv. The right handle is eatyourheartoutlv. Fix the handle on the existing record in the Mac step, do not add a second record."
  }
 ]
