@@ -28,7 +28,9 @@ for h,n in rows:
 # One empty folder (a tab in LVR2) per influencer, so Shane sees 0 and knows to fill it. Influencers that already
 # have a folder under another id are skipped.
 HAVE={'vegasbyhelena':'vbh','lipsmackingfoodie':'lsf','lasvegasreview':'lvreview','detdetdaily':'detdetdaily','ryanpineda':'ryanpineda','jayteetakesabite':'jtfollowers','vegas_eats_702':'vegas_eats_702','miriyumm.eats':'miriyumm.eats'}
+LABEL={'ryusauce':'Paul Ryu'}
 for h,n in rows:
+    n=LABEL.get(h,n)
     if h in HAVE:
         d['lists'].setdefault(HAVE[h],n+' followers'); continue
     d['lists'].setdefault(h,n+' followers')

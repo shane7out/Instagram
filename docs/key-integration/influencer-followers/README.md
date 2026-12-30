@@ -12,3 +12,4 @@ Public handles only. The follower videos or screenshots themselves stay out of t
 - Las Vegas foodie = @vegasbyhelena, already has its folder above.
 - `vegas_eats_702/`: @vegas_eats_702, VEGAS EATS (Shane, 2026-12-29).
 - `miriyumm.eats/`: @miriyumm.eats, Miriam | Food + Travel (Shane, 2026-12-29).
+- `ryusauce/`: @ryusauce, Paul (Yull) Ryu (Shane, 2026-12-29).
