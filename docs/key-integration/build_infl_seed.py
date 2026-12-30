@@ -15,7 +15,7 @@ for line in head.splitlines():
     name=re.split(r'\s[|·]\s',name)[0].strip() or h
     rows.append((h,name))
 # Greeting names for the Happy New Year DM ("Happy New Year, Miriam!"): first name for a person, the page name for a page.
-GREET={'jbpublicrelations':'Jennifer Bennett-Vegas PR','vegasbyhelena':'Helena','jesteeicedtea':'Jestee','lydia.in.vegas':'Lydia','julzkimmm':'Julie','holagato':'Toni','hookedlv':'Damian','hellenapadilla':'Helena','itsdaniel.leo':'Daniel','doseofvegas':'Jean','swetta24':'Swetta','keytomyheartofficial':'Angel','brandonfromvegas':'Brandon','nauman_eatz':'Nauman','sophiafoodphan':'Sophia','immarcomurillo':'Marco','local.livin':'Codi','giselliii93':'Giselle','thatc0mpt0nf00die':'Gary','detdetdaily':'Bernadette','vegasloveee':'Leslie','ifindfood':'Randy','lasvegasfoodievibes':'Tony','latelywithmarie':'Marie','vegasbythebite':'Stefany','lasvegasreview':'Cindy','ryanpineda':'Ryan','allaboutvegas_':'Camila','miriyumm.eats':'Miriam','big_lv_foodie':'Big LV Foodie','lasvegasblogger':'Las Vegas Blogger','nothingtodolveats':'Nothing To Do Eats','ddoesvegas':'D','vegas_eats_702':'Vegas Eats 702','ryusauce':'Paul'}
+GREET={'thatc0mpt0nf00die':'Gary','jbpublicrelations':'Jennifer Bennett-Vegas PR','vegasbyhelena':'Helena','jesteeicedtea':'Jestee','lydia.in.vegas':'Lydia','julzkimmm':'Julie','holagato':'Toni','hookedlv':'Damian','hellenapadilla':'Helena','itsdaniel.leo':'Daniel','doseofvegas':'Jean','swetta24':'Swetta','keytomyheartofficial':'Angel','brandonfromvegas':'Brandon','nauman_eatz':'Nauman','sophiafoodphan':'Sophia','immarcomurillo':'Marco','local.livin':'Codi','giselliii93':'Giselle','thatc0mpt0nf00die':'Gary','detdetdaily':'Bernadette','vegasloveee':'Leslie','ifindfood':'Randy','lasvegasfoodievibes':'Tony','latelywithmarie':'Marie','vegasbythebite':'Stefany','lasvegasreview':'Cindy','ryanpineda':'Ryan','allaboutvegas_':'Camila','miriyumm.eats':'Miriam','big_lv_foodie':'Big LV Foodie','lasvegasblogger':'Las Vegas Blogger','nothingtodolveats':'Nothing To Do Eats','ddoesvegas':'D','vegas_eats_702':'Vegas Eats 702','ryusauce':'Paul'}
 sp=os.path.join(root,'sites/key-technologies/key-platform/ig-seed-b4bfdb4db5b6e67669f32c1f.json')
 d=json.load(open(sp))
 d['lists']['infl']='Influencers (DM them)'
@@ -28,7 +28,7 @@ for h,n in rows:
 # One empty folder (a tab in LVR2) per influencer, so Shane sees 0 and knows to fill it. Influencers that already
 # have a folder under another id are skipped.
 HAVE={'vegasbyhelena':'vbh','lipsmackingfoodie':'lsf','lasvegasreview':'lvreview','detdetdaily':'detdetdaily','ryanpineda':'ryanpineda','jayteetakesabite':'jtfollowers','vegas_eats_702':'vegas_eats_702','miriyumm.eats':'miriyumm.eats'}
-LABEL={'ryusauce':'Paul Ryu'}
+LABEL={'ryusauce':'Paul Ryu','thatc0mpt0nf00die':'Gary Miller'}
 for h,n in rows:
     n=LABEL.get(h,n)
     if h in HAVE:
