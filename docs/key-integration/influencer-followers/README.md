@@ -1,2 +1,2 @@
 
-- `takeoutwithtuck/`: @takeoutwithtuck, Tuck | The Honest Reviewer (Shane, 2026-12-30).
+- `demetriaobilor/`: @demetriaobilor, Demetria Obilor (Shane, 2026-12-30).
