@@ -19,3 +19,8 @@
 - Continues Antonio's following list again. 409 handles read off the frames; 395 were new and went into the folder (now about 1,340 people). Left out on purpose: places outside Nevada (Reno, Arizona, Oregon, Washington, California, New York, Texas, Minnesota, Louisiana and others) and rows whose handle was cut off on screen.
 - Food accounts in the folder were checked against the LVR database on 2026-12-30: 93 were already there, 99 missing ones were added as never contacted (record numbers 60156 to 60254, no phone or email). They are also in LVR2 as restaurants.
 - Handles are read off a screen recording, so a few may have a letter wrong: tap Bad IG on any that do not open.
+
+## Batch 5 (2026-12-29 recording, 2 minutes)
+- Finishes Antonio's following list: it runs from where batch 4 stopped to the end of the list (the screen ends on Instagram's "Suggested for you", which are not accounts he follows and were left out). 387 new handles went into the folder (now about 1,730 people). Left out on purpose: places outside Nevada (Reno, Arizona, Texas, California, New York, Minnesota, Georgia, Illinois, Hawaii and others) and rows whose handle was cut off on screen.
+- The food accounts in this batch have NOT been compared with the LVR database yet.
+- Handles are read off a screen recording, so a few may have a letter wrong: tap Bad IG on any that do not open.
