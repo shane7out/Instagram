@@ -10,3 +10,7 @@
 - This one is ANTONIO'S FOLLOWING list (he follows 2,506 and has about 33,000 followers). 442 handles were read off the frames and added to the folder (the folder now holds about 480). Mostly Las Vegas restaurants, food trucks, shops and creators. Left out on purpose: @potus, @marines, @usnavy.
 - Handles found for challenge restaurants: @chocolatechipcookieco (Chocolate Chip Company) and @carolinasmexifood (Carolina's) went onto their LVR records.
 - Handles are read off a screen recording, so a few may have a letter wrong: tap Bad IG on any that do not open.
+
+## Batch 3 (2026-12-29 recording, 138 seconds)
+- Continues Antonio's following list from where batch 2 stopped. About 460 more handles read off the frames. Left out on purpose: restaurants outside Nevada (Arizona, California, Oregon, Connecticut, Hawaii, Kansas, Georgia, Sacramento) and non-local accounts.
+- Handles are read off a screen recording, so a few may have a letter wrong: tap Bad IG on any that do not open.
