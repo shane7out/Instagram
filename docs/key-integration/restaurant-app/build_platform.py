@@ -48,9 +48,15 @@ for x in json.load(open(os.path.join(HERE, 'platform', 'soon.json'))):
     x.setdefault('c1', '#1b7fa8')
     x.setdefault('c2', '#0d3550')
     rest.append(x)
+# Map points for the list view: positions looked up once from OpenStreetMap (lv-geo.json, ODbL); the Strip line is hand placed (lv-strip.json, approximate)
+geo = json.load(open(os.path.join(HERE, 'platform', 'lv-geo.json')))
+strip = json.load(open(os.path.join(HERE, 'platform', 'lv-strip.json')))
+for x in rest:
+    if not x.get('pts'):
+        x['pts'] = [{'lat': geo[k][0], 'lng': geo[k][1]} for k in (x['id'], x['id'] + '-1') if k in geo]
 tpl = open(os.path.join(HERE, 'platform', 'index.html')).read()
 lw = open(os.path.join(HERE, 'template', 'parts', 'lastwords.js')).read()
-page = (tpl.replace('{{shared_cents}}', str(SHARED_WELCOME)).replace('{{spin_waits}}', json.dumps(SPIN_WAITS)).replace('{{welcome_cents}}', str(WELCOME)).replace('{{welcome}}', '$%d.00' % (WELCOME // 100))
+page = (tpl.replace('{{strip_json}}', json.dumps(strip)).replace('{{shared_cents}}', str(SHARED_WELCOME)).replace('{{spin_waits}}', json.dumps(SPIN_WAITS)).replace('{{welcome_cents}}', str(WELCOME)).replace('{{welcome}}', '$%d.00' % (WELCOME // 100))
         .replace('{{restaurants_json}}', json.dumps(rest, ensure_ascii=False).replace('</', '<\\/'))
         .replace('{{lastwords}}', lw.replace("var SEL='p,.muted,.sub,label,small,h3,h4,.stat span,.fine,.empty,.dh,.rn'", "var SEL='.sub,.fine'").replace('</script', '<\\/script')))
 os.makedirs(OUT, exist_ok=True)
