@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-shot (2026-12-30): add the batch 4 food accounts missing from the LVR database. Add-only, no email or phone.
+# One-shot (2026-12-30): add Honey Lush to the LVR database. Add-only, no email or phone.
 set +e
 cat > /tmp/job.js <<'NODE'
 
@@ -7,7 +7,7 @@ const DB='https://lvr-data-a60c1-default-rtdb.firebaseio.com';
 const J={'Content-Type':'application/json'};
 const TK=process.env.LVR_TOKEN?'?auth='+encodeURIComponent(process.env.LVR_TOKEN):'';
 const MODE='add';
-const CAND=[{"h": "mobdawgs_lv", "n": "Mob Dawgs LV"}, {"h": "dosprimoswings", "n": "Dos Primos Wings"}, {"h": "nobl_vegas", "n": "Nobl Las Vegas"}, {"h": "greensnproteins", "n": "Greens and Proteins"}, {"h": "bytepizzaandchicken", "n": "Byte Pizza & Chicken"}, {"h": "328grill", "n": "328 Grill"}, {"h": "thehendersoncheeseco", "n": "The Henderson Cheese Co."}, {"h": "papascafecitos", "n": "Papa's Cafecito LV"}, {"h": "hiroba.sushi", "n": "Hiroba Sushi"}, {"h": "andres_candough", "n": "Doughvine Bread"}, {"h": "luxe.cheesecakes", "n": "luxe cheesecakes & desserts"}, {"h": "tacoseltutulv", "n": "Tacos El Tutu"}, {"h": "smokeandfirelv", "n": "Smoke & Fire"}, {"h": "smacknchamoypickles", "n": "Smack N Chamoy Pickles"}, {"h": "jerkgawd", "n": "JerkGawd Las Vegas Jerk Chicken"}, {"h": "lettysraspados_", "n": "Lettys Snack cart"}, {"h": "bakedwithlovelv", "n": "Baked With Love LV"}, {"h": "verasxpizza", "n": "Vera's Pizza"}, {"h": "saucinwings", "n": "Saucin Wings"}, {"h": "bigrickstacos", "n": "Big Rick's Tacos"}, {"h": "chickychickybangbanglv", "n": "Chicky Chicky Bang Bang LV"}, {"h": "martinositaliankitchen", "n": "Martino's Italian Kitchen"}, {"h": "fabos_tacos", "n": "Fabos Tacos"}, {"h": "frostedfrenzy", "n": "Frosted Frenzy Cupcakes"}, {"h": "luckymarysbakingcompany", "n": "Lucky Mary's Baking Company"}, {"h": "hotwings2go", "n": "Wings 2 Go"}, {"h": "babasburgersandbirds", "n": "Baba's Burgers & Birds"}, {"h": "virgilsrealbbq", "n": "Virgil's Real BBQ"}, {"h": "smosh_town", "n": "Smosh Town"}, {"h": "danaskitchenllc", "n": "DANA'S KITCHEN"}, {"h": "lapaleta_lasvegas", "n": "La Paleta LV"}, {"h": "hotline_wings", "n": "Hotline Wings"}, {"h": "rainbow_ice_nv", "n": "Rainbow Ice"}, {"h": "nikosgreekkitchen", "n": "Nikos Greek Kitchen"}, {"h": "charlieschamangos", "n": "Charlies Chamangos"}, {"h": "tapandburger", "n": "Tap & Burger"}, {"h": "frozenparadiselv", "n": "Frozen Paradise"}, {"h": "crossstreetcnb", "n": "Cross Street Chicken & Beer"}, {"h": "bakedbird", "n": "Baked Bird"}, {"h": "yomamastruck", "n": "Yo Mama"}, {"h": "geishamix_lv", "n": "Geisha Mix"}, {"h": "lorellschickenshack", "n": "LoRell's Chicken Shack"}, {"h": "camachostacosyum", "n": "Camacho's Tacos"}, {"h": "fit4lifedesserts", "n": "Fit 4 Life Las Vegas Bakery"}];
+const CAND=[{"h": "honeylushlv", "n": "Honey Lush", "cuisine": "Authentic Hong Kong dessert (tofu pudding, taro balls, mango desserts)", "address": "5165 S Fort Apache Rd, Las Vegas, NV", "website": "honeylushlv.com"}];
 async function get(p){const r=await fetch(DB+p+'.json'+TK,{signal:AbortSignal.timeout(60000)});if(!r.ok)throw new Error('GET '+p+' HTTP '+r.status);return r.json();}
 async function put(p,b,once){const h=Object.assign({},J);if(once)h['if-match']='null_etag';const r=await fetch(DB+p+'.json'+TK,{method:'PUT',headers:h,body:JSON.stringify(b),signal:AbortSignal.timeout(30000)});return r.status;}
 const norm=s=>String(s||'').toLowerCase().replace(/&/g,'and').replace(/['\u2019`]/g,'').replace(/\b(las vegas|vegas|lv|llc|the|restaurant|restaurants|eatery|company|co|and)\b/g,' ').replace(/[^a-z0-9]+/g,'');
@@ -39,8 +39,8 @@ const nh=s=>String(s||'').toLowerCase().replace(/^@/,'').replace(/[^a-z0-9._]/g,
  if(MODE!=='add')return;
  let next=max,added=0;
  for(const c of missing){
-  const rec={name:c.n,instagram:'@'+c.h,cuisine:'',address:'',phone:'',email:'',owner:'',website:'',
-   notes:"Added 2026-12-30 from Antonio Loves Wings' following list, at Shane's request. Never contacted. Address to confirm (profile from the following list)."};
+  const rec={name:c.n,instagram:'@'+c.h,cuisine:c.cuisine||'',address:c.address||'',phone:'',email:'',owner:'',website:c.website||'',
+   notes:"Added 2026-12-30 from Shane's Instagram profile screenshot (2,919 followers, open 12pm to 9pm daily). On his hot list. Never contacted."};
   let num=0,s1=0;
   for(let t=0;t<8;t++){next+=1;s1=await put('/dashboard_crec/'+next,Object.assign({num:next},rec),true);if(s1===200){num=next;break;}}
   if(!num){console.log('FAILED '+c.h);continue;}
