@@ -29,7 +29,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const cache = {}; let done = 0, ok = 0, skipped = 0, stopped = false;
   const VB = '-115.45,36.45,-114.85,35.85'; // Las Vegas valley, a hint only
   for (const r of rows) {
-    if (!r.ig || !/^\d/.test(r.addr) || /multiple|tbd|confirm/i.test(r.addr)) { skipped++; continue; }
+    const m = r.addr.match(/\d{1,6}\s+[A-Za-z]/); if (m) { r.addr = r.addr.slice(m.index); r.addr = r.addr.replace(/\s*(,|\b)(ste|suite|unit|#)\s*[\w-]+/i, ''); }
+    if (!r.ig || !m || /multiple|tbd|confirm/i.test(r.addr)) { skipped++; if (skipped <= 60) console.log('SKIP ' + JSON.stringify({ n: r.name, ig: !!r.ig, a: r.addr.slice(0, 70) })); continue; }
     if (Date.now() - T0 > BUDGET) { stopped = true; break; }
     let q = r.addr; if (!/\b(NV|Nevada)\b/i.test(q)) q += ', Las Vegas, NV';
     let g = cache[q];
