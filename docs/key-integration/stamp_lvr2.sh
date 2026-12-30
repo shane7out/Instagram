@@ -11,3 +11,4 @@ s2=re.sub(r'Updated [A-Z][a-z]{2} \d+, \d+:\d\d [AP]M Las Vegas time\.','Updated
 open(f,'w').write(s2)
 print('stamped:',t, 'changed' if s!=s2 else 'unchanged')
 PY
+python3 "$(dirname "$0")/lvr2_csp.py" "$f"
