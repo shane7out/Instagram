@@ -24,3 +24,5 @@
 - Finishes Antonio's following list: it runs from where batch 4 stopped to the end of the list (the screen ends on Instagram's "Suggested for you", which are not accounts he follows and were left out). 387 new handles went into the folder (now about 1,730 people). Left out on purpose: places outside Nevada (Reno, Arizona, Texas, California, New York, Minnesota, Georgia, Illinois, Hawaii and others) and rows whose handle was cut off on screen.
 - The food accounts in this batch have NOT been compared with the LVR database yet.
 - Handles are read off a screen recording, so a few may have a letter wrong: tap Bad IG on any that do not open.
+- Batch 5 food accounts were checked against the LVR database on 2026-12-30: 9 were already there, 63 missing ones were added as never contacted (no phone or email) and are also in LVR2 as restaurants.
+- A short 9-second recording (21:13) was only Instagram's "Suggested for you" list: display names without handles, so nothing was taken from it.
