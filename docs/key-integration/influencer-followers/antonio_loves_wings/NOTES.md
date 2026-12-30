@@ -5,3 +5,8 @@
 - Duplicates already on the watch list: @detdetdaily, @foodiedhillon.
 - Antonio's list of 30 restaurants was checked against the LVR database on 2026-12-30: 15 were there, 14 were added as never contacted (record numbers 60142 to 60155), Johnny Mac's is Shane's own client.
 - More people go in here as Shane sends more videos. Use they/them unless told otherwise.
+
+## Batch 2 (2026-12-29 recording, 105 seconds)
+- This one is ANTONIO'S FOLLOWING list (he follows 2,506 and has about 33,000 followers). 442 handles were read off the frames and added to the folder (the folder now holds about 480). Mostly Las Vegas restaurants, food trucks, shops and creators. Left out on purpose: @potus, @marines, @usnavy.
+- Handles found for challenge restaurants: @chocolatechipcookieco (Chocolate Chip Company) and @carolinasmexifood (Carolina's) went onto their LVR records.
+- Handles are read off a screen recording, so a few may have a letter wrong: tap Bad IG on any that do not open.

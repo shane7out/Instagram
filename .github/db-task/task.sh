@@ -1,10 +1,10 @@
 #!/bin/bash
-# One-shot: write the Instagram handles found in Shane's screen recording onto two records added today (2026-12-30): Smoked Stupid and Nevada Brew Works. Only fills an EMPTY instagram field; nothing else changes.
+# One-shot: write the Instagram handles found in Shane's second screen recording (Antonio's following list) onto two records added today (2026-12-30): Chocolate Chip Company and Carolina's. Only fills an EMPTY instagram field; nothing else changes.
 set +e
 cat > /tmp/ig.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
 const TK = process.env.LVR_TOKEN ? '?auth=' + encodeURIComponent(process.env.LVR_TOKEN) : '';
-const FIX = [[60154, 'Smoked Stupid', '@smokedstupidlv'], [60145, 'Nevada Brew Works', '@nevadabrewworks']];
+const FIX = [[60153, 'Chocolate Chip Company', '@chocolatechipcookieco'], [60151, "Carolina's", '@carolinasmexifood']];
 (async () => {
   for (const [num, name, ig] of FIX) {
     const r = await (await fetch(DB + '/dashboard_crec/' + num + '.json' + TK)).json();
