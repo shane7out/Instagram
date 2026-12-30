@@ -1549,5 +1549,16 @@
   "email": "",
   "owner": "",
   "notes": "Shane sent the Instagram profile 2026-12-30 (4,065 followers, 44 posts). One of Las Vegas Phil's clients: DM the restaurant, not Phil. Not yet checked against the live LVR database."
+ },
+ {
+  "name": "killahkineshrimp (food truck)",
+  "instagram": "killahkineshrimp",
+  "cuisine": "Food truck",
+  "address": "",
+  "website": "",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "Shane 2026-12-30: this is a food truck, not an influencer (it was imported from the LVR Influencers list, record 5245). Moved out of the influencers to Restaurants and the new Food trucks folder. Not yet checked against the live LVR database."
  }
 ]
