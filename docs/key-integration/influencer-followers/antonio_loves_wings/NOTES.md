@@ -14,3 +14,8 @@
 ## Batch 3 (2026-12-29 recording, 138 seconds)
 - Continues Antonio's following list from where batch 2 stopped. About 460 more handles read off the frames. Left out on purpose: restaurants outside Nevada (Arizona, California, Oregon, Connecticut, Hawaii, Kansas, Georgia, Sacramento) and non-local accounts.
 - Handles are read off a screen recording, so a few may have a letter wrong: tap Bad IG on any that do not open.
+
+## Batch 4 (2026-12-29 recording, 97 seconds)
+- Continues Antonio's following list again. 409 handles read off the frames; 395 were new and went into the folder (now about 1,340 people). Left out on purpose: places outside Nevada (Reno, Arizona, Oregon, Washington, California, New York, Texas, Minnesota, Louisiana and others) and rows whose handle was cut off on screen.
+- Food accounts in the folder were checked against the LVR database on 2026-12-30: 93 were already there, 99 missing ones were added as never contacted (record numbers 60156 to 60254, no phone or email). They are also in LVR2 as restaurants.
+- Handles are read off a screen recording, so a few may have a letter wrong: tap Bad IG on any that do not open.
