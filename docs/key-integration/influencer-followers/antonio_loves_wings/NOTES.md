@@ -26,3 +26,8 @@
 - Handles are read off a screen recording, so a few may have a letter wrong: tap Bad IG on any that do not open.
 - Batch 5 food accounts were checked against the LVR database on 2026-12-30: 9 were already there, 63 missing ones were added as never contacted (no phone or email) and are also in LVR2 as restaurants.
 - A short 9-second recording (21:13) was only Instagram's "Suggested for you" list: display names without handles, so nothing was taken from it.
+
+## Cleaned up 2026-12-30 (Shane: only the restaurants he works with)
+- The folder now keeps only the 359 restaurants and food businesses (the ones on the LVR list, plus the food accounts I picked out of his following list). The other 1,367 accounts (creators, shops, everyday people) were taken out of the folder. Anyone who already got a message stays in LVR2 as a plain follower; anyone in another list stays there; the rest were deleted.
+- The removed handles are saved in REMOVED_2026-12-30.json so this can be undone. Some food accounts may have been missed, or a few non-food ones kept: tell me the handle and I will fix it.
+- How: the seed `unlist` entry runs once on each phone (version 1).
