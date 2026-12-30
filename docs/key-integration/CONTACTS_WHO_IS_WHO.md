@@ -9,3 +9,7 @@ Shane is going to tell me which contacts belong to which person, so every restau
 
 ## How to add more
 When Shane says "this one belongs to <person>": put it in that person's folder in LVR2 (seed `lists`, a `found` entry with the folder id, `top` for order), add a card note ("One of <person>'s clients"), and add a line here.
+
+## Las Vegas Phil (@lasvegasphil's, an influencer account)
+- Shane, 2026-12-30: TENSHOU Collection Las Vegas (@tenshou_vegas) is one of Phil's clients. Shane wants to DM the restaurant itself, not Phil.
+- LVR2: folder "Las Vegas Phil's clients", the restaurant first in the DM line, a card note.
