@@ -14,3 +14,4 @@ Public handles only. The follower videos or screenshots themselves stay out of t
 - `miriyumm.eats/`: @miriyumm.eats, Miriam | Food + Travel (Shane, 2026-12-29).
 - `ryusauce/`: @ryusauce, Paul (Yull) Ryu (Shane, 2026-12-29).
 - `thatc0mpt0nf00die/`: @thatc0mpt0nf00die, Gary ComptonFoolie Miller (Shane, 2026-12-30).
+- `taysfoodtour/`: @taysfoodtour, Tay (Shane, 2026-12-30).
