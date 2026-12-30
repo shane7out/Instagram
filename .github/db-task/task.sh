@@ -1,58 +1,24 @@
 #!/bin/bash
-# One-shot (2026-12-30): add Honey Lush to the LVR database. Add-only, no email or phone.
+# One-shot (2026-12-30): read-only. List the influencers Shane deleted (delete marks in ig_viewers).
 set +e
 cat > /tmp/job.js <<'NODE'
 
 const DB='https://lvr-data-a60c1-default-rtdb.firebaseio.com';
-const J={'Content-Type':'application/json'};
 const TK=process.env.LVR_TOKEN?'?auth='+encodeURIComponent(process.env.LVR_TOKEN):'';
-const MODE='add';
-const CAND=[{"h": "honeylushlv", "n": "Honey Lush", "cuisine": "Authentic Hong Kong dessert (tofu pudding, taro balls, mango desserts)", "address": "5165 S Fort Apache Rd, Las Vegas, NV", "website": "honeylushlv.com"}];
-async function get(p){const r=await fetch(DB+p+'.json'+TK,{signal:AbortSignal.timeout(60000)});if(!r.ok)throw new Error('GET '+p+' HTTP '+r.status);return r.json();}
-async function put(p,b,once){const h=Object.assign({},J);if(once)h['if-match']='null_etag';const r=await fetch(DB+p+'.json'+TK,{method:'PUT',headers:h,body:JSON.stringify(b),signal:AbortSignal.timeout(30000)});return r.status;}
-const norm=s=>String(s||'').toLowerCase().replace(/&/g,'and').replace(/['\u2019`]/g,'').replace(/\b(las vegas|vegas|lv|llc|the|restaurant|restaurants|eatery|company|co|and)\b/g,' ').replace(/[^a-z0-9]+/g,'');
-const nh=s=>String(s||'').toLowerCase().replace(/^@/,'').replace(/[^a-z0-9._]/g,'').replace(/\/$/,'');
+const WL=new Set(["702contentcollabs", "adventures_in_lasvegas", "ak.lv.foodie", "allaboutvegas_", "alwayssunnyinvegas", "amandaontap", "andythenguyen", "annewright.official", "antonio_loves_wings", "baileyzeats", "bambastic", "bestoflasvegas702", "big_lv_foodie", "bigbitesvegas", "bitesinvegas", "bobbyg.eats", "bookmarklasvegas", "brandonfromvegas", "cecilsreview", "ceefoodvegas", "danajusttries", "ddoesvegas", "dear_bob_cx", "demetriaobilor", "detdetdaily", "dinnertimelasvegas", "dongkyuverymuch", "doseofvegas", "eat702lv", "eatplaylovevegas", "eatsensei", "eatwithvaughn", "edeatsvegas", "everyday_lasvegas", "explorevegas1", "fantazticfood", "foodiedhillon", "foodiemomey", "foodieonthestrip", "foodievegas", "fun.sizer", "giselliii93", "happytummyvegas", "hellenapadilla", "hendersonfoodie", "herpassionmedia", "heybigheadshow", "holagato", "hookedlv", "howlocalsvegas", "iamsierrared", "ifindfood", "immarcomurillo", "its.veliaa", "itsdaniel.leo", "jayteetakesabite", "jaytheruler", "jbpublicrelations", "jesteeicedtea", "joking_with_chris", "julzkimmm", "keytomyheartofficial", "las.vegas.lifestyle", "las_vegastravel", "lasbucketlist", "lasvegasblogger", "lasvegascontentcreator", "lasvegascreators", "lasvegasfill", "lasvegasfillpodcast", "lasvegasfood", "lasvegasfooddiary", "lasvegasfoodiemama", "lasvegasfoodievibes", "lasvegasfoodporn", "lasvegashungry", "lasvegaslaandi", "lasvegaslifestyle", "lasvegaslocally", "lasvegasmoms", "lasvegasreview", "lasvegasriggs", "latelywithmarie", "lipsmackingfoodie", "lisafoodiebff", "local.livin", "loveriess1", "lveats", "lvfooddude", "lvfoodgoddess", "lvfoodiegang", "lvfoodyfamily", "lvmarketing_mami", "lydia.in.vegas", "mckay.approved", "melissa_rittenhouse", "miriyumm.eats", "misohungry_vegas", "missycoco", "nadiainvegas", "nauman_eatz", "ninser_the_foodie", "nothingtodolv", "nothingtodolveats", "ohsnapsfood", "onthestrip_lv", "ourvegasfam", "raisedinvegas", "realvegaslocals", "richiezbites", "richoff_food", "romarealica", "ronijhone", "ryanpineda", "ryusauce", "sauceyscreatorclub", "sauceytv_", "sauceyvegas", "searedvegas", "seema.eats", "shalyssaseatz", "sin_city_secrets", "sincityfoodies", "sincitytv702", "snackin_with_chris", "socialsami", "sophiafoodphan", "ssandraj85", "swetta24", "takeoutwithtuck", "talkandchewpodcast", "tallzz_", "taniaeats__702", "taysfoodtour", "thatc0mpt0nf00die", "thatssovegas", "thehungrylilmonkey", "thelasvegasfoodie", "thinblue702", "travelcindy_1", "uygooeylife", "vegas", "vegas.revealed", "vegas_eats_702", "vegas_foodie", "vegas_foodie_girl", "vegasadventuresandbeyond", "vegasbrunchboys", "vegasbyhelena", "vegasbythebite", "vegascirclepodcast", "vegascontentcollabs", "vegasdining", "vegaseatthis", "vegasfamilyguide", "vegasfoodandwine", "vegasfoodblog", "vegasfoodie", "vegasfoodiebooziemom", "vegasfoodislife", "vegasfoodqueen", "vegashypemedia", "vegasloveee", "vegasmunch", "vegasmusttry", "vegasnavigator", "vegasstarfish", "vegastravelgirl", "vegasvoicespodcast", "vgslocal", "wetastevegas_", "whatsunique", "wherevegaseats", "wickedpr", "yourdailydoseofdawn", "yourvegastravelgirl", "zoiesfoodjournal"]);
 (async()=>{
- let crec,custom,stg,deleted;
- try{crec=await get('/dashboard_crec');custom=await get('/dashboard/customrecords');stg=await get('/dashboard_rest_stg_crec');deleted=await get('/dashboard/deleted');}
- catch(e){console.log('ABORT '+e.message);return;}
- if(!crec||typeof crec!=='object'){console.log('ABORT empty');return;}
- let max=59999;
- const scan=o=>{if(!o||typeof o!=='object')return;for(const[k,v]of Object.entries(o)){if(/^\d+$/.test(k)&&Number(k)>max)max=Number(k);if(v&&typeof v==='object'&&typeof v.num==='number'&&v.num>max)max=v.num;}};
- [crec,custom,stg,deleted].forEach(scan);
- const ex=[crec,custom,stg].flatMap(o=>Object.values(o||{})).filter(r=>r&&typeof r==='object');
- const exH=new Map(),exN=new Map();
- for(const r of ex){const h=nh(r.instagram);if(h)exH.set(h,r);const n=norm(r.name);if(n.length>=4)exN.set(n,r);}
- console.log('records scanned '+ex.length+', max num '+max+', candidates '+CAND.length);
- const found=[],missing=[];
- for(const c of CAND){
-  const h=nh(c.h),n=norm(c.n);
-  let r=exH.get(h),how='handle';
-  if(!r&&n.length>=4){r=exN.get(n);how='name';}
-  if(!r&&n.length>=6&&false){for(const[k,v]of exN){if(k.length>=6&&(k.includes(n)||n.includes(k))){r=v;how='name~';break;}}}
-  if(r)found.push({h:c.h,n:c.n,how,num:r.num,dbname:r.name,dbig:r.instagram});else missing.push(c);
- }
- console.log('ALREADY IN DB ('+found.length+'):');
- found.forEach(f=>console.log('  '+f.h+' | '+f.n+' -> '+f.how+' #'+f.num+' '+f.dbname+' '+(f.dbig||'')));
- console.log('MISSING ('+missing.length+'):');
- missing.forEach(m=>console.log('  '+m.h+' | '+m.n));
- if(MODE!=='add')return;
- let next=max,added=0;
- for(const c of missing){
-  const rec={name:c.n,instagram:'@'+c.h,cuisine:c.cuisine||'',address:c.address||'',phone:'',email:'',owner:'',website:c.website||'',
-   notes:"Added 2026-12-30 from Shane's Instagram profile screenshot (2,919 followers, open 12pm to 9pm daily). On his hot list. Never contacted."};
-  let num=0,s1=0;
-  for(let t=0;t<8;t++){next+=1;s1=await put('/dashboard_crec/'+next,Object.assign({num:next},rec),true);if(s1===200){num=next;break;}}
-  if(!num){console.log('FAILED '+c.h);continue;}
-  const s2=await put('/dashboard/status/'+num,'pending');
-  const s3=await put('/dashboard/attempts/'+num,[{email:'',status:'pending',date:null,note:''}]);
-  const b=await get('/dashboard_crec/'+num),st=await get('/dashboard/status/'+num),at=await get('/dashboard/attempts/'+num);
-  const ok=b&&b.num===num&&b.instagram===rec.instagram&&st==='pending'&&Array.isArray(at)&&at.length===1;
-  console.log((ok?'ADDED ':'VERIFY FAILED ')+num+' '+c.h+' | '+c.n+' ('+s1+','+s2+','+s3+')');
-  if(ok)added++;
- }
- console.log('TOTAL ADDED '+added+' of '+missing.length);
-})().catch(e=>console.log('ERROR '+e.message));
+ try{
+  const r=await fetch(DB+'/ig_viewers.json'+TK,{signal:AbortSignal.timeout(60000)});
+  console.log('READ ig_viewers HTTP '+r.status);
+  if(!r.ok)return;
+  const j=await r.json()||{};
+  const keys=Object.keys(j);const del=keys.filter(k=>j[k]&&j[k].t==='d');
+  console.log('records '+keys.length+', delete marks '+del.length);
+  const hs=del.map(k=>k.replace(/,/g,'.').toLowerCase());
+  const infl=hs.filter(h=>WL.has(h));
+  console.log('DELETED INFLUENCERS ('+infl.length+'): '+infl.join(' '));
+ }catch(e){console.log('ERROR '+e.message)}
+})();
 
 NODE
 node /tmp/job.js
