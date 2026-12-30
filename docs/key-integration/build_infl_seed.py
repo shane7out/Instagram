@@ -7,10 +7,12 @@ root=os.path.join(os.path.dirname(__file__),'..','..')
 md=open(os.path.join(root,'docs/key-integration/WATCHLIST.md')).read()
 head=md.split('\n## Restaurants and businesses')[0]
 rows=[]
+NOF=set()
 for line in head.splitlines():
     m=re.match(r'\|\s*\[@([A-Za-z0-9._]+)\]\([^)]*\)\s*\|\s*([^|]*?)\s*\|',line)
     if not m: continue
     h,cell=m.group(1).lower(),m.group(2)
+    if '[no folder]' in line: NOF.add(h)
     name=re.split(r'\s\(',cell)[0]
     name=re.split(r'\s[|·]\s',name)[0].strip() or h
     rows.append((h,name))
@@ -30,6 +32,7 @@ for h,n in rows:
 HAVE={'vegasbyhelena':'vbh','lipsmackingfoodie':'lsf','lasvegasreview':'lvreview','detdetdaily':'detdetdaily','ryanpineda':'ryanpineda','jayteetakesabite':'jtfollowers','vegas_eats_702':'vegas_eats_702','miriyumm.eats':'miriyumm.eats'}
 LABEL={'ryusauce':'Paul Ryu','thatc0mpt0nf00die':'Gary Miller'}
 for h,n in rows:
+    if h in NOF: continue
     n=LABEL.get(h,n)
     if h in HAVE:
         d['lists'].setdefault(HAVE[h],n+' followers'); continue

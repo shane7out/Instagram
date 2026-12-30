@@ -9,3 +9,8 @@ Not yet on the watch list (handle from a search summary, followers not stated):
 - @cookiterica (about 773K per a ranking, but the profile may not be Las Vegas based)
 
 Already on the watch list: miriyumm.eats, lydia.in.vegas, ninser_the_foodie, lasvegasfill, jayteetakesabite, bookmarklasvegas.
+
+## 2026-12-30 sweep (Shane: make sure every Las Vegas content creator is on the list)
+- 73 Las Vegas creators found in his LVR2 lists were added to the influencer list (no follower counts yet, no separate follower folders). Out-of-town creators (Philadelphia, Houston, Japan, Seattle and others) were left out on purpose.
+- Names from a web search that still need a confirmed handle (never guess): Unlokt (large Las Vegas behind-the-scenes food account), Lindsay Stewart (Vegas dining Instagrammer), Amberlei Arianne (food, home decor, beauty).
+- Blocked Shane, so off the DM list for now: @thelasvegasfoodie and @jayteetakesabite (JT Takes a Bite). Put them back later by removing them from the seed `drop` list and raising `restore` v.
