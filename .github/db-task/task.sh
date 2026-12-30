@@ -1,67 +1,52 @@
 #!/bin/bash
-# One-shot: add Ocean Prime / @oceanprime (Instagram screenshot from Shane, 2026-12-25; standing rule 10a). Dedup first, atomic num, add-only, no email copied.
+# READ-ONLY one-shot (2026-12-30, Shane: "pick a restaurant, pick a radius, DM the restaurants near it"):
+# reads dashboard_crec (name, instagram, address), looks each street address up on OpenStreetMap (nominatim,
+# 1 request a second, approved for Shane's nearby-businesses tool) and prints one "GEO {json}" line per place.
+# Nothing is written to the database. Run is capped at 17 minutes; it prints how far it got.
 set +e
-cat > /tmp/add-restaurants.js <<'NODE'
+cat > /tmp/geo.js <<'NODE'
 const DB = 'https://lvr-data-a60c1-default-rtdb.firebaseio.com';
-const J = { 'Content-Type': 'application/json' };
 const TK = process.env.LVR_TOKEN ? '?auth=' + encodeURIComponent(process.env.LVR_TOKEN) : '';
-async function get(p) {
-  const r = await fetch(DB + p + '.json' + TK, { signal: AbortSignal.timeout(30000) });
-  if (!r.ok) throw new Error('GET ' + p + ' -> HTTP ' + r.status);
-  return r.json();
-}
-async function put(p, body, onlyIfEmpty) {
-  const h = Object.assign({}, J); if (onlyIfEmpty) h['if-match'] = 'null_etag';
-  const r = await fetch(DB + p + '.json' + TK, { method: 'PUT', headers: h, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
-  return r.status;
-}
-const NEW = [
-  {
-    key: 'oceanprime', match: n => /ocean\s*prime/i.test(String(n).trim()), handle: 'oceanprime',
-    record: {
-      name: 'Ocean Prime', instagram: '@oceanprime', cuisine: 'Seafood and steakhouse (chef-curated menu, handcrafted cocktails)',
-      address: 'Multiple locations (national brand; Las Vegas location to be confirmed)', phone: '', email: '', owner: 'Cameron Mitchell Restaurants (@cmrcolumbus)', website: 'gotobio.link/oceanprime',
-      notes: "Added from Shane's Instagram screenshot 2026-12-25 (standing rule 10a). Verified, nationally acclaimed brand and part of Cameron Mitchell Restaurants (@cmrcolumbus), so outreach may go through the group. 2,241 posts / 51.7K followers / 1,908 following as of add date (Shane follows them). Bio: dynamic seafood and steakhouse; chef-curated menu, handcrafted cocktails and genuine hospitality; link gotobio.link/oceanprime; Call button on the profile (number not shown); highlights Happenings, Food, Drinks; posts gift cards ($25 bonus on $100) and brunch. The Las Vegas location address still needs to be confirmed. Followed by detdetdaily and ryusauce."
-    }
-  }
-];
+const T0 = Date.now(), BUDGET = 17 * 60 * 1000;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
-  let crec, custom, stg, deleted;
+  let crec;
   try {
-    crec = await get('/dashboard_crec'); custom = await get('/dashboard/customrecords');
-    stg = await get('/dashboard_rest_stg_crec'); deleted = await get('/dashboard/deleted');
-  } catch (e) { console.log('ABORT (could not read live data, nothing written): ' + e.message); process.exit(0); }
-  if (!crec || typeof crec !== 'object') { console.log('ABORT (dashboard_crec empty/unreadable, nothing written)'); process.exit(0); }
-  let max = 59999;
-  const scan = obj => {
-    if (!obj || typeof obj !== 'object') return;
-    for (const [k, v] of Object.entries(obj)) {
-      if (/^\d+$/.test(k) && Number(k) > max) max = Number(k);
-      if (v && typeof v === 'object' && typeof v.num === 'number' && v.num > max) max = v.num;
-    }
-  };
-  [crec, custom, stg, deleted].forEach(scan);
-  const existing = [crec, custom, stg].flatMap(o => Object.values(o || {})).filter(r => r && typeof r === 'object');
-  console.log('live restaurant records scanned: ' + existing.length + ', highest num in use: ' + max);
-  let next = max;
-  for (const item of NEW) {
-    const dup = existing.find(r => String(r.instagram || '').toLowerCase().replace('@', '') === item.handle || item.match(String(r.name || '')));
-    if (dup) { console.log('SKIP ' + item.key + ': already in the database -> ' + JSON.stringify({ num: dup.num, name: dup.name, instagram: dup.instagram })); continue; }
-    let num = 0, s1 = 0;
-    for (let tries = 0; tries < 8; tries++) {
-      next += 1;
-      s1 = await put('/dashboard_crec/' + next, Object.assign({ num: next }, item.record), true); // only if that num is still empty
-      if (s1 === 200) { num = next; break; }
-      console.log('num ' + next + ' was taken (HTTP ' + s1 + '), trying the next one');
-    }
-    if (!num) { console.log('FAILED ' + item.key + ': could not claim a free num, nothing else written'); continue; }
-    const s2 = await put('/dashboard/status/' + num, 'pending');
-    const s3 = await put('/dashboard/attempts/' + num, [{ email: '', status: 'pending', date: null, note: '' }]);
-    console.log('WRITE ' + item.key + ' num=' + num + ' -> record HTTP ' + s1 + ', status HTTP ' + s2 + ', attempts HTTP ' + s3);
-    const back = await get('/dashboard_crec/' + num), st = await get('/dashboard/status/' + num), at = await get('/dashboard/attempts/' + num);
-    const ok = back && back.num === num && back.instagram === item.record.instagram && st === 'pending' && Array.isArray(at) && at.length === 1;
-    console.log((ok ? 'VERIFIED ' : 'VERIFY FAILED ') + item.key + ': ' + JSON.stringify(back));
+    const r = await fetch(DB + '/dashboard_crec.json' + TK, { signal: AbortSignal.timeout(60000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    crec = await r.json();
+  } catch (e) { console.log('ABORT (could not read dashboard_crec, nothing written): ' + e.message); return; }
+  const list = Array.isArray(crec) ? crec.map((v, i) => [i, v]) : Object.entries(crec || {});
+  const rows = [];
+  for (const [k, v] of list) {
+    if (!v || typeof v !== 'object') continue;
+    const name = String(v.name || '').trim(), ig = String(v.instagram || '').trim().replace(/^@/, '').toLowerCase();
+    const addr = String(v.address || '').replace(/\s+/g, ' ').trim();
+    if (!name) continue;
+    rows.push({ k, name, ig, addr });
   }
-})().catch(e => console.log('ERROR: ' + e.message));
+  console.log('ROWS ' + rows.length + ' with name; with Instagram ' + rows.filter(r => r.ig).length + '; with a street number ' + rows.filter(r => /^\d/.test(r.addr)).length);
+  const cache = {}; let done = 0, ok = 0, skipped = 0, stopped = false;
+  const VB = '-115.45,36.45,-114.85,35.85'; // Las Vegas valley, a hint only
+  for (const r of rows) {
+    if (!r.ig || !/^\d/.test(r.addr) || /multiple|tbd|confirm/i.test(r.addr)) { skipped++; continue; }
+    if (Date.now() - T0 > BUDGET) { stopped = true; break; }
+    let q = r.addr; if (!/\b(NV|Nevada)\b/i.test(q)) q += ', Las Vegas, NV';
+    let g = cache[q];
+    if (g === undefined) {
+      try {
+        await sleep(1100);
+        const u = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=' + VB + '&q=' + encodeURIComponent(q);
+        const x = await fetch(u, { headers: { 'User-Agent': 'KeyTechnologies-lvr-geocode/1.0 (one-time, read-only)' }, signal: AbortSignal.timeout(20000) });
+        const j = x.ok ? await x.json() : [];
+        g = j && j[0] ? [Math.round(j[0].lat * 1e5) / 1e5, Math.round(j[0].lon * 1e5) / 1e5] : null;
+      } catch (e) { g = null; }
+      cache[q] = g;
+    }
+    done++; if (g) ok++;
+    console.log('GEO ' + JSON.stringify({ n: r.name, ig: r.ig, a: r.addr, ll: g }));
+  }
+  console.log('DONE looked up ' + done + ', found ' + ok + ', skipped (no handle or no street number) ' + skipped + (stopped ? ', STOPPED at the time limit' : ', finished'));
+})();
 NODE
-node /tmp/add-restaurants.js
+node /tmp/geo.js
