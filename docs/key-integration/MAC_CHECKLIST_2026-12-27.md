@@ -49,3 +49,4 @@ curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --spe
 - 2026-12-28: re-run deploy-ig-viewers.sh (the Stories and reels rules gained the fields fo, fg, po, t, s, w: numbers, type, days seen, follow date). Until then those extras stay on the phone only.
 
 - 2026-12-29 (LVR2 DM tomorrow and clean up): two new record fields (lt = put at the back of the line, sn = checked in clean-up). Re-run the same rules step: `curl -sL -o /tmp/igv.sh "https://raw.githubusercontent.com/shane7out/Instagram/<commit>/.github/db-task/mac/deploy-ig-viewers.sh" && bash /tmp/igv.sh`. Until it is run, those two marks live only on the phone (the page still works).
+- 2026-12-30 (hot list follow-up note and date): two new record fields (hn = follow-up note, hd = follow-up date). Re-run the same rules step (deploy-ig-viewers.sh) at the commit that has this line. Until then a note saves on the phone only (the database keeps the basic fields).
