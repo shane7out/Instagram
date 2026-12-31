@@ -33,7 +33,7 @@ function parseWhen(v) {
 }
 async function get(p, ID) { const r = await fetch(`${DB}/${p}.json?auth=${encodeURIComponent(ID)}`); if (r.status !== 200) return { status: r.status }; return { status: 200, json: await r.json() }; }
 (async () => {
-  log('LVR DM import, version C (one record at a time)');
+  log('LVR DM import, version D (promotion DMs kept apart from Happy New Year; every LVR restaurant pulled in)');
   const apiKey = await (await fetch(DB + '/ownerAuth/apiKey.json')).json();
   if (!apiKey) { log('The admin sign-in key is not stored yet - nothing changed.'); return; }
   const email = ask('Owner email: ', false).trim().toLowerCase(), pw = ask('Owner password (hidden): ', true);
@@ -41,7 +41,7 @@ async function get(p, ID) { const r = await fetch(`${DB}/${p}.json?auth=${encode
   const sj = await si.json().catch(() => ({}));
   if (!si.ok || !sj.idToken) { log('Owner sign-in failed (HTTP ' + si.status + ') - nothing changed.'); return; }
   const ID = sj.idToken; log('Owner sign-in works.');
-  const names = ['dashboard_crec', 'dashboard/customrecords', 'dashboard/dm', 'dashboard/badig', 'dashboard/igovr', 'ig_viewers'];
+  const names = ['dashboard_crec', 'dashboard/customrecords', 'dashboard/dm', 'dashboard/badig', 'dashboard/igovr', 'dashboard/deleted', 'ig_viewers'];
   const R = {};
   for (const n of names) { R[n] = await get(n, ID); log('Read ' + n + ' -> HTTP ' + R[n].status); }
   for (const n of ['dashboard/dm', 'ig_viewers']) if (R[n].status !== 200) { log('Could not read ' + n + ' - nothing changed. Tell Claude this line.'); return; }
@@ -56,10 +56,12 @@ async function get(p, ID) { const r = await fetch(`${DB}/${p}.json?auth=${encode
   const have = R['ig_viewers'].json || {};
   const writes = {}; let nDm = 0, nNew = 0, nSet = 0, nAlready = 0, nNoHandle = 0, nBad = 0, nBadSet = 0, nUnknownTime = 0;
   const FALLBACK = Date.parse('2026-09-01T12:00:00-07:00');
+  // The old LVR dashboard's "sent" was the PROMOTION DM, not Happy New Year. LVR2 counts a message as Happy New Year only on or after Dec 28, so every promotion time is capped to Dec 27 (it then shows as an earlier message and the restaurant stays in the New Year line).
+  const CAP = Date.parse('2026-12-27T23:00:00-08:00'); let nCapped = 0;
   for (const num of Object.keys(dm)) {
     const val = dm[num]; if (!val || val === 'pending') continue;
     const h = handleOf(num); if (!h) { nNoHandle++; continue; }
-    nDm++; let t = parseWhen(val); if (!t) { t = FALLBACK; nUnknownTime++; }
+    nDm++; let t = parseWhen(val); if (!t) { t = FALLBACK; nUnknownTime++; } if (t > CAP) { t = CAP; nCapped++; }
     const cur = have[fk(h)];
     if (cur) { if (cur.m) { nAlready++; continue; } writes[fk(h)] = { m: t }; nSet++; }
     else { writes[fk(h)] = { k: 'lvr', d: t, n: nameOf(num), m: t, f: 0, t: 'r' }; nNew++; }
@@ -71,10 +73,20 @@ async function get(p, ID) { const r = await fetch(`${DB}/${p}.json?auth=${encode
     if (cur) { writes[key] = { x: Date.now() }; nBadSet++; }
     else { writes[key] = { k: 'lvr', d: FALLBACK, n: nameOf(num), m: 0, f: 0, t: 'r', x: Date.now() }; nBadSet++; }
   }
+  // pull in EVERY LVR restaurant that has a handle and is not in LVR2 yet (not contacted, nothing marked)
+  const delSet = R['dashboard/deleted'].json || {}; let nAllNew = 0;
+  for (const num of Object.keys(recs)) {
+    if (delSet[num]) continue;
+    const h = handleOf(num); if (!h) continue;
+    const key = fk(h); if (have[key] || writes[key]) continue;
+    writes[key] = { k: 'lvr', d: FALLBACK, n: nameOf(num), m: 0, f: 0, t: 'r' }; nAllNew++;
+  }
   log('');
   log('LVR dashboard says DM\'d: ' + nDm + ' restaurants with a handle (' + nNoHandle + ' had no handle).');
   log('  already marked sent in LVR2: ' + nAlready);
   log('  will be marked sent in LVR2: ' + nSet + ' that are already in LVR2, plus ' + nNew + ' new records added to the LVR restaurants list');
+  if (nCapped) log('  (' + nCapped + ' promotion DMs were dated Dec 28 or later; their time is set to Dec 27 so they never count as Happy New Year)');
+  log('Every other LVR restaurant with a handle that was not in LVR2 yet, added as not contacted: ' + nAllNew);
   if (nUnknownTime) log('  (' + nUnknownTime + ' had no readable time; they get a September date so they do not count as sent today)');
   log('LVR dashboard Bad IG: ' + nBad + ' handles; will be flagged Bad IG in LVR2: ' + nBadSet);
   const total = Object.keys(writes).length;
