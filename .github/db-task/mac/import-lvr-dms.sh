@@ -33,7 +33,7 @@ function parseWhen(v) {
 }
 async function get(p, ID) { const r = await fetch(`${DB}/${p}.json?auth=${encodeURIComponent(ID)}`); if (r.status !== 200) return { status: r.status }; return { status: 200, json: await r.json() }; }
 (async () => {
-  log('LVR DM import, version D (promotion DMs kept apart from Happy New Year; every LVR restaurant pulled in)');
+  log('LVR DM import, version E (restaurants only: every LVR restaurant is brought over; the LVR marketing sent marks stay in LVR and are NOT copied)');
   const apiKey = await (await fetch(DB + '/ownerAuth/apiKey.json')).json();
   if (!apiKey) { log('The admin sign-in key is not stored yet - nothing changed.'); return; }
   const email = ask('Owner email: ', false).trim().toLowerCase(), pw = ask('Owner password (hidden): ', true);
@@ -58,7 +58,9 @@ async function get(p, ID) { const r = await fetch(`${DB}/${p}.json?auth=${encode
   const FALLBACK = Date.parse('2026-09-01T12:00:00-07:00');
   // The old LVR dashboard's "sent" was the PROMOTION DM, not Happy New Year. LVR2 counts a message as Happy New Year only on or after Dec 28, so every promotion time is capped to Dec 27 (it then shows as an earlier message and the restaurant stays in the New Year line).
   const CAP = Date.parse('2026-12-27T23:00:00-08:00'); let nCapped = 0;
-  for (const num of Object.keys(dm)) {
+  // Shane 2026-12-31: the LVR sent marks are MARKETING and stay separate from the New Year DMs. Only the restaurants come over. Set to true to copy the sent marks too (capped before Dec 28).
+  const COPY_MARKETING = false;
+  for (const num of COPY_MARKETING ? Object.keys(dm) : []) {
     const val = dm[num]; if (!val || val === 'pending') continue;
     const h = handleOf(num); if (!h) { nNoHandle++; continue; }
     nDm++; let t = parseWhen(val); if (!t) { t = FALLBACK; nUnknownTime++; } if (t > CAP) { t = CAP; nCapped++; }
@@ -66,7 +68,7 @@ async function get(p, ID) { const r = await fetch(`${DB}/${p}.json?auth=${encode
     if (cur) { if (cur.m) { nAlready++; continue; } writes[fk(h)] = { m: t }; nSet++; }
     else { writes[fk(h)] = { k: 'lvr', d: t, n: nameOf(num), m: t, f: 0, t: 'r' }; nNew++; }
   }
-  for (const num of Object.keys(bad)) {
+  for (const num of COPY_MARKETING ? Object.keys(bad) : []) {
     if (!bad[num]) continue; const h = handleOf(num); if (!h) continue; nBad++;
     const key = fk(h), cur = have[key], w = writes[key];
     if ((cur && (cur.m || cur.x)) || (w && w.m)) continue;
@@ -82,13 +84,14 @@ async function get(p, ID) { const r = await fetch(`${DB}/${p}.json?auth=${encode
     writes[key] = { k: 'lvr', d: FALLBACK, n: nameOf(num), m: 0, f: 0, t: 'r' }; nAllNew++;
   }
   log('');
-  log('LVR dashboard says DM\'d: ' + nDm + ' restaurants with a handle (' + nNoHandle + ' had no handle).');
-  log('  already marked sent in LVR2: ' + nAlready);
-  log('  will be marked sent in LVR2: ' + nSet + ' that are already in LVR2, plus ' + nNew + ' new records added to the LVR restaurants list');
-  if (nCapped) log('  (' + nCapped + ' promotion DMs were dated Dec 28 or later; their time is set to Dec 27 so they never count as Happy New Year)');
+  log('LVR marketing sent marks are NOT copied (they stay in LVR, separate from the New Year DMs).');
+  if (COPY_MARKETING) log('LVR dashboard says DM\'d: ' + nDm + ' restaurants with a handle (' + nNoHandle + ' had no handle).');
+  if (COPY_MARKETING) log('  already marked sent in LVR2: ' + nAlready);
+  if (COPY_MARKETING) log('  will be marked sent in LVR2: ' + nSet + ' that are already in LVR2, plus ' + nNew + ' new records added to the LVR restaurants list');
+  if (COPY_MARKETING && nCapped) log('  (' + nCapped + ' promotion DMs were dated Dec 28 or later; their time is set to Dec 27 so they never count as Happy New Year)');
   log('Every other LVR restaurant with a handle that was not in LVR2 yet, added as not contacted: ' + nAllNew);
   if (nUnknownTime) log('  (' + nUnknownTime + ' had no readable time; they get a September date so they do not count as sent today)');
-  log('LVR dashboard Bad IG: ' + nBad + ' handles; will be flagged Bad IG in LVR2: ' + nBadSet);
+  if (COPY_MARKETING) log('LVR dashboard Bad IG: ' + nBad + ' handles; will be flagged Bad IG in LVR2: ' + nBadSet);
   const total = Object.keys(writes).length;
   if (!total) { log('Nothing to add. Nothing changed.'); return; }
   const dir = path.join(os.homedir(), 'lvr-rules-backups'); fs.mkdirSync(dir, { recursive: true });
