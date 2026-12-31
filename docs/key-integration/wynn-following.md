@@ -1,0 +1,180 @@
+# Accounts @wynnlasvegas follows (screen recording from Shane, 2026-12-31)
+
+The recording shows Wynn's 'following' tab (177 accounts), not its 586K followers. Handles read from the video frames; names as shown. Many are Wynn venues and restaurants. LVR2 folder: 'Wynn following'.
+
+- [@sebastiancomedy](https://www.instagram.com/sebastiancomedy/) Sebastian Maniscalco
+- [@encorebostonharbor](https://www.instagram.com/encorebostonharbor/) Encore Boston Harbor
+- [@lacavelv](https://www.instagram.com/lacavelv/) La Cave Wine & Food Hideaway
+- [@jamilletteg](https://www.instagram.com/jamilletteg/) Jamillette Gaxiola Dhillon
+- [@brothersbondbourbon](https://www.instagram.com/brothersbondbourbon/) Brother's Bond Bourbon
+- [@janelcarrington](https://www.instagram.com/janelcarrington/) CARRINGTON.
+- [@vegas](https://www.instagram.com/vegas/) Las Vegas
+- [@raiders](https://www.instagram.com/raiders/) Las Vegas Raiders
+- [@mclaren_lasvegas](https://www.instagram.com/mclaren_lasvegas/) McLaren Experience Center
+- [@awakening.wynn](https://www.instagram.com/awakening.wynn/) Awakening at Wynn Las Vegas
+- [@foodgod](https://www.instagram.com/foodgod/) FOODGOD
+- [@skims](https://www.instagram.com/skims/) SKIMS
+- [@lilbieber](https://www.instagram.com/lilbieber/) Justin Bieber
+- [@haileybieber](https://www.instagram.com/haileybieber/) Hailey Rhode Bieber
+- [@toddaverylenahan](https://www.instagram.com/toddaverylenahan/) Todd-Avery Lenahan
+- [@casaplaya.wynn](https://www.instagram.com/casaplaya.wynn/) Casa Playa
+- [@melindasheckells](https://www.instagram.com/melindasheckells/) Melinda Sheckells
+- [@dualipa](https://www.instagram.com/dualipa/) Dua Lipa
+- [@kimkardashian](https://www.instagram.com/kimkardashian/) Kim Kardashian
+- [@kyliejenner](https://www.instagram.com/kyliejenner/) Kylie
+- [@anyma](https://www.instagram.com/anyma/) Anyma
+- [@mclarennorthamerica](https://www.instagram.com/mclarennorthamerica/) McLaren North America
+- [@voguemagazine](https://www.instagram.com/voguemagazine/) Vogue
+- [@justintimberlake](https://www.instagram.com/justintimberlake/) Justin Timberlake
+- [@staskaranikolaou](https://www.instagram.com/staskaranikolaou/) Anastasia Karanikolaou
+- [@mizumi.wynnlv](https://www.instagram.com/mizumi.wynnlv/) Mizumi
+- [@kendalljenner](https://www.instagram.com/kendalljenner/) Kendall
+- [@sportsillustrated](https://www.instagram.com/sportsillustrated/) Sports Illustrated
+- [@hwoodgroup](https://www.instagram.com/hwoodgroup/) The h.wood Group
+- [@f1lasvegas](https://www.instagram.com/f1lasvegas/) F1 Las Vegas
+- [@travelrubyyt](https://www.instagram.com/travelrubyyt/) Travel Ruby/Ruby Slots
+- [@mclarenauto](https://www.instagram.com/mclarenauto/) McLaren Automotive
+- [@thechainsmokers](https://www.instagram.com/thechainsmokers/) The Chainsmokers
+- [@tabldhome](https://www.instagram.com/tabldhome/) TABLD Chef-Grade Tableware
+- [@iansomerhalder](https://www.instagram.com/iansomerhalder/) Ian Somerhalder
+- [@graceann_nader](https://www.instagram.com/graceann_nader/) Grace Ann Nader
+- [@thewoodhalls](https://www.instagram.com/thewoodhalls/) Tara & Hunter Woodhall
+- [@flora.aghababyan](https://www.instagram.com/flora.aghababyan/) Flora Aghababyan
+- [@theexoticsnetwork](https://www.instagram.com/theexoticsnetwork/) The Exotics Network
+- [@luismiguel](https://www.instagram.com/luismiguel/) Luis Miguel
+- [@khloekardashian](https://www.instagram.com/khloekardashian/) Khloe Kardashian
+- [@jenyeepastry](https://www.instagram.com/jenyeepastry/) Jen Yee
+- [@iluvsarahii](https://www.instagram.com/iluvsarahii/) Karen Sarahi Robles
+- [@brooksnader](https://www.instagram.com/brooksnader/) Brooks Nader
+- [@justinbelltv](https://www.instagram.com/justinbelltv/) Justin Bell
+- [@paganiautomobili](https://www.instagram.com/paganiautomobili/) Pagani Automobili
+- [@nvballet](https://www.instagram.com/nvballet/) Nevada Ballet Theatre
+- [@marshmello](https://www.instagram.com/marshmello/) Marshmello
+- [@spaceykacey](https://www.instagram.com/spaceykacey/) Kacey Musgraves
+- [@aegpresentslv](https://www.instagram.com/aegpresentslv/) AEG Presents Las Vegas
+- [@jessarakelyan](https://www.instagram.com/jessarakelyan/) Jess Arakelyan
+- [@christianlouboutin](https://www.instagram.com/christianlouboutin/) Christian Louboutin
+- [@taylorswift](https://www.instagram.com/taylorswift/) Taylor Swift
+- [@ashleygraham](https://www.instagram.com/ashleygraham/) Ashley Graham
+- [@selmablair](https://www.instagram.com/selmablair/) Selma Blair
+- [@tonyraycarter](https://www.instagram.com/tonyraycarter/) Tony Ray Carter
+- [@6666ranch](https://www.instagram.com/6666ranch/) 6666 Ranch
+- [@feature](https://www.instagram.com/feature/) FEATURE
+- [@delilah](https://www.instagram.com/delilah/) Delilah Los Angeles
+- [@jessicawang](https://www.instagram.com/jessicawang/) Jessica Wang
+- [@lessance](https://www.instagram.com/lessance/) Leslie Sidora
+- [@scottsartiano](https://www.instagram.com/scottsartiano/) Scott Sartiano
+- [@suedebrooks](https://www.instagram.com/suedebrooks/) SUEDE
+- [@irynakarabinovych](https://www.instagram.com/irynakarabinovych/) Iryna Karabinovych
+- [@lefevrediary](https://www.instagram.com/lefevrediary/) Amy Julliette Lefevre
+- [@celinedion](https://www.instagram.com/celinedion/) Celine Dion
+- [@dangerusswilson](https://www.instagram.com/dangerusswilson/) Russell Wilson
+- [@jeremyrenner](https://www.instagram.com/jeremyrenner/) Jeremy Renner
+- [@themattfriend](https://www.instagram.com/themattfriend/) Matt Friend
+- [@fabiotrabocchi](https://www.instagram.com/fabiotrabocchi/) Fabio Trabocchi
+- [@zerobond](https://www.instagram.com/zerobond/) Zero Bond
+- [@patrickvannegri](https://www.instagram.com/patrickvannegri/) Patrick Van Negri
+- [@nicsheridanofficial](https://www.instagram.com/nicsheridanofficial/) Nic Sheridan
+- [@victoriavillarroel](https://www.instagram.com/victoriavillarroel/) Victoria Villarroel
+- [@wynnpoker](https://www.instagram.com/wynnpoker/) Wynn Las Vegas Poker Room
+- [@chefjeffokadaramsey](https://www.instagram.com/chefjeffokadaramsey/) Jeff Ramsey
+- [@ditavonteese](https://www.instagram.com/ditavonteese/) Dita Von Teese
+- [@racerbia](https://www.instagram.com/racerbia/) Bianca Bustamante
+- [@christiebrinkley](https://www.instagram.com/christiebrinkley/) Christie Brinkley
+- [@waynenewtonmrlv](https://www.instagram.com/waynenewtonmrlv/) Wayne Newton
+- [@delilahmiami](https://www.instagram.com/delilahmiami/) Delilah Miami
+- [@beyonce](https://www.instagram.com/beyonce/) Beyonce
+- [@arielwinter](https://www.instagram.com/arielwinter/) Ariel Winter
+- [@nojo18](https://www.instagram.com/nojo18/) Noah Lyles
+- [@sircandleman](https://www.instagram.com/sircandleman/) Sir Candle Man
+- [@meredithmarks](https://www.instagram.com/meredithmarks/) Meredith Marks
+- [@ciara](https://www.instagram.com/ciara/) Ciara
+- [@lunamontana](https://www.instagram.com/lunamontana/) Luna Montana
+- [@dannyamendola](https://www.instagram.com/dannyamendola/) Danny Amendola
+- [@jimmyfallon](https://www.instagram.com/jimmyfallon/) Jimmy Fallon
+- [@thereal_donaldjohnson](https://www.instagram.com/thereal_donaldjohnson/) Donald Johnson
+- [@ashyi](https://www.instagram.com/ashyi/) ashley
+- [@jarule](https://www.instagram.com/jarule/) JaRule
+- [@drivetowynn](https://www.instagram.com/drivetowynn/) Drive to Wynn
+- [@6666ranchbeef](https://www.instagram.com/6666ranchbeef/) Four Sixes Ranch Beef
+- [@xslasvegas](https://www.instagram.com/xslasvegas/) XS Las Vegas
+- [@yasduralii](https://www.instagram.com/yasduralii/) Yasamine Durali
+- [@travelwithlivii](https://www.instagram.com/travelwithlivii/) Olivia Ferney
+- [@piercebrosnanofficial](https://www.instagram.com/piercebrosnanofficial/) Pierce Brosnan
+- [@wynnfieldclub](https://www.instagram.com/wynnfieldclub/) Wynn Field Club
+- [@thacarterb](https://www.instagram.com/thacarterb/) Carter Gregory
+- [@themichaeljustin](https://www.instagram.com/themichaeljustin/) Michael Justin
+- [@red_delacruz](https://www.instagram.com/red_delacruz/) Red Dela Cruz
+- [@wynngolf](https://www.instagram.com/wynngolf/) Wynn Golf Club
+- [@wynn.macau](https://www.instagram.com/wynn.macau/) Wynn Macau
+- [@nahcardoso](https://www.instagram.com/nahcardoso/) Nah Cardoso
+- [@charlyjordan](https://www.instagram.com/charlyjordan/) Charly Jordan
+- [@wynnalmarjanisland](https://www.instagram.com/wynnalmarjanisland/) Wynn Al Marjan Island
+- [@lasvegasconcours](https://www.instagram.com/lasvegasconcours/) Las Vegas Concours at Wynn
+- [@thecameronlee](https://www.instagram.com/thecameronlee/) Cameron Lee
+- [@alonshaya](https://www.instagram.com/alonshaya/) Chef Alon Shaya
+- [@gabrielagonzalezofficial](https://www.instagram.com/gabrielagonzalezofficial/) Gabriela Gonzalez
+- [@granthorvat](https://www.instagram.com/granthorvat/) Grant Horvat
+- [@maryhollandnader](https://www.instagram.com/maryhollandnader/) Mary Holland Nader
+- [@behamin](https://www.instagram.com/behamin/) Behamin Barootkoob
+- [@piscesatwynn](https://www.instagram.com/piscesatwynn/) Pisces at Wynn
+- [@sara.choi](https://www.instagram.com/sara.choi/) Sara Choi
+- [@overlook.wynn](https://www.instagram.com/overlook.wynn/) Overlook Lounge
+- [@ebradley_co](https://www.instagram.com/ebradley_co/) Bradley
+- [@wynncooks](https://www.instagram.com/wynncooks/) Wynn Cooks
+- [@gabbythomas](https://www.instagram.com/gabbythomas/) Gabby Thomas
+- [@wynn.palace](https://www.instagram.com/wynn.palace/) Wynn Palace
+- [@rumerwillis](https://www.instagram.com/rumerwillis/) Rumer Glenn Willis
+- [@jadenbojsen](https://www.instagram.com/jadenbojsen/) Jaden Bojsen
+- [@andradaymusic](https://www.instagram.com/andradaymusic/) Andra Day
+- [@andrewwhitworth77](https://www.instagram.com/andrewwhitworth77/) Big Whit
+- [@marcoadonatelli](https://www.instagram.com/marcoadonatelli/) Marco Antonio Donatelli
+- [@jessicabiel](https://www.instagram.com/jessicabiel/) Jessica Biel
+- [@lindsaylohan](https://www.instagram.com/lindsaylohan/) Lindsay Lohan
+- [@delilahlv](https://www.instagram.com/delilahlv/) Delilah at Wynn Las Vegas
+- [@ogaracoach](https://www.instagram.com/ogaracoach/) O'Gara
+- [@martagarcialopez19](https://www.instagram.com/martagarcialopez19/) Marta Garcia
+- [@wynnpeople](https://www.instagram.com/wynnpeople/) Wynn Al Marjan Island Team
+- [@madein](https://www.instagram.com/madein/) Made In
+- [@demimoore](https://www.instagram.com/demimoore/) Demi Moore
+- [@jordan_rand](https://www.instagram.com/jordan_rand/) Jordan Rand
+- [@jontiwild](https://www.instagram.com/jontiwild/) Jonti Wild
+- [@richardorlinski](https://www.instagram.com/richardorlinski/) Richard Orlinski
+- [@aissatatdiallo](https://www.instagram.com/aissatatdiallo/) Aissata Diallo
+- [@buuski](https://www.instagram.com/buuski/) tallulah willis
+- [@enzissimoooo](https://www.instagram.com/enzissimoooo/) Chef Enzo Febbraro
+- [@thecocktailcollectionatwynn](https://www.instagram.com/thecocktailcollectionatwynn/) The Cocktail Collection at Wynn
+- [@thesarahtrott](https://www.instagram.com/thesarahtrott/) Sarah Fisher
+- [@encorebeachclub](https://www.instagram.com/encorebeachclub/) Encore Beach Club Las Vegas
+- [@hunterwoodhall](https://www.instagram.com/hunterwoodhall/) Hunter Woodhall
+- [@gretalouisetome](https://www.instagram.com/gretalouisetome/) Greta Louise Tome
+- [@mariena_the_wanderlush_](https://www.instagram.com/mariena_the_wanderlush_/) Mariena Mercer Boarini
+- [@meagantandy](https://www.instagram.com/meagantandy/) Meagan Tandy
+- [@wynnnightlife](https://www.instagram.com/wynnnightlife/) Wynn Nightlife
+- [@christinechiu](https://www.instagram.com/christinechiu/) Christine Alexandra Chiu
+- [@sarahjanenader](https://www.instagram.com/sarahjanenader/) Sarah Jane
+- [@maryleest](https://www.instagram.com/maryleest/) Mary Leest
+- [@lindsaymariebrewer](https://www.instagram.com/lindsaymariebrewer/) Lindsay Brewer
+- [@jordantsanford](https://www.instagram.com/jordantsanford/) Jordan Sanford
+- [@ogaralasvegas](https://www.instagram.com/ogaralasvegas/) O'Gara Coach Las Vegas
+- [@bryanbrosgolf](https://www.instagram.com/bryanbrosgolf/) Bryan Bros Golf
+- [@zerobondwynn](https://www.instagram.com/zerobondwynn/) Zero Bond at Wynn Las Vegas
+- [@_taarra_](https://www.instagram.com/_taarra_/) Tara Davis-Woodhall
+- [@taylautner](https://www.instagram.com/taylautner/) Tay Lautner
+- [@scoutlaruewillis](https://www.instagram.com/scoutlaruewillis/) Scout Willis
+- [@lakeofdreams.wynnlv](https://www.instagram.com/lakeofdreams.wynnlv/) Lake of Dreams
+- [@taylorlautner](https://www.instagram.com/taylorlautner/) Taylor Lautner
+- [@intriguevegas](https://www.instagram.com/intriguevegas/) Living Room at Intrigue
+- [@encoretheater.wynn](https://www.instagram.com/encoretheater.wynn/) Encore Theater
+- [@8amgolf](https://www.instagram.com/8amgolf/) 8AM Golf
+- [@yasmindevonport_](https://www.instagram.com/yasmindevonport_/) Yasmin
+- [@101studiosco](https://www.instagram.com/101studiosco/) 101 Studios
+- [@agatha](https://www.instagram.com/agatha/) Agatha Braga
+- [@willmakris](https://www.instagram.com/willmakris/) Will Makris
+- [@miarandria](https://www.instagram.com/miarandria/) Mia Randria
+- [@kenzlawren](https://www.instagram.com/kenzlawren/) Kenz Lawren
+- [@artofthewildfestival](https://www.instagram.com/artofthewildfestival/) Art of the Wild
+- [@amayacolonn](https://www.instagram.com/amayacolonn/) Amaya Colon
+- [@sartianosatwynn](https://www.instagram.com/sartianosatwynn/) Sartiano's Italian Steakhouse
+- [@marta__sierra](https://www.instagram.com/marta__sierra/) Marta Sierra
+- [@angwitacho](https://www.instagram.com/angwitacho/) Angwi Tacho
