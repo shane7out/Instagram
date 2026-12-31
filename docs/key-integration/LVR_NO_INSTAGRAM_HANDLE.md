@@ -1,0 +1,145 @@
+# LVR database records with no Instagram handle (2026-12-30)
+These cannot be messaged in LVR2 until a handle is found. Names only. 142 records.
+
+- #50910 168 K-BBQ by Hanu
+- #50852 1923 Prohibition Bar
+- #50833 702 Prep
+- #50819 Alexis Park Resort
+- #60096 Alishan Tea
+- #60097 Amici
+- #50906 Anima by Edo
+- #60098 Ari Sushi & Sake
+- #50857 Bad to the Bone BBQ
+- #50834 Bar Boheme
+- #60099 Bar Centifolia
+- #50924 Basil 'n Lime
+- #50837 Bazaar Mar by Jose Andres
+- #50829 Big Mamas Wings & Things
+- #50831 Birria - Bite los Arcos
+- #50901 Blue Martini
+- #50848 Board and Graze
+- #50825 Brooklyns Best Pizza & Pasta
+- #50889 Bruster's Real Ice Cream
+- #1474 Cafe On The Strip
+- #60149 Carmine's
+- #50864 Carversteak
+- #60100 Chatime
+- #50925 Chickie's & Pete's
+- #50004 Chilechingonfood
+- #60101 China Mama
+- #1486 China Poblano Jaleo Zaytinya
+- #60144 Chino's Mexican Kitchen
+- #60003 Cliff House
+- #50883 Cloud Tea
+- #60146 Crazy D's Hot Chicken
+- #50918 CrunCheese
+- #50818 Daikon Vegan Sushi
+- #60004 Dancing Dumplings
+- #50890 Del Frisco's Double Eagle Steakhouse
+- #50922 Delicias House
+- #1573 Demo
+- #60102 Diamond Spur
+- #50400 DOMA the Korean BBQ
+- #50853 Double Helix Wine & Whiskey Lounge
+- #50870 Doya Jjambbong
+- #50894 Duck Donuts
+- #50927 Easy's Cocktail Lounge
+- #50926 El Compa Leo Mariscos
+- #50923 El Jimador Mexican Grill And Bar
+- #50838 El Manantial Restaurant
+- #50891 Emmitt's Vegas
+- #60103 Etho Wellness Club
+- #50835 Finesse Catering and Events
+- #50826 Fishers Deli
+- #50916 Frankensons
+- #50846 Fugazzeta Pizza & Empanadas
+- #50842 Geos Tacos
+- #50900 Ghost Donkey
+- #60008 Gigolo
+- #50914 Gjelina
+- #50888 Golden Steer Steakhouse
+- #50827 Halgatteok
+- #50904 HaSalon
+- #50832 Hello Hibachi
+- #50871 Horizon Shine
+- #50905 Jaleo
+- #50862 Krispy Krunchy Chicken at Shortline Express
+- #50915 Krung Siam Thai Restaurant & Bar
+- #50921 Kyunu
+- #50823 Lady M Cake Boutique
+- #50855 Laguna Pool House & Kitchen
+- #50840 Lammys Bakehouse
+- #50874 Liquid Acai Eatery
+- #50866 Little Avalon
+- #1589 Locals Poke LV
+- #60104 Los Amores
+- #50892 Lost Sweets
+- #50850 Lot J Tacos
+- #50861 Luchini Italian Restaurant
+- #50820 Lucino's Pizza
+- #50911 Mabel's Bar & Q by Chef Michael Symon
+- #1531 Mandalay Bay All Restaurants
+- #50912 Manizza's Pizza
+- #50841 Mariposa Cocina & Cocktails
+- #50854 Matiki Island BBQ
+- #50830 McMullans Irish Pub
+- #1342 Mi Ranchito SF LV 3
+- #50281 Mura Japanese BBQ & Shabu
+- #50887 Netflix Bites
+- #50839 Noodle Nest
+- #60105 Oak & Yolk
+- #50876 Ohjah Noodle House
+- #50863 Ole Churros
+- #50010 Ole Red@olered
+- #50897 Pacific Island Taste
+- #50824 Paina Cafe
+- #50880 Parlour Brunch & Late Night Burger Bar
+- #1576 Parlour LV
+- #60015 Pasta & Pomo
+- #50878 Piero's Italian Cuisine
+- #50875 Pizza Pie Guy
+- #50860 Proper Eats Food Hall
+- #60155 Puff Corn LV
+- #50872 Rebellion Pizza
+- #50885 Rock N' Potato
+- #50865 Rumi Room Persian Indo-Pak Cuisine
+- #50849 Ruths Chris Steak House
+- #50902 Salt & Ivy
+- #50843 Scarpetta
+- #50868 Scrambled
+- #50881 Sgrizzi By Chef Marc
+- #50907 SoyMexican Veggie-Vegan Eatery
+- #50845 Stallones Italian Eatery
+- #60106 Stay Tuned Burgers 2
+- #60107 Studs Coffee Shop
+- #50821 Sul & Beans
+- #50884 Sultans Wagyu Grill
+- #60108 Super Kyuramen
+- #60109 Taco Boom
+- #50908 Take It Easy Roasters
+- #1429 Takumi Izakaya
+- #50869 Tamba
+- #60110 Tenshou Collection
+- #50851 The Golden Tiki
+- #50873 The Laundry Room
+- #50898 The Library
+- #50917 The Oak Room - Grill, Gaming and Cocktails
+- #50903 The Palace Station Oyster Bar
+- #50836 The Pinky Ring by Bruno Mars
+- #50844 The Sand Dollar Downtown
+- #50899 The Smashed Pig Gastropub
+- #50858 The Spot Lv
+- #50817 Trap Wingz
+- #1436 Triple George Grill
+- #50893 Umezono Sushi and Japanese Grill
+- #50879 Umiya Sushi
+- #50822 Vanderpump A Paris
+- #60111 Villa's Tacos
+- #60112 Vito's Speakeasy
+- #50867 Viva
+- #50847 WaBa Grill
+- #50828 Waffles Cafe
+- #50859 Whats Zaap? Thai Food
+- #50816 Wok To Walk
+- #50886 Yu or Mi Sushi
+- #50909 Zenaida's Cafe
