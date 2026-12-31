@@ -5,6 +5,7 @@ Remind Shane once a day (same line as the other daily reminders) to look at thes
 
 | Channel | What it is | Why watch it | Added |
 |---|---|---|---|
+| [@lasvegasriggs](https://www.instagram.com/lasvegasriggs/) | Anne Riggs (Las Vegas creator, about 68,000 followers) | Added 2026-12-31 as an influencer. Shane says she blocked his account, so she is in the Blocked me list; the folder waits for her followers. | 2026-12-31 |
 | [@eatmelasvegas](https://www.instagram.com/eatmelasvegas/) | Emily (EatMeLasVegas) (Las Vegas food creator, about 99,000 followers) | Added 2026-12-31 as an influencer. Shane thinks they blocked his account, so they are in the Blocked me list; the folder waits for their followers. | 2026-12-31 |
 | [@quincydoesvegas](https://www.instagram.com/quincydoesvegas/) | Quincy Walker (Las Vegas creator; made a collab reel with @saffronloungelv; follower count not seen yet) | Added 2026-12-31 as an influencer, from Shane's Collaborators screenshot. | 2026-12-31 |
 | [@303inthecut](https://www.instagram.com/303inthecut/) | 303 In the Cut (Las Vegas social media account; handle taken from the richoff_food following list, not yet from a profile screenshot; follower count not seen yet) | Added 2026-12-31 at Shane's request: active on social media, kept on the watch list. | 2026-12-31 |
