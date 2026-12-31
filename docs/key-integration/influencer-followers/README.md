@@ -7,5 +7,6 @@
 - `sauceyscreatorclub/`: @sauceyscreatorclub (Shane 2026-12-30).
 - `sauceytv_/`: @sauceytv_ (Shane 2026-12-30).
 - `andythenguyen/`: @andythenguyen (Shane 2026-12-30).
+- `vegasstarfish/`: @vegasstarfish (Shane 2026-12-30, a tab for her followers).
 - `rissaf789/`: @rissaf789 (Shane 2026-12-30, from his "Paid Content Creators" story).
 - `eatsensei/`: @eatsensei (Shane 2026-12-30).

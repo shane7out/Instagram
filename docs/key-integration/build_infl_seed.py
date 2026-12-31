@@ -36,6 +36,6 @@ for h,n in rows:
     n=LABEL.get(h,n)
     if h in HAVE:
         d['lists'].setdefault(HAVE[h],n+' followers'); continue
-    d['lists'].setdefault(h,n+' followers')
+    d['lists'].setdefault(h,{'vegasstarfish':'Vegas Starfish'}.get(h,n)+' followers')
 json.dump(d,open(sp,'w'),ensure_ascii=False,separators=(',',':'))
 print('influencers in the infl folder:',len(rows))
