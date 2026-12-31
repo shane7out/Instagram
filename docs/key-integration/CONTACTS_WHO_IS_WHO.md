@@ -23,3 +23,6 @@ When Shane says "this one belongs to <person>": put it in that person's folder i
 ## Owners web (Shane, 2026-12-31: "keep track of who owns what restaurants ... I want to create a web")
 - The data lives in `docs/key-integration/owners/OWNERS.json` (owner or rep, their restaurants, confirmed or maybe, source). Run `python3 docs/key-integration/build_owners_page.py` to rebuild the private page https://keytechnologies.si/suite/owners.html (noindex). LVR2 has a gold "Who owns what: owners web" button above the master list.
 - First entries: Uno Sushi owns Love Paradise Sushi (the restaurant's own chat, Feb 18, 2025: "message Uno Sushi, the owner"); Helena's clients; Las Vegas Phil's clients (maybe).
+
+## Vegas Nutrition circle (Shane, 2026-12-31)
+- Shane: Sonny's, smoothies, juice bars and bowls are connected to Vegas Discount Nutrition ("Vegas Nutrition in Las Vegas"). Vegas Nutrition itself is not in the database and its Instagram handle is unknown: ask Shane, never guess. LVR2 folder "Smoothies, juice and bowls" (21 restaurants already in the LVR list: Sonny's Mediterranean and a SONNY'S account whose city is not confirmed, juice bars, smoothie bars, bowl places and Elemental Fuel Nutrition). Which of them are really connected to Vegas Nutrition is for Shane to say; the folder only groups them.
