@@ -1,3 +1,4 @@
-# Las Vegas Drew (@lasvegasdrew)
+# Drew
 
-- Handle seen on the Unlokt following list (display name Andy Maiden), 2026-12-31. Shane asked for Drew's page to show the influencers he follows (with a Follow influencer button that adds them to the watch list) and all the restaurants. The folder 'Las Vegas Drew following' is empty until Shane sends the screen recording of his Following tab.
+- An influencer Shane asked for a folder for (2026-12-29). Last name and Instagram handle NOT known yet: ask Shane for a profile screenshot. Never guess a handle. (2026-12-31: I wrongly took @lasvegasdrew for him; Shane said the folder he meant was Unlokt. Removed.)
+- An empty LVR2 list ("Drew followers") is ready for the followers.
