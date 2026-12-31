@@ -1,0 +1,39 @@
+{
+ "id": "post-google-gemini-minis-2026-12-31",
+ "type": "post",
+ "auto": true,
+ "topic": "ai",
+ "title": "Google adds Gemini agents called minis to Workspace",
+ "summary": "Google says its Gemini agent and new \"minis\" are rolling out to Workspace business plans. What was reported, and four steps for a small business.",
+ "blocks": [
+  {
+   "p": "Google announced on December 9 that it is bringing a Gemini agent and small task agents it calls \"minis\" into Google Workspace, as reported by Google's Workspace blog, 9to5Google and Android Central. These are tools that take on routine work for a team."
+  },
+  {
+   "h": "What was reported"
+  },
+  {
+   "li": [
+    "The Gemini agent is rolling out to Workspace business plans worldwide and works inside Gmail, Chat, Docs, Sheets, Slides and Drive.",
+    "A mini is an agent for one job, role or project. Personal minis run under your own Workspace identity, see only what you give them, and cannot send anything outside the company without your approval. Team minis start in preview, with more features to follow in waves.",
+    "Google is adding an admin console so IT teams can manage agents, and the agent can connect to outside tools such as Salesforce, Slack, Jira and ServiceNow. Pricing was not announced."
+   ]
+  },
+  {
+   "h": "What a small business can do"
+  },
+  {
+   "li": [
+    "Ask your IT or Workspace admin which agent features are on for your account before anyone turns them on.",
+    "Start with one low-risk, repeat job, such as summarizing a long email thread, and check the result yourself.",
+    "Keep a person in charge of anything that sends messages to customers or touches payments.",
+    "Write down which tools and files each agent can reach, and review that list every month."
+   ]
+  },
+  {
+   "note": "AI/SI are tools. This is a plain summary of public reports, not advice, and no system is perfectly secure. Details come from Google's announcement and news coverage seen through search summaries; rollout dates and features can change, so confirm in your own admin console."
+  }
+ ],
+ "sources": "Google Workspace blog, Introducing the Gemini agent and minis in Google Workspace | https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace\n9to5Google, Gemini agent and minis come to Google Workspace | https://9to5google.com/2026/12/09/gemini-agent-google-workspace/\nAndroid Central, Google's new Gemini minis can work alongside your team | https://www.androidcentral.com/apps-software/ai/googles-new-gemini-minis-can-work-alongside-your-team",
+ "approvedAt": 1798739953066
+}
