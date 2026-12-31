@@ -11,3 +11,4 @@
 - `rissaf789/`: @rissaf789 (Shane 2026-12-30, from his "Paid Content Creators" story).
 - `eatsensei/`: @eatsensei (Shane 2026-12-30).
 - `cocktailsandgrace/`: @cocktailsandgrace (Shane 2026-12-31).
+- `wheretogovegas/`: @wheretogovegas (Shane 2026-12-31). A GATEKEEPER (see CLAUDE.md note). Folder 'WhereToGoVegas following' waits for the recording of her Following tab (5,403 accounts).
