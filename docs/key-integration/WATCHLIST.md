@@ -5,6 +5,7 @@ Remind Shane once a day (same line as the other daily reminders) to look at thes
 
 | Channel | What it is | Why watch it | Added |
 |---|---|---|---|
+| [@eatmelasvegas](https://www.instagram.com/eatmelasvegas/) | Emily (EatMeLasVegas) (Las Vegas food creator, about 99,000 followers) | Added 2026-12-31 as an influencer. Shane thinks they blocked his account, so they are in the Blocked me list; the folder waits for their followers. | 2026-12-31 |
 | [@quincydoesvegas](https://www.instagram.com/quincydoesvegas/) | Quincy Walker (Las Vegas creator; made a collab reel with @saffronloungelv; follower count not seen yet) | Added 2026-12-31 as an influencer, from Shane's Collaborators screenshot. | 2026-12-31 |
 | [@303inthecut](https://www.instagram.com/303inthecut/) | 303 In the Cut (Las Vegas social media account; handle taken from the richoff_food following list, not yet from a profile screenshot; follower count not seen yet) | Added 2026-12-31 at Shane's request: active on social media, kept on the watch list. | 2026-12-31 |
 | [@foodiebarber_](https://www.instagram.com/foodiebarber_/) | Real McCoy (Las Vegas food reviewer and barber, verified, 5,499 followers, follows 6,119) | Added 2026-12-31 from Shane's profile screenshot, as an influencer. The email on the profile is not written here. | 2026-12-31 |
