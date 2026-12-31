@@ -1,0 +1,1001 @@
+[
+ {
+  "name": "Bellagio",
+  "area": "Strip",
+  "instagram": "bellagio",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Caesars Palace",
+  "area": "Strip",
+  "instagram": "caesarspalace",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Wynn Las Vegas",
+  "area": "Strip",
+  "instagram": "wynnlasvegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "The Venetian",
+  "area": "Strip",
+  "instagram": "venetianvegas",
+  "followers_about": "440K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "The Palazzo",
+  "area": "Strip",
+  "instagram": "palazzovegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "The Cosmopolitan",
+  "area": "Strip",
+  "instagram": "cosmopolitan_lv",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Mandalay Bay",
+  "area": "Strip",
+  "instagram": "mandalaybay",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Luxor",
+  "area": "Strip",
+  "instagram": "luxorlv",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Fontainebleau",
+  "area": "Strip",
+  "instagram": "fontainebleaulasvegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Resorts World",
+  "area": "Strip",
+  "instagram": "resortsworldlv",
+  "followers_about": "355K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Circa",
+  "area": "Downtown",
+  "instagram": "circalasvegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Golden Nugget",
+  "area": "Downtown",
+  "instagram": "goldennuggetlv",
+  "followers_about": "100K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Sahara",
+  "area": "Strip",
+  "instagram": "saharalasvegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Park MGM",
+  "area": "Strip",
+  "instagram": "parkmgm",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Paris Las Vegas",
+  "area": "Strip",
+  "instagram": "parisvegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Planet Hollywood",
+  "area": "Strip",
+  "instagram": "phvegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Treasure Island",
+  "area": "Strip",
+  "instagram": "tivegas",
+  "followers_about": "49K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Red Rock Casino Resort",
+  "area": "Summerlin",
+  "instagram": "redrockcasino",
+  "followers_about": "195K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "The LINQ",
+  "area": "Strip",
+  "instagram": "thelinq",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Rio",
+  "area": "Off-Strip",
+  "instagram": "riovegas",
+  "followers_about": "90K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Golden Gate",
+  "area": "Downtown",
+  "instagram": "goldengatevegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "M Resort",
+  "area": "Henderson",
+  "instagram": "mresortspacasino",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "New York-New York",
+  "area": "Strip",
+  "instagram": "nynyvegas",
+  "followers_about": "138K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Virgin Hotels",
+  "area": "Strip",
+  "instagram": "virginhotelslv",
+  "followers_about": "149K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "W Las Vegas",
+  "area": "Resorts World",
+  "instagram": "wlasvegas",
+  "followers_about": "59K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Waldorf Astoria",
+  "area": "Strip",
+  "instagram": "walasvegas",
+  "followers_about": "41K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Four Seasons",
+  "area": "Strip",
+  "instagram": "fslasvegas",
+  "followers_about": "49K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Vdara",
+  "area": "Strip",
+  "instagram": "vdaralasvegas",
+  "followers_about": "74K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Nobu Hotel (Caesars Palace)",
+  "area": "Strip",
+  "instagram": "nobucaesarspalace",
+  "followers_about": "15K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Westgate",
+  "area": "Off-Strip",
+  "instagram": "westgatevegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Renaissance Las Vegas",
+  "area": "Off-Strip",
+  "instagram": "renlasvegas",
+  "followers_about": "2.3K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Las Vegas Marriott",
+  "area": "Off-Strip",
+  "instagram": "lasvegasmarriott",
+  "followers_about": "836",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Platinum Hotel",
+  "area": "Off-Strip",
+  "instagram": "platinumlv",
+  "followers_about": "1.2K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Rumor Boutique Hotel",
+  "area": "Off-Strip",
+  "instagram": "rumorvegas",
+  "followers_about": "1.6K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "OYO Las Vegas",
+  "area": "Strip",
+  "instagram": "oyolasvegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "El Cortez",
+  "area": "Downtown",
+  "instagram": "elcortezlv",
+  "followers_about": "185K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Plaza",
+  "area": "Downtown",
+  "instagram": "plazalasvegas",
+  "followers_about": "73K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Four Queens",
+  "area": "Downtown",
+  "instagram": "4queenshotelandcasino",
+  "followers_about": "19K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Fremont Casino",
+  "area": "Downtown",
+  "instagram": "fremontcasino",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "La Bayou Casino",
+  "area": "Downtown",
+  "instagram": "labayou_casino",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Downtown Grand",
+  "area": "Downtown",
+  "instagram": "downtown_grand",
+  "followers_about": "13K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "The D",
+  "area": "Downtown",
+  "instagram": "thedlasvegas",
+  "followers_about": "67K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Main Street Casino (probable)",
+  "area": "Downtown",
+  "instagram": "mstreetcasino",
+  "followers_about": "7.6K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "South Point",
+  "area": "Off-Strip",
+  "instagram": "southpointlv",
+  "followers_about": "57K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Silverton",
+  "area": "Off-Strip",
+  "instagram": "silvertoncasino",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Orleans",
+  "area": "Locals",
+  "instagram": "orleanscasino",
+  "followers_about": "14K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Gold Coast",
+  "area": "Locals",
+  "instagram": "goldcoastcasino",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Cannery",
+  "area": "North Las Vegas",
+  "instagram": "cannerycasino",
+  "followers_about": "3.9K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Arizona Charlie's",
+  "area": "Locals",
+  "instagram": "arizonacharlieslasvegas",
+  "followers_about": "2.2K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Tuscany Suites",
+  "area": "Off-Strip",
+  "instagram": "tuscanycasino",
+  "followers_about": "22K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Aliante",
+  "area": "North Las Vegas",
+  "instagram": "aliantecasinohotel",
+  "followers_about": "6.9K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Santa Fe Station",
+  "area": "Locals",
+  "instagram": "santafestationlv",
+  "followers_about": "40K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Boulder Station",
+  "area": "Locals",
+  "instagram": "boulderstationlv",
+  "followers_about": "18K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Station Casinos (company)",
+  "area": "Locals",
+  "instagram": "stationcasinos",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Suncoast",
+  "area": "Summerlin",
+  "instagram": "suncoastcasino",
+  "followers_about": "4.1K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Durango",
+  "area": "Southwest",
+  "instagram": "durangoresort",
+  "followers_about": "68K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Sunset Station",
+  "area": "Henderson",
+  "instagram": "sunsetstation",
+  "followers_about": "13K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "The Pass Casino",
+  "area": "Henderson",
+  "instagram": "passcasino",
+  "followers_about": "1.4K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Klondike Sunset Casino",
+  "area": "Henderson",
+  "instagram": "klondike_sunset_casino",
+  "followers_about": "114",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Hilton Lake Las Vegas",
+  "area": "Henderson",
+  "instagram": "hiltonllv",
+  "followers_about": "405",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "The Resort at Summerlin",
+  "area": "Summerlin",
+  "instagram": "theresortatsummerlin",
+  "followers_about": "16K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "JW Marriott (events account)",
+  "area": "Summerlin",
+  "instagram": "jwmarriottlvevents",
+  "followers_about": "2.7K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Encore (shares the Wynn account)",
+  "area": "Strip",
+  "instagram": "wynnlasvegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Flamingo",
+  "area": "Strip",
+  "instagram": "flamingovegas",
+  "followers_about": "",
+  "status": "handle named in another account bio, profile not opened",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "The STRAT",
+  "area": "Strip",
+  "instagram": "stratvegas",
+  "followers_about": "",
+  "status": "handle named in another account bio, profile not opened",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "The Cromwell",
+  "area": "Strip",
+  "instagram": "cromwellvegas",
+  "followers_about": "",
+  "status": "handle named in another account bio, profile not opened",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Hard Rock Hotel (account seen is tiny, 572 followers)",
+  "area": "Strip",
+  "instagram": "hardrockvegas",
+  "followers_about": "572",
+  "status": "handle named in another account bio, profile not opened",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Harrah's",
+  "area": "Strip",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Mirage (closed 2024)",
+  "area": "Strip",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Mandarin Oriental",
+  "area": "Strip",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Hooters Casino Hotel",
+  "area": "Off-Strip",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Palace Station",
+  "area": "Locals",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Texas Station",
+  "area": "Locals",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Sam's Town",
+  "area": "Locals",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Fiesta Rancho",
+  "area": "North Las Vegas",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Fiesta Henderson",
+  "area": "Henderson",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Green Valley Ranch",
+  "area": "Henderson",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Binion's",
+  "area": "Downtown",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Westin Lake Las Vegas",
+  "area": "Henderson",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Ritz-Carlton Lake Las Vegas",
+  "area": "Henderson",
+  "instagram": "",
+  "followers_about": "",
+  "status": "no account found",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "MGM Grand",
+  "area": "Strip",
+  "instagram": "mgmgrand",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "ARIA",
+  "area": "Strip",
+  "instagram": "arialv",
+  "followers_about": "223K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Excalibur",
+  "area": "Strip",
+  "instagram": "excaliburvegas",
+  "followers_about": "109K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Palms",
+  "area": "Off-Strip",
+  "instagram": "palms",
+  "followers_about": "184K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Horseshoe Las Vegas",
+  "area": "Strip",
+  "instagram": "horseshoevegas",
+  "followers_about": "83K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Bally's Las Vegas",
+  "area": "Strip",
+  "instagram": "ballyslasvegas",
+  "followers_about": "158",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Trump International",
+  "area": "Strip",
+  "instagram": "trumplasvegas",
+  "followers_about": "69K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Majestic Las Vegas",
+  "area": "Strip",
+  "instagram": "majesticlasvegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Marriott's Grand Chateau",
+  "area": "Strip",
+  "instagram": "marriottsgrandchateau",
+  "followers_about": "1.3K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Hilton Vacation Club Polo Towers",
+  "area": "Strip",
+  "instagram": "hiltonvacationclubpolotowers",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "JW Marriott Las Vegas",
+  "area": "Summerlin",
+  "instagram": "jwmarriottlv",
+  "followers_about": "16K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "The English Hotel",
+  "area": "Arts District",
+  "instagram": "theenglishhotel",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Downtowner",
+  "area": "Downtown",
+  "instagram": "downtownerlv",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Desert Moon Motel",
+  "area": "Downtown",
+  "instagram": "thedesertmoonmotel",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Oasis at Gold Spike",
+  "area": "Downtown",
+  "instagram": "oasisatgoldspike",
+  "followers_about": "3.5K",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Longhorn Hotel & Casino",
+  "area": "Boulder Hwy",
+  "instagram": "longhornvegas",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Club de Soleil",
+  "area": "Off-Strip",
+  "instagram": "clubdesoleil_lv",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Hotel Jefe",
+  "area": "Near airport",
+  "instagram": "hoteljefe",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Residence Inn Las Vegas Airport",
+  "area": "Near airport",
+  "instagram": "residenceinnlasvegasairport",
+  "followers_about": "",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Hilton Garden Inn Las Vegas",
+  "area": "Off-Strip",
+  "instagram": "hiltongardeninnlasvegas",
+  "followers_about": "721",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Embassy Suites Las Vegas",
+  "area": "Off-Strip",
+  "instagram": "embassysuiteslasvegas",
+  "followers_about": "104",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Embassy Suites Convention Center",
+  "area": "Off-Strip",
+  "instagram": "embassysuitescclasvegas",
+  "followers_about": "91",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Hyatt Place Silverton",
+  "area": "Off-Strip",
+  "instagram": "hyattplacelvsilverton",
+  "followers_about": "252",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Fairfield Inn Las Vegas Convention",
+  "area": "Off-Strip",
+  "instagram": "fairfieldinnlasvegas",
+  "followers_about": "399",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Holiday Inn Express Las Vegas",
+  "area": "Off-Strip",
+  "instagram": "hielasvegas",
+  "followers_about": "899",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Best Western Plus LV West",
+  "area": "Summerlin",
+  "instagram": "bestwesternlasvegas",
+  "followers_about": "520",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Staybridge Suites Las Vegas",
+  "area": "Off-Strip",
+  "instagram": "staybridgesuiteslasvegas",
+  "followers_about": "187",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Home2 Suites Las Vegas",
+  "area": "Off-Strip",
+  "instagram": "lasvegashome2suites",
+  "followers_about": "102",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Homewood Suites Las Vegas",
+  "area": "Off-Strip",
+  "instagram": "lasvegashomewoodsuites",
+  "followers_about": "203",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "TownePlace Suites Las Vegas City Center",
+  "area": "Off-Strip",
+  "instagram": "towneplacesuiteslasvegas",
+  "followers_about": "127",
+  "status": "profile seen",
+  "dm_status": "not contacted",
+  "notes": ""
+ },
+ {
+  "name": "Ellis Island Casino",
+  "area": "Off-Strip",
+  "instagram": "elliscasinolv",
+  "followers_about": "",
+  "status": "handle named in another account bio, profile not opened",
+  "dm_status": "not contacted",
+  "notes": ""
+ }
+]
