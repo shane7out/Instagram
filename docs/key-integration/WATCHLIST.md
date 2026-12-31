@@ -5,6 +5,7 @@ Remind Shane once a day (same line as the other daily reminders) to look at thes
 
 | Channel | What it is | Why watch it | Added |
 |---|---|---|---|
+| [@wheretogovegas](https://www.instagram.com/wheretogovegas/) | WhereToGoVegas (Las Vegas digital creator: food, travel, local events and deals, since 2021; 10.8K followers, follows 5,403; verified) | Added 2026-12-31 from Shane's profile screenshot. Also follows by @unlokt. | 2026-12-31 |
 | [@unlokt](https://www.instagram.com/unlokt/) | Unlokt (913K followers, follows 991 accounts; most of them Las Vegas food and lifestyle creators, restaurants and personal accounts) | Added 2026-12-31 from Shane's two screen recordings of its Following tab. LVR2 folder: Unlokt following. | 2026-12-31 |
 | [@cocktailsandgrace](https://www.instagram.com/cocktailsandgrace/) | Leah Grace (Las Vegas cocktail and bar creator, 2,835 followers, 61 posts, bio links @breakthrubevnv; follows Shane) | Added 2026-12-31 from Shane's profile screenshot, as an influencer. | 2026-12-31 |
 | [@rissaf789](https://www.instagram.com/rissaf789/) | rissaf789 (Las Vegas paid content creator from Shane's Las Vegas Restaurants story "Paid Content Creators", June 4; real name and follower count not seen yet) | Added 2026-12-30 from Shane's story screenshot |
