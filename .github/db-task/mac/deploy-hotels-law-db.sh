@@ -86,8 +86,8 @@ const status = async (url, opts) => { try { return (await fetch(url, opts)).stat
     log(node + ': upload HTTP ' + r1.status + ', now ' + (back ? Object.keys(back).length : 0) + ' of ' + rows.length + ' records.');
   };
   const clean = o => { const r = {}; Object.keys(o).forEach(k => { if (o[k] !== null && o[k] !== undefined && o[k] !== '') r[k] = String(o[k]); }); return r; };
-  await load('dashboard_hotels_crec', 'hotels/HOTELS_STAGED.json', r => clean({ name: r.name, instagram: r.instagram ? '@' + r.instagram : '', area: r.area, followers_about: r.followers_about, status: r.status, dm_status: r.dm_status, notes: r.notes }));
-  await load('dashboard_law_crec', 'attorneys/ATTORNEYS_STAGED.json', r => clean({ name: r.name, instagram: r.instagram ? '@' + r.instagram : '', area: r.area, practice: r.practice, source: r.source, status: r.status, dm_status: r.dm_status, notes: r.notes }));
+  await load('dashboard_hotels_crec', 'hotels/HOTELS_STAGED.json', r => clean({ name: r.name, instagram: r.instagram ? '@' + r.instagram : 'none found', area: r.area, followers_about: r.followers_about, status: r.status, dm_status: r.dm_status, notes: r.notes }));
+  await load('dashboard_law_crec', 'attorneys/ATTORNEYS_STAGED.json', r => clean({ name: r.name, instagram: r.instagram ? '@' + r.instagram : 'none found', area: r.area, practice: r.practice, source: r.source, status: r.status, dm_status: r.dm_status, notes: r.notes }));
   log('DONE. The hotels list and the law firms list are in your database and only you can read them. To undo, put the saved rules copy back (~/lvr-rules-backups/LATEST-BEFORE-HOTELSLAW.json) and delete the two lists.');
   await report();
 })();
