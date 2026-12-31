@@ -18,3 +18,4 @@
 - `saffronloungelv/`: Saffron Lounge people (Shane 2026-12-31).
 - `303inthecut/`: 303 In the Cut people (Shane 2026-12-31).
 - `SOURCES.md`: how every person is tagged with where they came from (follower, following, commented, liked, watched stories, collaborator).
+- `quincydoesvegas/`: Quincy Walker people (Shane 2026-12-31).

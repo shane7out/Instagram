@@ -4,7 +4,7 @@
 #rday>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:14px 6px;min-width:0;background:#13202c;border:1px solid #1d3a50;border-radius:14px}#rday small{display:block;font-size:13px;line-height:1.2;white-space:nowrap;margin:0;color:#9fb6c6}#rday b{display:block;font-size:24px;line-height:1;margin:0;color:#fff}
 #t-reach:not([hidden]){display:flex;flex-direction:column}#t-reach #reachset{order:-3}#t-reach #reachnum{order:-2}#t-reach #rc{order:-1}#t-reach>.card{order:0}#t-reach>.fine,#t-reach>.row{order:1}
 button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #22c0f7;outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MQlkocRUL89obM5ZdugsQXqoVqxN5bNEy1kZLu6Duy4=' 'sha256-D1824DpIklBdSMUoa/svX8C7hrq31clBhSK+M413Ixc='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MQlkocRUL89obM5ZdugsQXqoVqxN5bNEy1kZLu6Duy4=' 'sha256-Ma8ylD4norXjo1+kJkQk8e65A81F38yoazV1q8pTbmQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>LVR2 | KeyTechnologies.si</title><meta name="theme-color" content="#0f171e">
@@ -73,7 +73,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main>
 <h1>LVR2</h1>
 <p class="sub">Who watches you and who follows you, dated, so you can see who keeps coming back and who your audience really is. Private: only you can open this page.</p>
-<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Dec 31, 12:43 PM Las Vegas time.</p>
+<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Dec 31, 12:52 PM Las Vegas time.</p>
 <p class="fine" id="today" style="margin:-14px 0 20px;color:#cfe0ec;font-weight:700"></p>
 <div id="demobar" class="card" hidden style="border-color:#22c0f7"><b>Demo with sample people.</b> <span class="fine">None of these are real and nothing here is saved.</span><div class="row"><button class="btn alt" id="demoOff" type="button">Leave the demo</button></div></div>
 <div class="top" id="grp" role="group" aria-label="Folders" style="margin:0 0 22px"></div>
@@ -177,8 +177,8 @@ function $(i){return document.getElementById(i)}function el(t,c,x){var e=documen
 var PENDS={};try{var _pr=localStorage.getItem('ig_pend')||'';if(_pr&&_pr.charAt(0)==='{')PENDS=JSON.parse(_pr)||{};else if(_pr)PENDS[_pr]=Date.now()}catch(e){PENDS={}}
 var DYN=[];function addDyn(id,label){if(LISTS[id])return false;LISTS[id]=label;DYN.push(id);var sel=document.getElementById('rw');if(sel){var o=document.createElement('option');o.value=id;o.textContent=label;var last=sel.querySelector('option[value="mine"]');sel.insertBefore(o,last||null)}try{localStorage.setItem('ig_dynlists',JSON.stringify(DYN.map(function(x){return[x,LISTS[x]]})))}catch(e){}return true}
 function syncDyn(L){var ch=false,ids=Object.keys(L||{}).filter(function(id){return DYN.indexOf(id)>=0}),nd=ids.concat(DYN.filter(function(x){return ids.indexOf(x)<0}));if(nd.join('|')!==DYN.join('|')){DYN=nd;ch=true}ids.forEach(function(id){if(LISTS[id]!==L[id]){LISTS[id]=L[id];ch=true;var o=document.querySelector('#rw option[value="'+id+'"]');if(o)o.textContent=L[id]}});if(ch){try{localStorage.setItem('ig_dynlists',JSON.stringify(DYN.map(function(x){return[x,LISTS[x]]})))}catch(e){}}return ch}
-var NEWFLD={suppliers:1,saffronloungelv:1,'303inthecut':1,unlokt:1,wheretogovegas:1,immarcomurillo:1,traphibachi:1};function seenF(id){try{return localStorage.getItem('ig_seenf_'+id)==='1'}catch(e){return true}}function markSeenF(id){try{localStorage.setItem('ig_seenf_'+id,'1')}catch(e){}}
-var DMF={hotels:1,saffronloungelv:1,'303inthecut':1,golf:1,biz:1,law:1,wynnlasvegas:1,suppliers:1,unlokt:1,wheretogovegas:1,immarcomurillo:1,traphibachi:1};function isFolFolder(id){return id==='newcre'||DMF[id]||/\sfollowers$/.test(LISTS[id]||'')}function tileLab(t){return t==='Restaurants'&&isFolFolder(GRP)?'Accounts':t}
+var NEWFLD={suppliers:1,saffronloungelv:1,'303inthecut':1,'quincydoesvegas':1,unlokt:1,wheretogovegas:1,immarcomurillo:1,traphibachi:1};function seenF(id){try{return localStorage.getItem('ig_seenf_'+id)==='1'}catch(e){return true}}function markSeenF(id){try{localStorage.setItem('ig_seenf_'+id,'1')}catch(e){}}
+var DMF={hotels:1,saffronloungelv:1,'303inthecut':1,'quincydoesvegas':1,golf:1,biz:1,law:1,wynnlasvegas:1,suppliers:1,unlokt:1,wheretogovegas:1,immarcomurillo:1,traphibachi:1};function isFolFolder(id){return id==='newcre'||DMF[id]||/\sfollowers$/.test(LISTS[id]||'')}function tileLab(t){return t==='Restaurants'&&isFolFolder(GRP)?'Accounts':t}
 var DBST='',DEV={};try{DEV=JSON.parse(localStorage.getItem('ig_device_v1')||'{}')||{}}catch(e){DEV={}}if(!DEV.t){DEV={id:Math.random().toString(36).slice(2,8),t:Date.now()};try{localStorage.setItem('ig_device_v1',JSON.stringify(DEV))}catch(e){}}
 var ALIAS={};function aliasSent(h){var a=ALIAS[h];if(!a)return false;for(var i=0;i<a.length;i++){var o=S[a[i]];if(o&&o.m)return true}return false}
 var VIPS=[];try{VIPS=JSON.parse(localStorage.getItem('ig_vip')||'[]')||[]}catch(e){VIPS=[]}
@@ -343,7 +343,7 @@ function catchUp(){var c=el('div','card');c.appendChild(el('h2',null,'Catch up')
   if(bt.dataset.c!==h){bt.dataset.c=h;bt.textContent='Tap again to mark '+(ix+1)+' people as sent';msg.textContent='This marks '+(ix+1)+' people as sent, from the top of the list down to @'+h+'.';return}
   var now=Date.now(),n=0;for(var k=0;k<=ix;k++){var q=S[RQ[k]];if(q&&!q.m){q.m=now-(ix-k);put(RQ[k]);n++}}save();bt.dataset.c='';RQ=RQ.slice(ix+1);RI=0;drawReach()});
  c.appendChild(bt);c.appendChild(msg);return c}
-var FTYPE={};var INFLF={saffronloungelv:1,'303inthecut':1,unlokt:1,wheretogovegas:1,immarcomurillo:1,traphibachi:1},INFTAB='inf',INFN=60;
+var FTYPE={};var INFLF={saffronloungelv:1,'303inthecut':1,'quincydoesvegas':1,unlokt:1,wheretogovegas:1,immarcomurillo:1,traphibachi:1},INFTAB='inf',INFN=60;
 function inWatchSet(){var m={};WLALL.forEach(function(w){m[w.h]=1});Object.keys(S).forEach(function(h){if(inL(S[h],'infl'))m[h]=1});return m}
 function infPanel(e){var pn=$('infp');if(!pn){pn=el('div');pn.id='infp';var ref=$('rstl')||e;ref.parentNode.insertBefore(pn,ref.nextSibling)}pn.textContent='';if(!INFLF[GRP]||e.style.display==='none'){pn.style.display='none';return}
  pn.style.cssText='display:block;margin:0 0 14px;padding:12px 14px;border:1.5px solid #2a4a60;border-radius:14px;background:#0f171e';
@@ -389,17 +389,20 @@ function dmPop(h){closePop();var v=S[h];if(!v)return;var ov=el('div');ov.setAttr
 /* ---- The whole record: who follows this account and who it follows (Shane 2026-12-31) ---- */
 var OWN={},RECH=[],RECCUR='';
 var CATL={hot:1,fav:1,lvr:1,cm:1,hotels:1,golf:1,biz:1,law:1,newcre:1,helena:1,philclients:1,foodtrucks:1,infl:1,catering:1,suppliers:1,helenaplaces:1};
-var LEGL={vr:1,jm:1,lvp:1,rof:1,ob:1,jt:1,lsf:1,vbh:1,jtfollowers:1,drew:1,vegas:1};
-function lrel(id){var nm=String(LISTS[id]||'');if(CATL[id])return{k:'cat',label:nm};var base=nm.replace(/\s*(followers|following|people)$/i,'').replace(/'s$/i,'').trim();if(LEGL[id])return{k:'view',owner:'',label:base};if(/following$/i.test(nm))return{k:'out',owner:id,label:base};if(/followers$/i.test(nm))return{k:'in',owner:id,label:base};if(/people$/i.test(nm))return{k:'tie',owner:id,label:base};return{k:'cat',label:nm}}
+var LEGL={lsf:1,vbh:1,jtfollowers:1,drew:1,vegas:1};
+/* Older folders were filled from these accounts' Following lists (every record's note says 'from <handle> following'); jt from comments. */
+var LEGOWN={lvp:'lasvegasfill',rof:'richoff_food',ob:'oak_and_bubbles',vr:'realvanillarice_',jm:'johnnymacssportsbar',jt:'jayteetakesaflight'},LEGCODE={jt:'c'};
+function ownedLists(h){var a=[];if(LISTS[h])a.push(h);Object.keys(LEGOWN).forEach(function(id){if(LEGOWN[id]===h)a.push(id)});return a}
+function lrel(id){var nm=String(LISTS[id]||'');if(CATL[id])return{k:'cat',label:nm};var base=nm.replace(/\s*(followers|following|people)$/i,'').replace(/'s$/i,'').trim();if(LEGOWN[id])return{k:LEGCODE[id]?'tie':'out',owner:LEGOWN[id],label:base};if(LEGL[id])return{k:'view',owner:'',label:base};if(/following$/i.test(nm))return{k:'out',owner:id,label:base};if(/followers$/i.test(nm))return{k:'in',owner:id,label:base};if(/people$/i.test(nm))return{k:'tie',owner:id,label:base};return{k:'cat',label:nm}}
 var SRC={},LDEF={antonio_loves_wings:'?',traphibachi:'?'};
 var SRCN={f:'Followers',g:'Following',c:'Commented',l:'Liked',v:'Watched stories',x:'Collaborators'};
-function defCode(id){var r=lrel(id);if(LDEF[id]==='?')return'';return r.k==='in'?'f':r.k==='out'?'g':r.k==='view'?'v':''}
+function defCode(id){var r=lrel(id);if(LDEF[id]==='?')return'';if(LEGCODE[id])return LEGCODE[id];return r.k==='in'?'f':r.k==='out'?'g':''}
 function codeOf(h,L){return(SRC[L]&&SRC[L][h])||defCode(L)}
 var BUCK={own:{f:'followers',g:'follows',c:'commenters',l:'likers',v:'watchers',x:'collabs','':'tie'},mem:{f:'follows',g:'followers',c:'commentedOn',l:'likedOf',v:'watchedOf',x:'collabs','':'tie'}};
 function relOf(h){h=String(h).toLowerCase();var v=S[h],o={followers:[],follows:[],commenters:[],commentedOn:[],likers:[],likedOf:[],watchers:[],watchedOf:[],collabs:[],tie:[],view:[],cat:[]};
  function add(a,x,via){if(!x||x===h)return;for(var i=0;i<a.length;i++)if(a[i].h===x){if(a[i].via.indexOf(via)<0)a[i].via.push(via);return}a.push({h:x,via:[via]})}
  if(v)listsOf(v).forEach(function(id){var r=lrel(id);if(r.k==='cat'){if(o.cat.indexOf(LISTS[id])<0)o.cat.push(LISTS[id]);return}if(r.k==='view'){o.view.push(r.label);return}add(o[BUCK.mem[codeOf(h,id)]],r.owner,LISTS[id])});
- if(LISTS[h]){var r=lrel(h);if(r.k!=='cat'&&r.k!=='view'){Object.keys(S).forEach(function(m){if(m===h||GONE[m]||!inL(S[m],h))return;add(o[BUCK.own[codeOf(m,h)]],m,LISTS[h])})}}
+ ownedLists(h).forEach(function(L){var r=lrel(L);if(r.k==='cat'||r.k==='view')return;Object.keys(S).forEach(function(m){if(m===h||GONE[m]||!inL(S[m],L))return;add(o[BUCK.own[codeOf(m,L)]],m,LISTS[L])})});
  Object.keys(o).forEach(function(k){if(k==='view'||k==='cat')return;o[k].sort(function(x,y){return fcOf(y.h)-fcOf(x.h)||(x.h<y.h?-1:1)})});return o}
 function relPhrase(h,L){var r=lrel(L),c=codeOf(h,L),n=r.label||LISTS[L]||L,P={f:'Follows ',g:'Followed by ',c:'Commented on ',l:'Liked posts by ',v:'Watched stories of ',x:'Collaborated with '};return(c&&r.k!=='cat')?P[c]+n:n}
 function relN(h){var o=relOf(h);return o}
@@ -436,7 +439,7 @@ function recPop(h,keep){h=String(h).toLowerCase().replace(/^@/,'');if(!keep)RECH
   if(!(o.followers.length||o.follows.length||o.commenters.length||o.likers.length||o.watchers.length||o.collabs.length||o.tie.length||came.length)){var ne=el('p','sm','We have not recorded who follows @'+h+' or who they follow yet. Send a followers or following recording and it fills in here.');ne.style.cssText='margin:16px 0 0;font-size:13px;color:#9fb6c6;line-height:1.45';c.appendChild(ne)}
   [['followers','Followers','People who follow @'+h+'. Tap one to see its record.'],['follows','Follows','Accounts @'+h+' follows. Tap one to see its record.'],['commenters','Active in comments','People who comment on posts by @'+h+'.'],['likers','Liked their posts','People who liked posts by @'+h+'.'],['watchers','Watched their stories','People who watched the stories of @'+h+'.'],['collabs','Collaborators','Posts made together with @'+h+'.'],['tie','Also connected to','Follows or likes, from a list that does not say which. Tap one to see its record.']].forEach(function(d){if(o[d[0]].length)c.appendChild(sect(d[0],d[1],d[2],o[d[0]]))});
   if(SH.length)c.appendChild(sect('shared','Linked through the same people','Same kind of account, in two or more of the same lists as @'+h+' (or the same small group). Tap one to see its record.',SH));
-  if(o.view.length){var vw=el('p','sm','Also seen watching the stories of: '+o.view.join(', ')+'.');vw.style.cssText='margin:16px 0 0;font-size:13px;color:#9fb6c6;line-height:1.45';c.appendChild(vw)}
+  if(o.view.length){var vw=el('p','sm','Also in these older lists (how is not recorded): '+o.view.join(', ')+'.');vw.style.cssText='margin:16px 0 0;font-size:13px;color:#9fb6c6;line-height:1.45';c.appendChild(vw)}
   var g=el('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px';var b1=el('button','btn','Open profile');b1.type='button';b1.style.cssText='min-height:48px;font-size:15px';b1.addEventListener('click',function(){openIG('p',h)});g.appendChild(b1);if(v){var b2=el('button','btn alt','DM actions');b2.type='button';b2.style.cssText='min-height:48px;font-size:15px';b2.addEventListener('click',function(){dmPop(h)});g.appendChild(b2)}else b1.style.gridColumn='1/-1';c.appendChild(g);ov.scrollTop=sy}
  draw();ov.appendChild(c);document.body.appendChild(ov);DMPOP=ov;document.addEventListener('keydown',popKey);ov.scrollTop=0}
 function lookFind(q){q=String(q||'').toLowerCase().replace(/^@/,'').trim();if(q.length<2)return[];var out=[];Object.keys(S).forEach(function(h){if(out.length>=60||GONE[h])return;var n=String(S[h].n||'').split(' | from')[0].toLowerCase();var i=h.indexOf(q),j=n.indexOf(q);if(i<0&&j<0)return;out.push([h,(i===0||j===0)?0:1,fcOf(h)])});out.sort(function(a,b){return a[1]-b[1]||b[2]-a[2]||(a[0]<b[0]?-1:1)});return out.slice(0,8)}
