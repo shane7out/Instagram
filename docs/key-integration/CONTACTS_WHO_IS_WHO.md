@@ -13,3 +13,6 @@ When Shane says "this one belongs to <person>": put it in that person's folder i
 ## Las Vegas Phil (@lasvegasphil's, an influencer account)
 - Shane, 2026-12-30: TENSHOU Collection Las Vegas (@tenshou_vegas) is probably one of Phil's clients (he is not positive, so it carries a question mark). Shane wants to DM the restaurant itself, not Phil.
 - LVR2: folder "Las Vegas Phil's clients", the restaurant first in the DM line, a card note.
+
+## Spot tags (Shane, 2026-12-31)
+- Shane: some influencers protect their restaurants and keep him out, so he wants to see at a glance whose spot a restaurant is. LVR2 shows a gold tag next to the handle everywhere: "Helena's spot" (records in the Helena's clients or Helena's places lists), "Phil's spot" (Las Vegas Phil's clients list, still a maybe), and "Gatekeeper" for the influencer themself. First one tagged: Mariscos El Ancla (@mariscoselancla_lv), Helena.
