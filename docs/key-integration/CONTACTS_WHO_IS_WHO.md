@@ -19,3 +19,7 @@ When Shane says "this one belongs to <person>": put it in that person's folder i
 
 ## Businesses added from screenshots (Shane, 2026-12-31)
 - @maverickhelicopters (Maverick Helicopters: Las Vegas, Grand Canyon, Hawaii and California helicopter tours, verified, 181K followers). A business, not a restaurant: it is in the LVR2 Businesses folder and first in the DM line. The email on its profile is not written here.
+
+## Owners web (Shane, 2026-12-31: "keep track of who owns what restaurants ... I want to create a web")
+- The data lives in `docs/key-integration/owners/OWNERS.json` (owner or rep, their restaurants, confirmed or maybe, source). Run `python3 docs/key-integration/build_owners_page.py` to rebuild the private page https://keytechnologies.si/suite/owners.html (noindex). LVR2 has a gold "Who owns what: owners web" button above the master list.
+- First entries: Uno Sushi owns Love Paradise Sushi (the restaurant's own chat, Feb 18, 2025: "message Uno Sushi, the owner"); Helena's clients; Las Vegas Phil's clients (maybe).
