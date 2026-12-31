@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Vanilla Rice offer</title>
+<style>
+:root{--bg:#0f171e;--ink:#e8f2f8;--mute:#9fb6c6;--blue:#22c0f7;--deep:#361214;--brick:#8a3a2b;--wine:#63151b;--cream:#f3eaec}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif;padding:0 16px 48px}
+main{max-width:760px;margin:0 auto;padding-top:96px}h1{font-size:24px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.ctl button{min-height:44px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--ink);border-radius:10px;font:600 14px/1.2 inherit;cursor:pointer}.ctl button[aria-pressed=true]{background:var(--blue);color:#0f171e;border-color:var(--blue)}
+label{display:block;font-size:13px;color:var(--mute);margin:0 0 6px}input{width:100%;min-height:46px;padding:10px 12px;border-radius:11px;border:1.5px solid #2a4a60;background:#0a1824;color:#fff;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.row{display:grid;gap:12px;align-items:start;margin-top:16px}.row.two{grid-template-columns:1fr 1fr}.row.one{grid-template-columns:1fr}
+.slot{min-width:0}.fit{position:relative;width:100%;overflow:hidden}.scale{position:absolute;left:0;top:0;transform-origin:0 0}
+.hint{font-size:12.5px;color:var(--mute);margin:8px 2px 0;text-align:center}
+/* card 340 x 214 */
+.card{width:340px;height:214px;perspective:900px;cursor:pointer}.flip{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}.card.on .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;color:var(--cream)}
+.front{background:radial-gradient(120% 140% at 0% 0%,#7a2a2a 0%,var(--wine) 38%,var(--deep) 100%);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.1)}
+.front:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px)}
+.front .brand{position:absolute;left:18px;top:16px;display:flex;align-items:center;gap:10px}.front .brand img{width:38px;height:38px;border-radius:50%;background:#fff}.front .brand b{font-size:13px;line-height:1.15;font-weight:700;letter-spacing:.02em}.front .brand small{display:block;font-weight:500;opacity:.75;font-size:10.5px}
+.front .big{position:absolute;left:18px;bottom:44px;font-size:64px;line-height:.9;font-weight:800;letter-spacing:-.03em}.front .big span{font-size:26px;font-weight:700;margin-left:6px;letter-spacing:0}
+.front .foot{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;font-size:11px;opacity:.85}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#2b0f11,#4b1a1c);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.1);padding:16px 18px}
+.back h3{margin:0 0 8px;font-size:12.5px;font-weight:600;opacity:.8}.codebox{position:relative;height:58px;border-radius:12px;background:#f3eaec;color:#361214;display:flex;align-items:center;justify-content:center;font:800 26px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;overflow:hidden}.codebox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.back p{margin:10px 0 0;font-size:11px;line-height:1.45;opacity:.85}
+/* poster 340 x 425 */
+.poster{width:340px;height:425px;border-radius:16px;overflow:hidden;position:relative;background:var(--cream);color:var(--deep);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.poster .top{position:absolute;left:0;right:0;top:0;height:190px;background:linear-gradient(160deg,var(--wine),var(--deep));display:flex;align-items:center;gap:14px;padding:0 22px;color:var(--cream)}.poster .top img{width:64px;height:64px;border-radius:50%;background:#fff}.poster .top b{font-size:17px;line-height:1.2;font-weight:700}.poster .top small{display:block;margin-top:3px;font-weight:500;opacity:.8;font-size:12px}
+.poster .num{position:absolute;left:22px;top:204px;font-size:96px;line-height:.9;font-weight:800;letter-spacing:-.04em;color:var(--wine)}.poster .num span{font-size:34px;letter-spacing:0;margin-left:6px;color:var(--brick)}
+.poster .line{position:absolute;left:24px;top:300px;font-size:17px;font-weight:600;color:var(--deep)}
+.poster .tix{position:absolute;left:22px;right:22px;bottom:46px;height:56px;border-radius:12px;border:2px dashed var(--brick);display:flex;align-items:center;justify-content:center;font:800 24px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--wine);background:#fff}
+.poster .fine{position:absolute;left:22px;right:22px;bottom:14px;font-size:10.5px;line-height:1.35;color:#665354;text-align:center}
+.note{margin:22px 0 0;padding:12px 14px;border:1px solid rgba(255,255,255,.1);border-radius:12px;color:var(--mute);font-size:13px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.flip{transition:none}}
+</style></head>
+<body><main>
+<h1>Vanilla Rice offer</h1><p class="sub">Two looks, side by side. Type the one time code to put it on both, then screenshot the one you like.</p>
+<div class="ctl" role="group" aria-label="View"><button type="button" data-v="two" aria-pressed="true">Side by side</button><button type="button" data-v="card" aria-pressed="false">Card</button><button type="button" data-v="poster" aria-pressed="false">Poster</button></div>
+<label for="code">One time code for this person</label><input id="code" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type the code">
+<div class="row two" id="row">
+ <div class="slot" id="s1"><div class="fit" id="f1"><div class="scale" id="sc1"><div class="card" id="card" role="button" tabindex="0" aria-label="10% off card, tap to turn over">
+  <div class="flip"><div class="face front"><div class="brand"><img src="/vanilla-rice-demo/img/logo-round.png" alt="" width="38" height="38"><b>Vanilla Rice<small>Hibachi House</small></b></div><div class="big">10%<span>off</span></div><div class="foot"><span>One time use</span><span>In store only</span></div></div>
+  <div class="face back"><h3>Show this code at the register</h3><div class="codebox"><span id="cb">CODE</span><canvas id="scr" aria-label="Scratch to reveal the code"></canvas></div><p>In store use only. One time use code. Reply STOP to unsubscribe.</p></div></div></div></div></div><p class="hint">Tap to turn over, scratch the code</p></div>
+ <div class="slot" id="s2"><div class="fit" id="f2"><div class="scale" id="sc2"><div class="poster" id="poster"><div class="top"><img src="/vanilla-rice-demo/img/logo-round.png" alt="" width="64" height="64"><b>Vanilla Rice<br>Hibachi House<small>Las Vegas</small></b></div><div class="num">10%<span>off</span></div><div class="line">your next visit</div><div class="tix" id="tix">CODE</div><div class="fine">In store use only. One time use code.<br>Reply STOP to unsubscribe.</div></div></div></div><p class="hint">Poster for a DM or a story</p></div>
+</div>
+<p class="note">Private preview. The code is typed here and kept nowhere. Message text for the DM: "Hi, Vanilla Rice's Hibachi House here. Save 10% using code (the code). In store use only. One time use code. Reply STOP to unsubscribe." An attorney should review the offer wording before it goes out.</p>
+</main>
+<script src="/suite/vanilla-rice-offer.js"></script><script src="/key-platform/brandbar.js"></script>
+</body></html>
