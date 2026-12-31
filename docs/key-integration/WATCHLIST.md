@@ -5,6 +5,7 @@ Remind Shane once a day (same line as the other daily reminders) to look at thes
 
 | Channel | What it is | Why watch it | Added |
 |---|---|---|---|
+| [@mister.lewis.lux](https://www.instagram.com/mister.lewis.lux/) | Mister Lewis Lux (verified digital creator, luxury lifestyle: fashion, food, hotels and events; 771K followers, follows 1,635; the profile does not show a city, so confirm it is Las Vegas) | Added 2026-12-31 as an influencer, from Shane's profile screenshot. | 2026-12-31 |
 | [@uygooeyfoodie](https://www.instagram.com/uygooeyfoodie/) | Danica Uy (Las Vegas food creator, about 8,600 followers) | Added 2026-12-31 as an influencer. Shane says she blocked his account, so she is in the Blocked me list; the folder waits for her followers. | 2026-12-31 |
 | [@lasvegasriggs](https://www.instagram.com/lasvegasriggs/) | Anne Riggs (Las Vegas creator, about 68,000 followers) | Added 2026-12-31 as an influencer. Shane says she blocked his account, so she is in the Blocked me list; the folder waits for her followers. | 2026-12-31 |
 | [@eatmelasvegas](https://www.instagram.com/eatmelasvegas/) | Emily (EatMeLasVegas) (Las Vegas food creator, about 99,000 followers) | Added 2026-12-31 as an influencer. Shane thinks they blocked his account, so they are in the Blocked me list; the folder waits for their followers. | 2026-12-31 |

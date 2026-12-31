@@ -21,3 +21,4 @@
 - `quincydoesvegas/`: Quincy Walker people (Shane 2026-12-31).
 - `lasvegasriggs/`: Anne Riggs people (Shane 2026-12-31).
 - `uygooeyfoodie/`: Danica Uy people (Shane 2026-12-31).
+- `mister.lewis.lux/`: Mister Lewis Lux people (Shane 2026-12-31).
