@@ -164,6 +164,7 @@ window.addEventListener('load',function(){run();setTimeout(run,1200);setTimeout(
   st.textContent='.mobile-menu{left:auto!important;right:0!important;bottom:auto!important;width:clamp(265px,64vw,368px)!important;max-height:calc(100vh - 56px - 24px);max-height:calc(100dvh - 80px);border-left:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0 0 0 14px;box-shadow:-8px 12px 30px rgba(0,0,0,.45);padding:12px 14px 18px!important}'
    +'.mobile-menu a{font-size:16px!important;padding:12px 4px!important}'
    +'.mobile-menu .mm-cta-row{flex-direction:column;margin-bottom:18px}'
+   +'.mobile-menu a.mm-account{padding:12px 16px!important;gap:4px 12px}'
    +'.mobile-menu .mm-account{flex-wrap:wrap;margin-bottom:12px}';
   (document.head||document.documentElement).appendChild(st);
   document.addEventListener('click',function(e){
