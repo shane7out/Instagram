@@ -1,8 +1,8 @@
-# Hotels and casinos report (Las Vegas, Henderson, Summerlin) 2026-12-31
+# Hotels and casinos report (Las Vegas, Henderson, Summerlin) updated 2026-12-31
 
 Handles are from real instagram.com profile pages found by search. "Mentioned" = the handle appears in another account's bio, profile not opened. "Not found" = nothing found, send me a profile screenshot. I cannot see posts, so "posted in the last 72 hours" is NOT checked. Follower counts are search snapshots.
 
-Counts: 63 with a confirmed profile, 6 mentioned only, 15 not found.
+Counts: 93 confirmed, 5 mentioned only, 13 not found.
 
 ## Confirmed profiles
 
@@ -71,25 +71,52 @@ Counts: 63 with a confirmed profile, 6 mentioned only, 15 not found.
 | The Resort at Summerlin | Summerlin | [@theresortatsummerlin](https://www.instagram.com/theresortatsummerlin/) | 16K |
 | JW Marriott (events account) | Summerlin | [@jwmarriottlvevents](https://www.instagram.com/jwmarriottlvevents/) | 2.7K |
 | Encore (shares the Wynn account) | Strip | [@wynnlasvegas](https://www.instagram.com/wynnlasvegas/) |  |
+| MGM Grand | Strip | [@mgmgrand](https://www.instagram.com/mgmgrand/) |  |
+| ARIA | Strip | [@arialv](https://www.instagram.com/arialv/) | 223K |
+| Excalibur | Strip | [@excaliburvegas](https://www.instagram.com/excaliburvegas/) | 109K |
+| Palms | Off-Strip | [@palms](https://www.instagram.com/palms/) | 184K |
+| Horseshoe Las Vegas | Strip | [@horseshoevegas](https://www.instagram.com/horseshoevegas/) | 83K |
+| Bally's Las Vegas | Strip | [@ballyslasvegas](https://www.instagram.com/ballyslasvegas/) | 158 |
+| Trump International | Strip | [@trumplasvegas](https://www.instagram.com/trumplasvegas/) | 69K |
+| Majestic Las Vegas | Strip | [@majesticlasvegas](https://www.instagram.com/majesticlasvegas/) |  |
+| Marriott's Grand Chateau | Strip | [@marriottsgrandchateau](https://www.instagram.com/marriottsgrandchateau/) | 1.3K |
+| Hilton Vacation Club Polo Towers | Strip | [@hiltonvacationclubpolotowers](https://www.instagram.com/hiltonvacationclubpolotowers/) |  |
+| JW Marriott Las Vegas | Summerlin | [@jwmarriottlv](https://www.instagram.com/jwmarriottlv/) | 16K |
+| The English Hotel | Arts District | [@theenglishhotel](https://www.instagram.com/theenglishhotel/) |  |
+| Downtowner | Downtown | [@downtownerlv](https://www.instagram.com/downtownerlv/) |  |
+| Desert Moon Motel | Downtown | [@thedesertmoonmotel](https://www.instagram.com/thedesertmoonmotel/) |  |
+| Oasis at Gold Spike | Downtown | [@oasisatgoldspike](https://www.instagram.com/oasisatgoldspike/) | 3.5K |
+| Longhorn Hotel & Casino | Boulder Hwy | [@longhornvegas](https://www.instagram.com/longhornvegas/) |  |
+| Club de Soleil | Off-Strip | [@clubdesoleil_lv](https://www.instagram.com/clubdesoleil_lv/) |  |
+| Hotel Jefe | Near airport | [@hoteljefe](https://www.instagram.com/hoteljefe/) |  |
+| Residence Inn Las Vegas Airport | Near airport | [@residenceinnlasvegasairport](https://www.instagram.com/residenceinnlasvegasairport/) |  |
+| Hilton Garden Inn Las Vegas | Off-Strip | [@hiltongardeninnlasvegas](https://www.instagram.com/hiltongardeninnlasvegas/) | 721 |
+| Embassy Suites Las Vegas | Off-Strip | [@embassysuiteslasvegas](https://www.instagram.com/embassysuiteslasvegas/) | 104 |
+| Embassy Suites Convention Center | Off-Strip | [@embassysuitescclasvegas](https://www.instagram.com/embassysuitescclasvegas/) | 91 |
+| Hyatt Place Silverton | Off-Strip | [@hyattplacelvsilverton](https://www.instagram.com/hyattplacelvsilverton/) | 252 |
+| Fairfield Inn Las Vegas Convention | Off-Strip | [@fairfieldinnlasvegas](https://www.instagram.com/fairfieldinnlasvegas/) | 399 |
+| Holiday Inn Express Las Vegas | Off-Strip | [@hielasvegas](https://www.instagram.com/hielasvegas/) | 899 |
+| Best Western Plus LV West | Summerlin | [@bestwesternlasvegas](https://www.instagram.com/bestwesternlasvegas/) | 520 |
+| Staybridge Suites Las Vegas | Off-Strip | [@staybridgesuiteslasvegas](https://www.instagram.com/staybridgesuiteslasvegas/) | 187 |
+| Home2 Suites Las Vegas | Off-Strip | [@lasvegashome2suites](https://www.instagram.com/lasvegashome2suites/) | 102 |
+| Homewood Suites Las Vegas | Off-Strip | [@lasvegashomewoodsuites](https://www.instagram.com/lasvegashomewoodsuites/) | 203 |
+| TownePlace Suites Las Vegas City Center | Off-Strip | [@towneplacesuiteslasvegas](https://www.instagram.com/towneplacesuiteslasvegas/) | 127 |
 
 ## Mentioned in a bio (check before using)
 
 | Property | Area | Handle | Followers |
 |---|---|---|---|
-| ARIA | Strip | [@arialv](https://www.instagram.com/arialv/) |  |
 | Flamingo | Strip | [@flamingovegas](https://www.instagram.com/flamingovegas/) |  |
-| Excalibur | Strip | [@excaliburvegas](https://www.instagram.com/excaliburvegas/) |  |
 | The STRAT | Strip | [@stratvegas](https://www.instagram.com/stratvegas/) |  |
 | The Cromwell | Strip | [@cromwellvegas](https://www.instagram.com/cromwellvegas/) |  |
 | Hard Rock Hotel (account seen is tiny, 572 followers) | Strip | [@hardrockvegas](https://www.instagram.com/hardrockvegas/) | 572 |
+| Ellis Island Casino | Off-Strip | [@elliscasinolv](https://www.instagram.com/elliscasinolv/) |  |
 
 ## Not found yet
 
 | Property | Area | Handle | Followers |
 |---|---|---|---|
 | Harrah's | Strip |  |  |
-| MGM Grand | Strip |  |  |
-| Palms | Off-Strip |  |  |
 | Mirage (closed 2024) | Strip |  |  |
 | Mandarin Oriental | Strip |  |  |
 | Hooters Casino Hotel | Off-Strip |  |  |

@@ -1,0 +1,779 @@
+[
+[
+"Bellagio",
+"Strip",
+"bellagio",
+"",
+"ok"
+],
+[
+"Caesars Palace",
+"Strip",
+"caesarspalace",
+"",
+"ok"
+],
+[
+"Wynn Las Vegas",
+"Strip",
+"wynnlasvegas",
+"",
+"ok"
+],
+[
+"The Venetian",
+"Strip",
+"venetianvegas",
+"440K",
+"ok"
+],
+[
+"The Palazzo",
+"Strip",
+"palazzovegas",
+"",
+"ok"
+],
+[
+"The Cosmopolitan",
+"Strip",
+"cosmopolitan_lv",
+"",
+"ok"
+],
+[
+"Mandalay Bay",
+"Strip",
+"mandalaybay",
+"",
+"ok"
+],
+[
+"Luxor",
+"Strip",
+"luxorlv",
+"",
+"ok"
+],
+[
+"Fontainebleau",
+"Strip",
+"fontainebleaulasvegas",
+"",
+"ok"
+],
+[
+"Resorts World",
+"Strip",
+"resortsworldlv",
+"355K",
+"ok"
+],
+[
+"Circa",
+"Downtown",
+"circalasvegas",
+"",
+"ok"
+],
+[
+"Golden Nugget",
+"Downtown",
+"goldennuggetlv",
+"100K",
+"ok"
+],
+[
+"Sahara",
+"Strip",
+"saharalasvegas",
+"",
+"ok"
+],
+[
+"Park MGM",
+"Strip",
+"parkmgm",
+"",
+"ok"
+],
+[
+"Paris Las Vegas",
+"Strip",
+"parisvegas",
+"",
+"ok"
+],
+[
+"Planet Hollywood",
+"Strip",
+"phvegas",
+"",
+"ok"
+],
+[
+"Treasure Island",
+"Strip",
+"tivegas",
+"49K",
+"ok"
+],
+[
+"Red Rock Casino Resort",
+"Summerlin",
+"redrockcasino",
+"195K",
+"ok"
+],
+[
+"The LINQ",
+"Strip",
+"thelinq",
+"",
+"ok"
+],
+[
+"Rio",
+"Off-Strip",
+"riovegas",
+"90K",
+"ok"
+],
+[
+"Golden Gate",
+"Downtown",
+"goldengatevegas",
+"",
+"ok"
+],
+[
+"M Resort",
+"Henderson",
+"mresortspacasino",
+"",
+"ok"
+],
+[
+"New York-New York",
+"Strip",
+"nynyvegas",
+"138K",
+"ok"
+],
+[
+"Virgin Hotels",
+"Strip",
+"virginhotelslv",
+"149K",
+"ok"
+],
+[
+"W Las Vegas",
+"Resorts World",
+"wlasvegas",
+"59K",
+"ok"
+],
+[
+"Waldorf Astoria",
+"Strip",
+"walasvegas",
+"41K",
+"ok"
+],
+[
+"Four Seasons",
+"Strip",
+"fslasvegas",
+"49K",
+"ok"
+],
+[
+"Vdara",
+"Strip",
+"vdaralasvegas",
+"74K",
+"ok"
+],
+[
+"Nobu Hotel (Caesars Palace)",
+"Strip",
+"nobucaesarspalace",
+"15K",
+"ok"
+],
+[
+"Westgate",
+"Off-Strip",
+"westgatevegas",
+"",
+"ok"
+],
+[
+"Renaissance Las Vegas",
+"Off-Strip",
+"renlasvegas",
+"2.3K",
+"ok"
+],
+[
+"Las Vegas Marriott",
+"Off-Strip",
+"lasvegasmarriott",
+"836",
+"ok"
+],
+[
+"Platinum Hotel",
+"Off-Strip",
+"platinumlv",
+"1.2K",
+"ok"
+],
+[
+"Rumor Boutique Hotel",
+"Off-Strip",
+"rumorvegas",
+"1.6K",
+"ok"
+],
+[
+"OYO Las Vegas",
+"Strip",
+"oyolasvegas",
+"",
+"ok"
+],
+[
+"El Cortez",
+"Downtown",
+"elcortezlv",
+"185K",
+"ok"
+],
+[
+"Plaza",
+"Downtown",
+"plazalasvegas",
+"73K",
+"ok"
+],
+[
+"Four Queens",
+"Downtown",
+"4queenshotelandcasino",
+"19K",
+"ok"
+],
+[
+"Fremont Casino",
+"Downtown",
+"fremontcasino",
+"",
+"ok"
+],
+[
+"La Bayou Casino",
+"Downtown",
+"labayou_casino",
+"",
+"ok"
+],
+[
+"Downtown Grand",
+"Downtown",
+"downtown_grand",
+"13K",
+"ok"
+],
+[
+"The D",
+"Downtown",
+"thedlasvegas",
+"67K",
+"ok"
+],
+[
+"Main Street Casino (probable)",
+"Downtown",
+"mstreetcasino",
+"7.6K",
+"ok"
+],
+[
+"South Point",
+"Off-Strip",
+"southpointlv",
+"57K",
+"ok"
+],
+[
+"Silverton",
+"Off-Strip",
+"silvertoncasino",
+"",
+"ok"
+],
+[
+"Orleans",
+"Locals",
+"orleanscasino",
+"14K",
+"ok"
+],
+[
+"Gold Coast",
+"Locals",
+"goldcoastcasino",
+"",
+"ok"
+],
+[
+"Cannery",
+"North Las Vegas",
+"cannerycasino",
+"3.9K",
+"ok"
+],
+[
+"Arizona Charlie's",
+"Locals",
+"arizonacharlieslasvegas",
+"2.2K",
+"ok"
+],
+[
+"Tuscany Suites",
+"Off-Strip",
+"tuscanycasino",
+"22K",
+"ok"
+],
+[
+"Aliante",
+"North Las Vegas",
+"aliantecasinohotel",
+"6.9K",
+"ok"
+],
+[
+"Santa Fe Station",
+"Locals",
+"santafestationlv",
+"40K",
+"ok"
+],
+[
+"Boulder Station",
+"Locals",
+"boulderstationlv",
+"18K",
+"ok"
+],
+[
+"Station Casinos (company)",
+"Locals",
+"stationcasinos",
+"",
+"ok"
+],
+[
+"Suncoast",
+"Summerlin",
+"suncoastcasino",
+"4.1K",
+"ok"
+],
+[
+"Durango",
+"Southwest",
+"durangoresort",
+"68K",
+"ok"
+],
+[
+"Sunset Station",
+"Henderson",
+"sunsetstation",
+"13K",
+"ok"
+],
+[
+"The Pass Casino",
+"Henderson",
+"passcasino",
+"1.4K",
+"ok"
+],
+[
+"Klondike Sunset Casino",
+"Henderson",
+"klondike_sunset_casino",
+"114",
+"ok"
+],
+[
+"Hilton Lake Las Vegas",
+"Henderson",
+"hiltonllv",
+"405",
+"ok"
+],
+[
+"The Resort at Summerlin",
+"Summerlin",
+"theresortatsummerlin",
+"16K",
+"ok"
+],
+[
+"JW Marriott (events account)",
+"Summerlin",
+"jwmarriottlvevents",
+"2.7K",
+"ok"
+],
+[
+"Encore (shares the Wynn account)",
+"Strip",
+"wynnlasvegas",
+"",
+"ok"
+],
+[
+"Flamingo",
+"Strip",
+"flamingovegas",
+"",
+"mention"
+],
+[
+"The STRAT",
+"Strip",
+"stratvegas",
+"",
+"mention"
+],
+[
+"The Cromwell",
+"Strip",
+"cromwellvegas",
+"",
+"mention"
+],
+[
+"Hard Rock Hotel (account seen is tiny, 572 followers)",
+"Strip",
+"hardrockvegas",
+"572",
+"mention"
+],
+[
+"Harrah's",
+"Strip",
+"",
+"",
+"none"
+],
+[
+"Mirage (closed 2024)",
+"Strip",
+"",
+"",
+"none"
+],
+[
+"Mandarin Oriental",
+"Strip",
+"",
+"",
+"none"
+],
+[
+"Hooters Casino Hotel",
+"Off-Strip",
+"",
+"",
+"none"
+],
+[
+"Palace Station",
+"Locals",
+"",
+"",
+"none"
+],
+[
+"Texas Station",
+"Locals",
+"",
+"",
+"none"
+],
+[
+"Sam's Town",
+"Locals",
+"",
+"",
+"none"
+],
+[
+"Fiesta Rancho",
+"North Las Vegas",
+"",
+"",
+"none"
+],
+[
+"Fiesta Henderson",
+"Henderson",
+"",
+"",
+"none"
+],
+[
+"Green Valley Ranch",
+"Henderson",
+"",
+"",
+"none"
+],
+[
+"Binion's",
+"Downtown",
+"",
+"",
+"none"
+],
+[
+"Westin Lake Las Vegas",
+"Henderson",
+"",
+"",
+"none"
+],
+[
+"Ritz-Carlton Lake Las Vegas",
+"Henderson",
+"",
+"",
+"none"
+],
+[
+"MGM Grand",
+"Strip",
+"mgmgrand",
+"",
+"ok"
+],
+[
+"ARIA",
+"Strip",
+"arialv",
+"223K",
+"ok"
+],
+[
+"Excalibur",
+"Strip",
+"excaliburvegas",
+"109K",
+"ok"
+],
+[
+"Palms",
+"Off-Strip",
+"palms",
+"184K",
+"ok"
+],
+[
+"Horseshoe Las Vegas",
+"Strip",
+"horseshoevegas",
+"83K",
+"ok"
+],
+[
+"Bally's Las Vegas",
+"Strip",
+"ballyslasvegas",
+"158",
+"ok"
+],
+[
+"Trump International",
+"Strip",
+"trumplasvegas",
+"69K",
+"ok"
+],
+[
+"Majestic Las Vegas",
+"Strip",
+"majesticlasvegas",
+"",
+"ok"
+],
+[
+"Marriott's Grand Chateau",
+"Strip",
+"marriottsgrandchateau",
+"1.3K",
+"ok"
+],
+[
+"Hilton Vacation Club Polo Towers",
+"Strip",
+"hiltonvacationclubpolotowers",
+"",
+"ok"
+],
+[
+"JW Marriott Las Vegas",
+"Summerlin",
+"jwmarriottlv",
+"16K",
+"ok"
+],
+[
+"The English Hotel",
+"Arts District",
+"theenglishhotel",
+"",
+"ok"
+],
+[
+"Downtowner",
+"Downtown",
+"downtownerlv",
+"",
+"ok"
+],
+[
+"Desert Moon Motel",
+"Downtown",
+"thedesertmoonmotel",
+"",
+"ok"
+],
+[
+"Oasis at Gold Spike",
+"Downtown",
+"oasisatgoldspike",
+"3.5K",
+"ok"
+],
+[
+"Longhorn Hotel & Casino",
+"Boulder Hwy",
+"longhornvegas",
+"",
+"ok"
+],
+[
+"Club de Soleil",
+"Off-Strip",
+"clubdesoleil_lv",
+"",
+"ok"
+],
+[
+"Hotel Jefe",
+"Near airport",
+"hoteljefe",
+"",
+"ok"
+],
+[
+"Residence Inn Las Vegas Airport",
+"Near airport",
+"residenceinnlasvegasairport",
+"",
+"ok"
+],
+[
+"Hilton Garden Inn Las Vegas",
+"Off-Strip",
+"hiltongardeninnlasvegas",
+"721",
+"ok"
+],
+[
+"Embassy Suites Las Vegas",
+"Off-Strip",
+"embassysuiteslasvegas",
+"104",
+"ok"
+],
+[
+"Embassy Suites Convention Center",
+"Off-Strip",
+"embassysuitescclasvegas",
+"91",
+"ok"
+],
+[
+"Hyatt Place Silverton",
+"Off-Strip",
+"hyattplacelvsilverton",
+"252",
+"ok"
+],
+[
+"Fairfield Inn Las Vegas Convention",
+"Off-Strip",
+"fairfieldinnlasvegas",
+"399",
+"ok"
+],
+[
+"Holiday Inn Express Las Vegas",
+"Off-Strip",
+"hielasvegas",
+"899",
+"ok"
+],
+[
+"Best Western Plus LV West",
+"Summerlin",
+"bestwesternlasvegas",
+"520",
+"ok"
+],
+[
+"Staybridge Suites Las Vegas",
+"Off-Strip",
+"staybridgesuiteslasvegas",
+"187",
+"ok"
+],
+[
+"Home2 Suites Las Vegas",
+"Off-Strip",
+"lasvegashome2suites",
+"102",
+"ok"
+],
+[
+"Homewood Suites Las Vegas",
+"Off-Strip",
+"lasvegashomewoodsuites",
+"203",
+"ok"
+],
+[
+"TownePlace Suites Las Vegas City Center",
+"Off-Strip",
+"towneplacesuiteslasvegas",
+"127",
+"ok"
+],
+[
+"Ellis Island Casino",
+"Off-Strip",
+"elliscasinolv",
+"",
+"mention"
+]
+]
