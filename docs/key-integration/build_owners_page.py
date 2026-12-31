@@ -46,3 +46,10 @@ page = '''<!doctype html>
 <p class="sub">To add one, tell me: "this restaurant belongs to (name)".</p></main><script src="/key-platform/brandbar.js"></script></body></html>''' % (total, len(data['owners']), ''.join(cards), sh)
 (root / 'sites/key-technologies/suite/owners.html').write_text(page, encoding='utf-8')
 print('owners', len(data['owners']), 'restaurants', total)
+
+# Also hand the owner of each restaurant to LVR2 (record view shows "Owner: ...") through the seed file.
+seed_path = root / 'sites/key-technologies/key-platform/ig-seed-b4bfdb4db5b6e67669f32c1f.json'
+seed = json.load(open(seed_path, encoding='utf-8'))
+seed['own'] = {r['handle'].lower(): [o['name'], r['status']] for o in data['owners'] for r in o['restaurants']}
+json.dump(seed, open(seed_path, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+print('seed owners', len(seed['own']))
