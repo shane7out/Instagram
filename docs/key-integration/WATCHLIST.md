@@ -5,6 +5,7 @@ Remind Shane once a day (same line as the other daily reminders) to look at thes
 
 | Channel | What it is | Why watch it | Added |
 |---|---|---|---|
+| [@jordanbentleyeats](https://www.instagram.com/jordanbentleyeats/) | Jordan Bentley Eats (food creator; handle taken from the bio of @jbeclips, his official clips account; follower count not seen yet) | Added 2026-12-31 at Shane's request, as an influencer. | 2026-12-31 |
 | [@jbeclips](https://www.instagram.com/jbeclips/) | JBEClips (official clips account of @jordanbentleyeats, Las Vegas food reactions and clips; 244 followers, follows 23) | Added 2026-12-31 from Shane's profile screenshot, as an influencer. | 2026-12-31 |
 | [@immarcomurillo](https://www.instagram.com/immarcomurillo/) | Marco Murillo (verified Instagram creator, about 233,000 followers; Vegas content and travel; also on Facebook) | Las Vegas and travel content, more activities and attractions than restaurants: ideas for ads and a possible event partner. Shane has not followed this one. 2026-12-31: Shane made a tab for his followers and will follow them | 2026-12-27 |
 | [@vegasfamilyguide](https://www.instagram.com/vegasfamilyguide/) | Vegas Family Guide (verified Las Vegas family and events guide; collaborator of @wheretogovegas) | Added 2026-12-31 from Shane's screenshot of a Collaborators list. | 2026-12-31 |
