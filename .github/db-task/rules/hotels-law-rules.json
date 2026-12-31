@@ -1,0 +1,41 @@
+{
+ "dashboard_hotels_crec": {
+  ".read": "auth != null && (auth.uid == '__OWNER_UID__' || auth.uid == '__TREASURER_UID__')",
+  ".write": "auth != null && (auth.uid == '__OWNER_UID__' || auth.uid == '__TREASURER_UID__')",
+  "$n": {
+   ".validate": "newData.hasChildren(['num','name','instagram']) && newData.child('num').isNumber() && newData.child('name').isString() && newData.child('name').val().length <= 200 && newData.child('instagram').isString() && newData.child('instagram').val().length <= 80 && (!newData.child('area').exists() || (newData.child('area').isString() && newData.child('area').val().length <= 60)) && (!newData.child('followers_about').exists() || (newData.child('followers_about').isString() && newData.child('followers_about').val().length <= 20)) && (!newData.child('status').exists() || (newData.child('status').isString() && newData.child('status').val().length <= 80)) && (!newData.child('dm_status').exists() || (newData.child('dm_status').isString() && newData.child('dm_status').val().length <= 40)) && (!newData.child('notes').exists() || (newData.child('notes').isString() && newData.child('notes').val().length <= 500)) && (!newData.child('website').exists() || (newData.child('website').isString() && newData.child('website').val().length <= 200))",
+   "num": {},
+   "name": {},
+   "instagram": {},
+   "area": {},
+   "followers_about": {},
+   "status": {},
+   "dm_status": {},
+   "notes": {},
+   "website": {},
+   "$other": {
+    ".validate": false
+   }
+  }
+ },
+ "dashboard_law_crec": {
+  ".read": "auth != null && (auth.uid == '__OWNER_UID__' || auth.uid == '__TREASURER_UID__')",
+  ".write": "auth != null && (auth.uid == '__OWNER_UID__' || auth.uid == '__TREASURER_UID__')",
+  "$n": {
+   ".validate": "newData.hasChildren(['num','name','instagram']) && newData.child('num').isNumber() && newData.child('name').isString() && newData.child('name').val().length <= 200 && newData.child('instagram').isString() && newData.child('instagram').val().length <= 80 && (!newData.child('area').exists() || (newData.child('area').isString() && newData.child('area').val().length <= 60)) && (!newData.child('practice').exists() || (newData.child('practice').isString() && newData.child('practice').val().length <= 200)) && (!newData.child('source').exists() || (newData.child('source').isString() && newData.child('source').val().length <= 200)) && (!newData.child('status').exists() || (newData.child('status').isString() && newData.child('status').val().length <= 80)) && (!newData.child('dm_status').exists() || (newData.child('dm_status').isString() && newData.child('dm_status').val().length <= 40)) && (!newData.child('notes').exists() || (newData.child('notes').isString() && newData.child('notes').val().length <= 500)) && (!newData.child('website').exists() || (newData.child('website').isString() && newData.child('website').val().length <= 200))",
+   "num": {},
+   "name": {},
+   "instagram": {},
+   "area": {},
+   "practice": {},
+   "source": {},
+   "status": {},
+   "dm_status": {},
+   "notes": {},
+   "website": {},
+   "$other": {
+    ".validate": false
+   }
+  }
+ }
+}

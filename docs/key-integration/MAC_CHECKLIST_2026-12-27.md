@@ -51,3 +51,10 @@ curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --spe
 - 2026-12-29 (LVR2 DM tomorrow and clean up): two new record fields (lt = put at the back of the line, sn = checked in clean-up). Re-run the same rules step: `curl -sL -o /tmp/igv.sh "https://raw.githubusercontent.com/shane7out/Instagram/<commit>/.github/db-task/mac/deploy-ig-viewers.sh" && bash /tmp/igv.sh`. Until it is run, those two marks live only on the phone (the page still works).
 - 2026-12-30 (hot list follow-up note and date): two new record fields (hn = follow-up note, hd = follow-up date). Re-run the same rules step (deploy-ig-viewers.sh) at the commit that has this line. Until then a note saves on the phone only (the database keeps the basic fields).
 - 2026-12-30 (influencer follower counts): one more record field (fc = followers Shane types in; cb = the "can't message yet" wait time; em, es = the Emails to send list; iv, ivn = the Investigate list; cbn = the note on a person you cannot DM yet). Same rules step (deploy-ig-viewers.sh) at the commit that has this line. Until then a number he types saves on his phone only. The starting numbers come from the watch list text ("about N followers") and are labelled "about".
+
+
+## Added 2026-12-31: hotels and law firms lists in the database
+Adds two owner-only lists (dashboard_hotels_crec, dashboard_law_crec), saves your rules first, checks, undoes itself if a check fails, then loads the staged lists (93 hotels, 42 law firms) only into empty lists. It asks for the owner email and password like the earlier steps.
+```
+curl -sL --retry 8 --retry-delay 1 --connect-timeout 15 --speed-limit 3000 --speed-time 6 --max-time 150 "https://raw.githubusercontent.com/shane7out/Instagram/claude/master-file-e6ofy0/.github/db-task/mac/deploy-hotels-law-db.sh?cb=$(date +%s)" -o /tmp/hl.sh && bash /tmp/hl.sh
+```
