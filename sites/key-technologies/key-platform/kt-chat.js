@@ -42,6 +42,9 @@
     var btn = document.getElementById('ktChatBtn'), box = document.getElementById('ktChatBox'), f = document.getElementById('ktChatForm'), msg = document.getElementById('ktChatMsg'), sent = 0;
     function open(o) { root.classList.toggle('on', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) { try { document.getElementById('kcn').focus({ preventScroll: true }); } catch (e) {} } }
     btn.addEventListener('click', function () { open(!root.classList.contains('on')); });
+    /* Shane 2026-12-31: the menu's Contact us opens this message box (there is no second Fill Out the Form button). */
+    window.KTChatOpen = function () { open(true); };
+    document.addEventListener('click', function (e) { var a = e.target && e.target.closest ? e.target.closest('.mm-cta-row a.btn-primary, #ktbm a.cta') : null; if (!a) return; e.preventDefault(); var mm = document.getElementById('mobileMenu'); if (mm && mm.classList.contains('open')) { var bb = document.getElementById('burgerBtn'); if (bb) bb.click(); } var km = document.getElementById('ktbm'); if (km) km.classList.remove('on'); open(true); }, true);
     box.querySelector('.kcc').addEventListener('click', function () { open(false); btn.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('on')) { open(false); btn.focus(); } });
     function need(src, cb) { if (window.KTLead) return cb(); var s = document.createElement('script'); s.src = base + 'lead-send.js'; s.onload = cb; s.onerror = function () { cb(); }; document.head.appendChild(s); }

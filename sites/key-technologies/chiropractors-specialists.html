@@ -111,11 +111,11 @@
   .burger[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg);}
   .mobile-menu{
     display:none;position:fixed;inset:56px 0 0 0;z-index:49;background:var(--bg);border-top:1px solid var(--line);
-    padding:18px 20px 28px;overflow-y:auto;
+    padding:18px 12px 28px;overflow-y:auto;
   }
   .mobile-menu.open{display:block;}
   .mobile-menu ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:2px;}
-  .mobile-menu a{display:block;padding:14px 4px;color:var(--ink);text-decoration:none;font-size:17px;font-weight:600;border-bottom:1px solid var(--line);}
+  .mobile-menu a{display:block;padding:16px 4px;color:var(--ink);text-decoration:none;font-size:19px;font-weight:600;border-bottom:1px solid var(--line);}
   @media (max-width:860px){
     .nav-links, .nav-cta .btn-ghost{display:none;}
     .burger{display:flex;}
@@ -255,7 +255,6 @@
   <a class="mm-account" id="mmAccount" href="rewards.html"><span>Log in</span><small>Key Rewards member</small></a>
   <div class="mm-cta-row">
     <a class="btn btn-primary" href="contact.html">Contact us</a>
-    <a class="btn btn-ghost" href="index.html#contact">Fill Out the Form</a>
   </div>
 
   <p class="mm-group-label">Explore</p>
