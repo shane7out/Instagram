@@ -2761,17 +2761,6 @@
   "notes": "Found by Claude in the restaurant sweep round 2, 2026-12-31 (Instagram profile snippets: address as the profile shows it; confirm). Staged for the LVR list, not in the database yet."
  },
  {
-  "name": "Rumi Room Persian Indo-Pak Cuisine",
-  "instagram": "rumiroompersianindopakcuisine",
-  "cuisine": "Persian, Indo-Pak, halal",
-  "address": "Las Vegas, NV",
-  "website": "",
-  "phone": "",
-  "email": "",
-  "owner": "",
-  "notes": "Found by Claude in the restaurant sweep round 2, 2026-12-31 (Instagram profile snippets: address as the profile shows it; confirm). Staged for the LVR list, not in the database yet."
- },
- {
   "name": "Casa Lahori",
   "instagram": "casalahori",
   "cuisine": "Pakistani, halal",
@@ -9601,5 +9590,16 @@
   "email": "",
   "owner": "Chef Marc Marrone (@chefmarcmarrone) and Todd (@todd_mojo)",
   "notes": "From Shane's profile screenshot 2026-12-31 (20.3K followers, open 10am to 7pm daily per the bio). LVR already has a record #60102 \"Diamond Spur\" with no Instagram: fill in the Instagram handle and website there instead of adding a second record. Not in the database yet."
+ },
+ {
+  "name": "Rumi Room Persian Indo-Pak Cuisine",
+  "instagram": "rumiroomlv",
+  "cuisine": "Persian, Indian and Pakistani, halal (kabobs, curries, naan; live music, belly dancing and salsa)",
+  "address": "8730 W. Sunset Rd. Ste G130, Las Vegas, NV",
+  "website": "",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "From Shane's profile screenshot 2026-12-31 (2,039 followers; it follows Shane). LVR already has record #50865 'Rumi Room Persian Indo-Pak Cuisine' with no Instagram or address: fill them in there instead of adding a second record. Replaces the handle rumiroompersianindopakcuisine from the sweep (the screenshot shows the real handle). Not in the database yet."
  }
 ]
