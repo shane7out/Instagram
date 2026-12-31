@@ -116,3 +116,5 @@ Say "ideas" or "list" and Claude shows this, short. Add new ideas the moment Sha
 - 2026-12-29: Audience page has a new list, Oak and Bubbles (@oak_and_bubbles Following, 388 of 399 read; its "Suggested for you" block left out). Same one-at-a-time reach-out as the other lists.
 - 2026-12-29: the Audience page (story-viewers.html, lists of followers and who follows who) is now called LVR2 (Shane: database number 2).
 - 2026-12-29: LVR2 has a new list, JT Takes a Bite (people who commented on a @jayteetakesaflight post; 14 so far). Same one-at-a-time reach-out as the other lists.
+
+- 2026-12-31 (Shane): every restaurant and hotel with an address, so any one of them can DM all the restaurants near it ("slide into the DMs"): getting noticed means being poked. LVR2 already has Near a restaurant (pick one, pick the miles); it needs addresses and map positions for every restaurant and hotel, so the restaurant sweep (docs/key-integration/restaurant-sweep.md) and the hotels database feed it. Open points: Instagram limits on messages sent quickly and by tools (one at a time by hand only), and attorney review before anyone sends on behalf of a customer.
