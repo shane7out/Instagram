@@ -4,7 +4,7 @@
 #rday>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:14px 6px;min-width:0;background:#13202c;border:1px solid #1d3a50;border-radius:14px}#rday small{display:block;font-size:13px;line-height:1.2;white-space:nowrap;margin:0;color:#9fb6c6}#rday b{display:block;font-size:24px;line-height:1;margin:0;color:#fff}
 #t-reach:not([hidden]){display:flex;flex-direction:column}#t-reach #reachset{order:-3}#t-reach #reachnum{order:-2}#t-reach #rc{order:-1}#t-reach>.card{order:0}#t-reach>.fine,#t-reach>.row{order:1}
 button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #22c0f7;outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MQlkocRUL89obM5ZdugsQXqoVqxN5bNEy1kZLu6Duy4=' 'sha256-GyAq56jzZnJHR7hX+M0ThiRm2jnq8CrvtpzNJ52ofpg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MQlkocRUL89obM5ZdugsQXqoVqxN5bNEy1kZLu6Duy4=' 'sha256-aX6QFfQliqYv/VJ1eZDsr9Y5lRAMEUeNP6wUZlxLDIU='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>LVR2 | KeyTechnologies.si</title><meta name="theme-color" content="#0f171e">
@@ -84,7 +84,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main>
 <h1>LVR2</h1>
 <p class="sub">Who watches you and who follows you, dated, so you can see who keeps coming back and who your audience really is. Private: only you can open this page.</p>
-<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Dec 31, 2:13 PM Las Vegas time.</p>
+<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Dec 31, 2:15 PM Las Vegas time.</p>
 <div id="today" class="dmstats" role="status" aria-label="Direct messages sent"></div>
 <div id="demobar" class="card" hidden style="border-color:#22c0f7"><b>Demo with sample people.</b> <span class="fine">None of these are real and nothing here is saved.</span><div class="row"><button class="btn alt" id="demoOff" type="button">Leave the demo</button></div></div>
 <details class="dsec dzach" id="d-zach"><summary><div class="sm"><b>Zach's Vanilla Rice</b><span id="zachN">The first 100 people for @vanillaricelv.</span></div></summary><div id="zachbox" class="wlbox"></div></details>
@@ -369,7 +369,7 @@ function infPanel(e){var pn=$('infp');if(!pn){pn=el('div');pn.id='infp';var ref=
  L.slice(0,INFN).forEach(function(h){var v=S[h]||{};var r=el('div');r.style.cssText='display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)';var t=el('div');t.setAttribute('role','button');t.tabIndex=0;t.setAttribute('aria-label','Open @'+h+' to send a DM');t.style.cssText='min-width:0;flex:1 1 auto;cursor:pointer;padding:4px 0';t.addEventListener('click',function(){dmPop(h)});t.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();dmPop(h)}});var a1=el('b','hn','@'+h);a1.style.cssText='display:block;overflow-wrap:anywhere;font-size:14px';gateTag(a1,h);t.appendChild(a1);var nn=nmOf(h);if(nn&&nn!==h){var a2=el('span','sm',nn);a2.style.cssText='display:block;overflow-wrap:anywhere';t.appendChild(a2)}r.appendChild(t);
   if(INFTAB==='rest'){var db=el('button','btn alt','Delete');db.type='button';db.style.cssText='min-height:44px;font-size:14px;padding:0 14px;flex:0 0 auto';db.addEventListener('click',function(){LASTDEL={h:h,v:S[h]?JSON.parse(JSON.stringify(S[h])):null,vip:VIPS.indexOf(h)>=0};delRec(h);var ix=RQ.indexOf(h);if(ix>=0)RQ.splice(ix,1);drawReach();drawAll();updRst()});r.appendChild(db)}
   else if(wm[h]){var ok=el('span','sm','In your list');ok.style.cssText='flex:0 0 auto;color:#22c0f7;font-weight:700;font-size:13px';r.appendChild(ok)}
-  else{var fb=el('button','btn','Follow influencer');fb.type='button';fb.style.cssText='min-height:44px;font-size:14px;padding:0 12px;flex:0 0 auto';fb.addEventListener('click',function(){addKind(v,'infl');save();put(h);drawAll();drawWL();updRst()});r.appendChild(fb)}
+  else if(FOLLOWBTN){var fb=el('button','btn','Add to influencers');fb.type='button';fb.style.cssText='min-height:44px;font-size:14px;padding:0 12px;flex:0 0 auto';fb.addEventListener('click',function(){addKind(v,'infl');save();put(h);drawAll();drawWL();updRst()});r.appendChild(fb)}
   pn.appendChild(r)});
  if(L.length>INFN){var mb=el('button','btn alt','Show more ('+(L.length-INFN).toLocaleString('en-US')+' left)');mb.type='button';mb.style.cssText='min-height:46px;font-size:15px;width:100%;margin-top:8px';mb.addEventListener('click',function(){INFN+=100;updRst()});pn.appendChild(mb)}}
 function csvCell(x){x=String(x==null?'':x);return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}
@@ -498,6 +498,7 @@ function dbDraw(){var c=DBSHEET&&DBSHEET.firstChild;if(!c)return;var keepQ=docum
  all.slice(0,DBLIM).forEach(function(h){c.appendChild(dbRowEl(h))});
  if(all.length>DBLIM){var mb=el('button','btn alt','Show more ('+(all.length-DBLIM).toLocaleString('en-US')+' left)');mb.type='button';mb.style.cssText='width:100%;min-height:48px;font-size:15px;margin-top:6px';mb.addEventListener('click',function(){DBLIM+=60;dbDraw()});c.appendChild(mb)}
  if(keepQ){var n=$('dbq');if(n)n.focus()}}
+var FOLLOWBTN=false; /* Shane 2026-12-31: no Follow button for now (it only added an account to the influencers list). Set true to bring it back. */
 var ZFLT='all',ZLIM=30;
 function zachMembers(){return Object.keys(S).filter(function(h){return !GONE[h]&&inL(S[h],'vanillaricelv')&&DBN[dbCat(h)]}).sort(function(x,y){var ax=isActive(x)?0:1,ay=isActive(y)?0:1;if(ax!==ay)return ax-ay;return fcOf(y)-fcOf(x)||(x<y?-1:1)})}
 function drawZach(){var box=$('zachbox'),sub=$('zachN');if(!box||!sub)return;var all=zachMembers(),act=all.filter(isActive).length,todo=all.filter(function(h){return !got(h)}).length;sub.textContent='@vanillaricelv \u00b7 '+all.length+' people \u00b7 '+act+' active \u00b7 '+todo+' to DM';var d=$('d-zach');if(!d||!d.open)return;box.textContent='';
