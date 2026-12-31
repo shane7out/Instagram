@@ -16,3 +16,6 @@ When Shane says "this one belongs to <person>": put it in that person's folder i
 
 ## Spot tags (Shane, 2026-12-31)
 - Shane: some influencers protect their restaurants and keep him out, so he wants to see at a glance whose spot a restaurant is. LVR2 shows a gold tag next to the handle everywhere: "Helena's spot" (records in the Helena's clients or Helena's places lists), "Phil's spot" (Las Vegas Phil's clients list, still a maybe), and "Gatekeeper" for the influencer themself. First one tagged: Mariscos El Ancla (@mariscoselancla_lv), Helena.
+
+## Businesses added from screenshots (Shane, 2026-12-31)
+- @maverickhelicopters (Maverick Helicopters: Las Vegas, Grand Canyon, Hawaii and California helicopter tours, verified, 181K followers). A business, not a restaurant: it is in the LVR2 Businesses folder and first in the DM line. The email on its profile is not written here.
