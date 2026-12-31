@@ -33,8 +33,8 @@ for h, l in lists.items():
     score = n + (2 if 'vr' in l else 0) + (1 if lv else 0)
     cand.append((h, names[h], score, s['fol'].get(h, 0)))
 cand.sort(key=lambda c: (-c[2], -c[3], c[0]))
-pick = cand[:100]
-s['lists'][FID] = 'Vanilla Rice 100 people'
+pick = cand[:400]   # a pool: the page gives Zach the first 100 that Shane has NOT already messaged
+s['lists'][FID] = 'Vanilla Rice people'
 for h, n, _, _ in pick: s['found'].append([h, n + ' | picked for Vanilla Rice', FID, 'p'])
 s.setdefault('src', {})[FID] = {'k': [c[0] for c in pick]}
 for k in ('top',):
