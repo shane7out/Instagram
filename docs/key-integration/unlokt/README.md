@@ -1,0 +1,1 @@
+@unlokt (913K followers, follows 991). Shane sent two screen recordings of its Following tab on 2026-12-31. Handles were read off the video frames (R restaurant or food business, B business, O venue or media, P person); the recording skipped some rows while scrolling, so the list is partial. LVR2 folder: 'Unlokt following'. Not in the live database.
