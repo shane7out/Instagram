@@ -15,3 +15,6 @@
 - `immarcomurillo/`: @immarcomurillo (Shane 2026-12-31, a tab for his followers).
 - `jbeclips/`: @jbeclips (Shane 2026-12-31).
 - `jordanbentleyeats/`: @jordanbentleyeats (Shane 2026-12-31, handle from the @jbeclips bio).
+- `saffronloungelv/`: Saffron Lounge people (Shane 2026-12-31).
+- `303inthecut/`: 303 In the Cut people (Shane 2026-12-31).
+- `SOURCES.md`: how every person is tagged with where they came from (follower, following, commented, liked, watched stories, collaborator).
