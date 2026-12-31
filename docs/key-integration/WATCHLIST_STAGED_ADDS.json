@@ -9601,5 +9601,16 @@
   "email": "",
   "owner": "",
   "notes": "From Shane's profile screenshot 2026-12-31 (2,039 followers; it follows Shane). LVR already has record #50865 'Rumi Room Persian Indo-Pak Cuisine' with no Instagram or address: fill them in there instead of adding a second record. Replaces the handle rumiroompersianindopakcuisine from the sweep (the screenshot shows the real handle). Not in the database yet."
+ },
+ {
+  "name": "Sushi Mon - Sahara",
+  "instagram": "sushimonsahara8320",
+  "cuisine": "All-you-can-eat sushi and karaoke",
+  "address": "8320 W Sahara Ave, Las Vegas, NV",
+  "website": "sushimon.multiscreensite.com",
+  "phone": "",
+  "email": "",
+  "owner": "",
+  "notes": "From Shane's profile screenshot 2026-12-31 (418 followers, it follows Shane). LVR already has record #50895 'Sushi Mon - Sahara' with this handle: fill in the address and website there when the database step is run, do not add a second record. Not in the database yet."
  }
 ]
