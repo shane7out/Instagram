@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Picks a starting 100 people for Vanilla Rice (Shane 2026-12-31: "build out like 100 active followers in the area").
-Source: the accounts @realvanillarice_ (the owner) follows (LVR2 folder 'vr', 355 accounts), minus restaurants, businesses,
-blocked and removed accounts. Ranked by how many of Shane's lists each account is in (more connections first), then by follower count.
+Source: people with Las Vegas evidence in Shane's lists (Vegas accounts' following lists, story viewers, or Vegas words in the name), minus restaurants,
+businesses, media, hotels, blocked and removed accounts. Ranked by how many lists each is in, plus a bonus when the owner @realvanillarice_ follows them, then follower count.
 'Active' and 'in the area' cannot be measured from here: Shane checks each profile. Idempotent: re-running replaces the same 100."""
 import json, re, collections, os
 R = os.path.dirname(os.path.abspath(__file__)) + '/../../..'
@@ -17,14 +17,21 @@ lists = collections.defaultdict(set); names = {}; typ = {}
 for x in s['found']:
     lists[x[0]].add(x[2]); names.setdefault(x[0], x[1].split(' | ')[0])
     if len(x) > 3: typ[x[0]] = x[3]
+# Vegas evidence: in at least one list that came from a Las Vegas account (following lists of Vegas accounts, story viewers),
+# or Las Vegas words in the handle or name. Accounts only in the owner's own Following list (tech, celebrity, AI) are NOT enough.
+VEGAS = {'lvp','rof','ob','unlokt','jm','jt','traphibachi','antonio_loves_wings','wynnlasvegas','saffronloungelv','lsf','vbh'}
+LV = re.compile(r'vegas|\blv\b|lv$|^lv|702|sin.?city|henderson|summerlin|nevada')
+NOTPERSON = re.compile(r'hotel|resort|casino|\bspa\b|journal|review|news|eater|magazine|radio|\btv\b|official|wynn|bellagio|cosmopolitan|venetian|mgm|caesars|aria|\bsocal\b|california|\bla\b|las vegas$|^vegas$|scoop|tours?\b|studio|agency|marketing|media|group|llc|inc\b|foundation|school|church|university|knights|chamber|residences|gallery|grand.?prix|chinatown|downtownsummerlin|\\bdtlv\\b|prime\\b')
 cand = []
 for h, l in lists.items():
-    if 'vr' not in l or h == FID or h == 'realvanillarice_': continue
+    if h in (FID, 'realvanillarice_') or h in s.get('blocked', []) or h in s['drop']: continue
     nm = names[h].lower()
-    if typ.get(h) in ('r', 'b') or RESTO.search(h) or NOTE.search(nm): continue
-    if h in s.get('blocked', []) or h in s['drop']: continue
+    if typ.get(h) in ('r', 'b') or RESTO.search(h) or NOTE.search(nm) or NOTPERSON.search(h + ' ' + nm): continue
+    lv = LV.search(h + ' ' + nm)
+    if len(l & VEGAS) < 2 and not lv: continue   # one Vegas list is not enough: Vegas accounts also follow tech and celebrity accounts
     n = len([x for x in l if x not in CAT])
-    cand.append((h, names[h], n, s['fol'].get(h, 0)))
+    score = n + (2 if 'vr' in l else 0) + (1 if lv else 0)
+    cand.append((h, names[h], score, s['fol'].get(h, 0)))
 cand.sort(key=lambda c: (-c[2], -c[3], c[0]))
 pick = cand[:100]
 s['lists'][FID] = 'Vanilla Rice 100 people'
