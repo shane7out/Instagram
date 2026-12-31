@@ -9,6 +9,7 @@ Shane knows for sure that these have him blocked. They sit in LVR2 under the "Bl
 | 3 | Emily (EatMeLasVegas) | @eatmelasvegas | Blocked, he is sure (2026-12-31) |
 | 4 | Unlokt | @unlokt | Blocked, he is sure |
 | 5 | Anne Riggs | @lasvegasriggs | Blocked, he says (2026-12-31). Has a folder for her followers |
-| 6 | Bullet (Instagram name "Bullet Hay" or "Bullet Head's house") | handle needed | Blocked, he says (2026-12-31). The handle is not in our data: ask Shane, never guess |
+| 6 | Danica Uy | @uygooeyfoodie | Blocked, he says (2026-12-31). Has a folder for her followers |
+| 7 | Bullet (Instagram name "Bullet Hay" or "Bullet Head's house") | handle needed | Blocked, he says (2026-12-31). The handle is not in our data: ask Shane, never guess |
 
 How it loads: the seed key `blocked` in key-platform/ig-seed-b4bfdb4db5b6e67669f32c1f.json marks each handle as Blocked me once per device. Add a handle there when Shane names another.
