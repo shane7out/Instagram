@@ -16,3 +16,4 @@ Shane knows for sure that these have him blocked. They sit in LVR2 under the "Bl
 | 10 | EC Gladstone (Eric Gladstone in our data) | @ecgladstone | Blocked, he says (2026-12-31). Handle matched by name: confirm on the profile |
 
 How it loads: the seed key `blocked` in key-platform/ig-seed-b4bfdb4db5b6e67669f32c1f.json marks each handle as Blocked me once per device. Add a handle there when Shane names another.
+| 9 | WhereToGoVegas (gatekeeper) | @wheretogovegas | Blocked, he says (2026-12-31). Her Following list is in the "WhereToGoVegas following" folder |

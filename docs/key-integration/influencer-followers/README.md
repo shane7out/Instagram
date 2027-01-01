@@ -27,3 +27,4 @@
 - carolinasmexifood/ : Carolina's Mexican Kitchen (@carolinasmexifood), blocked you, influencer. Video 1 = people who liked one reel (98).
 
 - smashandsliceco/ : Smash and Slice, blocked you. Folder = the 831 accounts it follows (two recordings), with follow status.
+- `chandralicious/`: @chandralicious, Chandralicious (Shane 2026-12-31).
