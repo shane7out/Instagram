@@ -13,6 +13,14 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif;padding-bottom:70px}
 main{max-width:720px;margin:0 auto;padding:22px 16px 0}
 /* Shane 2027-01-01: everything 20% smaller (the top bar stays the same) */main,.dmov,.dbsheet,[role=dialog]{zoom:.8}
+/* Shane 2027-01-01: the main block fits one phone screen; the two cards under the tiles match the tiles */
+.todo{padding:10px 10px 8px!important;margin:0 0 10px!important}.tdc{gap:4px!important}.tdc .dbt{padding:4px 9px!important}.tdc .dblab,.tdc .dbnum{font-size:13px!important}.tdc .dbsm{font-size:11.5px!important}.dbaside{margin:8px 0 0!important;padding-top:8px!important}.dbgrid2{gap:4px!important;margin-top:4px!important}
+#repcard>div,#bartercard>div{margin:0 0 8px!important;padding:0 10px!important;border-radius:12px!important}
+#repcard>div>div:first-child,#bartercard>div>div:first-child{min-height:38px!important;margin:0!important;gap:8px!important}
+#repcard>div>div:first-child b,#bartercard>div>div:first-child b{font-size:14px!important}
+#repcard>div>div:first-child span,#bartercard>div>div:first-child span{font-size:12px!important}
+#repcard>div>div:first-child>span:first-child,#bartercard>div>div:first-child>span:first-child{width:26px!important;height:26px!important;line-height:24px!important;font-size:18px!important;border-radius:8px!important}
+
 h1{margin:0 0 6px;font-size:32px;letter-spacing:-.01em}h2{margin:0 0 10px;font-size:19px}.sub{margin:0 0 20px;color:var(--mute);max-width:520px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
 label{display:block;margin:12px 0 5px;font-size:13px;font-weight:700;color:#cfe0ec}
@@ -86,7 +94,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">LVR2</h1>
 <p class="sub">Who watches you and who follows you, dated, so you can see who keeps coming back and who your audience really is. Private: only you can open this page.</p>
-<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Jan 1, 1:30 PM Las Vegas time.</p>
+<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Jan 1, 1:42 PM Las Vegas time.</p>
 <div id="today" class="dmstats" role="status" aria-label="Direct messages sent"></div>
 <div id="todo" class="todo" role="region" aria-label="Not messaged yet"></div>
 <div id="repcard" role="region" aria-label="Replies and offers"></div>
