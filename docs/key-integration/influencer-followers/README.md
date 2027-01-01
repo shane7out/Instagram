@@ -25,3 +25,5 @@
 - 2026-12-31 batch of 13 more Las Vegas influencers (handles from web search results, not yet confirmed on Instagram): see WATCHLIST.md rows added that day.
 
 - carolinasmexifood/ : Carolina's Mexican Kitchen (@carolinasmexifood), blocked you, influencer. Video 1 = people who liked one reel (98).
+
+- smashandsliceco/ : Smash and Slice, blocked you. Folder = the 831 accounts it follows (two recordings), with follow status.
