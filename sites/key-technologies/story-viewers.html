@@ -4,7 +4,7 @@
 #rday>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:14px 6px;min-width:0;background:#13202c;border:1px solid #1d3a50;border-radius:14px}#rday small{display:block;font-size:13px;line-height:1.2;white-space:nowrap;margin:0;color:#9fb6c6}#rday b{display:block;font-size:24px;line-height:1;margin:0;color:#fff}
 #t-reach:not([hidden]){display:flex;flex-direction:column}#t-reach #reachset{order:-3}#t-reach #reachnum{order:-2}#t-reach #rc{order:-1}#t-reach>.card{order:0}#t-reach>.fine,#t-reach>.row{order:1}
 button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #22c0f7;outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MQlkocRUL89obM5ZdugsQXqoVqxN5bNEy1kZLu6Duy4=' 'sha256-0ZOWgWgbLDyCkKzW8lAJ0r8uRU0BHpPGlW/IuZQsqnc='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MQlkocRUL89obM5ZdugsQXqoVqxN5bNEy1kZLu6Duy4=' 'sha256-G91QjzVAO3v5kZNdfvqrF5wivTh7mxbpnNlTDsAO1J4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>LVR2 | KeyTechnologies.si</title><meta name="theme-color" content="#0f171e">
@@ -85,7 +85,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">LVR2</h1>
 <p class="sub">Who watches you and who follows you, dated, so you can see who keeps coming back and who your audience really is. Private: only you can open this page.</p>
-<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Dec 31, 6:58 PM Las Vegas time.</p>
+<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Dec 31, 6:59 PM Las Vegas time.</p>
 <div id="today" class="dmstats" role="status" aria-label="Direct messages sent"></div>
 <div id="todo" class="todo" role="region" aria-label="Not messaged yet"></div>
 <div id="demobar" class="card" hidden style="border-color:#22c0f7"><b>Demo with sample people.</b> <span class="fine">None of these are real and nothing here is saved.</span><div class="row"><button class="btn alt" id="demoOff" type="button">Leave the demo</button></div></div>
@@ -529,7 +529,7 @@ function drawTodo(){var box=$('todo');if(!box||!DBC)return;var o=DBC;box.textCon
  var NFT=0,SAS=0,SFL=0;Object.keys(S).forEach(function(h){if(GONE[h])return;var dc=dbCat(h);if(DBN[dc]&&!got(h)&&/^[nbr]$/.test(fsOf(h)))NFT++;if(!DBN[dc]&&dc&&got(h))SAS++;if(dc==='fail'&&got(h))SFL++});var SAT=o.fail+o.bad+o.blk+o.inv,ALLT=all+SAT,ALLS=o.sent+SAS;
  var SEL=(DBLAST&&DBLAST[0]&&!DBLAST[3])?DBLAST[0]:'all';if(SEL!=='all'&&SEL!=='p'&&SEL!=='r'&&SEL!=='i'&&SEL!=='b')SEL='all';
  var g=el('div','ttg');
- [['All',ALLT,['Sent '+F(ALLS),'Not sent '+F(ALLT-ALLS)],function(){startTile('all','all')},1,'all'],['Failed',o.fail,['Sent '+F(SFL),'Not sent '+F(Math.max(0,o.fail-SFL))],function(){dbOpen('fail','all','all')},1,'fail'],
+ [['All',ALLT,['Sent '+F(ALLS),'Not sent '+F(ALLT-ALLS)],function(){startTile('all','all')},0,'all'],['Failed',o.fail,['Sent '+F(SFL),'Not sent '+F(Math.max(0,o.fail-SFL))],function(){dbOpen('fail','all','all')},0,'fail'],
   ['People',o.p[0],['Sent '+F(o.p[1]),'Not sent '+F(Math.max(0,o.p[0]-o.p[1]))],function(){startTile('p','all')},0,'p'],['Restaurants',o.r[0],['Sent '+F(o.r[1]),'Not sent '+F(Math.max(0,o.r[0]-o.r[1]))],function(){startTile('r','all')},0,'r'],
   ['Influencers',o.i[0],['Sent '+F(o.i[1]),'Not sent '+F(Math.max(0,o.i[0]-o.i[1]))],function(){startTile('i','all')},0,'i'],['Businesses',o.b[0],['Sent '+F(o.b[1]),'Not sent '+F(Math.max(0,o.b[0]-o.b[1]))],function(){startTile('b','all')},0,'b']].forEach(function(x){
   var b=el('button','tt'+(x[4]?' tt1 ttw':'')+(x[5]===SEL?' tsel':''));b.setAttribute('aria-pressed',x[5]===SEL?'true':'false');b.type='button';b.setAttribute('aria-label',x[0]+': '+F(x[1])+', '+x[2][0]+', '+x[2][1]+'. Tap to open.');
