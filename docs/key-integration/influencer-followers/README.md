@@ -28,3 +28,4 @@
 
 - smashandsliceco/ : Smash and Slice, blocked you. Folder = the 831 accounts it follows (two recordings), with follow status.
 - `chandralicious/`: @chandralicious, Chandralicious (Shane 2026-12-31).
+- `lvr-story-viewers/`: people who watched a Las Vegas Restaurants story (Shane 2026-12-31, 359 handles).
