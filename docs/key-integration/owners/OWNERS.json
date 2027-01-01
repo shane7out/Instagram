@@ -77,6 +77,20 @@
           "source": "Greek Chicken Instagram chat reply, Dec 31, 2026"
         }
       ]
+    },
+    {
+      "id": "bruce-kalman",
+      "name": "Bruce Kalman (@chefbkalman)",
+      "role": "owner",
+      "note": "Chef and owner of Soulbelly BBQ. Verified account. Replied to the New Year DM on Dec 31, 2026 (friendly). Shane wants a follow up.",
+      "restaurants": [
+        {
+          "handle": "soulbellybbqlv",
+          "name": "Soulbelly BBQ",
+          "status": "confirmed",
+          "source": "Shane said so, Dec 31, 2026"
+        }
+      ]
     }
   ]
 }

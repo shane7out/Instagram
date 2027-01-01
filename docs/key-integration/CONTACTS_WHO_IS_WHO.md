@@ -26,3 +26,5 @@ When Shane says "this one belongs to <person>": put it in that person's folder i
 
 ## Vegas Nutrition circle (Shane, 2026-12-31)
 - Shane: Sonny's, smoothies, juice bars and bowls are connected to Vegas Discount Nutrition ("Vegas Nutrition in Las Vegas"). Vegas Nutrition itself is not in the database and its Instagram handle is unknown: ask Shane, never guess. LVR2 folder "Smoothies, juice and bowls" (21 restaurants already in the LVR list: Sonny's Mediterranean and a SONNY'S account whose city is not confirmed, juice bars, smoothie bars, bowl places and Elemental Fuel Nutrition). Which of them are really connected to Vegas Nutrition is for Shane to say; the folder only groups them.
+
+- Bruce Kalman (@chefbkalman): owner of Soulbelly BBQ (@soulbellybbqlv). Replied to the New Year DM on Dec 31, 2026. Follow up with him.
