@@ -5,3 +5,4 @@
 - Nine had a colored story ring at 7:49 AM Las Vegas time: 9.2.5_alex, jaayyrr2, realalexiaelaine, _2helenaaa, van3ssa3333, ivan.supply, ahfakeaccount, 626_tjay, tray1600_.
 - Older entries in this folder came from mixed sources and show as "connected".
 - 2027-01-01 (Shane): recording of Trap Hibachi's Followers tab (24.4K followers, follows 402). About 150 accounts were loaded in the recording (Instagram loads the list in chunks); each is tagged f (follows). Only a small part of the 24.4K.
+- 2027-01-01 (Shane): second recording of Trap Hibachi's Followers tab (3 minutes). Each handle is tagged f (follows). Accounts are skipped when the handle was unclear.
