@@ -49,9 +49,9 @@ iframe{display:block;width:100%;border:1.5px solid rgba(76,195,241,.35);border-r
 <main class="wrap">
   <div id="screen" class="hide">
     <section class="sec"><h2>Your options</h2><nav class="opts" aria-label="Owner options">
-      <a class="crm" href="https://lvr-data-a60c1.web.app/">Open the CRM</a>
+      <a class="crm" href="story-viewers.html">Open the CRM</a>
       <a class="crm" href="johnny-macs-demo/">Johnny Mac&rsquo;s Rewards</a>
-      <a href="johnny-macs-demo/owner.html">Johnny Mac&rsquo;s owner screen</a><a href="suite/database.html">Business search</a><a href="suite/mailqueue.html">Email queue</a><a href="street-traffic.html">Street traffic</a><a href="story-viewers.html">LVR2</a><a href="maddie.html">Maddie's game</a>
+      <a href="johnny-macs-demo/owner.html">Johnny Mac&rsquo;s owner screen</a><a href="suite/database.html">Business search</a><a href="suite/mailqueue.html">Email queue</a><a href="street-traffic.html">Street traffic</a><a href="https://lvr-data-a60c1.web.app/">LVR1</a><a href="maddie.html">Maddie's game</a>
       <a href="websites-built.html">Websites we built</a><a href="launcher.html">All my sites</a>
       <a href="key-pageviews.html">Visitor stats, full screen</a>
       <a href="https://lvr-data-a60c1.web.app/kt-crm.html">Prospect CRM</a><a href="https://lvr-data-a60c1.web.app/key-leads.html">Leads</a>
