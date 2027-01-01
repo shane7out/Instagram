@@ -29,3 +29,4 @@ Real photos in, demo wording out, lawyer review of Terms/Privacy/claims (complia
 - MERCH: not built. Needs Shane: the product list (shirts, hats, etc.), real photos, sizes, whether prices show, and how payment works (until the payment company exists: "Reserve" with no payment, like the class order on keytechnologies.si).
 - SEO: see above.
 - Also worth adding (ideas): catering request form, jobs/hiring page, events and live music calendar (Water Street Tavern), a Google Business Profile post kit, an email and text sign-up list with consent, in-store poster with the rewards QR, Apple/Google Wallet pass.
+- 2027-01-01 (Shane): Johnny Mac's menu has NO food pictures for now (brand.json "menuPictures": false): text rows only, so people can just order. Set it to true (or remove the line) and rebuild when the Toast photos arrive; the pictures stay in brands/johnnymacs/img.
