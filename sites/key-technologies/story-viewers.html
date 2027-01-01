@@ -4,7 +4,7 @@
 #rday>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:14px 6px;min-width:0;background:#13202c;border:1px solid #1d3a50;border-radius:14px}#rday small{display:block;font-size:13px;line-height:1.2;white-space:nowrap;margin:0;color:#9fb6c6}#rday b{display:block;font-size:24px;line-height:1;margin:0;color:#fff}
 #t-reach:not([hidden]){display:flex;flex-direction:column}#t-reach #reachset{order:-3}#t-reach #reachnum{order:-2}#t-reach #rc{order:-1}#t-reach>.card{order:0}#t-reach>.fine,#t-reach>.row{order:1}
 button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #22c0f7;outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MQlkocRUL89obM5ZdugsQXqoVqxN5bNEy1kZLu6Duy4=' 'sha256-rDMeoKGC4Q9qM95OBzCxLVpKC8vpUb5MgKTVXl+oJKE='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MQlkocRUL89obM5ZdugsQXqoVqxN5bNEy1kZLu6Duy4=' 'sha256-3Iz2w6oQTUoAL7hhErOWFmvDc/4t4lbl2FPY9KvlN0Y='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>LVR2 | KeyTechnologies.si</title><meta name="theme-color" content="#0f171e">
@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system
 main{max-width:720px;margin:0 auto;padding:22px 16px 0}
 /* Shane 2027-01-01: everything 20% smaller (the top bar stays the same) */main,.dmov,.dbsheet,[role=dialog]{zoom:.8}
 /* Shane 2027-01-01: the main block fits one phone screen; the two cards under the tiles match the tiles */
-.todo{padding:10px 10px 8px!important;margin:0 0 10px!important}.tdc{gap:4px!important}.tdc .dbt{padding:4px 9px!important}.tdc .dblab,.tdc .dbnum{font-size:13px!important}.tdc .dbsm{font-size:11.5px!important}.dbaside{margin:8px 0 0!important;padding-top:8px!important}.dbgrid2{gap:4px!important;margin-top:4px!important}
+#moreboxbody{display:flex!important;flex-direction:column}#moreboxbody>#today{order:-5}.todo{padding:10px 10px 8px!important;margin:0 0 10px!important}.tdc{gap:4px!important}.tdc .dbt{padding:4px 9px!important}.tdc .dblab,.tdc .dbnum{font-size:13px!important}.tdc .dbsm{font-size:11.5px!important}.dbaside{margin:8px 0 0!important;padding-top:8px!important}.dbgrid2{gap:4px!important;margin-top:4px!important}
 #repcard>div,#bartercard>div{margin:0 0 8px!important;padding:0 10px!important;border-radius:12px!important}
 #repcard>div>div:first-child,#bartercard>div>div:first-child{min-height:38px!important;margin:0!important;gap:8px!important}
 #repcard>div>div:first-child b,#bartercard>div>div:first-child b{font-size:14px!important}
@@ -94,7 +94,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">LVR2</h1>
 <p class="sub">Who watches you and who follows you, dated, so you can see who keeps coming back and who your audience really is. Private: only you can open this page.</p>
-<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Jan 1, 1:42 PM Las Vegas time.</p>
+<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Jan 1, 1:44 PM Las Vegas time.</p>
 <div id="today" class="dmstats" role="status" aria-label="Direct messages sent"></div>
 <div id="todo" class="todo" role="region" aria-label="Not messaged yet"></div>
 <div id="repcard" role="region" aria-label="Replies and offers"></div>
@@ -1025,7 +1025,7 @@ function initLayout(){if(ZPAGE||$('morebox'))return;var main=document.querySelec
  var list=[];['today','ownweb','d-zach','zlock','grp','dbov','lookcard'].forEach(function(id){var n=$(id);if(n)list.push(n)});
  Array.prototype.slice.call(main.children).forEach(function(n){if(n.tagName==='DETAILS'&&n.classList.contains('dsec')&&n.id!=='d-zach'&&n.id!=='morebox')list.push(n)});
  var tabs=main.querySelector('.top[aria-label="Pages"]');if(tabs)list.push(tabs);['rst','t-aud','t-rests','t-rank','t-add'].forEach(function(id){var n=$(id);if(n)list.push(n)});
- list.forEach(function(n){bd.appendChild(n)});var rs=$('t-reach');if(rs)stashEl().appendChild(rs);main.appendChild(mb);mb.open=true}
+ list.forEach(function(n){bd.appendChild(n)});var rs=$('t-reach');if(rs)stashEl().appendChild(rs);main.appendChild(mb);mb.open=true;var tdy=$('today'),t1=main.querySelector('.todo');if(tdy&&t1&&t1.parentNode===main)main.insertBefore(tdy,t1);else if(tdy&&t1&&t1.parentNode)t1.parentNode.insertBefore(tdy,t1)}
 function dmOv(on){if(ZPAGE||!LAYOUTREADY)return;var ov=$('dmov'),sec=$('t-reach');
  if(on){if(!ov){ov=document.createElement('div');ov.id='dmov';ov.className='dmov';ov.setAttribute('aria-label','Your DMs');var bar=document.createElement('div');bar.className='dmbar';var bk=el('button','btn alt','\u2039 Back');bk.type='button';bk.addEventListener('click',dmClose);bar.appendChild(bk);ov.appendChild(bar);var bdy=document.createElement('div');bdy.id='dmbody';ov.appendChild(bdy);document.body.appendChild(ov)}
   var bd2=$('dmbody');if(sec&&sec.parentNode!==bd2)bd2.appendChild(sec);if(sec)sec.hidden=false;if(ov.style.display!=='block'){ov.style.display='block';ov.scrollTop=0;DMLAST=''}document.body.classList.add('dmopen')}
