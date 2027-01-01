@@ -1,96 +1,140 @@
 {
-  "updated": "2026-12-31",
-  "about": "Who owns or represents which restaurants. Names only, no phone numbers or emails (public repo). status: confirmed = the owner or Shane said so; maybe = Shane is not sure yet. role: owner, rep (represents or markets them), or other.",
-  "owners": [
+ "updated": "2026-12-31",
+ "about": "Who owns or represents which restaurants. Names only, no phone numbers or emails (public repo). status: confirmed = the owner or Shane said so; maybe = Shane is not sure yet. role: owner, rep (represents or markets them), or other.",
+ "owners": [
+  {
+   "id": "uno",
+   "name": "Uno Sushi",
+   "role": "owner",
+   "note": "Owner of Love Paradise Sushi. The restaurant's own chat (Feb 18, 2025) told Shane to message Uno, who would be happy to help.",
+   "restaurants": [
     {
-      "id": "uno",
-      "name": "Uno Sushi",
-      "role": "owner",
-      "note": "Owner of Love Paradise Sushi. The restaurant's own chat (Feb 18, 2025) told Shane to message Uno, who would be happy to help.",
-      "restaurants": [
-        {
-          "handle": "loveparadisesushilv",
-          "name": "Love Paradise Sushi",
-          "status": "confirmed",
-          "source": "Instagram chat with the restaurant, Feb 18, 2025"
-        }
-      ]
-    },
-    {
-      "id": "helena",
-      "name": "Helena",
-      "role": "rep",
-      "note": "Reached out Feb 15, 2025 through the Tacos Los Barrios account. Shane plans to go after all her clients.",
-      "restaurants": [
-        {
-          "handle": "tacoslosbarrioslv",
-          "name": "Tacos Los Barrios",
-          "status": "confirmed",
-          "source": "Shane, 2026-12-30"
-        },
-        {
-          "handle": "mariscoselancla_lv",
-          "name": "Mariscos El Ancla",
-          "status": "confirmed",
-          "source": "Shane marked it Helena's spot, 2026-12-31"
-        }
-      ]
-    },
-    {
-      "id": "phil",
-      "name": "Las Vegas Phil",
-      "role": "rep",
-      "note": "An influencer account (@lasvegasphil's). Shane wants to DM the restaurants themselves, not Phil.",
-      "restaurants": [
-        {
-          "handle": "tenshou_vegas",
-          "name": "TENSHOU Collection Las Vegas",
-          "status": "maybe",
-          "source": "Shane, 2026-12-30 (not sure)"
-        }
-      ]
-    },
-    {
-      "id": "jamestrees",
-      "name": "James Trees (@jamestrees)",
-      "role": "other",
-      "note": "Chef of Bar Boheme LV, named in its Instagram bio. Not confirmed as an owner.",
-      "restaurants": [
-        {
-          "handle": "barbohemelv",
-          "name": "Bar Boheme LV",
-          "status": "maybe",
-          "source": "Bar Boheme LV Instagram bio, Dec 31, 2026"
-        }
-      ]
-    },
-    {
-      "id": "cara-everythingbranding",
-      "name": "Cara (Everything Branding)",
-      "role": "rep",
-      "note": "Greek Chicken's marketing contact. Greek Chicken answered the New Year DM (Dec 31, 2026) by asking Shane to send info to Cara for review. Her email is kept private (not in this repo).",
-      "restaurants": [
-        {
-          "handle": "greekchicken_",
-          "name": "Greek Chicken",
-          "status": "confirmed",
-          "source": "Greek Chicken Instagram chat reply, Dec 31, 2026"
-        }
-      ]
-    },
-    {
-      "id": "bruce-kalman",
-      "name": "Bruce Kalman (@chefbkalman)",
-      "role": "owner",
-      "note": "Chef and owner of Soulbelly BBQ. Verified account. Replied to the New Year DM on Dec 31, 2026 (friendly). Shane wants a follow up.",
-      "restaurants": [
-        {
-          "handle": "soulbellybbqlv",
-          "name": "Soulbelly BBQ",
-          "status": "confirmed",
-          "source": "Shane said so, Dec 31, 2026"
-        }
-      ]
+     "handle": "loveparadisesushilv",
+     "name": "Love Paradise Sushi",
+     "status": "confirmed",
+     "source": "Instagram chat with the restaurant, Feb 18, 2025"
     }
-  ]
+   ]
+  },
+  {
+   "id": "helena",
+   "name": "Helena",
+   "role": "rep",
+   "note": "Reached out Feb 15, 2025 through the Tacos Los Barrios account. Shane plans to go after all her clients.",
+   "restaurants": [
+    {
+     "handle": "tacoslosbarrioslv",
+     "name": "Tacos Los Barrios",
+     "status": "confirmed",
+     "source": "Shane, 2026-12-30"
+    },
+    {
+     "handle": "mariscoselancla_lv",
+     "name": "Mariscos El Ancla",
+     "status": "confirmed",
+     "source": "Shane marked it Helena's spot, 2026-12-31"
+    }
+   ]
+  },
+  {
+   "id": "phil",
+   "name": "Las Vegas Phil",
+   "role": "rep",
+   "note": "An influencer account (@lasvegasphil's). Shane wants to DM the restaurants themselves, not Phil.",
+   "restaurants": [
+    {
+     "handle": "tenshou_vegas",
+     "name": "TENSHOU Collection Las Vegas",
+     "status": "maybe",
+     "source": "Shane, 2026-12-30 (not sure)"
+    }
+   ]
+  },
+  {
+   "id": "jamestrees",
+   "name": "James Trees (@jamestrees)",
+   "role": "other",
+   "note": "Chef of Bar Boheme LV, named in its Instagram bio. Not confirmed as an owner.",
+   "restaurants": [
+    {
+     "handle": "barbohemelv",
+     "name": "Bar Boheme LV",
+     "status": "maybe",
+     "source": "Bar Boheme LV Instagram bio, Dec 31, 2026"
+    }
+   ]
+  },
+  {
+   "id": "cara-everythingbranding",
+   "name": "Cara (Everything Branding)",
+   "role": "rep",
+   "note": "Greek Chicken's marketing contact. Greek Chicken answered the New Year DM (Dec 31, 2026) by asking Shane to send info to Cara for review. Her email is kept private (not in this repo).",
+   "restaurants": [
+    {
+     "handle": "greekchicken_",
+     "name": "Greek Chicken",
+     "status": "confirmed",
+     "source": "Greek Chicken Instagram chat reply, Dec 31, 2026"
+    }
+   ]
+  },
+  {
+   "id": "bruce-kalman",
+   "name": "Bruce Kalman (@chefbkalman)",
+   "role": "owner",
+   "note": "Chef and owner of Soulbelly BBQ. Verified account. Replied to the New Year DM on Dec 31, 2026 (friendly). Shane wants a follow up.",
+   "restaurants": [
+    {
+     "handle": "soulbellybbqlv",
+     "name": "Soulbelly BBQ",
+     "status": "confirmed",
+     "source": "Shane said so, Dec 31, 2026"
+    }
+   ]
+  },
+  {
+   "id": "eric-gladstone",
+   "name": "Eric Gladstone (@ecgladstone)",
+   "role": "rep",
+   "note": "Blocked our business account. His Oct 24 post supports these restaurants and chefs (#clientsupport), so he likely represents or markets them: not confirmed. Also tagged: Wawadee, Chef Stephani (@chefstephani), @jamestrees, @chefbkalman, and the events Picnic in the Alley, SD Food and Wine, Classique Gala.",
+   "restaurants": [
+    {
+     "handle": "soulbellybbqlv",
+     "name": "Soulbelly BBQ",
+     "status": "maybe",
+     "source": "Eric Gladstone's Instagram post, Oct 24 (thanks his clients; #clientsupport). Shane, Dec 31, 2026"
+    },
+    {
+     "handle": "adas.lv",
+     "name": "Ada's",
+     "status": "maybe",
+     "source": "Eric Gladstone's Instagram post, Oct 24 (thanks his clients; #clientsupport). Shane, Dec 31, 2026"
+    },
+    {
+     "handle": "estherskitchenlv",
+     "name": "Esther's Kitchen",
+     "status": "maybe",
+     "source": "Eric Gladstone's Instagram post, Oct 24 (thanks his clients; #clientsupport). Shane, Dec 31, 2026"
+    },
+    {
+     "handle": "alsolitoposto",
+     "name": "Al Solito Posto Tivoli Village LV",
+     "status": "maybe",
+     "source": "Eric Gladstone's Instagram post, Oct 24 (thanks his clients; #clientsupport). Shane, Dec 31, 2026"
+    },
+    {
+     "handle": "petitebohemelv",
+     "name": "Petite Boheme LV",
+     "status": "maybe",
+     "source": "Eric Gladstone's Instagram post, Oct 24 (thanks his clients; #clientsupport). Shane, Dec 31, 2026"
+    },
+    {
+     "handle": "winegoddesslv",
+     "name": "Wine Goddess LV",
+     "status": "maybe",
+     "source": "Eric Gladstone's Instagram post, Oct 24 (thanks his clients; #clientsupport). Shane, Dec 31, 2026"
+    }
+   ]
+  }
+ ]
 }
