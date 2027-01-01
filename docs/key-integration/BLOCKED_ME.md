@@ -13,7 +13,7 @@ Shane knows for sure that these have him blocked. They sit in LVR2 under the "Bl
 | 7 | Bullet (Instagram name "Bullet Hay" or "Bullet Head's house") | handle needed | Blocked, he says (2026-12-31). The handle is not in our data: ask Shane, never guess |
 | 8 | Carolina's Mexican Kitchen | @carolinasmexifood | Blocked, he says (2026-12-31). Has a folder for the people who liked her reel |
 | 9 | Smash and Slice | @smashandsliceco | Blocked, he says (2026-12-31). Has a folder of the accounts it follows (from two recordings) |
-| 10 | EC Gladstone (Eric Gladstone in our data) | @ecgladstone | Blocked, he says (2026-12-31). Handle matched by name: confirm on the profile |
+| 10 | EC Gladstone (Eric Gladstone in our data) | @ecgladstone | Blocked, he says (2026-12-31). Handle confirmed from his Following screen on 2027-01-01 (follows 2,951; folder "Eric Gladstone following") |
 
 How it loads: the seed key `blocked` in key-platform/ig-seed-b4bfdb4db5b6e67669f32c1f.json marks each handle as Blocked me once per device. Add a handle there when Shane names another.
 | 9 | WhereToGoVegas (gatekeeper) | @wheretogovegas | Blocked, he says (2026-12-31). Her Following list is in the "WhereToGoVegas following" folder |
