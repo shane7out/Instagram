@@ -36,3 +36,4 @@
 - ecgladstone: Eric Gladstone following (Following recordings, Jan 1 2027)
 - `raisedinvegas/`: Heather Collins people, blocked us (Shane 2027-01-01).
 - `traphibachi/`: Trap Hibachi people, liked-by recording (Shane 2027-01-01).
+- `thatchallengedude/`: Andrew Penn people (Shane 2027-01-01).
