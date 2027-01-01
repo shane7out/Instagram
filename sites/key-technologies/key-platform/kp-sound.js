@@ -166,7 +166,9 @@ window.addEventListener('load',function(){run();setTimeout(run,1200);setTimeout(
    +'.mobile-menu .mm-group-label{margin-top:6px}'
    +'.mobile-menu .mm-cta-row{flex-direction:column;margin-bottom:18px}'
    +'.mobile-menu a.mm-account{padding:12px 16px!important;gap:4px 12px}'
-   +'.mobile-menu .mm-account{flex-wrap:wrap;margin-bottom:12px}';
+   +'.mobile-menu .mm-account{flex-wrap:wrap;margin-bottom:12px}'
+   +'.mobile-menu{padding-bottom:4px!important}.mobile-menu>*:last-child{margin-bottom:0!important}.mobile-menu>*:last-child li:last-child a,.mobile-menu>a:last-child{border-bottom:0!important}'
+   +'#ktbm{padding-bottom:4px!important}#ktbm>a:last-child{border-bottom:0!important}';
   (document.head||document.documentElement).appendChild(st);
   document.addEventListener('click',function(e){
    var m=document.querySelector('.mobile-menu.open');if(!m)return;
