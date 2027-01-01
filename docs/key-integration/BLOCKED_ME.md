@@ -19,3 +19,4 @@ How it loads: the seed key `blocked` in key-platform/ig-seed-b4bfdb4db5b6e67669f
 | 9 | WhereToGoVegas (gatekeeper) | @wheretogovegas | Blocked, he says (2026-12-31). Her Following list is in the "WhereToGoVegas following" folder |
 | 11 | Danica Uy (Las Vegas content creator, she/her) | @uygooeylife | Blocked, he says (2026-12-31). Folder "Danica Uy people": 18 accounts that liked one of her reels (from a recording). |
 | 12 | Heather Collins (Las Vegas creator, verified, 285K followers) | @raisedinvegas | Blocked, he says (2027-01-01). Folder "Heather Collins people" is ready for her followers |
+| 13 | Brandon, Las Vegas restaurant creator | @oh.gaylord | Blocked, he says (2027-01-01). Folder "Brandon people": the five restaurants in his post of newer Las Vegas restaurants |
