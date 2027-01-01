@@ -25,6 +25,26 @@ function tick(){
  if(c.state==='running')play(c);
  else{try{var r=c.resume();if(r&&r.then)r.then(function(){play(c)}).catch(function(){});else play(c)}catch(e){play(c)}}   // a phone may keep the sound asleep until a tap wakes it
 }
+/* Menu open: one smooth, quiet rising sweep with a soft chime on top (Shane 2026-12-31: "a cool sound, something really smooth"). Only after the person taps the menu button; about a third of a second. */
+function whooshPlay(c){
+ try{
+  var t=c.currentTime+.03,m=c.createGain();m.gain.value=1;m.connect(c.destination);
+  var o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
+  o.type='sine';o.frequency.setValueAtTime(330,t);o.frequency.exponentialRampToValueAtTime(990,t+.3);
+  f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(3200,t+.3);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.34);
+  o.connect(f);f.connect(g);g.connect(m);o.start(t);o.stop(t+.36);
+  var o2=c.createOscillator(),g2=c.createGain();
+  o2.type='sine';o2.frequency.setValueAtTime(1480,t+.1);
+  g2.gain.setValueAtTime(.0001,t+.1);g2.gain.exponentialRampToValueAtTime(.022,t+.15);g2.gain.exponentialRampToValueAtTime(.0001,t+.42);
+  o2.connect(g2);g2.connect(m);o2.start(t+.1);o2.stop(t+.45);
+ }catch(e){}
+}
+window.__kpMenuSound=function(){
+ var c=ac();if(!c)return;
+ if(c.state==='running')whooshPlay(c);
+ else{try{var r=c.resume();if(r&&r.then)r.then(function(){whooshPlay(c)}).catch(function(){});else whooshPlay(c)}catch(e){whooshPlay(c)}}
+};
 /* wake the sound on the very first touch or click of the visit, so the first real tap is already heard (iPhone keeps web sound locked until then) */
 function unlock(){var c=ac();if(!c)return;try{c.resume();var b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}}
 document.addEventListener('touchstart',unlock,{once:true,passive:true,capture:true});
@@ -180,7 +200,8 @@ window.addEventListener('load',function(){run();setTimeout(run,1200);setTimeout(
 
 /* Menu panels end halfway through an item so people know to keep scrolling (Shane 2026-12-31).
    Works for the site menu (.mobile-menu.open) and the brand bar menu (#ktbm.on). It sets the panel height so the bottom edge cuts an item in half,
-   fades the last few pixels, and takes the fade away once the person has scrolled to the very end. */
+   fades the last stretch, and takes the fade away once the person has scrolled to the very end. Right after it opens, it scrolls down a little and
+   back once (skipped if the person touches it first, or has reduced motion on). Opening the menu also plays one smooth sound. */
 (function(){
  try{
   function fit(m){
@@ -188,20 +209,36 @@ window.addEventListener('load',function(){run();setTimeout(run,1200);setTimeout(
    m.style.removeProperty('height');m.style.removeProperty('max-height');m.style.removeProperty('-webkit-mask-image');m.style.removeProperty('mask-image');
    var r=m.getBoundingClientRect();if(r.height<5)return;
    var avail=(window.innerHeight||document.documentElement.clientHeight)-r.top-14;
-   m.scrollTop=0;
-   if(m.scrollHeight<=avail+2)return;          /* everything fits: nothing to hint */
-   var items=[].slice.call(m.children).filter(function(e){var b=e.getBoundingClientRect();return b.height>8&&!/\bx\b/.test(e.className)});
-   var top0=r.top,best=0;
-   items.forEach(function(e){var b=e.getBoundingClientRect(),mid=(b.top-top0)+b.height*0.5;if(mid<=avail&&mid>best)best=mid});
+   if(!m.__touched)m.scrollTop=0;
+   if(m.scrollHeight<=avail+2)return;
+   var items=[].slice.call(m.children).filter(function(e){var b=e.getBoundingClientRect();return b.height>8&&!/\bx\b/.test(e.className)&&getComputedStyle(e).display!=='none'});
+   var top0=r.top-m.scrollTop,best=0;
+   items.forEach(function(e){var b=e.getBoundingClientRect(),mid=(b.top+m.scrollTop-r.top)+b.height*0.5;if(mid<=avail&&mid>best)best=mid});
    if(best<120)return;
    m.style.setProperty('max-height',best+'px','important');m.style.setProperty('height',best+'px','important');
-   var fade='linear-gradient(to bottom,#000 calc(100% - 34px),rgba(0,0,0,.15))';
+   var fade='linear-gradient(to bottom,#000 calc(100% - 58px),rgba(0,0,0,.08))';
    function upd(){var end=m.scrollTop+m.clientHeight>=m.scrollHeight-3;
     m.style.setProperty('-webkit-mask-image',end?'none':fade);m.style.setProperty('mask-image',end?'none':fade)}
-   upd();if(!m.__khalf){m.__khalf=1;m.addEventListener('scroll',upd,{passive:true})}
+   upd();if(!m.__khalf){m.__khalf=1;m.addEventListener('scroll',upd,{passive:true});m.addEventListener('touchstart',function(){m.__touched=1},{passive:true})}
   }
-  function run(){[document.querySelector('.mobile-menu.open'),document.querySelector('#ktbm.on')].forEach(fit)}
-  document.addEventListener('click',function(){setTimeout(run,60);setTimeout(run,320)},true);
-  window.addEventListener('resize',run);
+  var wasOpen=false;
+  function cur(){return document.querySelector('.mobile-menu.open')||document.querySelector('#ktbm.on')}
+  function nudge(){
+   var m=cur();if(!m||m.__touched||m.scrollTop>4)return;
+   try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+   if(m.scrollHeight<=m.clientHeight+4)return;
+   m.scrollTo({top:74,behavior:'smooth'});
+   setTimeout(function(){if(!m.__touched)m.scrollTo({top:0,behavior:'smooth'})},700);
+  }
+  function run(){
+   var m=cur();
+   if(m){fit(m);if(!wasOpen){wasOpen=true;m.__touched=0;setTimeout(nudge,650)}}
+   else{wasOpen=false;[].slice.call(document.querySelectorAll('.mobile-menu,#ktbm')).forEach(function(x){x.__touched=0})}
+  }
+  document.addEventListener('click',function(e){
+   try{var t=e.target;if(t&&t.closest&&t.closest('#burgerBtn,#ktbBtn,.burger')&&!cur()&&window.__kpMenuSound)window.__kpMenuSound()}catch(x){}
+   setTimeout(run,60);setTimeout(run,320)
+  },true);
+  window.addEventListener('resize',function(){var m=cur();if(m)fit(m)});
  }catch(e){}
 })();

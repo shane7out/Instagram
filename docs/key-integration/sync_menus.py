@@ -18,17 +18,19 @@ for f in glob.glob(ROOT+'/**/*.html',recursive=True):
         j=s.find('<p class="mm-group-label">Explore</p>',i)
         if j>=0:
             u=s.index('<ul>',j);e=s.index('</ul>',u); s=s[:u+4]+lis(EXPLORE,pre,'    ')+'  '+s[e:]
-            k=s.find('<p class="mm-group-label">More</p>',i)
-            if k<0: k=s.find('<p class="mm-group-label">Company</p>',i)
-            if k>=0: s=s[:k]+'<p class="mm-group-label">More</p>'+s[s.index('</p>',k)+4:]
-            k=s.find('<p class="mm-group-label">More</p>',i)
+            HID='<p class="mm-group-label" style="display:none">More</p>'
+            k=-1
+            for lab in (HID,'<p class="mm-group-label">More</p>','<p class="mm-group-label">Company</p>'):
+                k=s.find(lab,i)
+                if k>=0:
+                    s=s[:k]+HID+s[k+len(lab):]; break
             if k>=0:
                 u=s.index('<ul>',k);e=s.index('</ul>',u); s=s[:u+4]+lis(COMPANY,pre,'    ')+'  '+s[e:]
     if s!=o: open(f,'w',encoding='utf-8').write(s); n+=1
 # brandbar.js
 p=ROOT+'/key-platform/brandbar.js'; s=open(p,encoding='utf-8').read()
 a=lambda l:''.join('<a href="/%s">%s</a>'%(h,t.replace('&rsquo;','’')) for t,h in l)
-html=('<button type="button" class="x" aria-label="Close menu">&times;</button><a class="ac" href="/rewards.html">Log in<small>Key Rewards member</small></a><a class="cta" href="/index.html#contact">Contact us</a><p>Explore</p>'+a(EXPLORE)+'<p>More</p>'+a(COMPANY)+'')
+html=('<button type="button" class="x" aria-label="Close menu">&times;</button><a class="ac" href="/rewards.html">Log in<small>Key Rewards member</small></a><a class="cta" href="/index.html#contact">Contact us</a><p>Explore</p>'+a(EXPLORE)+'<p style="display:none">More</p>'+a(COMPANY)+'')
 i=s.index("  menu.innerHTML = '"); j=s.index("\n",i)
 s=s[:i]+"  menu.innerHTML = '"+html.replace("'","\\'")+"';"+s[j:]
 open(p,'w',encoding='utf-8').write(s)
