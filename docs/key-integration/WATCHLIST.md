@@ -5,6 +5,7 @@ Remind Shane once a day (same line as the other daily reminders) to look at thes
 
 | Channel | What it is | Why watch it | Added |
 |---|---|---|---|
+| [@oh.gaylord](https://www.instagram.com/oh.gaylord/) | Brandon, Las Vegas restaurant creator (follower count not seen yet; send his profile screenshot) | Found in a post Shane scrolled past on 2027-01-01 (five newer Las Vegas restaurants). Folder: Brandon people. | 2027-01-01 |
 | [@realvanillarice_](https://www.instagram.com/realvanillarice_/) | Vanilla Rice, Zach Tolen's account (follower count not seen yet) | Shane filed it as an influencer on 2027-01-01. Folder: Vanilla Rice people (likes of one post). | 2027-01-01 |
 | [@ykaner89](https://www.instagram.com/ykaner89/) | Yan Kaner, verified Las Vegas lifestyle and food creator (follower count not seen yet; send his profile screenshot) | Found in a post Shane scrolled past on 2027-01-01 (about Cafe Landwer, with @702contentcollabs). Folder: Yan Kaner people. | 2027-01-01 |
 | [@chatwithcat](https://www.instagram.com/chatwithcat/) | Cat, food, travel and lifestyle blogger (LA, Orange County, Las Vegas, Taiwan); 17.5K followers, follows 2,089 (profile screenshot 2027-01-01) | Shane sent the profile on 2027-01-01 (a person profile is filed as an influencer). Folder: Cat people. | 2027-01-01 |
