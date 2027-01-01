@@ -7,3 +7,4 @@
 - 2027-01-01 (Shane): recording of Trap Hibachi's Followers tab (24.4K followers, follows 402). About 150 accounts were loaded in the recording (Instagram loads the list in chunks); each is tagged f (follows). Only a small part of the 24.4K.
 - 2027-01-01 (Shane): second recording of Trap Hibachi's Followers tab (3 minutes). Each handle is tagged f (follows). Accounts are skipped when the handle was unclear.
 - 2027-01-01 (Shane): third recording of Trap Hibachi's Followers tab (about 2 minutes), tagged f.
+- 2027-01-01 (Shane): fourth recording of Trap Hibachi's Followers tab (about 2.5 minutes), tagged f.
