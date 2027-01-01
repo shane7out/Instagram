@@ -5,6 +5,7 @@ Remind Shane once a day (same line as the other daily reminders) to look at thes
 
 | Channel | What it is | Why watch it | Added |
 |---|---|---|---|
+| [@lindsaysteww](https://www.instagram.com/lindsaysteww/) | Lindsay Stew, mom and foodie (small account, 134 followers, follows 1; screenshot 2027-01-01) | Found as a suggested reel while Shane scrolled. Folder: Lindsay Stew people (accounts that liked the reel). | 2027-01-01 |
 | [@parkertolen](https://www.instagram.com/parkertolen/) | Parker Tolen; 7,698 followers, follows 499 (screenshot 2027-01-01) | Shane plans to follow his followers. Folder: Parker Tolen people (empty until his followers list opens again). | 2027-01-01 |
 | [@oh.gaylord](https://www.instagram.com/oh.gaylord/) | Brandon, Las Vegas restaurant creator (follower count not seen yet; send his profile screenshot) | Found in a post Shane scrolled past on 2027-01-01 (five newer Las Vegas restaurants). Folder: Brandon people. | 2027-01-01 |
 | [@realvanillarice_](https://www.instagram.com/realvanillarice_/) | Vanilla Rice, Zach Tolen's account (follower count not seen yet) | Shane filed it as an influencer on 2027-01-01. Folder: Vanilla Rice people (likes of one post). | 2027-01-01 |

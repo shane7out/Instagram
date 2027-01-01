@@ -41,3 +41,4 @@
 - `ykaner89/`: Yan Kaner people (Shane 2027-01-01).
 - `realvanillarice_/`: Vanilla Rice people, likes of one post (Shane 2027-01-01).
 - `oh.gaylord/`: Brandon people (Shane 2027-01-01).
+- `lindsaysteww/`: Lindsay Stew people (Shane 2027-01-01).
