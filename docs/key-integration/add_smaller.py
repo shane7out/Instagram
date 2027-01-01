@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Shane 2026-12-14: "make everything a little smaller ... yeah, the public website too, it's got to be smaller."
 Adds ONE tiny inline style in <head> of every public page built on the standard shell (the pages with <main class="... kp-main">):
-body{zoom:.9}  = everything about 10% smaller, so there is less scrolling. Inline in <head> so there is no jump while loading.
+body{zoom:.9}  = everything about 10% smaller (except the top bar, which is the same size on every page), so there is less scrolling. Inline in <head> so there is no jump while loading.
 Skipped on purpose: pages with a game board or the video page's drag-and-seek bar (pointer maths is not tested with zoom).
 Remove everything with:  python3 docs/key-integration/add_smaller.py --undo      Idempotent. Run from the repo root."""
 import glob, sys, re
 SITE = 'sites/key-technologies'
-MARK = '<style id="ktsmaller">body{zoom:.9}</style>'
+MARK = '<style id="ktsmaller">body{zoom:.9}header,#ktbb{zoom:1.1111}.mobile-menu{inset:72px 0 0 0!important}</style>'   # the top bar keeps its own size (Shane 2026-12-31: same bar everywhere)
 SKIP = {SITE + '/games.html', SITE + '/videos.html'}
 undo = '--undo' in sys.argv
 n = 0
