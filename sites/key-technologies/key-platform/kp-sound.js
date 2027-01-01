@@ -131,6 +131,8 @@ window.addEventListener('load',darkCanvas);
 var SEL='p,li,h2,h3,h4,dd,figcaption,blockquote,summary,.svc-desc,.lead';   // not h1: big headlines are only balanced, never joined
 var SKIP='script,style,pre,code,textarea,button,select,option,input,label,svg,[data-no-orphan]';
 try{var st=document.createElement('style');st.textContent='h1,h2,h3{text-wrap:balance}p,li,.svc-desc,.lead{text-wrap:pretty}';document.head.appendChild(st)}catch(e){}
+/* Shane 2027-01-01: the menu fits on one screen on a phone: two columns, compact rows; if a screen is too short the last row is cut off so people know to scroll */
+try{var sm=document.createElement('style');sm.textContent='@media (max-width:760px){.mobile-menu{padding:10px 12px 16px!important}.mobile-menu .mm-cta-row{margin:0 0 8px!important}.mobile-menu a.mm-account{margin:0 0 8px!important;padding:9px 14px!important}.mobile-menu .mm-group-label{margin:4px 0 4px!important;font-size:12px!important}.mobile-menu ul{display:grid!important;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:0;margin:0 0 6px!important}.mobile-menu li{min-width:0}.mobile-menu ul a{padding:9px 2px!important;font-size:15.5px!important;line-height:1.2!important}.mobile-menu .btn{padding-top:11px!important;padding-bottom:11px!important}}';document.head.appendChild(sm)}catch(e){}
 function lastText(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;while((n=w.nextNode())){if(n.nodeValue.trim())last=n}return last}
 var DONE=[];
 function inColumns(el){   // on a narrow screen, text inside a box that sits in a multi-column grid is left alone (joining there widens the columns)
