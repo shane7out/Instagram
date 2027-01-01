@@ -31,3 +31,4 @@
 - `lvr-story-viewers/`: people who watched a Las Vegas Restaurants story (Shane 2026-12-31, 359 handles).
 - `juleshough/`: @juleshough, Julianne Hough (Shane 2026-12-31).
 - `mizzerybell/`: @mizzerybell, Michelle Loveli Belfrey (Shane 2026-12-31).
+- `lvfoodbaby/`: @lvfoodbaby, found in our own lists (Shane asked 2026-12-31).
