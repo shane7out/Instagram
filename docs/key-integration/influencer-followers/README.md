@@ -23,3 +23,5 @@
 - `uygooeyfoodie/`: Danica Uy people (Shane 2026-12-31).
 - `mister.lewis.lux/`: Mister Lewis Lux people (Shane 2026-12-31).
 - 2026-12-31 batch of 13 more Las Vegas influencers (handles from web search results, not yet confirmed on Instagram): see WATCHLIST.md rows added that day.
+
+- carolinasmexifood/ : Carolina's Mexican Kitchen (@carolinasmexifood), blocked you, influencer. Video 1 = people who liked one reel (98).
