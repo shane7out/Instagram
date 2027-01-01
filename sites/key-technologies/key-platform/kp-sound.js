@@ -175,3 +175,31 @@ window.addEventListener('load',function(){run();setTimeout(run,1200);setTimeout(
   },true);
  }catch(e){}
 })();
+
+/* Menu panels end halfway through an item so people know to keep scrolling (Shane 2026-12-31).
+   Works for the site menu (.mobile-menu.open) and the brand bar menu (#ktbm.on). It sets the panel height so the bottom edge cuts an item in half,
+   fades the last few pixels, and takes the fade away once the person has scrolled to the very end. */
+(function(){
+ try{
+  function fit(m){
+   if(!m)return;
+   m.style.removeProperty('height');m.style.removeProperty('max-height');m.style.removeProperty('-webkit-mask-image');m.style.removeProperty('mask-image');
+   var r=m.getBoundingClientRect();if(r.height<5)return;
+   var avail=(window.innerHeight||document.documentElement.clientHeight)-r.top-14;
+   m.scrollTop=0;
+   if(m.scrollHeight<=avail+2)return;          /* everything fits: nothing to hint */
+   var items=[].slice.call(m.children).filter(function(e){var b=e.getBoundingClientRect();return b.height>8&&!/\bx\b/.test(e.className)});
+   var top0=r.top,best=0;
+   items.forEach(function(e){var b=e.getBoundingClientRect(),mid=(b.top-top0)+b.height*0.5;if(mid<=avail&&mid>best)best=mid});
+   if(best<120)return;
+   m.style.setProperty('max-height',best+'px','important');m.style.setProperty('height',best+'px','important');
+   var fade='linear-gradient(to bottom,#000 calc(100% - 34px),rgba(0,0,0,.15))';
+   function upd(){var end=m.scrollTop+m.clientHeight>=m.scrollHeight-3;
+    m.style.setProperty('-webkit-mask-image',end?'none':fade);m.style.setProperty('mask-image',end?'none':fade)}
+   upd();if(!m.__khalf){m.__khalf=1;m.addEventListener('scroll',upd,{passive:true})}
+  }
+  function run(){[document.querySelector('.mobile-menu.open'),document.querySelector('#ktbm.on')].forEach(fit)}
+  document.addEventListener('click',function(){setTimeout(run,60);setTimeout(run,320)},true);
+  window.addEventListener('resize',run);
+ }catch(e){}
+})();
