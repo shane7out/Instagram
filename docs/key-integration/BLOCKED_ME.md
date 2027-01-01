@@ -18,3 +18,4 @@ Shane knows for sure that these have him blocked. They sit in LVR2 under the "Bl
 How it loads: the seed key `blocked` in key-platform/ig-seed-b4bfdb4db5b6e67669f32c1f.json marks each handle as Blocked me once per device. Add a handle there when Shane names another.
 | 9 | WhereToGoVegas (gatekeeper) | @wheretogovegas | Blocked, he says (2026-12-31). Her Following list is in the "WhereToGoVegas following" folder |
 | 11 | Danica Uy (Las Vegas content creator, she/her) | @uygooeylife | Blocked, he says (2026-12-31). Folder "Danica Uy people": 18 accounts that liked one of her reels (from a recording). |
+| 12 | Heather Collins (Las Vegas creator, verified, 285K followers) | @raisedinvegas | Blocked, he says (2027-01-01). Folder "Heather Collins people" is ready for her followers |

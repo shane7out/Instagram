@@ -34,3 +34,4 @@
 - `lvfoodbaby/`: @lvfoodbaby, found in our own lists (Shane asked 2026-12-31).
 - `uygooeylife/`: @uygooeylife, Danica Uy (blocked the business account, Shane 2026-12-31).
 - ecgladstone: Eric Gladstone following (Following recordings, Jan 1 2027)
+- `raisedinvegas/`: Heather Collins people, blocked us (Shane 2027-01-01).
