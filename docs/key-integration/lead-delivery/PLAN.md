@@ -20,3 +20,13 @@ Shane is a lead provider: he finds active local people (influencers and accounts
 - A slick card (turns over, scratch to reveal the code) and a poster, side by side: sites/key-technologies/suite/vanilla-rice-offer.html (private, noindex). Brand colors of Vanilla Rice (burgundy and cream), no gold.
 - Same tools for every customer later: the board is built per customer folder; the only thing the customer does not have is the recording-to-list step, which Shane does by sending recordings (nothing is scraped; Instagram's terms and account safety rule that out).
 - Still needed before a customer opens it themselves: the database step, the attorney check, Shane's OK. The 10% is the diner's offer from the restaurant, not our fee.
+
+## Update 2027-01-02: customer email login (Shane: "they'll just log in with an email, and they confirm with the email; I have access at all times to see where they stand")
+- Name on screen is now "Vanilla Rice" (no person's name).
+- Shape: each customer (Vanilla Rice first) signs in with their email. A confirmation link goes to that email; tapping it signs them in (passwordless "email link" sign-in). No password to lose. Shane's own PIN sign-in stays as is and he can open any customer's view at any time (owner side, "My view").
+- Uses the same sign-in service the site already talks to (identitytoolkit.googleapis.com), so no new outside host, but it needs these one-time steps from Shane, none done yet:
+  1. Turn on "Email link" sign-in for the project and add keytechnologies.si as an allowed domain (his Firebase console).
+  2. The Mac database step (deploy-ig-viewers.sh) with new rules: a customer can read and write only their own folder (their credits, list, sent, deleted, flags); the owner can read everything.
+  3. A private allow-list of customer emails kept in the database (never in this public repo, no email address in any page).
+- Then built in this order: (a) sign-in screen with "Send me the link"; (b) customer data moves from the phone to the database under their own id; (c) an owner "Customers" list showing credits, sent, deleted and flagged for each, live.
+- Still before any customer uses it: attorney check of the lead terms, the credit terms and privacy; Shane's OK. No prices on pages.
