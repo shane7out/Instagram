@@ -1,14 +1,42 @@
-.cpn .cc{position:relative;margin:0 0 18px;padding:0;border:3px solid var(--green);border-radius:14px;background:#fffdf6;color:var(--ink);overflow:visible;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.cpn .cc.on{box-shadow:0 0 0 3px rgba(111,217,206,.55),0 8px 20px rgba(0,0,0,.45)}
-.cpn .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;background:var(--green);color:var(--cream);border-radius:10px 10px 0 0;font:900 13px/1.2 Lato,system-ui,sans-serif;letter-spacing:normal;text-transform:none}.cpn .ch span:last-child{letter-spacing:.04em;text-transform:none;font-size:14px;text-align:right}
-.cpn .cm{margin:10px 12px 0;padding:10px 8px 12px;border:2px dashed var(--edge);border-radius:10px;text-align:center}
-.cpn .cbg{font:900 52px/1 Lato,system-ui,sans-serif;letter-spacing:.02em;color:var(--green)}.cpn .csub{margin:2px 0 0;font:900 17px/1.2 Lato,system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--deep)}
-.cpn .cm b{display:block;margin:8px 0 0;font:900 19px/1.2 Lato,system-ui,sans-serif;color:var(--deep)}.cpn .cm p{margin:4px 0 0;font:700 16px/1.35 Lato,system-ui,sans-serif;color:var(--ink)}
-.cpn .cperf{position:relative;margin:14px 0 0;border-top:3px dashed var(--edge);height:0}.cpn .cperf::before,.cpn .cperf::after{content:"";position:absolute;top:-14px;width:24px;height:24px;border-radius:50%;background:#0e4426;border:3px solid var(--green)}.cpn .cperf::before{left:-15px;clip-path:inset(0 0 0 50%)}.cpn .cperf::after{right:-15px;clip-path:inset(0 50% 0 0)}
-.cpn .cf{padding:10px 12px 12px;text-align:center}
-.cpn .ct{display:flex;justify-content:center;align-items:baseline;gap:6px;padding:9px 12px;background:var(--deep);color:#fff;border-radius:0 0 10px 10px;font:800 15px/1.2 Lato,system-ui,sans-serif;letter-spacing:.04em}.cpn .ct .tn{font:900 20px/1.2 Lato,system-ui,sans-serif;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:#fff}.cpn .ct.soon{background:#3a5a47}
-.cpn .cs{display:inline-block;margin:0;padding:4px 10px;border-radius:8px;border:2px solid var(--edge);font:900 14px Lato,system-ui,sans-serif;color:var(--green);background:#f4faf6}.cpn .cc.on .cs{background:var(--green);border-color:var(--deep);color:#fff}
-.cpn .cc:not(.on){filter:saturate(.8)}
-.cpn .btn{margin-top:10px}.cpn .btn[disabled]{opacity:.5}
+.cpn{--cg:#1b7f43;--cgd:#0f5a2c;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch;margin:0 0 10px}
+.cpn .cc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;margin:0;padding:9px 8px 10px;border:1.5px solid rgba(255,255,255,.92);border-radius:14px;background:linear-gradient(165deg,#1b7f43 0%,#136a35 55%,#0c4f27 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 10px rgba(0,0,0,.35);color:#fff;text-align:center;cursor:pointer}
+.cpn .cc:active{filter:brightness(.96)}.cpn .cc:focus-visible{outline:3px solid #fff;outline-offset:3px}.cpn .cc.used{opacity:.75}.cpn .cc.on{background:linear-gradient(165deg,#22924f 0%,#17763b 55%,#0e5a2b 100%)}
+.cpn .ctag{display:block;width:max-content;margin:0 auto 3px;padding:0 8px;background:#fff;color:var(--cgd);font:900 10.5px/1.5 Lato,system-ui,sans-serif;border-radius:6px}
+.cpn .cl{display:flex;flex-direction:column;align-items:center}.cpn .cbg{font:900 22px/1.1 Lato,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}.cpn .csub{font:900 13px/1.2 Lato,system-ui,sans-serif;color:#fff}
+.cpn .cttl,.cpn .ctxt{display:none}
+.cpn .cr{display:flex;flex-direction:column;align-items:center;width:100%;flex:1 1 auto}
+.cpn .cwhen{display:block;font:800 11px/1.25 Lato,system-ui,sans-serif;color:rgba(255,255,255,.9)}
+.cpn .cf{width:100%;margin-top:auto;padding-top:3px}.cpn .cs{display:block;width:100%;padding:6px 0;background:#fff;color:var(--cgd);box-shadow:0 2px 0 rgba(0,0,0,.18);font:900 13.5px/1.2 Lato,system-ui,sans-serif;border-radius:9px}.cpn .cc:not(.on) .cs{opacity:.9}
+.cpn .cst{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:30px;margin:0 0 4px;font:800 10.5px/1.2 Lato,system-ui,sans-serif;color:#fff}
+.cpn .ct{margin:5px 0 0;font:700 10px/1.25 Lato,system-ui,sans-serif;color:rgba(255,255,255,.9)}.cpn .ct .tn{font:800 10px/1.25 Lato,system-ui,sans-serif;color:#fff}
+.cpn .cfine,.cpn #cpMore,.cpn .cmore{grid-column:1/-1}
 .cpn .cfine{display:block;margin:4px 6px 0;color:#fff;font:700 14px/1.35 Lato,system-ui,sans-serif;text-align:center}
 .cpt{text-align:center;padding:10px 4px}.cpt .cb{margin:6px 0;padding:0;border:4px solid var(--green);border-radius:16px;background:#fffdf6;overflow:hidden}.cpt .cb .ch{border-radius:0;justify-content:center}.cpt .cb .cbg{margin-top:14px;font-size:60px}.cpt .cb b{display:block;margin:6px 10px 0;font:900 22px/1.15 Lato,system-ui,sans-serif;color:var(--deep)}.cpt .cb .cd{margin:12px 12px 4px;padding:8px;border:3px dashed var(--green);border-radius:10px;font:900 50px/1 Lato,system-ui,sans-serif;letter-spacing:.12em;color:var(--green)}.cpt .cb p{margin:8px 12px 14px;font:700 17px/1.35 Lato,system-ui,sans-serif;color:var(--ink)}.cpt p{margin:8px 0;font:700 17px/1.35 Lato,system-ui,sans-serif;color:var(--ink)}
+
+
+
+.cpn .cmore.hide{display:none}.cpn #cpMore{display:block;width:100%;min-height:46px;margin:2px 0 12px;font-size:15px}
+
+
+.cpn .cmin{display:block;margin:0;font:800 10.5px/1.25 Lato,system-ui,sans-serif;color:rgba(255,255,255,.95)}
+
+.cpn .cdays{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 2px}
+.cpn .cdb{margin:0;padding:8px 0;border:1.5px solid rgba(255,255,255,.7);border-radius:10px;background:transparent;color:#fff;font:800 12px/1 Lato,system-ui,sans-serif;cursor:pointer;min-height:36px}
+.cpn .cdb.today{background:#fff;color:var(--cgd)}
+.cpn .cdb.none{opacity:.35;cursor:default}
+.cpn .cdh{grid-column:1/-1;margin:8px 0 0;padding:0 2px;font:900 15px/1.2 Lato,system-ui,sans-serif;color:#fff;text-align:left;scroll-margin-top:96px}
+
+/* coupon rows: value on the left, time and Redeem on the right, a dashed cut line framing the whole coupon */
+.cpn{grid-template-columns:minmax(0,1fr);gap:6px}
+.cpn .cc{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);align-items:stretch;gap:0;padding:0;border-radius:10px}
+.cpn .cc::after{content:"";position:absolute;inset:3px;border:1.5px dashed rgba(255,255,255,.5);border-radius:7px;pointer-events:none}
+.cpn .cl{justify-content:center;gap:1px;padding:7px 6px 7px 9px;border:0}
+.cpn .cl .cbg{font-size:20px}.cpn .cl .csub{font-size:11.5px}
+.cpn .cl .cwhen{margin-top:3px;font-size:10.5px;line-height:1.2;text-align:center}
+.cpn .cr{justify-content:center;align-items:stretch;gap:0;padding:7px 10px 7px 4px}
+.cpn .cf{margin:0;padding:0}
+.cpn .cst{min-height:0;margin:0 0 4px;font-size:10px}
+.cpn .cs{padding:5px 0;font-size:12.5px}
+.cpn .ct{margin:3px 0 0;text-align:center;font-size:9.5px}.cpn .ct .tn{font-size:9.5px}
+.cpn .cdh{margin-top:8px;font-size:14px}
+.cpn .cdb{min-height:32px;padding:6px 0;font-size:11.5px}

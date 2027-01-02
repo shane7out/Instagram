@@ -8,7 +8,7 @@
   ],
   "from": "17:00",
   "to": "19:00",
-  "big": "$5 OFF",
+  "big": "$5 off",
   "sub": "your bill"
  },
  {
@@ -20,7 +20,7 @@
   ],
   "from": "12:00",
   "to": "14:00",
-  "big": "FREE",
+  "big": "Free",
   "sub": "dessert"
  }
 ]

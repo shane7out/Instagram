@@ -217,7 +217,7 @@ TZ_NAMES = {'America/Los_Angeles': 'Pacific time', 'America/Denver': 'Mountain t
 
 
 KTCREDIT = ('<p class="ktcredit" style="text-align:center;margin:0;padding:18px 16px 26px;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,Helvetica Neue,Helvetica,Arial,sans-serif;color:inherit;opacity:.8">'
-            'Built by <a href="https://keytechnologies.si/" style="color:inherit;text-decoration:underline">KeyTechnologies.si</a></p>')
+            'Built by <a href="https://keytechnologies.si/" style="color:inherit;text-decoration:none;font-weight:800"><img src="/brand/key-bar.svg" alt="" width="20" height="20" style="vertical-align:middle;margin:-3px 5px 0 2px"><span style="color:#22c0f7">Key</span><span style="color:#fff">Technologies</span><span style="color:#22c0f7">.si</span></a></p>')
 CREDIT_PAGES = ('terms.html', 'privacy.html', 'accessibility.html', 'appetizers.html')
 
 
@@ -399,7 +399,7 @@ def derive(b):
     c['has_coupons'] = bool(c['d_coupons'])
     c['analytics'] = bool(b.get('analytics'))
     c['locationMaps'] = bool(b.get('locationMaps'))
-    cf = {'hours': 72, 'fine': 'Dine in only. One coupon use per guest per day. Cannot be combined with other offers. Not valid on tax or tip.'}
+    cf = {'hours': 72, 'fine': 'Dine in only. Food, non-alcoholic drinks and desserts only. Not valid for alcohol. One coupon use per guest per day. Cannot be combined with other offers. Tax and gratuity are not free: you pay them.'}
     cf.update(b.get('coupons') or {})
     c['coupons'] = cf
     c['extras_row'] = bool(c['giftCards'] or c['show'])

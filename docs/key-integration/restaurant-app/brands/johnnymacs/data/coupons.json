@@ -1,15 +1,15 @@
 [
  {
   "id": "hh7",
-  "title": "Happy hour: $7 off",
-  "text": "$7 off your bill on Wednesday evenings.",
+  "title": "10% off your food bill",
+  "text": "10% off your food bill on Wednesday evenings. Food only, not for alcohol.",
   "days": [
    3
   ],
   "from": "17:00",
   "to": "19:00",
-  "big": "$7 off",
-  "sub": "your bill"
+  "big": "10% off",
+  "sub": "your food bill"
  },
  {
   "id": "cake",
@@ -34,5 +34,229 @@
   "to": "16:00",
   "big": "Free",
   "sub": "appetizer"
+ },
+ {
+  "id": "hh5",
+  "title": "$5 off your food",
+  "text": "$5 off your food order on Tuesdays from 12 to 2 PM. Minimum order $10. Food only, not for alcohol.",
+  "days": [
+   2
+  ],
+  "from": "12:00",
+  "to": "14:00",
+  "big": "$5 off",
+  "sub": "your food",
+  "min": 10
+ },
+ {
+  "id": "soda",
+  "title": "Free soft drink",
+  "text": "A free soft drink with any entree on Friday lunch.",
+  "days": [
+   5
+  ],
+  "from": "11:00",
+  "to": "14:00",
+  "big": "Free",
+  "sub": "soft drink"
+ },
+ {
+  "id": "fries",
+  "title": "Free side of fries",
+  "text": "A free side of fries with any burger or sandwich on Saturdays.",
+  "days": [
+   6
+  ],
+  "from": "12:00",
+  "to": "16:00",
+  "big": "Free",
+  "sub": "side of fries"
+ },
+ {
+  "id": "gbread",
+  "title": "Free garlic bread",
+  "text": "Free garlic bread with any pasta or pizza on Sunday afternoons.",
+  "days": [
+   0
+  ],
+  "from": "12:00",
+  "to": "17:00",
+  "big": "Free",
+  "sub": "garlic bread"
+ },
+ {
+  "id": "hhapp",
+  "title": "Happy hour appetizer",
+  "text": "A free appetizer with any two entrees on Thursday evenings. Food only, not for alcohol.",
+  "days": [
+   4
+  ],
+  "from": "17:00",
+  "to": "19:00",
+  "big": "Free",
+  "sub": "appetizer"
+ },
+ {
+  "id": "salad",
+  "title": "Free side salad",
+  "text": "A free side salad with any entree on Wednesday lunch.",
+  "days": [
+   3
+  ],
+  "from": "11:00",
+  "to": "14:00",
+  "big": "Free",
+  "sub": "side salad"
+ },
+ {
+  "id": "off777",
+  "title": "$7.77 off your food",
+  "text": "$7.77 off your food order on Thursdays from 2 to 4 PM. Minimum order $20. Food only, not for alcohol.",
+  "days": [
+   4
+  ],
+  "from": "14:00",
+  "to": "16:00",
+  "big": "$7.77 off",
+  "sub": "your food",
+  "min": 25
+ },
+ {
+  "id": "fri5",
+  "title": "$5 off your food",
+  "text": "$5 off your food order on Fridays from 4 to 6 PM. Minimum order $10. Food only, not for alcohol.",
+  "days": [
+   5
+  ],
+  "from": "16:00",
+  "to": "18:00",
+  "big": "$5 off",
+  "sub": "your food",
+  "min": 10
+ },
+ {
+  "id": "soda_mon",
+  "title": "Free soft drink",
+  "text": "A free soft drink with any entree on Monday lunch.",
+  "days": [
+   1
+  ],
+  "from": "11:00",
+  "to": "14:00",
+  "big": "Free",
+  "sub": "soft drink"
+ },
+ {
+  "id": "off777_mon",
+  "title": "$7.77 off your food",
+  "text": "$7.77 off your food order, minimum order $25. Food only, not for alcohol.",
+  "days": [
+   1
+  ],
+  "from": "17:00",
+  "to": "20:00",
+  "big": "$7.77 off",
+  "sub": "your food",
+  "min": 25
+ },
+ {
+  "id": "gbread_tue",
+  "title": "Free garlic bread",
+  "text": "Free garlic bread with any entree on Tuesday afternoons.",
+  "days": [
+   2
+  ],
+  "from": "15:00",
+  "to": "18:00",
+  "big": "Free",
+  "sub": "garlic bread"
+ },
+ {
+  "id": "off777_tue",
+  "title": "$7.77 off your food",
+  "text": "$7.77 off your food order, minimum order $25. Food only, not for alcohol.",
+  "days": [
+   2
+  ],
+  "from": "17:00",
+  "to": "20:00",
+  "big": "$7.77 off",
+  "sub": "your food",
+  "min": 25
+ },
+ {
+  "id": "pct5_wed",
+  "title": "5% off your food bill",
+  "text": "5% off your food bill on Wednesday afternoons. Food only, not for alcohol.",
+  "days": [
+   3
+  ],
+  "from": "15:00",
+  "to": "16:00",
+  "big": "5% off",
+  "sub": "your food bill"
+ },
+ {
+  "id": "off777_fri",
+  "title": "$7.77 off your food",
+  "text": "$7.77 off your food order, minimum order $25. Food only, not for alcohol.",
+  "days": [
+   5
+  ],
+  "from": "14:00",
+  "to": "16:00",
+  "big": "$7.77 off",
+  "sub": "your food",
+  "min": 25
+ },
+ {
+  "id": "cake_sat",
+  "title": "Free cheesecake slice",
+  "text": "A free cheesecake slice with any entree on Saturday afternoons.",
+  "days": [
+   6
+  ],
+  "from": "14:00",
+  "to": "17:00",
+  "big": "Free",
+  "sub": "cheesecake slice"
+ },
+ {
+  "id": "hh5_sat",
+  "title": "$5 off your food",
+  "text": "$5 off your food order, minimum order $10. Food only, not for alcohol.",
+  "days": [
+   6
+  ],
+  "from": "16:00",
+  "to": "19:00",
+  "big": "$5 off",
+  "sub": "your food",
+  "min": 10
+ },
+ {
+  "id": "soda_sun",
+  "title": "Free soft drink",
+  "text": "A free soft drink with any entree on Sunday lunch.",
+  "days": [
+   0
+  ],
+  "from": "11:00",
+  "to": "14:00",
+  "big": "Free",
+  "sub": "soft drink"
+ },
+ {
+  "id": "hh5_sun",
+  "title": "$5 off your food",
+  "text": "$5 off your food order, minimum order $10. Food only, not for alcohol.",
+  "days": [
+   0
+  ],
+  "from": "17:00",
+  "to": "20:00",
+  "big": "$5 off",
+  "sub": "your food",
+  "min": 10
  }
 ]
