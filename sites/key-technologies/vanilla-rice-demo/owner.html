@@ -38,7 +38,7 @@ function openUp(){document.documentElement.classList.remove('ktgate');try{window
 function start(){if(!window.RR){setTimeout(start,100);return}if(RR.signedIn()){openUp();return}RR.gate({title:NAME+' owner',sub:'Type your PIN.',email:RR.TREASURER.email,salt:RR.TREASURER.salt,onOK:openUp})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
 </script>
-</head>
+<script src="/key-platform/no-zoom.js" defer></script></head>
 <body>
 <div class="top"><img src="img/logo-round.png" alt="" width="38" height="38"><b>Vanilla Rice Hibachi House<small>Owner screen</small></b><a href="index.html">Open the app</a></div>
 <main>

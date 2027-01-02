@@ -815,8 +815,14 @@ html.nobot #bot,html.nobot .bothi{display:none!important}
 .ipst{margin:16px auto 0;width:max-content}.ipst button{width:52px!important;height:46px!important;font-size:24px!important}.ipst span{min-width:48px;font-size:20px}.ipask{margin-top:10px}
 /* no-photo tile: keep the words clear of the add badge in the corner */
 #menuBox .it .noph.ith{padding:5px 4px 0!important;justify-content:flex-start!important;gap:2px!important}#menuBox .it .noph.ith span{padding:0 2px!important;font-size:10px!important;line-height:1.15!important}#menuBox .it .noph.ith img{width:24px!important;height:24px!important}
+/* Shane 2027-01-01: the menu list drops from the top bar to the bottom of the screen; every row shares the height so it all fits, no scrolling */
+.dd{height:calc(100vh - 84px)!important;height:calc(100dvh - 84px)!important;max-height:none!important;overflow:hidden!important;padding:6px!important;box-sizing:border-box}
+.dd:not(.hide){display:flex!important;flex-direction:column}
+.dd button,.dd a{flex:1 1 0;min-height:0!important;display:flex!important;align-items:center;padding:0 12px!important;font-size:clamp(11px,2.3dvh,16px)!important;line-height:1.1!important}
+.dd .ddi svg{width:clamp(14px,2.6dvh,20px)!important;height:clamp(14px,2.6dvh,20px)!important}
+.dd #out{margin-top:2px!important}
 </style>
-<script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#200a0e}</style><meta name="theme-color" content="#200a0e"></head>
+<script src="img/app/photos.js"></script><style id="NOBOUNCE">html{overscroll-behavior-y:none;color-scheme:dark;background:#200a0e}</style><meta name="theme-color" content="#200a0e"><script src="/key-platform/no-zoom.js" defer></script></head>
 <body>
 <div class="mv hide" id="mv" role="dialog" aria-modal="true" aria-label="Vanilla Rice Hibachi House's menu"><div class="bar2"><b>The menu</b><button type="button" id="mx">Close</button></div><div class="sc"></div></div>
 <div class="ipw hide" id="ip"><div class="ipc" role="dialog" aria-modal="true" aria-label="Choose how many"><button type="button" class="ipx" id="ipX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="ipB"></div></div></div>

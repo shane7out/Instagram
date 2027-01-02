@@ -46,6 +46,7 @@ iframe{display:block;width:100%;border:1.5px solid rgba(76,195,241,.35);border-r
 /* Shane 2027-01-01: the options screen 15 percent smaller */
 main.wrap{zoom:.85}
 </style>
+<script src="/key-platform/no-zoom.js" defer></script>
 </head>
 <body>
 <main class="wrap">
@@ -112,6 +113,7 @@ p{color:#cfe0ec;line-height:1.5}.hide{display:none}
 #msg{margin:10px 0;color:#9fd6f2;min-height:20px}
 #ownerAuthBtn{display:none!important}
 </style>
+<script src="/key-platform/no-zoom.js" defer></script>
 </head>
 <body>
 <main class="wrap">
