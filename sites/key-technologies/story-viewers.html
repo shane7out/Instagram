@@ -6,7 +6,7 @@
 button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #22c0f7;outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.zpage .tdgrid .dbt{padding:6px 8px!important}.zpage .tdgrid .dbnum{font-size:20px!important}.zpage .tdgrid{gap:6px!important;margin:0 0 10px!important}
 .zpage #zachN{display:none}.zpage .dzach>summary{padding:10px 14px 0!important;min-height:0!important}
 </style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MQlkocRUL89obM5ZdugsQXqoVqxN5bNEy1kZLu6Duy4=' 'sha256-oToBOWVK8lCppulFaP//tFk9JQYItc4C/AMb/cMo/ss='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MQlkocRUL89obM5ZdugsQXqoVqxN5bNEy1kZLu6Duy4=' 'sha256-p4/oUwI+Ee7Yrtc/6oODF9FJWhVN34AK3FdXpml6tHA='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://lvr-data-a60c1-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>LVR2 | KeyTechnologies.si</title><meta name="theme-color" content="#0f171e">
@@ -98,7 +98,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">LVR2</h1>
 <p class="sub">Who watches you and who follows you, dated, so you can see who keeps coming back and who your audience really is. Private: only you can open this page.</p>
-<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Jan 1, 6:54 PM Las Vegas time.</p>
+<p class="fine" id="ver" style="margin:-4px 0 22px">Updated Jan 1, 6:58 PM Las Vegas time.</p>
 <div id="today" class="dmstats" role="status" aria-label="Direct messages sent"></div>
 <div id="todo" class="todo" role="region" aria-label="Not messaged yet"></div>
 <div id="repcard" role="region" aria-label="Replies and offers"></div>
@@ -642,16 +642,16 @@ function zachDM(h){zachPopClose();var ov=el('div');ov.setAttribute('role','dialo
  go.addEventListener('click',function(){copyTxt(ta.value);openIG('m',h);note.textContent='Message copied. Their profile is opening. After you send it, tap Yes, I sent it.'});
  var yes=el('button','btn alt','Yes, I sent it');yes.type='button';yes.style.cssText='width:100%;min-height:48px;font-size:15px';yes.addEventListener('click',function(){ZSENT[h]=Date.now();zsentSave();zachPopClose();ZOPEN='';drawZach()});c.appendChild(yes);
  ov.appendChild(c);document.body.appendChild(ov);ZPOP=ov;setTimeout(function(){inp.focus()},60)}
-function zachCart(){zachPopClose();var ov=el('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Out of credits');ov.style.cssText='position:fixed;inset:0;z-index:51;background:rgba(5,10,15,.82);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 84px) 16px 24px';ov.addEventListener('click',function(e){if(e.target===ov)zachPopClose()});
+function zachCart(){zachPopClose();var ov=el('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Add credits');ov.style.cssText='position:fixed;inset:0;z-index:51;background:rgba(5,10,15,.82);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 84px) 16px 24px';ov.addEventListener('click',function(e){if(e.target===ov)zachPopClose()});
  var c=el('div');c.style.cssText='width:100%;max-width:440px;box-sizing:border-box;padding:18px;border:1.5px solid #22c0f7;border-radius:16px;background:#0d1822';
- var t=el('b',null,'You are out of credits');t.style.cssText='display:block;font-size:18px;margin:0 0 8px';c.appendChild(t);
+ var t=el('b',null,ZCRED>0?'Add more credits':'Add credits');t.style.cssText='display:block;font-size:18px;margin:0 0 8px';c.appendChild(t);
  var p=el('p','fine','One credit moves 100 more people into your list. Add credits to keep going.');p.style.cssText='margin:0 0 14px;font-size:14px;color:#cfe0ec;line-height:1.5';c.appendChild(p);
  var q=1;var row=el('div');row.style.cssText='display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;margin:0 0 12px';var mn=el('button','btn alt','\u2212'),qn=el('b',null,'1 credit'),pl=el('button','btn alt','+');[mn,pl].forEach(function(b){b.type='button';b.style.cssText='min-height:48px;font-size:22px'});qn.style.cssText='text-align:center;font-size:16px';row.appendChild(mn);row.appendChild(qn);row.appendChild(pl);c.appendChild(row);
  var sm=el('p','fine','1 credit: 100 people');sm.style.cssText='margin:0 0 12px;font-size:14px;color:#22c0f7;font-weight:700';c.appendChild(sm);
  function upd(){qn.textContent=q+(q===1?' credit':' credits');sm.textContent=q+(q===1?' credit':' credits')+': '+(q*100)+' people'}
  mn.addEventListener('click',function(){if(q>1){q--;upd()}});pl.addEventListener('click',function(){if(q<50){q++;upd()}});
  var go=el('button','btn','Reserve these credits');go.type='button';go.style.cssText='width:100%;min-height:50px;font-size:16px';c.appendChild(go);
- var n=el('p','fine','Payments are not open yet. No card is charged. Tap Reserve and Shane adds the credits for you.');n.style.cssText='margin:10px 2px 12px;font-size:13px;color:#9fb6c6;line-height:1.5';c.appendChild(n);
+ var n=el('p','fine','Payments are not open yet. No card is charged. Tap Reserve and we add the credits for you.');n.style.cssText='margin:10px 2px 12px;font-size:13px;color:#9fb6c6;line-height:1.5';c.appendChild(n);
  go.addEventListener('click',function(){try{var k=JSON.parse(localStorage.getItem('ig_zcredreq_v1')||'[]');k.push({t:Date.now(),credits:q});localStorage.setItem('ig_zcredreq_v1',JSON.stringify(k))}catch(e){}n.textContent='Reserved: '+q+(q===1?' credit':' credits')+'. Shane will add them.';go.disabled=true});
  var cl=el('button','btn alt','Close');cl.type='button';cl.style.cssText='width:100%;min-height:46px;font-size:15px';cl.addEventListener('click',zachPopClose);c.appendChild(cl);
  ov.appendChild(c);document.body.appendChild(ov);ZPOP=ov}
