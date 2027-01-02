@@ -52,6 +52,8 @@ document.addEventListener('pointerdown',unlock,{once:true,passive:true,capture:t
 document.addEventListener('click',unlock,{once:true,passive:true,capture:true});
 var SEL_HOME='a.demo-link,.demo-strip a,a.sw-card,a[data-tap],#mobileMenu a[href*="key-platform"]';
 var SEL_ALL='button,a.btn,.btn,summary,[role="button"],a.industry-card,a.watch-card,a.demo-tile,a.sw-card,a.svc-demo,a.svc-name,.kp-chip,.kp-switch a,.service-card a,.home-btn,#mobileMenu a,.mobile-menu a,.foot-links a,input[type=submit],a.back';
+/* Shane 2027-01-01: tapping the KeyTechnologies name and key (top bar, every page) must make the same soft tap. Capture phase so the owner-shortcut tap counter cannot swallow it. */
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('.logo,#ktbb a.ktbl');if(!t||(t.closest&&t.closest('[data-nosound]')))return;tick()},true);
 var SEL='a.demo-tile,.demo-link,a.btn,button.primary,button.outline,button.btn,.kp-tabs .nav,.kp-chip,.kp-switch a,.service-card a';
 document.addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest(SEL_ALL);if(!t||t.disabled)return;
