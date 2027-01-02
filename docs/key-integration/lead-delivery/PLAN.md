@@ -30,3 +30,4 @@ Shane is a lead provider: he finds active local people (influencers and accounts
   3. A private allow-list of customer emails kept in the database (never in this public repo, no email address in any page).
 - Then built in this order: (a) sign-in screen with "Send me the link"; (b) customer data moves from the phone to the database under their own id; (c) an owner "Customers" list showing credits, sent, deleted and flagged for each, live.
 - Still before any customer uses it: attorney check of the lead terms, the credit terms and privacy; Shane's OK. No prices on pages.
+- Minimum purchase (Shane 2027-01-02): one pack of 100 credits is the smallest order; the cart already works that way (starts at 100, steps of 100). The money amounts live in chat and later in Stripe, never in this public repo or on a page.
