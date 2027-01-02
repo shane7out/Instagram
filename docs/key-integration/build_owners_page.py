@@ -25,7 +25,7 @@ def cluster(o):
     return ''.join(s)
 cards = []
 for o in data['owners']:
-    links = ''.join('<li><a href="/story-viewers.html#dm=%s">@%s</a> <span>%s \u00b7 %s</span></li>' % (r['handle'], r['handle'], E(r['name']), 'confirmed' if r['status'] == 'confirmed' else 'not sure yet') for r in o['restaurants'])
+    links = ''.join('<li><a href="/story-viewers.html?dm=%s">@%s</a> <span>%s \u00b7 %s</span></li>' % (r['handle'], r['handle'], E(r['name']), 'confirmed' if r['status'] == 'confirmed' else 'not sure yet') for r in o['restaurants'])
     role = {'owner': 'Owner', 'rep': 'Represents them', 'other': 'Connection'}.get(o['role'], 'Connection')
     cards.append('<details class="card"><summary><span class="pm" aria-hidden="true"></span><span class="st"><span class="kick">%s \u00b7 %d restaurant%s</span><h2>%s</h2></span></summary><p class="note">%s</p>%s<ul>%s</ul></details>' % (role, len(o['restaurants']), '' if len(o['restaurants']) == 1 else 's', E(o['name']), E(o.get('note', '')), cluster(o), links))
 by = {}
